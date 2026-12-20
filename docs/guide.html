@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Guide · Peanlib</title>
+<meta name="description" content="Build and replay a Peanis proof with Peanlib. Check PA derivations, exported Lean statements and Mathlib correspondence separately.">
+<link rel="icon" href="peanis.svg"><link rel="stylesheet" href="site.css">
+<script defer src="header.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip navigation</a>
+<header><div class="shell nav">
+  <a class="brand" href="./index.html"><img src="peanis.svg" width="36" height="36" alt="">Peanlib</a>
+  <nav aria-label="Main"><a href="index.html">Coverage</a><a href="library.html">Library</a><a aria-current="page" href="guide.html">Guide</a><a href="mcp.html">MCP</a></nav>
+  <a class="repo" href="https://github.com/levkropp/peanlib">GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main" class="shell">
+<section class="intro">
+  <div><div class="eyebrow"><span class="signal"></span>Peanlib guide</div>
+  <h1>From a task to a Lean proof</h1>
+  <p>Start with a fixed first-order statement. Keep the PA derivation and its independent replay together.</p></div>
+  <a class="button primary" href="mcp.html">Use MCP <span aria-hidden="true">→</span></a>
+</section>
+<div class="reading">
+  <div class="toc" role="navigation" aria-label="Guide sections">
+    <a href="#replay">Replay a proof</a><a href="#setup">Build Peanis</a><a href="#linking">Compose lemmas</a>
+    <a href="#evidence">Understand the evidence</a><a href="#mathlib">Check Mathlib types</a><a href="#contribute">Add a proof</a>
+  </div>
+  <article class="article">
+    <section id="replay" class="paper"><h2>Replay a proof</h2>
+      <p>With Lean 4.33.1 installed, run this from the Peanlib root. The file contains the calculus, the checker, its soundness proof, the task and the certificate. It imports only stock Lean.</p>
+      <div class="sample"><pre><code>lean replays/nat_dist_triangle_inequality.lean</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>Look for six declarations with zero axiom dependencies. To recheck the complete set with Node.js 22 or later, run <code>node tools/verify.mjs --standalone</code>. These replays work offline without Mathlib, npm packages or a Peanis executable.</p>
+    </section>
+    <section class="paper" id="setup"><h2>Build the pinned checker</h2>
+      <p>Use a clean sibling checkout of <a href="https://github.com/levkropp/peanis/tree/eeb77c79c5cb80abfa709301af9cc02f0c346081">Peanis v0.0.1</a>. If it is elsewhere, set <code>PEANIS_ROOT</code> to its absolute path.</p>
+      <div class="sample"><pre><code>git clone https://github.com/levkropp/peanis.git ../peanis\ncd ../peanis\ngit switch --detach eeb77c79c5cb80abfa709301af9cc02f0c346081\nlake build\nlake env lean Audit.lean\ncd ../peanlib</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>The checker verifies all imported dependencies, even unused entries. Library names and search tools carry no proof authority. Use <code>node peanlib.mjs help</code> for the command list. The CLI writes JSON except when emitting Lean source.</p>
+    </section>
+    <section class="paper" id="linking"><h2>Compose lemmas</h2>
+      <p>The example proves that doubling preserves the triangle bound. Its proof specializes the triangle inequality, then uses addition monotonicity. The immutable task and the draft are separate files.</p>
+      <div class="sample"><pre><code>node peanlib.mjs search triangle\nnode peanlib.mjs show nat_dist_triangle_inequality\nnode peanlib.mjs specialize nat_dist_triangle_inequality '[3,5,8]'\nnode peanlib.mjs verify examples/twice.task.json examples/twice.draft.json first-result\nlean first-result/Replay.lean</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>The last directory must be new. It will contain <code>task.json</code>, <code>proof.json</code>, <code>Replay.lean</code> and <code>evidence.json</code>. The proof includes the minimal library closure. To inspect that closure without a kernel check, use the <code>link</code> command.</p>
+      <h3>Use the same workflow on a new task</h3>
+      <ol><li>Pin <code>["pa",goal,"?"]</code>. The outer formula must be closed. Copy it and edit only index 2.</li>
+      <li>Find a <a href="library.html">lemma or formula template</a>. Enter an initial segment of a lemma’s arguments or all arguments of a predicate. <code>["v",0]</code> points to the nearest number binder.</li>
+      <li>Use <code>["use",name,...terms]</code> in the proof. A partially specialized lemma may still have quantifiers and hypotheses. Use <a href="mcp.html#trials">proof trials</a> to see the outstanding goals.</li>
+      <li>Verify the draft against the original task. Require <code>ok</code>, <code>kernel</code>, <code>standalone</code> and input and output theory <code>pa</code>.</li></ol>
+    </section>
+    <section class="paper" id="evidence"><h2>Read the Lean evidence</h2>
+      <dl>
+        <dt><code>Replay.verified</code></dt><dd>The released checker accepts this certificate for this exact target under <code>.pa</code>.</dd>
+        <dt><code>Replay.paProof</code></dt><dd>The target is closed and first-order. It has a derivation in the Peanis PA calculus with no hypotheses.</dd>
+        <dt><code>Replay.paSound</code></dt><dd>The target holds in every environment under the checker’s negative interpretation.</dd>
+        <dt><code>Replay.paConsistent</code></dt><dd>External Lean metatheory rules out a derivation of falsehood in the PA calculus. This makes no claim that PA proves its own consistency.</dd>
+        <dt><code>Replay.exportedNegative</code></dt><dd>An unconditional Lean proof of the negative translation.</dd>
+        <dt><code>Replay.exported</code></dt><dd>The ordinary proposition. Check its type and <code>ordinaryExportPremise</code>. It can require an argument of type <code>∀ P : Prop, P ∨ ¬P</code> while still using zero axioms. No choice principle is inserted.</dd>
+      </dl>
+      <p>Concrete rational and complex estimates may also contain <code>Replay.errorBound</code>. Only the PA certificate establishes PA derivability. Neither a generic Lean theorem nor the existence of an encoding is enough.</p>
+      <p>Peanis also supports ACA₀. Peanlib accepts PA only. For a first-order conclusion, use the separate Peanis conservation operation and verify the resulting PA proof against a PA pin before bringing it here.</p>
+    </section>
+    <section class="paper" id="mathlib"><h2>Check an original Mathlib type</h2>
+      <p>The <a href="index.html#method">global inventory</a> reads elaborated theorem signatures from one pinned Mathlib revision. Recognized signatures become proposed PA tasks. Nonprimitive operations use arithmetic graphs with fresh variables local to each atom.</p>
+      <div class="sample"><pre><code>node peanlib.mjs mathlib Nat.dist.triangle_inequality\nnode survey/targets.mjs --screen\nnode survey/compare.mjs --pure</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>Stock Lean proves the comparison in both directions and obtains the result from the unconditional export. A second file imports Mathlib solely to give the resulting constant the original theorem type. This requires a separate built checkout at <code>0df444a360eaa60ab8c11dca51a86af692955474</code> with <code>MATHLIB_ROOT</code> set. If Mathlib is a dependency, also set <code>MATHLIB_WORKSPACE</code> to the parent Lake project.</p>
+      <div class="sample"><pre><code>node survey/run.mjs\nnode survey/compare.mjs</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>A file marked “All matched” means all source-indexed theorems have verified ports. This does not imply a port of every definition, tactic, dependency or importing file.</p>
+    </section>
+    <section class="paper" id="contribute"><h2>Add a proof</h2>
+      <p>Register a generator in <code>tools/proofs.mjs</code> with dependencies before consumers. Use the binder helpers in <code>tools/calculus.mjs</code>. The proof may use existing Peanis tactics, which expand into certificates.</p>
+      <div class="sample"><pre><code>node tools/tasks.mjs init ID\nnode tools/trial.mjs ID\nnode tools/tasks.mjs build ID\nnode tools/verify.mjs --refresh ID\nnode tools/library.mjs build\nnode tools/progress.mjs --write\nnode tools/test.mjs</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>For a Mathlib port, register the source name first and run <code>node survey/targets.mjs --pin</code> before proof search. Add a stock Lean bridge and run <code>node survey/compare.mjs --write</code> before regenerating the dashboard. All other tasks retain their original pins.</p>
+    </section>
+  </article>
+</div>
+</main>
+<footer><div class="shell"><span>Peanlib &nbsp;·&nbsp; Peanis v0.0.1 &nbsp;·&nbsp; Lean 4.33.1</span><span>First-order PA &nbsp;/&nbsp; External Lean verification</span></div></footer>
+<noscript>Enable JavaScript for the source map. The README and proof files also work offline without JavaScript.</noscript>
+</body></html>

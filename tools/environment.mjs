@@ -1,0 +1,63 @@
+import {spawnSync,spawn} from 'node:child_process'
+import {createInterface} from 'node:readline'
+import {existsSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+import {join,resolve,dirname} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+
+export const root=fileURLToPath(new URL('../',import.meta.url))
+export const here=(...path)=>join(root,...path)
+export const read=path=>readFileSync(here(path),'utf8').replaceAll('\r\n','\n')
+export const json=path=>JSON.parse(read(path))
+export const sha=data=>createHash('sha256').update(data).digest('hex')
+export function save(path,text){
+  mkdirSync(dirname(here(path)),{recursive:true})
+  writeFileSync(here(path),text)
+}
+export const line=x=>JSON.stringify(x)+'\n'
+export const pretty=x=>JSON.stringify(x,null,2)+'\n'
+export const pin='eeb77c79c5cb80abfa709301af9cc02f0c346081'
+export const peanis=process.env.PEANIS_ROOT?resolve(process.env.PEANIS_ROOT):
+  here('..','peanis')
+export const exe=peanis&&join(peanis,'.lake','build','bin',process.platform==='win32'?'peanis.exe':'peanis')
+export function run(cmd,args,{status=0,cwd=root,...options}={}){
+  const p=spawnSync(cmd,args,{cwd,encoding:'utf8',timeout:1800000,maxBuffer:256<<20,windowsHide:true,...options})
+  if(p.error)throw p.error
+  if(p.status!==status)throw Error(cmd+' '+args.join(' ')+' returned '+(p.signal||p.status)+'\n'+(p.stderr||'').slice(-1000)+'\n'+(p.stdout||'').slice(-1800))
+  return p.stdout.replaceAll('\r\n','\n')
+}
+export const git=(cwd,...args)=>run('git',['--no-replace-objects','-c','safe.directory='+resolve(cwd).replaceAll('\\','/'),'-C',cwd,...args]).trimEnd()
+export function checkerPin(){
+  assert.equal(git(peanis,'rev-parse','HEAD'),pin,'Unexpected Peanis revision')
+  assert.equal(git(peanis,'status','--porcelain','--untracked-files=no'),'','Modified Peanis checkout')
+}
+export function assertPeanis(){
+  checkerPin()
+  assert.ok(peanis,'Set PEANIS_ROOT to the Peanis v0.0.1 checkout.')
+  assert.ok(existsSync(exe),'Build Peanis first using lake build in '+peanis)
+  assert.deepEqual(JSON.parse(run(exe,['version'],{cwd:peanis})),{ok:true,lean:'4.33.1',name:'peanis',version:'0.0.1'})
+}
+export const cli=(args,status=0)=>run(exe,args,{cwd:peanis,status})
+export function trialService(){
+  assertPeanis()
+  const child=spawn(exe,['serve'],{cwd:peanis,windowsHide:true,stdio:['pipe','pipe','inherit']})
+  const out=createInterface({input:child.stdout,crlfDelay:Infinity})[Symbol.asyncIterator]()
+  const exit=new Promise((res,rej)=>{child.on('error',rej);child.on('close',res)})
+  return {
+    async check(req){
+      child.stdin.write(line(req))
+      const reply=await out.next()
+      assert.ok(!reply.done,'Peanis closed the check stream')
+      return JSON.parse(reply.value)
+    },
+    async close(){
+      child.stdin.end()
+      assert.equal(await exit,0,'Peanis serve failed')
+    }
+  }
+}
+export async function trialSession(work){
+  const session=trialService()
+  try{return await work(session.check)}finally{await session.close()}
+}

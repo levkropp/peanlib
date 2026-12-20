@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Peanlib offline checks</title>
+<pre id="result">Running</pre><iframe id="view" title="Test document" width="1280" height="920"></iframe>
+<script>
+const result=document.getElementById('result'),frame=document.getElementById('view')
+let count=0,w,d
+const wait=(ms=45)=>new Promise(ok=>setTimeout(ok,ms))
+async function until(f,label){
+  for(let n=0;n<100;n++){if(f())return;await wait(30)}
+  throw Error('Timeout · '+label)
+}
+function check(v,label){if(!v)throw Error(label);count++}
+const q=s=>d.querySelector(s),all=s=>Array.from(d.querySelectorAll(s))
+async function openDoc(src){
+  const ready=new Promise(ok=>frame.onload=ok)
+  frame.src='../docs/'+src
+  await ready
+  w=frame.contentWindow;d=w.document
+  await wait()
+}
+async function width(n){
+  frame.width=n
+  await wait(85)
+  const limit=d.documentElement.clientWidth
+  const wide=all('body *').find(e=>e.getBoundingClientRect().right>limit+1&&e.offsetWidth>limit)
+  check(d.documentElement.scrollWidth<=limit+1,'Width '+n+' → '+d.documentElement.scrollWidth+' '+wide?.className)
+}
+async function type(selector,value,event='input'){
+  const el=q(selector)
+  el.value=value
+  el.dispatchEvent(new w.Event(event,{bubbles:true}))
+  await wait(180)
+}
+async function click(s){check(q(s),'Missing '+s);q(s).click();await wait()}
+async function suite(){
+  await openDoc('index.html')
+  await until(()=>q('#declarations button'),'initial source')
+  const s=w.Peanlib_header.summary
+  check(s.files===8311&&s.theorems===202058,'global scan')
+  check(s.total===s.theorems+s.unresolved,'all potential statements')
+  check(q('#floor').textContent===s.floorPercent,'global coverage')
+  check(q('#meter').max===s.recognized&&q('#meter').value===s.verified,'arithmetic meter')
+  check(q('#resultCount').textContent.includes('8,311'),'all modules')
+  check(q('#detail h3').textContent==='Dist.lean'&&all('#declarations .tag.verified').length===21,'all distance proofs')
+  check(q('#map').height>100,'map dimensions')
+  for(const n of [1280,920,780,580,390,320])await width(n)
+  await click('#method summary')
+  check(q('#method').textContent.includes('undecidable'),'denominator explanation')
+  await width(320)
+  await click('#method summary')
+  await click('#declarations [data-name="Nat.dist_comm"]')
+  check(q('#detail code').textContent==='Nat.dist_comm','theorem opened')
+  check(q('#detail a[href$="nat_dist_comm.lean"]'),'standalone link')
+  check(JSON.parse(q('#detail pre code').textContent)[0]==='pa','pinned PA task')
+  await width(320)
+  await width(1280)
+  await click('#detail .crumbs a')
+  q('#map').dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}))
+  await until(()=>q('#detail h3')?.textContent!=='Dist.lean','keyboard file change')
+  await click('#reset')
+  await type('#state','verified','change')
+  check(parseInt(q('#resultCount').textContent)===s.started,'verified filter')
+  await click('#rows')
+  check(all('#results button').length>0,'result list')
+  await click('#reset')
+  await type('#area','Data','change')
+  check(q('#resultCount').textContent.includes('of 8,311'),'directory filter')
+  await type('#query','Nat.dist.triangle_inequality')
+  await until(()=>q('#detail h3')?.textContent==='Nat.dist.triangle_inequality','exact search')
+  check(!q('#listView').hidden&&q('#detail .statement'),'statement')
+  await click('#reset')
+  await type('#query','RiemannHypothesis')
+  await until(()=>!q('#listView').hidden&&q('#results button'),'global declaration search')
+  check(q('#results').textContent.toLowerCase().includes('riemann'),'global match')
+  check(q('#floor').textContent===s.floorPercent,'search does not change coverage')
+  await type('#query','zzzznotanactualmathlibfile011090')
+  await until(()=>!q('#empty').hidden,'zero results')
+  await click('#rows')
+  check(!q('#empty').hidden,'empty list')
+  await click('#reset')
+  check(!q('#mapView').hidden,'reset to map')
+  await openDoc('index.html?ref#file=Data%2FNat%2FDist&name=Nat.dist_comm')
+  await until(()=>q('#detail h3')?.textContent==='Nat.dist_comm','permalink')
+  await click('#detail details summary')
+  await width(320)
+  await openDoc('library.html#nat_dist_triangle_inequality')
+  await until(()=>q('#terms'),'library entry')
+  check(q('#entry h2').textContent==='nat_dist_triangle_inequality','library selection')
+  check(q('#entry .warning')&&q('#entry .feedback'),'explicit premise')
+  for(const n of [320,375,650,845,992,1280])await width(n)
+  await type('#terms','[["v",0]]')
+  await click('#specialize button')
+  check(q('#instance').textContent.includes('Open formula'),'open specialization')
+  await type('#terms','[256]')
+  await click('#specialize button')
+  check(q('#instance .error'),'invalid literal')
+  await type('#terms','[2,3]')
+  await click('#specialize button')
+  check(q('#instance').textContent.includes('Closed formula'),'closed specialization')
+  await type('#query','distance_total')
+  check(q('#entry h2').textContent==='distance_total','exact lemma')
+  await click('#reset')
+  await type('#kind','definition','change')
+  await type('#query','distance')
+  await type('#terms','[2,5,3]')
+  await click('#specialize button')
+  const pin=JSON.parse(q('#instance pre code').textContent)
+  check(pin[0]==='pa'&&pin[2]==='?'&&pin[1][0]==='imp','predicate creation')
+  await type('#query','missingfake')
+  check(q('#list .empty'),'no matching lemma')
+  await click('#reset')
+  await type('#kind','port','change')
+  check(parseInt(q('#count').textContent)===s.verified,'port filter')
+  if(!location.search.includes('short')){
+    for(const doc of ['guide','mcp']){
+      await openDoc(doc+'.html')
+      for(const n of [320,375,760,960,1280])await width(n)
+      check(q('nav [aria-current]')&&q('main h1'),doc+' nav')
+      check(all('main a[href^="#"]').every(a=>d.getElementById(a.hash.slice(1))),doc+' anchors')
+    }
+  }
+  result.textContent='PASS '+count+' browser checks'
+}
+suite().catch(e=>result.textContent='FAIL '+count+' · '+e.message+' '+e.stack)
+</script></html>

@@ -1,0 +1,104 @@
+import assert from 'node:assert/strict'
+import {mkdtempSync,writeFileSync,unlinkSync,rmdirSync,mkdirSync} from 'node:fs'
+import {join} from 'node:path'
+import {run,here,json,read,sha,line} from '../tools/environment.mjs'
+import {resources,tools,protocols} from '../mcp/contract.mjs'
+import {expectedLog,conclusions} from '../tools/records.mjs'
+
+const messages=[],expected=[]
+const send=(method,params,cb)=>{
+  messages.push(JSON.stringify({jsonrpc:'2.0',id:expected.length,method,params}))
+  expected.push(cb)
+}
+const call=(name,args,cb)=>send('tools/call',{name:'peanlib_'+name,arguments:args},r=>{
+  assert.ok(r.result&&!r.error,JSON.stringify(r.error))
+  const data=JSON.parse(r.result.content[0].text)
+  assert.equal(r.result.isError,data.ok===false)
+  cb(data)
+})
+const err=r=>assert.ok(!r.ok&&!r.kernel)
+for(const protocolVersion of protocols)send('initialize',{protocolVersion},r=>assert.equal(r.result.protocolVersion,protocolVersion))
+messages.push('{"jsonrpc":"2.0","method":"notifications/initialized"}')
+send('ping',{},r=>assert.deepEqual(r.result,{}))
+send('tools/list',{},r=>assert.deepEqual(r.result.tools,tools))
+send('resources/list',{},r=>assert.deepEqual(r.result.resources,resources))
+for(const {uri} of resources)send('resources/read',{uri},r=>assert.ok(r.result.contents[0].text.length))
+send('resources/read',{uri:'file:///tmp/test'},r=>assert.equal(r.error.code,-32002))
+send('tools/call',{name:'peanlib_link',arguments:{task:[],draft:[]}},r=>assert.equal(r.error.code,-32602))
+send('tools/call',{name:'peanlib_verify',arguments:{task:['pa','bot','?'],draft:['pa','bot','?'],path:'../x'}},r=>assert.equal(r.error.code,-32602))
+send('tools/call',{name:'unknown',arguments:{}},r=>assert.equal(r.error.code,-32602))
+send('unknown',{},r=>assert.equal(r.error.code,-32601))
+
+call('coverage',{},r=>{assert.equal(r.exactPAProvableDenominator,null);assert.equal(r.files,8311);assert.ok(r.verified>=21)})
+call('search',{query:'Nat.dist',kind:'verified',limit:4},r=>{assert.equal(r.results.length,4);assert.ok(r.results.every(x=>x.state==='verified'))})
+call('search',{query:'minor',kind:'lemma',limit:1,offset:1},r=>{assert.equal(r.offset,1);assert.equal(r.results.length,1)})
+call('search',{query:'sub',kind:'predicate'},r=>assert.equal(r.results[0].name,'sub'))
+call('lemma',{name:'sub_total'},r=>{assert.equal(r.theory,'pa');assert.ok(r.ordinaryExportPremise);assert.equal(r.zeroAxiomDeclarations.length,6)})
+call('lemma',{name:'../../arbitrary'},err)
+call('specialize',{name:'sub_self',terms:[5]},r=>{assert.ok(r.closed);assert.deepEqual(r.proof,['use','sub_self',5])})
+call('specialize',{name:'sub_self',terms:[['v',0]]},r=>assert.equal(r.closed,false))
+call('specialize',{name:'sub_self',terms:[256]},err)
+call('predicate',{name:'distance',terms:[1,4,3]},r=>assert.deepEqual(r.formula,['imp',['not',['=',['+',1,3],4]],['=',['+',4,3],1]]))
+call('predicate',{name:'sub',terms:[]},err)
+call('mathlib',{name:'Nat.dist.triangle_inequality'},r=>{assert.equal(r.state,'verified');assert.deepEqual(r.task,json('examples/triangle.task.json'))})
+call('mathlib',{name:'RiemannHypothesis'},err)
+const task=['pa',['=',0,0],'?'],draft=['pa',task[1],'rfl']
+const complex={task:json('examples/twice.task.json'),draft:json('examples/twice.draft.json')}
+const mismatched=['pa',['=',1,1],'rfl']
+const aca=['aca0',task[1],'?']
+call('trials',{task,proofs:['?', 'hyp','rfl','hyp']},r=>{
+  assert.ok(r.ok&&!r.kernel)
+  assert.deepEqual(r.results.map(x=>x.ok),[false,false,true,false])
+  assert.deepEqual(r.results[0].issues[0].path,[2])
+})
+call('trials',{task:aca,proofs:['rfl']},err)
+call('trials',{task,proofs:[['library',[['bad',task[1],'?']],'rfl']]},err)
+call('link',complex,r=>{
+  assert.equal(r.kernel,false)
+  assert.equal(r.submission[2][0],'library')
+  assert.ok(r.submission[2][1].some(([k])=>k==='nat_dist_triangle_inequality'))
+  assert.deepEqual(r.submission.slice(0,2),complex.task.slice(0,2))
+})
+call('link',{task,draft:mismatched},err)
+call('link',{task,draft:['aca0',task[1],'rfl']},err)
+call('link',{task,draft:['pa',task[1],['library',[['sub_total',task[1],'rfl']],'rfl']]},err)
+call('link',{task,draft:['pa',task[1],['library',[['unused',task[1],'?']],'rfl']]},err)
+call('verify',{task,draft:mismatched},err)
+call('verify',{task:aca,draft:['aca0',aca[1],'rfl']},err)
+call('verify',{task,draft:task},err)
+call('verify',{task:['pa','bot','?'],draft:['pa','bot','rfl']},err)
+call('verify',complex,r=>{
+  assert.ok(r.ok&&r.kernel&&r.standalone&&r.theory==='pa'&&r.inputTheory==='pa')
+  assert.equal(r.sha256.task,sha(line(complex.task)))
+  assert.deepEqual(r.zeroAxiomDeclarations,conclusions())
+  assert.equal(r.ordinaryExportPremise,'∀ P : Prop, P ∨ ¬P')
+})
+call('emit',{task,draft},r=>{
+  assert.ok(r.ok&&r.kernel&&r.standalone&&r.theory==='pa')
+  assert.equal(r.ordinaryExportPremise,null)
+  assert.equal(sha(r.source),r.sha256.replay)
+  assert.deepEqual(r.submission,draft)
+  mkdirSync(here('.work'),{recursive:true})
+  const tmp=mkdtempSync(here('.work','mcp-')),file=join(tmp,'Replay.lean')
+  try{
+    writeFileSync(file,r.source)
+    assert.equal(run('lean',[file],{env:{...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''}}),expectedLog(conclusions()))
+  }finally{unlinkSync(file);rmdirSync(tmp)}
+})
+const estimate=['pa',['qnear',[1,0,1],[1,0,2],1,5],['both',['witness',0,'simp'],['witness',12,'simp']]]
+call('verify',{task:['pa',estimate[1],'?'],draft:estimate},r=>{
+  assert.ok(r.ok&&r.kernel&&r.standalone,r.error)
+  assert.ok(r.zeroAxiomDeclarations.includes('Replay.errorBound'))
+})
+const bad=['1.0000000000000001','1e0','-0','9007199254740993'].map(x=>
+  '{"jsonrpc":"2.0","id":55,"method":"tools/call","params":{"name":"peanlib_specialize","arguments":{"name":"sub_total","terms":['+x+']}}}')
+const lines=run(process.execPath,['mcp/server.mjs'],{input:[...messages,...bad,'{'].join('\n')+'\n'}).trim().split('\n').map(JSON.parse)
+assert.equal(lines.length,expected.length+bad.length+1)
+for(const [i,check] of expected.entries()){
+  assert.equal(lines[i].id,i)
+  assert.equal(lines[i].jsonrpc,'2.0')
+  check(lines[i])
+}
+for(const r of lines.slice(expected.length,-1))assert.equal(r.error.code,-32602)
+assert.equal(lines.at(-1).error.code,-32700)
+console.log('MCP passed',lines.length,'requests including kernel verification, standalone replay, PA pins and invalid inputs.')

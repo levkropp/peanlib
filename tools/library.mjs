@@ -1,0 +1,146 @@
+// A portable Peanis local library. There is no trusted registration event.
+// Linking copies the minimal dependency closure into the proof field.
+import {readFileSync,existsSync,writeFileSync} from 'node:fs'
+import {resolve} from 'node:path'
+import assert from 'node:assert/strict'
+import {entries} from './proofs.mjs'
+import {pinDraft,parse} from './validate.mjs'
+import {refs} from './calculus.mjs'
+import {definitions} from './definitions.mjs'
+import {inventory,receipt,paths} from './records.mjs'
+import {read,here,line,json,save,cli,trialSession,pin,sha} from './environment.mjs'
+
+export function catalog(){
+  const ids=inventory(),uses=new Map()
+  for(const id of ids){
+    receipt(id)
+    const [,,p]=json(paths(id).proof)
+    const rows=p[0]==='library'?p[1]:[]
+    for(const [k,F,D] of [...rows,[id,entries.get(id).formula,entries.get(id).script]]){
+      const row=entries.get(k)
+      assert.deepEqual([F,D],[row.formula,row.script])
+      if(!uses.has(k))uses.set(k,[])
+      uses.get(k).push(id)
+    }
+  }
+  assert.deepEqual([...entries.keys()].sort(),ids,'Every local lemma needs its own pinned replay')
+  const rows=[],names=[],previous=new Set()
+  for(const [k,row] of entries){
+    assert.ok(uses.get(k)?.includes(k),'Missing standalone task '+k)
+    const depends=[...refs(row.script)]
+    for(const dep of depends)if(entries.has(dep))assert.ok(previous.has(dep),'Forward or unchecked dependency '+dep)
+    previous.add(k)
+    const tuple=[k,row.formula,row.script]
+    rows.push(tuple)
+    const arguments_=[]
+    let formula=row.formula,outer=row.goal
+    while(formula[0]==='all'){
+      const i=arguments_.length
+      if(i<row.xs.length)arguments_.push(row.xs[i].name)
+      else{
+        assert.equal(outer.op,'all',k)
+        arguments_.push(outer.x.name)
+        outer=outer.args[0]
+      }
+      formula=formula[1]
+    }
+    names.push({name:k,parameters:arguments_,depends,checkedIn:uses.get(k),sha256:sha(line(tuple))})
+  }
+  return {rows,index:{theory:'pa',peanis:pin,names}}
+}
+export function refreshLibrary(write=false){
+  const {rows,index}=catalog()
+  for(const [file,items] of [['pa.json',rows],['index.json',index],['formulas.json',{theory:'pa',peanis:pin,definitions}]]){
+    const text=Array.isArray(items)?'[\n'+items.map(x=>JSON.stringify(x)).join(',\n')+'\n]\n':
+      JSON.stringify(items,null,2)+'\n'
+    if(write)save(file,text)
+    assert.ok(existsSync(here(file))&&read(file)===text,'Regenerate '+file+' using node tools/library.mjs build')
+  }
+  return {rows,index}
+}
+
+import {specialize,expand} from './specialize.mjs'
+export {specialize}
+export const formula=(name,terms)=>expand(definitions,name,terms)
+export function link(rows,task,draft){
+  pinDraft(task,draft)
+  const d=draft[2]
+  const custom=d[0]==='library'?d[1]:[],body=d[0]==='library'?d[2]:d
+  if(d[0]==='library')assert.equal(d.length,3)
+  const available=new Map(rows.map(row=>[row[0],row]))
+  const linked=new Map(),pending=new Set()
+  function include(name){
+    if(linked.has(name)||!available.has(name))return
+    assert.ok(!pending.has(name),'Library cycle '+name)
+    pending.add(name)
+    for(const dep of refs(available.get(name)[2]))include(dep)
+    pending.delete(name)
+    linked.set(name,available.get(name))
+  }
+  for(const row of custom){
+    assert.ok(!available.has(row[0]),'Shadowing library name '+row[0])
+    for(const k of refs(row[2]))include(k)
+  }
+  for(const k of refs(body))include(k)
+  const result=structuredClone(task)
+  result[2]=linked.size?['library',[...linked.values(),...custom],body]:d
+  return result
+}
+
+export async function auditLibrary(rows){
+  await trialSession(async check=>{
+    // The checker must inspect even unused declarations.
+    const request=['pa',['=',0,0],['library',rows,'rfl']]
+    const r=await check(request)
+    assert.ok(r.ok&&r.theory==='pa'&&!r.issues.length)
+    for(const [name] of rows)assert.ok(r.imports.includes(name),name)
+    const broken=structuredClone(request)
+    broken[2][1].at(-1)[2]='?'
+    assert.equal((await check(broken)).ok,false)
+  })
+}
+function input(file){return parse(readFileSync(resolve(file),'utf8'))}
+if(process.argv[1]?.replaceAll('\\','/').endsWith('/tools/library.mjs')){
+  const [action='list',arg='',more='[]',output]=process.argv.slice(2)
+  const {rows,index}=refreshLibrary(action==='build')
+  let result
+  switch(action){
+    case 'build':case 'check':
+      await auditLibrary(rows)
+      result={ok:true,checked:rows.length,theory:'pa'}
+      break
+    case 'predicates':
+      result=definitions.map(({name,parameters})=>({name,parameters}))
+      break
+    case 'formula':
+      result=formula(arg,parse(more))
+      break
+    case 'list':
+      result=index.names.filter(x=>x.name.includes(arg)||x.checkedIn.some(k=>k.includes(arg)))
+      break
+    case 'show':
+      result=rows.find(x=>x[0]===arg)
+      assert.ok(result,'Unknown lemma '+arg)
+      break
+    case 'specialize':
+      result=specialize(rows,arg,parse(more))
+      break
+    case 'link':{
+      const submission=link(rows,input(arg),input(more))
+      await trialSession(async check=>{
+        const r=await check(submission)
+        if(!r.ok)throw Error(JSON.stringify(r))
+      })
+      if(!output){result=submission;break}
+      const out=resolve(output)
+      assert.ok(!existsSync(out),'Refusing to overwrite any input or previous result')
+      writeFileSync(out,line(submission),{flag:'wx'})
+      const report=JSON.parse(cli(['check',out,resolve(arg)]))
+      assert.ok(report.ok&&report.theory==='pa')
+      result={ok:true,theory:'pa',file:output,kernel:false}
+      break
+    }
+    default:throw Error('Use predicates | formula NAME TERMS | list [query] | show NAME | specialize NAME TERMS | link TASK DRAFT [OUTPUT] | check | build')
+  }
+  process.stdout.write(line(result))
+}

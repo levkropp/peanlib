@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict'
+import {readdirSync} from 'node:fs'
+import {here,json,read,sha,line,pin} from '../tools/environment.mjs'
+import {paths,receipt,inventory as proofIds} from '../tools/records.mjs'
+import {inventory,classify,floorPercent,pages,status,lookup} from '../tools/progress.mjs'
+import {translation} from '../survey/translate.mjs'
+import {parse,pinTask,pinDraft} from '../tools/validate.mjs'
+import {entry} from '../tools/sequence.mjs'
+import {lower} from '../tools/calculus.mjs'
+import {formula} from '../tools/library.mjs'
+import {checkTargets} from '../survey/targets.mjs'
+
+const original=json('sources/foundation.json')
+assert.equal(original.checker,pin)
+assert.equal(original.tasks.length,34)
+const ids=proofIds()
+for(const {id,task,proof} of original.tasks){
+  assert.equal(sha(read(paths(id).task)),task)
+  assert.equal(sha(read(paths(id).proof)),proof)
+}
+for(const id of original.support)assert.ok(ids.includes(id))
+const data=inventory(),{summary:s,files,all,compared}=data
+assert.equal(s.files,8311)
+assert.equal(s.theorems,202058)
+assert.equal(s.total,s.theorems+s.unresolved)
+assert.equal(s.verified+s.open+s.unclassified,s.total)
+assert.equal(s.verified,compared.size)
+assert.equal(status(data).exactPAProvableDenominator,null)
+assert.ok(s.recognized>=474)
+const dist=files.find(f=>f.path==='Data/Nat/Dist')
+assert.deepEqual([dist.total,dist.verified,dist.others,dist.state],[21,21,1,'matched'])
+assert.ok(s.verified>=21)
+assert.ok(files.some(f=>f.path.startsWith('Analysis/')&&f.state==='unreviewed'))
+assert.equal(classify({verified:1,recognized:2,total:3}),'partial')
+assert.equal(classify({verified:0,recognized:0,total:0}),'other')
+assert.equal(classify({verified:0,recognized:4,total:5}),'ready')
+assert.equal(classify({verified:1,recognized:1,total:2}),'partial')
+assert.equal(floorPercent(2,3),'66.66666')
+assert.equal(floorPercent(1,1),'100.00000')
+assert.throws(()=>floorPercent(1,0))
+assert.equal(lookup(data,'Nat.dist.triangle_inequality').state,'verified')
+assert.equal(lookup(data,'RiemannHypothesis'),null)
+for(const [name,t] of all){
+  pinTask(t.task)
+  assert.equal(t.sha256,sha(line(t.task)))
+  if(compared.has(name)){
+    const match=compared.get(name)
+    assert.equal(receipt(match.id).sha256.task,t.sha256)
+    assert.deepEqual(match.axioms,[])
+    assert.deepEqual(match.premises,[])
+    assert.equal(match.from,'exportedNegative')
+  }
+}
+const drift=new Map(all)
+drift.delete('Nat.dist_comm')
+assert.throws(()=>checkTargets(drift))
+const x=['v',0],y=['v',1],bad=v=>assert.throws(()=>translation(v))
+bad(['all',['=',y,x]])
+bad(['=',['unsupported'],['num','1']])
+bad(['=',['num','01'],['num','0']])
+bad(['in',x,0])
+const large=translation(['=',...Array(2).fill(['num','9007199254740993'])])
+assert.ok(!JSON.stringify(large.task).includes('900719925474099'))
+assert.deepEqual(translation(['all',['all',['=',x,y]]]).task,['pa',['all',['all',['=',x,y]]],'?'])
+assert.equal(translation(['not',['=',['dist',['num','2'],['num','1']],['num','3']]]).task[1][0],'not')
+assert.deepEqual(formula('entry',[1,2,3,4]).formula,lower(entry(1,2,3,4)))
+assert.ok(!formula('sub',[x,0,x]).closed)
+for(const n of ['1.0000000000000001','-0','-3','0.0','0e0','9007199254740992'])assert.throws(()=>parse('['+n+']'))
+const task=['pa',['=',1,1],'?']
+for(const bad of [['aca0',task[1],'rfl'],['pa',['=',2,2],'rfl'],['pa',task[1],{}],['pa',task[1],'rfl','?']])
+  assert.throws(()=>pinDraft(task,bad))
+const {header,library,arithmetic}=pages()
+assert.equal(header.lemmas,ids.length)
+assert.equal(header.lemmas,library.names.length)
+assert.equal(arithmetic.goals.length,all.size)
+assert.equal(header.summary.verified,library.names.filter(x=>x[3]).length)
+assert.equal(header.explicit,ids.filter(id=>receipt(id).ordinaryExportPremise).length)
+assert.deepEqual(readdirSync(here('docs/catalog')).sort(),Object.keys(data.catalog.manifest.chunks).map(k=>k+'.js').sort())
+for(const file of ['docs/index.html','docs/library.html','docs/mcp.html','docs/guide.html']){
+  const src=read(file)
+  for(const [,path] of src.matchAll(/(?:href|src)="([^"]+)"/g)){
+    if(path.startsWith('https:')||path.startsWith('#'))continue
+    const [page,anchor]=path.split('#')
+    const target=read('docs/'+page)
+    if(anchor)assert.ok(target.includes('id="'+anchor+'"'),path)
+  }
+}
+console.log('Checked',ids.length,'independent PA records,',all.size,'global arithmetic targets, provenance, bounds and offline assets.')

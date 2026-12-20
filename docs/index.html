@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Peanlib · Mathlib in Peano arithmetic</title>
+<meta name="description" content="Explore PA certificates, standalone Lean proofs and the full pinned Mathlib source inventory.">
+<link rel="icon" href="peanis.svg"><link rel="stylesheet" href="site.css">
+<script defer src="header.js"></script><script defer src="arithmetic.js"></script>
+<script defer src="site.js"></script><script defer src="map.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip navigation</a>
+<header><div class="shell nav">
+  <a class="brand" href="./index.html"><img src="peanis.svg" width="36" height="36" alt="">Peanlib</a>
+  <nav aria-label="Main"><a aria-current="page" href="index.html">Coverage</a><a href="library.html">Library</a><a href="guide.html">Guide</a><a href="mcp.html">MCP</a></nav>
+  <a class="repo" href="https://github.com/levkropp/peanlib">GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main" class="shell">
+  <section class="intro">
+    <div><div class="eyebrow"><span class="signal"></span> PA proof library</div>
+    <h1>Mathlib in Peano arithmetic</h1>
+    <p>Trace each port to its PA certificate and standalone Lean proof.</p></div>
+    <a class="button primary" href="library.html">Browse <span id="lemmaCount"></span> lemmas <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="score" aria-label="Global progress across all of Mathlib">
+    <div class="floor">
+      <div class="overline">Global coverage · lower bound</div>
+      <div class="big"><span aria-label="at least">≥</span><strong id="floor">—</strong><span>%</span></div>
+      <p id="basis"></p>
+    </div>
+    <div class="counts">
+      <div class="numbers">
+        <div><span><i class="mark matched"></i>Verified ports</span><strong id="verified">—</strong></div>
+        <div><span><i class="mark ready"></i>Open arithmetic</span><strong id="open">—</strong></div>
+        <div><span><i class="mark unreviewed"></i>To classify</span><strong id="unknown">—</strong></div>
+      </div>
+      <div class="metertext"><span>Recognized arithmetic across Mathlib</span><b id="knownCount"></b></div>
+      <progress id="meter" aria-label="Progress among automatically recognized statements" value="0" max="1"></progress>
+    </div>
+  </section>
+  <details class="method" id="method"><summary>How is the percentage calculated?</summary>
+    <div class="prose">
+      <p id="methodCount"></p>
+      <p>PA provability is undecidable in general. Abstract objects may admit several arithmetic encodings. We cannot give an exact total for “everything in Mathlib that PA can prove.” Counting every possible theorem slot gives a conservative minimum for the share ported within this named inventory. Percentages round down.</p>
+      <p>The second meter uses the arithmetic grammar across <strong>all</strong> files. It can shrink when the grammar grows. A well-formed translation earns no proof credit. An unclassified theorem may be portable. We do not count declarations outside the source index, including compiler helpers, Lean core and external packages.</p>
+      <p>A verified port needs an unchanged PA task, successful Peanis verification, a standalone replay, a Lean equivalence for the exported proposition and a proof accepted at the exact original Mathlib type. A file marked “All matched” has a match for every indexed theorem and no unresolved names. Definitions and infrastructure are tracked separately.</p>
+      <div id="scopeLinks" class="links"></div>
+    </div>
+  </details>
+
+  <section class="explore" aria-labelledby="exploreTitle">
+    <div class="sectionTitle"><h2 id="exploreTitle">Source explorer</h2><a class="pin" id="pin"></a></div>
+    <div class="controls">
+      <label class="search"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M12 12l5.5 5.5"/></svg>
+        <input id="query" type="search" aria-label="Search all Mathlib file paths and declarations" autocomplete="off" placeholder="Find a file or theorem, e.g. Nat.dist"><kbd>/</kbd>
+      </label>
+      <select id="area" aria-label="Mathlib directory"><option value="">All directories</option></select>
+      <select id="state" aria-label="File status">
+        <option value="">All statuses</option><option value="verified">Has verified ports</option><option value="arithmetic">Has arithmetic targets</option>
+        <option value="ready">Open arithmetic only</option><option value="unreviewed">To classify</option>
+        <option value="matched">All matched</option><option value="partial">Partial</option><option value="other">No theorem slots</option>
+      </select>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <div class="workspace">
+      <div class="panel visual">
+        <div class="paneltop">
+          <h3 id="resultCount" aria-live="polite"></h3>
+          <div class="switch" role="group" aria-label="View">
+            <button id="tiles" aria-pressed="true">Map</button><button id="rows" aria-pressed="false">List</button>
+          </div>
+        </div>
+        <div id="mapView">
+          <div class="drawing" id="drawing">
+            <canvas id="map" tabindex="0" role="group" aria-label="Source files in alphabetical order. Use arrow keys to choose a file or switch to list view."></canvas>
+            <div id="tooltip" class="tooltip" hidden></div>
+          </div>
+          <div class="legend">
+            <span><i class="mark matched"></i>All matched</span><span><i class="mark partial"></i>Partial</span>
+            <span><i class="mark ready"></i>Open arithmetic</span><span><i class="mark unreviewed"></i>To classify</span>
+            <span><i class="mark other"></i>No theorem slots</span>
+          </div>
+          <p class="hint">Each square is one file. Select a square or use the arrow keys to inspect its declarations.</p>
+        </div>
+        <div id="listView" hidden><div id="results" class="stack"></div><div id="pager" class="pager"></div></div>
+        <div class="empty" id="empty" hidden>No files match. Try a broader search or reset the filters.</div>
+      </div>
+      <aside class="panel inspector" id="detail" aria-label="Selected source" aria-live="polite"></aside>
+    </div>
+  </section>
+  <section class="closing"><div><h2>Use a proof in your own task</h2><p>Specialize a lemma, link its dependencies, then run the checker against your original formula.</p></div><a class="button" href="guide.html">Read the guide <span aria-hidden="true">→</span></a></section>
+</main>
+<footer><div class="shell"><span>Peanlib &nbsp;·&nbsp; Peanis v0.0.1 &nbsp;·&nbsp; Lean 4.33.1</span><span>First-order PA &nbsp;/&nbsp; External Lean verification</span></div></footer>
+<noscript>Enable JavaScript for the source map. The README and proof files also work offline without JavaScript.</noscript>
+</body></html>

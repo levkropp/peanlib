@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict'
+import {tools,resources} from '../mcp/contract.mjs'
+import {json,read,line} from './environment.mjs'
+import {refreshLibrary,specialize,formula} from './library.mjs'
+import {inventory,status,lookup} from './progress.mjs'
+import {paths,receipt} from './records.mjs'
+import {pinDraft} from './validate.mjs'
+import {prover} from './prover.mjs'
+
+export function validate(name,args){
+  const tool=tools.find(t=>t.name===name)
+  assert.ok(tool,'Unknown Peanlib tool')
+  assert.ok(args&&typeof args==='object'&&!Array.isArray(args),'Expected an object of named arguments')
+  const {required,properties}=tool.inputSchema
+  for(const k of required)assert.ok(Object.hasOwn(args,k),'Missing '+k)
+  for(const [k,x] of Object.entries(args)){
+    assert.ok(Object.hasOwn(properties,k),'Unexpected argument '+k)
+    const p=properties[k]
+    if(p.type==='array')assert.ok(Array.isArray(x)&&x.length>=(p.minItems??0)&&x.length<=(p.maxItems??Infinity),'Invalid '+k)
+    if(p.type==='string')assert.ok(typeof x==='string'&&x.length>=(p.minLength??0),'Invalid '+k)
+    if(p.type==='integer')assert.ok(Number.isSafeInteger(x)&&x>=p.minimum&&x<=(p.maximum??Infinity),'Invalid '+k)
+    if(p.enum)assert.ok(p.enum.includes(x),'Unknown value for '+k)
+  }
+}
+
+const norm=s=>s.toLowerCase().replace(/[._/\s-]+/g,' ').trim()
+export function client(){
+  let cache,data,service,searchIndex
+  const library=()=>cache??=refreshLibrary()
+  const progress=()=>data??=inventory()
+  const engine=()=>service??=prover(library().rows)
+  function search({query='',kind='all',offset=0,limit=20}){
+    if(!searchIndex){
+      const lemmas=library().index.names.map(({name,parameters,depends})=>({name,kind:'lemma',parameters,depends}))
+      const predicates=json('formulas.json').definitions.map(({name,parameters})=>({name,kind:'predicate',parameters}))
+      const survey=progress()
+      const targets=[...survey.all.values()].map(({name,path,line})=>{
+        const id=survey.compared.get(name)?.id
+        return {name,kind:'mathlib',state:id?'verified':'open',path,line,id}
+      })
+      searchIndex=[...lemmas,...predicates,...targets].map(r=>({r,key:norm(r.name),
+        text:norm([r.name,r.path,r.id,...r.parameters??[],...r.depends??[]].join(' '))}))
+    }
+    const q=norm(query)
+    const hits=searchIndex.filter(({r,text})=>(kind==='all'||kind===r.kind||kind===r.state)&&text.includes(q))
+    const rank=x=>x.key===q?0:x.key.startsWith(q)?1:x.key.includes(q)?2:3
+    hits.sort((a,b)=>rank(a)-rank(b)||a.key.localeCompare(b.key,'en'))
+    return {ok:true,theory:'pa',total:hits.length,offset,limit,
+      results:hits.slice(offset,offset+limit).map(({r})=>r)}
+  }
+  async function call(name,args={}){
+    validate(name,args)
+    const {task,draft}=args
+    switch(name){
+      case 'peanlib_coverage':return {ok:true,...status(progress())}
+      case 'peanlib_search':return search(args)
+      case 'peanlib_lemma':{
+        const row=library().index.names.find(x=>x.name===args.name)
+        assert.ok(row,'Unknown PA lemma')
+        const files=paths(row.name),r=receipt(row.name)
+        return {ok:true,theory:'pa',...row,task:json(files.task),files,
+          ordinaryExportPremise:r.ordinaryExportPremise,zeroAxiomDeclarations:r.zeroAxiomDeclarations,
+          replaySHA256:r.sha256.replay}
+      }
+      case 'peanlib_specialize':return {ok:true,kernel:false,...specialize(library().rows,args.name,args.terms)}
+      case 'peanlib_predicate':return {ok:true,kernel:false,...formula(args.name,args.terms)}
+      case 'peanlib_mathlib':{
+        const result=lookup(progress(),args.name)
+        assert.ok(result,'No arithmetic translation for this name at the pinned revision')
+        return {ok:true,theory:'pa',...result}
+      }
+      case 'peanlib_trials':return engine().trials(task,args.proofs)
+      case 'peanlib_link':{
+        pinDraft(task,draft)
+        const r=await engine().attempt(task,draft[2])
+        return r.ok?{ok:true,kernel:false,theory:'pa',submission:r.candidate,imports:r.trial.imports}:r
+      }
+      case 'peanlib_verify':
+      case 'peanlib_emit':{
+        const output=await engine().verify(task,draft)
+        if(!output.ok)return output
+        if(name==='peanlib_emit')return {...output.summary,source:output.src,submission:JSON.parse(output.proofText)}
+        return output.summary
+      }
+    }
+    throw Error('Unknown Peanlib tool')
+  }
+  function resource(uri){
+    const info=resources.find(r=>r.uri===uri)
+    assert.ok(info,'Unknown resource')
+    const text=uri==='peanlib://guide'?read('AGENTS.md'):
+      uri==='peanlib://index'?line(library().index):
+      uri==='peanlib://predicates'?read('formulas.json'):
+      uri==='peanlib://example'?line({task:json('examples/twice.task.json'),draft:json('examples/twice.draft.json')}):
+      line(status(progress()))
+    return {uri,mimeType:info.mimeType,text}
+  }
+  return {call,resource,verify:(task,draft)=>engine().verify(task,draft),
+    close:async()=>{if(service)await service.close()}}
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>MCP reference · Peanlib</title>
+<meta name="description" content="Use the local Peanlib MCP server to discover PA lemmas, link proofs and recheck standalone Lean exports.">
+<link rel="icon" href="peanis.svg"><link rel="stylesheet" href="site.css">
+<script defer src="header.js"></script>
+<script defer src="site.js"></script><script defer src="contract.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip navigation</a>
+<header><div class="shell nav">
+  <a class="brand" href="./index.html"><img src="peanis.svg" width="36" height="36" alt="">Peanlib</a>
+  <nav aria-label="Main"><a href="index.html">Coverage</a><a href="library.html">Library</a><a href="guide.html">Guide</a><a aria-current="page" href="mcp.html">MCP</a></nav>
+  <a class="repo" href="https://github.com/levkropp/peanlib">GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main" class="shell">
+<section class="intro"><div><div class="eyebrow"><span class="signal"></span>Agent interface</div><h1>MCP reference</h1>
+<p>One local stdio session for discovery, proof trials and pinned kernel verification.</p></div><a class="button primary" href="guide.html">Read the guide <span aria-hidden="true">→</span></a></section>
+<div class="reading">
+  <div class="toc" role="navigation" aria-label="MCP sections"><a href="#setup">Connect</a><a href="#trials">Try a proof</a><a href="#tools">Tool reference</a><a href="#resources">Resources</a><a href="#errors">Rejections</a></div>
+  <article class="article">
+    <section id="setup" class="paper"><h2>Connect over stdio</h2>
+      <p>Use Node.js 22 or later and the <a href="guide.html#setup">pinned Peanis build</a>. Set the absolute paths in your client. The server does not need a network connection. Only PA requests are accepted.</p>
+      <div class="sample"><pre><code>{
+  "mcpServers": {
+    "peanlib": {
+      "command": "node",
+      "args": [
+        "/absolute/path/peanlib/mcp/server.mjs"
+      ],
+      "env": {
+        "PEANIS_ROOT": "/absolute/path/peanis"
+      }
+    }
+  }
+}</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>Start the server with <code>node mcp/server.mjs</code>. Exchange one JSON-RPC message per UTF-8 line. Use the standard initialize handshake, then <code>tools/list</code> or <code>resources/list</code>. Inspect the exact schemas locally with <code>node peanlib.mjs tools</code>.</p>
+    </section>
+    <section id="trials" class="paper"><h2>Try a proof</h2>
+      <p>Keep one original task. Send candidates for the proof field. Each is checked in isolation. Here the first candidate has a hole and the second proves reflexivity.</p>
+      <div class="sample"><pre><code>{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "peanlib_trials",
+    "arguments": {
+      "task": [
+        "pa",
+        [
+          "=",
+          0,
+          0
+        ],
+        "?"
+      ],
+      "proofs": [
+        "?",
+        "rfl"
+      ]
+    }
+  }
+}</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>For verification, pass the same task and a complete draft. The verifier links dependencies, checks the pinned request, emits Lean and runs the standalone replay. Use <code>peanlib_emit</code> when you also need the source itself.</p>
+      <div class="sample"><pre><code>{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "peanlib_verify",
+    "arguments": {
+      "task": [
+        "pa",
+        [
+          "=",
+          0,
+          0
+        ],
+        "?"
+      ],
+      "draft": [
+        "pa",
+        [
+          "=",
+          0,
+          0
+        ],
+        "rfl"
+      ]
+    }
+  }
+}</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>Parse <code>result.content[0].text</code> as JSON. Check <code>ok</code>, <code>kernel</code> and <code>standalone</code>. Both <code>inputTheory</code> and <code>theory</code> must be <code>pa</code>. Inspect <code>ordinaryExportPremise</code> even if every declaration has zero axioms.</p>
+    </section>
+    <section id="tools" class="paper"><h2>Tool reference</h2><div id="toolList"></div></section>
+    <section id="resources" class="paper"><h2>Resources</h2>
+      <p>Read a fixed resource via <code>resources/read</code>. No RPC accepts an executable, output directory or user-selected path.</p><div id="resourceList"></div>
+    </section>
+    <section id="errors" class="paper"><h2>Handle rejections</h2>
+      <p>Malformed JSON, methods or parameters can return JSON-RPC errors. Tool errors set <code>isError</code>. A failed verification may include <code>trial.issues</code> with zero-based paths into the linked request. When dependencies are present, the root proof is a library wrapper.</p>
+      <p>Use nonnegative decimal integers. A trial batch sets <code>ok</code> when at least one candidate passes. Each candidate has its own result. A trial or a link always has <code>kernel: false</code>. A timeout or failed search gives no information about provability.</p>
+    </section>
+  </article>
+</div>
+</main>
+<footer><div class="shell"><span>Peanlib &nbsp;·&nbsp; Peanis v0.0.1 &nbsp;·&nbsp; Lean 4.33.1</span><span>First-order PA &nbsp;/&nbsp; External Lean verification</span></div></footer>
+<noscript>Enable JavaScript for the source map. The README and proof files also work offline without JavaScript.</noscript>
+</body></html>

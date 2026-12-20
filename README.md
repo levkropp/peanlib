@@ -1,0 +1,112 @@
+# Peanlib
+
+**Reusable proofs in first-order Peano arithmetic, with standalone Lean verification.**
+
+Peanlib is a PA-only library for [Peanis v0.0.1](https://github.com/levkropp/peanis/tree/eeb77c79c5cb80abfa709301af9cc02f0c346081). Find a lemma, specialize it, link the proof dependencies and check the result against an immutable task. The PA checker has no Mathlib dependency. The optional Mathlib comparison consumes the checked results in a separate direction.
+
+[Coverage map](docs/index.html) · [Library explorer](docs/library.html) · [Guide](docs/guide.html) · [MCP reference](docs/mcp.html) · [Proof agent instructions](AGENTS.md)
+
+## Check one proof now
+
+Install Lean 4.33.1 and run this from the repository root. No Lake build, Peanis checkout, network access or additional package is needed for the standalone file.
+
+```sh
+lean replays/nat_dist_triangle_inequality.lean
+```
+
+The replay contains the target and certificate, the released Peanis checker, the relevant Lean metatheory and an additional [PA audit](tools/PA.lean.inc). A successful run reports six declarations with zero axiom dependencies.
+
+| Lean declaration | What it establishes |
+| --- | --- |
+| `Replay.verified` | The Peanis checker accepts this exact certificate and target under `.pa`. |
+| `Replay.paProof` | The target is closed, first-order and derivable from no hypotheses in the PA calculus. |
+| `Replay.paSound` | The target holds in the checker’s negative interpretation in every environment. |
+| `Replay.paConsistent` | In Lean, falsehood has no derivation in this calculus. |
+| `Replay.exportedNegative` | An unconditional Lean proof of the negative translation. |
+| `Replay.exported` | The ordinary statement, sometimes with a visible argument `∀ P : Prop, P ∨ ¬P`. |
+
+Lean proves consistency **externally**. The claim is relative to the Lean kernel and the specified calculus. PA does not certify its own consistency here. An axiom-free proof of an implication may still take an explicit premise. Read `ordinaryExportPremise` in the JSON evidence. No proof uses `Classical.choice`, an admitted result or a native decision oracle.
+
+Peanis also accepts ACA₀ derivations. Peanlib rejects ACA₀ tasks and submissions. If a first-order result starts in ACA₀, use the released conservation operation separately, then supply a verified PA certificate with its own PA pin.
+
+## Explore the library
+
+<!-- progress:start -->
+171 standalone PA lemmas · 43 predicate templates · 21 checked Mathlib ports.
+<!-- progress:end -->
+
+The library includes order and arithmetic, truncated subtraction, distance, finite maps and permutations, coded arrays, sums, products and matrix indexing. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.
+
+- [`pa.json`](pa.json) contains portable local library rows. Every dependency is checked, including unused rows.
+- [`index.json`](index.json) gives parameters, direct dependencies, receipt locations and proof hashes. [`formulas.json`](formulas.json) lists predicates.
+- [Tasks](tasks), [proofs](proofs), [evidence](evidence) and [standalone replays](replays) share each lemma’s ID.
+- Open [`docs/index.html`](docs/index.html) directly in a browser. The source map and specialization tool work offline. Mathlib source links point to the pinned Git revision.
+
+Use Node.js 22 or later. There are no npm dependencies. Discovery and standalone Lean checks work without a local Peanis build.
+
+```sh
+node peanlib.mjs status
+node peanlib.mjs search distance
+node peanlib.mjs show nat_dist_comm
+node peanlib.mjs formula distance '[2,5,3]'
+node peanlib.mjs specialize nat_dist_triangle_inequality '[3,5,8]'
+node peanlib.mjs mathlib Nat.dist.triangle_inequality
+node tools/verify.mjs --standalone --jobs 2
+```
+
+## Compose a new proof
+
+Use a clean, built Peanis checkout at the pinned revision. The default location is a sibling directory named `peanis`. Set `PEANIS_ROOT` to an absolute path to use another location. If you already have a checkout, verify its commit and build there. For a fresh sibling checkout use the following commands.
+
+```sh
+git clone https://github.com/levkropp/peanis.git ../peanis
+cd ../peanis
+git switch --detach eeb77c79c5cb80abfa709301af9cc02f0c346081
+lake build
+lake env lean Audit.lean
+cd ../peanlib
+```
+
+[The example](examples/twice.draft.json) uses the triangle inequality and monotonicity of addition to bound twice the distance. The original [task](examples/twice.task.json) has `"?"` in the proof field. Only that field may change.
+
+```sh
+node peanlib.mjs verify examples/twice.task.json examples/twice.draft.json first-result
+lean first-result/Replay.lean
+```
+
+The verifier creates a **new** directory with `task.json`, `proof.json`, `evidence.json` and `Replay.lean`. Omit the output directory to get a JSON report only. `node peanlib.mjs emit TASK DRAFT` returns verified Lean source on stdout. `link TASK DRAFT [FILE]` checks the linked draft and reports `kernel:false`. Use `verify` or `emit` for kernel verification. The CLI exits 0 on success, 1 for a rejected candidate and 2 on input or execution errors.
+
+Start the local MCP server with `node mcp/server.mjs`. The [MCP reference](docs/mcp.html) covers the tools, resources and JSON-RPC examples. The same operations are available through `node peanlib.mjs call TOOL JSON_OR_DASH`. A dash reads JSON from stdin. The server exposes no file-path or shell arguments.
+
+## Whole-Mathlib coverage
+
+The [inventory](sources/mathlib.json) covers all 8,311 tracked source files under `Mathlib/` at [0df444a3](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib). We intersect source positions in the compiler’s `.ilean` files with declaration kinds and elaborated theorem signatures. The [scanner](survey/Scan.lean) never uses theorem bodies. The catalog retains file paths, Git blobs, direct imports, declaration names and source lines.
+
+There is no general decision procedure for PA provability, and abstract statements do not come with unique encodings. The exact PA-portable denominator is unknown. Our conservative floor counts every source-indexed theorem and unresolved name as a possible target. It is confined to this named inventory. The arithmetic meter uses all signatures recognized by the current grammar across the whole tree. It can decrease when the grammar improves. Neither meter measures proof effort or the proportion of a particular research project completed.
+
+[Proposed targets](sources/targets.json) are closed PA formulas accepted with a single proof hole. For each nonprimitive operation the [translator](survey/translate.mjs) introduces a graph result local to the atom. Some graph definitions remain proposals. The grammar omits many arithmetic encodings. Unrecognized declarations are unclassified.
+
+Only [checked comparisons](sources/comparisons.json) count as ports. For example, all 21 theorem signatures in [Data/Nat/Dist.lean](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Dist.lean) are matched. PA separately checks [totality](replays/distance_total.lean), [uniqueness](replays/distance_unique.lean) and [the formula using both truncated differences](replays/distance_def.lean). Stock Lean proves a two-way correspondence to the familiar statement, then derives it from `exportedNegative`. In another compilation the kernel checks that theorem at the original Mathlib type. The resulting declaration has zero axioms and no extra premises. The metric covers named theorems. Definitions, tooling, dependency files and polymorphic generalizations receive no automatic credit.
+
+## Reproduce the checks
+
+```sh
+node tools/test.mjs --quick
+node tools/test.mjs
+node survey/compare.mjs --pure
+```
+
+The quick suite checks the whole portable library, task pins, source and display data, linked kernel replay, MCP and adversarial requests. The full suite also checks the pinned Peanis audit, regenerates all submissions in memory, calls the checker and kernel for every theorem and repeats the standalone replays and pure Lean comparisons. Set `PEANLIB_JOBS` between 1 and 16 to bound simultaneous checks. The default is 2. Use `tests/browser.html` from a local HTTP server to test the static application.
+
+For the optional signature inventory and exact-type check, use a clean, built checkout of the pinned Mathlib with all `.ilean` files. Set `MATHLIB_ROOT` to its absolute path. If this is a Lake dependency, set `MATHLIB_WORKSPACE` to its parent project. Alternatively pass `--lean-path` to each of the commands below when `LEAN_PATH` already resolves the pinned modules.
+
+```sh
+node survey/run.mjs
+node survey/compare.mjs
+```
+
+The stock Lean and Mathlib modules generated by the comparison are available in `.work/comparison/`. Inspect or regenerate them without compilation with `node survey/compare.mjs --generate`. Only a full successful comparison can refresh the record with `--write`. See [AGENTS.md](AGENTS.md) for the contribution workflow. The static site is ready to serve from `docs/` on the owner’s chosen branch.
+
+## Provenance
+
+The [foundation lock](sources/foundation.json) records the original proof and task hashes imported from the earlier local Peanis library branch. The necessary files are included here. That historical branch is unnecessary for verification. The checker and logo come from Peanis. The generated catalog is derived from the Mathlib community’s source index and compiled signatures, organized and annotated here for Peanlib. See the [upstream Mathlib license](sources/MATHLIB-LICENSE).

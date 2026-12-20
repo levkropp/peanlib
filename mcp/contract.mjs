@@ -1,0 +1,33 @@
+// Contract for the local JSON-RPC and CLI clients. The underlying
+// Peanis requests are still ordinary arrays, pinned in PA.
+const string={type:'string'},array={type:'array'},name={type:'string',minLength:1}
+const request={type:'array',minItems:3,maxItems:3}
+const define=(suffix,description,properties={},required=Object.keys(properties))=>({
+  name:'peanlib_'+suffix,description,
+  inputSchema:{type:'object',properties,required,additionalProperties:false},
+  annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}
+})
+export const tools=[
+  define('coverage','Read global coverage, the source pin, grammar scope and unknown denominator.'),
+  define('search','Find PA lemmas, predicate templates or arithmetically recognized Mathlib targets. Results are paginated.',
+    {query:string,kind:{type:'string',enum:['all','lemma','predicate','mathlib','open','verified']},
+      offset:{type:'integer',minimum:0},limit:{type:'integer',minimum:1,maximum:100}},[]),
+  define('lemma','Inspect a pinned lemma, parameters, direct dependencies, verified evidence and any ordinary Lean premise.',{name}),
+  define('specialize','Specialize a lemma at an initial segment of its number terms. Returns the resulting formula, closure flag and use step.',{name,terms:array}),
+  define('predicate','Expand a predicate template at all its arguments. This supplies a formula only.',{name,terms:array}),
+  define('mathlib','Read a recognized Mathlib declaration, the proposed immutable PA target, source line and proof status.',{name}),
+  define('link','Insert the minimal checked library dependencies into a draft and test the result against its task. Returns a portable submission. Kernel verification is separate.',{task:request,draft:request}),
+  define('trials','Check multiple proof fields for the same PA task in an isolated sequence. Use the returned issues to repair a candidate. No kernel credit.',{task:request,proofs:{type:'array',minItems:1,items:{}}}),
+  define('verify','Link and verify a draft against the immutable task. Recheck the standalone Lean proof and report hashes, premises and axiom audits.',{task:request,draft:request}),
+  define('emit','Verify a pinned draft and return its complete standalone Lean source and linked submission.',{task:request,draft:request})
+]
+export const resources=[
+  {uri:'peanlib://guide',name:'Proof agent guide',mimeType:'text/markdown'},
+  {uri:'peanlib://index',name:'PA lemma index',mimeType:'application/json'},
+  {uri:'peanlib://predicates',name:'Predicate templates',mimeType:'application/json'},
+  {uri:'peanlib://example',name:'Composed triangle bound',mimeType:'application/json'},
+  {uri:'peanlib://coverage',name:'Global Mathlib progress',mimeType:'application/json'}
+]
+export const instructions='PA only. Preserve [theory,goal,"?"] separately and edit only index 2 of a copy. Search, inspect, specialize, then use trials. Only verify and emit check new submissions in Lean. Inspect ok, kernel, standalone, theory and ordinaryExportPremise. Recognized Mathlib targets are proposals until a checked comparison is recorded.'
+export const protocols=['2026-07-28','2025-11-25','2025-06-18','2025-03-26']
+export const serverInfo={name:'peanlib',version:'0.1.0-dev'}
