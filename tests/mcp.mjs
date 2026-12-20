@@ -55,6 +55,15 @@ call('mathlib',{name:'Nat.odd_iff'},r=>{
   assert.deepEqual(r.exact.premises,[])
   assert.equal(sha(line(r.task)),r.sha256)
 })
+call('mathlib',{name:'Nat.totient_prime'},r=>{
+  assert.equal(r.state,'verified')
+  assert.deepEqual(r.mathlibTypeAxioms,['Classical.choice','Quot.sound','propext'])
+  assert.equal(r.exact.name,'Peanlib.AsMathlib.nat_totient_prime')
+  assert.match(r.exact.view,/phiNat/)
+  assert.match(r.exact.view,/Peanlib.MathlibView.prime/)
+  assert.deepEqual(r.exact.axioms,[])
+  assert.deepEqual(r.exact.premises,[])
+})
 call('search',{query:'Nat.odd_iff',kind:'counterpart'},r=>assert.equal(r.total,0))
 call('search',{query:'Nat.odd_iff',kind:'verified'},r=>{
   assert.equal(r.results[0].id,'nat_odd_iff')

@@ -4,6 +4,7 @@ import {lower,vars} from './calculus.mjs'
 import {product} from './product.mjs'
 import {distance,difference,rowProduct,absoluteVandermonde} from './vandermonde.mjs'
 import {graphs,predicates} from './graphs.mjs'
+import {coprimeCount} from './count-graph.mjs'
 import {entry,divides,cells} from './sequence.mjs'
 import {select,pair} from './matrix.mjs'
 import {mapsInto,injective,surjective,preservesBlock} from './finite.mjs'
@@ -57,6 +58,7 @@ export const arithmeticPatterns=[
   ['sqrt','number result',graphs.sqrt],
   ['fib','number result',graphs.fib],
   ['choose','number size result',graphs.choose],
+  ['coprime_count','modulus length result',coprimeCount],
   ['totient','number result',graphs.totient],
   ['log','base number result',graphs.log],
   ['clog','base number result',graphs.clog],

@@ -125,12 +125,15 @@ node survey/compare.mjs --only Nat.sqrt_pos --only nat_sqrt_lt</code></pre><butt
     </section>
     <section class="paper" id="counterparts"><h2>Use Mathlib notation without adding axioms</h2>
       <p>Mathlib’s <code>Odd</code> uses a semiring instance whose proofs depend on <code>propext</code>. This axiom converts <code>P ↔ Q</code> to <code>P = Q</code>. Peanlib uses both implications directly. The <a href="library.html#nat_odd_iff">parity criterion</a> uses <code>∃ k, n = 2*k + 1</code>. For <code>Nat.Prime</code>, Peanlib uses the original definition of irreducibility with the same natural operations and axiom-free proofs of their laws.</p>
-      <div class="sample"><pre><code>node peanlib.mjs module View --mathlib Nat.odd_iff Nat.prime_two Nat.dist_comm</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>For <code>Nat.totient n</code>, a PA table starts at zero and increments once for each <code>i &lt; n</code> coprime to <code>n</code>. Lean relates the table to the length of a filtered list. This avoids the dependencies of the original finite set notation, including <code>Classical.choice</code> and <code>Quot.sound</code>. Check <a href="library.html#nat_totient_gcd_mul_totient_mul">the GCD identity</a> or try <code>node peanlib.mjs formula coprime_count '[12,12,4]'</code> to inspect the formula.</p>
+      <div class="sample"><pre><code>node peanlib.mjs module View --mathlib Nat.odd_iff Nat.prime_two Nat.dist_comm Nat.totient_two</code></pre><button type="button" class="copy">Copy</button></div>
       <p>This builds a standalone PA module, then builds and imports <code>AsMathlib</code> using the pinned dependencies above. Add <code>--lean-path</code> to inherit an existing Mathlib search path. To use the results, put the output directory on your project’s Lean search path.</p>
       <div class="sample"><pre><code>import AsMathlib
 
 example : Nat.Prime 2 := Peanlib.AsMathlib.nat_prime_two
-#print axioms Peanlib.AsMathlib.nat_prime_two</code></pre><button type="button" class="copy">Copy</button></div>
+example : Nat.totient 2 = 1 := Peanlib.AsMathlib.nat_totient_two
+#print axioms Peanlib.AsMathlib.nat_prime_two
+#print axioms Peanlib.AsMathlib.nat_totient_two</code></pre><button type="button" class="copy">Copy</button></div>
       <p>The saved theorem’s type is definitionally equal to the original. Lean checks both conversion and assignment at the original type. The saved theorem reports zero axioms. A new declaration explicitly written with Mathlib’s instance can have additional dependencies in its own type.</p>
       <p>Run <code>node survey/type-dependencies.mjs</code> to check the source types. Run <code>node tests/mathlib.mjs</code> to check the exports and rejection tests. Proof erasure in compiled programs does not decide either audit.</p>
       <p>“Awaiting match” means the pinned arithmetic translation has a checked PA proof and its own Lean replay. Until the kernel also verifies the exact comparison, the entry receives no source credit.</p>

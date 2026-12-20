@@ -14,7 +14,7 @@ const inherit=args.includes('--lean-path')
 const base=environment(checkout(),inherit)
 mkdirSync(here('.work'),{recursive:true})
 const tmp=mkdtempSync(here('.work','conversion-'))
-const dir=join(tmp,'View'),names=['Nat.odd_iff','Nat.prime_two','Nat.dist_comm']
+const dir=join(tmp,'View'),names=['Nat.odd_iff','Nat.prime_two','Nat.dist_comm','Nat.totient_two']
 const cli=(args,status=0)=>run(process.execPath,['peanlib.mjs',...args],{status})
 const input=name=>readFileSync(join(dir,name),'utf8')
 const env={...base,LEAN_PATH:[dir,base.LEAN_PATH].join(delimiter)}
@@ -28,8 +28,9 @@ assert.deepEqual(r.mathlib.axioms,[])
 assert.equal(r.mathlib.importChecked,true)
 assert.equal(r.mathlib.kernel,true)
 assert.deepEqual(r.mathlib.exports.map(x=>x.name),names)
-assert.deepEqual(r.mathlib.exports.map(x=>x.normalized),[true,true,false])
-assert.deepEqual(r.mathlib.exports.map(x=>x.mathlibTypeAxioms),[['propext'],['propext'],[]])
+assert.deepEqual(r.mathlib.exports.map(x=>x.normalized),[true,true,false,true])
+assert.deepEqual(r.mathlib.exports.map(x=>x.mathlibTypeAxioms),[
+  ['propext'],['propext'],[],['Classical.choice','Quot.sound','propext']])
 for(const item of r.mathlib.exports){
   assert.deepEqual(item.axioms,[])
   assert.deepEqual(item.premises,[])
@@ -50,6 +51,8 @@ function reject(name,src,from,to,why){
 }
 reject('DifferentSource',source,'(``Nat.prime_two,','(``Nat.odd_iff,',/kernel rejected type conversion/)
 reject('RawType',source,'(Peanlib.MathlibView.prime 2) :=','(Nat.Prime 2) :=',/unexpected axioms in .*nat_prime_two.*propext/)
+reject('Borrowed',source,'  Peanlib.Checked.nat_totient_two.original','  Nat.totient_two',/exact alias refers to original proof/)
+reject('Bypass',source,'  Peanlib.Checked.nat_totient_two.original','  rfl',/missing PA-derived proof/)
 reject('HideDependency',check,'#["propext"]','#[]',/unexpected original type dependencies/)
 cli(['module',join(tmp,'NoSource'),...flags,'matrix_selector'],2)
 cli(['module',join(tmp,'NoPin'),'--lean-path','nat_odd_iff'],2)

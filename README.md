@@ -32,14 +32,14 @@ Peanis also accepts ACA₀ derivations. Peanlib rejects ACA₀ tasks and submiss
 ## Explore the library
 
 <!-- progress:start -->
-**929 standalone PA lemmas** · 43 predicate templates · **533 exact Mathlib matches** (527 distinct pinned formulas).
+**989 standalone PA lemmas** · 44 predicate templates · **558 exact Mathlib matches** (552 distinct pinned formulas).
 
-Across the entire pinned tree, 533 / 202064 possible theorem slots gives a conservative floor of **0.26377%**. The scanner recognizes 562 arithmetic targets. 201502 potential targets remain unclassified.
+Across the entire pinned tree, 558 / 202064 possible theorem slots gives a conservative floor of **0.27615%**. The scanner recognizes 562 arithmetic targets. 201502 potential targets remain unclassified.
 
-The kernel matched **106** of these ports through axiom-free, definitionally equal types. 0 PA translations await exact comparison. 29 recognized targets await a PA proof. Only exact matches count toward the percentage.
+The kernel matched **131** of these ports through axiom-free, definitionally equal types. 0 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
 <!-- progress:end -->
 
-The library includes order and arithmetic, truncated subtraction, distance, divisibility, quotient and remainder, modular congruence, parity, GCD, LCM, coprimality, natural powers, factorials, Fibonacci numbers, binomial coefficients, integer square roots, floor and ceiling logarithms, finite maps and permutations, coded arrays, sums, products and matrix indexing. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.
+The library includes order and arithmetic, truncated subtraction, distance, divisibility, quotient and remainder, modular congruence, parity, GCD, LCM, coprimality, Euler’s totient, natural powers, factorials, Fibonacci numbers, binomial coefficients, integer square roots, floor and ceiling logarithms, finite maps and permutations, coded arrays, sums, products and matrix indexing. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.
 
 The [Bézout proof](replays/bezout.lean) uses two natural coefficients on each side of the identity. Its [bounded congruence solution](replays/solve_linear_congruence.lean) supports the [two-generator Frobenius bound](replays/nat_frobenius.lean). The [digit lemma](replays/remainder_of_quotient.lean) relates remainders to quotients and handles division by zero explicitly.
 
@@ -84,6 +84,17 @@ lean first-result/Replay.lean
 The verifier creates a **new** directory with `task.json`, `proof.json`, `evidence.json` and `Replay.lean`. Omit the output directory to get a JSON report only. `node peanlib.mjs emit TASK DRAFT` returns verified Lean source on stdout. `link TASK DRAFT [FILE]` checks the linked draft and reports `kernel:false`. Use `verify` or `emit` for kernel verification. The CLI exits 0 on success, 1 for a rejected candidate and 2 on input or execution errors.
 
 Start the local MCP server with `node mcp/server.mjs`. The [MCP reference](docs/mcp.html) covers the tools, resources and JSON-RPC examples. The same operations are available through `node peanlib.mjs call TOOL JSON_OR_DASH`. A dash reads JSON from stdin. The server exposes no file-path or shell arguments.
+
+## Count coprime residues
+
+`coprime_count n k z` means that exactly `z` indices below `k` are coprime to `n`. The formula `totient n z` fixes `k = n`. For example, 1, 5, 7 and 11 are the four residues counted for 12. Display either expanded formula with the CLI.
+
+```sh
+node peanlib.mjs formula coprime_count '[12,12,4]'
+node peanlib.mjs formula totient '[12,4]'
+```
+
+PA proves that [the table exists](replays/coprime_count_total.lean) and [the result is unique](replays/coprime_count_unique.lean). [Periodic counts](replays/coprime_count_block.lean) give the prime-factor steps used in [multiplicativity](replays/nat_totient_mul.lean), [the general GCD formula](replays/nat_totient_gcd_mul_totient_mul.lean) and [evenness above two](replays/nat_totient_even.lean). The [counting helper](tools/counting.mjs) accepts a fixed arithmetic predicate and generates PA certificates for its recurrence. Every generated instance is checked separately.
 
 ## Solve a linear task
 
@@ -196,10 +207,12 @@ The [translation ledger](sources/counterparts.json) holds proved PA translations
 
 Run `node peanlib.mjs mathlib Nat.odd_iff`. The [type audit](sources/type-dependencies.json) traces the constants in the original Lean signature. The semiring instance in `Odd` depends on `propext`, which turns an equivalence of propositions into an equality. Peanlib uses `∃ k, n = 2*k + 1` and works with equivalences directly. For `Nat.Prime`, an [axiom-free instance](survey/PrimeView.lean.inc) uses the same operations and independently proved laws. Lean checks definitional equality against the **unmodified elaborated type** and checks assignment of the actual theorem at that type. If either check fails, no exact credit is possible.
 
+For `Nat.totient`, the original type reaches `propext`, `Quot.sound` and `Classical.choice` through finite set operations. Peanlib [counts coprime indices](survey/Totient.lean.inc) by filtering a list. Lean checks that the result is definitionally equal to Mathlib’s totient at a variable input. No equation is assumed. The alias must use the PA-derived theorem. The audit rejects a direct reference to the original proof.
+
 With the pinned Mathlib environment described below, build both modules in a fresh directory.
 
 ```sh
-node peanlib.mjs module View --mathlib Nat.odd_iff Nat.prime_two Nat.dist_comm
+node peanlib.mjs module View --mathlib Nat.odd_iff Nat.prime_two Nat.dist_comm Nat.totient_two
 ```
 
 `Peanlib.lean` stays independent. `AsMathlib.lean` imports it and supplies exact aliases such as `Peanlib.AsMathlib.nat_prime_two`. A fresh process imports `AsMathlib.olean`, rechecks the types and verifies zero axiom dependencies. See [MathlibView.lean](examples/MathlibView.lean). Add `--lean-path` to use an existing Mathlib search path. The MCP equivalent is `peanlib_module` with `mathlib` set to `lake` or `lean-path`.

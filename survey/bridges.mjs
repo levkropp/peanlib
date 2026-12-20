@@ -6,6 +6,7 @@ import {read,sha} from '../tools/environment.mjs'
 import {receipt,paths} from '../tools/records.mjs'
 
 const graphFns={
+  totient:['phiNat','nTotientIff','totient_total'],
   choose:['chooseNat','nChooseIff','factorial_total'],
   fib:['fibNat','nFibIff','fib_total'],
   pred:['Nat.pred','npredIff'],
@@ -121,7 +122,7 @@ run_cmd do
 end ${resultNs(id)}
 `
   const needs=[...new Set(target.requires.map(k=>graphFns[k]?.[2]).filter(Boolean).concat(extra))]
-  return {id,needs,ast:target.ast,normalized:target.requires.some(p=>['prime','odd'].includes(p)),name:target.name,module:'Mathlib.'+target.path.replaceAll('/','.'),prelude,cert,code,statement,task:r.sha256.task,replay:r.sha256.replay}
+  return {id,needs,ast:target.ast,normalized:target.requires.some(p=>['prime','odd','totient'].includes(p)),name:target.name,module:'Mathlib.'+target.path.replaceAll('/','.'),prelude,cert,code,statement,task:r.sha256.task,replay:r.sha256.replay}
 }
 
 // Every non-primitive recursion needs its own proved totality. Include
@@ -141,7 +142,7 @@ export function comparisonLemmas(){
     .replace('end Peanlib.Compare',read('survey/Numbers.lean.inc')+'\n'+read('survey/Recurrence.lean.inc')+'\n'+
       read('survey/Roots.lean.inc')+'\n'+read('survey/Logarithms.lean.inc')+'\n'+
       read('survey/Fibonacci.lean.inc')+'\n'+read('survey/Choose.lean.inc')+'\n'+
-      read('survey/Bounded.lean.inc')+'\n'+read('survey/Elementary.lean.inc')+'\nend Peanlib.Compare')
+      read('survey/Bounded.lean.inc')+'\n'+read('survey/Elementary.lean.inc')+'\n'+read('survey/Totient.lean.inc')+'\nend Peanlib.Compare')
 }
 
 export function pureModule(rows){
@@ -230,6 +231,9 @@ ${pairs.join(',\n')}]
     let next ← getEnv
     let some (.thmInfo q) := next.find? aliasName | throwError "missing exact theorem: {aliasName}"
     unless q.levelParams.isEmpty do throwError "unexpected parameters: {aliasName}"
+    let refs := q.value.getUsedConstants
+    if refs.contains source then throwError "exact alias refers to original proof: {source}"
+    unless refs.contains proof do throwError "missing PA-derived proof: {proof}"
     for n in [proof, aliasName] do
       let deps ← collectAxioms n
       unless deps.isEmpty do throwError "unexpected axioms in {n} = {deps}"
