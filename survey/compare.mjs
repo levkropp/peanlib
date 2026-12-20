@@ -6,17 +6,19 @@ import {leanPin} from '../tools/records.mjs'
 import {revision} from './catalog.mjs'
 import {checkout,environment} from './workspace.mjs'
 import {targets,mappings,checkTargets} from './targets.mjs'
-import {bridge,pureModule,mathlibModule} from './bridges.mjs'
+import {bridge,pureModule,mathlibModule,auxiliaryProofs} from './bridges.mjs'
 
 export function prepare(all=targets()){
   checkTargets(all)
   const rows=[...mappings(all)].map(([name,id])=>bridge(all.get(name),id))
-  const pure=pureModule(rows),exact=mathlibModule(rows,'PeanlibPure')
+  const support=auxiliaryProofs(rows)
+  const pure=pureModule([...support,...rows]),exact=mathlibModule(rows,'PeanlibPure')
   const evidence={lean:'4.33.1',peanis:pin,mathlib:revision,source:sha(pure),comparison:sha(exact),
-    declarations:rows.map(({id,name,task,replay,statement,code})=>({
-      name,id,task,replay,statement,bridge:sha(code),from:'exportedNegative',
+    support:support.map(({id,task,replay})=>({id,task,replay})),
+    declarations:rows.map(({id,name,task,replay,statement,code,needs})=>({
+      name,id,task,replay,statement,...(needs.length?{needs}:{}),bridge:sha(code),from:'exportedNegative',
       premises:[],axioms:[]}))}
-  return {rows,pure,exact,evidence}
+  return {rows,pure,exact,evidence,support}
 }
 
 export function checkComparisons(all){
@@ -29,7 +31,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   assert.ok(flags.every(f=>['--pure','--write','--lean-path','--generate'].includes(f)))
   const pureOnly=flags.includes('--pure'),write=flags.includes('--write'),generate=flags.includes('--generate')
   assert.ok(!write||(!pureOnly&&!generate),'A full successful signature check is required to record comparisons')
-  const {pure,exact,evidence,rows}=prepare()
+  const {pure,exact,evidence,rows,support}=prepare()
   const stage='.work/comparison/',name=stage+'PeanlibPure',test=stage+'AsMathlib.lean'
   save(name+'.lean',pure)
   save(test,exact)
@@ -38,11 +40,12 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   }else{
     leanPin()
     const log=run('lean',['--root='+stage,'-o',name+'.olean',name+'.lean'],
-      {env:{...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''}})
+      {env:{...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''},timeout:7200000})
     save(stage+'pure.log',log)
     assert.doesNotMatch(log,/depends on axioms:|uses .*sorry|error:/)
-    assert.equal(log.match(/does not depend on any axioms/g)?.length,6*rows.length)
+    assert.equal(log.match(/does not depend on any axioms/g)?.length,6*(rows.length+support.length))
     console.log('Stock Lean checked',rows.length,'arithmetic equivalences and their PA proofs with zero axioms.')
+    if(support.length)console.log('Replayed supporting PA theorems',support.map(x=>x.id).join(', '))
     if(!pureOnly){
       const env=environment(checkout(),flags.includes('--lean-path'))
       env.LEAN_PATH=here(stage)+delimiter+env.LEAN_PATH

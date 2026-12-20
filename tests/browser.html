@@ -82,7 +82,15 @@ async function suite(){
   await until(()=>q('#detail h3')?.textContent==='Nat.dist_comm','permalink')
   await click('#detail details summary')
   await width(320)
-  await openDoc('library.html#nat_dist_triangle_inequality')
+  await openDoc('index.html?aux#file=Data%2FNat%2FFactorial%2FBasic&name=Nat.factorial_zero')
+  await until(()=>q('#detail h3')?.textContent==='Nat.factorial_zero','recursive proof permalink')
+  check(q('#detail a[href="library.html#factorial_total"]'),'support proof linked')
+  const opened=new Promise(ok=>frame.onload=ok)
+  await click('#detail a[href="library.html#factorial_total"]')
+  await opened
+  w=frame.contentWindow;d=w.document
+  await until(()=>q('#entry h2')?.textContent==='factorial_total','support proof entry')
+  await openDoc('library.html?example#nat_dist_triangle_inequality')
   await until(()=>q('#terms'),'library entry')
   check(q('#entry h2').textContent==='nat_dist_triangle_inequality','library selection')
   check(q('#entry .warning')&&q('#entry .feedback'),'explicit premise')

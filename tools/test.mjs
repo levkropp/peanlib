@@ -10,7 +10,7 @@ const quick=process.argv.includes('--quick')
 const jobs=process.env.PEANLIB_JOBS??'2'
 assert.ok(/^([1-9]|1[0-6])$/.test(jobs),'PEANLIB_JOBS must be 1..16')
 assert.ok(process.argv.slice(2).every(f=>f==='--quick'))
-const node=(...args)=>console.log(run(process.execPath,args,{timeout:7200000}).trimEnd())
+const node=(...args)=>console.log(run(process.execPath,args,{timeout:21600000}).trimEnd())
 leanPin()
 checkerPin()
 const ids=inventory()

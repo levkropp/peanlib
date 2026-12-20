@@ -41,6 +41,10 @@ call('specialize',{name:'sub_self',terms:[256]},err)
 call('predicate',{name:'distance',terms:[1,4,3]},r=>assert.deepEqual(r.formula,['imp',['not',['=',['+',1,3],4]],['=',['+',4,3],1]]))
 call('predicate',{name:'sub',terms:[]},err)
 call('mathlib',{name:'Nat.dist.triangle_inequality'},r=>{assert.equal(r.state,'verified');assert.deepEqual(r.task,json('examples/triangle.task.json'))})
+call('mathlib',{name:'Nat.factorial_zero'},r=>{
+  assert.equal(r.state,'verified')
+  assert.deepEqual(r.needs,['factorial_total'])
+})
 call('mathlib',{name:'RiemannHypothesis'},err)
 const task=['pa',['=',0,0],'?'],draft=['pa',task[1],'rfl']
 const complex={task:json('examples/twice.task.json'),draft:json('examples/twice.draft.json')}
@@ -97,6 +101,20 @@ call('module',{names:['Nat.dist_comm','matrix_selector'],task,draft},r=>{
   assert.equal(r.components[1].ordinaryExportPremise,'∀ P : Prop, P ∨ ¬P')
   assert.equal(r.components[2].task,sha(line(task)))
   assert.equal(r.components[2].namespace,'Peanlib.Checked.submission')
+})
+call('module',{names:['Nat.factorial_zero','Nat.factorial_one']},r=>{
+  assert.ok(r.ok&&r.kernel&&r.standalone&&r.importChecked,r.error)
+  assert.deepEqual(r.axioms,[])
+  assert.equal(r.components.length,3)
+  for(const c of r.components.slice(0,2)){
+    assert.deepEqual(c.needs,['factorial_total'])
+    assert.deepEqual(c.originalPremises,[])
+  }
+  const support=r.components[2]
+  assert.equal(support.id,'factorial_total')
+  assert.equal(support.auxiliary,true)
+  assert.equal(support.replay,sha(read('replays/factorial_total.lean')))
+  assert.equal(support.mathlibName,undefined)
 })
 call('module',{names:['Nat.dist_comm','nat_dist_comm']},err)
 call('module',{names:['../peanis']},err)

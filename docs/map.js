@@ -5,7 +5,7 @@
   const all=files.map(([path,key,verified,recognized,total,unknown,others,state])=>({
     path,key,verified,recognized,total,unknown,others,state,search:norm(path+'.lean')}))
   const byPath=new Map(all.map(x=>[x.path,x]))
-  const goals=new Map(Peanlib_arithmetic.goals.map(([n,p,l,f,req,hash,id,statement])=>[n,{n,p,l,f,req,hash,id,statement}]))
+  const goals=new Map(Peanlib_arithmetic.goals.map(([n,p,l,f,req,hash,id,statement,needs])=>[n,{n,p,l,f,req,hash,id,statement,needs}]))
   const statusOf=([name,,kind,ast])=>kind==='?'?'unknown':kind==='d'?'definition':ast?
     (goals.get(name)?.id?'verified':'open'):'unreviewed'
   const set=(id,v)=>{$(id).textContent=v}
@@ -96,6 +96,8 @@
     if(state==='verified'){
       html+='<div class="statement">'+esc(target.statement)+'</div><p class="small">PA certificate · standalone Lean proof · exact Mathlib type. This comparison uses the unconditional negative export and has zero axiom dependencies.</p>'+
         buttons(target.id)+'<div class="links">'+link('library.html#'+target.id,'Use '+target.id+' →')+file('sources/comparisons.json','Comparison')+'</div>'
+      if(target.needs.length)html+='<p class="small">Additional PA proofs used by the Lean correspondence</p><div class="links">'+
+        target.needs.map(k=>link('library.html#'+k,k+' ↗')).join('')+'</div>'
     }else{
       const explanation={open:'This statement has an arithmetic translation. The translation is a proposed goal. It has no verified port here.',
         unreviewed:'The current arithmetic grammar does not recognize this theorem. Its PA status is unknown.',

@@ -2,8 +2,20 @@
   "lean": "4.33.1",
   "peanis": "eeb77c79c5cb80abfa709301af9cc02f0c346081",
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-  "source": "a8920d3b98e63201e7035ffed9e5f55e5809fe3b620aea065891f8d4d80f89de",
-  "comparison": "7aea2b8f753dd1a6a2ed97b20af810fb311eef40f2c8053ef50d69f739930994",
+  "source": "b2489b18b6027eae542d92340f2c132e7f89621f6bb910f82d65676f25b0748e",
+  "comparison": "0d8e6ad23be3b7b23ba7f6061bbdd7d49c6ef297b2a3f2288ef1d90b5f99db54",
+  "support": [
+    {
+      "id": "factorial_total",
+      "task": "dca00d167580e6b47f633c58ae40794a93c6c2a50b0491c314b7ffd171b407e6",
+      "replay": "a56cb711ef17c4e7f1aae51c4038b71a5eceabf78634dee971a5fdd83a7462ae"
+    },
+    {
+      "id": "power_total",
+      "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+      "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+    }
+  ],
   "declarations": [
     {
       "name": "Nat.dist_comm",
@@ -2058,6 +2070,459 @@
       "replay": "9311d7e7f36fed3c24f454bf3162031c13bfa94b26f5a5c0619fc64e9846ee81",
       "statement": "(∀ a0 : Nat, (∀ a1 : Nat, (∀ a2 : Nat, ((a1 ∣ a2) → ((a0 ∣ a2) → ((Nat.lcm (a2 / a1) (a2 / a0)) = (a2 / (Nat.gcd a1 a0))))))))",
       "bridge": "3d75b962b4a6d9844bb783b0aefba6790868272608d9bfc3bc0536a46e5cf4d9",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.factorial_zero",
+      "id": "nat_factorial_zero",
+      "task": "6982b56dd3be6318434be437dd7df62bb8629842b214b7360e19aa38e03ca3c5",
+      "replay": "8525d96f9dcd66f09c0455d183c3c565418a8e6d503620658750674cf84b5f2c",
+      "statement": "((facNat 0) = 1)",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "87234cba52c4e541170f8cead54b2c5244f465f238e5ff9a0a9a6b20e7c21e76",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.factorial_succ",
+      "id": "nat_factorial_succ",
+      "task": "90ce25a118f3ac2629e9f97597d747276e62ce46a204c9e089ffb1d4076a5cad",
+      "replay": "afb93d6da3fdb1d9dba5c4246b2bf4579e46b88cff1984ec102f0276003d238a",
+      "statement": "(∀ a0 : Nat, ((facNat (a0 + 1)) = ((a0 + 1) * (facNat a0))))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "63abcdc9b561253415709fe5bacba85be223662ffaf9f7777c1014cd33bcd4ad",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.factorial_one",
+      "id": "nat_factorial_one",
+      "task": "29bda60992b4f3b417058b8263cd69f77282a0e4746b68a1895cced158744306",
+      "replay": "930b65173d61f3280a9dc161e4719da33d23abb1094058a32c21bf1403878efd",
+      "statement": "((facNat 1) = 1)",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "aa3b85b619b69cad1286ee99a514fd29397096ff2f05412bdc86cbf13bb354bb",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.factorial_two",
+      "id": "nat_factorial_two",
+      "task": "9cb0352f04a5e00b3b016d5c1d38ad2aa488841a50f957dba29464ec2171e7e3",
+      "replay": "e2b054663e65b3fe700533392aad5bf375781ff6a5a7aa6d1e492dcfee7ee141",
+      "statement": "((facNat 2) = 2)",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "dc6e381d1bce49efa3fa69d060b6bca92f4e441459070a6f5360320e04c2d469",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.mul_factorial_pred",
+      "id": "nat_mul_factorial_pred",
+      "task": "aac6d7ba78d0cdcabbeb329998f86c3cbcd7f5c964786034814d443bc8b71646",
+      "replay": "bb3788cfcbc73035f4e1c5cdad9c938b5c26bfe0a46be20ccab66643d3a0a7f5",
+      "statement": "(∀ a0 : Nat, ((¬ (a0 = 0)) → ((a0 * (facNat (a0 - 1))) = (facNat a0))))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "81deadf059d0fbc46830c4f6106fe4599dc94cee07a90e34edbf558bbd8ec00a",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.factorial_pos",
+      "id": "nat_factorial_pos",
+      "task": "a2a4467f1c9ffb09202d53dfd8b26a71f98e45013fc1b1244f36066b0e41fafc",
+      "replay": "58c8fa4d1ba95b4b21923f42301f5724805c38c8541ede618c20b8480d5fd7fa",
+      "statement": "(∀ a0 : Nat, (0 < (facNat a0)))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "369e5c0da9f13eb72f7603e1c17660968ef45228f39c0cecc01be9e5fd18cad3",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.factorial_ne_zero",
+      "id": "nat_factorial_ne_zero",
+      "task": "cf29c4cd4ba3576f0458ee5528c4f243fbed4a58ac9516c6329ef17b46381de5",
+      "replay": "0e1af8b414a8b208ad9e96288c756745319744354138be584325e2e7b7f0dbb8",
+      "statement": "(∀ a0 : Nat, (¬ ((facNat a0) = 0)))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "c3970658149b4280f93b9fcc23c90ae9bad5b4848d9112e322d7013f23b85c49",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.one_le_pow'",
+      "id": "nat_one_le_pow_prime",
+      "task": "04cd90ac164b6a9fdf45f581ae603387ce9d435809441e84a151c32ceebf36a6",
+      "replay": "f51c168d704e325cdc155280109fc5914004c9ce3ea9d69bd91cf413e5ecd64c",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, (1 ≤ ((a1 + 1) ^ a0))))",
+      "needs": [
+        "power_total"
+      ],
+      "bridge": "992c39f1f0c037238812b965b04b700581ad2037a8edb8f483b98c9c0c61a4c5",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.factorial_dvd_factorial",
+      "id": "nat_factorial_dvd_factorial",
+      "task": "4c565ec3de31bb4578ed3adca37a10acd94dcf698bff47d92df9c263281f45be",
+      "replay": "190478637809f9a3ffc5a3c7bfb88390a4346eb140136e68bc0cde4fb0316196",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((a0 ≤ a1) → ((facNat a0) ∣ (facNat a1)))))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "ec1948905f7cbe91138adce67ac305c8cc9d075c174037b15a99e13980769f62",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.dvd_factorial",
+      "id": "nat_dvd_factorial",
+      "task": "e475583720bfe10001af6692566381d447d0290a05d8e5819d77670c5c67cce0",
+      "replay": "6af5a83220805f26e9bcf5e22067b3d9707f61b0d06073e2121e07ccb8564039",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((0 < a0) → ((a0 ≤ a1) → (a0 ∣ (facNat a1))))))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "5749b222b90194e63ea07d2c4ec6cd1f243625fa22551ac3c7a2c9a6a2dbf932",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.factorial_le",
+      "id": "nat_factorial_le",
+      "task": "11102420cc91b1b011074fe3b56325601adc51351b04fa4e73909a29f02ad8e6",
+      "replay": "f2c8f710ae4bf7c92b175b3a5928b6de2bd50cd6e531129ccef876dd654f6088",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((a0 ≤ a1) → ((facNat a0) ≤ (facNat a1)))))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "6d6d5dcee7a0233b257240ab8179bc0ea760b8565288529b2c22eb934bce9522",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.factorial_lt",
+      "id": "nat_factorial_lt",
+      "task": "a18380f565ed12f7eb6be68ab1ae3e7005335cb17c71158d0efb5f25ad5e7ae2",
+      "replay": "ce3d79ec5b3a62b55af191d0c689d40bdc7ad0ac74e636734145a8c634746e7f",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((0 < a1) → (((facNat a1) < (facNat a0)) ↔ (a1 < a0)))))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "b3a268d74b35202c96118c1471dbe1434cc76927d343d46b7b2da8b90f06592f",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.factorial_lt_of_lt",
+      "id": "nat_factorial_lt_of_lt",
+      "task": "fa51d7ed0870e67e5ec1726cf29281c12439a1e07b786547912004368b764cd4",
+      "replay": "644021688a8549685914cfcf0d8274d2af52f5df508e5a4768bce79312060af5",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((0 < a1) → ((a1 < a0) → ((facNat a1) < (facNat a0))))))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "849de6a5045b3bc0bdb1174ec953398c3aa56818309eb33ae7a44c227b2424df",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.one_lt_factorial",
+      "id": "nat_one_lt_factorial",
+      "task": "274abc3a38348d15a47ff9a7af8f2a4b9a91f1673f722255f0352307eb5aa19a",
+      "replay": "a41c5da14e17c20ed094310893dec38428b9c1840616d6ff2eb7b5a0a1d34be3",
+      "statement": "(∀ a0 : Nat, ((1 < (facNat a0)) ↔ (1 < a0)))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "b04c26c2f7127087d64b904ecb0a6cf0237cba52469a71737b0e81e5f88741a9",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.factorial_eq_one",
+      "id": "nat_factorial_eq_one",
+      "task": "951a6520609cd2ae714437efa1d843c56102dabc69444f93d6810cd390702bc1",
+      "replay": "2c6774346ec1a374134d8980420f0149e8b574861c961e822bb7b0f6eb934833",
+      "statement": "(∀ a0 : Nat, (((facNat a0) = 1) ↔ (a0 ≤ 1)))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "9296e0b3b59c1870b91270016a3f69c2b2c99d1d8e09d597a6a5160337e33912",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.self_le_factorial",
+      "id": "nat_self_le_factorial",
+      "task": "7211e1deadf871f87d56ac39c84cd8b433bc473e2c61a0092409023df3eb63a5",
+      "replay": "a46a46914a4db7cd1ea0ddc8e80a7e13f9d2a005fee64c3a2f25c98a59c905ff",
+      "statement": "(∀ a0 : Nat, (a0 ≤ (facNat a0)))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "ed411a8e8433d354647ad88fce93d8d29e700e8880335e4521538cbe8848dc1e",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.factorial_inj",
+      "id": "nat_factorial_inj",
+      "task": "e37900bba3eb6683bc41d0d991a2e3f37efb8d748fc10069079b3da85486fecb",
+      "replay": "96966a7bfd1f2ad14d2bb6ab90bb159988b8938b095abf8503c1b520d4dcce80",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((1 < a1) → (((facNat a1) = (facNat a0)) ↔ (a1 = a0)))))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "e107ea69965f529362d1fbdd1e2b1cfccb61cd38a2c9dffd6bfc90086e073e16",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.factorial_inj'",
+      "id": "nat_factorial_inj_prime",
+      "task": "a0f55517bef9647b7876195a9ce12efa5a7f6dcaac17f27979f581868650fc8d",
+      "replay": "98d584b599270bef848749a34c29cbfed3ab99c736cbe33a7f04bbcee8ede666",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, (((1 < a1) ∨ (1 < a0)) → (((facNat a1) = (facNat a0)) ↔ (a1 = a0)))))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "0ac2656cd169cb85abf0b58f67f570f1a210a76d656aa24d0ad00ac430f0009d",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.lt_factorial_self",
+      "id": "nat_lt_factorial_self",
+      "task": "3340f26206550c790203dda10abf435b7dd8c89053b0fca99f93496a3cfd69ee",
+      "replay": "e07875e9b29cd7c882bb320440418c67b7ddef0cf064c49991c21cb8caef3ef7",
+      "statement": "(∀ a0 : Nat, ((3 ≤ a0) → (a0 < (facNat a0))))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "e061d1b6a7e95604d18464e3010f7651b32532909e48da18aa3cb01c0cc24431",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.add_factorial_succ_lt_factorial_add_succ",
+      "id": "nat_add_factorial_succ_lt_factorial_add_succ",
+      "task": "161a80a056ea5165c5547838f9244d6e796224eb768afbb275ff37442417795c",
+      "replay": "a829ff962bab1e9882ac60c643c7ee29c3dd223572a06eb618fc2f3d80192c23",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((2 ≤ a0) → ((a0 + (facNat (a1 + 1))) < (facNat ((a0 + a1) + 1))))))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "f768f448459a4bbeff66657d9c3f137a45092de0c72843b1b2cd5723708339fb",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.add_factorial_lt_factorial_add",
+      "id": "nat_add_factorial_lt_factorial_add",
+      "task": "18234ad4f1b51fd4fbf396f1c5ecba03b970152d70e229447265901a7c0d2176",
+      "replay": "5e94516d9bcc5c756f3de633383d2daede45540728cc88fc69ca5e0d283d06a6",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((2 ≤ a0) → ((1 ≤ a1) → ((a0 + (facNat a1)) < (facNat (a0 + a1)))))))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "f5ca1d5f696314fd16dcea37052e9ffd12312a49ca699b0d2ab71d54131c9842",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.add_factorial_succ_le_factorial_add_succ",
+      "id": "nat_add_factorial_succ_le_factorial_add_succ",
+      "task": "527234e5506c48f7336071a8e580cfec1be097f47e34812837dd6c5e40d1e532",
+      "replay": "bdf7bfc8de0138cce7412aec2f883e14245df51c1e258013867f20441e7001a1",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((a0 + (facNat (a1 + 1))) ≤ (facNat (a0 + (a1 + 1))))))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "6209f61363939c260a4225ff90c3fed383f5447286e13a5684bd437e5fac710a",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.add_factorial_le_factorial_add",
+      "id": "nat_add_factorial_le_factorial_add",
+      "task": "1768d9ec26556b66722dca7592ea0845817f94247bd3097fad23093bcd4dd2fa",
+      "replay": "f6cc4d66ff645d532b0043a2cbbe486e2acc7478d5fcbbb147551fbead0345c7",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((1 ≤ a1) → ((a0 + (facNat a1)) ≤ (facNat (a0 + a1))))))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "77676dbc832a635a643c5a8ef67ae3d8d43c3e5817fa8ec677c42d3bbf710fc3",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.not_pos_pow_dvd",
+      "id": "nat_not_pos_pow_dvd",
+      "task": "d4ea21b16aaf491a88b5808dad8cdf1cbbc1ab8d24d61d3ab3e46ae3bd4dcaf9",
+      "replay": "f02db75c76544134a70b37179e13d02e0cf80ad0598db9a39581d49864fe6c85",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((1 < a0) → ((1 < a1) → (¬ ((a0 ^ a1) ∣ a0))))))",
+      "needs": [
+        "power_total"
+      ],
+      "bridge": "53ebc840a3a4c5df2cf5ddacbda8feb529d3ed7dbd59b70990fbb41b661e6823",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.pow_sub_one",
+      "id": "nat_pow_sub_one",
+      "task": "998bfbc5dc8bd97be60cd50e05a97b51e8f32ace02364599cabbf31ae58712c0",
+      "replay": "d4c02f7d0115d4f0d53d7569176434858467cf04292fb5dde3e097a7d1d8562f",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((¬ (a0 = 0)) → ((¬ (a1 = 0)) → ((a0 ^ (a1 - 1)) = ((a0 ^ a1) / a0))))))",
+      "needs": [
+        "power_total"
+      ],
+      "bridge": "4bd6b690cad9ebe726993fd46b149f156da0a56410248fd64b265227a5f43f8a",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.mul_le_pow",
+      "id": "nat_mul_le_pow",
+      "task": "1876374f9fa40187d7a0fd8d4e8f3d1d19c549ad725d6fa6214d4f7c016f2c76",
+      "replay": "cee138ee802ecf8d9b89c48efc97addb0d59b6a0642a05a37d6d792838c35829",
+      "statement": "(∀ a0 : Nat, ((¬ (a0 = 1)) → (∀ a1 : Nat, ((a0 * a1) ≤ (a0 ^ a1)))))",
+      "needs": [
+        "power_total"
+      ],
+      "bridge": "fc89aa2e61e1789db886e4f69fee3c933fada294ccb04b0792e4bc468df0efca",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.two_mul_sq_add_one_le_two_pow_two_mul",
+      "id": "nat_two_mul_sq_add_one_le_two_pow_two_mul",
+      "task": "70bee995a0cf33d6f8c64458dd3f2e0adc72dcbbbba5d9b3cb5850e6fbc63e35",
+      "replay": "546e03d99a6685bf6e3b6d2c1106d66b880661c995f25c05fb5373bf85cbf56c",
+      "statement": "(∀ a0 : Nat, (((2 * (a0 ^ 2)) + 1) ≤ (2 ^ (2 * a0))))",
+      "needs": [
+        "power_total"
+      ],
+      "bridge": "12cbb5d4d1811bdc8f5717af1a7b091940de4470d363450b1070a46db8d68560",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.factorial_mul_pow_le_factorial",
+      "id": "nat_factorial_mul_pow_le_factorial",
+      "task": "92c668aab45ef547159a6db07a0d047d9cdf850374aa3d5fb640a86cbd0069ba",
+      "replay": "abe2b5feaca175026f6a7c8f68a25487266fb9bd549ca6b2b54f996b7785de25",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, (((facNat a0) * ((a0 + 1) ^ a1)) ≤ (facNat (a0 + a1)))))",
+      "needs": [
+        "factorial_total",
+        "power_total"
+      ],
+      "bridge": "3188b80450f76f1da1e2f84728a34a20dd692d6a0ff9f607b39c890bc0937007",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.factorial_mul_pow_sub_le_factorial",
+      "id": "nat_factorial_mul_pow_sub_le_factorial",
+      "task": "15a36613048f87d885a4fcb9536bccb6a2f7f9fc61d0f5cae947b67743e651e7",
+      "replay": "2f2135885e7e613395882c78c1521fb566fb1176096718333a8d20c7a02f01a3",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((a0 ≤ a1) → (((facNat a0) * (a0 ^ (a1 - a0))) ≤ (facNat a1)))))",
+      "needs": [
+        "factorial_total",
+        "power_total"
+      ],
+      "bridge": "54e7e119ae99c3f3618ad947204288da7cf7a107d36398c04fdd2fb19f677100",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.factorial_le_pow",
+      "id": "nat_factorial_le_pow",
+      "task": "b7bb956df55107acc6ef0c30e884625eecd4ec15fb5f61cb23b1a0279185626f",
+      "replay": "2fde5068b1e56a5f254ad0abc756c689f225eb6bba5e2a9693a5788b9cc847ac",
+      "statement": "(∀ a0 : Nat, ((facNat a0) ≤ (a0 ^ a0)))",
+      "needs": [
+        "factorial_total",
+        "power_total"
+      ],
+      "bridge": "0a683922f2d556107242c01d93cf5742dd43877e6848f095da941803a357141d",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.factorial_two_mul_le",
+      "id": "nat_factorial_two_mul_le",
+      "task": "26ea57f83658adbadec9841b79dfc50ad08e97c66b979dcae396616534d345b2",
+      "replay": "e7f73cb5391cba3804e5a813305b7ad8efdd04e443025ac2acd6f5a877f97204",
+      "statement": "(∀ a0 : Nat, ((facNat (2 * a0)) ≤ (((2 * a0) ^ a0) * (facNat a0))))",
+      "needs": [
+        "factorial_total",
+        "power_total"
+      ],
+      "bridge": "93d858d573a621f8bc29de6c663a829355d8d85771dbfcd7f560334919b0dcb7",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.two_pow_mul_factorial_le_factorial_two_mul",
+      "id": "nat_two_pow_mul_factorial_le_factorial_two_mul",
+      "task": "ab36cbe970371ddb99bbc767fbde22535b771e13a7fb3450c7e874c2efaeab15",
+      "replay": "09a6c4905f10633c4a1480941ae00b7723ee6f5d8c48766a933f1599e262e172",
+      "statement": "(∀ a0 : Nat, (((2 ^ a0) * (facNat a0)) ≤ (facNat (2 * a0))))",
+      "needs": [
+        "factorial_total",
+        "power_total"
+      ],
+      "bridge": "e30766a97e0a5f00491b9a3c47bc78cf448b42b5a55dcaeb81da27caddfbb7ad",
       "from": "exportedNegative",
       "premises": [],
       "axioms": []

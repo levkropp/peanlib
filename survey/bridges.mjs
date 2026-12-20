@@ -6,11 +6,12 @@ import {read,sha} from '../tools/environment.mjs'
 import {receipt,paths} from '../tools/records.mjs'
 
 const graphFns={
+  pow:['^','nPowerIff','power_total'],factorial:['facNat','nFactorialIff','factorial_total'],
   gcd:['Nat.gcd','nGcdIff'],lcm:['Nat.lcm','nLcmIff'],div:['/','ndivIff'],mod:['%','nmodIff'],dist:['delta','distIff'],sub:['-','nsubIff'],min:['min','nminIff'],max:['max','nmaxIff']
 }
 const infix=(sym,x,y)=>'('+x+' '+sym+' '+y+')'
 function call(f,args){
-  if(['+','*','/','%','-','=','≤','<','∣','→','↔','∧','∨'].includes(f))return infix(f,...args)
+  if(['+','*','^','/','%','-','=','≤','<','∣','→','↔','∧','∨'].includes(f))return infix(f,...args)
   return '('+[f,...args].join(' ')+')'
 }
 function proofTerm(tree,env=[],aux=[]){
@@ -24,7 +25,8 @@ function proofTerm(tree,env=[],aux=[]){
     return [call(f,actual),call(f,bound)]
   }
   assert.ok(Object.hasOwn(graphFns,op),'A comparison lemma is required for '+op)
-  const [f,lemma]=graphFns[op]
+  const [f,name,support]=graphFns[op]
+  const lemma=support?name+' '+resultNs(support)+'.exportedNegative':name
   const result=call(f,actual),z='g'+aux.length
   aux.push({result,z,at:call(lemma,[...actual,result]),atVar:call(lemma,[...bound,z])})
   return [result,z]
@@ -109,12 +111,25 @@ run_cmd do
 
 end ${resultNs(id)}
 `
-  return {id,name:target.name,module:'Mathlib.'+target.path.replaceAll('/','.'),prelude,cert,code,statement,task:r.sha256.task,replay:r.sha256.replay}
+  const needs=[...new Set(target.requires.map(k=>graphFns[k]?.[2]).filter(Boolean))]
+  return {id,needs,name:target.name,module:'Mathlib.'+target.path.replaceAll('/','.'),prelude,cert,code,statement,task:r.sha256.task,replay:r.sha256.replay}
+}
+
+// Every non-primitive recursion needs its own proved totality. Include
+// each auxiliary replay once, outside the count of original signatures.
+export function auxiliaryProofs(rows){
+  const ids=new Set(rows.map(r=>r.id))
+  const dependencies=[...new Set(rows.flatMap(r=>r.needs??[]))].sort()
+  return dependencies.filter(id=>!ids.has(id)).map(id=>{
+    const evidence=receipt(id)
+    return {id,auxiliary:true,evidence,...replayParts(id),
+      task:evidence.sha256.task,replay:evidence.sha256.replay}
+  })
 }
 
 export function comparisonLemmas(){
   return read('survey/Graphs.lean').replace(/^import .+$/gm,'')
-    .replace('end Peanlib.Compare',read('survey/Numbers.lean.inc')+'\nend Peanlib.Compare')
+    .replace('end Peanlib.Compare',read('survey/Numbers.lean.inc')+'\n'+read('survey/Recurrence.lean.inc')+'\nend Peanlib.Compare')
 }
 
 export function pureModule(rows){
@@ -122,7 +137,7 @@ export function pureModule(rows){
   const longest=rows.map(r=>r.prelude).sort((a,b)=>b.length-a.length)[0]
   for(const {prelude} of rows)assert.ok(longest.startsWith(prelude.trimEnd()))
   const graphs=comparisonLemmas()
-  return longest+'\n'+graphs+'\n'+rows.map(({cert,code})=>cert+'\n'+code).join('\n')
+  return longest+'\n'+graphs+'\n'+rows.map(({cert,code})=>cert+'\n'+(code??'')).join('\n')
 }
 
 export function mathlibModule(rows,base){

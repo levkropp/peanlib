@@ -40,6 +40,17 @@ assert.equal(floorPercent(1,1),'100.00000')
 assert.throws(()=>floorPercent(1,0))
 assert.equal(lookup(data,'Nat.dist.triangle_inequality').state,'verified')
 assert.equal(lookup(data,'RiemannHypothesis'),null)
+assert.deepEqual(lookup(data,'Nat.factorial_zero').needs,['factorial_total'])
+assert.deepEqual(lookup(data,'Nat.dist_comm').needs,[])
+const support=json('sources/comparisons.json').support
+const used=new Set([...compared.values()].flatMap(r=>r.needs??[]))
+assert.deepEqual(new Set(support.map(r=>r.id)),used)
+for(const row of support){
+  const hashes=receipt(row.id).sha256
+  assert.equal(hashes.task,row.task)
+  assert.equal(hashes.replay,row.replay)
+  assert.ok(![...compared.values()].some(r=>r.id===row.id))
+}
 for(const [name,t] of all){
   pinTask(t.task)
   assert.equal(t.sha256,sha(line(t.task)))
@@ -82,7 +93,11 @@ for(const file of ['docs/index.html','docs/library.html','docs/mcp.html','docs/g
     if(path.startsWith('https:')||path.startsWith('#'))continue
     const [page,anchor]=path.split('#')
     const target=read('docs/'+page)
-    if(anchor)assert.ok(target.includes('id="'+anchor+'"'),path)
+    if(page==='library.html'&&anchor){
+      // The library router resolves lemma and predicate IDs from its catalog.
+      const names=[...library.names.map(([id])=>id),...library.definitions.map(d=>'predicate/'+d.name)]
+      assert.ok(names.includes(anchor),path)
+    }else if(anchor)assert.ok(target.includes('id="'+anchor+'"'),path)
   }
 }
 console.log('Checked',ids.length,'independent PA records,',all.size,'global arithmetic targets, provenance, bounds and offline assets.')

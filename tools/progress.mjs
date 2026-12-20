@@ -77,8 +77,8 @@ export function status({summary}){
 export function lookup(data,name){
   const t=data.all.get(name)
   if(!t)return null
-  const {id,statement}=data.compared.get(name)||{}
-  return {...t,source:sourceLink(t.path,t.line),state:id?'verified':'open',id,statement,files:id?paths(id):undefined}
+  const {id,statement,needs}=data.compared.get(name)||{}
+  return {...t,source:sourceLink(t.path,t.line),state:id?'verified':'open',id,statement,needs:id?(needs??[]):undefined,files:id?paths(id):undefined}
 }
 
 export function snapshot(){
@@ -94,7 +94,7 @@ export function snapshot(){
     return [row.name,row.parameters,row.depends,name,Boolean(ordinaryExportPremise),rows[i][1]]
   })
   const goals=[...all.values()].map(x=>[x.name,x.path,x.line,x.task[1],x.requires,x.sha256,
-    compared.get(x.name)?.id??null,compared.get(x.name)?.statement??null])
+    compared.get(x.name)?.id??null,compared.get(x.name)?.statement??null,compared.get(x.name)?.needs??[]])
   const outline=files.map(x=>[x.path,x.key,x.verified,x.recognized,x.total,x.unknown,x.others,x.state])
   return {header:{summary,grouped,files:outline,peanis:pin,lemmas:names.length,explicit},
     arithmetic:{goals},library:{names,definitions:json('formulas.json').definitions}}

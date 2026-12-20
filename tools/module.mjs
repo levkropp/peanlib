@@ -6,7 +6,7 @@ import {delimiter,join,resolve} from 'node:path'
 import {read,here,peanis,pretty,pin,run,sha} from './environment.mjs'
 import {checkerPin,leanPin,receipt,names,expectedLog,serialize} from './records.mjs'
 import {inventory} from './progress.mjs'
-import {replayParts,comparisonLemmas,bridge} from '../survey/bridges.mjs'
+import {replayParts,comparisonLemmas,bridge,auxiliaryProofs} from '../survey/bridges.mjs'
 
 const general=['accepted_iff','certify','consistentPA','noAcceptedFalse'].map(n=>'Peanlib.'+n)
 const imports=`import Peanis
@@ -42,7 +42,7 @@ export function selectRows(selection,result,survey=inventory()){
     assert.equal(sha(result.src),result.evidence.sha256.replay)
     selected.push({id:'submission',evidence:result.evidence,...replayParts('submission',result.src)})
   }
-  return selected
+  return [...selected,...auxiliaryProofs(selected)]
 }
 
 // The released emitter appends analysis support before the independent
@@ -71,15 +71,16 @@ export function mergePreludes(rows){
 
 export function makeSources(rows,linked=false){
   const prelude=mergePreludes(rows)
-  const components=rows.map(({id,name,statement,evidence})=>{
+  const components=rows.map(({id,name,statement,evidence,auxiliary,needs})=>{
     const prefix='Peanlib.Checked.'+id
     const declarations=evidence.zeroAxiomDeclarations.map(n=>n.replace(/^Replay\./,prefix+'.'))
     if(name)declarations.push(prefix+'.equivalent',prefix+'.original')
     return {id,namespace:prefix,task:evidence.sha256.task,proof:evidence.sha256.proof,
       replay:evidence.sha256.replay,ordinaryExportPremise:evidence.ordinaryExportPremise,
-      ...(name?{mathlibName:name,statement,originalPremises:[]}:{}),declarations}
+      ...(auxiliary?{auxiliary:true}:{}),
+      ...(name?{mathlibName:name,statement,originalPremises:[],needs}:{}),declarations}
   })
-  const certificates=rows.map(({cert,code})=>cert+'\n'+(code??'')).join('\n')
+  const certificates=rows.map(r=>r.cert).join('\n')+'\n'+rows.map(r=>r.code??'').join('\n')
   const source=[linked?imports:prelude,read('tools/Guarantee.lean.inc'),
     rows.some(r=>r.code)?comparisonLemmas():'',certificates].join('\n')
   const declarations=[...general,...components.flatMap(c=>c.declarations)]

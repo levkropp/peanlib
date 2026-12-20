@@ -98,7 +98,7 @@
     <section id="module" class="paper"><h2>Build an importable module</h2>
       <p>Call <code>peanlib_module</code> with up to eight names. For a new result, include a matched <code>task</code> and <code>draft</code>. A new result is verified before inclusion. No output directory or Lean code is accepted as input.</p>
       <div class="sample"><pre><code>{"names":["Nat.even_add","nat_dist_comm"]}</code></pre></div>
-      <p>Require <code>kernel</code>, <code>standalone</code> and <code>importChecked</code>. Check <code>axioms</code> is empty. The response contains the contents of <code>Peanlib.lean</code> and <code>Check.lean</code> as <code>source</code> and <code>check</code>. Each entry in <code>components</code> records its own PA task hash and ordinary export premise. See the <a href="guide.html#module">import guide</a>.</p>
+      <p>Require <code>kernel</code>, <code>standalone</code> and <code>importChecked</code>. Check <code>axioms</code> is empty. The response contains the contents of <code>Peanlib.lean</code> and <code>Check.lean</code> as <code>source</code> and <code>check</code>. Each entry in <code>components</code> records its own PA task hash and ordinary export premise. The <code>needs</code> array lists PA proofs used by a Lean correspondence. Additional components included solely for those proofs have <code>auxiliary</code> set to true. See the <a href="guide.html#module">import guide</a>.</p>
     </section>
     <section id="tools" class="paper"><h2>Tool reference</h2><div id="toolList"></div></section>
     <section id="resources" class="paper"><h2>Resources</h2>
