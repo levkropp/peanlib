@@ -32,7 +32,7 @@
     <div class="counts">
       <div class="numbers">
         <div><span><i class="mark matched"></i>Exact ports</span><strong id="verified">—</strong></div>
-        <div><span><i class="mark counterpart"></i>PA only</span><strong id="paOnly">—</strong></div>
+        <div><span><i class="mark counterpart"></i>Awaiting match</span><strong id="paOnly">—</strong></div>
         <div><span><i class="mark ready"></i>Awaiting proof</span><strong id="open">—</strong></div>
         <div><span><i class="mark unreviewed"></i>To classify</span><strong id="unknown">—</strong></div>
       </div>
@@ -46,7 +46,7 @@
       <p>PA provability is undecidable in general. Abstract objects may admit several arithmetic encodings. We cannot give an exact total for “everything in Mathlib that PA can prove.” Counting every possible theorem slot gives a conservative minimum for the share ported within this named inventory. Percentages round down.</p>
       <p>The second meter uses the arithmetic grammar across <strong>all</strong> files. It can shrink when the grammar grows. A well-formed translation earns no proof credit. An unclassified theorem may be portable. We do not count declarations outside the source index, including compiler helpers, Lean core and external packages.</p>
       <p>A verified port needs an unchanged PA task, successful Peanis verification, a standalone replay, a Lean equivalence for the exported proposition and a proof accepted at the exact original Mathlib type. A file marked “All matched” has a match for every indexed theorem and no unresolved names. Definitions and infrastructure are tracked separately.</p>
-      <p>“PA only” means that a checked PA proof matches the pinned translation and an exact Lean comparison is still open. These entries are listed separately from targets awaiting a PA proof. Neither group advances the percentage. <a href="guide.html#counterparts">Read about the distinction.</a></p>
+      <p>Every proof in Peanlib is PA. An entry awaiting a match already has a PA certificate and a Lean replay. Only a kernel check against the original Mathlib type earns exact credit. This includes definitionally equal, axiom-free types. <a href="guide.html#counterparts">See how conversion works.</a></p>
       <div id="scopeLinks" class="links"></div>
     </div>
   </details>
@@ -60,7 +60,7 @@
       <select id="area" aria-label="Mathlib directory"><option value="">All directories</option></select>
       <select id="state" aria-label="File status">
         <option value="">All statuses</option><option value="verified">Has verified ports</option><option value="arithmetic">Has arithmetic targets</option>
-        <option value="counterpart">Has PA-only proofs</option><option value="unproved">Has unproved targets</option>
+        <option value="counterpart">Awaiting exact comparison</option><option value="unproved">Has unproved targets</option>
         <option value="ready">Open targets only</option><option value="unreviewed">To classify</option>
         <option value="matched">All matched</option><option value="partial">Partial</option><option value="other">No theorem slots</option>
       </select>
@@ -81,7 +81,7 @@
           </div>
           <div class="legend">
             <span><i class="mark matched"></i>All matched</span><span><i class="mark partial"></i>Partial</span>
-            <span><i class="mark counterpart"></i>PA only</span><span><i class="mark ready"></i>Awaiting proof</span><span><i class="mark unreviewed"></i>To classify</span>
+            <span><i class="mark counterpart"></i>Awaiting match</span><span><i class="mark ready"></i>Awaiting proof</span><span><i class="mark unreviewed"></i>To classify</span>
             <span><i class="mark other"></i>No theorem slots</span>
           </div>
           <p class="hint">Each square is one file. Select a square or use the arrow keys to inspect its declarations.</p>

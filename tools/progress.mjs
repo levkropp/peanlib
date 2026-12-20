@@ -34,7 +34,13 @@ export function inventory(){
   const matches=checkComparisons(all)
   const compared=new Map(matches.map(r=>[r.name,r]))
   const translated=counterparts(all),typeAxioms=typeDependencies(all)
-  for(const name of compared.keys())assert.deepEqual(typeAxioms.get(name),[],'Unexpected type dependency for '+name)
+  for(const [name,r] of compared){
+    assert.deepEqual(r.axioms,[],'The exported theorem must have zero axioms')
+    assert.deepEqual(r.premises,[],'The comparison must have no added premise')
+    assert.equal(r.exactName,'Peanlib.AsMathlib.'+r.id)
+    assert.deepEqual(typeAxioms.get(name),r.normalized?r.typeAxioms:[],'Unexpected source type dependency for '+name)
+    assert.equal(Boolean(r.exactView),r.normalized)
+  }
   for(const [name,id] of translated){
     const r=receipt(id),target=all.get(name)
     assert.equal(r.theory,'pa')
@@ -78,6 +84,7 @@ export function inventory(){
   const summary={distinctStatements,revision:manifest.revision,files:files.length,theorems:stats.theorems,unresolved:stats.unresolved,
     otherDeclarations:stats.others,total,verified,recognized,open:recognized-verified,unclassified:total-recognized,
     typeDependencies:[...typeAxioms.values()].filter(deps=>deps.length).length,
+    normalized:matches.filter(m=>m.normalized).length,
     started,paOnly,awaitingProof,allTheoremsMatched:reviewedFiles,
     floorPercent:floorPercent(verified,total),recognizedPercent:floorPercent(verified,recognized)}
   return {catalog,all,files,grouped,summary,compared,translated,typeAxioms}
@@ -92,12 +99,13 @@ export function status({summary}){
 export function lookup(data,name){
   const t=data.all.get(name)
   if(!t)return null
-  const {id,statement,needs}=data.compared.get(name)||{}
+  const {id,statement,needs,exactName,normalized,exactView,axioms,premises}=data.compared.get(name)||{}
   const candidate=data.translated.get(name)
   const counterpart=candidate?{id:candidate,files:paths(candidate),exactType:false,
     theory:'pa',taskSHA256:t.sha256}:undefined
   return {...t,source:sourceLink(t.path,t.line),mathlibTypeAxioms:data.typeAxioms.get(name),
     state:id?'verified':'open',id,statement,
+    exact:id?{name:exactName,normalized,axioms,premises,kernel:'defeq',...(exactView?{view:exactView}:{})}:undefined,
     needs:id?(needs??[]):undefined,files:id?paths(id):undefined,counterpart}
 }
 
@@ -116,7 +124,7 @@ export function snapshot(){
       translatedById.get(row.name)??null,Boolean(arithmeticFor(rows[i][1]))]
   })
   const goals=[...all.values()].map(x=>[x.name,x.path,x.line,x.task[1],x.requires,x.sha256,
-    compared.get(x.name)?.id??null,compared.get(x.name)?.statement??null,compared.get(x.name)?.needs??[],translated.get(x.name)??null,data.typeAxioms.get(x.name)])
+    compared.get(x.name)?.id??null,compared.get(x.name)?.statement??null,compared.get(x.name)?.needs??[],translated.get(x.name)??null,data.typeAxioms.get(x.name),compared.get(x.name)?.exactView??null])
   const outline=files.map(x=>[x.path,x.key,x.verified,x.recognized,x.total,x.unknown,x.others,x.state,x.paOnly])
   return {header:{summary,grouped,files:outline,peanis:pin,lemmas:names.length,explicit},
     arithmetic:{goals},library:{names,definitions:json('formulas.json').definitions}}
@@ -143,7 +151,7 @@ export function pages(write=false){
     '',
     'Across the entire pinned tree, '+s.verified+' / '+s.total+' possible theorem slots gives a conservative floor of **'+s.floorPercent+'%**. The scanner recognizes '+s.recognized+' arithmetic targets. '+s.unclassified+' potential targets remain unclassified.',
     '',
-    'Of the '+s.open+' open comparisons, **'+s.paOnly+'** have a checked PA proof of the proposed arithmetic translation. The other '+s.awaitingProof+' await a PA proof. Only exact matches count toward the percentage.',
+    'The kernel matched **'+s.normalized+'** of these ports through axiom-free, definitionally equal types. '+s.paOnly+' PA translations await exact comparison. '+s.awaitingProof+' recognized targets await a PA proof. Only exact matches count toward the percentage.',
     '<!-- progress:end -->'
   ].join('\n')
   const updated=current.replace(/<!-- progress:start -->[\s\S]*?<!-- progress:end -->/,generated)

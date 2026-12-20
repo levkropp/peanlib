@@ -7,7 +7,8 @@ import {partition,savePlan,checkPlan} from './batch.mjs'
 import {revision} from './catalog.mjs'
 import {checkout,environment} from './workspace.mjs'
 import {targets,mappings,checkTargets} from './targets.mjs'
-import {bridge,pureModule,mathlibModule,auxiliaryProofs} from './bridges.mjs'
+import {bridge,pureModule,mathlibModule,auxiliaryProofs,importAudit,adapter} from './bridges.mjs'
+import {typeDependencies} from './type-dependencies.mjs'
 
 export function prepare(all=targets(),selection=[]){
   checkTargets(all)
@@ -21,14 +22,21 @@ export function prepare(all=targets(),selection=[]){
     .map(([name,id])=>bridge(all.get(name),id))
   const support=auxiliaryProofs(rows)
   const pure=pureModule([...support,...rows]),exact=mathlibModule(rows,'PeanlibPure')
+  const deps=typeDependencies(all)
+  const recheck=importAudit(rows,deps)
   const plan=partition(pure,rows,support)
   const evidence={lean:'4.33.1',peanis:pin,mathlib:revision,source:sha(pure),comparison:sha(exact),
-    modules:plan.modules,
+    modules:plan.modules,recheck:sha(recheck),
     support:support.map(({id,task,replay})=>({id,task,replay})),
-    declarations:rows.map(({id,name,task,replay,statement,code,needs})=>({
-      name,id,task,replay,statement,...(needs.length?{needs}:{}),bridge:sha(code),from:'exportedNegative',
-      premises:[],axioms:[]}))}
-  return {rows,pure,exact,evidence,support,plan}
+    declarations:rows.map(row=>{
+      const {id,name,task,replay,statement,code,needs,normalized}=row
+      const typeAxioms=deps.get(name)
+      if(!normalized)assert.deepEqual(typeAxioms,[],'A clean comparison type is required for '+name)
+      return {name,id,task,replay,statement,...(needs.length?{needs}:{}),bridge:sha(code),from:'exportedNegative',
+        premises:[],axioms:[],exactName:'Peanlib.AsMathlib.'+id,normalized,
+        ...(normalized?{exactView:adapter(row).type,typeAxioms}:{})}
+    })}
+  return {rows,pure,exact,recheck,evidence,support,plan}
 }
 
 export function checkComparisons(all){
@@ -51,13 +59,14 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   }
   const pureOnly=flags.includes('--pure'),write=flags.includes('--write'),generate=flags.includes('--generate')
   assert.ok(!write||(!pureOnly&&!generate&&!only.length),'A full successful signature check is required to record comparisons')
-  const {pure,exact,evidence,rows,support,plan}=prepare(targets(),only)
+  const {pure,exact,recheck,evidence,rows,support,plan}=prepare(targets(),only)
   const stage='.work/comparison/'+(only.length?'selected-'+evidence.source.slice(0,16)+'/':'')
   const test=stage+'AsMathlib.lean'
   if(only.length)console.log('Selected',rows.map(r=>r.name).join(', '), '→',stage,'(coverage unchanged)')
   save(stage+'Combined.lean',pure)
   savePlan(stage,plan)
   save(test,exact)
+  save(stage+'CheckImport.lean',recheck)
   if(generate){
     console.log('Generated comparison sources under '+stage+' without running Lean.')
   }else{
@@ -71,10 +80,14 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
     if(!pureOnly){
       const env=environment(checkout(),flags.includes('--lean-path'))
       env.LEAN_PATH=here(stage)+delimiter+env.LEAN_PATH
-      const audit=run('lean',[test],{env})
+      const audit=run('lean',['--root='+stage,'-o',stage+'AsMathlib.olean',test],{env})
       save(stage+'exact.log',audit)
       assert.equal(audit.trim(),'Kernel checked '+rows.length+' original Mathlib signatures with zero axioms.')
       console.log(audit.trim())
+      const imported=run('lean',[stage+'CheckImport.lean'],{env})
+      save(stage+'import.log',imported)
+      assert.equal(imported.trim(),'Re-imported '+rows.length+' axiom-free theorems at the exact source types.')
+      console.log(imported.trim())
       if(write)save('sources/comparisons.json',pretty(evidence))
     }
     if(!only.length)assert.ok(read('sources/comparisons.json')===pretty(evidence),'Stale comparison record')

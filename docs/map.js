@@ -5,7 +5,7 @@
   const all=files.map(([path,key,verified,recognized,total,unknown,others,state,paOnly])=>({
     path,key,verified,recognized,total,unknown,others,state,paOnly,search:norm(path+'.lean')}))
   const byPath=new Map(all.map(x=>[x.path,x]))
-  const goals=new Map(Peanlib_arithmetic.goals.map(([n,p,l,f,req,hash,id,statement,needs,counterpart,typeAxioms])=>[n,{n,p,l,f,req,hash,id,statement,needs,counterpart,typeAxioms}]))
+  const goals=new Map(Peanlib_arithmetic.goals.map(([n,p,l,f,req,hash,id,statement,needs,counterpart,typeAxioms,view])=>[n,{n,p,l,f,req,hash,id,statement,needs,counterpart,typeAxioms,view}]))
   const statusOf=([name,,kind,ast])=>kind==='?'?'unknown':kind==='d'?'definition':ast?
     (goals.get(name)?.id?'verified':goals.get(name)?.counterpart?'counterpart':'open'):'unreviewed'
   const set=(id,v)=>{$(id).textContent=v}
@@ -97,6 +97,10 @@
     if(state==='verified'){
       html+='<div class="statement">'+esc(target.statement)+'</div><p class="small">PA certificate · standalone Lean proof · exact Mathlib type. This comparison uses the unconditional negative export and has zero axiom dependencies.</p>'+
         buttons(target.id)+'<div class="links">'+link('library.html#'+target.id,'Use '+target.id+' →')+file('sources/comparisons.json','Comparison')+'</div>'
+      if(target.view)html+='<h4>Checked Mathlib view</h4><p class="small">Lean verified a definitionally equal type. The saved theorem has zero axioms and no extra premises.</p>'+
+        pre('Peanlib.AsMathlib.'+target.id,'Copy')+
+        '<details><summary>Show the normalized type</summary>'+pre(target.view)+'</details>'+
+        '<div class="links">'+link('guide.html#counterparts','How the kernel checks conversion')+'</div>'
       if(target.needs.length)html+='<p class="small">Additional PA proofs used by the Lean correspondence</p><div class="links">'+
         target.needs.map(k=>link('library.html#'+k,k+' ↗')).join('')+'</div>'
     }else if(state==='counterpart'){
@@ -112,9 +116,9 @@
       html+='<p class="small">'+explanation[state]+'</p>'
     }
     if(target&&d[3]){
-      if(target.typeAxioms.length)html+='<h4>Mathlib type dependencies</h4><p class="small">'+
+      if(target.typeAxioms.length)html+='<h4>Dependencies of the original type</h4><p class="small">'+
         target.typeAxioms.map(k=>'<code>'+esc(k)+'</code>').join(' · ')+
-        '</p><p class="small">These dependencies occur in the Lean type. Peanlib checks PA certificates independently.</p>'
+        '</p><p class="small">These belong to the original Mathlib spelling. They are absent from the independent PA replay.</p>'
       html+='<h4>Original PA task</h4>'+pre(JSON.stringify(['pa',target.f,'?']),'Copy')+
         '<details><summary>Translation and pin</summary><p class="small">Relations used · '+esc(target.req.join(', ')||'primitives only')+'</p>'+
         '<p>SHA-256 · <code>'+esc(target.hash)+'</code></p>'+pre(JSON.stringify(d[3]))+'</details>'
@@ -136,7 +140,7 @@
     const sourceNames=match?.length?match:f.decls
     const order={verified:0,counterpart:1,open:2,unreviewed:3,unknown:4,definition:5}
     const ordered=[...sourceNames].sort((a,b)=>order[statusOf(a)]-order[statusOf(b)]||a[1]-b[1])
-    const counts=fmt(f.verified)+' verified · '+fmt(f.paOnly)+' PA only · '+fmt(f.recognized-f.verified-f.paOnly)+' awaiting proof · '+fmt(f.total-f.recognized)+' to classify'
+    const counts=fmt(f.verified)+' verified · '+fmt(f.paOnly)+' awaiting comparison · '+fmt(f.recognized-f.verified-f.paOnly)+' awaiting proof · '+fmt(f.total-f.recognized)+' to classify'
     aside.innerHTML='<div class="crumbs"><span>'+esc(['Mathlib',...parts].join(' / '))+'</span>'+badge(f.state)+'</div>'+
       '<h3>'+esc(name)+'.lean</h3><p class="small">'+counts+'</p><div class="links">'+link(source(f.path),'View source ↗')+
       '<a href="'+esc(pathLink(f))+'">Permalink</a></div>'+

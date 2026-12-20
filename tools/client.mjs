@@ -103,7 +103,7 @@ export function client(){
         assert.ok(!args.linearTask||!task,'Supply either linearTask or a task and draft pair')
         const result=args.linearTask?await linear(args.linearTask):task?await engine().verify(task,draft):undefined
         if(result&&!result.ok)return result
-        return compileModule(args.names??[],{result,survey:progress()})
+        return compileModule(args.names??[],{result,survey:progress(),mathlib:args.mathlib})
       }
       case 'peanlib_verify':
       case 'peanlib_emit':{

@@ -25,6 +25,12 @@ Use `node peanlib.mjs module NEW_DIRECTORY NAME ...`, optionally with `--draft T
 
 Use `tools/calculus.mjs` to register ordinary proof steps and import the generator in `tools/proofs.mjs`. Register dependencies before their consumers. Every exported lemma, including helpers, needs its own task, submission, replay and evidence. Initialize a new task with `node tools/tasks.mjs init ID` before proof search. Existing pins are read-only. Try `node tools/trial.mjs ID`, then `node tools/tasks.mjs build ID`, `node tools/verify.mjs --refresh ID`, `node tools/library.mjs build` and `node tools/progress.mjs --write`. Run `node tools/test.mjs` before handing off. The generator, catalog and browser do not establish acceptance.
 
+## Exact Mathlib aliases
+
+Use `node peanlib.mjs module NEW_DIRECTORY --mathlib NAME ...` when you need Mathlib-compatible constants. Set `MATHLIB_ROOT` and, for a dependency, `MATHLIB_WORKSPACE`. Use `--lean-path` only in an existing pinned environment. MCP accepts `mathlib` set to `lake` or `lean-path`. Use the returned `exact.name` from `peanlib_mathlib` in `import AsMathlib`. The separate module `Peanlib` continues to work alone.
+
+Record `mathlibTypeAxioms` for the source spelling, `exact.axioms` for the saved theorem and `exact.premises` for any additional logical assumptions. A source type dependency can disappear by definitional reduction or by changing proof fields in an instance. Check the normalized theorem for zero axioms. The kernel must verify conversion, assignment at the unmodified type and a fresh import. Never filter names out of an axiom report. See `survey/PrimeView.lean.inc` and run `node tests/mathlib.mjs` with the pinned environment.
+
 ## Pinned PA translations
 
 Check `node peanlib.mjs mathlib NAME` for a proposed translation, any `counterpart` and `mathlibTypeAxioms`. To prove just the arithmetic translation, add the source name and lemma ID to `sources/counterparts.json`, pin with `node survey/targets.mjs --pin`, then follow the normal immutable task workflow. These PA proofs leave the exact comparison open. Do not register the same theorem in both ledgers. To promote a result, preserve its pin, move the pair to `sources/ports.json` and finish the comparison.

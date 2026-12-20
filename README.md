@@ -32,11 +32,11 @@ Peanis also accepts ACA₀ derivations. Peanlib rejects ACA₀ tasks and submiss
 ## Explore the library
 
 <!-- progress:start -->
-**928 standalone PA lemmas** · 43 predicate templates · **427 exact Mathlib matches** (422 distinct pinned formulas).
+**929 standalone PA lemmas** · 43 predicate templates · **533 exact Mathlib matches** (527 distinct pinned formulas).
 
-Across the entire pinned tree, 427 / 202064 possible theorem slots gives a conservative floor of **0.21131%**. The scanner recognizes 562 arithmetic targets. 201502 potential targets remain unclassified.
+Across the entire pinned tree, 533 / 202064 possible theorem slots gives a conservative floor of **0.26377%**. The scanner recognizes 562 arithmetic targets. 201502 potential targets remain unclassified.
 
-Of the 135 open comparisons, **106** have a checked PA proof of the proposed arithmetic translation. The other 29 await a PA proof. Only exact matches count toward the percentage.
+The kernel matched **106** of these ports through axiom-free, definitionally equal types. 0 PA translations await exact comparison. 29 recognized targets await a PA proof. Only exact matches count toward the percentage.
 <!-- progress:end -->
 
 The library includes order and arithmetic, truncated subtraction, distance, divisibility, quotient and remainder, modular congruence, parity, GCD, LCM, coprimality, natural powers, factorials, Fibonacci numbers, binomial coefficients, integer square roots, floor and ceiling logarithms, finite maps and permutations, coded arrays, sums, products and matrix indexing. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.
@@ -190,9 +190,21 @@ There is no general decision procedure for PA provability, and abstract statemen
 
 [Proposed targets](sources/targets.json) are closed PA formulas accepted with a single proof hole. For each nonprimitive operation the [translator](survey/translate.mjs) introduces a graph result local to the atom. Some graph definitions remain proposals. The grammar omits many arithmetic encodings. Unrecognized declarations are unclassified.
 
-Use `node peanlib.mjs mathlib Nat.odd_iff` to inspect an open comparison with a [proved PA translation](replays/nat_odd_iff.lean). The [translation ledger](sources/counterparts.json) links these results to immutable tasks. They have exactly the same PA checks and Lean replays as other lemmas. Exact credit requires a separate Lean proof that the translation represents the original statement.
+The [translation ledger](sources/counterparts.json) holds proved PA translations awaiting an exact match. Every such lemma has the same PA checks and independent Lean replay. It earns no source credit until Lean proves the correspondence and checks the original type.
 
-The [type audit](sources/type-dependencies.json) traces the constants in each Mathlib signature, independently of its proof. For example, the original type of `Nat.odd_iff` already depends on propositional extensionality. An exact declaration at that type would inherit the dependency. Peanlib keeps the zero-axiom requirement and reports such dependencies separately. An empty list alone earns no credit.
+### Avoiding axioms in the source notation
+
+Run `node peanlib.mjs mathlib Nat.odd_iff`. The [type audit](sources/type-dependencies.json) traces the constants in the original Lean signature. The semiring instance in `Odd` depends on `propext`, which turns an equivalence of propositions into an equality. Peanlib uses `∃ k, n = 2*k + 1` and works with equivalences directly. For `Nat.Prime`, an [axiom-free instance](survey/PrimeView.lean.inc) uses the same operations and independently proved laws. Lean checks definitional equality against the **unmodified elaborated type** and checks assignment of the actual theorem at that type. If either check fails, no exact credit is possible.
+
+With the pinned Mathlib environment described below, build both modules in a fresh directory.
+
+```sh
+node peanlib.mjs module View --mathlib Nat.odd_iff Nat.prime_two Nat.dist_comm
+```
+
+`Peanlib.lean` stays independent. `AsMathlib.lean` imports it and supplies exact aliases such as `Peanlib.AsMathlib.nat_prime_two`. A fresh process imports `AsMathlib.olean`, rechecks the types and verifies zero axiom dependencies. See [MathlibView.lean](examples/MathlibView.lean). Add `--lean-path` to use an existing Mathlib search path. The MCP equivalent is `peanlib_module` with `mathlib` set to `lake` or `lean-path`.
+
+Inspect `mathlibTypeAxioms` and `exact.axioms` separately. A downstream theorem restated literally as `Nat.Prime 2` inherits the dependencies of that spelling. Inspect the saved alias with `#print axioms Peanlib.AsMathlib.nat_prime_two`. The conversion check never erases axioms from a proof term that used them.
 
 Only [checked comparisons](sources/comparisons.json) count as ports. For example, all 21 theorem signatures in [Data/Nat/Dist.lean](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Dist.lean) are matched. All 34 theorem signatures in [Data/Nat/Sqrt.lean](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Sqrt.lean) also match. The PA square-root graph uses the bounds `r*r ≤ n < (r+1)*(r+1)`. Its [totality](replays/sqrt_total.lean), [uniqueness](replays/sqrt_unique.lean) and [Lean correspondence](survey/Roots.lean.inc) are separate proofs.
 
@@ -214,11 +226,12 @@ For the optional signature inventory and exact-type check, use a clean, built ch
 node survey/run.mjs
 node survey/type-dependencies.mjs
 node survey/compare.mjs
+node tests/mathlib.mjs
 ```
 
 For quick iteration use `node survey/compare.mjs --only Nat.sqrt_pos` or specify a Peanlib ID. Repeat `--only` for a group. Add `--pure` for stock Lean alone. The selected build includes the required supporting PA replays, writes into a separate directory and never changes coverage. It rejects `--write`. To check or record all ports, omit `--only`.
 
-The comparison writes its sources to `.work/comparison/`. Stock Lean first verifies `PeanlibShared.lean`, including supporting PA proofs. Up to 32 independent groups import that base. Each checks every certificate and both directions of its correspondence. A separate process imports all groups in `PeanlibPure.lean`. The final `AsMathlib.lean` checks the resulting constants against the pinned Mathlib types. `PEANLIB_JOBS` controls concurrency without changing any source hash. For an additional single-file replay use `lean .work/comparison/Combined.lean`. Inspect or regenerate them without compilation with `node survey/compare.mjs --generate`. Only a full successful comparison can refresh the record with `--write`. See [AGENTS.md](AGENTS.md) for the contribution workflow. The static site is ready to serve from `docs/` on the owner’s chosen branch.
+The comparison writes its sources to `.work/comparison/`. Stock Lean first verifies `PeanlibShared.lean`, including supporting PA proofs. Up to 32 independent groups import that base. Each checks every certificate and both directions of its correspondence. A separate process imports all groups in `PeanlibPure.lean`. `AsMathlib.lean` checks the resulting constants against the pinned Mathlib types. `CheckImport.lean` re-imports and audits them. `PEANLIB_JOBS` controls concurrency without changing any source hash. For an additional single-file replay use `lean .work/comparison/Combined.lean`. Inspect or regenerate them without compilation with `node survey/compare.mjs --generate`. Only a full successful comparison can refresh the record with `--write`. See [AGENTS.md](AGENTS.md) for the contribution workflow. The static site is ready to serve from `docs/` on the owner’s chosen branch.
 
 ## Provenance
 

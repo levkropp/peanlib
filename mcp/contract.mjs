@@ -15,14 +15,14 @@ export const tools=[
   define('lemma','Inspect a pinned lemma, parameters, direct dependencies, verified evidence and any ordinary Lean premise.',{name}),
   define('specialize','Specialize a lemma at an initial segment of its number terms. Returns the resulting formula, closure flag and use step.',{name,terms:array}),
   define('predicate','Expand a predicate template at all its arguments. This supplies a formula only.',{name,terms:array}),
-  define('mathlib','Read a recognized Mathlib declaration, the proposed immutable PA target, source line and proof status. A counterpart proves just the proposed PA translation. Exact matches have state verified.',{name}),
+  define('mathlib','Read a recognized Mathlib declaration, the proposed immutable PA target, source line and proof status. Exact matches report the AsMathlib name, kernel conversion and axiom audit under exact. mathlibTypeAxioms lists dependencies of the source spelling separately. A counterpart awaits a type match.',{name}),
   define('link','Insert the minimal checked library dependencies into a draft and test the result against its task. Returns a portable submission. Kernel verification is separate.',{task:request,draft:request}),
   define('trials','Check multiple proof fields for the same PA task in an isolated sequence. Use the returned issues to repair a candidate. No kernel credit.',{task:request,proofs:{type:'array',minItems:1,items:{}}}),
   define('linear','Find an ordinary PA certificate for a natural linear implication. A success always checks the pinned proof in Lean and replays the standalone export. By default return the verification summary. Request draft to include editable steps or full for steps, linked proof and source. Search failure is inconclusive.',
     {task:request,artifacts:{type:'string',enum:['summary','draft','full']}},['task']),
   define('verify','Link and verify a draft against the immutable task. Recheck the standalone Lean proof and report hashes, premises and axiom audits.',{task:request,draft:request}),
-  define('module','Build a self-contained Lean module and import it in a second Lean process. Select up to eight library IDs or exact Mathlib names. Optionally include one verified PA task and draft or solve a linearTask. Eligible arithmetic statements include an unconditional theorem over Lean naturals. Returns Lean sources and axiom audits. No output path is accepted.',
-    {names:{type:'array',maxItems:8,items:name},task:request,draft:request,linearTask:request},[]),
+  define('module','Build a self-contained Lean module and import it in a second Lean process. Select up to eight library IDs or exact Mathlib names. Optionally include one verified PA task and draft or solve a linearTask. Eligible arithmetic statements include an unconditional theorem over Lean naturals. Pass mathlib for a separate checked AsMathlib module with the pinned Mathlib installed. Use lake to obtain its environment or lean-path to inherit it. Returns Lean sources and axiom audits. No output path is accepted.',
+    {names:{type:'array',maxItems:8,items:name},task:request,draft:request,linearTask:request,mathlib:{type:'string',enum:['lake','lean-path']}},[]),
   define('emit','Verify a pinned draft and return its complete standalone Lean source, linked submission and any arithmetic companion.',{task:request,draft:request})
 ]
 export const resources=[

@@ -7,7 +7,9 @@ import {read,here,peanis,pretty,pin,run,sha,json} from './environment.mjs'
 import {checkerPin,leanPin,receipt,names,expectedLog,serialize,paths} from './records.mjs'
 import {inventory} from './progress.mjs'
 import {arithmeticFor,generalArithmetic} from './natural.mjs'
-import {replayParts,comparisonLemmas,bridge,auxiliaryProofs} from '../survey/bridges.mjs'
+import {checkout,environment} from '../survey/workspace.mjs'
+import {revision} from '../survey/catalog.mjs'
+import {replayParts,comparisonLemmas,bridge,auxiliaryProofs,mathlibModule,importAudit} from '../survey/bridges.mjs'
 
 const general=['accepted_iff','certify','consistentPA','noAcceptedFalse'].map(n=>'Peanlib.'+n).concat(generalArithmetic)
 const imports=`import Peanis
@@ -19,7 +21,7 @@ import Lean.Util.CollectAxioms
 const stock={...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''}
 const release=join(peanis,'.lake','build','lib','lean')
 const outputFiles=['Peanlib.lean','Check.lean','Peanlib.olean','lean-toolchain','module.json',
-  'task.json','proof.json','evidence.json','Replay.lean']
+  'task.json','proof.json','evidence.json','Replay.lean','AsMathlib.lean','CheckImport.lean','AsMathlib.olean']
 
 export function selectRows(selection,result,survey=inventory()){
   assert.ok(Array.isArray(selection)&&selection.every(n=>typeof n==='string'&&n.length),'Use a list of lemma IDs')
@@ -101,13 +103,43 @@ export function makeSources(rows,linked=false){
   return {source,check,components,declarations}
 }
 
+// A Mathlib view is optional and checked only after the independent
+// module is built. It cannot change the PA proofs or their imports.
+function viewSources(rows,mode,survey){
+  assert.ok(['lake','lean-path'].includes(mode),'Invalid Mathlib environment')
+  const matched=rows.filter(r=>r.name)
+  assert.ok(matched.length,'Choose at least one verified Mathlib port for the view')
+  const env=environment(checkout(),mode==='lean-path')
+  const source=mathlibModule(matched,'Peanlib'),check=importAudit(matched,survey.typeAxioms)
+  const exports=matched.map(({id,name})=>{
+    const record=survey.compared.get(name)
+    assert.equal(id,record.id)
+    return {id,name,exact:record.exactName,normalized:record.normalized,
+      mathlibTypeAxioms:survey.typeAxioms.get(name),axioms:[],premises:[]}
+  })
+  return {source,check,env,exports}
+}
+function checkedView(view,put,lean,dir,linked,inline){
+  const {source,check,exports}=view
+  const env={...view.env,LEAN_PATH:[dir,linked?release:null,view.env.LEAN_PATH].filter(Boolean).join(delimiter)}
+  put('AsMathlib.lean',source)
+  put('CheckImport.lean',check)
+  const audit=lean(['--root=.','-o','AsMathlib.olean','AsMathlib.lean'],env)
+  assert.equal(audit.trim(),'Kernel checked '+exports.length+' original Mathlib signatures with zero axioms.')
+  const replay=lean(['CheckImport.lean'],env)
+  assert.equal(replay.trim(),'Re-imported '+exports.length+' axiom-free theorems at the exact source types.')
+  return {module:'AsMathlib',revision,kernel:true,importChecked:true,axioms:[],exports,
+    sha256:{source:sha(source),check:sha(check)},...(inline?{source,check}:{})}
+}
+
 // The only additional path for a linked module is the pinned release.
 // In either case a second Lean process must successfully import the
 // generated .olean and audit the theorems by their public names.
-export function compileModule(selection,{directory,linked=false,result,survey}={}){
+export function compileModule(selection,{directory,linked=false,result,survey=inventory(),mathlib}={}){
   leanPin()
   if(linked)checkerPin()
   const rows=selectRows(selection,result,survey)
+  const view=mathlib===undefined?null:viewSources(rows,mathlib,survey)
   const {source,check,components,declarations}=makeSources(rows,linked)
   let dir
   if(directory!==undefined){
@@ -132,6 +164,7 @@ export function compileModule(selection,{directory,linked=false,result,survey}={
     const report={ok:true,kernel:true,inputTheory:'pa',theory:'pa',standalone:!linked,
       lean:'4.33.1',peanis:pin,module:'Peanlib',importChecked:true,axioms:[],
       sha256:{source:sha(source),check:sha(check)},general,components}
+    if(view)report.mathlib=checkedView(view,put,lean,dir,linked,directory===undefined)
     put('module.json',pretty(report))
     if(result){
       put('task.json',result.taskText)

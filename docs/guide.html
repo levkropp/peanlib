@@ -26,7 +26,7 @@
 <div class="reading">
   <div class="toc" role="navigation" aria-label="Guide sections">
     <a href="#replay">Replay a proof</a><a href="#setup">Build Peanis</a><a href="#linking">Compose lemmas</a>
-    <a href="#linear">Linear arithmetic</a><a href="#evidence">Understand the evidence</a><a href="#arithmetic">Ordinary theorems</a><a href="#module">Import Peanlib</a><a href="#eleven">Prime divisors</a><a href="#mathlib">Check Mathlib types</a><a href="#counterparts">PA translations</a><a href="#contribute">Add a proof</a>
+    <a href="#linear">Linear arithmetic</a><a href="#evidence">Understand the evidence</a><a href="#arithmetic">Ordinary theorems</a><a href="#module">Import Peanlib</a><a href="#eleven">Prime divisors</a><a href="#mathlib">Check Mathlib types</a><a href="#counterparts">Exact notation</a><a href="#contribute">Add a proof</a>
   </div>
   <article class="article">
     <section id="replay" class="paper"><h2>Replay a proof</h2>
@@ -115,7 +115,7 @@ lean PrimeKit/Replay.lean</code></pre><button type="button" class="copy">Copy</b
       <div class="sample"><pre><code>node peanlib.mjs mathlib Nat.dist.triangle_inequality
 node survey/targets.mjs --screen
 node survey/compare.mjs --pure</code></pre><button type="button" class="copy">Copy</button></div>
-      <p>Stock Lean proves the comparison in both directions and obtains the result from the unconditional export. A second file imports Mathlib solely to give the resulting constant the original theorem type. This requires a separate built checkout at <code>0df444a360eaa60ab8c11dca51a86af692955474</code> with <code>MATHLIB_ROOT</code> set. If Mathlib is a dependency, also set <code>MATHLIB_WORKSPACE</code> to the parent Lake project.</p>
+      <p>Stock Lean proves the comparison in both directions and obtains the result from the unconditional export. A second file imports Mathlib to check the original type. This requires a separate built checkout at <code>0df444a360eaa60ab8c11dca51a86af692955474</code> with <code>MATHLIB_ROOT</code> set. If Mathlib is a dependency, also set <code>MATHLIB_WORKSPACE</code> to the parent Lake project.</p>
       <div class="sample"><pre><code>node survey/run.mjs
 node survey/compare.mjs</code></pre><button type="button" class="copy">Copy</button></div>
       <p>To check a single new port, pass <code>--only</code> with its Mathlib name or Peanlib ID. Repeat the option for more names. Each selected check includes the supporting PA proofs and leaves the global comparison record unchanged.</p>
@@ -123,14 +123,17 @@ node survey/compare.mjs</code></pre><button type="button" class="copy">Copy</but
 node survey/compare.mjs --only Nat.sqrt_pos --only nat_sqrt_lt</code></pre><button type="button" class="copy">Copy</button></div>
       <p>A file marked “All matched” means all source-indexed theorems have verified ports. This does not imply a port of every definition, tactic, dependency or importing file.</p>
     </section>
-    <section class="paper" id="counterparts"><h2>Why a PA proof can have an open comparison</h2>
-      <p>Consider the natural-number predicate “n is odd”. Peanlib writes this as ∃ k, n = 2k + 1. The <a href="library.html#nat_odd_iff">parity criterion</a> proves its equivalence to remainder one in PA. The standalone Lean proof and a module with a direct arithmetic statement are both available.</p>
-      <p>The original Mathlib declaration uses the generic <code>Odd</code> predicate with a semiring instance. Even a Lean theorem that merely repeats this hypothesis inherits a dependency on <code>propext</code> at our pinned revision. The same happens for <code>Nat.Prime</code>. The implementation of <code>Nat.totient</code> also depends on <code>Classical.choice</code> and <code>Quot.sound</code>. These observations concern the Lean types and definitions, and say nothing about independence from PA.</p>
-      <p>Use <code>node survey/type-dependencies.mjs</code> with the pinned Mathlib workspace to check the list. It follows constants in the theorem types. It never imports the source proofs into a Peanlib certificate. The full comparison still needs an accepted PA certificate and an independent Lean replay.</p>
-      <p>We record a <strong>PA-only</strong> result when the certificate proves exactly the proposed arithmetic translation. It contributes no exact source credit. Use the PA ID to import it. A verified source port additionally needs a checked comparison at the exact original type with zero axiom dependencies.</p>
-      <div class="sample"><pre><code>node peanlib.mjs mathlib Nat.odd_iff
-node peanlib.mjs module OddKit nat_odd_iff
-lean replays/nat_odd_iff.lean</code></pre><button type="button" class="copy">Copy</button></div>
+    <section class="paper" id="counterparts"><h2>Use Mathlib notation without adding axioms</h2>
+      <p>Mathlib’s <code>Odd</code> uses a semiring instance whose proofs depend on <code>propext</code>. This axiom converts <code>P ↔ Q</code> to <code>P = Q</code>. Peanlib uses both implications directly. The <a href="library.html#nat_odd_iff">parity criterion</a> uses <code>∃ k, n = 2*k + 1</code>. For <code>Nat.Prime</code>, Peanlib uses the original definition of irreducibility with the same natural operations and axiom-free proofs of their laws.</p>
+      <div class="sample"><pre><code>node peanlib.mjs module View --mathlib Nat.odd_iff Nat.prime_two Nat.dist_comm</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>This builds a standalone PA module, then builds and imports <code>AsMathlib</code> using the pinned dependencies above. Add <code>--lean-path</code> to inherit an existing Mathlib search path. To use the results, put the output directory on your project’s Lean search path.</p>
+      <div class="sample"><pre><code>import AsMathlib
+
+example : Nat.Prime 2 := Peanlib.AsMathlib.nat_prime_two
+#print axioms Peanlib.AsMathlib.nat_prime_two</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>The saved theorem’s type is definitionally equal to the original. Lean checks both conversion and assignment at the original type. The saved theorem reports zero axioms. A new declaration explicitly written with Mathlib’s instance can have additional dependencies in its own type.</p>
+      <p>Run <code>node survey/type-dependencies.mjs</code> to check the source types. Run <code>node tests/mathlib.mjs</code> to check the exports and rejection tests. Proof erasure in compiled programs does not decide either audit.</p>
+      <p>“Awaiting match” means the pinned arithmetic translation has a checked PA proof and its own Lean replay. Until the kernel also verifies the exact comparison, the entry receives no source credit.</p>
     </section>
     <section class="paper" id="contribute"><h2>Add a proof</h2>
       <p>Register a generator in <code>tools/proofs.mjs</code> with dependencies before consumers. Use the binder helpers in <code>tools/calculus.mjs</code>. The proof may use existing Peanis tactics, which expand into certificates.</p>

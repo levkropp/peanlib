@@ -10,7 +10,7 @@
   let shown=sorted,selected=catalog.get('nat_dist_triangle_inequality')||lemmas[0],at=0
   const size=11
   $('libraryIntro').textContent=fmt(lemmas.length)+' individually replayable PA lemmas and '+fmt(defs.length)+' predicate templates. Every lemma has a standalone Lean proof.'
-  const typeName=r=>r.type==='definition'?'Predicate':r.port?'Mathlib port':r.counterpart?'PA only':'PA lemma'
+  const typeName=r=>r.type==='definition'?'Predicate':r.port?'Mathlib port':r.counterpart?'Awaiting match':'PA lemma'
   const heading=r=>'<i class="mark '+(r.type==='definition'?'other':r.port?'verified':r.counterpart?'counterpart':'ready')+'"></i>'+typeName(r)
   function results(){
     $('count').textContent=fmt(shown.length)+' '+(shown.length===1?'entry':'entries')

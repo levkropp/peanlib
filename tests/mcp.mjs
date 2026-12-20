@@ -46,18 +46,25 @@ call('mathlib',{name:'Nat.factorial_zero'},r=>{
   assert.deepEqual(r.needs,['factorial_total'])
 })
 call('mathlib',{name:'Nat.odd_iff'},r=>{
-  assert.equal(r.state,'open')
-  assert.equal(r.id,undefined)
-  assert.equal(r.counterpart.id,'nat_odd_iff')
-  assert.equal(r.counterpart.exactType,false)
+  assert.equal(r.state,'verified')
+  assert.equal(r.id,'nat_odd_iff')
   assert.deepEqual(r.mathlibTypeAxioms,['propext'])
-  assert.equal(sha(line(r.task)),r.counterpart.taskSHA256)
+  assert.equal(r.exact.name,'Peanlib.AsMathlib.nat_odd_iff')
+  assert.ok(r.exact.normalized)
+  assert.deepEqual(r.exact.axioms,[])
+  assert.deepEqual(r.exact.premises,[])
+  assert.equal(sha(line(r.task)),r.sha256)
 })
-call('search',{query:'Nat.odd_iff',kind:'counterpart'},r=>{
-  assert.equal(r.results[0].counterpart,'nat_odd_iff')
-  assert.equal(r.results[0].state,'open')
+call('search',{query:'Nat.odd_iff',kind:'counterpart'},r=>assert.equal(r.total,0))
+call('search',{query:'Nat.odd_iff',kind:'verified'},r=>{
+  assert.equal(r.results[0].id,'nat_odd_iff')
+  assert.equal(r.results[0].state,'verified')
 })
-call('search',{query:'Nat.odd_iff',kind:'verified'},r=>assert.equal(r.total,0))
+call('mathlib',{name:'Nat.exists_infinite_primes'},r=>{
+  assert.deepEqual(r.needs,['factorial_total','least_prime_le_factorial_succ'])
+  assert.deepEqual(r.exact.axioms,[])
+  assert.equal(r.exact.kernel,'defeq')
+})
 call('mathlib',{name:'RiemannHypothesis'},err)
 const task=['pa',['=',0,0],'?'],draft=['pa',task[1],'rfl']
 const complex={task:json('examples/twice.task.json'),draft:json('examples/twice.draft.json')}
@@ -183,7 +190,8 @@ call('module',{task,draft:mismatched},err)
 call('module',{task:aca,draft:['aca0',task[1],'rfl']},err)
 call('module',{draft},err)
 call('module',{},err)
-for(const args of [{names:['x'],directory:'../'}, {names:[1]}, {names:Array(9).fill('nat_dist_comm')}]){
+for(const args of [{names:['x'],directory:'../'}, {names:[1]}, {names:Array(9).fill('nat_dist_comm')},
+    {names:['Nat.prime_two'],mathlib:true}, {names:['Nat.prime_two'],mathlib:'skip-audit'}]){
   send('tools/call',{name:'peanlib_module',arguments:args},r=>assert.equal(r.error.code,-32602))
 }
 const estimate=['pa',['qnear',[1,0,1],[1,0,2],1,5],['both',['witness',0,'simp'],['witness',12,'simp']]]

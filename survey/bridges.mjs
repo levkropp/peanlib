@@ -57,6 +57,7 @@ function proposition(t,env=[]){
     return [infix(logic[op][0],a,b),call(logic[op][1],[x,y])]
   }
   const prim={'=':['=',null],le:['≤','nleIff'],lt:['<','nltIff'],dvd:['∣','nDvdIff'],modEq:['sameMod','nModEqIff'],even:['twiceNat','nEvenIff'],
+    odd:['oddNat','nOddIff'],prime:['primeNat','nPrimeIff'],
     coprime:['Nat.Coprime','nCoprimeIff']}
   assert.ok(Object.hasOwn(prim,op),'Unsupported comparison relation '+op)
   const [rel,proof]=prim[op],aux=[]
@@ -95,7 +96,10 @@ export function bridge(target,id){
   assert.equal(sha(read(task)),target.sha256)
   assert.match(target.name,/^[A-Za-z_][A-Za-z0-9_.'₀-₉]*$/u)
   const {prelude,cert}=replayParts(id,src)
-  const [statement,proof]=proposition(target.ast)
+  const [statement,logical]=proposition(target.ast)
+  const limit=target.name==='Nat.exists_infinite_primes'
+  const extra=limit?['factorial_total','least_prime_le_factorial_succ']:[]
+  const proof=limit?'primeWindowIff '+extra.map(id=>resultNs(id)+'.exportedNegative').join(' '):logical
   const [_,negative]=src.match(/^theorem exportedNegative :\n    (.+) :=$/m)
   const code=`namespace ${resultNs(id)}
 open Peanlib.Compare
@@ -116,8 +120,8 @@ run_cmd do
 
 end ${resultNs(id)}
 `
-  const needs=[...new Set(target.requires.map(k=>graphFns[k]?.[2]).filter(Boolean))]
-  return {id,needs,name:target.name,module:'Mathlib.'+target.path.replaceAll('/','.'),prelude,cert,code,statement,task:r.sha256.task,replay:r.sha256.replay}
+  const needs=[...new Set(target.requires.map(k=>graphFns[k]?.[2]).filter(Boolean).concat(extra))]
+  return {id,needs,ast:target.ast,normalized:target.requires.some(p=>['prime','odd'].includes(p)),name:target.name,module:'Mathlib.'+target.path.replaceAll('/','.'),prelude,cert,code,statement,task:r.sha256.task,replay:r.sha256.replay}
 }
 
 // Every non-primitive recursion needs its own proved totality. Include
@@ -137,7 +141,7 @@ export function comparisonLemmas(){
     .replace('end Peanlib.Compare',read('survey/Numbers.lean.inc')+'\n'+read('survey/Recurrence.lean.inc')+'\n'+
       read('survey/Roots.lean.inc')+'\n'+read('survey/Logarithms.lean.inc')+'\n'+
       read('survey/Fibonacci.lean.inc')+'\n'+read('survey/Choose.lean.inc')+'\n'+
-      read('survey/Bounded.lean.inc')+'\nend Peanlib.Compare')
+      read('survey/Bounded.lean.inc')+'\n'+read('survey/Elementary.lean.inc')+'\nend Peanlib.Compare')
 }
 
 export function pureModule(rows){
@@ -158,29 +162,119 @@ export function sourceName(name){
     'Lean.Name.anonymous')
 }
 
+// A proof of the correspondence for a whole statement is assembled from
+// the two-way conversion of one predicate and ordinary logical congruence.
+// No proof of a Mathlib theorem occurs in an adapter.
+function primeChange(t,env=[]){
+  const [op,...args]=t
+  if(op==='prime')return call('Peanlib.MathlibView.primeIff',[proofTerm(args[0],env)[0]])
+  if(op==='all'||op==='ex'){
+    const x='a'+env.length,body=primeChange(args[0],[x,...env])
+    if(body==='Iff.rfl')return body
+    return call(op==='all'?"forall_congr'":'exists_congr',
+      ['(fun '+(body.includes(x)?x:'_')+' : Nat => '+body+')'])
+  }
+  if(op==='not'){
+    const body=primeChange(args[0],env)
+    return body==='Iff.rfl'?body:call('imp_congr',[body,'Iff.rfl'])
+  }
+  const logic={imp:'imp_congr',iff:'Peanlib.MathlibView.mapIff',and:'and_congr',or:'or_congr'}
+  if(!Object.hasOwn(logic,op))return 'Iff.rfl'
+  const subs=args.map(a=>primeChange(a,env))
+  return subs.every(s=>s==='Iff.rfl')?'Iff.rfl':call(logic[op],subs)
+}
+
+const asMathlib=id=>'Peanlib.AsMathlib.'+id
+export function adapter({statement,id,ast}){
+  const same=statement.replaceAll(/\bprimeNat\b/g,'Peanlib.MathlibView.prime')
+  const proof=resultNs(id)+'.original'
+  if(same===statement)return {type:same,body:proof}
+  return {type:same,body:'(show '+statement+' ↔ '+same+' from\n    '+primeChange(ast)+').mp '+proof}
+}
+
 export function mathlibModule(rows,base){
   const imports=[...new Set(rows.map(r=>r.module))].sort()
-  const pairs=rows.map(({name,id})=>'    ('+sourceName(name)+', ``'+resultNs(id)+'.original, `Peanlib.AsMathlib.'+id+')')
+  const clean=rows.filter(r=>r.normalized)
+  const view=clean.some(r=>r.statement.includes('primeNat'))?read('survey/PrimeView.lean.inc'):''
+  const declarations=clean.map(row=>{
+    const {type,body}=adapter(row)
+    return 'theorem '+asMathlib(row.id)+' :\n    '+type+' :=\n  '+body
+  })
+  const pairs=rows.map(({name,id,normalized})=>'    ('+sourceName(name)+', ``'+resultNs(id)+'.original, `'+asMathlib(id)+', '+Boolean(normalized)+')')
   return `import ${base}
 ${imports.map(m=>'import '+m).join('\n')}
 
--- There is no invocation of a Mathlib proof. Assign a constant built
--- before importing Mathlib to the original type, even for implicit binders.
 set_option Elab.async false
+set_option maxHeartbeats 32000000
+set_option maxRecDepth 16384
+${view}
+open Peanlib.Compare
+${declarations.join('\n\n')}
+
+-- Check both the PA-derived clean theorem and its exact external view.
+-- No theorem at a dependency-bearing spelling is saved. Kernel conversion
+-- compares the types themselves. A typed let checks the actual application
+-- at the unmodified Mathlib type, including its implicit arguments.
 open Lean in
 run_cmd do
-  let pairs : List (Name × Name × Name) := [
+  let pairs : List (Name × Name × Name × Bool) := [
 ${pairs.join(',\n')}]
   let mut count := 0
-  for (source, proof, aliasName) in pairs do
+  for (source, proof, aliasName, normalized) in pairs do
     let env ← getEnv
     let some (.thmInfo t) := env.find? source | throwError "not a theorem: {source}"
     let some (.thmInfo p) := env.find? proof | throwError "missing Peanlib theorem: {proof}"
     unless t.levelParams.isEmpty && p.levelParams.isEmpty do throwError "unexpected universe parameters"
-    Elab.Command.liftCoreM <| addDecl (.thmDecl { name := aliasName, levelParams := [], type := t.type, value := mkConst proof })
-    let deps ← collectAxioms aliasName
-    unless deps.isEmpty do throwError "unexpected axioms in {aliasName} = {deps}"
+    unless normalized do
+      Elab.Command.liftCoreM <| addDecl (.thmDecl { name := aliasName, levelParams := [], type := t.type, value := mkConst proof })
+    let next ← getEnv
+    let some (.thmInfo q) := next.find? aliasName | throwError "missing exact theorem: {aliasName}"
+    unless q.levelParams.isEmpty do throwError "unexpected parameters: {aliasName}"
+    for n in [proof, aliasName] do
+      let deps ← collectAxioms n
+      unless deps.isEmpty do throwError "unexpected axioms in {n} = {deps}"
+    let .ok true := Kernel.isDefEq next {} t.type q.type
+      | throwError "kernel rejected type conversion: {source}"
+    let term := Expr.letE \`checked t.type (mkConst aliasName) (.bvar 0) false
+    let .ok _ := Kernel.check next {} term
+      | throwError "kernel rejected assignment: {source}"
     count := count + 1
   IO.println s!"Kernel checked {count} original Mathlib signatures with zero axioms."
+`
+}
+// Re-import the compiled module. Reconstruct the exact source type and
+// compare it to the stored theorem independently of the adapter code.
+// Compare the audited type-level dependencies as well. A new dependency
+// upstream can never be silently accepted as an "erasure".
+export function importAudit(rows,dependencies,base='AsMathlib'){
+  const pairs=rows.map(({name,id})=>'    ('+sourceName(name)+', ``'+asMathlib(id)+', #'+JSON.stringify(dependencies.get(name))+')')
+  return `import ${base}
+
+set_option maxHeartbeats 32000000
+set_option maxRecDepth 16384
+open Lean in
+run_cmd do
+  let rows : Array (Name × Name × Array String) := #[
+${pairs.join(',\n')}]
+  let mut cache : NameMap (Array Name) := {}
+  for (source, aliasName, expected) in rows do
+    let env ← getEnv
+    let some (.thmInfo t) := env.find? source | throwError "missing source: {source}"
+    let some (.thmInfo p) := env.find? aliasName | throwError "missing export: {aliasName}"
+    let deps ← collectAxioms aliasName
+    unless deps.isEmpty do throwError "unexpected axioms in {aliasName} = {deps}"
+    let .ok true := Kernel.isDefEq env {} t.type p.type
+      | throwError "different type after import: {source}"
+    let mut found : Array String := #[]
+    for c in t.type.getUsedConstants do
+      let ds ← match cache.find? c with
+        | some a => pure a
+        | none => collectAxioms c
+      cache := cache.insert c ds
+      for a in ds do
+        unless found.contains a.toString do found := found.push a.toString
+    unless found.size == expected.size && expected.all found.contains do
+      throwError "unexpected original type dependencies in {source} = {found}"
+  IO.println s!"Re-imported {rows.size} axiom-free theorems at the exact source types."
 `
 }

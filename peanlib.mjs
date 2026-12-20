@@ -13,7 +13,7 @@ const [action='help',...args]=process.argv.slice(2)
 const input=path=>parse(readFileSync(path==='-'?0:path,'utf8'))
 const usage=['status','search QUERY [KIND]','show NAME','mathlib NAME','specialize NAME TERMS',
   'formula NAME TERMS','linear TASK [NEW_DIRECTORY]','link TASK DRAFT [OUTPUT]','verify TASK DRAFT [NEW_DIRECTORY]',
-  'emit TASK DRAFT','module NEW_DIRECTORY [--peanis] [--draft TASK DRAFT | --linear TASK] [--all | NAME ...]',
+  'emit TASK DRAFT','module NEW_DIRECTORY [--peanis] [--mathlib [--lean-path]] [--draft TASK DRAFT | --linear TASK] [--all | NAME ...]',
   'tools','call TOOL JSON_OR_DASH','version']
 const api=client()
 async function main(){
@@ -32,11 +32,13 @@ async function main(){
     case 'formula':return api.call('peanlib_predicate',{name:a,terms:parse(b??'[]')})
     case 'module':{
       if(!a||a.startsWith('--'))throw Error('Expected a new output directory')
-      let all=false,linked=false,result
+      let all=false,linked=false,mathlib=false,inherit=false,result
       const ids=[]
       for(let i=1;i<args.length;i++){
         const arg=args[i]
         if(arg==='--peanis'&&!linked){linked=true;continue}
+        if(arg==='--mathlib'&&!mathlib){mathlib=true;continue}
+        if(arg==='--lean-path'&&!inherit){inherit=true;continue}
         if(arg==='--all'&&!all){all=true;continue}
         if(arg==='--linear'&&!result&&i+1<args.length){
           result=await api.linear(input(args[++i]))
@@ -52,7 +54,8 @@ async function main(){
         ids.push(arg)
       }
       if(all&&ids.length)throw Error('Choose either --all or individual lemma names')
-      return compileModule(all?names():ids,{directory:a,linked,result})
+      if(inherit&&!mathlib)throw Error('--lean-path requires --mathlib')
+      return compileModule(all?names():ids,{directory:a,linked,result,mathlib:mathlib?(inherit?'lean-path':'lake'):undefined})
     }
     case 'linear':{
       if(args.length<1||args.length>2)throw Error('Expected TASK [NEW_DIRECTORY]')
