@@ -6,6 +6,7 @@ import {read,sha} from '../tools/environment.mjs'
 import {receipt,paths} from '../tools/records.mjs'
 
 const graphFns={
+  sqrt:['Nat.sqrt','nSqrtIff'],log2:['Nat.log2','nLog2Iff','power_total'],
   pow:['^','nPowerIff','power_total'],factorial:['facNat','nFactorialIff','factorial_total'],
   gcd:['Nat.gcd','nGcdIff'],lcm:['Nat.lcm','nLcmIff'],div:['/','ndivIff'],mod:['%','nmodIff'],dist:['delta','distIff'],sub:['-','nsubIff'],min:['min','nminIff'],max:['max','nmaxIff']
 }
@@ -129,7 +130,8 @@ export function auxiliaryProofs(rows){
 
 export function comparisonLemmas(){
   return read('survey/Graphs.lean').replace(/^import .+$/gm,'')
-    .replace('end Peanlib.Compare',read('survey/Numbers.lean.inc')+'\n'+read('survey/Recurrence.lean.inc')+'\nend Peanlib.Compare')
+    .replace('end Peanlib.Compare',read('survey/Numbers.lean.inc')+'\n'+read('survey/Recurrence.lean.inc')+'\n'+
+      read('survey/Roots.lean.inc')+'\nend Peanlib.Compare')
 }
 
 export function pureModule(rows){

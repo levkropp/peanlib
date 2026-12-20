@@ -8,9 +8,16 @@ import {checkout,environment} from './workspace.mjs'
 import {targets,mappings,checkTargets} from './targets.mjs'
 import {bridge,pureModule,mathlibModule,auxiliaryProofs} from './bridges.mjs'
 
-export function prepare(all=targets()){
+export function prepare(all=targets(),selection=[]){
   checkTargets(all)
-  const rows=[...mappings(all)].map(([name,id])=>bridge(all.get(name),id))
+  const ports=mappings(all)
+  const byId=new Map([...ports].map(([name,id])=>[id,name]))
+  const requested=selection.map(n=>ports.has(n)?n:byId.get(n))
+  assert.ok(requested.every(Boolean),'Choose mapped Mathlib names or Peanlib IDs')
+  const wanted=new Set(requested)
+  assert.equal(wanted.size,selection.length,'Duplicate theorem selection')
+  const rows=[...ports].filter(([name])=>!wanted.size||wanted.has(name))
+    .map(([name,id])=>bridge(all.get(name),id))
   const support=auxiliaryProofs(rows)
   const pure=pureModule([...support,...rows]),exact=mathlibModule(rows,'PeanlibPure')
   const evidence={lean:'4.33.1',peanis:pin,mathlib:revision,source:sha(pure),comparison:sha(exact),
@@ -27,12 +34,24 @@ export function checkComparisons(all){
   return evidence.declarations
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const flags=process.argv.slice(2)
-  assert.ok(flags.every(f=>['--pure','--write','--lean-path','--generate'].includes(f)))
+  const flags=[],only=[]
+  for(let i=2;i<process.argv.length;i++){
+    const arg=process.argv[i]
+    if(arg==='--only'){
+      const name=process.argv[++i]
+      assert.ok(name&&!name.startsWith('-'),'--only needs a mapped name or ID')
+      only.push(name)
+    }else{
+      assert.ok(['--pure','--write','--lean-path','--generate'].includes(arg),'Unknown option '+arg)
+      flags.push(arg)
+    }
+  }
   const pureOnly=flags.includes('--pure'),write=flags.includes('--write'),generate=flags.includes('--generate')
-  assert.ok(!write||(!pureOnly&&!generate),'A full successful signature check is required to record comparisons')
-  const {pure,exact,evidence,rows,support}=prepare()
-  const stage='.work/comparison/',name=stage+'PeanlibPure',test=stage+'AsMathlib.lean'
+  assert.ok(!write||(!pureOnly&&!generate&&!only.length),'A full successful signature check is required to record comparisons')
+  const {pure,exact,evidence,rows,support}=prepare(targets(),only)
+  const stage='.work/comparison/'+(only.length?'selected-'+evidence.source.slice(0,16)+'/':'')
+  const name=stage+'PeanlibPure',test=stage+'AsMathlib.lean'
+  if(only.length)console.log('Selected',rows.map(r=>r.name).join(', '), '→',stage,'(coverage unchanged)')
   save(name+'.lean',pure)
   save(test,exact)
   if(generate){
@@ -55,6 +74,6 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
       console.log(audit.trim())
       if(write)save('sources/comparisons.json',pretty(evidence))
     }
-    assert.ok(read('sources/comparisons.json')===pretty(evidence),'Stale comparison record')
+    if(!only.length)assert.ok(read('sources/comparisons.json')===pretty(evidence),'Stale comparison record')
   }
 }

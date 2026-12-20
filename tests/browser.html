@@ -128,6 +128,7 @@ async function suite(){
     for(const doc of ['guide','mcp']){
       await openDoc(doc+'.html')
       for(const n of [320,375,760,960,1280])await width(n)
+      check(all('pre code').every(c=>!c.textContent.includes('\\n')),doc+' copyable commands')
       check(q('nav [aria-current]')&&q('main h1'),doc+' nav')
       check(all('main a[href^="#"]').every(a=>d.getElementById(a.hash.slice(1))),doc+' anchors')
     }

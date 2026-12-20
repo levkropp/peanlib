@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {readdirSync} from 'node:fs'
-import {here,json,read,sha,line,pin} from '../tools/environment.mjs'
+import {here,json,read,sha,line,pin,run} from '../tools/environment.mjs'
 import {paths,receipt,inventory as proofIds} from '../tools/records.mjs'
 import {inventory,classify,floorPercent,pages,status,lookup} from '../tools/progress.mjs'
 import {translation} from '../survey/translate.mjs'
@@ -9,6 +9,7 @@ import {entry} from '../tools/sequence.mjs'
 import {lower} from '../tools/calculus.mjs'
 import {formula} from '../tools/library.mjs'
 import {checkTargets} from '../survey/targets.mjs'
+import {prepare} from '../survey/compare.mjs'
 
 const original=json('sources/foundation.json')
 assert.equal(original.checker,pin)
@@ -29,7 +30,9 @@ assert.equal(status(data).exactPAProvableDenominator,null)
 assert.ok(s.recognized>=474)
 const dist=files.find(f=>f.path==='Data/Nat/Dist')
 assert.deepEqual([dist.total,dist.verified,dist.others,dist.state],[21,21,1,'matched'])
-assert.ok(s.verified>=21)
+const roots=files.find(f=>f.path==='Data/Nat/Sqrt')
+assert.deepEqual([roots.total,roots.verified,roots.state],[34,34,'matched'])
+assert.ok(s.verified>=55)
 assert.ok(files.some(f=>f.path.startsWith('Analysis/')&&f.state==='unreviewed'))
 assert.equal(classify({verified:1,recognized:2,total:3}),'partial')
 assert.equal(classify({verified:0,recognized:0,total:0}),'other')
@@ -62,6 +65,18 @@ for(const [name,t] of all){
     assert.equal(match.from,'exportedNegative')
   }
 }
+const selected=prepare(all,['Nat.factorial_zero','nat_factorial_one'])
+assert.equal(selected.rows.length,2)
+assert.deepEqual(selected.support.map(x=>x.id),['factorial_total'])
+assert.match(selected.pure,/namespace Peanlib\.Checked\.factorial_total/)
+assert.doesNotMatch(selected.exact,/Nat\.dist_comm/)
+assert.throws(()=>prepare(all,['Nat.dist_comm','nat_dist_comm']))
+assert.throws(()=>prepare(all,['not_mapped']))
+const before=sha(read('sources/comparisons.json'))
+for(const args of [['--only'],['--only','--generate'],['--only','Nat.dist_comm','--write']]){
+  run(process.execPath,['survey/compare.mjs',...args],{status:1})
+}
+assert.equal(sha(read('sources/comparisons.json')),before)
 const drift=new Map(all)
 drift.delete('Nat.dist_comm')
 assert.throws(()=>checkTargets(drift))

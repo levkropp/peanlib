@@ -2,8 +2,8 @@
   "lean": "4.33.1",
   "peanis": "eeb77c79c5cb80abfa709301af9cc02f0c346081",
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-  "source": "b2489b18b6027eae542d92340f2c132e7f89621f6bb910f82d65676f25b0748e",
-  "comparison": "0d8e6ad23be3b7b23ba7f6061bbdd7d49c6ef297b2a3f2288ef1d90b5f99db54",
+  "source": "66566d25ba6e1c6a765d86d4345b5d5cbae327ed4234f24981811298be8c9dbb",
+  "comparison": "5a9e60824a521d90f41ad8de3e77a38013c776c27079276edd55ba6b22df972d",
   "support": [
     {
       "id": "factorial_total",
@@ -2523,6 +2523,416 @@
         "power_total"
       ],
       "bridge": "e30766a97e0a5f00491b9a3c47bc78cf448b42b5a55dcaeb81da27caddfbb7ad",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_le'",
+      "id": "nat_sqrt_le_prime",
+      "task": "e829f90393f01f47739776703b69d6f3c431c9bfa0f55de98bc385b171b030d4",
+      "replay": "ee2613dc8adc51f3db290b634a1a4853e88723049cc9e3561e60dfdd445093fd",
+      "statement": "(∀ a0 : Nat, (((Nat.sqrt a0) ^ 2) ≤ a0))",
+      "needs": [
+        "power_total"
+      ],
+      "bridge": "75c46cd579a8b68f31401620e14bf000e1ea302b9a0ee84e99d03f8e58a86477",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.lt_succ_sqrt'",
+      "id": "nat_lt_succ_sqrt_prime",
+      "task": "6572632a7a6f4e80809b70012f08e1ed6fee65df9296cc92961bb15a0734ad25",
+      "replay": "b26162216e7fbaf84eb00e89f844c4626af20b9e929e8328b9fb9ff0f8fa12cc",
+      "statement": "(∀ a0 : Nat, (a0 < ((Nat.succ (Nat.sqrt a0)) ^ 2)))",
+      "needs": [
+        "power_total"
+      ],
+      "bridge": "fd828c378556fa6270dc23f052e14551823563f66a064c4115dbfad12682bb98",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_le_add",
+      "id": "nat_sqrt_le_add",
+      "task": "83aaee9ae44989d4fc57e0357e8197155b71b39234926618caa73f4ba7007eda",
+      "replay": "446db54546cb161598f9d9080b32fbac56404a70e4b43ffed7c87852a77ab68f",
+      "statement": "(∀ a0 : Nat, (a0 ≤ ((((Nat.sqrt a0) * (Nat.sqrt a0)) + (Nat.sqrt a0)) + (Nat.sqrt a0))))",
+      "bridge": "fda982e5fcd5c533bb0f5dea24d4e669fddd4380235c46cbca5acd067efdc073",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.le_sqrt",
+      "id": "nat_le_sqrt",
+      "task": "9c70b619d65e4080ad4a6caff3a5e7ff65ec9393ceccef0bd26a6e6ea4c00800",
+      "replay": "9002507c70a224e2dff0072d93f9763131f5fb28ca81d3dfcdaefc17b4808ad8",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((a0 ≤ (Nat.sqrt a1)) ↔ ((a0 * a0) ≤ a1))))",
+      "bridge": "af1776538708bfb92d6a2c2eff62fe815c7b7291388962a95999199dd56df2e8",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.le_sqrt'",
+      "id": "nat_le_sqrt_prime",
+      "task": "f9f43420777e64e97d543c44e3e26da75c0292ea65c371c6f984c09e289a3632",
+      "replay": "82a23e98bf15028d744b8b77267d6af8ffb19e3b34f73c68cadc0a2e94d5aa20",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((a0 ≤ (Nat.sqrt a1)) ↔ ((a0 ^ 2) ≤ a1))))",
+      "needs": [
+        "power_total"
+      ],
+      "bridge": "a63c35f1533178fa9c4d116a0525759a6d8f1a466dd18c9767314ce04df046e0",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_lt",
+      "id": "nat_sqrt_lt",
+      "task": "0039b7e13c211da3acc997f8d01bb165e81c8706e05567698e67b4bea1180c92",
+      "replay": "b01d8be72cf1017dc95e0efe70b79ca71b612b89de812a61bbe5f0a0f43ceef2",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, (((Nat.sqrt a0) < a1) ↔ (a0 < (a1 * a1)))))",
+      "bridge": "691ab8405480e19d65852f3e5d7868523321f64aee0a0f14e68153dfa1964f0e",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_lt'",
+      "id": "nat_sqrt_lt_prime",
+      "task": "a4a4f709af911f0ee1ebac8b560b4ec9432506a3faccfb8375203a859e53901e",
+      "replay": "46933b3b891c95043af6c0067f8eecf77eee99d68cf4bd761430876bd0e76ac5",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, (((Nat.sqrt a0) < a1) ↔ (a0 < (a1 ^ 2)))))",
+      "needs": [
+        "power_total"
+      ],
+      "bridge": "26f13be89c97b15578d573122ccd87b9d48bf4d0f1a26a4d7eb2c83fe7a41049",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_le_self",
+      "id": "nat_sqrt_le_self",
+      "task": "86bbc85d5ccec6d457b893e57c211c4fb45c0036ba8ad6916b0eca53643cdf1e",
+      "replay": "240ae0edd6a1e51174e93847adaefe2fb223691c0d17f887cacea878775f55d1",
+      "statement": "(∀ a0 : Nat, ((Nat.sqrt a0) ≤ a0))",
+      "bridge": "47831fc049379b0e1485b511afdca1c4d9d2c7ca914c09b82e0f80efeaa60b87",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_le_sqrt",
+      "id": "nat_sqrt_le_sqrt",
+      "task": "000702d26ea7450b0bb1158a683f53ad837cec939d764176bd015041d6cec4ec",
+      "replay": "76f043bb86c48496b3d8aca3ae9635a70dd5941c30e18241111dd9831315e259",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((a0 ≤ a1) → ((Nat.sqrt a0) ≤ (Nat.sqrt a1)))))",
+      "bridge": "85eb9235b5cef00f33258b9c9b14f3d4c3866709ed37359e514abe970379ccdb",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.eq_sqrt",
+      "id": "nat_eq_sqrt",
+      "task": "72bd0b616ebfaf67fbdc0dcd20ae5b6a95b47036f4ef7432c2f273842abd9827",
+      "replay": "adfe4a1f85210530e97b07610b418ca4d8389de36ffcfb9282a8cc3b4713371d",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((a1 = (Nat.sqrt a0)) ↔ (((a1 * a1) ≤ a0) ∧ (a0 < ((a1 + 1) * (a1 + 1)))))))",
+      "bridge": "fd843f23377ff5ffe81a5060659c771531fce132feb01840e5d7a60d2e3e6123",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.eq_sqrt'",
+      "id": "nat_eq_sqrt_prime",
+      "task": "4d51f7df4b06584aeab48863a1eaef54892fad231ad3695b5629b2b16794711a",
+      "replay": "ea651094bc95bae09326ad9f6cc011b263487190ef7c7df5703522f503859058",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((a1 = (Nat.sqrt a0)) ↔ (((a1 ^ 2) ≤ a0) ∧ (a0 < ((a1 + 1) ^ 2))))))",
+      "needs": [
+        "power_total"
+      ],
+      "bridge": "1bbde412894398db904c1166e28b70c66e6ac66c3fe7d83b2e225e81acfdade8",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.le_three_of_sqrt_eq_one",
+      "id": "nat_le_three_of_sqrt_eq_one",
+      "task": "13aef598419a55a4039eb630dd6d9eecbd3f5ed7976ca5e2c54db7ea02ebb1b3",
+      "replay": "0f3e9681b047dafbb89a457afbd2ab9219047c3491a2380e6d1bab34bf4da569",
+      "statement": "(∀ a0 : Nat, (((Nat.sqrt a0) = 1) → (a0 ≤ 3)))",
+      "bridge": "aa998d2987726464ef72a9af57abcc79ed89d772268f8ebe9c0dd1e9443a948c",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_lt_self",
+      "id": "nat_sqrt_lt_self",
+      "task": "0e340a2cdcd44afd16642ab52be208bed8d6c957050565f57b7d84380f378de9",
+      "replay": "55b12d5476b803a38a56890f985a4cc72d482b033673daff17c109e5e1ed8d66",
+      "statement": "(∀ a0 : Nat, ((1 < a0) → ((Nat.sqrt a0) < a0)))",
+      "bridge": "356f383956482848649789fcc5f6ce077432c1db44a96e5be378108bb62d7ed6",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_pos",
+      "id": "nat_sqrt_pos",
+      "task": "d48b5cfdb193ac6803307d59a4bdb28728d0a6ad74354a4cac1ae6079126e0ca",
+      "replay": "9e1b13120743cec53e8c0dafedcec1a43cf9d90045708344e107bdf701d87b47",
+      "statement": "(∀ a0 : Nat, ((0 < (Nat.sqrt a0)) ↔ (0 < a0)))",
+      "bridge": "42e12bc3988944ad697c604ac13dcf25bc80f93e93200773b51ed47a5706e826",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_add_eq",
+      "id": "nat_sqrt_add_eq",
+      "task": "9ff45c115ddec96f37a6efe03d82e1fbaf93b4f10d3aa659771ff2e8ff7028b3",
+      "replay": "aa7d111bfd02b5d68033c2027ec42de62b18e03b1952d5d8ff99b159fe7d0e39",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((a0 ≤ (a1 + a1)) → ((Nat.sqrt ((a1 * a1) + a0)) = a1))))",
+      "bridge": "c039a936f5e2cbcfc7d7af94d8b704be2c5cec4d2f71d8474acf153aa63af95c",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_add_eq'",
+      "id": "nat_sqrt_add_eq_prime",
+      "task": "55a915b63077bf1864b120b75094b481a13c83be5ede7d9bb7bee21c0e914ef6",
+      "replay": "7ee2672ab532c5f2d437dfe58469b30b8168288d4c1dc0815673d4503dcd0beb",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((a0 ≤ (a1 + a1)) → ((Nat.sqrt ((a1 ^ 2) + a0)) = a1))))",
+      "needs": [
+        "power_total"
+      ],
+      "bridge": "659285954ca8b1fffbe11c29d189eed830e2bf51295c3a072b71e1824720a07f",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_eq",
+      "id": "nat_sqrt_eq",
+      "task": "3ed0f7d50678b7bca02308c05b6e4f10fd8ab3050c0962571f7ef30bca23dc7a",
+      "replay": "2f2483b5109a8fd67155148553707c88e37b6df0f2e7e18d51bc23ee9a0bd9d1",
+      "statement": "(∀ a0 : Nat, ((Nat.sqrt (a0 * a0)) = a0))",
+      "bridge": "a105f5d79a384ab042002698a1d3ea87f6f897f39e553eac9bc24b0e9357b5a6",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_eq'",
+      "id": "nat_sqrt_eq_prime",
+      "task": "5829ee5bf70f8cd6567385c59e90412a7d4ecdd93c7863dada22a139309ffc8c",
+      "replay": "778cc792d402560caf6e53f34f5e8bc210ad9a0529ba8303d090fdc72d1ad69b",
+      "statement": "(∀ a0 : Nat, ((Nat.sqrt (a0 ^ 2)) = a0))",
+      "needs": [
+        "power_total"
+      ],
+      "bridge": "d6ceb32dd08440672a32600b0ac17b83200a77a81be5c43e0a53c11293913644",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_succ_le_succ_sqrt",
+      "id": "nat_sqrt_succ_le_succ_sqrt",
+      "task": "f63948f58af38101206a7cf0cd7799c28329149118a6359e94237cb0ce9c8207",
+      "replay": "409a7936bf2d7e8742d5b1191e028a0110fc4915df8d8778754f3110c57336b4",
+      "statement": "(∀ a0 : Nat, ((Nat.sqrt (Nat.succ a0)) ≤ (Nat.succ (Nat.sqrt a0))))",
+      "bridge": "15eeaf388b334aec55af6debcf21f02a78ac4de5d2f357f6c0d243e2228d9469",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_zero",
+      "id": "nat_sqrt_zero",
+      "task": "89f008e878393daf4f35d10c560e8c82ae02ec6d651933a1236debf179d71ea1",
+      "replay": "857f1260f3c173988f891eab3719f34694489aa746960893c422f0014c6b62df",
+      "statement": "((Nat.sqrt 0) = 0)",
+      "bridge": "d532c7105d9c1dc45ae6f159d9a93a7bf47df60d95d003d469c9e9b3cd10c80d",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_one",
+      "id": "nat_sqrt_one",
+      "task": "13e15d2485645d0901fb3848f00f150a1a4c97e244a31eb5aa224b16d082db17",
+      "replay": "ee44ded7dbeafd67ca3c2629deea81d4edbf0c7c2b083ebb7846e0a37454aece",
+      "statement": "((Nat.sqrt 1) = 1)",
+      "bridge": "805735ae3e885bd56889f532fe00366e2ea31aa1f03232d8c182802f38df80f1",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_eq_zero",
+      "id": "nat_sqrt_eq_zero",
+      "task": "c7ee242bfd30c8c55f6a65f686a5773282a0446650eff5abda2deab3fcb9b4a3",
+      "replay": "a50a5e4184266336e9c81482290193389be6d3598b8206290b591ff605ed8827",
+      "statement": "(∀ a0 : Nat, (((Nat.sqrt a0) = 0) ↔ (a0 = 0)))",
+      "bridge": "96c41187c5a94dbafbe55f4237fa93c62a3d6ff57e7575e1b76528e82f99b783",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_two",
+      "id": "nat_sqrt_two",
+      "task": "436b00fb65372f03b33e3aebb21701076c4a083c62e73a85fa26a5d58c85ad5f",
+      "replay": "20f0a1c50570a6ed1abe58d053af4bdce1f67c3c7e6ff19787b49aa931652930",
+      "statement": "((Nat.sqrt 2) = 1)",
+      "bridge": "ba99ce81173ecf4d751cbebaefb52435aa418af30a13e3b29acf1e6eeb8f3407",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.add_one_sqrt_le_of_ne_zero",
+      "id": "nat_add_one_sqrt_le_of_ne_zero",
+      "task": "cb400d64daa878ad9194cf621ec9f6e1542f831b380093fac985996387e6a472",
+      "replay": "b0ef12f58b58178600652cbcd70866f823b2ecae15389fd36472be2add490d97",
+      "statement": "(∀ a0 : Nat, ((¬ (a0 = 0)) → ((Nat.sqrt (a0 + 1)) ≤ a0)))",
+      "bridge": "987ec6c0ee1fcfb01e4b88497679580ccb8819b9515751d5b6163e3cd351da2f",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.exists_mul_self",
+      "id": "nat_exists_mul_self",
+      "task": "8b333545c017ef5574ba720bb7fc4e2cb388683379e829b9fffbbf401f2972ba",
+      "replay": "0a719317ca0cabf29a31745ca02c622544ce24baab4778c0b1e17895fff8e920",
+      "statement": "(∀ a0 : Nat, ((∃ a1 : Nat, ((a1 * a1) = a0)) ↔ (((Nat.sqrt a0) * (Nat.sqrt a0)) = a0)))",
+      "bridge": "0762c5436221ed6ffead5d4c2c70657a80cf4162f147116c6ee0e40bc0ef90a8",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.exists_mul_self'",
+      "id": "nat_exists_mul_self_prime",
+      "task": "9f8d52d8ca4b181e5fbbecaf66c072efcabdf70a9465a0556a2e853f80368feb",
+      "replay": "6433c0329fedc06d048aca72a570a0a260732a5bc3fcc5f227e53976312d94b5",
+      "statement": "(∀ a0 : Nat, ((∃ a1 : Nat, ((a1 ^ 2) = a0)) ↔ (((Nat.sqrt a0) ^ 2) = a0)))",
+      "needs": [
+        "power_total"
+      ],
+      "bridge": "51a4f5eddcb99f2c0f0ee963269a0f6c7b56e8633aca47af638fa0d1ee4c9f81",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_mul_sqrt_lt_succ",
+      "id": "nat_sqrt_mul_sqrt_lt_succ",
+      "task": "459f0411413aae89d986e4434f787fc7833efc1e81758a31c1f6bfd90bbb2ad7",
+      "replay": "13ebf71988e92f1a8187391a2a088ce2fb9b09b533b22e49e1728d5d85946668",
+      "statement": "(∀ a0 : Nat, (((Nat.sqrt a0) * (Nat.sqrt a0)) < (a0 + 1)))",
+      "bridge": "e221a7f740fc17cd75df52675c7ba712a00e1ab1e2ede21935e0c5a06f2effa6",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.sqrt_mul_sqrt_lt_succ'",
+      "id": "nat_sqrt_mul_sqrt_lt_succ_prime",
+      "task": "3b27d8a3043c1ac86e4a082258a3f17ac5766c3589936ba13393b64085ff0a47",
+      "replay": "1d4a9ff0fe9c4816569dd8d44e09aa085814c1b9b16cec5cf39ce9034af2ff47",
+      "statement": "(∀ a0 : Nat, (((Nat.sqrt a0) ^ 2) < (a0 + 1)))",
+      "needs": [
+        "power_total"
+      ],
+      "bridge": "327ef53736576540b8533c87e50c158768eb1057c3f3b8c6d38e1f8eb823b8d6",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.succ_le_succ_sqrt",
+      "id": "nat_succ_le_succ_sqrt",
+      "task": "ac74a49ad126559df6e1ecc1a7e2a92e8db80177feb27f3d23eb441ac25ac5f3",
+      "replay": "d82f701fad253f416d78df06f8fbae7196ef345b0bb19bc0684a685acc33d5d9",
+      "statement": "(∀ a0 : Nat, ((a0 + 1) ≤ (((Nat.sqrt a0) + 1) * ((Nat.sqrt a0) + 1))))",
+      "bridge": "caf4991d2eeb48254a8011ab70fbe73e2fd29f8394815b666905c73964f6ec43",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.succ_le_succ_sqrt'",
+      "id": "nat_succ_le_succ_sqrt_prime",
+      "task": "624a690d4604e55a339ec610c0b8758f09121fb85843a65e7e8df374a575d5be",
+      "replay": "87fbdc06e9ed0a794a30ee4deb9f83a8a7799a2250e82669862c4cdae188da8c",
+      "statement": "(∀ a0 : Nat, ((a0 + 1) ≤ (((Nat.sqrt a0) + 1) ^ 2)))",
+      "needs": [
+        "power_total"
+      ],
+      "bridge": "f395572c51e75e102f2739723403a439a7cc93a6f51cd9f61ec0ef9d9be976bb",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.not_exists_sq",
+      "id": "nat_not_exists_sq",
+      "task": "3ef130601c527fb1836f626e8abea790f91043eff5ad7f9b744115fc2748e874",
+      "replay": "2fca2319bf19b926a3a36c6d24d9f770ff28e4f139259b22ba2452141fbb6ff5",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, (((a0 * a0) < a1) → ((a1 < ((a0 + 1) * (a0 + 1))) → (¬ (∃ a2 : Nat, ((a2 * a2) = a1)))))))",
+      "bridge": "3824b33975ae261af1e7431164c4e2dc6e0df3d0fc0e3497397bbec302a90da7",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.not_exists_sq'",
+      "id": "nat_not_exists_sq_prime",
+      "task": "1ceef6690d053b5c94351d5dccaf3b21bae1b588ac4f4fc1d4642b52bb1bfcbd",
+      "replay": "64f09ff685d2c2d74558d34fd5105d8715396404d33941dab245d5abe9242b4d",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, (((a0 ^ 2) < a1) → ((a1 < ((a0 + 1) ^ 2)) → (¬ (∃ a2 : Nat, ((a2 ^ 2) = a1)))))))",
+      "needs": [
+        "power_total"
+      ],
+      "bridge": "33c180ad90f9dcb5b4a403f2f51cbf55fa973ec7183e350ca9132458a63c6f05",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.le_sqrt_of_eq_mul",
+      "id": "nat_le_sqrt_of_eq_mul",
+      "task": "ef77433d6f480ae5d3005c50bfbe48c2f0ffef65cf4b4c5953729d3b1944807d",
+      "replay": "a8564fdcfc201454abe522e6a08331c3139ef934564149ef295b3cc7f9d78f6e",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, (∀ a2 : Nat, ((a0 = (a1 * a2)) → ((a1 ≤ (Nat.sqrt a0)) ∨ (a2 ≤ (Nat.sqrt a0)))))))",
+      "bridge": "486258ed9a8fc68b729c8fb2002bafaee6bf3728918350c3c86a13ae64e77eef",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": []
+    },
+    {
+      "name": "Nat.log2_two",
+      "id": "nat_log2_two",
+      "task": "1acc82f29131968d6005489630afc4d71cb8d1df3e5b0fc78291ac72141dae12",
+      "replay": "e463f0327d21b6eb72d7a550b8c1bf4c57b1950fa16a7fd9736b2172862b49ce",
+      "statement": "((Nat.log2 2) = 1)",
+      "needs": [
+        "power_total"
+      ],
+      "bridge": "59db678e7bac6160abb0696bb9e1863de7dd96298ec5601f0de06ba954150d9e",
       "from": "exportedNegative",
       "premises": [],
       "axioms": []

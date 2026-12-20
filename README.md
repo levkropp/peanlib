@@ -32,12 +32,12 @@ Peanis also accepts ACA₀ derivations. Peanlib rejects ACA₀ tasks and submiss
 ## Explore the library
 
 <!-- progress:start -->
-**486 standalone PA lemmas** · 43 predicate templates · **219 exact Mathlib matches** (217 distinct pinned formulas).
+**546 standalone PA lemmas** · 43 predicate templates · **253 exact Mathlib matches** (251 distinct pinned formulas).
 
-Across the entire pinned tree, 219 / 202064 possible theorem slots gives a conservative floor of **0.10838%**. The scanner recognizes 562 arithmetic targets, including 343 open proposals. 201502 potential targets remain unclassified.
+Across the entire pinned tree, 253 / 202064 possible theorem slots gives a conservative floor of **0.12520%**. The scanner recognizes 562 arithmetic targets, including 309 open proposals. 201502 potential targets remain unclassified.
 <!-- progress:end -->
 
-The library includes order and arithmetic, truncated subtraction, distance, divisibility, quotient and remainder, modular congruence, parity, GCD, LCM, coprimality, natural powers, factorials, finite maps and permutations, coded arrays, sums, products and matrix indexing. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.
+The library includes order and arithmetic, truncated subtraction, distance, divisibility, quotient and remainder, modular congruence, parity, GCD, LCM, coprimality, natural powers, factorials, integer square roots, floor logarithms, finite maps and permutations, coded arrays, sums, products and matrix indexing. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.
 
 - [`pa.json`](pa.json) contains portable local library rows. Every dependency is checked, including unused rows.
 - [`index.json`](index.json) gives parameters, direct dependencies, receipt locations and proof hashes. [`formulas.json`](formulas.json) lists predicates.
@@ -119,7 +119,9 @@ There is no general decision procedure for PA provability, and abstract statemen
 
 [Proposed targets](sources/targets.json) are closed PA formulas accepted with a single proof hole. For each nonprimitive operation the [translator](survey/translate.mjs) introduces a graph result local to the atom. Some graph definitions remain proposals. The grammar omits many arithmetic encodings. Unrecognized declarations are unclassified.
 
-Only [checked comparisons](sources/comparisons.json) count as ports. For example, all 21 theorem signatures in [Data/Nat/Dist.lean](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Dist.lean) are matched. PA separately checks [totality](replays/distance_total.lean), [uniqueness](replays/distance_unique.lean) and [the formula using both truncated differences](replays/distance_def.lean). Stock Lean proves a two-way correspondence to the familiar statement, then derives it from `exportedNegative`. In another compilation the kernel checks that theorem at the original Mathlib type. The resulting declaration has zero axioms and no extra premises. The metric covers named theorems. Definitions, tooling, dependency files and polymorphic generalizations receive no automatic credit.
+Only [checked comparisons](sources/comparisons.json) count as ports. For example, all 21 theorem signatures in [Data/Nat/Dist.lean](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Dist.lean) are matched. All 34 theorem signatures in [Data/Nat/Sqrt.lean](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Sqrt.lean) also match. The PA square-root graph uses the bounds `r*r ≤ n < (r+1)*(r+1)`. Its [totality](replays/sqrt_total.lean), [uniqueness](replays/sqrt_unique.lean) and [Lean correspondence](survey/Roots.lean.inc) are separate proofs.
+
+For distance, PA separately checks [totality](replays/distance_total.lean), [uniqueness](replays/distance_unique.lean) and [the formula using both truncated differences](replays/distance_def.lean). Stock Lean proves a two-way correspondence to the familiar statement, then derives it from `exportedNegative`. In another compilation the kernel checks that theorem at the original Mathlib type. The resulting declaration has zero axioms and no extra premises. The metric covers named theorems. Definitions, tooling, dependency files and polymorphic generalizations receive no automatic credit.
 
 ## Reproduce the checks
 
@@ -137,6 +139,8 @@ For the optional signature inventory and exact-type check, use a clean, built ch
 node survey/run.mjs
 node survey/compare.mjs
 ```
+
+For quick iteration use `node survey/compare.mjs --only Nat.sqrt_pos` or specify a Peanlib ID. Repeat `--only` for a group. Add `--pure` for stock Lean alone. The selected build includes the required supporting PA replays, writes into a separate directory and never changes coverage. It rejects `--write`. To check or record all ports, omit `--only`.
 
 The stock Lean and Mathlib modules generated by the comparison are available in `.work/comparison/`. Inspect or regenerate them without compilation with `node survey/compare.mjs --generate`. Only a full successful comparison can refresh the record with `--write`. See [AGENTS.md](AGENTS.md) for the contribution workflow. The static site is ready to serve from `docs/` on the owner’s chosen branch.
 

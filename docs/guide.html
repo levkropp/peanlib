@@ -36,12 +36,21 @@
     </section>
     <section class="paper" id="setup"><h2>Build the pinned checker</h2>
       <p>Use a clean sibling checkout of <a href="https://github.com/levkropp/peanis/tree/eeb77c79c5cb80abfa709301af9cc02f0c346081">Peanis v0.0.1</a>. If it is elsewhere, set <code>PEANIS_ROOT</code> to its absolute path.</p>
-      <div class="sample"><pre><code>git clone https://github.com/levkropp/peanis.git ../peanis\ncd ../peanis\ngit switch --detach eeb77c79c5cb80abfa709301af9cc02f0c346081\nlake build\nlake env lean Audit.lean\ncd ../peanlib</code></pre><button type="button" class="copy">Copy</button></div>
+      <div class="sample"><pre><code>git clone https://github.com/levkropp/peanis.git ../peanis
+cd ../peanis
+git switch --detach eeb77c79c5cb80abfa709301af9cc02f0c346081
+lake build
+lake env lean Audit.lean
+cd ../peanlib</code></pre><button type="button" class="copy">Copy</button></div>
       <p>The checker verifies all imported dependencies, even unused entries. Library names and search tools carry no proof authority. Use <code>node peanlib.mjs help</code> for the command list. The CLI writes JSON except when emitting Lean source.</p>
     </section>
     <section class="paper" id="linking"><h2>Compose lemmas</h2>
       <p>The example proves that doubling preserves the triangle bound. Its proof specializes the triangle inequality, then uses addition monotonicity. The immutable task and the draft are separate files.</p>
-      <div class="sample"><pre><code>node peanlib.mjs search triangle\nnode peanlib.mjs show nat_dist_triangle_inequality\nnode peanlib.mjs specialize nat_dist_triangle_inequality '[3,5,8]'\nnode peanlib.mjs verify examples/twice.task.json examples/twice.draft.json first-result\nlean first-result/Replay.lean</code></pre><button type="button" class="copy">Copy</button></div>
+      <div class="sample"><pre><code>node peanlib.mjs search triangle
+node peanlib.mjs show nat_dist_triangle_inequality
+node peanlib.mjs specialize nat_dist_triangle_inequality '[3,5,8]'
+node peanlib.mjs verify examples/twice.task.json examples/twice.draft.json first-result
+lean first-result/Replay.lean</code></pre><button type="button" class="copy">Copy</button></div>
       <p>The last directory must be new. It will contain <code>task.json</code>, <code>proof.json</code>, <code>Replay.lean</code> and <code>evidence.json</code>. The proof includes the minimal library closure. To inspect that closure without a kernel check, use the <code>link</code> command.</p>
       <h3>Use the same workflow on a new task</h3>
       <ol><li>Pin <code>["pa",goal,"?"]</code>. The outer formula must be closed. Copy it and edit only index 2.</li>
@@ -80,14 +89,26 @@ example : Peanlib.PAResult nat_even_add.target :=
     </section>
     <section class="paper" id="mathlib"><h2>Check an original Mathlib type</h2>
       <p>The <a href="index.html#method">global inventory</a> reads elaborated theorem signatures from one pinned Mathlib revision. Recognized signatures become proposed PA tasks. Nonprimitive operations use arithmetic graphs with fresh variables local to each atom.</p>
-      <div class="sample"><pre><code>node peanlib.mjs mathlib Nat.dist.triangle_inequality\nnode survey/targets.mjs --screen\nnode survey/compare.mjs --pure</code></pre><button type="button" class="copy">Copy</button></div>
+      <div class="sample"><pre><code>node peanlib.mjs mathlib Nat.dist.triangle_inequality
+node survey/targets.mjs --screen
+node survey/compare.mjs --pure</code></pre><button type="button" class="copy">Copy</button></div>
       <p>Stock Lean proves the comparison in both directions and obtains the result from the unconditional export. A second file imports Mathlib solely to give the resulting constant the original theorem type. This requires a separate built checkout at <code>0df444a360eaa60ab8c11dca51a86af692955474</code> with <code>MATHLIB_ROOT</code> set. If Mathlib is a dependency, also set <code>MATHLIB_WORKSPACE</code> to the parent Lake project.</p>
-      <div class="sample"><pre><code>node survey/run.mjs\nnode survey/compare.mjs</code></pre><button type="button" class="copy">Copy</button></div>
+      <div class="sample"><pre><code>node survey/run.mjs
+node survey/compare.mjs</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>To check a single new port, pass <code>--only</code> with its Mathlib name or Peanlib ID. Repeat the option for more names. Each selected check includes the supporting PA proofs and leaves the global comparison record unchanged.</p>
+      <div class="sample"><pre><code>node survey/compare.mjs --pure --only Nat.sqrt_pos
+node survey/compare.mjs --only Nat.sqrt_pos --only nat_sqrt_lt</code></pre><button type="button" class="copy">Copy</button></div>
       <p>A file marked “All matched” means all source-indexed theorems have verified ports. This does not imply a port of every definition, tactic, dependency or importing file.</p>
     </section>
     <section class="paper" id="contribute"><h2>Add a proof</h2>
       <p>Register a generator in <code>tools/proofs.mjs</code> with dependencies before consumers. Use the binder helpers in <code>tools/calculus.mjs</code>. The proof may use existing Peanis tactics, which expand into certificates.</p>
-      <div class="sample"><pre><code>node tools/tasks.mjs init ID\nnode tools/trial.mjs ID\nnode tools/tasks.mjs build ID\nnode tools/verify.mjs --refresh ID\nnode tools/library.mjs build\nnode tools/progress.mjs --write\nnode tools/test.mjs</code></pre><button type="button" class="copy">Copy</button></div>
+      <div class="sample"><pre><code>node tools/tasks.mjs init ID
+node tools/trial.mjs ID
+node tools/tasks.mjs build ID
+node tools/verify.mjs --refresh ID
+node tools/library.mjs build
+node tools/progress.mjs --write
+node tools/test.mjs</code></pre><button type="button" class="copy">Copy</button></div>
       <p>For a Mathlib port, register the source name first and run <code>node survey/targets.mjs --pin</code> before proof search. Add a stock Lean bridge and run <code>node survey/compare.mjs --write</code> before regenerating the dashboard. All other tasks retain their original pins.</p>
     </section>
   </article>
