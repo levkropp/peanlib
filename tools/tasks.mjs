@@ -8,13 +8,21 @@ const [mode,...ids]=process.argv.slice(2)
 assert.ok(['init','build','check'].includes(mode),'Expected init|build|check [ids...]')
 if(mode==='init')assert.ok(ids.length,'Supply the new theorem names')
 const names=ids.length?ids:readdirSync(here('tasks')).filter(n=>n.endsWith('.json')).map(n=>n.slice(0,-5))
+if(mode==='init'){
+  for(const id of names){
+    assert.match(id,/^[a-z][a-z0-9_]*$/)
+    const [m,F]=request(id),task='tasks/'+id+'.json'
+    assert.equal(m,'pa')
+    if(!existsSync(here(task)))save(task,line([m,F,'?']))
+    assert.deepEqual(json(task),[m,F,'?'],id+' would change the task')
+  }
+}
 await trialSession(async check=>{
   for(const id of names){
     assert.match(id,/^[a-z][a-z0-9_]*$/)
     const task='tasks/'+id+'.json', proof='proofs/'+id+'.json'
     const [m,F,d]=request(id)
     assert.equal(m,'pa',id+' must use PA')
-    if(mode==='init'&&!existsSync(here(task)))save(task,line([m,F,'?']))
     const pinned=json(task)
     assert.deepEqual([m,F,'?'],pinned,id+' would change the task')
     const submission=structuredClone(pinned)

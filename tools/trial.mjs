@@ -1,11 +1,14 @@
-import {trialSession,save,line} from './environment.mjs'
+import assert from 'node:assert/strict'
+import {trialSession,save,line,json} from './environment.mjs'
 import {entries,request} from './proofs.mjs'
 const wanted=process.argv.slice(2)
 const names=wanted.length?wanted:[...entries.keys()]
 let bad=0
 await trialSession(async check=>{
   for(const id of names){
+    assert.match(id,/^[a-z][a-z0-9_]*$/)
     const proof=request(id)
+    assert.deepEqual(json('tasks/'+id+'.json'),['pa',proof[1],'?'],id+' mismatched task')
     const res=await check(proof)
     if(!res.ok){
       const path=res.issues?.[0]?.path

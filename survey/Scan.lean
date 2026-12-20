@@ -20,6 +20,11 @@ private def binaryInst (e : Expr) (op instName : Name) : Bool :=
   let (f, args) := e.getAppFnArgs
   f == op && args.size == 2 && nat args[0]! && inst args[1]! instName
 
+private def natPowerInst (e : Expr) : Bool :=
+  let (f,xs) := e.getAppFnArgs
+  f == `instHPow && xs.size == 3 && nat xs[0]! && nat xs[1]! &&
+    binaryInst xs[2]! `instPowNat `instNatPowNat
+
 private def clean (e : Expr) : Expr := e.consumeMData
 
 -- Refuse nonstandard algebraic instances, even on Nat. The digit string
@@ -69,7 +74,7 @@ private partial def term (a : Expr) : Option Json := do
         | `HMod.hMod => some ("mod",`instHMod,`Nat.instMod)
         | `HPow.hPow => some ("pow",`instHPow,`instNatPowNat)
         | _ => none
-      guard (binaryInst xs[3]! i j)
+      guard (if tag == "pow" then natPowerInst xs[3]! else binaryInst xs[3]! i j)
       return app tag #[← term xs[4]!, ← term xs[5]!]
     none
 
@@ -96,6 +101,8 @@ private partial def formula (a : Expr) : Option Json := do
     if op == `Nat.Prime && xs.size == 1 then return app "prime" #[← term xs[0]!]
     if op == `Nat.ModEq && xs.size == 3 then
       return app "modEq" #[← term xs[0]!, ← term xs[1]!, ← term xs[2]!]
+    if op == `Odd && xs.size == 3 && nat xs[0]! && inst xs[1]! `Nat.instSemiring then
+      return app "odd" #[← term xs[2]!]
     if op == `Even && xs.size == 3 && nat xs[0]! && inst xs[1]! `instAddNat then
       return app "even" #[← term xs[2]!]
     if xs.size == 2 then

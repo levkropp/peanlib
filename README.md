@@ -32,7 +32,9 @@ Peanis also accepts ACA₀ derivations. Peanlib rejects ACA₀ tasks and submiss
 ## Explore the library
 
 <!-- progress:start -->
-171 standalone PA lemmas · 43 predicate templates · 21 checked Mathlib ports.
+**210 standalone PA lemmas** · 43 predicate templates · **34 exact Mathlib matches** (34 distinct pinned formulas).
+
+Across the entire pinned tree, 34 / 202064 possible theorem slots gives a conservative floor of **0.01682%**. The scanner recognizes 562 arithmetic targets, including 528 open proposals. 201502 potential targets remain unclassified.
 <!-- progress:end -->
 
 The library includes order and arithmetic, truncated subtraction, distance, finite maps and permutations, coded arrays, sums, products and matrix indexing. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.

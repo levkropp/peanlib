@@ -22,7 +22,7 @@
   $('pin').href='https://github.com/leanprover-community/mathlib4/tree/'+s.revision+'/Mathlib'
   set('methodCount','We scanned all '+fmt(s.files)+' Mathlib source files in this revision. The global denominator includes '+fmt(s.theorems)+
     ' named theorems and '+fmt(s.unresolved)+' unresolved names, even when the arithmetic encoding is unknown. '+fmt(s.otherDeclarations)+
-    ' other declarations are available in the explorer. Filters never change the totals.')
+    ' other declarations are available in the explorer. '+fmt(s.verified)+' source matches use '+fmt(s.distinctStatements)+' distinct pinned PA formulas. Filters never change the totals.')
   $('scopeLinks').innerHTML=file('sources/mathlib.json','Source inventory')+file('survey/Scan.lean','Signature scanner')+
     file('sources/targets.json','Target hashes')+file('sources/comparisons.json','Comparison record')+link('guide.html#evidence','Replay the checks')
   for(const key of Object.keys(grouped).sort())$('area').add(new Option(key+' ('+fmt(grouped[key])+')',key))

@@ -6,11 +6,11 @@ import {read,sha} from '../tools/environment.mjs'
 import {receipt,paths} from '../tools/records.mjs'
 
 const graphFns={
-  dist:['delta','distIff'],sub:['-','nsubIff'],min:['min','nminIff'],max:['max','nmaxIff']
+  div:['/','ndivIff'],mod:['%','nmodIff'],dist:['delta','distIff'],sub:['-','nsubIff'],min:['min','nminIff'],max:['max','nmaxIff']
 }
 const infix=(sym,x,y)=>'('+x+' '+sym+' '+y+')'
 function call(f,args){
-  if(['+','*','-','=','≤','<','∣','→','↔','∧','∨'].includes(f))return infix(f,...args)
+  if(['+','*','/','%','-','=','≤','<','∣','→','↔','∧','∨'].includes(f))return infix(f,...args)
   return '('+[f,...args].join(' ')+')'
 }
 function proofTerm(tree,env=[],aux=[]){
@@ -36,18 +36,18 @@ function proposition(t,env=[]){
     const x='a'+env.length
     const [body,pr]=proposition(args[0],[x,...env])
     const all=op==='all'
-    return ['('+(all?'∀ ':'∃ ')+x+' : Nat, '+body+')',call(all?"forall_congr'":'exists_congr',['(fun '+x+' : Nat => '+pr+')'])]
+    return ['('+(all?'∀ ':'∃ ')+x+' : Nat, '+body+')',call(all?"forall_congr'":'exists_congr',['(fun '+(pr.includes(x)?x:'_')+' : Nat => '+pr+')'])]
   }
   if(op==='not'){
     const [p,pr]=proposition(args[0],env)
     return ['(¬ '+p+')',call('imp_congr',[pr,'Iff.rfl'])]
   }
-  const logic={imp:['→','imp_congr'],iff:['↔','biIff'],and:['∧','and_congr'],or:['∨','orIff em']}
+  const logic={imp:['→','imp_congr'],iff:['↔','nBiIff'],and:['∧','nAndIff'],or:['∨','nOrIff']}
   if(Object.hasOwn(logic,op)){
     const [a,x]=proposition(args[0],env),[b,y]=proposition(args[1],env)
     return [infix(logic[op][0],a,b),call(logic[op][1],[x,y])]
   }
-  const prim={'=':['=',null],le:['≤','nleIff'],lt:['<','nltIff'],dvd:['∣','dvdIff']}
+  const prim={'=':['=',null],le:['≤','nleIff'],lt:['<','nltIff'],dvd:['∣','nDvdIff'],modEq:['sameMod','nModEqIff']}
   assert.ok(Object.hasOwn(prim,op),'Unsupported comparison relation '+op)
   const [rel,proof]=prim[op],aux=[]
   const actual=args.map(arg=>proofTerm(arg,env,aux)[0])
@@ -102,11 +102,16 @@ end ${resultNs(id)}
   return {id,name:target.name,module:'Mathlib.'+target.path.replaceAll('/','.'),prelude,cert,code,statement,task:r.sha256.task,replay:r.sha256.replay}
 }
 
+export function comparisonLemmas(){
+  return read('survey/Graphs.lean').replace(/^import .+$/gm,'')
+    .replace('end Peanlib.Compare',read('survey/Numbers.lean.inc')+'\nend Peanlib.Compare')
+}
+
 export function pureModule(rows){
   assert.ok(rows.length)
   const longest=rows.map(r=>r.prelude).sort((a,b)=>b.length-a.length)[0]
   for(const {prelude} of rows)assert.ok(longest.startsWith(prelude.trimEnd()))
-  const graphs=read('survey/Graphs.lean').replace(/^import .+$/gm,'')
+  const graphs=comparisonLemmas()
   return longest+'\n'+graphs+'\n'+rows.map(({cert,code})=>cert+'\n'+code).join('\n')
 }
 

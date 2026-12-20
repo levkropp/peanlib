@@ -60,7 +60,8 @@ export function inventory(){
   assert.equal(verified,matches.length)
   assert.ok(total>=recognized&&recognized>=verified)
   files.sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0)
-  const summary={revision:manifest.revision,files:files.length,theorems:stats.theorems,unresolved:stats.unresolved,
+  const distinctStatements=new Set(matches.map(r=>r.task)).size
+  const summary={distinctStatements,revision:manifest.revision,files:files.length,theorems:stats.theorems,unresolved:stats.unresolved,
     otherDeclarations:stats.others,total,verified,recognized,open:recognized-verified,unclassified:total-recognized,
     started,allTheoremsMatched:reviewedFiles,
     floorPercent:floorPercent(verified,total),recognizedPercent:floorPercent(verified,recognized)}
@@ -111,6 +112,19 @@ export function pages(write=false){
     read('tools/specialize.mjs').replaceAll('export function','function')+'return {specialize,expand}\n})()\n'
   if(write)save('docs/specialize.js',special)
   assert.ok(read('docs/specialize.js')===special,'Stale browser specialization')
+  const s=data.header.summary
+  const current=read('README.md')
+  const generated=[
+    '<!-- progress:start -->',
+    '**'+data.header.lemmas+' standalone PA lemmas** · '+data.library.definitions.length+' predicate templates · **'+s.verified+' exact Mathlib matches** ('+s.distinctStatements+' distinct pinned formulas).',
+    '',
+    'Across the entire pinned tree, '+s.verified+' / '+s.total+' possible theorem slots gives a conservative floor of **'+s.floorPercent+'%**. The scanner recognizes '+s.recognized+' arithmetic targets, including '+s.open+' open proposals. '+s.unclassified+' potential targets remain unclassified.',
+    '<!-- progress:end -->'
+  ].join('\n')
+  const updated=current.replace(/<!-- progress:start -->[\s\S]*?<!-- progress:end -->/,generated)
+  assert.ok(updated.includes(generated))
+  if(write&&updated!==current)save('README.md',updated)
+  assert.ok(read('README.md')===updated,'Regenerate README coverage')
   return data
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
