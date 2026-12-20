@@ -36,7 +36,7 @@ function proposition(t,env=[]){
     const x='a'+env.length
     const [body,pr]=proposition(args[0],[x,...env])
     const all=op==='all'
-    return ['('+(all?'∀ ':'∃ ')+x+' : Nat, '+body+')',call(all?"forall_congr'":'exists_congr',['(fun '+(pr.includes(x)?x:'_')+' : Nat => '+pr+')'])]
+    return ['('+(all?'∀ ':'∃ ')+x+' : Nat, '+body+')',call(all?"forall_congr'":'nExistsIff',['(fun '+(pr.includes(x)?x:'_')+' : Nat => '+pr+')'])]
   }
   if(op==='not'){
     const [p,pr]=proposition(args[0],env)

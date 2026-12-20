@@ -32,12 +32,12 @@ Peanis also accepts ACA₀ derivations. Peanlib rejects ACA₀ tasks and submiss
 ## Explore the library
 
 <!-- progress:start -->
-**210 standalone PA lemmas** · 43 predicate templates · **34 exact Mathlib matches** (34 distinct pinned formulas).
+**285 standalone PA lemmas** · 43 predicate templates · **105 exact Mathlib matches** (104 distinct pinned formulas).
 
-Across the entire pinned tree, 34 / 202064 possible theorem slots gives a conservative floor of **0.01682%**. The scanner recognizes 562 arithmetic targets, including 528 open proposals. 201502 potential targets remain unclassified.
+Across the entire pinned tree, 105 / 202064 possible theorem slots gives a conservative floor of **0.05196%**. The scanner recognizes 562 arithmetic targets, including 457 open proposals. 201502 potential targets remain unclassified.
 <!-- progress:end -->
 
-The library includes order and arithmetic, truncated subtraction, distance, finite maps and permutations, coded arrays, sums, products and matrix indexing. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.
+The library includes order and arithmetic, truncated subtraction, distance, divisibility, quotient and remainder, modular congruence, finite maps and permutations, coded arrays, sums, products and matrix indexing. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.
 
 - [`pa.json`](pa.json) contains portable local library rows. Every dependency is checked, including unused rows.
 - [`index.json`](index.json) gives parameters, direct dependencies, receipt locations and proof hashes. [`formulas.json`](formulas.json) lists predicates.

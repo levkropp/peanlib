@@ -225,3 +225,17 @@ theorem ndivIff (a m q : Nat) : nQuot a m q ↔ q = a / m := by
     · intro hm deny
       have p := (nltIff 0 m).mp hm
       exact deny (a % m) (fun no => no ((nltIff _ _).mpr (Nat.mod_lt a p)) (splitNat p a))
+-- Only recover an existential when its specific witness problem is
+-- stable. An arbitrary double negated existential is insufficient.
+theorem nExistsIff {P Q : Nat → Prop} [Stable (∃ n, Q n)] (h : ∀ n, P n ↔ Q n) :
+    ((∀ n, P n → False) → False) ↔ ∃ n, Q n :=
+  ⟨fun f => Stable.take fun no => f fun n p => no ⟨n,(h n).mp p⟩,
+   fun ⟨n,q⟩ f => f n ((h n).mpr q)⟩
+
+instance stableAddMul (a b c : Nat) : Stable (∃ n : Nat, c = b + a * n) :=
+  ⟨fun h => by
+    have le : b ≤ c := Stable.take (fun no => h (fun ⟨_,e⟩ => no (Nat.le.intro e.symm)))
+    have dv : a ∣ c - b :=
+      Stable.take (fun no => h (fun ⟨n,e⟩ => no ⟨n,(readSub e.symm).symm⟩))
+    obtain ⟨n,t⟩ := dv
+    exact ⟨n, (addSub le).symm.trans (congrArg (b + ·) t)⟩⟩
