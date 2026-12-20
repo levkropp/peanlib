@@ -108,8 +108,9 @@ export function pages(write=false){
     if(write)save(path,src)
     assert.ok(read(path)===src,'Stale '+path)
   }
-  const special="'use strict'\n// Generated from tools/specialize.mjs.\nglobalThis.PeanlibTerms=(()=>{\n"+
-    read('tools/specialize.mjs').replaceAll('export function','function')+'return {specialize,expand}\n})()\n'
+  const special="'use strict'\n// Generated from tools/parse.mjs and tools/specialize.mjs.\nglobalThis.PeanlibTerms=(()=>{\n"+
+    read('tools/parse.mjs').replaceAll('export function','function')+
+    read('tools/specialize.mjs').replaceAll('export function','function')+'return {parse,specialize,expand}\n})()\n'
   if(write)save('docs/specialize.js',special)
   assert.ok(read('docs/specialize.js')===special,'Stale browser specialization')
   const s=data.header.summary

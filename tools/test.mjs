@@ -105,6 +105,7 @@ if(!quick){
   const audit=run('lake',['env','lean','Audit.lean'],{cwd:peanis})
   assert.match(audit,/Checked [1-9]\d* project theorems with zero axiom dependencies/)
   console.log(audit.trimEnd().split('\n').at(-1))
+  node('tests/module.mjs')
   node('tools/tasks.mjs','check')
   node('tools/verify.mjs','--jobs',jobs)
   node('survey/compare.mjs','--pure')

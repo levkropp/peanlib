@@ -26,7 +26,7 @@
   function command(r){
     const box=$('instance')
     try{
-      const args=JSON.parse($('terms').value)
+      const args=PeanlibTerms.parse($('terms').value)
       const x=r.type==='lemma'?PeanlibTerms.specialize(rows,r.name,args):PeanlibTerms.expand(definitions,r.name,args)
       const draft=x.proof?['pa',x.formula,x.proof]:x.formula
       const task=x.closed?['pa',x.formula,'?']:null
@@ -36,7 +36,7 @@
         (task?'<h4>New task</h4>'+pre(JSON.stringify(task)):'')+
         (x.proof&&x.closed?'<h4>Draft submission</h4>'+pre(JSON.stringify(draft)):
           '<h4>Formula</h4>'+pre(JSON.stringify(x.formula)))+
-        '<h4>CLI</h4>'+pre('node tools/library.mjs '+(x.proof?'specialize ':'formula ')+r.name+" '"+JSON.stringify(args)+"'")
+        '<h4>CLI</h4>'+pre('node peanlib.mjs '+(x.proof?'specialize ':'formula ')+r.name+" '"+JSON.stringify(args)+"'")
     }catch(e){box.innerHTML='<p class="error" role="alert">'+esc(e.message)+'</p>'}
   }
   function inspect(){
@@ -64,7 +64,11 @@
       const uses=lemmas.filter(l=>l.depends.includes(r.name))
       if(uses.length)html+='<details><summary>Used by '+fmt(uses.length)+' lemmas</summary><div class="deps">'+
         uses.map(l=>link('#'+l.key,l.name)).join('')+'</div></details>'
-      html+='<h4>Independent replay</h4>'+pre('lean replays/'+r.name+'.lean')
+      html+='<h4>Independent replay</h4>'+pre('lean replays/'+r.name+'.lean')+
+        '<h4>Import in Lean</h4>'+pre('node peanlib.mjs module .work/'+r.name+' '+r.name)+
+        pre('import Peanlib\nopen Peanlib.Checked\n#check '+r.name+'.paProof\n#check '+r.name+'.'+
+          (r.port?'original':'exportedNegative'))+
+        '<p class="small">'+link('guide.html#module','Module guide')+'</p>'
     }
     html+='<details><summary>Original formula</summary>'+pre(JSON.stringify(r.formula))+'</details>'+
       '<div class="links">'+(proof?file('pa.json','Portable library')+file('index.json','Dependency index'):file('formulas.json','Predicate catalog'))+

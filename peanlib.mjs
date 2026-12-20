@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // JSON on stdout. Any persistent result is written to a new directory.
 import {readFileSync,writeFileSync} from 'node:fs'
+import {compileModule} from './tools/module.mjs'
+import {names} from './tools/records.mjs'
 import {client} from './tools/client.mjs'
 import {parse} from './tools/validate.mjs'
 import {saveResult} from './tools/prover.mjs'
@@ -11,7 +13,8 @@ const [action='help',...args]=process.argv.slice(2)
 const input=path=>parse(readFileSync(path==='-'?0:path,'utf8'))
 const usage=['status','search QUERY [KIND]','show NAME','mathlib NAME','specialize NAME TERMS',
   'formula NAME TERMS','link TASK DRAFT [OUTPUT]','verify TASK DRAFT [NEW_DIRECTORY]',
-  'emit TASK DRAFT','tools','call TOOL JSON_OR_DASH','version']
+  'emit TASK DRAFT','module NEW_DIRECTORY [--peanis] [--draft TASK DRAFT] [--all | NAME ...]',
+  'tools','call TOOL JSON_OR_DASH','version']
 const api=client()
 async function main(){
   const [a,b,c]=args
@@ -27,6 +30,25 @@ async function main(){
     case 'mathlib':return api.call('peanlib_mathlib',{name:a})
     case 'specialize':return api.call('peanlib_specialize',{name:a,terms:parse(b??'[]')})
     case 'formula':return api.call('peanlib_predicate',{name:a,terms:parse(b??'[]')})
+    case 'module':{
+      if(!a||a.startsWith('--'))throw Error('Expected a new output directory')
+      let all=false,linked=false,result
+      const ids=[]
+      for(let i=1;i<args.length;i++){
+        const arg=args[i]
+        if(arg==='--peanis'&&!linked){linked=true;continue}
+        if(arg==='--all'&&!all){all=true;continue}
+        if(arg==='--draft'&&!result&&i+2<args.length){
+          result=await api.verify(input(args[++i]),input(args[++i]))
+          if(!result.ok)return result
+          continue
+        }
+        if(arg.startsWith('--'))throw Error('Invalid or repeated module option '+arg)
+        ids.push(arg)
+      }
+      if(all&&ids.length)throw Error('Choose either --all or individual lemma names')
+      return compileModule(all?names():ids,{directory:a,linked,result})
+    }
     case 'link':{
       const result=await api.call('peanlib_link',files())
       if(!result.ok||!c)return result

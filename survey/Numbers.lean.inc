@@ -84,6 +84,7 @@ class Stable (P : Prop) : Prop where
 instance eqStable (a b : Nat) : Stable (a = b) := ⟨Decidable.byContradiction⟩
 instance ltStable (a b : Nat) : Stable (a < b) := ⟨Decidable.byContradiction⟩
 instance leStable (a b : Nat) : Stable (a ≤ b) := ⟨Decidable.byContradiction⟩
+instance notStable (p : Prop) : Stable (¬p) := ⟨fun h p => h (fun no => no p)⟩
 instance falseStable : Stable False := ⟨fun h => h id⟩
 instance dvdStable (a b : Nat) : Stable (a ∣ b) :=
   ⟨fun h => (dvdMod a b).mpr (Decidable.byContradiction fun k => h (fun p => k ((dvdMod _ _).mp p)))⟩
@@ -239,3 +240,26 @@ instance stableAddMul (a b c : Nat) : Stable (∃ n : Nat, c = b + a * n) :=
       Stable.take (fun no => h (fun ⟨n,e⟩ => no ⟨n,(readSub e.symm).symm⟩))
     obtain ⟨n,t⟩ := dv
     exact ⟨n, (addSub le).symm.trans (congrArg (b + ·) t)⟩⟩
+-- Parity can be decided by division even in the absence of a general
+-- witness extraction principle.
+abbrev twiceNat (a : Nat) := ∃ k : Nat, a = k + k
+
+theorem double (n : Nat) : 2 * n = n + n := by
+  rw [Nat.mul_comm, Nat.mul_succ, Nat.mul_succ, Nat.mul_zero, Nat.zero_add]
+
+theorem evenDvd (n : Nat) : twiceNat n ↔ 2 ∣ n :=
+  ⟨fun ⟨k,h⟩ => ⟨k,h.trans (double k).symm⟩,
+   fun ⟨k,h⟩ => ⟨k,h.trans (double k)⟩⟩
+
+instance splitEven (a : Nat) : Splits (twiceNat a) :=
+  ⟨(Splits.split (P := 2 ∣ a)).elim
+    (fun h => Or.inl ((evenDvd a).mpr h))
+    (fun h => Or.inr fun e => h ((evenDvd a).mp e))⟩
+
+instance stableEven (a : Nat) : Stable (twiceNat a) :=
+  ⟨fun h => (evenDvd a).mpr (Stable.take (fun no => h fun e => no ((evenDvd a).mp e)))⟩
+
+theorem nEvenIff (a : Nat) :
+    ((∀ k : Nat, a = k + k → False) → False) ↔ twiceNat a :=
+  ⟨fun h => Stable.take (fun f => h fun k hk => f ⟨k,hk⟩),
+   fun ⟨k,h⟩ no => no k h⟩

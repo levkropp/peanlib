@@ -85,10 +85,38 @@ call('emit',{task,draft},r=>{
     assert.equal(run('lean',[file],{env:{...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''}}),expectedLog(conclusions()))
   }finally{unlinkSync(file);rmdirSync(tmp)}
 })
+call('module',{names:['Nat.dist_comm','matrix_selector'],task,draft},r=>{
+  assert.ok(r.ok&&r.kernel&&r.standalone&&r.importChecked&&r.theory==='pa',r.error)
+  assert.deepEqual(r.axioms,[])
+  assert.equal(sha(r.source),r.sha256.source)
+  assert.equal(sha(r.check),r.sha256.check)
+  assert.doesNotMatch(r.source,/^import (?:Mathlib|Peanis)/m)
+  assert.match(r.source,/theorem noAcceptedFalse /)
+  assert.equal(r.components.length,3)
+  assert.deepEqual(r.components[0].originalPremises,[])
+  assert.equal(r.components[1].ordinaryExportPremise,'∀ P : Prop, P ∨ ¬P')
+  assert.equal(r.components[2].task,sha(line(task)))
+  assert.equal(r.components[2].namespace,'Peanlib.Checked.submission')
+})
+call('module',{names:['Nat.dist_comm','nat_dist_comm']},err)
+call('module',{names:['../peanis']},err)
+call('module',{names:['RiemannHypothesis']},err)
+call('module',{task,draft:mismatched},err)
+call('module',{task:aca,draft:['aca0',task[1],'rfl']},err)
+call('module',{draft},err)
+call('module',{},err)
+for(const args of [{names:['x'],directory:'../'}, {names:[1]}, {names:Array(9).fill('nat_dist_comm')}]){
+  send('tools/call',{name:'peanlib_module',arguments:args},r=>assert.equal(r.error.code,-32602))
+}
 const estimate=['pa',['qnear',[1,0,1],[1,0,2],1,5],['both',['witness',0,'simp'],['witness',12,'simp']]]
 call('verify',{task:['pa',estimate[1],'?'],draft:estimate},r=>{
   assert.ok(r.ok&&r.kernel&&r.standalone,r.error)
   assert.ok(r.zeroAxiomDeclarations.includes('Replay.errorBound'))
+})
+call('module',{names:['nat_dist_comm'],task:['pa',estimate[1],'?'],draft:estimate},r=>{
+  assert.ok(r.ok&&r.kernel&&r.standalone&&r.importChecked,r.error)
+  assert.ok(r.components[1].declarations.includes('Peanlib.Checked.submission.errorBound'))
+  assert.match(r.source,/namespace Peanis.ReplayBlock/)
 })
 const bad=['1.0000000000000001','1e0','-0','9007199254740993'].map(x=>
   '{"jsonrpc":"2.0","id":55,"method":"tools/call","params":{"name":"peanlib_specialize","arguments":{"name":"sub_total","terms":['+x+']}}}')

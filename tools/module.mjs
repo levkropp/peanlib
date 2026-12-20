@@ -1,0 +1,144 @@
+// Build one importable module from independent, already pinned PA
+// replays. Never paste a Mathlib proof or take Lean source as input.
+import assert from 'node:assert/strict'
+import {existsSync,mkdirSync,mkdtempSync,rmdirSync,unlinkSync,writeFileSync} from 'node:fs'
+import {delimiter,join,resolve} from 'node:path'
+import {read,here,peanis,pretty,pin,run,sha} from './environment.mjs'
+import {checkerPin,leanPin,receipt,names,expectedLog,serialize} from './records.mjs'
+import {inventory} from './progress.mjs'
+import {replayParts,comparisonLemmas,bridge} from '../survey/bridges.mjs'
+
+const general=['accepted_iff','certify','consistentPA','noAcceptedFalse'].map(n=>'Peanlib.'+n)
+const imports=`import Peanis
+import Peanis.Replay
+import Peanis.Sharing
+import Lean.Elab.Command
+import Lean.Util.CollectAxioms
+`
+const stock={...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''}
+const release=join(peanis,'.lake','build','lib','lean')
+const outputFiles=['Peanlib.lean','Check.lean','Peanlib.olean','lean-toolchain','module.json',
+  'task.json','proof.json','evidence.json','Replay.lean']
+
+export function selectRows(selection,result,survey=inventory()){
+  assert.ok(Array.isArray(selection)&&selection.every(n=>typeof n==='string'&&n.length),'Use a list of lemma IDs')
+  assert.ok(selection.length||result,'Choose one or more lemmas or supply a pinned draft')
+  const available=new Set(names()),matches=new Map([...survey.compared.values()].map(s=>[s.id,s]))
+  const ids=selection.map(n=>survey.compared.get(n)?.id??n)
+  assert.equal(new Set(ids).size,ids.length,'Repeated lemma in module')
+  for(const id of ids)assert.ok(available.has(id),'Unknown or unverified PA lemma '+id)
+  const selected=ids.map(id=>{
+    const evidence=receipt(id),hit=matches.get(id)
+    if(!hit)return {id,evidence,...replayParts(id)}
+    const prepared=bridge(survey.all.get(hit.name),id)
+    assert.equal(sha(prepared.code),hit.bridge)
+    assert.equal(prepared.task,hit.task)
+    assert.equal(prepared.replay,hit.replay)
+    return {...prepared,evidence}
+  })
+  if(result){
+    assert.ok(result.ok&&result.kernel&&result.summary.standalone&&result.summary.theory==='pa')
+    assert.ok(!available.has('submission'),'Reserved module name')
+    assert.equal(sha(result.src),result.evidence.sha256.replay)
+    selected.push({id:'submission',evidence:result.evidence,...replayParts('submission',result.src)})
+  }
+  return selected
+}
+
+// The released emitter appends analysis support before the independent
+// block checker. A short estimate and a long arithmetic replay can need
+// different suffixes. Keep each exact section once and reject conflicts.
+export function mergePreludes(rows){
+  assert.ok(rows.length)
+  const blocks=new Set(),cores=new Set()
+  for(const {prelude} of rows){
+    const start=prelude.indexOf('/- Reduce memory during independent replay.')
+    if(start<0){
+      assert.ok(!prelude.includes('namespace Peanis.ReplayBlock'))
+      cores.add(prelude.trimEnd())
+      continue
+    }
+    const block=prelude.slice(start).trimEnd()
+    assert.ok(block.endsWith('end Peanis.ReplayBlock'))
+    blocks.add(block)
+    cores.add(prelude.slice(0,start).trimEnd())
+  }
+  assert.ok(blocks.size<=1,'Incompatible block checkers')
+  const longest=[...cores].sort((a,b)=>b.length-a.length)[0]
+  for(const core of cores)assert.ok(longest.startsWith(core),'Incompatible replay preludes')
+  return [longest,...blocks].join('\n\n')+'\n'
+}
+
+export function makeSources(rows,linked=false){
+  const prelude=mergePreludes(rows)
+  const components=rows.map(({id,name,statement,evidence})=>{
+    const prefix='Peanlib.Checked.'+id
+    const declarations=evidence.zeroAxiomDeclarations.map(n=>n.replace(/^Replay\./,prefix+'.'))
+    if(name)declarations.push(prefix+'.equivalent',prefix+'.original')
+    return {id,namespace:prefix,task:evidence.sha256.task,proof:evidence.sha256.proof,
+      replay:evidence.sha256.replay,ordinaryExportPremise:evidence.ordinaryExportPremise,
+      ...(name?{mathlibName:name,statement,originalPremises:[]}:{}),declarations}
+  })
+  const certificates=rows.map(({cert,code})=>cert+'\n'+(code??'')).join('\n')
+  const source=[linked?imports:prelude,read('tools/Guarantee.lean.inc'),
+    rows.some(r=>r.code)?comparisonLemmas():'',certificates].join('\n')
+  const declarations=[...general,...components.flatMap(c=>c.declarations)]
+  const check=['import Peanlib','',
+    'example : ¬ ∃ d, Peanis.accept .pa .bot d := Peanlib.noAcceptedFalse','',
+    ...components.map(({namespace:n})=>
+      'example : Peanlib.PAResult '+n+'.target := Peanlib.certify '+n+'.verified'),
+    '',...declarations.map(n=>'#print axioms '+n),''].join('\n')
+  assert.doesNotMatch(source,/\b(?:sorry|admit|native_decide|Classical\.choice)\b|^\s*axiom\s/m)
+  assert.doesNotMatch(source,/^import Mathlib/m)
+  return {source,check,components,declarations}
+}
+
+// The only additional path for a linked module is the pinned release.
+// In either case a second Lean process must successfully import the
+// generated .olean and audit the theorems by their public names.
+export function compileModule(selection,{directory,linked=false,result,survey}={}){
+  leanPin()
+  if(linked)checkerPin()
+  const rows=selectRows(selection,result,survey)
+  const {source,check,components,declarations}=makeSources(rows,linked)
+  let dir
+  if(directory!==undefined){
+    assert.ok(typeof directory==='string'&&directory.length,'Expected a new directory')
+    dir=resolve(directory)
+    mkdirSync(dir)
+  }else{
+    mkdirSync(here('.work'),{recursive:true})
+    dir=mkdtempSync(here('.work','module-'))
+  }
+  const put=(name,text)=>writeFileSync(join(dir,name),text,{flag:'wx'})
+  const env={...stock,LEAN_PATH:linked?release:''}
+  const lean=(args,env)=>run('lean',args,{env,cwd:dir,timeout:7200000})
+  try{
+    put('lean-toolchain',read('lean-toolchain'))
+    put('Peanlib.lean',source)
+    put('Check.lean',check)
+    const log=lean(['--root=.','-o','Peanlib.olean','Peanlib.lean'],env)
+    assert.doesNotMatch(log,/depends on axioms:|error:|uses .*sorry/)
+    const replay=lean(['Check.lean'],{...env,LEAN_PATH:[dir,env.LEAN_PATH].filter(Boolean).join(delimiter)})
+    assert.equal(replay,expectedLog(declarations),'Import did not reproduce the complete axiom audit')
+    const report={ok:true,kernel:true,inputTheory:'pa',theory:'pa',standalone:!linked,
+      lean:'4.33.1',peanis:pin,module:'Peanlib',importChecked:true,axioms:[],
+      sha256:{source:sha(source),check:sha(check)},general,components}
+    put('module.json',pretty(report))
+    if(result){
+      put('task.json',result.taskText)
+      put('proof.json',result.proofText)
+      put('evidence.json',serialize(result.evidence))
+      put('Replay.lean',result.src)
+    }
+    return directory!==undefined?{...report,directory:dir}:{...report,source,check}
+  }finally{
+    if(directory===undefined){
+      for(const name of outputFiles){
+        const p=join(dir,name)
+        if(existsSync(p))unlinkSync(p)
+      }
+      rmdirSync(dir)
+    }
+  }
+}

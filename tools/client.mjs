@@ -5,6 +5,7 @@ import {refreshLibrary,specialize,formula} from './library.mjs'
 import {inventory,status,lookup} from './progress.mjs'
 import {paths,receipt} from './records.mjs'
 import {pinDraft} from './validate.mjs'
+import {compileModule} from './module.mjs'
 import {prover} from './prover.mjs'
 
 export function validate(name,args){
@@ -17,6 +18,7 @@ export function validate(name,args){
     assert.ok(Object.hasOwn(properties,k),'Unexpected argument '+k)
     const p=properties[k]
     if(p.type==='array')assert.ok(Array.isArray(x)&&x.length>=(p.minItems??0)&&x.length<=(p.maxItems??Infinity),'Invalid '+k)
+    if(p.items?.type==='string')assert.ok(x.every(a=>typeof a==='string'&&a.length>=(p.items.minLength??0)),'Invalid '+k)
     if(p.type==='string')assert.ok(typeof x==='string'&&x.length>=(p.minLength??0),'Invalid '+k)
     if(p.type==='integer')assert.ok(Number.isSafeInteger(x)&&x>=p.minimum&&x<=(p.maximum??Infinity),'Invalid '+k)
     if(p.enum)assert.ok(p.enum.includes(x),'Unknown value for '+k)
@@ -74,6 +76,12 @@ export function client(){
         pinDraft(task,draft)
         const r=await engine().attempt(task,draft[2])
         return r.ok?{ok:true,kernel:false,theory:'pa',submission:r.candidate,imports:r.trial.imports}:r
+      }
+      case 'peanlib_module':{
+        assert.equal(task===undefined,draft===undefined,'Supply task and draft together')
+        const result=task?await engine().verify(task,draft):undefined
+        if(result&&!result.ok)return result
+        return compileModule(args.names??[],{result,survey:progress()})
       }
       case 'peanlib_verify':
       case 'peanlib_emit':{

@@ -26,7 +26,7 @@
 <div class="reading">
   <div class="toc" role="navigation" aria-label="Guide sections">
     <a href="#replay">Replay a proof</a><a href="#setup">Build Peanis</a><a href="#linking">Compose lemmas</a>
-    <a href="#evidence">Understand the evidence</a><a href="#mathlib">Check Mathlib types</a><a href="#contribute">Add a proof</a>
+    <a href="#evidence">Understand the evidence</a><a href="#module">Import Peanlib</a><a href="#mathlib">Check Mathlib types</a><a href="#contribute">Add a proof</a>
   </div>
   <article class="article">
     <section id="replay" class="paper"><h2>Replay a proof</h2>
@@ -60,6 +60,22 @@
       </dl>
       <p>Concrete rational and complex estimates may also contain <code>Replay.errorBound</code>. Only the PA certificate establishes PA derivability. Neither a generic Lean theorem nor the existence of an encoding is enough.</p>
       <p>Peanis also supports ACA₀. Peanlib accepts PA only. For a first-order conclusion, use the separate Peanis conservation operation and verify the resulting PA proof against a PA pin before bringing it here.</p>
+    </section>
+    <section class="paper" id="module"><h2>Import Peanlib</h2>
+      <p>Choose library IDs or exact Mathlib names. This command builds a standalone module in a new folder, imports it in another Lean process and checks all public proof dependencies.</p>
+      <div class="sample"><pre><code>node peanlib.mjs module ProofKit Nat.even_add Nat.dist_comm</code></pre></div>
+      <p>Place the generated <code>Peanlib.lean</code> in your Lean source tree or put the output directory on <code>LEAN_PATH</code>. Try this example with Lean 4.33.1.</p>
+      <div class="sample"><pre><code>import Peanlib
+open Peanlib.Checked
+
+example (a : Nat) : ∃ k : Nat, a + a = k + k :=
+  (nat_even_add.original a a).mpr Iff.rfl
+
+example : Peanlib.PAResult nat_even_add.target :=
+  Peanlib.certify nat_even_add.verified</code></pre></div>
+      <p>The first proof uses the ordinary theorem recovered from the PA result. The second inspects its general guarantee. <code>Peanlib.accepted_iff</code> characterizes PA provability and <code>Peanlib.noAcceptedFalse</code> excludes any accepted PA proof of falsehood. All are proved in Lean.</p>
+      <p>Add <code>--peanis</code> in a project that already imports the pinned Peanis package. Use <code>--draft TASK DRAFT</code> to include your own verified proof under <code>Peanlib.Checked.submission</code>. Use <code>--all</code> to include every library result. Check <code>module.json</code> for namespaces and explicit premises. Only exact ports have <code>original</code> and <code>equivalent</code>.</p>
+      <p>Using a result in another Lean proof does not establish that the new proof is in PA. Submit the new goal and its own Peanis derivation to obtain that guarantee.</p>
     </section>
     <section class="paper" id="mathlib"><h2>Check an original Mathlib type</h2>
       <p>The <a href="index.html#method">global inventory</a> reads elaborated theorem signatures from one pinned Mathlib revision. Recognized signatures become proposed PA tasks. Nonprimitive operations use arithmetic graphs with fresh variables local to each atom.</p>

@@ -19,6 +19,8 @@ export const tools=[
   define('link','Insert the minimal checked library dependencies into a draft and test the result against its task. Returns a portable submission. Kernel verification is separate.',{task:request,draft:request}),
   define('trials','Check multiple proof fields for the same PA task in an isolated sequence. Use the returned issues to repair a candidate. No kernel credit.',{task:request,proofs:{type:'array',minItems:1,items:{}}}),
   define('verify','Link and verify a draft against the immutable task. Recheck the standalone Lean proof and report hashes, premises and axiom audits.',{task:request,draft:request}),
+  define('module','Build a self-contained Lean module and import it in a second Lean process. Select up to eight library IDs or exact Mathlib names. Optionally include one verified PA task and draft. Returns Lean sources and axiom audits. No output path is accepted.',
+    {names:{type:'array',maxItems:8,items:name},task:request,draft:request},[]),
   define('emit','Verify a pinned draft and return its complete standalone Lean source and linked submission.',{task:request,draft:request})
 ]
 export const resources=[

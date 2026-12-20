@@ -93,6 +93,12 @@ async function suite(){
   await type('#terms','[256]')
   await click('#specialize button')
   check(q('#instance .error'),'invalid literal')
+  for(const t of ['[1.0000000000000001]','[1e0]','[-0]','[["v",9007199254740993]]']){
+    await type('#terms',t)
+    await click('#specialize button')
+    check(q('#instance .error')?.textContent.includes('decimal digits'),'noncanonical input '+t)
+  }
+  check(q('#entry').textContent.includes('import Peanlib')&&q('#entry').textContent.includes('nat_dist_triangle_inequality.original'),'import example')
   await type('#terms','[2,3]')
   await click('#specialize button')
   check(q('#instance').textContent.includes('Closed formula'),'closed specialization')

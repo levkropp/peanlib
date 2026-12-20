@@ -47,7 +47,7 @@ function proposition(t,env=[]){
     const [a,x]=proposition(args[0],env),[b,y]=proposition(args[1],env)
     return [infix(logic[op][0],a,b),call(logic[op][1],[x,y])]
   }
-  const prim={'=':['=',null],le:['≤','nleIff'],lt:['<','nltIff'],dvd:['∣','nDvdIff'],modEq:['sameMod','nModEqIff']}
+  const prim={'=':['=',null],le:['≤','nleIff'],lt:['<','nltIff'],dvd:['∣','nDvdIff'],modEq:['sameMod','nModEqIff'],even:['twiceNat','nEvenIff']}
   assert.ok(Object.hasOwn(prim,op),'Unsupported comparison relation '+op)
   const [rel,proof]=prim[op],aux=[]
   const actual=args.map(arg=>proofTerm(arg,env,aux)[0])
@@ -67,17 +67,24 @@ function proposition(t,env=[]){
 
 const marker='\nnamespace Replay\n'
 const resultNs=id=>'Peanlib.Checked.'+id
+export function replayParts(id,src=read(paths(id).replay)){
+  paths(id)
+  const i=src.indexOf(marker)
+  assert.ok(i>0)
+  const prelude=src.slice(0,i)
+  const cert=src.slice(i).replaceAll(/^namespace Replay$/gm,'namespace '+resultNs(id))
+    .replaceAll(/^end Replay$/gm,'end '+resultNs(id))
+  assert.ok(!/^namespace Replay$|^end Replay$/m.test(cert))
+  return {prelude,cert}
+}
+
 export function bridge(target,id){
   const {task,replay}=paths(id)
   const r=receipt(id),src=read(replay)
   assert.equal(r.sha256.task,target.sha256)
   assert.equal(sha(read(task)),target.sha256)
   assert.match(target.name,/^[A-Za-z_][A-Za-z0-9_.']*$/)
-  const i=src.indexOf(marker)
-  assert.ok(i>0)
-  const prelude=src.slice(0,i)
-  const cert=src.slice(i).replaceAll(/^namespace Replay$/gm,'namespace '+resultNs(id))
-    .replaceAll(/^end Replay$/gm,'end '+resultNs(id))
+  const {prelude,cert}=replayParts(id,src)
   const [statement,proof]=proposition(target.ast)
   const [_,negative]=src.match(/^theorem exportedNegative :\n    (.+) :=$/m)
   const code=`namespace ${resultNs(id)}

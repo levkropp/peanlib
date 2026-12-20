@@ -32,9 +32,9 @@ Peanis also accepts ACA₀ derivations. Peanlib rejects ACA₀ tasks and submiss
 ## Explore the library
 
 <!-- progress:start -->
-**285 standalone PA lemmas** · 43 predicate templates · **105 exact Mathlib matches** (104 distinct pinned formulas).
+**321 standalone PA lemmas** · 43 predicate templates · **134 exact Mathlib matches** (132 distinct pinned formulas).
 
-Across the entire pinned tree, 105 / 202064 possible theorem slots gives a conservative floor of **0.05196%**. The scanner recognizes 562 arithmetic targets, including 457 open proposals. 201502 potential targets remain unclassified.
+Across the entire pinned tree, 134 / 202064 possible theorem slots gives a conservative floor of **0.06631%**. The scanner recognizes 562 arithmetic targets, including 428 open proposals. 201502 potential targets remain unclassified.
 <!-- progress:end -->
 
 The library includes order and arithmetic, truncated subtraction, distance, divisibility, quotient and remainder, modular congruence, finite maps and permutations, coded arrays, sums, products and matrix indexing. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.
@@ -79,6 +79,36 @@ lean first-result/Replay.lean
 The verifier creates a **new** directory with `task.json`, `proof.json`, `evidence.json` and `Replay.lean`. Omit the output directory to get a JSON report only. `node peanlib.mjs emit TASK DRAFT` returns verified Lean source on stdout. `link TASK DRAFT [FILE]` checks the linked draft and reports `kernel:false`. Use `verify` or `emit` for kernel verification. The CLI exits 0 on success, 1 for a rejected candidate and 2 on input or execution errors.
 
 Start the local MCP server with `node mcp/server.mjs`. The [MCP reference](docs/mcp.html) covers the tools, resources and JSON-RPC examples. The same operations are available through `node peanlib.mjs call TOOL JSON_OR_DASH`. A dash reads JSON from stdin. The server exposes no file-path or shell arguments.
+
+## Import Peanlib in a Lean project
+
+Build one reusable Lean module from a selection of PA results. A second Lean process imports the compiled module, checks a `PAResult` for each target and audits the public declarations. The default build needs only this checkout, Node.js 22+ and stock Lean 4.33.1.
+
+```sh
+node peanlib.mjs module ProofKit Nat.even_add Nat.dist_comm
+LEAN_PATH=ProofKit lean examples/Use.lean
+```
+
+In PowerShell use `$env:LEAN_PATH = (Resolve-Path ProofKit).Path` for the second command, then run `lean examples/Use.lean`. Or include `ProofKit/Peanlib.lean` in your source tree. See [the complete example](examples/Use.lean).
+
+```lean
+import Peanlib
+open Peanlib.Checked
+
+example (a : Nat) : ∃ k : Nat, a + a = k + k :=
+  (nat_even_add.original a a).mpr Iff.rfl
+
+example : Peanlib.PAResult nat_even_add.target :=
+  Peanlib.certify nat_even_add.verified
+```
+
+[The general theorems](tools/Guarantee.lean.inc) apply to arbitrary PA certificates. `Peanlib.accepted_iff` characterizes acceptance by some certificate. `Peanlib.certify` proves closure, first-order syntax, derivability, soundness and the export guarantees. `Peanlib.consistentPA` and `Peanlib.noAcceptedFalse` rule out a derivation and an accepted certificate of falsehood, respectively.
+
+- Use library IDs or exact Mathlib names. Each result lives under `Peanlib.Checked.ID`. Only exact matches have `equivalent` and `original`. The latter has no excluded-middle argument. A new theorem composed in Lean needs its own Peanis certificate before it can count as a PA proof.
+- Use `--draft TASK DRAFT` to include a new checked result under `Peanlib.Checked.submission`. The module folder retains that proof's pinned task, linked submission, independent replay and evidence.
+- Use `--all` to include the entire library. Use `--peanis` when your project already imports the pinned Peanis package. It reuses the package definitions and requires a clean, built checkout. Both builds verify the same PA certificates.
+- `module.json` lists all the namespaces, task and proof hashes, ordinary premises and audited declarations. `Check.lean` reproduces the import check. Use a new output directory for each build.
+- The MCP tool `peanlib_module` accepts up to eight names and an optional task and draft pair. It returns the verified standalone sources without writing to a caller-specified path.
 
 ## Whole-Mathlib coverage
 
