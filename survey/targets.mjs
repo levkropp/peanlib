@@ -33,8 +33,23 @@ export function mappings(all){
   }
   return mapping
 }
+// PA results for translated targets whose original Lean types have not
+// passed the exact comparison. No member of this table earns source credit.
+export function counterparts(all){
+  const exact=mappings(all),taken=new Set(exact.values()),counter=new Map()
+  for(const row of json('sources/counterparts.json')){
+    assert.ok(Array.isArray(row)&&row.length===2,'Malformed arithmetic counterpart')
+    const [name,id]=row
+    assert.ok(all.has(name)&&!exact.has(name)&&!counter.has(name),'Unknown or repeated counterpart '+name)
+    paths(id)
+    assert.ok(!taken.has(id),'Duplicate Peanlib ID '+id)
+    taken.add(id)
+    counter.set(name,id)
+  }
+  return counter
+}
 export function materialize(all){
-  for(const [name,id] of mappings(all)){
+  for(const [name,id] of [...mappings(all),...counterparts(all)]){
     const {task}=paths(id)
     const pinned=line(all.get(name).task)
     if(!existsSync(here(task)))writeFileSync(here(task),pinned,{flag:'wx'})
@@ -60,5 +75,5 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   if(args.includes('--write')||args.includes('--screen'))await screen(all)
   checkTargets(all,args.includes('--write'))
   if(args.includes('--pin'))materialize(all)
-  console.log(all.size,'arithmetic targets,',mappings(all).size,'source matches proposed')
+  console.log(all.size,'arithmetic targets,',mappings(all).size,'source matches proposed,',counterparts(all).size,'PA counterparts')
 }

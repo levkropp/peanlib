@@ -9,13 +9,13 @@ const define=(suffix,description,properties={},required=Object.keys(properties))
 })
 export const tools=[
   define('coverage','Read global coverage, the source pin, grammar scope and unknown denominator.'),
-  define('search','Find PA lemmas, predicate templates or arithmetically recognized Mathlib targets. Results are paginated.',
-    {query:string,kind:{type:'string',enum:['all','lemma','predicate','mathlib','open','verified']},
+  define('search','Find PA lemmas, predicate templates or arithmetically recognized Mathlib targets. Open comparisons include counterpart (PA translation proved) and unproved (no PA proof recorded). Results are paginated.',
+    {query:string,kind:{type:'string',enum:['all','lemma','predicate','mathlib','open','verified','counterpart','unproved']},
       offset:{type:'integer',minimum:0},limit:{type:'integer',minimum:1,maximum:100}},[]),
   define('lemma','Inspect a pinned lemma, parameters, direct dependencies, verified evidence and any ordinary Lean premise.',{name}),
   define('specialize','Specialize a lemma at an initial segment of its number terms. Returns the resulting formula, closure flag and use step.',{name,terms:array}),
   define('predicate','Expand a predicate template at all its arguments. This supplies a formula only.',{name,terms:array}),
-  define('mathlib','Read a recognized Mathlib declaration, the proposed immutable PA target, source line and proof status.',{name}),
+  define('mathlib','Read a recognized Mathlib declaration, the proposed immutable PA target, source line and proof status. A counterpart proves just the proposed PA translation. Exact matches have state verified.',{name}),
   define('link','Insert the minimal checked library dependencies into a draft and test the result against its task. Returns a portable submission. Kernel verification is separate.',{task:request,draft:request}),
   define('trials','Check multiple proof fields for the same PA task in an isolated sequence. Use the returned issues to repair a candidate. No kernel credit.',{task:request,proofs:{type:'array',minItems:1,items:{}}}),
   define('linear','Find an ordinary PA certificate for a natural linear implication. A success always checks the pinned proof in Lean and replays the standalone export. By default return the verification summary. Request draft to include editable steps or full for steps, linked proof and source. Search failure is inconclusive.',

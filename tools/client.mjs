@@ -39,13 +39,15 @@ export function client(){
       const survey=progress()
       const targets=[...survey.all.values()].map(({name,path,line})=>{
         const id=survey.compared.get(name)?.id
-        return {name,kind:'mathlib',state:id?'verified':'open',path,line,id}
+        return {name,kind:'mathlib',state:id?'verified':'open',path,line,id,
+          counterpart:survey.translated.get(name)}
       })
       searchIndex=[...lemmas,...predicates,...targets].map(r=>({r,key:norm(r.name),
-        text:norm([r.name,r.path,r.id,...r.parameters??[],...r.depends??[]].join(' '))}))
+        text:norm([r.name,r.path,r.id,r.counterpart,...r.parameters??[],...r.depends??[]].join(' '))}))
     }
     const q=norm(query)
-    const hits=searchIndex.filter(({r,text})=>(kind==='all'||kind===r.kind||kind===r.state)&&text.includes(q))
+    const hits=searchIndex.filter(({r,text})=>(kind==='all'||kind===r.kind||kind===r.state||
+      kind==='counterpart'&&r.counterpart||kind==='unproved'&&r.state==='open'&&!r.counterpart)&&text.includes(q))
     const rank=x=>x.key===q?0:x.key.startsWith(q)?1:x.key.includes(q)?2:3
     hits.sort((a,b)=>rank(a)-rank(b)||a.key.localeCompare(b.key,'en'))
     return {ok:true,theory:'pa',total:hits.length,offset,limit,

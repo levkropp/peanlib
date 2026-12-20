@@ -26,7 +26,7 @@
 <div class="reading">
   <div class="toc" role="navigation" aria-label="Guide sections">
     <a href="#replay">Replay a proof</a><a href="#setup">Build Peanis</a><a href="#linking">Compose lemmas</a>
-    <a href="#linear">Linear arithmetic</a><a href="#evidence">Understand the evidence</a><a href="#arithmetic">Ordinary theorems</a><a href="#module">Import Peanlib</a><a href="#mathlib">Check Mathlib types</a><a href="#contribute">Add a proof</a>
+    <a href="#linear">Linear arithmetic</a><a href="#evidence">Understand the evidence</a><a href="#arithmetic">Ordinary theorems</a><a href="#module">Import Peanlib</a><a href="#mathlib">Check Mathlib types</a><a href="#counterparts">PA translations</a><a href="#contribute">Add a proof</a>
   </div>
   <article class="article">
     <section id="replay" class="paper"><h2>Replay a proof</h2>
@@ -115,6 +115,15 @@ node survey/compare.mjs</code></pre><button type="button" class="copy">Copy</but
       <div class="sample"><pre><code>node survey/compare.mjs --pure --only Nat.sqrt_pos
 node survey/compare.mjs --only Nat.sqrt_pos --only nat_sqrt_lt</code></pre><button type="button" class="copy">Copy</button></div>
       <p>A file marked “All matched” means all source-indexed theorems have verified ports. This does not imply a port of every definition, tactic, dependency or importing file.</p>
+    </section>
+    <section class="paper" id="counterparts"><h2>Why a PA proof can have an open comparison</h2>
+      <p>Consider the natural-number predicate “n is odd”. Peanlib writes this as ∃ k, n = 2k + 1. The <a href="library.html#nat_odd_iff">parity criterion</a> proves its equivalence to remainder one in PA. The standalone Lean proof and a module with a direct arithmetic statement are both available.</p>
+      <p>The original Mathlib declaration uses the generic <code>Odd</code> predicate with a semiring instance. Even a Lean theorem that merely repeats this hypothesis inherits a dependency on <code>propext</code> at our pinned revision. The same happens for <code>Nat.Prime</code>. The implementation of <code>Nat.totient</code> also depends on <code>Classical.choice</code> and <code>Quot.sound</code>. These observations concern the Lean types and definitions, and say nothing about independence from PA.</p>
+      <p>Use <code>node survey/type-dependencies.mjs</code> with the pinned Mathlib workspace to check the list. It follows constants in the theorem types. It never imports the source proofs into a Peanlib certificate. The full comparison still needs an accepted PA certificate and an independent Lean replay.</p>
+      <p>We record a <strong>PA-only</strong> result when the certificate proves exactly the proposed arithmetic translation. It contributes no exact source credit. Use the PA ID to import it. A verified source port additionally needs a checked comparison at the exact original type with zero axiom dependencies.</p>
+      <div class="sample"><pre><code>node peanlib.mjs mathlib Nat.odd_iff
+node peanlib.mjs module OddKit nat_odd_iff
+lean replays/nat_odd_iff.lean</code></pre><button type="button" class="copy">Copy</button></div>
     </section>
     <section class="paper" id="contribute"><h2>Add a proof</h2>
       <p>Register a generator in <code>tools/proofs.mjs</code> with dependencies before consumers. Use the binder helpers in <code>tools/calculus.mjs</code>. The proof may use existing Peanis tactics, which expand into certificates.</p>

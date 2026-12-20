@@ -45,6 +45,19 @@ call('mathlib',{name:'Nat.factorial_zero'},r=>{
   assert.equal(r.state,'verified')
   assert.deepEqual(r.needs,['factorial_total'])
 })
+call('mathlib',{name:'Nat.odd_iff'},r=>{
+  assert.equal(r.state,'open')
+  assert.equal(r.id,undefined)
+  assert.equal(r.counterpart.id,'nat_odd_iff')
+  assert.equal(r.counterpart.exactType,false)
+  assert.deepEqual(r.mathlibTypeAxioms,['propext'])
+  assert.equal(sha(line(r.task)),r.counterpart.taskSHA256)
+})
+call('search',{query:'Nat.odd_iff',kind:'counterpart'},r=>{
+  assert.equal(r.results[0].counterpart,'nat_odd_iff')
+  assert.equal(r.results[0].state,'open')
+})
+call('search',{query:'Nat.odd_iff',kind:'verified'},r=>assert.equal(r.total,0))
 call('mathlib',{name:'RiemannHypothesis'},err)
 const task=['pa',['=',0,0],'?'],draft=['pa',task[1],'rfl']
 const complex={task:json('examples/twice.task.json'),draft:json('examples/twice.draft.json')}

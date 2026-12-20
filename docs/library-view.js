@@ -3,21 +3,21 @@
   const {$,esc,fmt,norm,buttons,pre,link,file,page}=PeanlibUI
   const {names,definitions}=Peanlib_library
   const defs=definitions.map(x=>({...x,type:'definition',key:'predicate/'+x.name,depends:[]}))
-  const lemmas=names.map(([name,parameters,depends,port,em,formula])=>({name,parameters,depends,port,em,formula,type:'lemma',key:name}))
+  const lemmas=names.map(([name,parameters,depends,port,em,formula,counterpart,eligible])=>({name,parameters,depends,port,em,formula,counterpart,eligible,type:'lemma',key:name}))
   const rows=lemmas.map(r=>[r.name,r.formula])
   const sorted=[...lemmas,...defs].sort((a,b)=>a.name.localeCompare(b.name))
   const catalog=new Map(sorted.map(r=>[r.key,r]))
   let shown=sorted,selected=catalog.get('nat_dist_triangle_inequality')||lemmas[0],at=0
   const size=11
   $('libraryIntro').textContent=fmt(lemmas.length)+' individually replayable PA lemmas and '+fmt(defs.length)+' predicate templates. Every lemma has a standalone Lean proof.'
-  const typeName=r=>r.type==='definition'?'Predicate':r.port?'Mathlib port':'PA lemma'
-  const heading=r=>'<i class="mark '+(r.type==='definition'?'other':r.port?'verified':'ready')+'"></i>'+typeName(r)
+  const typeName=r=>r.type==='definition'?'Predicate':r.port?'Mathlib port':r.counterpart?'PA only':'PA lemma'
+  const heading=r=>'<i class="mark '+(r.type==='definition'?'other':r.port?'verified':r.counterpart?'counterpart':'ready')+'"></i>'+typeName(r)
   function results(){
     $('count').textContent=fmt(shown.length)+' '+(shown.length===1?'entry':'entries')
     const body=$('list')
     body.innerHTML=shown.slice(at*size,at*size+size).map(r=>
       '<a class="item '+(selected===r?'selected':'')+'" href="#'+esc(r.key)+'"><span><code>'+esc(r.name)+'</code>'+
-        '<small>'+esc(r.port||r.parameters.join(' · ')||'No parameters')+'</small></span><span class="tag">'+heading(r)+'</span></a>').join('')
+        '<small>'+esc(r.port||r.counterpart||r.parameters.join(' · ')||'No parameters')+'</small></span><span class="tag">'+heading(r)+'</span></a>').join('')
     body.scrollTop=0
     $('pager').hidden=shown.length===0
     if(!shown.length)body.innerHTML='<p class="empty">No matching entries.</p>'
@@ -45,7 +45,8 @@
     const proof=r.type==='lemma'
     const label=proof?'Specialize':'Expand'
     const example=proof?(r.name==='nat_dist_triangle_inequality'?[3,5,8]:[]):r.parameters.map((_,i)=>i+1)
-    const via=r.port?link('index.html#'+new URLSearchParams({file:portPaths[r.port],name:r.port}),'↗ '+r.port):''
+    const sourceName=r.port||r.counterpart
+    const via=sourceName?link('index.html#'+new URLSearchParams({file:portPaths[sourceName],name:sourceName}),'↗ '+sourceName):''
     let html='<div class="crumbs"><span class="tag">'+heading(r)+'</span>'+via+'</div>'+
       '<h2><code>'+esc(r.name)+'</code></h2>'+
       '<p class="small">Parameters · '+esc(r.parameters.join(', ')||'none')+'</p>'
@@ -53,7 +54,9 @@
       html+=buttons(r.name)+'<p class="feedback">PA → PA · Six Lean declarations audited with zero axioms.</p>'+
         (r.em?'<p class="warning">The ordinary export takes an excluded-middle argument. The negative export is unconditional.</p>':
         '<p class="small">Both Lean exports are unconditional.</p>')+
-        (r.port?'<p class="small">Lean also checks an unconditional proof at the original Mathlib type.</p>':'')
+        (r.port?'<p class="small">Lean also checks an unconditional proof at the original Mathlib type.</p>':'')+
+        (r.counterpart?'<p class="small">This proves a pinned PA translation. Checking the exact Mathlib type remains open.</p>':'')+
+        (r.eligible?'<p class="small">The module builder can also check a direct <a href="guide.html#arithmetic">arithmetic statement</a> with no extra logical premise.</p>':'')
     }else html+='<p class="small">An abbreviation for a formula over natural numbers. Graph totality and uniqueness need their own proofs.</p>'
     html+='<h4>'+label+' with Peanis terms</h4><p class="small">'+(proof?'Supply any initial segment of the parameters.':'Supply one term per parameter.')+'</p>'+
       '<form class="specialize" id="specialize"><input type="text" autocomplete="off" spellcheck="false" aria-label="JSON number terms" id="terms" value="'+esc(JSON.stringify(example))+'"><button type="submit">'+label+'</button></form>'+
@@ -67,7 +70,7 @@
       html+='<h4>Independent replay</h4>'+pre('lean replays/'+r.name+'.lean')+
         '<h4>Import in Lean</h4>'+pre('node peanlib.mjs module .work/'+r.name+' '+r.name)+
         pre('import Peanlib\nopen Peanlib.Checked\n#check '+r.name+'.paProof\n#check '+r.name+'.'+
-          (r.port?'original':'exportedNegative'))+
+          (r.port?'original':r.eligible?'arithmetic':'exportedNegative'))+
         '<p class="small">'+link('guide.html#module','Module guide')+'</p>'
     }
     html+='<details><summary>Original formula</summary>'+pre(JSON.stringify(r.formula))+'</details>'+
@@ -82,10 +85,11 @@
   function filter(clear=false){
     if(clear){$('query').value='';$('kind').value=''}
     const kind=$('kind').value,term=norm($('query').value)
-    shown=sorted.filter(r=>(!kind||r.type===kind||kind==='port'&&r.port||
+    shown=sorted.filter(r=>(!kind||r.type===kind||kind==='port'&&r.port||kind==='counterpart'&&r.counterpart||
+      kind==='arithmetic'&&r.eligible||
       kind==='em'&&r.em||kind==='direct'&&r.type==='lemma'&&!r.em)&&
-      norm([r.name,r.port||'',...r.parameters,...r.depends].join(' ')).includes(term))
-    selected=shown.find(r=>term&&(norm(r.name)===term||norm(r.port||'')===term))||shown[0]
+      norm([r.name,r.port||r.counterpart||'',...r.parameters,...r.depends].join(' ')).includes(term))
+    selected=shown.find(r=>term&&(norm(r.name)===term||norm(r.port||r.counterpart||'')===term))||shown[0]
     at=Math.max(0,Math.floor(shown.indexOf(selected)/size))
     history.replaceState(null,'',selected?'#'+selected.key:location.pathname)
     results();inspect()

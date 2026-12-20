@@ -150,7 +150,7 @@ export function pureModule(rows){
 
 // Private Lean names contain a numeric component. Quoted dot notation
 // would look up a different name. Preserve the exact constructor sequence.
-function sourceName(name){
+export function sourceName(name){
   assert.match(name,/^[A-Za-z_][A-Za-z0-9_.'₀-₉]*$/u)
   if(!/\.\d+\.|[₀-₉]/u.test(name))return '``'+name
   return name.split('.').reduce((p,s)=>/^\d+$/.test(s)?

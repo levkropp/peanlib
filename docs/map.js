@@ -2,18 +2,19 @@
 ;(()=>{
   const {$,esc,fmt,percent,file,link,pre,source,badge,buttons,norm,page}=PeanlibUI
   const {summary:s,files,grouped,lemmas}=Peanlib_header
-  const all=files.map(([path,key,verified,recognized,total,unknown,others,state])=>({
-    path,key,verified,recognized,total,unknown,others,state,search:norm(path+'.lean')}))
+  const all=files.map(([path,key,verified,recognized,total,unknown,others,state,paOnly])=>({
+    path,key,verified,recognized,total,unknown,others,state,paOnly,search:norm(path+'.lean')}))
   const byPath=new Map(all.map(x=>[x.path,x]))
-  const goals=new Map(Peanlib_arithmetic.goals.map(([n,p,l,f,req,hash,id,statement,needs])=>[n,{n,p,l,f,req,hash,id,statement,needs}]))
+  const goals=new Map(Peanlib_arithmetic.goals.map(([n,p,l,f,req,hash,id,statement,needs,counterpart,typeAxioms])=>[n,{n,p,l,f,req,hash,id,statement,needs,counterpart,typeAxioms}]))
   const statusOf=([name,,kind,ast])=>kind==='?'?'unknown':kind==='d'?'definition':ast?
-    (goals.get(name)?.id?'verified':'open'):'unreviewed'
+    (goals.get(name)?.id?'verified':goals.get(name)?.counterpart?'counterpart':'open'):'unreviewed'
   const set=(id,v)=>{$(id).textContent=v}
   set('lemmaCount',fmt(lemmas))
   set('floor',s.floorPercent)
   set('basis',fmt(s.verified)+' ports / '+fmt(s.total)+' potential theorem slots')
   set('verified',fmt(s.verified))
-  set('open',fmt(s.open))
+  set('paOnly',fmt(s.paOnly))
+  set('open',fmt(s.awaitingProof))
   set('unknown',fmt(s.unclassified))
   set('knownCount',fmt(s.verified)+' / '+fmt(s.recognized)+' · '+percent(s.recognizedPercent))
   $('meter').max=s.recognized
@@ -24,7 +25,7 @@
     ' named theorems and '+fmt(s.unresolved)+' unresolved names, even when the arithmetic encoding is unknown. '+fmt(s.otherDeclarations)+
     ' other declarations are available in the explorer. '+fmt(s.verified)+' source matches use '+fmt(s.distinctStatements)+' distinct pinned PA formulas. Filters never change the totals.')
   $('scopeLinks').innerHTML=file('sources/mathlib.json','Source inventory')+file('survey/Scan.lean','Signature scanner')+
-    file('sources/targets.json','Target hashes')+file('sources/comparisons.json','Comparison record')+link('guide.html#evidence','Replay the checks')
+    file('sources/targets.json','Target hashes')+file('sources/counterparts.json','PA translations')+file('sources/type-dependencies.json','Type audits')+file('sources/comparisons.json','Comparison record')+link('guide.html#evidence','Replay the checks')
   for(const key of Object.keys(grouped).sort())$('area').add(new Option(key+' ('+fmt(grouped[key])+')',key))
   const loaded=new Set(),pending=new Map()
   globalThis.PeanlibIndex={add(key,rows){
@@ -98,6 +99,11 @@
         buttons(target.id)+'<div class="links">'+link('library.html#'+target.id,'Use '+target.id+' →')+file('sources/comparisons.json','Comparison')+'</div>'
       if(target.needs.length)html+='<p class="small">Additional PA proofs used by the Lean correspondence</p><div class="links">'+
         target.needs.map(k=>link('library.html#'+k,k+' ↗')).join('')+'</div>'
+    }else if(state==='counterpart'){
+      const id=target.counterpart
+      html+='<p class="small">The pinned arithmetic translation has a PA certificate and a standalone Lean replay. The original Mathlib type has no verified comparison here. This entry earns no percentage credit.</p>'+
+        buttons(id)+'<div class="links">'+link('library.html#'+id,'Use '+id+' →')+
+        link('guide.html#counterparts','Why is the comparison open?')+'</div>'
     }else{
       const explanation={open:'This statement has an arithmetic translation. The translation is a proposed goal. It has no verified port here.',
         unreviewed:'The current arithmetic grammar does not recognize this theorem. Its PA status is unknown.',
@@ -106,6 +112,9 @@
       html+='<p class="small">'+explanation[state]+'</p>'
     }
     if(target&&d[3]){
+      if(target.typeAxioms.length)html+='<h4>Mathlib type dependencies</h4><p class="small">'+
+        target.typeAxioms.map(k=>'<code>'+esc(k)+'</code>').join(' · ')+
+        '</p><p class="small">These dependencies occur in the Lean type. Peanlib checks PA certificates independently.</p>'
       html+='<h4>Original PA task</h4>'+pre(JSON.stringify(['pa',target.f,'?']),'Copy')+
         '<details><summary>Translation and pin</summary><p class="small">Relations used · '+esc(target.req.join(', ')||'primitives only')+'</p>'+
         '<p>SHA-256 · <code>'+esc(target.hash)+'</code></p>'+pre(JSON.stringify(d[3]))+'</details>'
@@ -125,9 +134,9 @@
     const parts=f.path.split('/'),name=parts.pop()
     const match=matches.get(f.path)
     const sourceNames=match?.length?match:f.decls
-    const order={verified:0,open:1,unreviewed:2,unknown:3,definition:4}
+    const order={verified:0,counterpart:1,open:2,unreviewed:3,unknown:4,definition:5}
     const ordered=[...sourceNames].sort((a,b)=>order[statusOf(a)]-order[statusOf(b)]||a[1]-b[1])
-    const counts=fmt(f.verified)+' verified · '+fmt(f.recognized-f.verified)+' open arithmetic · '+fmt(f.total-f.recognized)+' to classify'
+    const counts=fmt(f.verified)+' verified · '+fmt(f.paOnly)+' PA only · '+fmt(f.recognized-f.verified-f.paOnly)+' awaiting proof · '+fmt(f.total-f.recognized)+' to classify'
     aside.innerHTML='<div class="crumbs"><span>'+esc(['Mathlib',...parts].join(' / '))+'</span>'+badge(f.state)+'</div>'+
       '<h3>'+esc(name)+'.lean</h3><p class="small">'+counts+'</p><div class="links">'+link(source(f.path),'View source ↗')+
       '<a href="'+esc(pathLink(f))+'">Permalink</a></div>'+
@@ -150,7 +159,7 @@
   }
 
   const canvas=$('map'),tooltip=$('tooltip'),box=$('drawing')
-  const colors={matched:'#109f71',partial:'#eb9e37',ready:'#7465ed',unreviewed:'#c6ccdb',other:'#e8ebf1'}
+  const colors={matched:'#109f71',partial:'#eb9e37',ready:'#7465ed',counterpart:'#2180b5',unreviewed:'#c6ccdb',other:'#e8ebf1'}
   let cols=0,step=0,pad=3
   function draw(){
     if(view!=='map'||!shown.length)return
@@ -238,6 +247,8 @@
     if(!kind)return true
     if(kind==='verified')return f.verified>0
     if(kind==='arithmetic')return f.recognized>0
+    if(kind==='counterpart')return f.paOnly>0
+    if(kind==='unproved')return f.recognized>f.verified+f.paOnly
     return f.state===kind
   }
   async function search(){

@@ -53,9 +53,9 @@ nav a[aria-current],nav a:hover{color:var(--accent);border-color:var(--accent);t
 .big span:first-child{font-size:.55em;align-self:center;margin-right:5px}
 .floor p{color:#e2e4ff;font-size:13px}
 .counts{display:flex;justify-content:center;flex-direction:column;padding:25px 36px;gap:9px;min-width:0}
-.numbers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:8px}
+.numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:8px}
 .numbers div{display:flex;flex-direction:column;gap:2px}
-.numbers div+div{border-left:1px solid var(--rule);padding-left:clamp(14px,2.4vw,34px)}
+.numbers div+div{border-left:1px solid var(--rule);padding-left:clamp(10px,1.25vw,23px)}
 .numbers span,.legend span,.tag,.search{display:inline-flex;align-items:center;gap:7px}
 .numbers span{color:var(--muted);font-size:14px}
 .numbers strong{font-size:clamp(24px,2.55vw,34px);letter-spacing:-.045em;line-height:1.25}
@@ -100,6 +100,8 @@ kbd{background:#f7f8fb;border:1px solid var(--rule);border-radius:4px;font-size:
 .mark{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none}
 .mark.matched,.mark.verified{background:var(--ok)}
 .mark.partial{background:var(--partial)}
+.mark.counterpart{background:#2180b5}
+.tag.counterpart{color:#17658d}
 .mark.ready,.mark.open{background:var(--open)}
 .mark.unreviewed,.mark.unknown{background:var(--todo)}
 .mark.other,.mark.definition{background:var(--other);box-shadow:inset 0 0 0 1px #d6dbe5}
@@ -181,9 +183,10 @@ footer>div{min-height:76px;padding-block:18px}
   .floor{display:block}
   .floor,.counts,.panel,.paper,.closing{padding:17px}
   .big{font-size:44px}
-  .numbers{gap:8px}
+  .numbers{grid-template-columns:1fr 1fr;gap:12px}
+  .numbers div:nth-child(3){padding-left:0;border-left:none}
   .numbers div+div{padding-left:8px}
-  .numbers span{font-size:12px;line-height:1.35;gap:6px;align-items:flex-start;min-height:34px}
+  .numbers span{font-size:12px;line-height:1.35;gap:6px;align-items:flex-start;min-height:17px}
   .numbers span i{margin-top:3px;width:8px;height:8px}
   .numbers strong{font-size:23px}
   .metertext{font-size:12px;align-items:flex-end}
@@ -207,7 +210,7 @@ footer>div{min-height:76px;padding-block:18px}
   .controls button{grid-column:1/-1}
   .numbers div+div{padding-left:5px}
   .numbers strong{font-size:21px}
-  .numbers{gap:4px}
+  .numbers{gap:10px}
   .numbers span{font-size:11px}
   .legend{gap:5px 8px;font-size:11px}
   .floor,.counts,.panel,.paper{padding:14px}

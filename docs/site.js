@@ -11,7 +11,7 @@ globalThis.PeanlibUI=(()=>{
   const source=(path,line)=>'https://github.com/leanprover-community/mathlib4/blob/'+Peanlib_header.summary.revision+
     '/Mathlib/'+path.split('/').map(encodeURIComponent).join('/')+'.lean'+(line?'#L'+line:'')
   const icons={matched:'All matched',partial:'Partial',ready:'Open arithmetic',unreviewed:'To classify',other:'No theorem slots',
-    verified:'Verified',open:'Open',unknown:'Unresolved',definition:'Other declaration'}
+    verified:'Verified',counterpart:'PA only',open:'Open',unknown:'Unresolved',definition:'Other declaration'}
   const badge=s=>'<span class="tag '+s+'"><i class="mark '+s+'"></i>'+esc(icons[s])+'</span>'
   const buttons=id=>'<div class="links">'+[file('tasks/'+id+'.json','Task'),file('proofs/'+id+'.json','Proof'),
     file('replays/'+id+'.lean','Lean replay'),file('evidence/'+id+'.json','Evidence')].join('')+'</div>'
