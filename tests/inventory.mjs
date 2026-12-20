@@ -10,6 +10,7 @@ import {lower} from '../tools/calculus.mjs'
 import {formula} from '../tools/library.mjs'
 import {checkTargets} from '../survey/targets.mjs'
 import {prepare} from '../survey/compare.mjs'
+import {partition} from '../survey/batch.mjs'
 
 const original=json('sources/foundation.json')
 assert.equal(original.checker,pin)
@@ -67,6 +68,13 @@ for(const [name,t] of all){
 }
 const selected=prepare(all,['Nat.factorial_zero','nat_factorial_one'])
 assert.equal(selected.rows.length,2)
+const split=selected.plan
+assert.equal(split.parts.length,2)
+assert.deepEqual(split.parts.flatMap(p=>p.group.map(r=>r.id)),selected.rows.map(r=>r.id))
+assert.deepEqual(split.modules,prepare(all,['nat_factorial_one','Nat.factorial_zero']).plan.modules)
+assert.deepEqual(split.shared.group.map(r=>r.id),['factorial_total'])
+assert.equal(split.combined.source,split.parts.map(p=>'import '+p.name+'\n').join(''))
+assert.throws(()=>partition(selected.pure+'tamper',selected.rows,selected.support))
 assert.deepEqual(selected.support.map(x=>x.id),['factorial_total'])
 assert.match(selected.pure,/namespace Peanlib\.Checked\.factorial_total/)
 assert.doesNotMatch(selected.exact,/Nat\.dist_comm/)

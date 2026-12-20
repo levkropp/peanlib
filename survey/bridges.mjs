@@ -6,6 +6,8 @@ import {read,sha} from '../tools/environment.mjs'
 import {receipt,paths} from '../tools/records.mjs'
 
 const graphFns={
+  pred:['Nat.pred','npredIff'],
+  clog:['ceilLog','nClogIff','power_total'],log:['floorLog','nLogIff','power_total'],
   sqrt:['Nat.sqrt','nSqrtIff'],log2:['Nat.log2','nLog2Iff','power_total'],
   pow:['^','nPowerIff','power_total'],factorial:['facNat','nFactorialIff','factorial_total'],
   gcd:['Nat.gcd','nGcdIff'],lcm:['Nat.lcm','nLcmIff'],div:['/','ndivIff'],mod:['%','nmodIff'],dist:['delta','distIff'],sub:['-','nsubIff'],min:['min','nminIff'],max:['max','nmaxIff']
@@ -131,7 +133,7 @@ export function auxiliaryProofs(rows){
 export function comparisonLemmas(){
   return read('survey/Graphs.lean').replace(/^import .+$/gm,'')
     .replace('end Peanlib.Compare',read('survey/Numbers.lean.inc')+'\n'+read('survey/Recurrence.lean.inc')+'\n'+
-      read('survey/Roots.lean.inc')+'\nend Peanlib.Compare')
+      read('survey/Roots.lean.inc')+'\n'+read('survey/Logarithms.lean.inc')+'\nend Peanlib.Compare')
 }
 
 export function pureModule(rows){
@@ -142,9 +144,19 @@ export function pureModule(rows){
   return longest+'\n'+graphs+'\n'+rows.map(({cert,code})=>cert+'\n'+(code??'')).join('\n')
 }
 
+// Private Lean names contain a numeric component. Quoted dot notation
+// would look up a different name. Preserve the exact constructor sequence.
+function sourceName(name){
+  assert.match(name,/^[A-Za-z_][A-Za-z0-9_.']*$/)
+  if(!/\.\d+\./.test(name))return '``'+name
+  return name.split('.').reduce((p,s)=>/^\d+$/.test(s)?
+    '(Lean.Name.mkNum '+p+' '+s+')':'(Lean.Name.mkStr '+p+' '+JSON.stringify(s)+')',
+    'Lean.Name.anonymous')
+}
+
 export function mathlibModule(rows,base){
   const imports=[...new Set(rows.map(r=>r.module))].sort()
-  const pairs=rows.map(({name,id})=>'    (``'+name+', ``'+resultNs(id)+'.original, `Peanlib.AsMathlib.'+id+')')
+  const pairs=rows.map(({name,id})=>'    ('+sourceName(name)+', ``'+resultNs(id)+'.original, `Peanlib.AsMathlib.'+id+')')
   return `import ${base}
 ${imports.map(m=>'import '+m).join('\n')}
 
