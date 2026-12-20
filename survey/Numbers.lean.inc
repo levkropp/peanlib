@@ -263,3 +263,195 @@ theorem nEvenIff (a : Nat) :
     ((∀ k : Nat, a = k + k → False) → False) ↔ twiceNat a :=
   ⟨fun h => Stable.take (fun f => h fun k hk => f ⟨k,hk⟩),
    fun ⟨k,h⟩ no => no k h⟩
+-- Work directly with the fuel used by Init's gcd implementation.
+-- Its general recursion equation uses function extensionality. For
+-- this step the recursive function is applied to just one smaller pair.
+abbrev GKey := (_ : Nat) ×' Nat
+abbrev measureG (p : GKey) : Nat := PSigma.casesOn p fun a _ => a
+abbrev stepG : (p : GKey) → ((q : GKey) → measureG q < measureG p → Nat) → Nat :=
+  fun p => PSigma.casesOn
+    (motive := fun p => ((q : GKey) → measureG q < measureG p → Nat) → Nat) p
+    (fun a b rec => if e : a = 0 then b else
+      rec ⟨b % a,a⟩ (Nat.mod_lt b (Nat.pos_of_ne_zero e)))
+
+abbrev runG (fuel a b : Nat) (h : a < fuel) : Nat :=
+  WellFounded.Nat.fix.go (motive := fun _ => Nat) measureG stepG fuel ⟨a,b⟩ h
+
+theorem gcdFuel (a b : Nat) :
+    Nat.gcd a b = runG (WellFounded.Nat.eager (a + 1)) a b
+      (by rw [WellFounded.Nat.eager_eq]; exact Nat.lt_succ_self _) := by
+  delta Nat.gcd Nat.gcd._unary
+  rfl
+
+theorem mulAssoc (a b c : Nat) : a * b * c = a * (b*c) := by
+  induction c with
+  | zero => rfl
+  | succ c ih => rw [Nat.mul_succ, Nat.mul_succ b, Nat.mul_add, ih]
+
+theorem dvdToZero (a : Nat) : a ∣ 0 := ⟨0,rfl⟩
+theorem dvdSelf (a : Nat) : a ∣ a := ⟨1,(Nat.mul_one a).symm⟩
+theorem dvdComposes {a b c : Nat} (h : a ∣ b) (k : b ∣ c) : a ∣ c := by
+  obtain ⟨p,hp⟩ := h
+  obtain ⟨q,hq⟩ := k
+  exact ⟨p*q,hq.trans ((congrArg (· * q) hp).trans (mulAssoc _ _ _))⟩
+
+theorem dvdSmaller {a b : Nat} (d : a ∣ b) (ne : b ≠ 0) : a ≤ b := by
+  obtain ⟨k,e⟩ := d
+  cases k with
+  | zero => exact False.elim (ne e)
+  | succ k => rw [e, Nat.mul_succ]; exact Nat.le_add_left _ _
+
+theorem dvdEqual {a b : Nat} (d : a ∣ b) (e : b ∣ a) : a = b := by
+  by_cases ha : a = 0
+  · subst a
+    obtain ⟨k,h⟩ := d
+    exact (h.trans (Nat.zero_mul k)).symm
+  by_cases hb : b = 0
+  · subst b
+    obtain ⟨k,h⟩ := e
+    exact h.trans (Nat.zero_mul k)
+  exact Nat.le_antisymm (dvdSmaller d hb) (dvdSmaller e ha)
+
+theorem dvdModStep {a d : Nat} (b : Nat) (ha : 0 < a) (hd : d ∣ a) :
+    d ∣ b % a ↔ d ∣ b := by
+  obtain ⟨k,hk⟩ := hd
+  have balanced : b % a + d * (k * (b / a)) = b + d * 0 := by
+    rw [← mulAssoc, ← hk, Nat.add_comm]
+    exact splitNat ha b
+  exact (dvdMod d _).trans ((iff_of_eq (congrArg (· = 0) (readBalanced balanced))).trans (dvdMod d b).symm)
+
+def greatest (a b g : Nat) := g ∣ a ∧ g ∣ b ∧ ∀ d : Nat, d ∣ a → d ∣ b → d ∣ g
+
+theorem stepGreatest {a b g : Nat} (ha : 0 < a) (h : greatest (b % a) a g) :
+    greatest a b g :=
+  ⟨h.2.1,(dvdModStep b ha h.2.1).mp h.1,
+    fun d x y => h.2.2 d ((dvdModStep b ha x).mpr y) x⟩
+
+theorem runGreatest (fuel a b : Nat) (h : a < fuel) :
+    greatest a b (runG fuel a b h) := by
+  induction fuel generalizing a b with
+  | zero => exact False.elim (Nat.not_lt_zero _ h)
+  | succ fuel ih =>
+    cases a with
+    | zero => exact ⟨dvdToZero b, dvdSelf b, fun _ _ y => y⟩
+    | succ a =>
+      have p := Nat.succ_pos a
+      exact stepGreatest p (ih (b % a.succ) a.succ
+        (Nat.lt_of_lt_of_le (Nat.mod_lt b p) (Nat.le_of_lt_succ h)))
+
+theorem gcdGreatest (a b : Nat) : greatest a b (Nat.gcd a b) := by
+  rw [gcdFuel]
+  exact runGreatest _ _ _ _
+
+theorem greatestIff (a b g : Nat) : greatest a b g ↔ g = Nat.gcd a b := by
+  have c := gcdGreatest a b
+  exact ⟨fun h => dvdEqual (c.2.2 g h.1 h.2.1) (h.2.2 _ c.1 c.2.1),
+    fun e => e.symm ▸ c⟩
+
+abbrev nPair (P Q : Prop) := (P → Q → False) → False
+abbrev nDvd (a b : Nat) := (∀ k : Nat, a * k = b → False) → False
+
+theorem nGcdIff (a b g : Nat) :
+    nPair (nDvd g a) (nPair (nDvd g b) (∀ d, nDvd d a → nDvd d b → nDvd d g)) ↔
+    g = Nat.gcd a b :=
+  (nAndIff (nDvdIff _ _) (nAndIff (nDvdIff _ _)
+    (forall_congr' fun d : Nat =>
+      imp_congr (nDvdIff d a) (imp_congr (nDvdIff d b) (nDvdIff d g))))).trans (greatestIff a b g)
+
+theorem nCoprimeIff (a b : Nat) :
+    (∀ d, nDvd d a → nDvd d b → d = 1) ↔ Nat.Coprime a b := by
+  have c := gcdGreatest a b
+  constructor
+  · intro h
+    exact h _ ((nDvdIff _ _).mpr c.1) ((nDvdIff _ _).mpr c.2.1)
+  · intro e d da db
+    have k := c.2.2 d ((nDvdIff _ _).mp da) ((nDvdIff _ _).mp db)
+    change Nat.gcd a b = 1 at e
+    rw [e] at k
+    exact dvdEqual k ⟨d,(Nat.one_mul _).symm⟩
+
+instance stableTrue : Stable True := ⟨fun _ => True.intro⟩
+theorem nTrueIff : (False → False) ↔ True := ⟨fun _ => True.intro, fun _ h => h⟩
+-- Scaling and removing a common factor use cancellation only at a
+-- positive factor. Treat the zero cases by the defining equations.
+theorem mulCancel {k x y : Nat} (p : 0 < k) (e : k*x = k*y) : x = y :=
+  (splitUnique p p (a := x) (b := y) e).1
+
+theorem mulSwap (x y z : Nat) : x * (y*z) = y * (x*z) :=
+  (mulAssoc _ _ _).symm.trans ((congrArg (· * z) (Nat.mul_comm x y)).trans (mulAssoc _ _ _))
+
+theorem cancelDvd {a b k : Nat} (p : 0 < k) (h : k*a ∣ k*b) : a ∣ b := by
+  obtain ⟨t,e⟩ := h
+  exact ⟨t,mulCancel p (e.trans (mulAssoc _ _ _))⟩
+
+theorem scaledCommon {a b d k : Nat} (x : d ∣ k*a) (y : d ∣ k*b) :
+    d ∣ k * Nat.gcd a b := by
+  by_cases hk : k = 0
+  · rw [hk, Nat.zero_mul]
+    exact dvdToZero d
+  have h := gcdGreatest (k*a) (k*b)
+  have kg := h.2.2 k ⟨a,rfl⟩ ⟨b,rfl⟩
+  apply dvdComposes (h.2.2 d x y)
+  obtain ⟨g,eg⟩ := kg
+  have ga := h.1
+  have gb := h.2.1
+  rw [eg] at ga gb ⊢
+  have pk := Nat.pos_of_ne_zero hk
+  obtain ⟨q,hq⟩ := (gcdGreatest a b).2.2 g (cancelDvd pk ga) (cancelDvd pk gb)
+  exact ⟨q,(congrArg (k * ·) hq).trans (mulAssoc _ _ _).symm⟩
+
+theorem mulQuot {k a : Nat} (h : k ∣ a) : k * (a / k) = a := by
+  by_cases hk : k = 0
+  · subst k
+    obtain ⟨t,e⟩ := h
+    exact (Nat.zero_mul _).trans (e.trans (Nat.zero_mul t)).symm
+  have e := splitNat (Nat.pos_of_ne_zero hk) a
+  rw [(dvdMod k a).mp h] at e
+  exact e
+
+theorem lcmIdentity (a b : Nat) : Nat.gcd a b * Nat.lcm a b = a * b :=
+  mulQuot (dvdComposes (gcdGreatest a b).1 ⟨b,rfl⟩)
+
+def leastCommon (a b l : Nat) := a ∣ l ∧ b ∣ l ∧ ∀ n : Nat, a ∣ n → b ∣ n → l ∣ n
+
+theorem lcmLeast (a b : Nat) : leastCommon a b (Nat.lcm a b) := by
+  have g := gcdGreatest a b
+  have e := lcmIdentity a b
+  by_cases hz : Nat.gcd a b = 0
+  · have z : Nat.lcm a b = 0 := by
+      change a*b / Nat.gcd a b = 0
+      rw [hz,byZero]
+    rw [z]
+    refine ⟨dvdToZero _,dvdToZero _,fun _ h _ => ?_⟩
+    rw [hz] at g
+    exact dvdComposes g.1 h
+  have p := Nat.pos_of_ne_zero hz
+  refine ⟨?_,?_,?_⟩
+  · obtain ⟨q,t⟩ := g.2.1
+    exact ⟨q,mulCancel p (e.trans ((congrArg (a * ·) t).trans (mulSwap _ _ _)))⟩
+  · obtain ⟨q,t⟩ := g.1
+    exact ⟨q,mulCancel p (e.trans ((Nat.mul_comm a b).trans
+      ((congrArg (b * ·) t).trans (mulSwap _ _ _))))⟩
+  · intro n h j
+    obtain ⟨t,f⟩ := h
+    have x : b ∣ t*a := by rw [Nat.mul_comm, ← f]; exact j
+    have y : b ∣ t*b := ⟨t,Nat.mul_comm _ _⟩
+    obtain ⟨q,hq⟩ := scaledCommon x y
+    refine ⟨q,mulCancel p ?_⟩
+    rw [f, mulSwap, Nat.mul_comm (Nat.gcd a b) t, hq, ← mulAssoc, ← e, mulAssoc]
+
+theorem nLcmIff (a b l : Nat) :
+    nPair (nDvd a l) (nPair (nDvd b l) (∀ d, nDvd a d → nDvd b d → nDvd l d)) ↔
+    l = Nat.lcm a b := by
+  have c := lcmLeast a b
+  have h : leastCommon a b l ↔ l = Nat.lcm a b :=
+    ⟨fun k => dvdEqual (k.2.2 _ c.1 c.2.1) (c.2.2 _ k.1 k.2.1), fun e => e.symm ▸ c⟩
+  exact (nAndIff (nDvdIff _ _) (nAndIff (nDvdIff _ _)
+    (forall_congr' fun d : Nat =>
+      imp_congr (nDvdIff a d) (imp_congr (nDvdIff b d) (nDvdIff l d))))).trans h
+
+instance splitPair {P Q : Prop} [Splits P] [Splits Q] : Splits (P ∧ Q) :=
+  ⟨(Splits.split (P := P)).elim
+    (fun hp => (Splits.split (P := Q)).elim
+      (fun hq => Or.inl ⟨hp,hq⟩) (fun hq => Or.inr fun h => hq h.2))
+    (fun hp => Or.inr fun h => hp h.1)⟩

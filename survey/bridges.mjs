@@ -6,7 +6,7 @@ import {read,sha} from '../tools/environment.mjs'
 import {receipt,paths} from '../tools/records.mjs'
 
 const graphFns={
-  div:['/','ndivIff'],mod:['%','nmodIff'],dist:['delta','distIff'],sub:['-','nsubIff'],min:['min','nminIff'],max:['max','nmaxIff']
+  gcd:['Nat.gcd','nGcdIff'],lcm:['Nat.lcm','nLcmIff'],div:['/','ndivIff'],mod:['%','nmodIff'],dist:['delta','distIff'],sub:['-','nsubIff'],min:['min','nminIff'],max:['max','nmaxIff']
 }
 const infix=(sym,x,y)=>'('+x+' '+sym+' '+y+')'
 function call(f,args){
@@ -38,6 +38,8 @@ function proposition(t,env=[]){
     const all=op==='all'
     return ['('+(all?'∀ ':'∃ ')+x+' : Nat, '+body+')',call(all?"forall_congr'":'nExistsIff',['(fun '+(pr.includes(x)?x:'_')+' : Nat => '+pr+')'])]
   }
+  if(op==='true')return ['True','nTrueIff']
+  if(op==='bot')return ['False','Iff.rfl']
   if(op==='not'){
     const [p,pr]=proposition(args[0],env)
     return ['(¬ '+p+')',call('imp_congr',[pr,'Iff.rfl'])]
@@ -47,7 +49,8 @@ function proposition(t,env=[]){
     const [a,x]=proposition(args[0],env),[b,y]=proposition(args[1],env)
     return [infix(logic[op][0],a,b),call(logic[op][1],[x,y])]
   }
-  const prim={'=':['=',null],le:['≤','nleIff'],lt:['<','nltIff'],dvd:['∣','nDvdIff'],modEq:['sameMod','nModEqIff'],even:['twiceNat','nEvenIff']}
+  const prim={'=':['=',null],le:['≤','nleIff'],lt:['<','nltIff'],dvd:['∣','nDvdIff'],modEq:['sameMod','nModEqIff'],even:['twiceNat','nEvenIff'],
+    coprime:['Nat.Coprime','nCoprimeIff']}
   assert.ok(Object.hasOwn(prim,op),'Unsupported comparison relation '+op)
   const [rel,proof]=prim[op],aux=[]
   const actual=args.map(arg=>proofTerm(arg,env,aux)[0])
