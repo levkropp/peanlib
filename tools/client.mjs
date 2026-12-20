@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import {isDeepStrictEqual as same} from 'node:util'
+import {rewritePlan} from './rewrite.mjs'
 import {tools,resources} from '../mcp/contract.mjs'
 import {json,read,line} from './environment.mjs'
 import {refreshLibrary,specialize,formula} from './library.mjs'
@@ -9,21 +11,29 @@ import {linearScript} from './linear.mjs'
 import {compileModule} from './module.mjs'
 import {prover} from './prover.mjs'
 
+function validateField(k,x,p){
+  if(p.type==='object'){
+    assert.ok(x&&typeof x==='object'&&!Array.isArray(x),'Expected an object of named arguments')
+    for(const key of p.required)assert.ok(Object.hasOwn(x,key),'Missing '+key)
+    for(const [key,item] of Object.entries(x)){
+      assert.ok(Object.hasOwn(p.properties,key),'Unexpected argument '+key)
+      validateField(key,item,p.properties[key])
+    }
+  }
+  if(p.type==='array'){
+    assert.ok(Array.isArray(x)&&x.length>=(p.minItems??0)&&x.length<=(p.maxItems??Infinity),'Invalid '+k)
+    if(p.items)for(const item of x)validateField(k,item,p.items)
+  }
+  if(p.type==='string')assert.ok(typeof x==='string'&&x.length>=(p.minLength??0),'Invalid '+k)
+  if(Array.isArray(p.type))assert.ok(p.type.includes(Array.isArray(x)?'array':typeof x),'Invalid '+k)
+  if(p.type==='integer')assert.ok(Number.isSafeInteger(x)&&x>=(p.minimum??0)&&x<=(p.maximum??Infinity),'Invalid '+k)
+  if(p.enum)assert.ok(p.enum.includes(x),'Unknown value for '+k)
+}
+
 export function validate(name,args){
   const tool=tools.find(t=>t.name===name)
   assert.ok(tool,'Unknown Peanlib tool')
-  assert.ok(args&&typeof args==='object'&&!Array.isArray(args),'Expected an object of named arguments')
-  const {required,properties}=tool.inputSchema
-  for(const k of required)assert.ok(Object.hasOwn(args,k),'Missing '+k)
-  for(const [k,x] of Object.entries(args)){
-    assert.ok(Object.hasOwn(properties,k),'Unexpected argument '+k)
-    const p=properties[k]
-    if(p.type==='array')assert.ok(Array.isArray(x)&&x.length>=(p.minItems??0)&&x.length<=(p.maxItems??Infinity),'Invalid '+k)
-    if(p.items?.type==='string')assert.ok(x.every(a=>typeof a==='string'&&a.length>=(p.items.minLength??0)),'Invalid '+k)
-    if(p.type==='string')assert.ok(typeof x==='string'&&x.length>=(p.minLength??0),'Invalid '+k)
-    if(p.type==='integer')assert.ok(Number.isSafeInteger(x)&&x>=p.minimum&&x<=(p.maximum??Infinity),'Invalid '+k)
-    if(p.enum)assert.ok(p.enum.includes(x),'Unknown value for '+k)
-  }
+  validateField(name,args,tool.inputSchema)
 }
 
 const norm=s=>s.toLowerCase().replace(/[._/\s-]+/g,' ').trim()
@@ -63,6 +73,22 @@ export function client(){
     if(!output.ok)return {...output,status:'rejected',theory:'pa'}
     return {...output,draft}
   }
+  async function rewrite(task,plan){
+    const {draft,obligation,preview}=rewritePlan(library().rows,task,plan)
+    if(preview){
+      const {trial}=await engine().attempt(task,draft[2])
+      // A preview is meaningful only if *all* other branches passed.
+      // The linked library wrapper comes before the chain of mp nodes.
+      const path=[2,2,...plan.steps.map(()=>3)]
+      const issue=trial.issues?.[0]
+      if(!trial.ok&&trial.issues?.length===1&&issue.reason==='hole'&&same(issue.path,path))
+        return {ok:true,kernel:false,standalone:false,status:'preview',theory:'pa',obligation,draft}
+      return {ok:false,kernel:false,standalone:false,status:'rejected',theory:'pa',trial,obligation}
+    }
+    const verified=await engine().verify(task,draft)
+    if(!verified.ok)return {...verified,theory:'pa',status:'rejected',obligation}
+    return {...verified,draft,obligation,status:'verified'}
+  }
   async function call(name,args={}){
     validate(name,args)
     const {task,draft}=args
@@ -85,6 +111,16 @@ export function client(){
         return {ok:true,theory:'pa',...result}
       }
       case 'peanlib_trials':return engine().trials(task,args.proofs)
+      case 'peanlib_rewrite':{
+        const {steps,proof,artifacts}=args
+        const result=await rewrite(task,Object.hasOwn(args,'proof')?{steps,proof}:{steps})
+        if(!result.ok||!result.kernel)return result
+        const info={...result.summary,obligation:result.obligation,status:result.status}
+        if(artifacts==='full')return {...info,draft:result.draft,source:result.src,
+          submission:JSON.parse(result.proofText),arithmeticSource:result.arithmeticSource}
+        if(artifacts==='draft')return {...info,draft:result.draft}
+        return info
+      }
       case 'peanlib_linear':{
         const output=await linear(task)
         if(!output.ok)return output
@@ -125,6 +161,6 @@ export function client(){
       line(status(progress()))
     return {uri,mimeType:info.mimeType,text}
   }
-  return {call,resource,linear,verify:(task,draft)=>engine().verify(task,draft),
+  return {call,resource,linear,rewrite,verify:(task,draft)=>engine().verify(task,draft),
     close:async()=>{if(service)await service.close()}}
 }

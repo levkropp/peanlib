@@ -20,7 +20,7 @@
 <section class="intro"><div><div class="eyebrow"><span class="signal"></span>Agent interface</div><h1>MCP reference</h1>
 <p>One local stdio session for discovery, proof trials and pinned kernel verification.</p></div><a class="button primary" href="guide.html">Read the guide <span aria-hidden="true">→</span></a></section>
 <div class="reading">
-  <div class="toc" role="navigation" aria-label="MCP sections"><a href="#setup">Connect</a><a href="#trials">Try a proof</a><a href="#linear">Linear arithmetic</a><a href="#module">Lean modules</a><a href="#tools">Tool reference</a><a href="#resources">Resources</a><a href="#errors">Rejections</a></div>
+  <div class="toc" role="navigation" aria-label="MCP sections"><a href="#setup">Connect</a><a href="#trials">Try a proof</a><a href="#rewrite">Equivalence rewrites</a><a href="#linear">Linear arithmetic</a><a href="#module">Lean modules</a><a href="#tools">Tool reference</a><a href="#resources">Resources</a><a href="#errors">Rejections</a></div>
   <article class="article">
     <section id="setup" class="paper"><h2>Connect over stdio</h2>
       <p>Use Node.js 22 or later and the <a href="guide.html#setup">pinned Peanis build</a>. Set the absolute paths in your client. The server does not need a network connection. Only PA requests are accepted.</p>
@@ -94,6 +94,25 @@
   }
 }</code></pre><button type="button" class="copy">Copy</button></div>
       <p>Parse <code>result.content[0].text</code> as JSON. Check <code>ok</code>, <code>kernel</code> and <code>standalone</code>. Both <code>inputTheory</code> and <code>theory</code> must be <code>pa</code>. Inspect <code>ordinaryExportPremise</code> even if every declaration has zero axioms.</p>
+    </section>
+    <section id="rewrite" class="paper"><h2>Rewrite an equivalence</h2>
+      <p>Give <code>peanlib_rewrite</code> the original PA task and 1 to 32 ordered steps. A step specializes a lemma to an unconditional equivalence. Either side can match the chosen formula. Start each path at the current goal. Use <code>[]</code> for the root or up to 64 child indices. The children of <code>imp</code>, <code>and</code> and <code>iff</code> are 1 and 2. The body of <code>all</code>, <code>ex</code> and <code>not</code> is 1. Terms use the variable slots at that occurrence.</p>
+      <p>Omit <code>proof</code> for a preview. When <code>status</code> is <code>preview</code>, <code>kernel</code> is false. The <code>draft</code> has one remaining hole for the returned <code>obligation</code>. Add its proof to the same request to verify the original task.</p>
+      <div class="sample"><pre><code>{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "peanlib_rewrite",
+    "arguments": {
+      "task": ["pa",["all",["ex",["and",["=",["v",1],["v",0]],["iff",["not",["ex",["=",["v",2],["+",["v",0],["v",0]]]]],["ex",["=",["v",1],["+",["*",2,["v",0]],1]]]]]]],"?"],
+      "steps": [{"name":"nat_not_even_iff_odd","path":[1,1,2,1],"terms":[["v",1]]}],
+      "proof": ["gen",["witness",["v",0],["both","rfl",["both",["intro","hyp"],["intro","hyp"]]]]],
+      "artifacts": "draft"
+    }
+  }
+}</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>The <a href="guide.html#rewrite">worked example</a> uses <code>["v",1]</code> under two binders. After verification the default response is a summary. Request <code>draft</code> for the proof steps or <code>full</code> for those steps, the linked submission and standalone Lean source. Send the task and draft to <code>peanlib_module</code> for an importable result.</p>
     </section>
     <section id="linear" class="paper"><h2>Generate a linear proof</h2>
       <p>Send the original PA task to prove a natural linear implication. This example asks for n &lt; 3 from n ≤ 2. No draft is necessary.</p>

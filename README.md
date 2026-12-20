@@ -2,7 +2,7 @@
 
 **Reusable proofs in first-order Peano arithmetic, with standalone Lean verification.**
 
-Peanlib is a PA-only library for [Peanis v0.0.1](https://github.com/levkropp/peanis/tree/eeb77c79c5cb80abfa709301af9cc02f0c346081). Find a lemma, specialize it, link the proof dependencies and check the result against an immutable task. The PA checker has no Mathlib dependency. The optional Mathlib comparison consumes the checked results in a separate direction.
+Every Peanlib theorem has a PA certificate and a standalone Lean proof. The checker is [Peanis v0.0.1](https://github.com/levkropp/peanis/tree/eeb77c79c5cb80abfa709301af9cc02f0c346081). Find a lemma, specialize it, link the proof dependencies and check the result against an immutable task. The PA checker has no Mathlib dependency. The optional Mathlib comparison consumes the checked results in a separate direction.
 
 [Coverage map](docs/index.html) · [Library explorer](docs/library.html) · [Guide](docs/guide.html) · [MCP reference](docs/mcp.html) · [Proof agent instructions](AGENTS.md)
 
@@ -84,6 +84,22 @@ lean first-result/Replay.lean
 The verifier creates a **new** directory with `task.json`, `proof.json`, `evidence.json` and `Replay.lean`. Omit the output directory to get a JSON report only. `node peanlib.mjs emit TASK DRAFT` returns verified Lean source on stdout. `link TASK DRAFT [FILE]` checks the linked draft and reports `kernel:false`. Use `verify` or `emit` for kernel verification. The CLI exits 0 on success, 1 for a rejected candidate and 2 on input or execution errors.
 
 Start the local MCP server with `node mcp/server.mjs`. The [MCP reference](docs/mcp.html) covers the tools, resources and JSON-RPC examples. The same operations are available through `node peanlib.mjs call TOOL JSON_OR_DASH`. A dash reads JSON from stdin. The server exposes no file-path or shell arguments.
+
+## Rewrite a proposition
+
+In [this task](examples/rewrite.task.json) the goal is ∀ n, ∃ m, n = m ∧ (¬Even n ↔ Odd m). Replace ¬Even n by Odd n. Now choose m = n and prove the two implications by identity. Peanlib builds a PA certificate for the **original** formula.
+
+```sh
+node peanlib.mjs rewrite examples/rewrite.task.json examples/rewrite.preview.json
+node peanlib.mjs rewrite examples/rewrite.task.json examples/rewrite.plan.json Result
+lean Result/Replay.lean
+```
+
+A [preview](examples/rewrite.preview.json) has just `steps`. It checks every generated branch except the single remaining hole. It returns `status: "preview"`, `kernel: false`, the new `obligation` and the editable `draft`. To finish, add a `proof` of that obligation as in [the complete plan](examples/rewrite.plan.json). The new directory contains the plan, draft, unchanged task, linked proof, Lean replay and evidence. Only the completed plan can write a result.
+
+Each `{name,path,terms}` step specializes a PA lemma to an unconditional `iff`. The path starts at the current goal. Follow child 1 or 2 of `imp`, `and` or `iff` and child 1 of `not`, `all` or `ex`. Use `[]` for the whole goal. Terms use the number slots at the occurrence. Here `[1,1,2,1]` reaches ¬Even n and `["v",1]` selects n under m. The matching side determines the direction. Steps run in order.
+
+[The general Lean construction](tools/Rewriting.lean.inc) derives both directions in every such context. An implication reverses the direction in its hypothesis. A quantifier lifts the variables when the proof is specialized. `Peanlib.Rewriting.Context.accept_back` proves that a checked solution of the rewritten formula gives an accepted certificate for the closed original goal. See [Rewriting.lean](examples/Rewriting.lean) with any generated module. The CLI and `peanlib_rewrite` construct ordinary proof terms outside the checker. Every finished result goes through the same verification as `verify`.
 
 ## Count coprime residues
 
@@ -204,6 +220,8 @@ There is no general decision procedure for PA provability, and abstract statemen
 The [translation ledger](sources/counterparts.json) holds proved PA translations awaiting an exact match. Every such lemma has the same PA checks and independent Lean replay. It earns no source credit until Lean proves the correspondence and checks the original type.
 
 ### Avoiding axioms in the source notation
+
+Lean [erases proofs from executable code](https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/). The kernel still checks those proofs and reports their axioms. PA has no equality between propositions. Its [equivalence rewrite](#rewrite-a-proposition) covers substitutions in first-order formulas. General transport across dependent Lean types is outside that rule.
 
 Run `node peanlib.mjs mathlib Nat.odd_iff`. The [type audit](sources/type-dependencies.json) traces the constants in the original Lean signature. The semiring instance in `Odd` depends on `propext`, which turns an equivalence of propositions into an equality. Peanlib uses `∃ k, n = 2*k + 1` and works with equivalences directly. For `Nat.Prime`, an [axiom-free instance](survey/PrimeView.lean.inc) uses the same operations and independently proved laws. Lean checks definitional equality against the **unmodified elaborated type** and checks assignment of the actual theorem at that type. If either check fails, no exact credit is possible.
 

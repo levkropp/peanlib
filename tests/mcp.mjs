@@ -79,6 +79,35 @@ const task=['pa',['=',0,0],'?'],draft=['pa',task[1],'rfl']
 const complex={task:json('examples/twice.task.json'),draft:json('examples/twice.draft.json')}
 const mismatched=['pa',['=',1,1],'rfl']
 const aca=['aca0',task[1],'?']
+const rw=json('examples/rewrite.task.json'),plan=json('examples/rewrite.plan.json')
+const {steps}=plan
+let obligation
+call('rewrite',{task:rw,steps},r=>{
+  assert.ok(r.ok&&!r.kernel&&!r.standalone&&r.status==='preview')
+  assert.deepEqual(r.draft.slice(0,2),rw.slice(0,2))
+  assert.equal(r.draft[2][3],'?')
+  assert.ok(r.obligation)
+  obligation=r.obligation
+})
+call('rewrite',{task:rw,...plan,artifacts:'full'},r=>{
+  assert.ok(r.ok&&r.kernel&&r.standalone&&r.status==='verified')
+  assert.equal(r.inputTheory,'pa')
+  assert.equal(r.theory,'pa')
+  assert.deepEqual(r.draft.slice(0,2),rw.slice(0,2))
+  assert.deepEqual(r.submission.slice(0,2),rw.slice(0,2))
+  assert.equal(r.sha256.task,sha(line(rw)))
+  assert.equal(sha(r.source),r.sha256.replay)
+  assert.deepEqual(r.obligation,obligation)
+})
+call('rewrite',{task:rw,steps,proof:'rfl'},r=>{err(r);assert.equal(r.status,'rejected')})
+call('rewrite',{task:rw,steps,proof:'?'},err)
+call('rewrite',{task:aca,steps},err)
+call('rewrite',{task:rw,steps:[{...steps[0],terms:[['v',2]]}]},err)
+call('rewrite',{task:rw,steps:[{...steps[0],path:[]}]},err)
+for(const bad of [{steps:[]},{steps:[{name:'x'}]},{steps:[{...steps[0],path:[0]}]},
+    {steps:[{...steps[0],source:'Lean'}]},{proof:1},{artifacts:'path'}]){
+  send('tools/call',{name:'peanlib_rewrite',arguments:{task:rw,steps,...bad}},r=>assert.equal(r.error.code,-32602))
+}
 const linear=['pa',['all',['imp',['le',['v',0],2],['lt',['v',0],3]]],'?']
 call('linear',{task:linear,artifacts:'full'},r=>{
   assert.ok(r.ok&&r.kernel&&r.standalone&&r.theory==='pa'&&r.inputTheory==='pa',r.error)

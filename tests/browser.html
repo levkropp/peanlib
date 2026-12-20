@@ -152,7 +152,7 @@ async function suite(){
       check(all('pre code').every(c=>!c.textContent.includes('\\n')),doc+' copyable commands')
       check(q('nav [aria-current]')&&q('main h1'),doc+' nav')
       check(q('#linear'),doc+' linear workflow')
-      if(doc==='mcp')check(all('#toolList h3').some(n=>n.textContent==='peanlib_linear'),'linear in contract')
+      if(doc==='mcp')for(const tool of ['linear','rewrite'])check(all('#toolList h3').some(n=>n.textContent==='peanlib_'+tool),tool+' in contract')
       check(all('main a[href^="#"]').every(a=>d.getElementById(a.hash.slice(1))),doc+' anchors')
     }
   }

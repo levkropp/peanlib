@@ -93,7 +93,7 @@ export function inventory(){
 export function status({summary}){
   return {theory:'pa',peanis:pin,scope:'All source-indexed theorem declarations in pinned Mathlib plus unresolved names',
     ...summary,exactPAProvableDenominator:null,
-    note:'The lower bound divides verified ports by all potential theorem slots. Open comparisons include PA-only counterparts and targets still awaiting a PA proof. Neither percentage classifies PA provability.'}
+    note:'The lower bound divides verified ports by all potential theorem slots. Open comparisons include verified PA translations awaiting an exact Lean type match and targets awaiting a PA proof. Neither percentage classifies PA provability.'}
 }
 
 export function lookup(data,name){

@@ -28,6 +28,10 @@ for(const [linked,draft] of [[false,null],[true,'twice'],[false,'eleven']]){
     assert.deepEqual(report.components[1].originalPremises,[])
     assert.ok(report.general.includes('Peanlib.accepted_iff'))
     assert.ok(report.general.includes('Peanlib.noAcceptedFalse'))
+    assert.ok(report.general.includes('Peanlib.Rewriting.Context.accepted_iff'))
+    assert.equal(run('lean',['examples/Rewriting.lean'],{env}),expectedLog([
+      'Peanlib.Rewriting.Conversion.accept_convert','Peanlib.Rewriting.Context.accept_back',
+      'Peanlib.Rewriting.Context.accepted_iff']))
     assert.deepEqual(report.axioms,[])
     assert.equal(sha(input('Peanlib.lean')),report.sha256.source)
     assert.equal(sha(input('Check.lean')),report.sha256.check)

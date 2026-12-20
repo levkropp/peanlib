@@ -1,6 +1,6 @@
 # Peanlib proof agent
 
-Work from the repository root using Node.js 22+ and Lean 4.33.1. Peanlib is a PA-only client of Peanis v0.0.1 at `eeb77c79c5cb80abfa709301af9cc02f0c346081`. Set `PEANIS_ROOT` to a clean, built checkout or use a sibling `../peanis`. Read `peanis reference` in that checkout for the primitive language. No npm packages or Mathlib imports are needed for PA.
+Work from the repository root using Node.js 22+ and Lean 4.33.1. Every Peanlib proof requires both a PA certificate and a standalone Lean replay with Peanis v0.0.1 at `eeb77c79c5cb80abfa709301af9cc02f0c346081`. Set `PEANIS_ROOT` to a clean, built checkout or use a sibling `../peanis`. Read `peanis reference` in that checkout for the primitive language. No npm packages or Mathlib imports are needed for PA.
 
 ## Solve an immutable task
 
@@ -8,6 +8,12 @@ Work from the repository root using Node.js 22+ and Lean 4.33.1. Peanlib is a PA
 2. Start `node mcp/server.mjs` once over stdio. Use `peanlib_search`, `peanlib_lemma`, `peanlib_predicate` and `peanlib_specialize` to construct a proof. Number terms are integers 0 through 255, `["v",i]`, `["s",x]`, `["+",x,y]`, `["*",x,y]` or `["pair",x,y]`. Use decimal digits for nonnegative safe integers. The nearest binder has number index zero. Each introduced binder shifts free variables by one.
 3. Send `{task,proofs}` to `peanlib_trials`. Each proof is a candidate for field 2, not a whole submission. Inspect each trial, even when the overall operation is successful. Follow issue paths from the linked request root. Insert `"?"` to expose a goal and its context. Trials share no hypotheses. Library linking inserts a `["library",rows,body]` wrapper if needed. Built-in names stay for Peanis to expand.
 4. Send `{task,draft}` to `peanlib_link` for the portable linked submission or to `peanlib_verify` for actual kernel verification. `peanlib_emit` also returns the standalone source. On the CLI use `node peanlib.mjs verify TASK DRAFT NEW_DIRECTORY`. Keep task, submission, evidence and source. Require `ok`, `kernel`, `standalone`, input and output `pa`, and zero axioms for all listed declarations. Replay with `lean NEW_DIRECTORY/Replay.lean`. Read the `ordinaryExportPremise` field. The unconditional result is the negative translation. Do not infer a constructive witness from a classical existence proof.
+
+## Rewrite with a proved equivalence
+
+Use `peanlib_rewrite` with `{task,steps}`. Each step names a Peanlib lemma and has `path` and optional `terms`. Specialize all outer number binders to expose a top-level `iff`. Start each path at the current formula, with `[]` for the root. Use child indices 1 and 2 for `imp`, `and` and `iff` or 1 for `not`, `all` and `ex`. Terms refer to number slots at the selected occurrence. The side must match syntactically. Up to 32 ordered steps, 64 edges per path, depth 512 and 300,000 expanded nodes per checked tree are allowed.
+
+A preview has `kernel:false` and one open `obligation`. Retain the original task. Add `proof` for the obligation to the same call. An explicit `"?"` is an incomplete proof. With `artifacts:"draft"` a successful call includes the original task with index 2 filled. Use `"full"` for the linked submission and standalone Lean source too. Pass `{task,draft}` to `peanlib_module` to use the result in Lean. Run `node peanlib.mjs rewrite examples/rewrite.task.json examples/rewrite.plan.json Result` to reproduce the example locally.
 
 ## Linear arithmetic
 

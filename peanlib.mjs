@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // JSON on stdout. Any persistent result is written to a new directory.
 import {readFileSync,writeFileSync} from 'node:fs'
+import {join} from 'node:path'
 import {compileModule} from './tools/module.mjs'
 import {names} from './tools/records.mjs'
 import {client} from './tools/client.mjs'
@@ -12,7 +13,7 @@ import {tools,serverInfo} from './mcp/contract.mjs'
 const [action='help',...args]=process.argv.slice(2)
 const input=path=>parse(readFileSync(path==='-'?0:path,'utf8'))
 const usage=['status','search QUERY [KIND]','show NAME','mathlib NAME','specialize NAME TERMS',
-  'formula NAME TERMS','linear TASK [NEW_DIRECTORY]','link TASK DRAFT [OUTPUT]','verify TASK DRAFT [NEW_DIRECTORY]',
+  'formula NAME TERMS','linear TASK [NEW_DIRECTORY]','rewrite TASK PLAN [NEW_DIRECTORY]','link TASK DRAFT [OUTPUT]','verify TASK DRAFT [NEW_DIRECTORY]',
   'emit TASK DRAFT','module NEW_DIRECTORY [--peanis] [--mathlib [--lean-path]] [--draft TASK DRAFT | --linear TASK] [--all | NAME ...]',
   'tools','call TOOL JSON_OR_DASH','version']
 const api=client()
@@ -56,6 +57,20 @@ async function main(){
       if(all&&ids.length)throw Error('Choose either --all or individual lemma names')
       if(inherit&&!mathlib)throw Error('--lean-path requires --mathlib')
       return compileModule(all?names():ids,{directory:a,linked,result,mathlib:mathlib?(inherit?'lean-path':'lake'):undefined})
+    }
+    case 'rewrite':{
+      if(args.length<2||args.length>3)throw Error('Expected TASK PLAN [NEW_DIRECTORY]')
+      const plan=input(b)
+      if(c&&!Object.hasOwn(plan,'proof'))throw Error('A preview cannot write a verified result')
+      const result=await api.rewrite(input(a),plan)
+      if(!result.ok||!result.kernel)return result
+      const {draft,status,obligation}=result
+      if(!c)return {...result.summary,draft,status,obligation}
+      const saved=saveResult(result,c)
+      for(const [file,value] of [['draft.json',draft],['plan.json',plan]]){
+        writeFileSync(join(saved.directory,file),line(value),{flag:'wx'})
+      }
+      return {...saved,status,obligation}
     }
     case 'linear':{
       if(args.length<1||args.length>2)throw Error('Expected TASK [NEW_DIRECTORY]')

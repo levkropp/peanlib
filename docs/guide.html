@@ -26,7 +26,7 @@
 <div class="reading">
   <div class="toc" role="navigation" aria-label="Guide sections">
     <a href="#replay">Replay a proof</a><a href="#setup">Build Peanis</a><a href="#linking">Compose lemmas</a>
-    <a href="#linear">Linear arithmetic</a><a href="#evidence">Understand the evidence</a><a href="#arithmetic">Ordinary theorems</a><a href="#module">Import Peanlib</a><a href="#eleven">Prime divisors</a><a href="#mathlib">Check Mathlib types</a><a href="#counterparts">Exact notation</a><a href="#contribute">Add a proof</a>
+    <a href="#rewrite">Equivalence rewrites</a><a href="#linear">Linear arithmetic</a><a href="#evidence">Understand the evidence</a><a href="#arithmetic">Ordinary theorems</a><a href="#module">Import Peanlib</a><a href="#eleven">Prime divisors</a><a href="#mathlib">Check Mathlib types</a><a href="#counterparts">Exact notation</a><a href="#contribute">Add a proof</a>
   </div>
   <article class="article">
     <section id="replay" class="paper"><h2>Replay a proof</h2>
@@ -58,6 +58,14 @@ lean first-result/Replay.lean</code></pre><button type="button" class="copy">Cop
       <li>Use <code>["use",name,...terms]</code> in the proof. A partially specialized lemma may still have quantifiers and hypotheses. Use <a href="mcp.html#trials">proof trials</a> to see the outstanding goals.</li>
       <li>Verify the draft against the original task. Require <code>ok</code>, <code>kernel</code>, <code>standalone</code> and input and output theory <code>pa</code>.</li></ol>
     </section>
+    <section class="paper" id="rewrite"><h2>Rewrite a proposition</h2>
+      <p>Prove ∀ n, ∃ m, n = m ∧ (¬Even n ↔ Odd m). Replace ¬Even n using <a href="library.html#nat_not_even_iff_odd"><code>nat_not_even_iff_odd</code></a>. Choose m = n. Both directions of the remaining equivalence now follow from the hypothesis.</p>
+      <div class="sample"><pre><code>node peanlib.mjs rewrite examples/rewrite.task.json examples/rewrite.preview.json</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>Start at the goal. The path <code>[1,1,2,1]</code> enters the two quantifiers, the right conjunct and the left side of the equivalence. Supply <code>["v",1]</code> for n under m. The preview tests the other branches and returns one open <code>obligation</code>. Add its proof to the plan to produce the result.</p>
+      <div class="sample"><pre><code>node peanlib.mjs rewrite examples/rewrite.task.json examples/rewrite.plan.json Result
+lean Result/Replay.lean</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>The task keeps its original formula. Lean proves the general certificate conversion in <code>Peanlib.Rewriting.Context.accept_back</code>. Each generated proof still passes through the PA checker. The <a href="mcp.html#rewrite">MCP tool</a> provides the same workflow.</p>
+    </section>
     <section class="paper" id="linear"><h2>Generate a linear proof</h2>
       <p>For naturals a, b and c, suppose 2(b + c) ≤ 9a + 3 and b &lt; 2c. Can we prove b &lt; 3a + 1? This is one of the size bounds used in the <a href="library.html#ordnode_rotate_l_2">ordered-tree library</a>. Supply just its goal.</p>
       <div class="sample"><pre><code>node peanlib.mjs linear examples/linear.task.json linear-result
@@ -75,7 +83,7 @@ lean linear-result/Replay.lean</code></pre><button type="button" class="copy">Co
         <dt><code>Replay.exported</code></dt><dd>The ordinary proposition. Check its type and <code>ordinaryExportPremise</code>. It can require an argument of type <code>∀ P : Prop, P ∨ ¬P</code> while still using zero axioms. No choice principle is inserted.</dd>
       </dl>
       <p>Concrete rational and complex estimates may also contain <code>Replay.errorBound</code>. Only the PA certificate establishes PA derivability. Neither a generic Lean theorem nor the existence of an encoding is enough.</p>
-      <p>Peanis also supports ACA₀. Peanlib accepts PA only. For a first-order conclusion, use the separate Peanis conservation operation and verify the resulting PA proof against a PA pin before bringing it here.</p>
+      <p>Every Peanlib proof has both a PA certificate and a Lean replay. Peanis also supports ACA₀ as a separate theory. For a first-order conclusion, use the separate Peanis conservation operation and verify the resulting PA proof against a PA pin before bringing it here.</p>
     </section>
     <section class="paper" id="arithmetic"><h2>Use an ordinary theorem</h2>
       <p>For many tasks the verifier produces an additional theorem about natural numbers. The example below uses a bounded existential. Its PA proof chooses a witness and checks every smaller value.</p>

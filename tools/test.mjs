@@ -102,6 +102,7 @@ node('tests/inventory.mjs')
 node('survey/targets.mjs','--screen')
 node('tests/linear.mjs')
 node('tests/arithmetic.mjs')
+node('tests/rewrite.mjs')
 node('tests/mcp.mjs')
 if(!quick){
   const audit=run('lake',['env','lean','Audit.lean'],{cwd:peanis})

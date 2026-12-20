@@ -11,7 +11,34 @@ import {checkout,environment} from '../survey/workspace.mjs'
 import {revision} from '../survey/catalog.mjs'
 import {replayParts,comparisonLemmas,bridge,auxiliaryProofs,mathlibModule,importAudit} from '../survey/bridges.mjs'
 
-const general=['accepted_iff','certify','consistentPA','noAcceptedFalse'].map(n=>'Peanlib.'+n).concat(generalArithmetic)
+const generalRewriting=[
+  'Peanlib.Rewriting.appendContext',
+  'Peanlib.Rewriting.under',
+  'Peanlib.Rewriting.under_at',
+  'Peanlib.Rewriting.Conversion.ofIff',
+  'Peanlib.Rewriting.Conversion.refl',
+  'Peanlib.Rewriting.Conversion.symm',
+  'Peanlib.Rewriting.Conversion.trans',
+  'Peanlib.Rewriting.Conversion.imp',
+  'Peanlib.Rewriting.Conversion.neg',
+  'Peanlib.Rewriting.Conversion.conj',
+  'Peanlib.Rewriting.Conversion.iff',
+  'Peanlib.Rewriting.Conversion.allN',
+  'Peanlib.Rewriting.Conversion.exN',
+  'Peanlib.Rewriting.Conversion.convert',
+  'Peanlib.Rewriting.Conversion.certificate',
+  'Peanlib.Rewriting.Conversion.check_convert',
+  'Peanlib.Rewriting.Conversion.accept_convert',
+  'Peanlib.Rewriting.Conversion.accepted_iff',
+  'Peanlib.Rewriting.Conversion.check_iff',
+  'Peanlib.Rewriting.Conversion.accept_iff_proof',
+  'Peanlib.Rewriting.Context.fill',
+  'Peanlib.Rewriting.Context.lift',
+  'Peanlib.Rewriting.Context.back',
+  'Peanlib.Rewriting.Context.accept_back',
+  'Peanlib.Rewriting.Context.accepted_iff'
+]
+const general=['accepted_iff','certify','consistentPA','noAcceptedFalse'].map(n=>'Peanlib.'+n).concat(generalArithmetic,generalRewriting)
 const imports=`import Peanis
 import Peanis.Replay
 import Peanis.Sharing
@@ -90,6 +117,7 @@ export function makeSources(rows,linked=false){
   })
   const certificates=rows.map(r=>r.cert).join('\n')+'\n'+rows.map(r=>r.code??'').join('\n')
   const source=[linked?imports:prelude,read('tools/Guarantee.lean.inc'),
+    read('tools/Rewriting.lean.inc'),
     read('tools/Arithmetic.lean.inc'),rows.some(r=>r.code)?comparisonLemmas():'',certificates,
     rows.map(r=>r.arithmetic?.code??'').join('\n')].join('\n')
   const declarations=[...general,...components.flatMap(c=>c.declarations)]
