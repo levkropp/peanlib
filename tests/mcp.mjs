@@ -50,6 +50,36 @@ const task=['pa',['=',0,0],'?'],draft=['pa',task[1],'rfl']
 const complex={task:json('examples/twice.task.json'),draft:json('examples/twice.draft.json')}
 const mismatched=['pa',['=',1,1],'rfl']
 const aca=['aca0',task[1],'?']
+const linear=['pa',['all',['imp',['le',['v',0],2],['lt',['v',0],3]]],'?']
+call('linear',{task:linear,artifacts:'full'},r=>{
+  assert.ok(r.ok&&r.kernel&&r.standalone&&r.theory==='pa'&&r.inputTheory==='pa',r.error)
+  assert.equal(r.sha256.task,sha(line(linear)))
+  assert.deepEqual(r.draft.slice(0,2),linear.slice(0,2))
+  assert.deepEqual(r.submission.slice(0,2),linear.slice(0,2))
+  assert.equal(sha(line(r.submission)),r.sha256.proof)
+  assert.equal(sha(r.source),r.sha256.replay)
+  assert.deepEqual(r.zeroAxiomDeclarations,conclusions())
+})
+call('linear',{task},r=>{
+  assert.ok(r.ok&&r.kernel&&r.standalone)
+  assert.equal(r.source,undefined)
+  assert.equal(r.draft,undefined)
+})
+call('linear',{task,artifacts:'draft'},r=>{
+  assert.ok(r.kernel&&r.standalone)
+  assert.deepEqual(r.draft.slice(0,2),task.slice(0,2))
+  assert.equal(r.source,undefined)
+})
+call('linear',{task:aca},err)
+call('linear',{task:draft},err)
+call('linear',{task:['pa','bot','?']},r=>{err(r);assert.equal(r.status,'not_found')})
+call('linear',{task:['pa',['all',['le',0,['*',['v',0],['v',0]]]],'?']},r=>{
+  err(r)
+  assert.equal(r.status,'unsupported')
+})
+for(const args of [{task,artifacts:'file'},{task,path:'../file'},{task,draft}]){
+  send('tools/call',{name:'peanlib_linear',arguments:args},r=>assert.equal(r.error.code,-32602))
+}
 call('trials',{task,proofs:['?', 'hyp','rfl','hyp']},r=>{
   assert.ok(r.ok&&!r.kernel)
   assert.deepEqual(r.results.map(x=>x.ok),[false,false,true,false])

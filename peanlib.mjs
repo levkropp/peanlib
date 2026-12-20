@@ -12,7 +12,7 @@ import {tools,serverInfo} from './mcp/contract.mjs'
 const [action='help',...args]=process.argv.slice(2)
 const input=path=>parse(readFileSync(path==='-'?0:path,'utf8'))
 const usage=['status','search QUERY [KIND]','show NAME','mathlib NAME','specialize NAME TERMS',
-  'formula NAME TERMS','link TASK DRAFT [OUTPUT]','verify TASK DRAFT [NEW_DIRECTORY]',
+  'formula NAME TERMS','linear TASK [NEW_DIRECTORY]','link TASK DRAFT [OUTPUT]','verify TASK DRAFT [NEW_DIRECTORY]',
   'emit TASK DRAFT','module NEW_DIRECTORY [--peanis] [--draft TASK DRAFT] [--all | NAME ...]',
   'tools','call TOOL JSON_OR_DASH','version']
 const api=client()
@@ -48,6 +48,12 @@ async function main(){
       }
       if(all&&ids.length)throw Error('Choose either --all or individual lemma names')
       return compileModule(all?names():ids,{directory:a,linked,result})
+    }
+    case 'linear':{
+      if(args.length<1||args.length>2)throw Error('Expected TASK [NEW_DIRECTORY]')
+      const result=await api.linear(input(a))
+      if(!result.ok)return result
+      return b?saveResult(result,b):{...result.summary,draft:result.draft}
     }
     case 'link':{
       const result=await api.call('peanlib_link',files())

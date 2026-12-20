@@ -113,7 +113,7 @@ export function compileModule(selection,{directory,linked=false,result,survey}={
   }
   const put=(name,text)=>writeFileSync(join(dir,name),text,{flag:'wx'})
   const env={...stock,LEAN_PATH:linked?release:''}
-  const lean=(args,env)=>run('lean',args,{env,cwd:dir,timeout:7200000})
+  const lean=(args,env)=>run('lean',args,{env,cwd:dir,timeout:21600000})
   try{
     put('lean-toolchain',read('lean-toolchain'))
     put('Peanlib.lean',source)

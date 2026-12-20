@@ -20,7 +20,7 @@
 <section class="intro"><div><div class="eyebrow"><span class="signal"></span>Agent interface</div><h1>MCP reference</h1>
 <p>One local stdio session for discovery, proof trials and pinned kernel verification.</p></div><a class="button primary" href="guide.html">Read the guide <span aria-hidden="true">→</span></a></section>
 <div class="reading">
-  <div class="toc" role="navigation" aria-label="MCP sections"><a href="#setup">Connect</a><a href="#trials">Try a proof</a><a href="#module">Lean modules</a><a href="#tools">Tool reference</a><a href="#resources">Resources</a><a href="#errors">Rejections</a></div>
+  <div class="toc" role="navigation" aria-label="MCP sections"><a href="#setup">Connect</a><a href="#trials">Try a proof</a><a href="#linear">Linear arithmetic</a><a href="#module">Lean modules</a><a href="#tools">Tool reference</a><a href="#resources">Resources</a><a href="#errors">Rejections</a></div>
   <article class="article">
     <section id="setup" class="paper"><h2>Connect over stdio</h2>
       <p>Use Node.js 22 or later and the <a href="guide.html#setup">pinned Peanis build</a>. Set the absolute paths in your client. The server does not need a network connection. Only PA requests are accepted.</p>
@@ -94,6 +94,23 @@
   }
 }</code></pre><button type="button" class="copy">Copy</button></div>
       <p>Parse <code>result.content[0].text</code> as JSON. Check <code>ok</code>, <code>kernel</code> and <code>standalone</code>. Both <code>inputTheory</code> and <code>theory</code> must be <code>pa</code>. Inspect <code>ordinaryExportPremise</code> even if every declaration has zero axioms.</p>
+    </section>
+    <section id="linear" class="paper"><h2>Generate a linear proof</h2>
+      <p>Send the original PA task to prove a natural linear implication. This example asks for n &lt; 3 from n ≤ 2. No draft is necessary.</p>
+      <div class="sample"><pre><code>{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "method": "tools/call",
+  "params": {
+    "name": "peanlib_linear",
+    "arguments": {
+      "task": ["pa",["all",["imp",["le",["v",0],2],["lt",["v",0],3]]],"?"],
+      "artifacts": "draft"
+    }
+  }
+}</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>Omit <code>artifacts</code> for a compact verification report. Choose <code>draft</code> for editable steps or <code>full</code> to also get <code>submission</code> and standalone Lean <code>source</code>. A successful report always requires Lean verification and an independent replay. Inspect <code>ordinaryExportPremise</code> in every case.</p>
+      <p>The solver accepts <a href="guide.html#linear">natural linear comparisons</a>. A status of <code>unsupported</code>, <code>limit</code>, <code>not_found</code> or <code>rejected</code> leaves the question open. A different proof of the original task can still succeed.</p>
     </section>
     <section id="module" class="paper"><h2>Build an importable module</h2>
       <p>Call <code>peanlib_module</code> with up to eight names. For a new result, include a matched <code>task</code> and <code>draft</code>. A new result is verified before inclusion. No output directory or Lean code is accepted as input.</p>

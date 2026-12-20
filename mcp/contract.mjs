@@ -18,6 +18,8 @@ export const tools=[
   define('mathlib','Read a recognized Mathlib declaration, the proposed immutable PA target, source line and proof status.',{name}),
   define('link','Insert the minimal checked library dependencies into a draft and test the result against its task. Returns a portable submission. Kernel verification is separate.',{task:request,draft:request}),
   define('trials','Check multiple proof fields for the same PA task in an isolated sequence. Use the returned issues to repair a candidate. No kernel credit.',{task:request,proofs:{type:'array',minItems:1,items:{}}}),
+  define('linear','Find an ordinary PA certificate for a natural linear implication. A success always checks the pinned proof in Lean and replays the standalone export. By default return the verification summary. Request draft to include editable steps or full for steps, linked proof and source. Search failure is inconclusive.',
+    {task:request,artifacts:{type:'string',enum:['summary','draft','full']}},['task']),
   define('verify','Link and verify a draft against the immutable task. Recheck the standalone Lean proof and report hashes, premises and axiom audits.',{task:request,draft:request}),
   define('module','Build a self-contained Lean module and import it in a second Lean process. Select up to eight library IDs or exact Mathlib names. Optionally include one verified PA task and draft. Returns Lean sources and axiom audits. No output path is accepted.',
     {names:{type:'array',maxItems:8,items:name},task:request,draft:request},[]),
@@ -30,6 +32,6 @@ export const resources=[
   {uri:'peanlib://example',name:'Composed triangle bound',mimeType:'application/json'},
   {uri:'peanlib://coverage',name:'Global Mathlib progress',mimeType:'application/json'}
 ]
-export const instructions='PA only. Preserve [theory,goal,"?"] separately and edit only index 2 of a copy. Search, inspect, specialize, then use trials. Only verify and emit check new submissions in Lean. Inspect ok, kernel, standalone, theory and ordinaryExportPremise. Recognized Mathlib targets are proposals until a checked comparison is recorded.'
+export const instructions='PA only. Preserve [theory,goal,"?"] separately and edit only index 2 of a copy. Search, inspect, specialize, then use trials. Use linear to solve a natural linear task with Lean verification. Use verify, emit or module to check a draft in Lean. Inspect ok, kernel, standalone, theory and ordinaryExportPremise. Recognized Mathlib targets are proposals until a checked comparison is recorded.'
 export const protocols=['2026-07-28','2025-11-25','2025-06-18','2025-03-26']
 export const serverInfo={name:'peanlib',version:'0.1.0-dev'}

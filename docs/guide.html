@@ -26,7 +26,7 @@
 <div class="reading">
   <div class="toc" role="navigation" aria-label="Guide sections">
     <a href="#replay">Replay a proof</a><a href="#setup">Build Peanis</a><a href="#linking">Compose lemmas</a>
-    <a href="#evidence">Understand the evidence</a><a href="#module">Import Peanlib</a><a href="#mathlib">Check Mathlib types</a><a href="#contribute">Add a proof</a>
+    <a href="#linear">Linear arithmetic</a><a href="#evidence">Understand the evidence</a><a href="#module">Import Peanlib</a><a href="#mathlib">Check Mathlib types</a><a href="#contribute">Add a proof</a>
   </div>
   <article class="article">
     <section id="replay" class="paper"><h2>Replay a proof</h2>
@@ -57,6 +57,13 @@ lean first-result/Replay.lean</code></pre><button type="button" class="copy">Cop
       <li>Find a <a href="library.html">lemma or formula template</a>. Enter an initial segment of a lemma’s arguments or all arguments of a predicate. <code>["v",0]</code> points to the nearest number binder.</li>
       <li>Use <code>["use",name,...terms]</code> in the proof. A partially specialized lemma may still have quantifiers and hypotheses. Use <a href="mcp.html#trials">proof trials</a> to see the outstanding goals.</li>
       <li>Verify the draft against the original task. Require <code>ok</code>, <code>kernel</code>, <code>standalone</code> and input and output theory <code>pa</code>.</li></ol>
+    </section>
+    <section class="paper" id="linear"><h2>Generate a linear proof</h2>
+      <p>For naturals a, b and c, suppose 2(b + c) ≤ 9a + 3 and b &lt; 2c. Can we prove b &lt; 3a + 1? This is one of the size bounds used in the <a href="library.html#ordnode_rotate_l_2">ordered-tree library</a>. Supply just its goal.</p>
+      <div class="sample"><pre><code>node peanlib.mjs linear examples/linear.task.json linear-result
+lean linear-result/Replay.lean</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>Use outer <code>all</code> binders, then <code>imp</code> premises and a conclusion. The comparisons are <code>le</code>, <code>lt</code> and <code>=</code>. The conclusion can also be <code>"bot"</code>. Multiplication needs a constant factor. The solver searches for weights that combine the inequalities into a contradiction. The proof uses ordinary PA rules for addition, order and multiplication. Lean checks the linked certificate and rechecks the independent export.</p>
+      <p>Omit the directory to receive a verified summary and an editable <code>draft</code>. Keep the original task if search fails. Rational elimination alone misses some integer theorems, and the search has limits on expression size and intermediate coefficients.</p>
     </section>
     <section class="paper" id="evidence"><h2>Read the Lean evidence</h2>
       <dl>

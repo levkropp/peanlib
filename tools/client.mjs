@@ -4,7 +4,8 @@ import {json,read,line} from './environment.mjs'
 import {refreshLibrary,specialize,formula} from './library.mjs'
 import {inventory,status,lookup} from './progress.mjs'
 import {paths,receipt} from './records.mjs'
-import {pinDraft} from './validate.mjs'
+import {pinDraft,pinTask} from './validate.mjs'
+import {linearScript} from './linear.mjs'
 import {compileModule} from './module.mjs'
 import {prover} from './prover.mjs'
 
@@ -50,6 +51,16 @@ export function client(){
     return {ok:true,theory:'pa',total:hits.length,offset,limit,
       results:hits.slice(offset,offset+limit).map(({r})=>r)}
   }
+  async function linear(task){
+    pinTask(task)
+    const candidate=linearScript(task[1])
+    if(!candidate.proof)return {ok:false,kernel:false,theory:'pa',...candidate}
+    const draft=structuredClone(task)
+    draft[2]=candidate.proof
+    const output=await engine().verify(task,draft)
+    if(!output.ok)return {...output,status:'rejected',theory:'pa'}
+    return {...output,draft}
+  }
   async function call(name,args={}){
     validate(name,args)
     const {task,draft}=args
@@ -72,6 +83,14 @@ export function client(){
         return {ok:true,theory:'pa',...result}
       }
       case 'peanlib_trials':return engine().trials(task,args.proofs)
+      case 'peanlib_linear':{
+        const output=await linear(task)
+        if(!output.ok)return output
+        if(args.artifacts==='full')return {...output.summary,draft:output.draft,
+          submission:JSON.parse(output.proofText),source:output.src}
+        if(args.artifacts==='draft')return {...output.summary,draft:output.draft}
+        return output.summary
+      }
       case 'peanlib_link':{
         pinDraft(task,draft)
         const r=await engine().attempt(task,draft[2])
@@ -103,6 +122,6 @@ export function client(){
       line(status(progress()))
     return {uri,mimeType:info.mimeType,text}
   }
-  return {call,resource,verify:(task,draft)=>engine().verify(task,draft),
+  return {call,resource,linear,verify:(task,draft)=>engine().verify(task,draft),
     close:async()=>{if(service)await service.close()}}
 }

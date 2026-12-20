@@ -100,6 +100,7 @@ console.log(ids.length,'pinned PA tasks,',rows.length,'portable statements, link
 node('tools/contract.mjs')
 node('tests/inventory.mjs')
 node('survey/targets.mjs','--screen')
+node('tests/linear.mjs')
 node('tests/mcp.mjs')
 if(!quick){
   const audit=run('lake',['env','lean','Audit.lean'],{cwd:peanis})

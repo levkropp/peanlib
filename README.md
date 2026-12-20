@@ -32,12 +32,14 @@ Peanis also accepts ACA₀ derivations. Peanlib rejects ACA₀ tasks and submiss
 ## Explore the library
 
 <!-- progress:start -->
-**754 standalone PA lemmas** · 43 predicate templates · **380 exact Mathlib matches** (376 distinct pinned formulas).
+**817 standalone PA lemmas** · 43 predicate templates · **427 exact Mathlib matches** (422 distinct pinned formulas).
 
-Across the entire pinned tree, 380 / 202064 possible theorem slots gives a conservative floor of **0.18805%**. The scanner recognizes 562 arithmetic targets, including 182 open proposals. 201502 potential targets remain unclassified.
+Across the entire pinned tree, 427 / 202064 possible theorem slots gives a conservative floor of **0.21131%**. The scanner recognizes 562 arithmetic targets, including 135 open proposals. 201502 potential targets remain unclassified.
 <!-- progress:end -->
 
 The library includes order and arithmetic, truncated subtraction, distance, divisibility, quotient and remainder, modular congruence, parity, GCD, LCM, coprimality, natural powers, factorials, Fibonacci numbers, binomial coefficients, integer square roots, floor and ceiling logarithms, finite maps and permutations, coded arrays, sums, products and matrix indexing. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.
+
+The [Bézout proof](replays/bezout.lean) uses two natural coefficients on each side of the identity. Its [bounded congruence solution](replays/solve_linear_congruence.lean) supports the [two-generator Frobenius bound](replays/nat_frobenius.lean). The [digit lemma](replays/remainder_of_quotient.lean) relates remainders to quotients and handles division by zero explicitly.
 
 - [`pa.json`](pa.json) contains portable local library rows. Every dependency is checked, including unused rows.
 - [`index.json`](index.json) gives parameters, direct dependencies, receipt locations and proof hashes. [`formulas.json`](formulas.json) lists predicates.
@@ -79,6 +81,21 @@ lean first-result/Replay.lean
 The verifier creates a **new** directory with `task.json`, `proof.json`, `evidence.json` and `Replay.lean`. Omit the output directory to get a JSON report only. `node peanlib.mjs emit TASK DRAFT` returns verified Lean source on stdout. `link TASK DRAFT [FILE]` checks the linked draft and reports `kernel:false`. Use `verify` or `emit` for kernel verification. The CLI exits 0 on success, 1 for a rejected candidate and 2 on input or execution errors.
 
 Start the local MCP server with `node mcp/server.mjs`. The [MCP reference](docs/mcp.html) covers the tools, resources and JSON-RPC examples. The same operations are available through `node peanlib.mjs call TOOL JSON_OR_DASH`. A dash reads JSON from stdin. The server exposes no file-path or shell arguments.
+
+## Solve a linear task
+
+[The tree balance example](examples/linear.task.json) asks whether `2(b+c) ≤ 9a+3` and `b < 2c` imply `b < 3a+1` for all naturals. Generate the proof from the task alone and replay it with stock Lean.
+
+```sh
+node peanlib.mjs linear examples/linear.task.json linear-result
+lean linear-result/Replay.lean
+```
+
+`linear TASK` without a directory returns a verified summary and an editable `draft`. The MCP tool `peanlib_linear` accepts `{task}`. Set `artifacts` to `"draft"` for the proof steps or `"full"` for the linked certificate and Lean source too. Even the summary requires kernel verification and independent replay.
+
+Write leading `all` binders followed by zero or more `imp` premises. Each relation is `le`, `lt` or `=`. The conclusion can also be `"bot"`. Terms use natural literals, variables, successor, addition and multiplication by a constant expression. Search uses Fourier–Motzkin elimination to find a contradiction in the premises and the negated conclusion. PA proofs of monotonicity, arithmetic normalization and a strict inequality justify every result.
+
+Search is deliberately incomplete. The integer implication `2x = 1 → ⊥` can escape rational elimination. The current budget permits 16 binders, 24 premises and at most 512 term nodes. Coefficient growth and intermediate rows have separate limits. A response of `unsupported`, `limit`, `not_found` or `rejected` is not evidence against the theorem. Use a different proof of the same pinned goal.
 
 ## Import Peanlib in a Lean project
 

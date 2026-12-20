@@ -93,7 +93,7 @@ export function bridge(target,id){
   const r=receipt(id),src=read(replay)
   assert.equal(r.sha256.task,target.sha256)
   assert.equal(sha(read(task)),target.sha256)
-  assert.match(target.name,/^[A-Za-z_][A-Za-z0-9_.']*$/)
+  assert.match(target.name,/^[A-Za-z_][A-Za-z0-9_.'₀-₉]*$/u)
   const {prelude,cert}=replayParts(id,src)
   const [statement,proof]=proposition(target.ast)
   const [_,negative]=src.match(/^theorem exportedNegative :\n    (.+) :=$/m)
@@ -136,7 +136,8 @@ export function comparisonLemmas(){
   return read('survey/Graphs.lean').replace(/^import .+$/gm,'')
     .replace('end Peanlib.Compare',read('survey/Numbers.lean.inc')+'\n'+read('survey/Recurrence.lean.inc')+'\n'+
       read('survey/Roots.lean.inc')+'\n'+read('survey/Logarithms.lean.inc')+'\n'+
-      read('survey/Fibonacci.lean.inc')+'\n'+read('survey/Choose.lean.inc')+'\nend Peanlib.Compare')
+      read('survey/Fibonacci.lean.inc')+'\n'+read('survey/Choose.lean.inc')+'\n'+
+      read('survey/Bounded.lean.inc')+'\nend Peanlib.Compare')
 }
 
 export function pureModule(rows){
@@ -150,8 +151,8 @@ export function pureModule(rows){
 // Private Lean names contain a numeric component. Quoted dot notation
 // would look up a different name. Preserve the exact constructor sequence.
 function sourceName(name){
-  assert.match(name,/^[A-Za-z_][A-Za-z0-9_.']*$/)
-  if(!/\.\d+\./.test(name))return '``'+name
+  assert.match(name,/^[A-Za-z_][A-Za-z0-9_.'₀-₉]*$/u)
+  if(!/\.\d+\.|[₀-₉]/u.test(name))return '``'+name
   return name.split('.').reduce((p,s)=>/^\d+$/.test(s)?
     '(Lean.Name.mkNum '+p+' '+s+')':'(Lean.Name.mkStr '+p+' '+JSON.stringify(s)+')',
     'Lean.Name.anonymous')
