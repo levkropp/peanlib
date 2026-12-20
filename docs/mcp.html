@@ -110,10 +110,11 @@
   }
 }</code></pre><button type="button" class="copy">Copy</button></div>
       <p>Omit <code>artifacts</code> for a compact verification report. Choose <code>draft</code> for editable steps or <code>full</code> to also get <code>submission</code> and standalone Lean <code>source</code>. A successful report always requires Lean verification and an independent replay. Inspect <code>ordinaryExportPremise</code> in every case.</p>
+      <p>A non-null <code>arithmetic</code> field identifies an <a href="guide.html#arithmetic">additional theorem over natural numbers</a> checked with no extra logical premise. For a complete export, <code>arithmeticSource</code> imports the independent <code>source</code> as <code>Replay</code>.</p>
       <p>The solver accepts <a href="guide.html#linear">natural linear comparisons</a>. A status of <code>unsupported</code>, <code>limit</code>, <code>not_found</code> or <code>rejected</code> leaves the question open. A different proof of the original task can still succeed.</p>
     </section>
     <section id="module" class="paper"><h2>Build an importable module</h2>
-      <p>Call <code>peanlib_module</code> with up to eight names. For a new result, include a matched <code>task</code> and <code>draft</code>. A new result is verified before inclusion. No output directory or Lean code is accepted as input.</p>
+      <p>Call <code>peanlib_module</code> with up to eight names. For a new result, include a matched <code>task</code> and <code>draft</code> or supply <code>linearTask</code> alone. When a component has a non-null <code>arithmetic</code> field, its namespace includes the direct <code>.arithmetic</code> theorem. A new result is verified before inclusion. No output directory or Lean code is accepted as input.</p>
       <div class="sample"><pre><code>{"names":["Nat.even_add","nat_dist_comm"]}</code></pre></div>
       <p>Require <code>kernel</code>, <code>standalone</code> and <code>importChecked</code>. Check <code>axioms</code> is empty. The response contains the contents of <code>Peanlib.lean</code> and <code>Check.lean</code> as <code>source</code> and <code>check</code>. Each entry in <code>components</code> records its own PA task hash and ordinary export premise. The <code>needs</code> array lists PA proofs used by a Lean correspondence. Additional components included solely for those proofs have <code>auxiliary</code> set to true. See the <a href="guide.html#module">import guide</a>.</p>
     </section>

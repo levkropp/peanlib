@@ -3,12 +3,13 @@
 import assert from 'node:assert/strict'
 import {existsSync,mkdirSync,mkdtempSync,rmdirSync,unlinkSync,writeFileSync} from 'node:fs'
 import {delimiter,join,resolve} from 'node:path'
-import {read,here,peanis,pretty,pin,run,sha} from './environment.mjs'
-import {checkerPin,leanPin,receipt,names,expectedLog,serialize} from './records.mjs'
+import {read,here,peanis,pretty,pin,run,sha,json} from './environment.mjs'
+import {checkerPin,leanPin,receipt,names,expectedLog,serialize,paths} from './records.mjs'
 import {inventory} from './progress.mjs'
+import {arithmeticFor,generalArithmetic} from './natural.mjs'
 import {replayParts,comparisonLemmas,bridge,auxiliaryProofs} from '../survey/bridges.mjs'
 
-const general=['accepted_iff','certify','consistentPA','noAcceptedFalse'].map(n=>'Peanlib.'+n)
+const general=['accepted_iff','certify','consistentPA','noAcceptedFalse'].map(n=>'Peanlib.'+n).concat(generalArithmetic)
 const imports=`import Peanis
 import Peanis.Replay
 import Peanis.Sharing
@@ -42,7 +43,10 @@ export function selectRows(selection,result,survey=inventory()){
     assert.equal(sha(result.src),result.evidence.sha256.replay)
     selected.push({id:'submission',evidence:result.evidence,...replayParts('submission',result.src)})
   }
-  return [...selected,...auxiliaryProofs(selected)]
+  return [...selected,...auxiliaryProofs(selected)].map(row=>{
+    const task=row.id==='submission'?JSON.parse(result.taskText):json(paths(row.id).task)
+    return {...row,arithmetic:arithmeticFor(task[1],'Peanlib.Checked.'+row.id)}
+  })
 }
 
 // The released emitter appends analysis support before the independent
@@ -71,18 +75,21 @@ export function mergePreludes(rows){
 
 export function makeSources(rows,linked=false){
   const prelude=mergePreludes(rows)
-  const components=rows.map(({id,name,statement,evidence,auxiliary,needs})=>{
+  const components=rows.map(({id,name,statement,evidence,auxiliary,needs,arithmetic})=>{
     const prefix='Peanlib.Checked.'+id
     const declarations=evidence.zeroAxiomDeclarations.map(n=>n.replace(/^Replay\./,prefix+'.'))
     if(name)declarations.push(prefix+'.equivalent',prefix+'.original')
+    if(arithmetic)declarations.push(...arithmetic.declarations)
     return {id,namespace:prefix,task:evidence.sha256.task,proof:evidence.sha256.proof,
       replay:evidence.sha256.replay,ordinaryExportPremise:evidence.ordinaryExportPremise,
       ...(auxiliary?{auxiliary:true}:{}),
+      arithmetic:arithmetic?{statement:arithmetic.statement,bounded:arithmetic.bounded,premises:[]}:null,
       ...(name?{mathlibName:name,statement,originalPremises:[],needs}:{}),declarations}
   })
   const certificates=rows.map(r=>r.cert).join('\n')+'\n'+rows.map(r=>r.code??'').join('\n')
   const source=[linked?imports:prelude,read('tools/Guarantee.lean.inc'),
-    rows.some(r=>r.code)?comparisonLemmas():'',certificates].join('\n')
+    read('tools/Arithmetic.lean.inc'),rows.some(r=>r.code)?comparisonLemmas():'',certificates,
+    rows.map(r=>r.arithmetic?.code??'').join('\n')].join('\n')
   const declarations=[...general,...components.flatMap(c=>c.declarations)]
   const check=['import Peanlib','',
     'example : ¬ ∃ d, Peanis.accept .pa .bot d := Peanlib.noAcceptedFalse','',

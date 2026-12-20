@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {mkdirSync,mkdtempSync,unlinkSync,rmdirSync,existsSync} from 'node:fs'
+import {mkdirSync,mkdtempSync,unlinkSync,rmdirSync,existsSync,writeFileSync} from 'node:fs'
 import {join,relative} from 'node:path'
 import {linearScript} from '../tools/linear.mjs'
 import {pinTask} from '../tools/validate.mjs'
@@ -61,7 +61,8 @@ assert.throws(()=>link(rows,['pa','bot','?'],draft))
 assert.throws(()=>link(rows,task,['aca0',task[1],draft[2]]))
 mkdirSync(here('.work'),{recursive:true})
 const base=mkdtempSync(here('.work','test-linear-')),dest=join(base,'new')
-const paths=['task.json','proof.json','Replay.lean','evidence.json'].map(name=>join(dest,name))
+const paths=['task.json','proof.json','Replay.lean','evidence.json','Arithmetic.lean',
+  'arithmetic.json','Replay.olean','Wrong.lean'].map(name=>join(dest,name))
 try{
   const report=JSON.parse(run(process.execPath,['peanlib.mjs','linear','examples/linear.task.json',dest]))
   assert.ok(report.ok&&report.kernel&&report.standalone)
@@ -74,7 +75,20 @@ try{
   assert.deepEqual(json(rel[1]),linked)
   assert.equal(sha(read(rel[2])),report.sha256.replay)
   assert.deepEqual(json(rel[3]).sha256,report.sha256)
-  assert.equal(run('lean',[paths[2]],{env:{...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''}}),expectedLog(conclusions()))
+  const companion=report.arithmetic
+  assert.deepEqual(companion.premises,[])
+  assert.deepEqual(json(rel[5]),companion)
+  assert.equal(sha(read(rel[4])),companion.sha256)
+  assert.equal(report.ordinaryExportPremise,'∀ P : Prop, P ∨ ¬P')
+  const env={...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''}
+  assert.equal(run('lean',['--root=.','-o','Replay.olean','Replay.lean'],{cwd:dest,env}),expectedLog(conclusions()))
+  env.LEAN_PATH=dest
+  assert.equal(run('lean',['Arithmetic.lean'],{cwd:dest,env}),expectedLog(companion.zeroAxiomDeclarations))
+  const tampered=read(rel[4]).replace('(.lt (.var 1)', '(.le (.var 1)')
+  assert.notEqual(tampered,read(rel[4]))
+  writeFileSync(paths[7],tampered,{flag:'wx'})
+  const log=run('lean',['Wrong.lean'],{cwd:dest,env,status:1})
+  assert.match(log,/type mismatch|Type mismatch|rfl.+failed/)
 }finally{
   for(const p of paths)if(existsSync(p))unlinkSync(p)
   if(existsSync(dest))rmdirSync(dest)

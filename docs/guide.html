@@ -26,7 +26,7 @@
 <div class="reading">
   <div class="toc" role="navigation" aria-label="Guide sections">
     <a href="#replay">Replay a proof</a><a href="#setup">Build Peanis</a><a href="#linking">Compose lemmas</a>
-    <a href="#linear">Linear arithmetic</a><a href="#evidence">Understand the evidence</a><a href="#module">Import Peanlib</a><a href="#mathlib">Check Mathlib types</a><a href="#contribute">Add a proof</a>
+    <a href="#linear">Linear arithmetic</a><a href="#evidence">Understand the evidence</a><a href="#arithmetic">Ordinary theorems</a><a href="#module">Import Peanlib</a><a href="#mathlib">Check Mathlib types</a><a href="#contribute">Add a proof</a>
   </div>
   <article class="article">
     <section id="replay" class="paper"><h2>Replay a proof</h2>
@@ -77,6 +77,13 @@ lean linear-result/Replay.lean</code></pre><button type="button" class="copy">Co
       <p>Concrete rational and complex estimates may also contain <code>Replay.errorBound</code>. Only the PA certificate establishes PA derivability. Neither a generic Lean theorem nor the existence of an encoding is enough.</p>
       <p>Peanis also supports ACA₀. Peanlib accepts PA only. For a first-order conclusion, use the separate Peanis conservation operation and verify the resulting PA proof against a PA pin before bringing it here.</p>
     </section>
+    <section class="paper" id="arithmetic"><h2>Use an ordinary theorem</h2>
+      <p>For many tasks the verifier produces an additional theorem about natural numbers. The example below uses a bounded existential. Its PA proof chooses a witness and checks every smaller value.</p>
+      <div class="sample"><pre><code>node peanlib.mjs verify examples/bounded.task.json examples/bounded.draft.json bounded-result</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>Look for <code>arithmetic</code> in the report. The companion <code>Arithmetic.lean</code> imports the replay. Lean checks that its generated syntax encodes the same target, proves equivalence to the sound interpretation, and derives <code>Replay.arithmetic</code> without a classical premise. The original <code>Replay.exported</code> keeps its own type and any explicit premise.</p>
+      <p>The general theorem supports natural comparisons and logical combinations with universal quantifiers. A bounded search may use strict or inclusive bounds and must have a decidable body. For an equation t(k) = n with n independent of k, the proof shows that some witness is at most n whenever a witness exists. This covers standard divisibility and parity tests. A value of <code>null</code> leaves the original PA certificate and Lean replay intact.</p>
+      <p>Both files were checked during verification. To check again, enter the result directory and compile <code>lean --root=. -o Replay.olean Replay.lean</code>. Put the directory on <code>LEAN_PATH</code> and run <code>lean Arithmetic.lean</code>.</p>
+    </section>
     <section class="paper" id="module"><h2>Import Peanlib</h2>
       <p>Choose library IDs or exact Mathlib names. This command builds a standalone module in a new folder, imports it in another Lean process and checks all public proof dependencies.</p>
       <div class="sample"><pre><code>node peanlib.mjs module ProofKit Nat.even_add Nat.dist_comm</code></pre></div>
@@ -93,6 +100,7 @@ example : Peanlib.PAResult nat_even_add.target :=
       <p>Add <code>--peanis</code> in a project that already imports the pinned Peanis package. Use <code>--draft TASK DRAFT</code> to include your own verified proof under <code>Peanlib.Checked.submission</code>. Use <code>--all</code> to include every library result. Check <code>module.json</code> for namespaces and explicit premises. Only exact ports have <code>original</code> and <code>equivalent</code>.</p>
       <p>For powers, factorials and Fibonacci numbers, PA reasons about a finite list of values encoded by two natural numbers. The proof starts the table, extends it one entry at a time and proves the result is unique. For example, <code>Nat.factorial_zero</code> also needs the PA proof <a href="library.html#factorial_total">factorial_total</a> to relate the table to the Lean function. A module includes this proof once. Each original result lists these additional proof IDs under <code>needs</code>.</p>
       <p>To explore a complete example, start with <a href="library.html#nat_fib_gcd">the Fibonacci GCD identity</a> and follow its dependencies. The proof works with a pair of consecutive entries. The binomial coefficient library starts from a <a href="library.html#choose_total">factorial characterization</a> and proves <a href="library.html#choose_pascal">Pascal’s rule</a> and the <a href="library.html#nat_choose_le_middle">maximum in each row</a>. All three results have standalone Lean replays.</p>
+      <p>For an automatically solved linear problem, use <code>node peanlib.mjs module LinearKit --linear examples/linear.task.json</code>. Put <code>LinearKit</code> on <code>LEAN_PATH</code> and run <code>lean examples/Arithmetic.lean</code>. This file applies <code>Peanlib.Checked.submission.arithmetic</code> directly.</p>
       <p>Using a result in another Lean proof does not establish that the new proof is in PA. Submit the new goal and its own Peanis derivation to obtain that guarantee.</p>
     </section>
     <section class="paper" id="mathlib"><h2>Check an original Mathlib type</h2>

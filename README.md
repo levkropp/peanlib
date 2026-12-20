@@ -97,6 +97,28 @@ Write leading `all` binders followed by zero or more `imp` premises. Each relati
 
 Search is deliberately incomplete. The integer implication `2x = 1 → ⊥` can escape rational elimination. The current budget permits 16 binders, 24 premises and at most 512 term nodes. Coefficient growth and intermediate rows have separate limits. A response of `unsupported`, `limit`, `not_found` or `rejected` is not evidence against the theorem. Use a different proof of the same pinned goal.
 
+## Get a theorem about ordinary natural numbers
+
+A successful verification always supplies a PA certificate and a Lean proof. Many tasks also yield a direct theorem about `Nat` with no extra logical premise. For instance, [this bounded search](examples/bounded.task.json) proves that for every n there is a k ≤ n such that every j < k+1 is at most n.
+
+```sh
+node peanlib.mjs verify examples/bounded.task.json examples/bounded.draft.json bounded-result
+```
+
+When `arithmetic` is present in the report, the verifier has also checked `Arithmetic.lean` against `Replay.lean`. The directory includes `arithmetic.json` with the theorem, source hash and audit. The companion imports only the replay and adds three results.
+
+| Lean declaration | Guarantee |
+| --- | --- |
+| `Replay.arithmeticEncoding` | The new syntax reduces to the exact checked target. |
+| `Replay.arithmeticEquivalent` | Its natural-number statement is equivalent to the checked interpretation. |
+| `Replay.arithmetic` | The natural-number statement follows from the PA certificate, with no excluded-middle parameter. |
+
+[The general proof](tools/Arithmetic.lean.inc) covers comparisons of natural terms, falsity, negation, implication, conjunction, equivalence and universal quantification. For `∃ k, k < n ∧ P k` and `∃ k, k ≤ n ∧ P k` the bound must be independent of k and P must admit finite search. An unbounded universal can occur outside such a search. A separate small-witness theorem covers `∃ k, t(k) = n` in either order when n is independent of k. The term t uses the natural PA operations. If any solution exists, there is one at most n. This covers divisibility and parity without assuming a general witness extractor.
+
+Recheck both files from the output directory with Lean 4.33.1. Use `lean --root=. -o Replay.olean Replay.lean` followed by `LEAN_PATH=. lean Arithmetic.lean` in a POSIX shell. In PowerShell, set `$env:LEAN_PATH=(Get-Location).Path` for the second command and run `lean Arithmetic.lean`.
+
+An `arithmetic` value of `null` leaves the standard replay and its guarantees intact. Always read `ordinaryExportPremise` for `Replay.exported`. A separate `Replay.arithmetic` or an exact Mathlib port can provide a premise-free statement even when that field reports excluded middle.
+
 ## Import Peanlib in a Lean project
 
 Build one reusable Lean module from a selection of PA results. A second Lean process imports the compiled module, checks a `PAResult` for each target and audits the public declarations. The default build needs only this checkout, Node.js 22+ and stock Lean 4.33.1.
@@ -123,6 +145,24 @@ example : Peanlib.PAResult nat_even_add.target :=
 
 - Use library IDs or exact Mathlib names. Each result lives under `Peanlib.Checked.ID`. Only exact matches have `equivalent` and `original`. The latter has no excluded-middle argument. A new theorem composed in Lean needs its own Peanis certificate before it can count as a PA proof.
 - Powers and factorials are finite arithmetic tables in PA. The library proves their [existence](replays/power_total.lean) and [uniqueness](replays/power_unique.lean) by induction and checks each [factorial step](replays/factorial_step.lean). [Fibonacci numbers](replays/fib_total.lean) use consecutive pairs of entries. The [binomial graph](replays/choose_total.lean) uses factorials and an explicit out-of-range case. PA proves [Pascal’s identity](replays/choose_pascal.lean), [the middle coefficient bound](replays/nat_choose_le_middle.lean) and [the GCD identity for Fibonacci numbers](replays/nat_fib_gcd.lean). The Lean correspondence can also need a separate totality theorem. The module builder includes each such proof once and lists its ID in `needs`. A component marked `auxiliary` earns no extra source credit.
+Use `--linear TASK` to solve and import a linear problem directly. This command also checks the reloaded module with a separate Lean process.
+
+```sh
+node peanlib.mjs module LinearKit --linear examples/linear.task.json
+```
+
+With `LinearKit` on `LEAN_PATH`, run `lean examples/Arithmetic.lean`. The example uses the high-level conclusion and the general certificate theorem.
+
+```lean
+import Peanlib
+
+open Peanlib.Checked
+
+example (a b c : Nat) (h : 2 * (b+c) ≤ 9*a+3) (k : b < 2*c) :
+    b < 3*a+1 :=
+  submission.arithmetic a b c h k
+```
+
 - Use `--draft TASK DRAFT` to include a new checked result under `Peanlib.Checked.submission`. The module folder retains that proof's pinned task, linked submission, independent replay and evidence.
 - Use `--all` to include the entire library. Use `--peanis` when your project already imports the pinned Peanis package. It reuses the package definitions and requires a clean, built checkout. Both builds verify the same PA certificates.
 - `module.json` lists all the namespaces, task and proof hashes, ordinary premises and audited declarations. `Check.lean` reproduces the import check. Use a new output directory for each build.

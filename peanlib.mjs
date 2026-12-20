@@ -13,7 +13,7 @@ const [action='help',...args]=process.argv.slice(2)
 const input=path=>parse(readFileSync(path==='-'?0:path,'utf8'))
 const usage=['status','search QUERY [KIND]','show NAME','mathlib NAME','specialize NAME TERMS',
   'formula NAME TERMS','linear TASK [NEW_DIRECTORY]','link TASK DRAFT [OUTPUT]','verify TASK DRAFT [NEW_DIRECTORY]',
-  'emit TASK DRAFT','module NEW_DIRECTORY [--peanis] [--draft TASK DRAFT] [--all | NAME ...]',
+  'emit TASK DRAFT','module NEW_DIRECTORY [--peanis] [--draft TASK DRAFT | --linear TASK] [--all | NAME ...]',
   'tools','call TOOL JSON_OR_DASH','version']
 const api=client()
 async function main(){
@@ -38,6 +38,11 @@ async function main(){
         const arg=args[i]
         if(arg==='--peanis'&&!linked){linked=true;continue}
         if(arg==='--all'&&!all){all=true;continue}
+        if(arg==='--linear'&&!result&&i+1<args.length){
+          result=await api.linear(input(args[++i]))
+          if(!result.ok)return result
+          continue
+        }
         if(arg==='--draft'&&!result&&i+2<args.length){
           result=await api.verify(input(args[++i]),input(args[++i]))
           if(!result.ok)return result

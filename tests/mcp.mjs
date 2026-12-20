@@ -58,6 +58,9 @@ call('linear',{task:linear,artifacts:'full'},r=>{
   assert.deepEqual(r.submission.slice(0,2),linear.slice(0,2))
   assert.equal(sha(line(r.submission)),r.sha256.proof)
   assert.equal(sha(r.source),r.sha256.replay)
+  assert.equal(sha(r.arithmeticSource),r.arithmetic.sha256)
+  assert.deepEqual(r.arithmetic.premises,[])
+  assert.match(r.arithmetic.statement,/≤ 2.*< 3/)
   assert.deepEqual(r.zeroAxiomDeclarations,conclusions())
 })
 call('linear',{task},r=>{
@@ -110,6 +113,8 @@ call('verify',complex,r=>{
 call('emit',{task,draft},r=>{
   assert.ok(r.ok&&r.kernel&&r.standalone&&r.theory==='pa')
   assert.equal(r.ordinaryExportPremise,null)
+  assert.equal(r.arithmetic.statement,'(0 = 0)')
+  assert.match(r.arithmeticSource,/theorem arithmeticEncoding/)
   assert.equal(sha(r.source),r.sha256.replay)
   assert.deepEqual(r.submission,draft)
   mkdirSync(here('.work'),{recursive:true})
@@ -146,6 +151,18 @@ call('module',{names:['Nat.factorial_zero','Nat.factorial_one']},r=>{
   assert.equal(support.replay,sha(read('replays/factorial_total.lean')))
   assert.equal(support.mathlibName,undefined)
 })
+call('module',{linearTask:linear},r=>{
+  assert.ok(r.kernel&&r.standalone&&r.importChecked,r.error)
+  assert.equal(r.components.length,1)
+  const c=r.components[0]
+  assert.equal(c.task,sha(line(linear)))
+  assert.deepEqual(c.arithmetic.premises,[])
+  assert.ok(c.declarations.includes('Peanlib.Checked.submission.arithmetic'))
+  assert.equal(c.mathlibName,undefined)
+})
+call('module',{linearTask:linear,task,draft},err)
+call('module',{linearTask:aca},err)
+call('module',{linearTask:['pa','bot','?']},err)
 call('module',{names:['Nat.dist_comm','nat_dist_comm']},err)
 call('module',{names:['../peanis']},err)
 call('module',{names:['RiemannHypothesis']},err)
@@ -160,6 +177,7 @@ const estimate=['pa',['qnear',[1,0,1],[1,0,2],1,5],['both',['witness',0,'simp'],
 call('verify',{task:['pa',estimate[1],'?'],draft:estimate},r=>{
   assert.ok(r.ok&&r.kernel&&r.standalone,r.error)
   assert.ok(r.zeroAxiomDeclarations.includes('Replay.errorBound'))
+  assert.equal(r.arithmetic,null)
 })
 call('module',{names:['nat_dist_comm'],task:['pa',estimate[1],'?'],draft:estimate},r=>{
   assert.ok(r.ok&&r.kernel&&r.standalone&&r.importChecked,r.error)

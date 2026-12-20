@@ -87,7 +87,7 @@ export function client(){
         const output=await linear(task)
         if(!output.ok)return output
         if(args.artifacts==='full')return {...output.summary,draft:output.draft,
-          submission:JSON.parse(output.proofText),source:output.src}
+          submission:JSON.parse(output.proofText),source:output.src,arithmeticSource:output.arithmeticSource}
         if(args.artifacts==='draft')return {...output.summary,draft:output.draft}
         return output.summary
       }
@@ -98,7 +98,8 @@ export function client(){
       }
       case 'peanlib_module':{
         assert.equal(task===undefined,draft===undefined,'Supply task and draft together')
-        const result=task?await engine().verify(task,draft):undefined
+        assert.ok(!args.linearTask||!task,'Supply either linearTask or a task and draft pair')
+        const result=args.linearTask?await linear(args.linearTask):task?await engine().verify(task,draft):undefined
         if(result&&!result.ok)return result
         return compileModule(args.names??[],{result,survey:progress()})
       }
@@ -106,7 +107,7 @@ export function client(){
       case 'peanlib_emit':{
         const output=await engine().verify(task,draft)
         if(!output.ok)return output
-        if(name==='peanlib_emit')return {...output.summary,source:output.src,submission:JSON.parse(output.proofText)}
+        if(name==='peanlib_emit')return {...output.summary,source:output.src,arithmeticSource:output.arithmeticSource,submission:JSON.parse(output.proofText)}
         return output.summary
       }
     }
