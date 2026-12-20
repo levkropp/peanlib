@@ -45,6 +45,12 @@ assert.throws(()=>floorPercent(1,0))
 assert.equal(lookup(data,'Nat.dist.triangle_inequality').state,'verified')
 assert.equal(lookup(data,'RiemannHypothesis'),null)
 assert.deepEqual(lookup(data,'Nat.factorial_zero').needs,['factorial_total'])
+assert.deepEqual(lookup(data,'Nat.fib_gcd').needs,['fib_total'])
+assert.deepEqual(lookup(data,'Nat.choose_le_middle').needs,['factorial_total'])
+for(const id of ['fib_total','fib_unique','choose_total','choose_unique','choose_pascal']){
+  assert.ok(ids.includes(id),id)
+  assert.equal(receipt(id).theory,'pa')
+}
 assert.deepEqual(lookup(data,'Nat.dist_comm').needs,[])
 const support=json('sources/comparisons.json').support
 const used=new Set([...compared.values()].flatMap(r=>r.needs??[]))

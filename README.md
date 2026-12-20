@@ -32,12 +32,12 @@ Peanis also accepts ACA₀ derivations. Peanlib rejects ACA₀ tasks and submiss
 ## Explore the library
 
 <!-- progress:start -->
-**645 standalone PA lemmas** · 43 predicate templates · **319 exact Mathlib matches** (315 distinct pinned formulas).
+**754 standalone PA lemmas** · 43 predicate templates · **380 exact Mathlib matches** (376 distinct pinned formulas).
 
-Across the entire pinned tree, 319 / 202064 possible theorem slots gives a conservative floor of **0.15787%**. The scanner recognizes 562 arithmetic targets, including 243 open proposals. 201502 potential targets remain unclassified.
+Across the entire pinned tree, 380 / 202064 possible theorem slots gives a conservative floor of **0.18805%**. The scanner recognizes 562 arithmetic targets, including 182 open proposals. 201502 potential targets remain unclassified.
 <!-- progress:end -->
 
-The library includes order and arithmetic, truncated subtraction, distance, divisibility, quotient and remainder, modular congruence, parity, GCD, LCM, coprimality, natural powers, factorials, integer square roots, floor and ceiling logarithms, finite maps and permutations, coded arrays, sums, products and matrix indexing. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.
+The library includes order and arithmetic, truncated subtraction, distance, divisibility, quotient and remainder, modular congruence, parity, GCD, LCM, coprimality, natural powers, factorials, Fibonacci numbers, binomial coefficients, integer square roots, floor and ceiling logarithms, finite maps and permutations, coded arrays, sums, products and matrix indexing. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.
 
 - [`pa.json`](pa.json) contains portable local library rows. Every dependency is checked, including unused rows.
 - [`index.json`](index.json) gives parameters, direct dependencies, receipt locations and proof hashes. [`formulas.json`](formulas.json) lists predicates.
@@ -105,7 +105,7 @@ example : Peanlib.PAResult nat_even_add.target :=
 [The general theorems](tools/Guarantee.lean.inc) apply to arbitrary PA certificates. `Peanlib.accepted_iff` characterizes acceptance by some certificate. `Peanlib.certify` proves closure, first-order syntax, derivability, soundness and the export guarantees. `Peanlib.consistentPA` and `Peanlib.noAcceptedFalse` rule out a derivation and an accepted certificate of falsehood, respectively.
 
 - Use library IDs or exact Mathlib names. Each result lives under `Peanlib.Checked.ID`. Only exact matches have `equivalent` and `original`. The latter has no excluded-middle argument. A new theorem composed in Lean needs its own Peanis certificate before it can count as a PA proof.
-- Powers and factorials are finite arithmetic tables in PA. The library proves their [existence](replays/power_total.lean) and [uniqueness](replays/power_unique.lean) by induction and checks each [factorial step](replays/factorial_step.lean). The Lean correspondence can also need a separate totality theorem. The module builder includes each such proof once and lists its ID in `needs`. A component marked `auxiliary` earns no extra source credit.
+- Powers and factorials are finite arithmetic tables in PA. The library proves their [existence](replays/power_total.lean) and [uniqueness](replays/power_unique.lean) by induction and checks each [factorial step](replays/factorial_step.lean). [Fibonacci numbers](replays/fib_total.lean) use consecutive pairs of entries. The [binomial graph](replays/choose_total.lean) uses factorials and an explicit out-of-range case. PA proves [Pascal’s identity](replays/choose_pascal.lean), [the middle coefficient bound](replays/nat_choose_le_middle.lean) and [the GCD identity for Fibonacci numbers](replays/nat_fib_gcd.lean). The Lean correspondence can also need a separate totality theorem. The module builder includes each such proof once and lists its ID in `needs`. A component marked `auxiliary` earns no extra source credit.
 - Use `--draft TASK DRAFT` to include a new checked result under `Peanlib.Checked.submission`. The module folder retains that proof's pinned task, linked submission, independent replay and evidence.
 - Use `--all` to include the entire library. Use `--peanis` when your project already imports the pinned Peanis package. It reuses the package definitions and requires a clean, built checkout. Both builds verify the same PA certificates.
 - `module.json` lists all the namespaces, task and proof hashes, ordinary premises and audited declarations. `Check.lean` reproduces the import check. Use a new output directory for each build.
