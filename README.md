@@ -32,11 +32,11 @@ Peanis also accepts ACA₀ derivations. Peanlib rejects ACA₀ tasks and submiss
 ## Explore the library
 
 <!-- progress:start -->
-**849 standalone PA lemmas** · 43 predicate templates · **427 exact Mathlib matches** (422 distinct pinned formulas).
+**928 standalone PA lemmas** · 43 predicate templates · **427 exact Mathlib matches** (422 distinct pinned formulas).
 
 Across the entire pinned tree, 427 / 202064 possible theorem slots gives a conservative floor of **0.21131%**. The scanner recognizes 562 arithmetic targets. 201502 potential targets remain unclassified.
 
-Of the 135 open comparisons, **31** have a checked PA proof of the proposed arithmetic translation. The other 104 await a PA proof. Only exact matches count toward the percentage.
+Of the 135 open comparisons, **106** have a checked PA proof of the proposed arithmetic translation. The other 29 await a PA proof. Only exact matches count toward the percentage.
 <!-- progress:end -->
 
 The library includes order and arithmetic, truncated subtraction, distance, divisibility, quotient and remainder, modular congruence, parity, GCD, LCM, coprimality, natural powers, factorials, Fibonacci numbers, binomial coefficients, integer square roots, floor and ceiling logarithms, finite maps and permutations, coded arrays, sums, products and matrix indexing. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.
@@ -170,6 +170,17 @@ example (a b c : Nat) (h : 2 * (b+c) ≤ 9*a+3) (k : b < 2*c) :
 - Use `--all` to include the entire library. Use `--peanis` when your project already imports the pinned Peanis package. It reuses the package definitions and requires a clean, built checkout. Both builds verify the same PA certificates.
 - `module.json` lists all the namespaces, task and proof hashes, ordinary premises and audited declarations. `Check.lean` reproduces the import check. Use a new output directory for each build.
 - The MCP tool `peanlib_module` accepts up to eight names and an optional task and draft pair. It returns the verified standalone sources without writing to a caller-specified path.
+
+### A prime divisor of a product
+
+[This task](examples/eleven.task.json) asks for a proof that if 11 divides a product and does not divide the first factor, it divides the second. The [draft](examples/eleven.draft.json) combines [primality of 11](replays/nat_prime_eleven.lean) with [Euclid’s lemma](replays/nat_prime_dvd_mul.lean). The former uses the [square-root criterion](replays/nat_prime_def_le_sqrt.lean). Build in a new folder, then use the result in [ordinary Lean](examples/Eleven.lean).
+
+```sh
+node peanlib.mjs module PrimeKit --draft examples/eleven.task.json examples/eleven.draft.json
+LEAN_PATH=PrimeKit lean examples/Eleven.lean
+```
+
+In PowerShell use `$env:LEAN_PATH = (Resolve-Path PrimeKit).Path` and then `lean examples/Eleven.lean`. The generated `PrimeKit/Replay.lean` also works on its own. Lean checks both `elevenChecked`, which records the PA result, and `elevenDivides`, which uses ordinary divisibility on natural numbers. Neither requires a classical argument or a Mathlib import.
 
 ## Whole-Mathlib coverage
 

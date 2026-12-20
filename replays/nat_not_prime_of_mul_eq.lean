@@ -1,0 +1,2957 @@
+-- Self-contained Peanis certificate. Use Lean 4.33.1. See exported at the end.
+import Lean.Elab.Command
+import Lean.Util.CollectAxioms
+
+/- Two independent de Bruijn indices. Index 0 names the nearest binder
+   of the same sort. Free indices stand for parameters in subderivations. -/
+namespace Peanis
+-- The default constructor .injEq helpers use propositional extensionality.
+set_option genInjectivity false
+
+inductive Term where
+  | var (i : Nat)
+  | zero
+  | succ (a : Term)
+  | add (a b : Term)
+  | mul (a b : Term)
+  deriving DecidableEq, Repr
+
+inductive Form where
+  | bot
+  | eq (a b : Term)
+  | mem (a : Term) (i : Nat)
+  | imp (a b : Form)
+  | allN (body : Form)
+  | allS (body : Form)
+  deriving DecidableEq, Repr
+
+def push {α : Type} (x : α) (xs : Nat → α) : Nat → α
+  | 0 => x
+  | n+1 => xs n
+
+def Term.sub (σ : Nat → Term) : Term → Term
+  | .var i => σ i
+  | .zero => .zero
+  | .succ t => .succ (t.sub σ)
+  | .add t u => .add (t.sub σ) (u.sub σ)
+  | .mul t u => .mul (t.sub σ) (u.sub σ)
+
+def Term.up (t : Term) := t.sub (fun i => .var (i+1))
+
+structure Sub where
+  num : Nat → Term := Term.var
+  set : Nat → Nat := id
+
+def Sub.liftN (σ : Sub) : Sub :=
+  { σ with num := push (.var 0) (fun i => (σ.num i).up) }
+
+def Sub.liftS (σ : Sub) : Sub :=
+  { σ with set := push 0 (fun i => σ.set i + 1) }
+
+def Form.sub (σ : Sub) : Form → Form
+  | .bot => .bot
+  | .eq a b => .eq (a.sub σ.num) (b.sub σ.num)
+  | .mem a i => .mem (a.sub σ.num) (σ.set i)
+  | .imp a b => .imp (a.sub σ) (b.sub σ)
+  | .allN p => .allN (p.sub σ.liftN)
+  | .allS p => .allS (p.sub σ.liftS)
+
+namespace Form
+def upN (p : Form) := p.sub { num := fun i => .var (i+1) }
+def upS (p : Form) := p.sub { set := Nat.succ }
+def atN (p : Form) (t : Term) := p.sub { num := push t Term.var }
+def atS (p : Form) (i : Nat) := p.sub { set := push i id }
+def step (p : Form) := p.sub { num := push (.succ (.var 0)) (fun i => .var (i+1)) }
+
+def neg (a : Form) := imp a bot
+def conj (a b : Form) := (imp a b.neg).neg
+def iff (a b : Form) := conj (imp a b) (imp b a)
+def exN (p : Form) := (allN p.neg).neg
+def exS (p : Form) := (allS p.neg).neg
+
+/-- Set parameters are legal. Bound set variables are not. -/
+def arith : Form → Bool
+  | .imp a b => a.arith && b.arith
+  | .allN p => p.arith
+  | .allS _ => false
+  | .eq .. | .bot | .mem .. => true
+
+/-- The smaller signature of first-order PA also excludes membership. -/
+def firstOrder : Form → Bool
+  | .imp a b => a.firstOrder && b.firstOrder
+  | .allN p => p.firstOrder
+  | .allS _ | .mem .. => false
+  | .eq .. | .bot => true
+
+def inductionAx (p : Form) :=
+  imp (p.atN .zero) (imp (allN (imp p p.step)) (allN p))
+
+/-- The new set cannot occur in its defining formula. -/
+def comprehension (p : Form) :=
+  exS (allN (iff (mem (.var 0) 0) p.upS))
+end Form
+
+def Term.scoped (n : Nat) : Term → Bool
+  | .var i => decide (i < n)
+  | .zero => true
+  | .succ a => a.scoped n
+  | .add a b | .mul a b => a.scoped n && b.scoped n
+
+def Form.scoped (n s : Nat) : Form → Bool
+  | .bot => true
+  | .eq a b => a.scoped n && b.scoped n
+  | .mem a i => a.scoped n && decide (i < s)
+  | .imp a b => a.scoped n s && b.scoped n s
+  | .allN p => p.scoped (n+1) s
+  | .allS p => p.scoped n (s+1)
+
+end Peanis
+
+
+
+namespace Peanis
+set_option genInjectivity false
+
+inductive Theory where
+  | pa
+  | aca0
+  deriving DecidableEq, Repr
+
+def Theory.permits (m : Theory) (p : Form) : Bool :=
+  match m with
+  | .pa => p.firstOrder
+  | .aca0 => true
+
+inductive Law where
+  | refl (t : Term)
+  | injective (a b : Term)
+  | nonzero (a : Term)
+  | addZero (a : Term)
+  | addSucc (a b : Term)
+  | mulZero (a : Term)
+  | mulSucc (a b : Term)
+  deriving Repr
+
+def Law.claim : Law → Form
+  | .refl a => .eq a a
+  | .injective a b => .imp (.eq a.succ b.succ) (.eq a b)
+  | .nonzero a => .neg (.eq a.succ .zero)
+  | .addZero a => .eq (.add a .zero) a
+  | .addSucc a b => .eq (.add a b.succ) (.succ (.add a b))
+  | .mulZero a => .eq (.mul a .zero) .zero
+  | .mulSucc a b => .eq (.mul a b.succ) (.add (.mul a b) a)
+
+/-- Declarative calculus. A fresh variable is introduced by shifting all
+    hypotheses. The extra slot in a rewrite motive is a number variable. -/
+inductive Derives (m : Theory) : List Form → Form → Prop where
+  | hyp : p ∈ Γ → Derives m Γ p
+  | law (l : Law) : Derives m Γ l.claim
+  | intro : m.permits a → Derives m (a :: Γ) b → Derives m Γ (.imp a b)
+  | app : m.permits a → Derives m Γ (.imp a b) → Derives m Γ a → Derives m Γ b
+  | dne : Derives m Γ p.neg.neg → Derives m Γ p
+  | genN : Derives m (Γ.map Form.upN) p → Derives m Γ (.allN p)
+  | genS : m = .aca0 → Derives m (Γ.map Form.upS) p → Derives m Γ (.allS p)
+  | specN (t : Term) : m.permits p → Derives m Γ (.allN p) → Derives m Γ (p.atN t)
+  | specS (i : Nat) : m = .aca0 → Derives m Γ (.allS p) → Derives m Γ (p.atS i)
+  | subst (p : Form) : m.permits p → Derives m Γ (.eq a b) →
+      Derives m Γ (p.atN a) → Derives m Γ (p.atN b)
+  | ind (p : Form) : m.permits p → p.arith → Derives m Γ p.inductionAx
+  | comp (p : Form) : m = .aca0 → p.arith → Derives m Γ p.comprehension
+
+/-- Finite certificates with no embedded Lean proofs, functions or oracles. -/
+inductive Proof where
+  | hole
+  | hyp
+  | law (l : Law)
+  | intro (body : Proof)
+  | app (a : Form) (f x : Proof)
+  | dne (d : Proof)
+  | genN (d : Proof)
+  | genS (d : Proof)
+  | specN (p : Form) (t : Term) (d : Proof)
+  | specS (p : Form) (i : Nat) (d : Proof)
+  | subst (p : Form) (a b : Term) (e d : Proof)
+  | ind (p : Form)
+  | comp (p : Form)
+  deriving Repr
+
+/-- Keep membership computational without the axioms of the generic instance. -/
+def decHyp (p : Form) : (l : List Form) → Decidable (p ∈ l)
+  | [] => isFalse (fun h => nomatch h)
+  | q :: qs =>
+    if e : p = q then isTrue (e.symm ▸ List.Mem.head _)
+    else match decHyp p qs with
+      | isTrue h => isTrue (.tail _ h)
+      | isFalse h => isFalse (fun mem => by
+          cases mem with
+          | head => exact e rfl
+          | tail _ ht => exact h ht)
+
+def check (m : Theory) (Γ : List Form) (goal : Form) : Proof → Bool
+  | .hole => false
+  | .hyp => @decide _ (decHyp goal Γ)
+  | .law l => decide (goal = l.claim)
+  | .intro d => match goal with
+    | .imp a b => m.permits a && check m (a :: Γ) b d
+    | .bot | .eq .. | .mem .. | .allN .. | .allS .. => false
+  | .app a f x => m.permits a && check m Γ (.imp a goal) f && check m Γ a x
+  | .dne d => check m Γ goal.neg.neg d
+  | .genN d => match goal with
+    | .allN p => check m (Γ.map Form.upN) p d
+    | .bot | .eq .. | .mem .. | .imp .. | .allS .. => false
+  | .genS d => match goal with
+    | .allS p => decide (m = .aca0) && check m (Γ.map Form.upS) p d
+    | .bot | .eq .. | .mem .. | .imp .. | .allN .. => false
+  | .specN p t d => m.permits p && decide (goal = p.atN t) && check m Γ (.allN p) d
+  | .specS p i d => decide (m = .aca0) && decide (goal = p.atS i) && check m Γ (.allS p) d
+  | .subst p a b e d => m.permits p && decide (goal = p.atN b) &&
+      check m Γ (.eq a b) e && check m Γ (p.atN a) d
+  | .ind p => m.permits p && p.arith && decide (goal = p.inductionAx)
+  | .comp p => decide (m = .aca0) && p.arith && decide (goal = p.comprehension)
+
+/-- Only closed sentences with no outstanding hypotheses are theorems. -/
+def accept (m : Theory) (goal : Form) (d : Proof) : Bool :=
+  goal.scoped 0 0 && m.permits goal && check m [] goal d
+
+end Peanis
+
+
+
+namespace Peanis
+set_option genInjectivity false
+
+structure Env where
+  num : Nat → Nat
+  set : Nat → Nat → Prop
+
+def Env.withN (ρ : Env) (n : Nat) : Env := { ρ with num := push n ρ.num }
+def Env.withS (ρ : Env) (X : Nat → Prop) : Env := { ρ with set := push X ρ.set }
+
+def Term.eval (ρ : Env) : Term → Nat
+  | .var i => ρ.num i
+  | .zero => 0
+  | .succ a => (a.eval ρ).succ
+  | .add a b => a.eval ρ + b.eval ρ
+  | .mul a b => a.eval ρ * b.eval ρ
+
+/-- Negative interpretation of classical logic. Equality on naturals is
+    decidable. Membership in an arbitrary Lean predicate need not be. -/
+def Holds (ρ : Env) : Form → Prop
+  | .bot => False
+  | .eq a b => a.eval ρ = b.eval ρ
+  | .mem a i => ¬¬ρ.set i (a.eval ρ)
+  | .imp a b => Holds ρ a → Holds ρ b
+  | .allN p => ∀ n, Holds (ρ.withN n) p
+  | .allS p => ∀ X, Holds (ρ.withS X) p
+
+theorem stable (ρ : Env) (p : Form) : (¬¬Holds ρ p) → Holds ρ p := by
+  induction p generalizing ρ with
+  | bot => exact fun h => h id
+  | eq a b => unfold Holds; exact fun h => Decidable.byContradiction h
+  | mem a i => exact fun h k => h (fun m => m k)
+  | imp a b _ ih => exact fun h x => ih ρ (fun k => h (fun f => k (f x)))
+  | allN a ih => exact fun h n => ih _ (fun k => h (fun f => k (f n)))
+  | allS a ih => exact fun h X => ih _ (fun k => h (fun f => k (f X)))
+
+theorem Term.eval_sub (t : Term) (σ : Nat → Term) (ρ δ : Env)
+    (h : ∀ i, (σ i).eval ρ = δ.num i) : (t.sub σ).eval ρ = t.eval δ := by
+  induction t with
+  | var i => exact h i
+  | zero => rfl
+  | succ a ih => exact congrArg Nat.succ ih
+  | add a b ih ik => exact (congr (congrArg Nat.add ih) ik : Nat.add _ _ = Nat.add _ _)
+  | mul a b ih ik => exact (congr (congrArg Nat.mul ih) ik : Nat.mul _ _ = Nat.mul _ _)
+
+theorem Term.eval_withS (t : Term) (ρ : Env) (X : Nat → Prop) :
+    t.eval (ρ.withS X) = t.eval ρ := by
+  induction t with
+  | var | zero => rfl
+  | succ a ih => exact congrArg Nat.succ ih
+  | add a b ih ik => exact (congr (congrArg Nat.add ih) ik : Nat.add _ _ = Nat.add _ _)
+  | mul a b ih ik => exact (congr (congrArg Nat.mul ih) ik : Nat.mul _ _ = Nat.mul _ _)
+
+/-- Pointwise agreement avoids any need to identify environments as functions. -/
+theorem holds_sub (p : Form) (σ : Sub) (ρ δ : Env)
+    (hn : ∀ i, (σ.num i).eval ρ = δ.num i)
+    (hs : ∀ i, ρ.set (σ.set i) = δ.set i) :
+    Holds ρ (p.sub σ) ↔ Holds δ p := by
+  induction p generalizing σ ρ δ with
+  | bot => exact Iff.rfl
+  | eq a b =>
+    change ((a.sub _).eval _ = (b.sub _).eval _) ↔ (a.eval _ = b.eval _)
+    rw [a.eval_sub σ.num ρ δ hn, b.eval_sub σ.num ρ δ hn]
+  | mem a i =>
+    change (¬¬ρ.set _ ((a.sub _).eval _)) ↔ (¬¬δ.set _ (a.eval _))
+    rw [a.eval_sub σ.num ρ δ hn, hs i]
+  | imp a b ia ib =>
+    exact imp_congr (ia σ ρ δ hn hs) (ib σ ρ δ hn hs)
+  | allN p ih =>
+    apply forall_congr'
+    intro n
+    apply ih σ.liftN (ρ.withN n) (δ.withN n) _ hs
+    intro i
+    cases i with
+    | zero => rfl
+    | succ j =>
+      exact ((σ.num j).eval_sub (fun k => .var (k+1)) (ρ.withN n) ρ
+        (fun _ => rfl)).trans (hn j)
+  | allS p ih =>
+    apply forall_congr'
+    intro X
+    apply ih σ.liftS (ρ.withS X) (δ.withS X)
+    · exact fun i => ((σ.num i).eval_withS ρ X).trans (hn i)
+    · intro i
+      cases i with
+      | zero => rfl
+      | succ j => exact hs j
+
+theorem holds_upN (ρ : Env) (n : Nat) (p : Form) :
+    Holds (ρ.withN n) p.upN ↔ Holds ρ p :=
+  holds_sub p { num := fun i => .var (i+1) } _ _ (fun _ => rfl) (fun _ => rfl)
+
+theorem holds_upS (ρ : Env) (X : Nat → Prop) (p : Form) :
+    Holds (ρ.withS X) p.upS ↔ Holds ρ p :=
+  holds_sub p { set := Nat.succ } _ _ (fun _ => rfl) (fun _ => rfl)
+
+theorem holds_atN (ρ : Env) (t : Term) (p : Form) :
+    Holds ρ (p.atN t) ↔ Holds (ρ.withN (t.eval ρ)) p := by
+  apply holds_sub p { num := push t Term.var } ρ (ρ.withN (t.eval ρ)) _ (fun _ => rfl)
+  intro i
+  cases i <;> rfl
+
+theorem holds_atS (ρ : Env) (j : Nat) (p : Form) :
+    Holds ρ (p.atS j) ↔ Holds (ρ.withS (ρ.set j)) p := by
+  apply holds_sub p { set := push j id } ρ (ρ.withS (ρ.set j)) (fun _ => rfl)
+  intro i
+  cases i <;> rfl
+
+theorem holds_step (ρ : Env) (n : Nat) (p : Form) :
+    Holds (ρ.withN n) p.step ↔ Holds (ρ.withN (n+1)) p := by
+  apply holds_sub p { num := push (.succ (.var 0)) (fun i => .var (i+1)) }
+    (ρ.withN n) (ρ.withN (n+1)) _ (fun _ => rfl)
+  intro i
+  cases i <;> rfl
+
+theorem induction_valid (ρ : Env) (p : Form) : Holds ρ p.inductionAx := by
+  intro base step n
+  induction n with
+  | zero => exact (holds_atN ρ .zero p).mp base
+  | succ n ih => exact (holds_step ρ n p).mp (step n ih)
+
+theorem comprehension_valid (ρ : Env) (p : Form) : Holds ρ p.comprehension := by
+  let X := fun n => Holds (ρ.withN n) p
+  intro reject
+  apply reject X
+  intro n k
+  have h := holds_upS (ρ.withN n) X p
+  exact k (fun m => h.mpr (stable _ _ m)) (fun b c => c (h.mp b))
+
+end Peanis
+
+
+
+namespace Peanis
+
+variable {m : Theory} {Γ : List Form} {p : Form} {d : Proof}
+
+private theorem splitAnd {a b : Bool} (h : (a && b) = true) : a ∧ b := by
+  cases a <;> cases b <;> first | exact ⟨rfl, rfl⟩ | contradiction
+
+private theorem joinAnd {a b : Bool} (ha : a) (hb : b) : (a && b) = true :=
+  ha.symm ▸ hb.symm ▸ (show (true && true) = true from rfl)
+
+theorem check_correct (h : check m Γ p d) : Derives m Γ p := by
+  induction d generalizing Γ p with
+  | hole => exact nomatch h
+  | hyp => exact .hyp (@of_decide_eq_true _ (decHyp p Γ) h)
+  | law l =>
+    have e : p = l.claim := of_decide_eq_true h
+    exact e.symm ▸ Derives.law l
+  | intro d ih =>
+    cases p <;> try (change false = true at h; contradiction)
+    obtain ⟨ha, hb⟩ := splitAnd h
+    exact .intro ha (ih hb)
+  | app a f x ih ik =>
+    obtain ⟨hfx, hx⟩ := splitAnd h
+    obtain ⟨ha, hf⟩ := splitAnd hfx
+    exact .app ha (ih hf) (ik hx)
+  | dne d ih => exact .dne (ih h)
+  | genN d ih =>
+    cases p <;> try (change false = true at h; contradiction)
+    exact .genN (ih h)
+  | genS d ih =>
+    cases p <;> try (change false = true at h; contradiction)
+    obtain ⟨ok, hd⟩ := splitAnd h
+    exact .genS (of_decide_eq_true ok) (ih hd)
+  | specN a t d ih =>
+    obtain ⟨guard, hd⟩ := splitAnd h
+    obtain ⟨ok, eq⟩ := splitAnd guard
+    rw [of_decide_eq_true eq]
+    exact .specN t ok (ih hd)
+  | specS a i d ih =>
+    obtain ⟨guard, hd⟩ := splitAnd h
+    obtain ⟨ok, eq⟩ := splitAnd guard
+    rw [of_decide_eq_true eq]
+    exact .specS i (of_decide_eq_true ok) (ih hd)
+  | subst a t u e d ih ik =>
+    obtain ⟨guard, hd⟩ := splitAnd h
+    obtain ⟨okEq, he⟩ := splitAnd guard
+    obtain ⟨ok, eq⟩ := splitAnd okEq
+    rw [of_decide_eq_true eq]
+    exact .subst a ok (ih he) (ik hd)
+  | ind a =>
+    obtain ⟨guard, eq⟩ := splitAnd h
+    obtain ⟨ok, ar⟩ := splitAnd guard
+    rw [of_decide_eq_true eq]
+    exact .ind a ok ar
+  | comp a =>
+    obtain ⟨guard, eq⟩ := splitAnd h
+    obtain ⟨ok, ar⟩ := splitAnd guard
+    rw [of_decide_eq_true eq]
+    exact .comp a (of_decide_eq_true ok) ar
+
+theorem check_complete (h : Derives m Γ p) : ∃ d, check m Γ p d := by
+  induction h with
+  | hyp h => exact ⟨.hyp, @decide_eq_true _ (decHyp _ _) h⟩
+  | law l => exact ⟨.law l, decide_eq_true rfl⟩
+  | intro ok _ ih =>
+    obtain ⟨d, h⟩ := ih
+    exact ⟨.intro d, joinAnd ok h⟩
+  | @app a b Γ ok _ _ ih ik =>
+    obtain ⟨f, hf⟩ := ih
+    obtain ⟨x, hx⟩ := ik
+    exact ⟨.app a f x, joinAnd (joinAnd ok hf) hx⟩
+  | dne _ ih =>
+    obtain ⟨d, h⟩ := ih
+    exact ⟨.dne d, h⟩
+  | genN _ ih =>
+    obtain ⟨d, h⟩ := ih
+    exact ⟨.genN d, h⟩
+  | genS ok _ ih =>
+    obtain ⟨d, h⟩ := ih
+    exact ⟨.genS d, joinAnd (decide_eq_true ok) h⟩
+  | @specN a Γ t ok _ ih =>
+    obtain ⟨d, h⟩ := ih
+    exact ⟨.specN a t d, joinAnd (joinAnd ok (decide_eq_true rfl)) h⟩
+  | @specS Γ a i ok _ ih =>
+    obtain ⟨d, h⟩ := ih
+    exact ⟨.specS a i d, joinAnd (joinAnd (decide_eq_true ok) (decide_eq_true rfl)) h⟩
+  | @subst Γ t u a ok _ _ ih ik =>
+    obtain ⟨e, he⟩ := ih
+    obtain ⟨d, hd⟩ := ik
+    exact ⟨.subst a t u e d, joinAnd (joinAnd (joinAnd ok (decide_eq_true rfl)) he) hd⟩
+  | ind a ok ar => exact ⟨.ind a, joinAnd (joinAnd ok ar) (decide_eq_true rfl)⟩
+  | comp a ok ar => exact ⟨.comp a, joinAnd (joinAnd (decide_eq_true ok) ar) (decide_eq_true rfl)⟩
+
+theorem accept_iff :
+    (∃ d, accept m p d) ↔ p.scoped 0 0 ∧ m.permits p ∧ Derives m [] p := by
+  constructor
+  · rintro ⟨d, h⟩
+    obtain ⟨guard, hd⟩ := splitAnd h
+    obtain ⟨sc, ok⟩ := splitAnd guard
+    exact ⟨sc, ok, check_correct hd⟩
+  · rintro ⟨sc, ok, der⟩
+    obtain ⟨d, h⟩ := check_complete der
+    exact ⟨d, joinAnd (joinAnd sc ok) h⟩
+
+theorem Law.valid (ρ : Env) (l : Law) : Holds ρ l.claim := by
+  cases l with
+  | injective a b => exact fun e => Nat.succ.inj e
+  | nonzero a => exact fun e => nomatch e
+  | _ => rfl
+
+private theorem mapOrigin {a : Form} {f : Form → Form} (h : a ∈ Γ.map f) :
+    ∃ b ∈ Γ, f b = a := by
+  induction Γ with
+  | nil => exact nomatch h
+  | cons x xs ih =>
+    change a ∈ f x :: xs.map f at h
+    cases h with
+    | head => exact ⟨x, .head _, rfl⟩
+    | tail _ ht =>
+      obtain ⟨b, hb, eq⟩ := ih ht
+      exact ⟨b, .tail _ hb, eq⟩
+
+theorem sound (h : Derives m Γ p) (ρ : Env)
+    (ctx : ∀ a ∈ Γ, Holds ρ a) : Holds ρ p := by
+  induction h generalizing ρ with
+  | hyp h => exact ctx _ h
+  | law l => exact l.valid ρ
+  | intro _ _ ih =>
+    intro ha
+    apply ih
+    intro c hc
+    cases hc with
+    | head => exact ha
+    | tail _ mem => exact ctx _ mem
+  | app _ _ _ ih ik => exact ih ρ ctx (ik ρ ctx)
+  | dne _ ih => exact stable _ _ (ih ρ ctx)
+  | genN _ ih =>
+    intro n
+    apply ih
+    intro c hc
+    obtain ⟨a, ha, rfl⟩ := mapOrigin hc
+    exact (holds_upN ρ n a).mpr (ctx _ ha)
+  | genS _ _ ih =>
+    intro X
+    apply ih
+    intro c hc
+    obtain ⟨a, ha, rfl⟩ := mapOrigin hc
+    exact (holds_upS ρ X a).mpr (ctx _ ha)
+  | specN t _ _ ih => exact (holds_atN ρ t _).mpr (ih ρ ctx (t.eval ρ))
+  | specS i _ _ ih => exact (holds_atS ρ i _).mpr (ih ρ ctx (ρ.set i))
+  | @subst Γ a b q _ _ _ ih ik =>
+    have eq : a.eval ρ = b.eval ρ := ih ρ ctx
+    apply (holds_atN ρ b q).mpr
+    rw [← eq]
+    exact (holds_atN ρ a q).mp (ik ρ ctx)
+  | ind a _ _ => exact induction_valid ρ a
+  | comp a _ _ => exact comprehension_valid ρ a
+
+theorem accept_sound (h : accept m p d) (ρ : Env) : Holds ρ p :=
+  sound (accept_iff.mp ⟨d, h⟩).2.2 ρ (fun _ mem => nomatch mem)
+
+def emptyEnv : Env := ⟨fun _ => 0, fun _ _ => False⟩
+
+theorem consistent (m : Theory) : ¬ Derives m [] .bot :=
+  fun h => sound h emptyEnv (fun _ mem => nomatch mem)
+
+theorem rejectsFalse (m : Theory) (d : Proof) : ¬ accept m .bot d :=
+  fun h => accept_sound h emptyEnv
+
+end Peanis
+
+
+
+namespace Peanis
+set_option genInjectivity false
+
+-- Avoid axiom dependencies introduced by optimized sparse matchers.
+set_option backward.match.sparseCases false
+
+/-- Readable connectives for Lean. The core stores conjunction and existence
+    via negation, so a proof of the recovered statement uses classical logic. -/
+inductive Surface where
+  | bot
+  | eq (a b : Term)
+  | mem (a : Term) (i : Nat)
+  | imp (a b : Surface)
+  | allN (p : Surface)
+  | allS (p : Surface)
+  | conj (a b : Surface)
+  | exN (p : Surface)
+  | exS (p : Surface)
+
+def Surface.lower : Surface → Form
+  | .bot => .bot
+  | .eq a b => .eq a b
+  | .mem t i => .mem t i
+  | .imp a b => .imp a.lower b.lower
+  | .allN p => .allN p.lower
+  | .allS p => .allS p.lower
+  | .conj a b => .conj a.lower b.lower
+  | .exN p => .exN p.lower
+  | .exS p => .exS p.lower
+
+/-- Recover connectives only when they encode exactly the same core syntax. -/
+def Surface.arrow : Surface → Surface → Surface
+  | .allN (.imp a .bot), .bot => .exN a
+  | .allS (.imp a .bot), .bot => .exS a
+  | .imp a (.imp b .bot), .bot => .conj a b
+  | a, b => .imp a b
+
+def translate : Form → Surface
+  | .bot => .bot
+  | .eq a b => .eq a b
+  | .mem t i => .mem t i
+  | .imp a b => .arrow (translate a) (translate b)
+  | .allN p => .allN (translate p)
+  | .allS p => .allS (translate p)
+
+theorem roundtrip (p : Form) : (translate p).lower = p := by
+  induction p with
+  | bot | eq | mem => rfl
+  | imp a b ha hb =>
+    have arrow (x y : Surface) : (x.arrow y).lower = .imp x.lower y.lower := by
+      unfold Surface.arrow
+      split <;> rfl
+    exact (arrow (translate a) (translate b)).trans
+      (congr (congrArg Form.imp ha) hb)
+  | allN p h => exact congrArg Form.allN h
+  | allS p h => exact congrArg Form.allS h
+
+def Surface.denote (ρ : Env) : Surface → Prop
+  | .bot => False
+  | .eq a b => a.eval ρ = b.eval ρ
+  | .mem t i => ρ.set i (t.eval ρ)
+  | .imp a b => a.denote ρ → b.denote ρ
+  | .allN p => ∀ n, p.denote (ρ.withN n)
+  | .allS p => ∀ X, p.denote (ρ.withS X)
+  | .conj a b => a.denote ρ ∧ b.denote ρ
+  | .exN p => ∃ n, p.denote (ρ.withN n)
+  | .exS p => ∃ X, p.denote (ρ.withS X)
+
+/-- The unconditional export preserves the negative interpretation of
+    membership. This translation is also used by the standalone printer. -/
+def negative : Form → Surface
+  | .bot => .bot
+  | .eq a b => .eq a b
+  | .mem t i => .imp (.imp (.mem t i) .bot) .bot
+  | .imp a b => .imp (negative a) (negative b)
+  | .allN p => .allN (negative p)
+  | .allS p => .allS (negative p)
+
+theorem negative_iff (p : Form) (ρ : Env) :
+    Holds ρ p ↔ (negative p).denote ρ := by
+  induction p generalizing ρ with
+  | bot | eq | mem => exact Iff.rfl
+  | imp a b ha hb => exact imp_congr (ha ρ) (hb ρ)
+  | allN p h => exact forall_congr' (fun n => h (ρ.withN n))
+  | allS p h => exact forall_congr' (fun X => h (ρ.withS X))
+
+theorem export_negative {m : Theory} {p : Form} {d : Proof}
+    (accepted : accept m p d) (ρ : Env) : (negative p).denote ρ :=
+  (negative_iff p ρ).mp (accept_sound accepted ρ)
+
+private theorem recover {P : Prop} (em : ∀ Q : Prop, Q ∨ ¬Q) (h : ¬¬P) : P :=
+  (em P).elim id (fun no => False.elim (h no))
+
+theorem Surface.equivalent (em : ∀ Q : Prop, Q ∨ ¬Q) (p : Surface) (ρ : Env) :
+    Holds ρ p.lower ↔ p.denote ρ := by
+  induction p generalizing ρ with
+  | bot | eq => exact Iff.rfl
+  | mem t i => exact ⟨recover em, fun h k => k h⟩
+  | imp a b ha hb => exact imp_congr (ha ρ) (hb ρ)
+  | allN p h => exact forall_congr' (fun n => h (ρ.withN n))
+  | allS p h => exact forall_congr' (fun X => h (ρ.withS X))
+  | conj a b ha hb =>
+    constructor
+    · intro hyp
+      exact recover em (fun k => hyp (fun x y => k ⟨(ha ρ).mp x, (hb ρ).mp y⟩))
+    · intro h k
+      exact k ((ha ρ).mpr h.1) ((hb ρ).mpr h.2)
+  | exN p h =>
+    constructor
+    · intro hyp
+      exact recover em (fun k => hyp (fun n hn => k ⟨n, (h _).mp hn⟩))
+    · rintro ⟨n, hn⟩ k
+      exact k n ((h _).mpr hn)
+  | exS p h =>
+    constructor
+    · intro hyp
+      exact recover em (fun k => hyp (fun X hx => k ⟨X, (h _).mp hx⟩))
+    · rintro ⟨X, hx⟩ k
+      exact k X ((h _).mpr hx)
+
+theorem translation_iff (em : ∀ Q : Prop, Q ∨ ¬Q) (p : Form) (ρ : Env) :
+    Holds ρ p ↔ (translate p).denote ρ := by
+  have h := (translate p).equivalent em ρ
+  rw [roundtrip] at h
+  exact h
+
+theorem export_correct {m : Theory} {p : Form} {d : Proof}
+    (accepted : accept m p d) (ρ : Env) (em : ∀ Q : Prop, Q ∨ ¬Q) :
+    (translate p).denote ρ :=
+  (translation_iff em p ρ).mp (accept_sound accepted ρ)
+
+end Peanis
+
+
+
+/- A table of shared subexpressions for replaying large certificates.
+   Each line contains a constructor and indices into earlier lines, or
+   a decimal natural prefixed with n. This elaborator only builds syntax.
+   The kernel checks the declaration and computes accept independently. -/
+namespace Peanis.Export
+open Lean
+
+private def constructorName : String → Option Name
+  | "v" => some ``Peanis.Term.var
+  | "z" => some ``Peanis.Term.zero
+  | "s" => some ``Peanis.Term.succ
+  | "+" => some ``Peanis.Term.add
+  | "*" => some ``Peanis.Term.mul
+  | "bot" => some ``Peanis.Form.bot
+  | "=" => some ``Peanis.Form.eq
+  | "in" => some ``Peanis.Form.mem
+  | "imp" => some ``Peanis.Form.imp
+  | "all" => some ``Peanis.Form.allN
+  | "allS" => some ``Peanis.Form.allS
+  | "refl" => some ``Peanis.Law.refl
+  | "inj" => some ``Peanis.Law.injective
+  | "nz" => some ``Peanis.Law.nonzero
+  | "add0" => some ``Peanis.Law.addZero
+  | "addS" => some ``Peanis.Law.addSucc
+  | "mul0" => some ``Peanis.Law.mulZero
+  | "mulS" => some ``Peanis.Law.mulSucc
+  | "?" => some ``Peanis.Proof.hole
+  | "hyp" => some ``Peanis.Proof.hyp
+  | "law" => some ``Peanis.Proof.law
+  | "intro" => some ``Peanis.Proof.intro
+  | "mp" => some ``Peanis.Proof.app
+  | "dne" => some ``Peanis.Proof.dne
+  | "gen" => some ``Peanis.Proof.genN
+  | "genS" => some ``Peanis.Proof.genS
+  | "spec" => some ``Peanis.Proof.specN
+  | "specS" => some ``Peanis.Proof.specS
+  | "subst" => some ``Peanis.Proof.subst
+  | "ind" => some ``Peanis.Proof.ind
+  | "comp" => some ``Peanis.Proof.comp
+  | _ => none
+
+def readTable (resolve : String → Option Name) (table : String) : Elab.Term.TermElabM Expr := do
+  let mut nodes : Array Expr := #[]
+  for line in table.splitOn "\n" do
+    let op :: args := line.splitOn " " | throwError "missing constructor"
+    let some name := resolve op | throwError "unknown constructor {op}"
+    let mut e := mkConst name
+    for arg in args do
+      if arg.startsWith "n" then
+        let some n := (arg.drop 1).toString.toNat? | throwError "bad index literal"
+        e := mkApp e (mkRawNatLit n)
+      else
+        let some i := arg.toNat? | throwError "bad reference"
+        let some a := nodes[i]? | throwError "forward reference"
+        e := mkApp e a
+    nodes := nodes.push e
+  let some result := nodes.back? | throwError "empty table"
+  return result
+
+elab "peanis_table% " table:str : term => readTable constructorName table.getString
+
+end Peanis.Export
+
+
+
+/- Reduce memory during independent replay. Each block discharges only
+   ordinary cuts in the given proof, in order. A non-cut leaves the whole
+   remaining proof for the original checker. -/
+namespace Peanis.ReplayBlock
+set_option genInjectivity false
+set_option backward.match.sparseCases false
+
+structure State where
+  ctx : List Form
+  cert : Proof
+
+structure Block where
+  rest : State
+  passed : Bool
+
+def start (d : Proof) : State := ⟨[],d⟩
+def done (m : Theory) (p : Form) (s : State) : Bool := check m s.ctx p s.cert
+def allowed (m : Theory) (p : Form) : Bool := p.scoped 0 0 && m.permits p
+
+def take (m : Theory) (s : State) : Nat → Block
+  | 0 => ⟨s,true⟩
+  | k+1 => match s.cert with
+    | .app q (.intro body) arg =>
+      let next := take m ⟨q :: s.ctx,body⟩ k
+      ⟨next.rest, m.permits q && check m s.ctx q arg && next.passed⟩
+    | _ => ⟨s,true⟩
+
+private theorem both {a b : Bool} (h : a) (g : b) : (a && b) = true :=
+  h.symm ▸ g.symm ▸ (show (true && true) = true from rfl)
+
+private theorem parts {a b : Bool} (e : (a && b) = true) : a ∧ b := by
+  cases a <;> cases b <;> first | exact ⟨rfl,rfl⟩ | contradiction
+
+/-- Exact for every theory, context, proof, target and block length. -/
+theorem exactness (m : Theory) (p : Form) (s : State) (k : Nat) :
+    done m p s ↔ (take m s k).passed ∧ done m p (take m s k).rest := by
+  induction k generalizing s with
+  | zero => exact ⟨fun h => ⟨rfl,h⟩,fun h => h.2⟩
+  | succ k ih =>
+    obtain ⟨Γ,d⟩ := s
+    cases d <;> try exact ⟨fun h => ⟨rfl,h⟩,fun h => h.2⟩
+    case app q f arg =>
+      cases f <;> try exact ⟨fun h => ⟨rfl,h⟩,fun h => h.2⟩
+      case intro body =>
+        let next : State := ⟨q :: Γ,body⟩
+        constructor
+        · intro h
+          have h₁ := parts (parts h).1
+          have h₂ := (ih next).mp (parts h₁.2).2
+          exact ⟨both (both h₁.1 (parts h).2) h₂.1,h₂.2⟩
+        · intro h
+          have hs := parts h.1
+          obtain ⟨permitted,argOk⟩ := parts hs.1
+          have bodyOk := (ih next).mpr ⟨hs.2,h.2⟩
+          exact both (both permitted (both permitted bodyOk)) argOk
+
+theorem link (m : Theory) (p : Form) (s : State) (k : Nat)
+    (h : (take m s k).passed) (tail : done m p (take m s k).rest) : done m p s :=
+  (exactness m p s k).mpr ⟨h,tail⟩
+
+theorem finish (m : Theory) (p : Form) (d : Proof)
+    (goal : allowed m p) (last : done m p (start d)) : accept m p d :=
+  both goal last
+
+end Peanis.ReplayBlock
+
+
+namespace Replay
+set_option Elab.async false
+set_option maxRecDepth 16384
+set_option maxHeartbeats 32000000
+def target : Peanis.Form :=
+  peanis_table% "v n2
+v n1
+* 0 1
+v n0
+= 2 3
+z
+s 5
+= 0 6
+bot
+imp 7 8
+= 1 6
+imp 10 8
+s 6
++ 12 3
+= 13 1
+imp 14 8
+all 15
+imp 16 8
+* 1 3
+= 18 0
+imp 19 8
+all 20
+imp 21 8
+= 3 6
+imp 23 8
+= 3 1
+imp 24 25
+imp 22 26
+all 27
+imp 28 8
+imp 17 29
+imp 30 8
+imp 31 8
+imp 11 32
+imp 9 33
+imp 4 34
+all 35
+all 36
+all 37"
+noncomputable def certificate : Peanis.Proof :=
+  peanis_table% "z
+v n0
++ 0 1
+= 2 1
+all 3
+v n1
+s 5
++ 6 1
++ 5 1
+s 8
+= 7 9
+all 10
+all 11
++ 1 5
+= 8 13
+all 14
+all 15
+v n2
++ 17 5
++ 18 1
++ 17 8
+= 19 20
+all 21
+all 22
+all 23
++ 17 1
++ 25 5
+= 19 26
+all 27
+all 28
+all 29
++ 5 25
+= 20 31
+all 32
+all 33
+all 34
+= 25 8
+= 17 5
+imp 36 37
+all 38
+all 39
+all 40
++ 1 17
+= 42 13
+imp 43 37
+all 44
+all 45
+all 46
+* 0 1
+= 48 0
+all 49
+s 0
+* 1 51
+= 52 1
+all 53
+* 51 1
+= 55 1
+all 56
+* 6 1
+* 5 1
++ 59 1
+= 58 60
+all 61
+all 62
+* 1 5
+= 59 64
+all 65
+all 66
+* 17 8
+* 17 5
+* 17 1
++ 69 70
+= 68 71
+all 72
+all 73
+all 74
+* 18 1
++ 70 59
+= 76 77
+all 78
+all 79
+all 80
+= 2 5
+bot
+imp 82 83
+all 84
+imp 85 83
+all 86
+= 8 6
+imp 88 83
+all 89
+imp 90 83
+all 91
+= 5 1
+= 25 5
+imp 94 83
+all 95
+imp 96 83
+imp 93 97
+all 98
+all 99
+v n3
++ 101 1
+= 102 17
+imp 103 83
+all 104
+imp 105 83
+= 102 5
+imp 107 83
+all 108
+imp 109 83
+imp 97 110
+imp 106 111
+all 112
+all 113
+all 114
+s 17
++ 116 1
+= 117 6
+imp 118 83
+all 119
+imp 120 83
+imp 97 121
+all 122
+all 123
+= 7 5
+imp 125 83
+all 126
+imp 127 83
+imp 128 83
+all 129
+= 117 5
+imp 131 83
+all 132
+imp 133 83
+imp 93 83
+imp 134 135
+all 136
+all 137
+= 1 0
+imp 139 83
+s 1
+= 5 141
+imp 142 83
+all 143
+imp 144 83
+imp 140 145
+all 146
+imp 97 83
+= 8 17
+imp 149 83
+all 150
+imp 151 83
+imp 148 152
+all 153
+all 154
+= 8 0
+imp 156 139
+all 157
+all 158
+* 17 141
+* 5 141
+= 160 161
+imp 162 37
+imp 106 163
+all 164
+all 165
+all 166
+all 163
+all 168
+all 169
+= 48 5
+imp 171 83
+all 172
+imp 173 83
+imp 174 139
+all 175
+= 70 5
+imp 177 83
+all 178
+imp 179 83
+= 5 0
+imp 181 83
+imp 140 182
+imp 180 183
+all 184
+all 185
+= 5 51
+imp 187 83
+= 1 51
+imp 189 83
+s 51
++ 191 1
+= 192 69
+imp 193 83
+all 194
+imp 195 83
+* 101 17
+= 59 197
+imp 198 83
+all 199
+imp 200 83
+= 1 69
+imp 190 202
+imp 201 203
+all 204
+imp 205 83
+imp 196 206
+imp 207 83
+imp 208 83
+imp 190 209
+imp 188 210
+all 211
+all 212
+= 192 5
+imp 214 83
+all 215
+imp 216 83
+= 59 17
+imp 218 83
+all 219
+imp 220 83
+= 1 5
+imp 190 222
+imp 221 223
+all 224
+imp 225 83
+imp 217 226
+imp 227 83
+imp 228 83
+hyp
+= 17 51
+imp 231 83
+= 101 51
+imp 233 83
+v n4
+* 235 5
+= 192 236
+imp 237 83
+all 238
+imp 239 83
+v n5
+* 241 17
+= 59 242
+imp 243 83
+all 244
+imp 245 83
+= 1 236
+imp 190 247
+imp 246 248
+all 249
+imp 250 83
+imp 240 251
+imp 252 83
+imp 253 83
+imp 190 254
+imp 234 255
+spec 212 17 230
+spec 256 5 257
+mp 232 258 230
+mp 188 259 230
+subst 229 69 1 230 260
+intro 261
+intro 262
+intro 263
+gen 264
+gen 265
+gen 266
+intro 267
+= 17 141
+imp 269 83
+all 270
+spec 146 5 230
+= 59 0
+imp 273 83
+= 70 69
+imp 275 83
+all 276
+imp 277 83
+* 101 1
+= 279 5
+imp 280 83
+all 281
+imp 282 83
+= 17 0
+imp 284 83
+imp 140 285
+imp 283 286
+spec 185 5 230
+spec 287 59 288
+= 59 59
+spec 276 1 230
+refl 59
+law 292
+mp 290 291 293
+intro 294
+mp 278 289 295
+= 0 59
++ 51 1
+= 298 69
+imp 299 83
+all 300
+imp 301 83
+= 298 5
+imp 303 83
+all 304
+imp 305 83
+= 0 1
+imp 307 83
+imp 306 308
+spec 137 0 230
+spec 309 59 310
+= 298 191
+imp 312 83
+all 313
+imp 314 83
+imp 217 306
+imp 315 316
+= 298 17
+imp 318 83
+all 319
+imp 320 83
+imp 97 306
+imp 321 322
+all 323
+spec 114 51 230
+spec 324 191 325
+spec 317 59 326
+spec 91 51 230
+mp 315 327 328
+mp 196 230 230
+intro 330
+intro 331
+mp 207 230 332
+intro 333
+dne 334
+mp 196 329 335
+mp 302 311 336
+subst 202 59 0 230 293
+mp 297 337 338
+intro 339
+mp 274 296 340
+mp 182 272 341
+* 51 141
+= 161 343
+= 160 343
+imp 345 231
+* 101 141
+= 347 161
+= 101 5
+imp 348 349
+all 350
+spec 169 5 230
+spec 351 51 352
+spec 346 1 353
+= 70 55
+* 17 101
+= 356 1
+* 51 17
+= 197 1
+* 51 101
+= 1 360
+spec 56 17 230
+refl 358
+law 363
+subst 361 358 17 362 364
+= 1 101
+= 279 197
+imp 367 83
+all 368
+imp 369 83
+* 235 101
+= 59 371
+imp 372 83
+all 373
+imp 374 83
+= 1 197
+imp 190 376
+imp 375 377
+= 192 197
+imp 379 83
+all 380
+imp 381 83
+all 378
+imp 383 83
+imp 382 384
+mp 383 230 230
+intro 386
+intro 387
+mp 385 230 388
+intro 389
+dne 390
+spec 378 17 391
+= 69 69
+spec 368 5 230
+refl 69
+law 395
+mp 393 394 396
+intro 397
+mp 370 392 398
+mp 232 399 230
+refl 17
+law 401
+subst 366 17 69 400 402
+subst 359 17 358 365 403
+* 5 17
+* 1 101
+= 279 406
+spec 66 17 230
+spec 407 5 408
+subst 376 69 405 409 396
+subst 357 69 358 404 410
+subst 355 17 141 230 411
+mp 344 354 412
+mp 187 230 413
+intro 414
+gen 415
+mp 271 342 416
+intro 417
+dne 418
+mp 189 230 419
+intro 420
+intro 421
+intro 422
+gen 423
+gen 424
+mp 213 268 425
+intro 426
+spec 175 1 230
+subst 221 5 0 230 230
+mp 174 428 429
+mp 139 230 430
+intro 431
+intro 432
+intro 433
+gen 434
+gen 435
+mp 186 427 436
+intro 437
+= 17 1
+spec 49 1 230
+* 0 5
+= 1 441
+refl 48
+law 443
+subst 442 48 5 230 444
+subst 439 48 0 440 445
+mp 181 230 446
+intro 447
+gen 448
+mp 173 230 449
+intro 450
+dne 451
+intro 452
+gen 453
+mp 176 438 454
+intro 455
+imp 106 83
+= 1 17
+= 161 160
+= 25 101
+imp 460 83
+all 461
+imp 462 83
+= 102 235
+imp 464 83
+all 465
+imp 466 83
+= 160 347
+= 17 101
+imp 468 469
+imp 467 470
++ 235 1
+= 472 17
+imp 473 83
+all 474
+imp 475 83
+imp 476 350
+all 477
+spec 166 5 230
+spec 478 17 479
+spec 471 1 480
+= 472 5
+imp 482 83
+all 483
+imp 484 83
+imp 485 83
+= 8 235
+imp 487 83
+all 488
+imp 489 83
+imp 486 490
+spec 154 17 230
+spec 491 5 492
+mp 457 493 230
+mp 463 481 494
+* 101 6
+= 1 496
+refl 160
+law 498
+subst 497 160 161 230 499
+mp 459 495 500
+refl 5
+law 502
+subst 458 5 17 501 503
+mp 37 230 504
+intro 505
+= 472 101
+imp 507 83
+all 508
+imp 509 83
+= 347 160
+= 101 17
+imp 511 512
+imp 510 513
++ 241 1
+= 515 17
+imp 516 83
+all 517
+imp 518 83
+* 235 141
+= 520 161
+= 235 5
+imp 521 522
+imp 519 523
+all 524
+spec 166 17 230
+spec 525 5 526
+spec 514 1 527
+mp 106 528 230
+mp 162 529 230
+mp 37 230 530
+intro 531
+mp 457 506 532
+intro 533
+dne 534
+intro 535
+gen 536
+gen 537
+gen 538
+mp 170 456 539
+intro 540
+* 1 6
+= 542 0
+= 235 1
+= 235 472
+refl 1
+law 546
+subst 222 1 0 230 547
++ 235 0
+= 1 549
++ 101 0
+add0 101
+law 552
+refl 551
+law 554
+subst 550 551 101 553 555
+subst 545 0 1 548 556
+subst 544 102 17 230 557
+intro 558
++ 64 1
+= 560 0
++ 405 1
+= 562 0
+imp 563 139
+spec 158 64 230
+spec 564 1 565
++ 405 5
+= 567 1
+* 5 116
+= 1 569
+mulS 1 5
+law 571
+refl 542
+law 573
+subst 570 542 560 572 574
+subst 568 542 0 230 575
+mp 561 566 576
+mp 139 559 577
+intro 578
++ 496 542
++ 496 0
+= 580 581
++ 1 569
++ 1 0
+= 583 584
+= 569 0
+imp 585 586
+s 101
+* 17 588
++ 1 589
+= 590 13
+= 589 5
+imp 591 592
+all 593
+spec 46 542 230
+spec 594 0 595
+spec 587 496 596
+* 235 116
++ 598 569
+= 599 1
+* 102 6
++ 235 5
+* 602 116
+= 603 1
+* 17 6
+* 101 116
+= 606 1
++ 598 0
+= 1 608
+add0 496
+law 610
+refl 581
+law 612
+subst 609 581 496 611 613
+= 1 598
+refl 496
+law 616
+subst 615 496 605 230 617
+subst 607 496 581 614 618
+* 1 116
+= 603 620
+refl 601
+law 622
+subst 621 102 17 230 623
+subst 604 605 581 619 624
+* 5 101
++ 626 101
++ 64 627
++ 1 628
+= 1 603
++ 1 101
++ 51 5
+* 631 632
++ 5 235
++ 51 17
+* 634 635
+= 636 1
++ 1 64
++ 638 627
++ 5 405
++ 640 1
++ 5 562
+= 641 642
+spec 23 1 230
+spec 22 64 644
+spec 643 627 645
+* 1 632
+* 101 632
++ 647 648
+* 5 635
+* 235 635
++ 650 651
+= 652 1
++ 638 648
++ 640 651
+= 655 641
+= 651 1
++ 101 626
++ 1 235
+= 472 659
+spec 15 101 230
+spec 660 626 661
+* 101 51
+* 101 5
++ 663 664
+* 235 51
+* 235 17
++ 666 667
+= 668 1
++ 101 664
++ 235 667
+= 671 472
+* 235 1
+* 1 235
+= 673 674
+spec 66 101 230
+spec 675 5 676
+refl 670
+law 678
+subst 672 664 626 677 679
++ 1 667
+= 668 681
+spec 53 101 230
+refl 665
+law 684
+subst 682 663 101 683 685
+subst 669 670 658 680 686
+* 235 298
++ 666 673
+= 688 689
+* 241 8
+* 241 5
+* 241 1
++ 692 693
+= 691 694
+all 695
+spec 74 101 230
+spec 696 51 697
+spec 690 5 698
+subst 657 665 658 687 699
+subst 657 658 627 662 700
+refl 654
+law 702
+subst 656 648 627 701 703
++ 1 651
+= 652 705
+= 650 1
++ 52 64
+* 5 51
++ 709 405
++ 1 405
+= 710 711
+spec 53 1 230
+refl 708
+law 714
+subst 712 52 1 713 715
+* 5 298
++ 709 59
+= 717 718
+spec 74 1 230
+spec 73 51 720
+spec 719 5 721
+subst 707 708 638 716 722
+refl 649
+law 724
+subst 706 647 638 723 725
+subst 653 654 639 704 726
+* 634 1
++ 59 673
+= 728 729
+spec 80 1 230
+spec 79 101 731
+spec 730 632 732
+subst 637 649 639 727 733
+subst 637 639 629 646 734
+* 631 6
+* 634 116
+= 737 728
+= 116 1
++ 5 51
+= 25 42
+spec 15 5 230
+spec 741 51 742
++ 17 51
+= 1 744
+= 744 1
++ 5 0
+s 747
++ 17 0
+s 749
+= 750 141
+add0 5
+law 752
+refl 748
+law 754
+subst 751 747 5 753 755
+addS 5 0
+law 757
+subst 746 748 6 756 758
+refl 740
+law 760
+subst 745 740 6 759 761
+subst 739 740 632 743 762
+refl 736
+law 764
+subst 738 6 632 763 765
+spec 660 1 661
+subst 621 102 631 767 623
+subst 604 736 633 766 768
+subst 604 633 629 735 769
+subst 630 601 629 770 623
++ 627 638
+* 17 235
++ 773 235
++ 774 640
+= 775 1
++ 64 101
++ 1 777
++ 626 778
++ 405 235
++ 5 780
++ 773 781
+= 782 1
++ 626 777
++ 1 784
++ 773 780
++ 5 786
+= 787 8
++ 773 562
++ 773 1
++ 405 790
+= 789 791
+* 101 241
++ 793 8
++ 793 1
++ 5 795
+= 794 796
+all 797
+spec 34 626 230
+spec 798 64 799
+spec 792 101 800
+refl 785
+law 802
+subst 788 784 628 801 803
++ 773 8
++ 5 790
+= 805 806
+spec 798 1 799
+spec 807 777 808
+subst 783 785 629 804 809
++ 101 638
++ 626 811
++ 235 640
++ 773 813
+= 814 790
+= 813 1
++ 101 64
++ 1 817
++ 235 405
++ 5 819
+= 820 8
+spec 660 64 661
+refl 818
+law 823
+subst 821 817 777 822 824
++ 235 8
++ 5 472
+= 826 827
++ 241 8
++ 5 515
+= 829 830
+all 831
+spec 34 101 230
+spec 832 1 833
+spec 828 64 834
+subst 816 818 778 825 835
+refl 812
+law 837
+subst 815 811 778 836 838
++ 774 1
++ 773 472
+= 840 841
++ 793 5
++ 843 1
+= 844 794
+all 845
+spec 23 626 230
+spec 846 101 847
+spec 842 638 848
+subst 776 812 779 839 849
+subst 776 779 629 810 850
++ 627 542
++ 774 569
+= 853 840
+= 569 1
+= 569 59
+subst 856 6 632 763 574
+subst 855 647 638 723 857
+refl 852
+law 859
+subst 854 542 638 858 860
+= 599 583
+= 598 1
+= 598 673
+subst 864 6 632 763 617
+subst 863 648 627 701 865
+refl 580
+law 867
+subst 862 496 627 866 868
+subst 600 852 772 861 869
+subst 600 772 629 851 870
+subst 600 629 601 771 871
+subst 600 601 581 625 872
+mp 582 597 873
+mp 543 579 874
+mp 512 230 875
+intro 876
+gen 877
+mp 105 230 878
+intro 879
+dne 880
+intro 881
+intro 882
+gen 883
+gen 884
+gen 885
+mp 167 541 886
+intro 887
++ 5 141
+= 889 0
+= 141 0
+imp 890 891
+imp 157 892
+all 893
+= 584 0
+= 0 0
+imp 895 896
+ind 157
+refl 0
+law 899
+intro 900
+mp 897 898 901
+= 9 0
+nz 8
+law 904
+s 18
+= 906 1
++ 17 6
+= 1 908
+addS 5 1
+law 910
+refl 889
+law 912
+subst 909 889 9 911 913
+subst 907 889 0 230 914
+mp 903 905 915
+intro 916
+dne 917
+intro 918
+intro 919
+gen 920
+mp 894 902 921
+gen 922
+mp 159 888 923
+intro 924
+imp 134 83
+= 8 116
+imp 927 83
+all 928
+imp 929 83
+imp 926 930
+all 931
+imp 154 932
+all 933
+imp 86 83
+imp 156 83
+all 936
+imp 937 83
+imp 935 938
+all 939
+ind 154
+spec 86 1 230
+mp 86 230 942
+intro 943
+dne 944
+intro 945
+gen 946
+mp 940 941 947
+spec 146 1 230
+mp 140 949 230
+= 25 588
+imp 951 83
+all 952
+imp 953 83
+s 235
+= 8 955
+imp 956 83
+all 957
+imp 958 83
+subst 458 5 141 230 503
+= 8 101
+imp 961 83
+all 962
+imp 963 83
+spec 123 1 230
+spec 122 17 965
+imp 110 83
+spec 491 1 230
++ 588 1
+= 969 17
+imp 970 83
+all 971
+imp 972 83
++ 955 1
+= 974 5
+imp 975 83
+all 976
+imp 977 83
+= 974 6
+imp 979 83
+all 980
+imp 981 83
+imp 485 982
+spec 123 17 230
+spec 983 1 984
+mp 110 985 230
+subst 978 141 5 960 986
+mp 973 230 987
+intro 988
+mp 967 968 989
+mp 964 966 990
+subst 959 141 5 960 991
+mp 954 230 992
+intro 993
+gen 994
+mp 144 950 995
+intro 996
+dne 997
+mp 930 230 998
+intro 999
+= 8 588
+imp 1001 83
+all 1002
+imp 1003 83
+spec 86 6 230
+subst 1004 0 1 548 1005
+mp 930 230 1006
+intro 1007
+mp 140 1000 1008
+intro 1009
+dne 1010
+intro 1011
+gen 1012
+intro 1013
+gen 1014
+mp 934 948 1015
+mp 155 925 1016
+intro 1017
+imp 891 83
+= 6 141
+imp 1020 83
+all 1021
+imp 1022 83
+imp 1019 1023
+imp 146 1024
+all 1025
+imp 896 83
+= 0 141
+imp 1028 83
+all 1029
+imp 1030 83
+imp 1027 1031
+ind 146
+mp 896 230 900
+intro 1034
+dne 1035
+intro 1036
+mp 1032 1033 1037
+= 141 141
+spec 1021 1 230
+refl 141
+law 1041
+mp 1039 1040 1042
+intro 1043
+intro 1044
+intro 1045
+gen 1046
+mp 1026 1038 1047
+mp 147 1018 1048
+intro 1049
+= 117 17
+imp 1051 83
+all 1052
+imp 1053 83
+spec 129 5 230
+= 969 5
+imp 1056 83
+all 1057
+imp 1058 83
+imp 97 1059
+imp 973 1060
+= 974 17
+imp 1062 83
+all 1063
+imp 1064 83
+imp 97 978
+imp 1065 1066
+all 1067
+spec 114 6 230
+spec 1068 1 1069
+spec 1061 5 1070
+mp 134 1071 230
+spec 99 1 230
+spec 98 5 1073
+subst 458 5 1 230 503
+mp 222 1074 1075
+mp 152 1072 1076
+mp 1054 1055 1077
+intro 1078
+intro 1079
+gen 1080
+gen 1081
+mp 138 1050 1082
+intro 1083
+nz 1
+law 1085
+= 889 747
++ 1 6
+= 1088 584
+= 6 0
+imp 1089 1090
++ 1 116
+= 1092 13
+= 116 5
+imp 1093 1094
+all 1095
+spec 46 141 230
+spec 1096 0 1097
+spec 1091 5 1098
+= 908 1
++ 116 5
+= 1101 1
+= 1 749
+refl 747
+law 1104
+subst 1103 747 5 753 1105
+subst 1102 5 747 1106 230
++ 51 13
+= 1 1101
++ 632 1
++ 635 5
+= 1111 1
++ 51 8
++ 51 18
+= 1114 298
+spec 741 1 742
+refl 1113
+law 1117
+subst 1115 8 13 1116 1118
++ 635 1
++ 51 25
+= 1120 1121
+= 1110 1113
+all 1123
+spec 23 51 230
+spec 1124 5 1125
+spec 1122 1 1126
+subst 1112 1113 1108 1119 1127
+= 1101 13
+refl 7
+law 1130
+subst 1129 6 632 763 1131
+subst 1102 1110 1108 1128 1132
+subst 1109 7 1108 1133 1131
++ 5 298
++ 17 632
+= 1136 1
++ 17 298
+= 1138 1121
++ 101 8
++ 5 102
+= 1140 1141
+all 1142
+spec 34 5 230
+spec 1143 51 1144
+spec 1139 1 1145
+subst 1137 1113 1108 1119 1146
+= 908 25
+= 6 1
++ 1 51
+spec 15 1 230
+spec 14 51 1151
+= 1 740
+= 740 1
+s 584
+= 748 141
+add0 1
+law 1157
+refl 1155
+law 1159
+subst 1156 584 1 1158 1160
+addS 1 0
+law 1162
+subst 1154 1155 141 1161 1163
+refl 1150
+law 1165
+subst 1153 1150 141 1164 1166
+subst 1149 1150 298 1152 1167
+subst 1148 141 298 1168 913
+subst 1100 1135 1108 1147 1169
+subst 1100 1108 7 1134 1170
+subst 1100 7 747 1107 1171
+mp 1087 1099 1172
+mp 891 1086 1173
+mp 83 230 1174
+intro 1175
+gen 1176
+mp 127 230 1177
+intro 1178
+dne 1179
+intro 1180
+gen 1181
+mp 130 1084 1182
+intro 1183
+= 969 116
+imp 1185 83
+all 1186
+imp 1187 83
+spec 1186 1 230
++ 588 5
+= 1190 141
++ 101 5
+= 1 1192
+refl 25
+law 1194
+subst 1193 25 5 230 1195
+subst 458 5 25 1196 503
+= 1190 1
++ 51 42
+s 25
+s 1192
+= 1 1201
+= 1201 1
++ 42 51
++ 5 101
++ 1205 51
+= 1206 1
++ 1 635
+= 1135 1113
+spec 34 1 230
+spec 33 51 1210
+spec 1209 17 1211
++ 1 744
++ 101 51
++ 5 1214
+= 1215 8
+= 102 631
+spec 15 17 230
+spec 1217 51 1218
+refl 1213
+law 1220
+subst 1216 744 635 1219 1221
++ 1205 1
+= 1223 1141
+spec 22 17 644
+spec 1224 51 1225
+subst 1207 1213 1208 1222 1226
+subst 1207 1208 1199 1212 1227
+s 42
+= 1 1206
++ 42 0
+s 1231
++ 1205 0
+s 1233
+= 1234 141
+add0 42
+law 1236
+refl 1232
+law 1238
+subst 1235 1231 42 1237 1239
+addS 42 0
+law 1241
+subst 1207 1232 1229 1240 1242
+refl 1204
+law 1244
+subst 1230 1204 1229 1243 1245
+= 1201 141
+spec 1217 1 1218
+refl 1200
+law 1249
+subst 1247 25 42 1248 1250
+subst 1203 1229 1204 1246 1251
+subst 1203 1204 1199 1228 1252
+subst 1202 1200 1199 1253 1250
++ 51 101
++ 1255 5
+= 1256 1
++ 51 1192
+= 1258 298
+refl 1121
+law 1260
+subst 1259 25 42 1248 1261
++ 1255 1
++ 51 102
+= 1263 1264
+spec 1124 17 1125
+spec 1265 1 1266
+subst 1257 1121 1199 1262 1267
+= 1190 13
+= 588 1
+= 1 1214
+= 1214 1
+s 551
+= 1273 141
+add0 17
+law 1275
+refl 750
+law 1277
+subst 1274 749 17 1276 1278
+addS 17 0
+law 1280
+subst 1272 750 116 1279 1281
+refl 744
+law 1283
+subst 1271 744 116 1282 1284
+subst 1270 744 635 1219 1285
+refl 117
+law 1287
+subst 1269 116 635 1286 1288
+subst 1198 1120 1199 1268 1289
+subst 1198 1199 1200 1254 1290
+subst 1191 25 5 1197 1291
+mp 118 1189 1292
+intro 1293
+mp 1188 230 1294
+intro 1295
+gen 1296
+mp 96 230 1297
+intro 1298
+dne 1299
+intro 1300
+gen 1301
+gen 1302
+mp 124 1184 1303
+intro 1304
+= 515 101
+imp 1306 83
+all 1307
+imp 1308 83
+= 826 17
+spec 1307 8 230
++ 241 18
+= 1312 1
+= 1 602
+refl 102
+law 1315
+subst 1314 102 17 230 1316
+subst 366 17 102 1317 402
+= 1312 13
+= 1 235
++ 241 17
+= 1 1321
+refl 602
+law 1323
+subst 1322 602 101 230 1324
+refl 101
+law 1326
+subst 1320 101 602 1325 1327
++ 1 634
++ 602 1
++ 1321 5
+= 1 1331
+= 1331 1
++ 634 1
++ 17 241
++ 1335 5
+= 1336 1
++ 5 659
+spec 1143 1 1144
+spec 32 235 1339
++ 241 5
++ 17 1341
+= 1342 25
++ 1 241
+= 515 1344
+spec 15 235 230
+spec 1345 1 1346
+refl 827
+law 1348
+subst 1343 472 659 1347 1349
++ 1335 1
++ 17 515
+= 1351 1352
++ 1192 1
+= 1354 1140
+all 1355
+spec 23 5 230
+spec 1356 235 1357
+spec 1353 1 1358
+subst 1337 827 1338 1350 1359
+subst 1337 1338 1329 1340 1360
+= 1331 13
+spec 1345 5 1346
+refl 1330
+law 1364
+subst 1362 602 634 1363 1365
+subst 1333 1334 1329 1361 1366
+subst 1332 1330 1329 1367 1365
++ 235 13
++ 5 17
++ 241 1370
+= 1371 1
++ 1 602
++ 5 1321
+= 1374 8
+refl 1373
+law 1376
+subst 1375 602 634 1363 1377
+v n6
++ 1379 8
++ 1379 1
++ 5 1381
+= 1380 1382
+all 1383
+spec 34 235 230
+spec 1384 1 1385
+spec 831 5 1386
+subst 1372 1373 1329 1378 1387
+= 1312 515
+refl 826
+law 1390
+subst 1389 8 13 1116 1391
+subst 1313 1369 1329 1388 1392
+subst 1313 1329 1330 1368 1393
+subst 1319 602 101 1328 1394
+subst 1313 102 17 1318 1395
+mp 1310 1311 1396
+intro 1397
+mp 1309 230 1398
+intro 1399
+gen 1400
+mp 105 230 1401
+intro 1402
+dne 1403
+mp 476 230 1404
+intro 1405
+gen 1406
+mp 105 230 1407
+intro 1408
+dne 1409
+intro 1410
+intro 1411
+gen 1412
+gen 1413
+gen 1414
+mp 115 1305 1415
+intro 1416
+= 747 1
+spec 95 0 230
+= 749 1
+subst 1420 5 1 230 753
+mp 1418 1419 1421
+intro 1422
+intro 1423
+gen 1424
+gen 1425
+mp 100 1417 1426
+intro 1427
+= 1150 141
+spec 89 51 230
+= 1 6
+subst 1431 141 298 1168 1042
+subst 1154 298 141 1432 1152
+mp 1429 1430 1433
+intro 1434
+gen 1435
+mp 92 1428 1436
+intro 1437
+spec 84 1 230
+spec 3 1 230
+mp 3 1439 1440
+intro 1441
+gen 1442
+mp 87 1438 1443
+intro 1444
++ 101 17
+* 1446 5
+= 1447 1
+* 1 18
+* 5 1446
+= 1450 1
+* 1 17
++ 1452 64
++ 626 405
+= 1454 1
++ 70 64
++ 664 405
++ 664 1
+= 1457 1458
+spec 66 1 230
+spec 65 5 1460
+refl 1456
+law 1462
+subst 1459 64 59 1461 1463
+= 1454 711
+spec 65 17 1460
+refl 1453
+law 1467
+subst 1465 1452 70 1466 1468
+subst 1455 1456 77 1464 1469
+* 5 102
++ 626 59
+= 1471 1472
+spec 73 17 720
+spec 1473 5 1474
+subst 1451 1453 77 1470 1475
+* 1446 1
+* 1 1446
+= 1477 1478
+spec 66 18 230
+spec 1479 1 1480
+subst 1448 1449 77 1476 1481
+gen 1482
+gen 1483
+gen 1484
+mp 81 1445 1485
+intro 1486
+* 17 889
++ 69 160
+= 1488 1489
+imp 72 1490
+all 1491
+* 5 584
+* 5 0
++ 59 1494
+= 1493 1495
+ind 72
+* 17 747
+= 1498 1
+= 69 1
++ 59 0
++ 69 0
++ 69 1
+= 1502 1503
+* 17 0
+= 1 1505
+mul0 5
+law 1507
+refl 1494
+law 1509
+subst 1506 1494 0 1508 1510
+refl 1501
+law 1512
+subst 1504 0 1494 1511 1513
+= 1 1502
+add0 59
+law 1516
+subst 1515 1501 59 1517 1513
+subst 1500 1501 1495 1514 1518
+= 1498 70
+refl 1493
+law 1521
+subst 1520 584 1 1158 1522
+subst 1499 59 1495 1519 1523
+mp 1496 1497 1524
+* 101 908
+= 1526 1
+* 17 9
+* 101 906
+= 1529 1
++ 68 17
+* 101 18
++ 1532 101
+= 1533 1
++ 71 17
++ 197 664
++ 1536 101
+= 1537 1
++ 70 17
++ 69 1539
++ 664 101
++ 197 1541
++ 197 1
+= 1542 1543
+mulS 17 1
+law 1545
+subst 497 160 1539 1546 499
+refl 1540
+law 1548
+subst 1544 1539 160 1547 1549
++ 1536 1
++ 197 1458
+= 1551 1552
++ 371 5
++ 1554 1
++ 371 8
+= 1555 1556
+all 1557
+spec 23 69 230
+spec 1558 70 1559
+spec 1553 17 1560
+subst 1538 1540 1489 1550 1561
+= 1533 631
+refl 1531
+law 1564
+subst 1563 68 71 230 1565
+subst 1534 1535 1489 1562 1566
+mulS 17 8
+law 1568
+subst 1530 1531 1489 1567 1569
+= 1526 279
+refl 1488
+law 1572
+subst 1571 889 9 911 1573
+subst 1527 1528 1489 1570 1574
+intro 1575
+gen 1576
+mp 1492 1525 1577
+gen 1578
+gen 1579
+mp 75 1487 1580
+intro 1581
+* 141 5
+= 161 1583
+imp 65 1584
+all 1585
+* 1 0
+= 1587 48
+ind 65
+= 1494 1
+subst 442 48 0 440 444
+mul0 1
+law 1592
+subst 1590 0 48 1591 1593
+mp 1588 1589 1594
+= 605 1
++ 59 5
++ 69 17
+= 1598 1
++ 64 5
+* 6 17
+= 1 1601
+spec 62 1 230
+spec 61 5 1603
+refl 1583
+law 1605
+subst 1602 1583 1600 1604 1606
+= 1598 42
+refl 1597
+law 1609
+subst 1608 59 64 230 1610
+subst 1599 1600 1583 1607 1611
+mulS 5 1
+law 1613
+subst 1596 1597 1583 1612 1614
+intro 1615
+gen 1616
+mp 1586 1595 1617
+gen 1618
+mp 67 1582 1619
+intro 1620
+* 6 141
++ 161 141
+= 1622 1623
+imp 61 1624
+all 1625
+* 141 0
++ 1587 0
+= 1627 1628
+ind 61
+* 6 0
+= 1631 1
++ 1494 0
+= 1 1633
+add0 1587
+law 1635
+refl 1628
+law 1637
+subst 1634 1628 1587 1636 1638
+= 1 1494
+refl 1587
+law 1641
+subst 1640 1587 0 1593 1642
+subst 307 1587 1628 1639 1643
+mul0 141
+law 1645
+subst 1632 0 1628 1644 1646
+mp 1629 1630 1647
+* 116 6
+= 1649 1
++ 58 6
+* 116 5
++ 1652 116
+= 1653 1
++ 60 6
++ 69 5
++ 1656 116
+= 1657 1
++ 60 5
+s 1659
++ 1656 17
+s 1661
+= 1662 1
++ 1597 1
+s 1664
++ 1598 5
+s 1666
+= 1667 1
++ 1597 141
++ 1598 6
+= 1670 1088
+= 1 605
+refl 161
+law 1673
+subst 1672 161 1597 1614 1674
+refl 1669
+law 1676
+subst 1671 1597 161 1675 1677
+= 1 1670
+addS 1597 1
+law 1680
+subst 1679 1669 1665 1681 1677
+subst 1668 1669 1623 1678 1682
+= 1662 141
++ 1656 1
++ 1503 5
+= 1685 1686
++ 197 5
++ 1688 1
++ 1543 5
+= 1689 1690
+all 1691
+spec 29 59 230
+spec 1692 1 1693
+spec 1687 5 1694
+refl 1660
+law 1696
+subst 1684 1659 1664 1695 1697
+subst 1663 1665 1623 1683 1698
+addS 60 5
+law 1700
+subst 1658 1660 1623 1699 1701
+= 1653 1092
+refl 1651
+law 1704
+subst 1703 58 60 230 1705
+subst 1654 1655 1623 1702 1706
+mulS 6 1
+law 1708
+subst 1650 1651 1623 1707 1709
+intro 1710
+gen 1711
+mp 1626 1648 1712
+gen 1713
+mp 63 1621 1714
+intro 1715
+= 343 141
+imp 56 1717
+all 1718
+* 51 0
+= 1720 0
+ind 56
+mul0 51
+law 1723
+mp 1721 1722 1724
+* 51 6
+= 1726 1
++ 55 51
+* 51 5
++ 1729 51
+= 1730 1
++ 55 0
+s 1732
++ 1729 0
+s 1734
+= 1735 1
+s 55
+s 1729
+= 1738 141
+refl 1737
+law 1740
+subst 1739 55 1 230 1741
+= 1735 141
+add0 55
+law 1744
+refl 1733
+law 1746
+subst 1743 1732 55 1745 1747
+subst 1736 1737 141 1742 1748
+addS 55 0
+law 1750
+subst 1731 1733 141 1749 1751
+mulS 51 1
+law 1753
+subst 1727 1728 141 1752 1754
+intro 1755
+gen 1756
+mp 1719 1725 1757
+mp 57 1716 1758
+intro 1759
+= 709 1
++ 1587 1
++ 1494 5
+= 1763 1
+= 1763 13
+refl 1762
+law 1766
+subst 1765 1587 0 1593 1767
+subst 1764 2 1 1440 1768
+mulS 1 0
+law 1770
+subst 1761 1762 1 1769 1771
+gen 1772
+mp 54 1760 1773
+intro 1774
+* 0 141
+= 1776 0
+imp 49 1777
+all 1778
+* 0 0
+= 1780 0
+ind 49
+mul0 0
+law 1783
+mp 1781 1782 1784
+* 0 6
+= 1786 1
++ 48 0
++ 441 0
+= 1789 1
+add0 48
+law 1791
+subst 1790 48 0 230 1792
+mulS 0 1
+law 1794
+subst 1787 1788 0 1793 1795
+intro 1796
+gen 1797
+mp 1779 1785 1798
+mp 50 1775 1799
+intro 1800
+= 102 25
+imp 1802 512
+= 472 8
+imp 1804 522
+all 1805
+spec 40 17 230
+spec 1806 5 1807
+spec 1803 1 1808
+= 1192 1
+= 1205 1
+spec 14 5 1151
+subst 1811 13 8 1812 230
+subst 1810 42 8 1813 1248
+mp 36 1809 1814
+intro 1815
+gen 1816
+gen 1817
+gen 1818
+mp 47 1801 1819
+intro 1820
++ 17 141
+= 1822 889
+imp 1823 37
+imp 38 1824
+all 1825
+= 747 584
+imp 1827 93
+ind 38
+subst 1420 584 1 1158 230
+subst 439 747 1 1830 1106
+intro 1831
+mp 1828 1829 1832
+= 1200 9
+inj 25 8
+law 1835
++ 101 6
+= 1837 1
+subst 1838 889 9 911 230
+= 1 1837
+addS 17 1
+law 1841
+refl 1822
+law 1843
+subst 1840 1822 1200 1842 1844
+subst 1203 1822 9 1839 1845
+mp 1834 1836 1846
+mp 36 230 1847
+intro 1848
+intro 1849
+gen 1850
+mp 1826 1833 1851
+gen 1852
+gen 1853
+mp 41 1821 1854
+intro 1855
++ 101 18
+= 1857 1
++ 1446 5
+= 1859 1
++ 1370 1
++ 17 101
++ 1862 1
++ 17 102
+= 1863 1864
+spec 1356 17 1357
+spec 1865 1 1866
+= 1859 13
+spec 1217 5 1218
+refl 19
+law 1870
+subst 1868 18 1370 1869 1871
+subst 1860 1861 31 1867 1872
+= 1 1859
++ 1446 1
++ 101 25
+= 1875 1876
+= 1330 826
+all 1878
+spec 23 17 230
+spec 1879 5 1880
+spec 1877 1 1881
+subst 1874 19 20 1882 1871
+subst 1858 19 31 1873 1883
+gen 1884
+gen 1885
+gen 1886
+mp 35 1856 1887
+intro 1888
++ 17 13
++ 1192 17
+= 1 1891
+spec 1879 1 1880
+spec 1355 5 1893
+refl 26
+law 1895
+subst 1892 26 1890 1894 1896
+= 1857 102
+refl 20
+law 1899
+subst 1898 8 13 1116 1900
+subst 1858 1890 26 1897 1901
+subst 1860 20 26 1902 1882
+gen 1903
+gen 1904
+gen 1905
+mp 30 1889 1906
+intro 1907
++ 18 141
++ 17 889
+= 1909 1910
+imp 21 1911
+all 1912
++ 8 0
++ 5 584
+= 1914 1915
+ind 21
++ 18 0
+= 1918 1
+= 18 25
+= 1 747
+refl 584
+law 1922
+subst 1921 584 1 1158 1923
+refl 8
+law 1925
+subst 1920 1 584 1924 1926
+add0 8
+law 1928
+subst 1919 8 1915 1927 1929
+mp 1916 1917 1930
++ 1446 6
+= 1932 1
+s 19
+s 1859
+= 1935 1
+s 20
+s 1857
+= 1938 1
++ 17 9
++ 101 906
+= 1941 102
+refl 1940
+law 1943
+subst 1942 9 889 914 1944
+= 1 1941
+addS 17 8
+law 1947
+subst 1946 1940 1937 1948 1944
+subst 1939 1940 1910 1945 1949
+= 1935 141
+refl 1934
+law 1952
+subst 1951 19 20 230 1953
+subst 1936 1937 1910 1950 1954
+addS 18 1
+law 1956
+subst 1933 1934 1910 1955 1957
+intro 1958
+gen 1959
+mp 1913 1931 1960
+gen 1961
+gen 1962
+mp 24 1908 1963
+intro 1964
++ 141 5
+= 889 1966
+imp 14 1967
+all 1968
+= 584 2
+ind 14
++ 0 5
+= 1 1972
+refl 2
+law 1974
+subst 1973 2 1 1440 1975
+subst 1418 1 2 1976 1158
+mp 1970 1971 1977
+s 13
++ 6 17
+= 1 1980
+spec 11 1 230
+spec 10 5 1982
+refl 1966
+law 1984
+subst 1981 1966 1979 1983 1985
+= 906 141
+refl 9
+law 1988
+subst 1987 8 13 230 1989
+subst 907 1979 1966 1986 1990
+subst 1100 9 1966 1991 911
+intro 1992
+gen 1993
+mp 1969 1978 1994
+gen 1995
+mp 16 1965 1996
+intro 1997
++ 6 141
+s 889
+= 1999 2000
+imp 10 2001
+all 2002
++ 141 0
+= 2004 1155
+ind 10
++ 6 0
+= 2007 1
+subst 1020 1 584 1924 1042
+add0 141
+law 2010
+subst 2008 141 1155 2009 2011
+mp 2005 2006 2012
++ 116 6
+= 2014 1
+s 7
+s 1101
+= 2017 1
+s 9
+s 906
+= 2020 141
+refl 2019
+law 2022
+subst 2021 9 889 914 2023
+= 2017 141
+refl 2016
+law 2026
+subst 2025 7 9 230 2027
+subst 2018 2019 2000 2024 2028
+addS 6 1
+law 2030
+subst 2015 2016 2000 2029 2031
+intro 2032
+gen 2033
+mp 2003 2013 2034
+gen 2035
+mp 12 1998 2036
+intro 2037
++ 0 141
+= 2039 141
+imp 3 2040
+all 2041
++ 0 0
+= 2043 0
+ind 3
+add0 0
+law 2046
+mp 2044 2045 2047
++ 0 6
+= 2049 1
+s 2
+s 1972
+= 2052 141
+refl 2051
+law 2054
+subst 2053 2 1 230 2055
+addS 0 1
+law 2057
+subst 2050 2051 141 2056 2058
+intro 2059
+gen 2060
+mp 2042 2048 2061
+mp 4 2038 2062"
+open Peanis.ReplayBlock
+theorem goalOk : allowed Peanis.Theory.pa target := by decide +kernel
+noncomputable def part0 := take Peanis.Theory.pa (start certificate) 24
+theorem result0 : part0.passed := by decide +kernel
+noncomputable def part1 := take Peanis.Theory.pa part0.rest 6
+theorem result1 : part1.passed := by decide +kernel
+theorem bodyOk : done Peanis.Theory.pa target part1.rest := by decide +kernel
+theorem verified : Peanis.accept Peanis.Theory.pa target certificate := 
+  finish Peanis.Theory.pa target certificate goalOk
+    (link Peanis.Theory.pa target (start certificate) 24 result0
+    (link Peanis.Theory.pa target part0.rest 6 result1 bodyOk))
+theorem exportedNegative :
+    (∀ n0 : Nat, (∀ n1 : Nat, (∀ n2 : Nat, (((n0 * n1) = n2) → (((n0 = (Nat.succ 0)) → False) → (((n1 = (Nat.succ 0)) → False) → (((((∀ n3 : Nat, ((((Nat.succ (Nat.succ 0)) + n3) = n2) → False)) → False) → ((∀ n3 : Nat, (((∀ n4 : Nat, (((n3 * n4) = n2) → False)) → False) → (((n3 = (Nat.succ 0)) → False) → (n3 = n2)))) → False)) → False) → False))))))) :=
+  Peanis.export_negative verified Peanis.emptyEnv
+
+theorem exported (em : ∀ P : Prop, P ∨ ¬P) :
+    (∀ n0 : Nat, (∀ n1 : Nat, (∀ n2 : Nat, (((n0 * n1) = n2) → (((n0 = (Nat.succ 0)) → False) → (((n1 = (Nat.succ 0)) → False) → (((∃ n3 : Nat, (((Nat.succ (Nat.succ 0)) + n3) = n2)) ∧ (∀ n3 : Nat, ((∃ n4 : Nat, ((n3 * n4) = n2)) → (((n3 = (Nat.succ 0)) → False) → (n3 = n2))))) → False))))))) :=
+  Peanis.export_correct verified Peanis.emptyEnv em
+
+#print axioms exportedNegative
+#print axioms exported
+open Lean in
+run_cmd do
+  for n in [``exportedNegative, ``exported] do
+    let deps ← collectAxioms n
+    unless deps.isEmpty do throwError "unexpected axioms {deps}"
+end Replay
+
+-- Peanlib's external checks, appended verbatim after the released emitter.
+-- These conclusions use only the accepted PA certificate and the definitions
+-- and theorems in its standalone Lean source.
+namespace Replay
+open Peanis
+
+theorem paProof :
+    target.scoped 0 0 ∧ target.firstOrder ∧ Derives .pa [] target :=
+  (accept_iff (m := .pa) (p := target)).mp ⟨certificate, verified⟩
+
+theorem paSound (ρ : Env) : Holds ρ target :=
+  accept_sound verified ρ
+
+theorem paConsistent : ¬ Derives .pa [] .bot :=
+  consistent .pa
+
+#print axioms verified
+#print axioms paProof
+#print axioms paSound
+#print axioms paConsistent
+
+open Lean in
+run_cmd do
+  for n in [``verified, ``paProof, ``paSound, ``paConsistent] do
+    let deps ← collectAxioms n
+    unless deps.isEmpty do throwError "unexpected axioms {deps}"
+
+end Replay

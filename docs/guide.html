@@ -26,7 +26,7 @@
 <div class="reading">
   <div class="toc" role="navigation" aria-label="Guide sections">
     <a href="#replay">Replay a proof</a><a href="#setup">Build Peanis</a><a href="#linking">Compose lemmas</a>
-    <a href="#linear">Linear arithmetic</a><a href="#evidence">Understand the evidence</a><a href="#arithmetic">Ordinary theorems</a><a href="#module">Import Peanlib</a><a href="#mathlib">Check Mathlib types</a><a href="#counterparts">PA translations</a><a href="#contribute">Add a proof</a>
+    <a href="#linear">Linear arithmetic</a><a href="#evidence">Understand the evidence</a><a href="#arithmetic">Ordinary theorems</a><a href="#module">Import Peanlib</a><a href="#eleven">Prime divisors</a><a href="#mathlib">Check Mathlib types</a><a href="#counterparts">PA translations</a><a href="#contribute">Add a proof</a>
   </div>
   <article class="article">
     <section id="replay" class="paper"><h2>Replay a proof</h2>
@@ -102,6 +102,13 @@ example : Peanlib.PAResult nat_even_add.target :=
       <p>To explore a complete example, start with <a href="library.html#nat_fib_gcd">the Fibonacci GCD identity</a> and follow its dependencies. The proof works with a pair of consecutive entries. The binomial coefficient library starts from a <a href="library.html#choose_total">factorial characterization</a> and proves <a href="library.html#choose_pascal">Pascal’s rule</a> and the <a href="library.html#nat_choose_le_middle">maximum in each row</a>. All three results have standalone Lean replays.</p>
       <p>For an automatically solved linear problem, use <code>node peanlib.mjs module LinearKit --linear examples/linear.task.json</code>. Put <code>LinearKit</code> on <code>LEAN_PATH</code> and run <code>lean examples/Arithmetic.lean</code>. This file applies <code>Peanlib.Checked.submission.arithmetic</code> directly.</p>
       <p>Using a result in another Lean proof does not establish that the new proof is in PA. Submit the new goal and its own Peanis derivation to obtain that guarantee.</p>
+    </section>
+    <section class="paper" id="eleven"><h2>Use a prime divisor</h2>
+      <p>Suppose 11 divides a product and does not divide the first factor. A short draft applies <a href="library.html#nat_prime_dvd_mul">Euclid’s lemma</a> to <a href="library.html#nat_prime_eleven">the proof that 11 is prime</a>. The linker supplies the PA derivations, including the <a href="library.html#nat_prime_def_le_sqrt">square-root test</a>.</p>
+      <div class="sample"><pre><code>node peanlib.mjs module PrimeKit --draft examples/eleven.task.json examples/eleven.draft.json
+lean PrimeKit/Replay.lean</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>Set <code>LEAN_PATH</code> to the generated directory and run <code>lean examples/Eleven.lean</code>. Lean checks both the PA guarantee and the statement <code>11 ∣ a * b → ¬ 11 ∣ a → 11 ∣ b</code> with zero axiom dependencies. The conversion to ordinary divisibility just reverses the factorization equations.</p>
+      <p>For an example with unbounded existence, inspect the <a href="library.html#nat_exists_infinite_primes">proof that primes are unbounded</a>. It takes a prime divisor of n! + 1. The unconditional negative export proves the PA interpretation. Check the premise before using the ordinary export.</p>
     </section>
     <section class="paper" id="mathlib"><h2>Check an original Mathlib type</h2>
       <p>The <a href="index.html#method">global inventory</a> reads elaborated theorem signatures from one pinned Mathlib revision. Recognized signatures become proposed PA tasks. Nonprimitive operations use arithmetic graphs with fresh variables local to each atom.</p>
