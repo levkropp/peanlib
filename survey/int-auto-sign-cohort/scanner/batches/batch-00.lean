@@ -1,0 +1,22 @@
+import Mathlib.Algebra.AddConstMap.Basic
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Algebra.Algebra.Equiv
+import Mathlib.Algebra.Algebra.Field
+import Mathlib.Algebra.Algebra.Hom
+import Mathlib.Algebra.Algebra.Hom.Rat
+import Mathlib.Algebra.Algebra.NonUnitalSubalgebra
+import Mathlib.Algebra.Algebra.Rat
+import Mathlib.Algebra.Algebra.Subalgebra.Basic
+import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+import Mathlib.Algebra.Algebra.Subalgebra.Unitization
+import Mathlib.Algebra.Category.Grp.Injective
+import Mathlib.Algebra.CharP.Algebra
+import Mathlib.Algebra.CharP.Basic
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Algebra.CharP.Invertible
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.CharP.Quotient
+import Mathlib.Algebra.CharP.Two
+import Mathlib.Algebra.Colimit.DirectLimit
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-00.names" "signed-auto/batches/batch-00.ndjson"

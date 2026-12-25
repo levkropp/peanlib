@@ -1,0 +1,22 @@
+import Mathlib.Algebra.ContinuedFractions.Computation.ApproximationCorollaries
+import Mathlib.Algebra.ContinuedFractions.Computation.Basic
+import Mathlib.Algebra.ContinuedFractions.Computation.CorrectnessTerminating
+import Mathlib.Algebra.ContinuedFractions.Computation.TerminatesIffRat
+import Mathlib.Algebra.ContinuedFractions.Computation.Translations
+import Mathlib.Algebra.DirectSum.Internal
+import Mathlib.Algebra.DirectSum.Ring
+import Mathlib.Algebra.Exact.Sequence
+import Mathlib.Algebra.Field.Defs
+import Mathlib.Algebra.Field.NegOnePow
+import Mathlib.Algebra.Field.Opposite
+import Mathlib.Algebra.Field.Periodic
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Algebra.Field.Subfield.Defs
+import Mathlib.Algebra.FiniteSupport.Basic
+import Mathlib.Algebra.GCDMonoid.Nat
+import Mathlib.Algebra.Group.Action.Basic
+import Mathlib.Algebra.Group.Action.Defs
+import Mathlib.Algebra.Group.AddChar
+import Mathlib.Algebra.Group.Basic
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-01.names" "signed-auto/batches/batch-01.ndjson"

@@ -1,0 +1,22 @@
+import Mathlib.RingTheory.Congruence.Defs
+import Mathlib.RingTheory.Coprime.Basic
+import Mathlib.RingTheory.Coprime.Lemmas
+import Mathlib.RingTheory.DedekindDomain.AdicValuation
+import Mathlib.RingTheory.DedekindDomain.Factorization
+import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
+import Mathlib.RingTheory.DedekindDomain.SInteger
+import Mathlib.RingTheory.DedekindDomain.SelmerGroup
+import Mathlib.RingTheory.Derivation.Basic
+import Mathlib.RingTheory.Derivation.DifferentialRing
+import Mathlib.RingTheory.Derivation.MapCoeffs
+import Mathlib.RingTheory.DiscreteValuationRing.Basic
+import Mathlib.RingTheory.DividedPowers.RatAlgebra
+import Mathlib.RingTheory.Extension.Presentation.Core
+import Mathlib.RingTheory.FilteredAlgebra.Basic
+import Mathlib.RingTheory.Finiteness.Defs
+import Mathlib.RingTheory.Finiteness.Finsupp
+import Mathlib.RingTheory.FractionalIdeal.Norm
+import Mathlib.RingTheory.FreeCommRing
+import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-20.names" "signed-auto/batches/batch-20.ndjson"

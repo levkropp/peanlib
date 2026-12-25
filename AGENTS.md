@@ -31,6 +31,24 @@ Use `node peanlib.mjs module NEW_DIRECTORY NAME ...`, optionally with `--draft T
 
 Use `tools/calculus.mjs` to register ordinary proof steps and import the generator in `tools/proofs.mjs`. Register dependencies before their consumers. Every exported lemma, including helpers, needs its own task, submission, replay and evidence. Initialize a new task with `node tools/tasks.mjs init ID` before proof search. Existing pins are read-only. Try `node tools/trial.mjs ID`, then `node tools/tasks.mjs build ID`, `node tools/verify.mjs --refresh ID`, `node tools/library.mjs build` (automatically regenerates the combined source coverage, README and browser data after the library audit). Run `node tools/progress.mjs --write` after a standalone comparison-ledger change. Run `node tools/test.mjs` before handing off. The generator, catalog and browser do not establish acceptance.
 
+## Private replay artifact handoff for new batch workers
+
+A freshly verified arithmetic receipt can opt into retaining the two already
+audited stock Lean objects in memory. Call
+`worker.verify(task, draft, {retainArtifacts: true})`, then
+`saveResult(result, privateReceiptDirectory)` as usual and
+`installReplayArtifacts(result, privateReceiptDirectory)` (from
+`tools/prover.mjs`). A false return means no fresh handoff is available;
+run the normal independent Replay/Arithmetic compilation instead. A source,
+receipt or Lean-identity mismatch throws; do not silently reuse any object.
+The helper only accepts the original in-process result once and writes only
+into a real private `.work` receipt directory. A resumed worker must compile
+normally. Do not publish compiled objects or change the separate exact host
+module compilation and fresh-import audit. The public CLI/MCP default is
+unchanged. Reproduce the handoff regression with
+`node tests/replay-retention.mjs`; add `--mathlib` for a pinned Mathlib exact
+type and fresh import benchmark.
+
 ## Exact Mathlib aliases
 
 Use `node peanlib.mjs module NEW_DIRECTORY --mathlib NAME ...` when you need Mathlib-compatible constants. Set `MATHLIB_ROOT` and, for a dependency, `MATHLIB_WORKSPACE`. Use `--lean-path` only in an existing pinned environment. MCP accepts `mathlib` set to `lake` or `lean-path`. Use the returned `exact.name` from `peanlib_mathlib` in `import AsMathlib`. The separate module `Peanlib` continues to work alone.

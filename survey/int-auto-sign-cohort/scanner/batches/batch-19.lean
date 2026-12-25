@@ -1,0 +1,22 @@
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.NumberTheory.Zsqrtd.QuadraticReciprocity
+import Mathlib.Order.Circular.ZMod
+import Mathlib.Order.Filter.AtTopBot.Archimedean
+import Mathlib.Order.Filter.AtTopBot.Basic
+import Mathlib.Order.Filter.AtTopBot.Field
+import Mathlib.Order.Filter.Germ.Basic
+import Mathlib.Order.Interval.Finset.Floor
+import Mathlib.Order.Interval.Set.Nat
+import Mathlib.Order.Interval.Set.OrdConnectedLinear
+import Mathlib.Order.KrullDimension
+import Mathlib.Order.Monotone.Basic
+import Mathlib.Order.SuccPred.LinearLocallyFinite
+import Mathlib.RepresentationTheory.Intertwining
+import Mathlib.RingTheory.Algebraic.Basic
+import Mathlib.RingTheory.Algebraic.Denominator
+import Mathlib.RingTheory.Algebraic.Integral
+import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
+import Mathlib.RingTheory.Binomial
+import Mathlib.RingTheory.Coalgebra.MonoidAlgebra
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-19.names" "signed-auto/batches/batch-19.ndjson"

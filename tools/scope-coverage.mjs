@@ -5,6 +5,51 @@ import {dirname} from 'node:path'
 import {json,read,sha,pin} from './environment.mjs'
 import {reportReplay} from './records.mjs'
 const normalized=p=>p.replaceAll('\\','/')
+// Direct exact imports save a theorem at the original axiom-free type.
+// A normalized exact import saves an axiom-free definitionally equal theorem,
+// then freshly checks a typed assignment at the original type. Its original
+// type's axiom-bearing spelling must never be reported as dependency-free.
+const namesIn=xs=>Array.isArray(xs)&&xs.every(x=>typeof x==='string'&&x.trim()===x&&x.length>0)&&new Set(xs).size===xs.length
+export function auditExactMode(entry,comparison,fresh){
+ const c=entry.paCertificate,e=c.exact_import,n=entry.source
+ assert.equal(e.kernel,true,n+' missing exact kernel audit')
+ assert.equal(e.fresh_import,true,n+' missing fresh exact import audit')
+ assert.deepEqual(e.axioms,[],n+' saved theorem axioms')
+ assert.deepEqual(e.additional_premises,[],n+' additional premises')
+ assert.equal(sha(comparison),e.comparison_sha256,n+' comparison hash mismatch')
+ assert.equal(sha(fresh),e.fresh_import_sha256,n+' fresh import hash mismatch')
+ // The fresh normalized typed-let artifact cannot be silently relabeled as
+ // a legacy raw source declaration merely by removing its metadata fields.
+ const typedLet=/\bExpr\.letE\b/.test(fresh)
+ const normalized=entry.normalized===true||e.normalized===true||entry.normalizedType!==undefined||e.normalized_type!==undefined||
+   e.fresh_check_kind==='kernel_defeq_typed_let'||typedLet||
+   (entry.mathlibTypeAxioms?.length??0)>0||(e.source_type_axioms?.length??0)>0
+ if(!normalized){
+  assert.ok(entry.normalized===undefined||entry.normalized===false,n+' invalid direct normalization flag')
+  assert.ok(e.normalized===undefined||e.normalized===false,n+' invalid direct normalized flag')
+  assert.ok(e.fresh_check_kind===undefined||e.fresh_check_kind==='raw_source_declaration',n+' unknown direct fresh check kind')
+  for(const xs of [entry.mathlibTypeAxioms,e.source_type_axioms])if(xs!==undefined)assert.deepEqual(xs,[],n+' unexpected direct source dependencies')
+  return
+ }
+ assert.equal(entry.normalized,true,n+' missing normalized entry flag')
+ assert.equal(e.normalized,true,n+' missing normalized exact flag')
+ assert.equal(e.fresh_check_kind,'kernel_defeq_typed_let',n+' normalized fresh check kind')
+ assert.ok(namesIn(entry.mathlibTypeAxioms)&&entry.mathlibTypeAxioms.length>0,n+' missing source type axiom dependencies')
+ assert.ok(namesIn(e.source_type_axioms)&&e.source_type_axioms.length>0,n+' missing exact source type axiom dependencies')
+ assert.deepEqual([...entry.mathlibTypeAxioms].sort(),[...e.source_type_axioms].sort(),n+' normalized source dependencies disagree')
+ assert.ok(typeof entry.normalizedType==='string'&&entry.normalizedType.trim().length>0,n+' missing normalized type')
+ assert.equal(e.normalized_type,entry.normalizedType,n+' normalized type disagrees')
+ assert.equal(entry.bridgeKernelChecked,true,n+' normalized bridge kernel audit missing')
+ assert.deepEqual(entry.bridgeAxioms,[],n+' normalized bridge axioms')
+ assert.deepEqual(c.exact_comparison_test_axioms,[],n+' normalized comparison axioms')
+ assert.equal(entry.bridge,e.theorem,n+' normalized bridge theorem disagrees')
+ assert.equal(entry.bridgeFile,e.comparison_path,n+' normalized bridge path disagrees')
+ assert.equal(entry.bridgeSHA256,e.comparison_sha256,n+' normalized bridge hash disagrees')
+ const theorem=e.theorem.split('.').at(-1)
+ assert.ok(comparison.includes('theorem '+theorem+' : '+e.normalized_type+' :='),n+' normalized theorem type not in comparison artifact')
+ assert.ok(typedLet&&fresh.includes('Kernel.isDefEq')&&fresh.includes('Kernel.check')&&fresh.includes('collectAxioms')&&fresh.includes('raw.type'),n+' normalized fresh artifact missing kernel typed assignment or dependency audit')
+ assert.ok(fresh.includes('`'+entry.source)&&fresh.includes('`'+e.theorem),n+' normalized fresh artifact does not reference exact source and saved theorem')
+}
 export function supplementalCoverage(catalog,compared,translated,ledger=json('sources/scope-evidence.json')){
   assert.equal(ledger.mathlibRevision,catalog.manifest.revision)
   assert.equal(ledger.leanVersion,'4.33.1')
@@ -26,8 +71,11 @@ export function supplementalCoverage(catalog,compared,translated,ledger=json('so
     const e=c.exact_import
     const row={name,...sourceNames.get(name),task:receipt.sha256.task,taskPath,proofPath,replayPath,evidencePath:c.evidence_path,exact:e??null}
     if(e){
-      assert.ok(e.kernel&&e.fresh_import,name+' missing exact import audit');assert.deepEqual(e.axioms,[]);assert.deepEqual(e.additional_premises,[])
-      assert.equal(sha(read(e.comparison_path)),e.comparison_sha256);assert.equal(sha(read(e.fresh_import_path)),e.fresh_import_sha256)
+      auditExactMode(entry,read(e.comparison_path),read(e.fresh_import_path))
+      if(e.normalized)for(const dependency of entry.bridgeDependencies??[]){
+        assert.deepEqual(dependency.axioms,[],name+' normalized bridge support axioms')
+        assert.equal(sha(read(dependency.path)),dependency.sha256,name+' normalized bridge support hash mismatch')
+      }
       if(!compared.has(name))exact.push(row)
     }else if(!compared.has(name)&&!translated.has(name))pending.push(row)
   }

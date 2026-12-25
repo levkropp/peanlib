@@ -1,0 +1,300 @@
+[
+  {
+    "source": "Fin.castSucc_pred_eq_pred_castSucc",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {n : Nat} {a : Fin (n+1)} (_ha : a ≠ ⟨0,Nat.succ_pos n⟩), (⟨a.val-1, Nat.lt_of_le_of_lt (Nat.sub_le a.val 1) a.isLt⟩ : Fin (n+1)) = ⟨a.val-1, Nat.lt_of_le_of_lt (Nat.sub_le a.val 1) a.isLt⟩",
+    "encodingRoute": "finite-natural-subtraction-graph",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"le\",[\"num\",\"1\"],[\"v\",1]],[\"=\",[\"+\",[\"num\",\"1\"],[\"v\",0]],[\"v\",1]]],[\"imp\",[\"le\",[\"v\",1],[\"num\",\"1\"]],[\"=\",[\"v\",0],[\"num\",\"0\"]]]],[\"imp\",[\"lt\",[\"v\",1],[\"+\",[\"v\",2],[\"num\",\"1\"]]],[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"num\",\"0\"]]],[\"=\",[\"v\",0],[\"v\",0]]]]]]]]",
+    "bridge": "Peanlib.FinSubgraph.exact_0",
+    "bridgeFile": "survey/fin-subgraph-normalized/evidence/normalized_09b8a0dfe8677d5d/FinExact.lean",
+    "bridgeSHA256": "0239f875cef81014d50bed6d194ecf502e144b70bb1ba72a43a627ceb7200daa",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-subgraph-normalized/evidence/normalized_09b8a0dfe8677d5d/SubgraphSupport.lean",
+        "sha256": "b790633a74dfd6e60307713ed8a19bdf82a6c9857a8bdb8dc539c11b7308def5",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-subgraph-normalized/evidence/normalized_09b8a0dfe8677d5d/evidence.json",
+      "task_sha256": "09b8a0dfe8677d5ddd0fa9f265d59c7952ee4a1e6ff6896be3472e8f855f2781",
+      "proof_sha256": "148fc2ecfb293e36eee918819af35dab8d23fabe29623953cd4872a6e2f75e2f",
+      "replay_sha256": "d6f4125a550d50804d028a9c3748f72f4657aee70a0fcb29247fd129b1c0fcb4",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinSubgraph.exact_0",
+        "comparison_path": "survey/fin-subgraph-normalized/evidence/normalized_09b8a0dfe8677d5d/FinExact.lean",
+        "comparison_sha256": "0239f875cef81014d50bed6d194ecf502e144b70bb1ba72a43a627ceb7200daa",
+        "fresh_import_path": "survey/fin-subgraph-normalized/evidence/normalized_09b8a0dfe8677d5d/CheckFinExact.lean",
+        "fresh_import_sha256": "7a806c06abb198043542912541997a8807c97570f48feeb08f2c878c4cc19ad5",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {n : Nat} {a : Fin (n+1)} (_ha : a ≠ ⟨0,Nat.succ_pos n⟩), (⟨a.val-1, Nat.lt_of_le_of_lt (Nat.sub_le a.val 1) a.isLt⟩ : Fin (n+1)) = ⟨a.val-1, Nat.lt_of_le_of_lt (Nat.sub_le a.val 1) a.isLt⟩",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.lt_pred_iff",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {n : Nat} {j : Fin n} {i : Fin (n+1)} (_hi : i ≠ ⟨0,Nat.succ_pos n⟩), j.val < i.val-1 ↔ j.val+1 < i.val",
+    "encodingRoute": "finite-natural-subtraction-graph",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"le\",[\"num\",\"1\"],[\"v\",1]],[\"=\",[\"+\",[\"num\",\"1\"],[\"v\",0]],[\"v\",1]]],[\"imp\",[\"le\",[\"v\",1],[\"num\",\"1\"]],[\"=\",[\"v\",0],[\"num\",\"0\"]]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",3]],[\"imp\",[\"lt\",[\"v\",1],[\"+\",[\"v\",3],[\"num\",\"1\"]]],[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"num\",\"0\"]]],[\"iff\",[\"lt\",[\"v\",2],[\"v\",0]],[\"lt\",[\"+\",[\"v\",2],[\"num\",\"1\"]],[\"v\",1]]]]]]]]]]]",
+    "bridge": "Peanlib.FinSubgraph.exact_0",
+    "bridgeFile": "survey/fin-subgraph-normalized/evidence/normalized_82cac44da36319aa/FinExact.lean",
+    "bridgeSHA256": "0304cff9b319a09248c522a1db74b5eed35e6a6f1bc508f30ac76e3c9252cc13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-subgraph-normalized/evidence/normalized_82cac44da36319aa/SubgraphSupport.lean",
+        "sha256": "b790633a74dfd6e60307713ed8a19bdf82a6c9857a8bdb8dc539c11b7308def5",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-subgraph-normalized/evidence/normalized_82cac44da36319aa/evidence.json",
+      "task_sha256": "82cac44da36319aa962b1b14da1499e27a8f42ca9fd5bec5111188646292e664",
+      "proof_sha256": "a932bffc822087a4d6fcb7b77f5738267f6090e3599c0f451c3482aab3569bd4",
+      "replay_sha256": "45bb5cf3eabae004aa52317fcc20c75c9effbfec7ed1b231382c125dc499cf6a",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinSubgraph.exact_0",
+        "comparison_path": "survey/fin-subgraph-normalized/evidence/normalized_82cac44da36319aa/FinExact.lean",
+        "comparison_sha256": "0304cff9b319a09248c522a1db74b5eed35e6a6f1bc508f30ac76e3c9252cc13",
+        "fresh_import_path": "survey/fin-subgraph-normalized/evidence/normalized_82cac44da36319aa/CheckFinExact.lean",
+        "fresh_import_sha256": "4540932aa51ab5b4f72bd041db98c44c1a4cd4f8aef2b10e9253666a40cfc802",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {n : Nat} {j : Fin n} {i : Fin (n+1)} (_hi : i ≠ ⟨0,Nat.succ_pos n⟩), j.val < i.val-1 ↔ j.val+1 < i.val",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.pred_le_iff",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {n : Nat} {j : Fin n} {i : Fin (n+1)} (_hi : i ≠ ⟨0,Nat.succ_pos n⟩), i.val-1 ≤ j.val ↔ i.val ≤ j.val+1",
+    "encodingRoute": "finite-natural-subtraction-graph",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"le\",[\"num\",\"1\"],[\"v\",1]],[\"=\",[\"+\",[\"num\",\"1\"],[\"v\",0]],[\"v\",1]]],[\"imp\",[\"le\",[\"v\",1],[\"num\",\"1\"]],[\"=\",[\"v\",0],[\"num\",\"0\"]]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",3]],[\"imp\",[\"lt\",[\"v\",1],[\"+\",[\"v\",3],[\"num\",\"1\"]]],[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"num\",\"0\"]]],[\"iff\",[\"le\",[\"v\",0],[\"v\",2]],[\"le\",[\"v\",1],[\"+\",[\"v\",2],[\"num\",\"1\"]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinSubgraph.exact_0",
+    "bridgeFile": "survey/fin-subgraph-normalized/evidence/normalized_267470fb7962a034/FinExact.lean",
+    "bridgeSHA256": "e064a636a124aae1e28cab9551cfd609d5d6fb9ad1bfe068208a2ce3b512b88f",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-subgraph-normalized/evidence/normalized_267470fb7962a034/SubgraphSupport.lean",
+        "sha256": "b790633a74dfd6e60307713ed8a19bdf82a6c9857a8bdb8dc539c11b7308def5",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-subgraph-normalized/evidence/normalized_267470fb7962a034/evidence.json",
+      "task_sha256": "267470fb7962a034f6955c62dfff4fb8d5b2277a7458cda03b5fe62863b53059",
+      "proof_sha256": "0e61d05722e6effced17827f0d6363ee7e344b30a4b6c34f43e6621c461d485a",
+      "replay_sha256": "315969b62b62551f62dae6c92c25265fbf5fe581b9b0624a00b5be45f4021369",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinSubgraph.exact_0",
+        "comparison_path": "survey/fin-subgraph-normalized/evidence/normalized_267470fb7962a034/FinExact.lean",
+        "comparison_sha256": "e064a636a124aae1e28cab9551cfd609d5d6fb9ad1bfe068208a2ce3b512b88f",
+        "fresh_import_path": "survey/fin-subgraph-normalized/evidence/normalized_267470fb7962a034/CheckFinExact.lean",
+        "fresh_import_sha256": "175ea1f0adc8d596e80cebb324e323444dc940ed11eeb5dc250d67525c87acf8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {n : Nat} {j : Fin n} {i : Fin (n+1)} (_hi : i ≠ ⟨0,Nat.succ_pos n⟩), i.val-1 ≤ j.val ↔ i.val ≤ j.val+1",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.rev_last_eq_bot",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ n : Nat, (Fin.last n).rev = ⟨0,Nat.succ_pos n⟩",
+    "encodingRoute": "finite-natural-subtraction-graph",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"le\",[\"+\",[\"v\",1],[\"num\",\"1\"]],[\"+\",[\"v\",1],[\"num\",\"1\"]]],[\"=\",[\"+\",[\"+\",[\"v\",1],[\"num\",\"1\"]],[\"v\",0]],[\"+\",[\"v\",1],[\"num\",\"1\"]]]],[\"imp\",[\"le\",[\"+\",[\"v\",1],[\"num\",\"1\"]],[\"+\",[\"v\",1],[\"num\",\"1\"]]],[\"=\",[\"v\",0],[\"num\",\"0\"]]]],[\"=\",[\"v\",0],[\"num\",\"0\"]]]]]",
+    "bridge": "Peanlib.FinSubgraph.exact_0",
+    "bridgeFile": "survey/fin-subgraph-normalized/evidence/normalized_beeead4365f30919/FinExact.lean",
+    "bridgeSHA256": "d9ccd0219a8d61ef1f72a5b700afb05294064c589c14e70075539c9e02d5be26",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-subgraph-normalized/evidence/normalized_beeead4365f30919/SubgraphSupport.lean",
+        "sha256": "b790633a74dfd6e60307713ed8a19bdf82a6c9857a8bdb8dc539c11b7308def5",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-subgraph-normalized/evidence/normalized_beeead4365f30919/evidence.json",
+      "task_sha256": "beeead4365f3091973da09dd96eaef0f030bfa26389160d02a5d5cee22500638",
+      "proof_sha256": "05a348fa10458a397d7892fa49a70175692399c32af5708573c10c2af7344255",
+      "replay_sha256": "4866e682bf1cef8fc309d78072adcb6faf91bd633e5b3f918456d2365068413c",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinSubgraph.exact_0",
+        "comparison_path": "survey/fin-subgraph-normalized/evidence/normalized_beeead4365f30919/FinExact.lean",
+        "comparison_sha256": "d9ccd0219a8d61ef1f72a5b700afb05294064c589c14e70075539c9e02d5be26",
+        "fresh_import_path": "survey/fin-subgraph-normalized/evidence/normalized_beeead4365f30919/CheckFinExact.lean",
+        "fresh_import_sha256": "d89bc7577f42e5813b2f8578ad81c3e622c6a64888697d441ca07290caaccbb8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ n : Nat, (Fin.last n).rev = ⟨0,Nat.succ_pos n⟩",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.top_eq_last",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ n : Nat, Fin.last n = Fin.last n",
+    "encodingRoute": "finite-natural-subtraction-graph",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"le\",[\"+\",[\"num\",\"0\"],[\"num\",\"1\"]],[\"+\",[\"v\",1],[\"num\",\"1\"]]],[\"=\",[\"+\",[\"+\",[\"num\",\"0\"],[\"num\",\"1\"]],[\"v\",0]],[\"+\",[\"v\",1],[\"num\",\"1\"]]]],[\"imp\",[\"le\",[\"+\",[\"v\",1],[\"num\",\"1\"]],[\"+\",[\"num\",\"0\"],[\"num\",\"1\"]]],[\"=\",[\"v\",0],[\"num\",\"0\"]]]],[\"=\",[\"v\",0],[\"v\",1]]]]]",
+    "bridge": "Peanlib.FinSubgraph.exact_0",
+    "bridgeFile": "survey/fin-subgraph-normalized/evidence/normalized_5c09ef80d8b93c60/FinExact.lean",
+    "bridgeSHA256": "9177215aaa6727165ed86567c5fc0fdfa22c837d7b5174ebb1d78cd21b23dcd2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-subgraph-normalized/evidence/normalized_5c09ef80d8b93c60/SubgraphSupport.lean",
+        "sha256": "b790633a74dfd6e60307713ed8a19bdf82a6c9857a8bdb8dc539c11b7308def5",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-subgraph-normalized/evidence/normalized_5c09ef80d8b93c60/evidence.json",
+      "task_sha256": "5c09ef80d8b93c6076280f5efa4895e599cff15bd5626538cf12092f1cde4e8c",
+      "proof_sha256": "ca434bdd5cc703fb0e6dd0ad2bd2548f429c33f922b7d665f983935e66bb7ad3",
+      "replay_sha256": "ba424e71423155faad24c6ea4b7b7ead87d53fb5b11ec5f577aec622e0e25d7a",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinSubgraph.exact_0",
+        "comparison_path": "survey/fin-subgraph-normalized/evidence/normalized_5c09ef80d8b93c60/FinExact.lean",
+        "comparison_sha256": "9177215aaa6727165ed86567c5fc0fdfa22c837d7b5174ebb1d78cd21b23dcd2",
+        "fresh_import_path": "survey/fin-subgraph-normalized/evidence/normalized_5c09ef80d8b93c60/CheckFinExact.lean",
+        "fresh_import_sha256": "9550c0a72b5514d7d6ddf677c75fe01cc562a6ee555ea6686436644ed99e5e3e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ n : Nat, Fin.last n = Fin.last n",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  }
+]

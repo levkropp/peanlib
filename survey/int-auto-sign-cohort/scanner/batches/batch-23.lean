@@ -1,0 +1,21 @@
+import Mathlib.RingTheory.RootsOfUnity.Basic
+import Mathlib.RingTheory.RootsOfUnity.Lemmas
+import Mathlib.RingTheory.RootsOfUnity.Minpoly
+import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
+import Mathlib.RingTheory.TwoSidedIdeal.Basic
+import Mathlib.RingTheory.UniqueFactorizationDomain.Moebius
+import Mathlib.RingTheory.Valuation.AlgebraInstances
+import Mathlib.RingTheory.Valuation.Archimedean
+import Mathlib.RingTheory.Valuation.Discrete.Basic
+import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
+import Mathlib.RingTheory.Valuation.Discrete.RankOne
+import Mathlib.RingTheory.Valuation.DiscreteValuativeRel
+import Mathlib.RingTheory.WittVector.Basic
+import Mathlib.RingTheory.WittVector.FrobeniusFractionField
+import Mathlib.RingTheory.WittVector.InitTail
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.RingTheory.WittVector.Truncated
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-23.names" "signed-auto/batches/batch-23.ndjson"

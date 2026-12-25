@@ -1,0 +1,22 @@
+import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import Mathlib.GroupTheory.Archimedean
+import Mathlib.GroupTheory.ArchimedeanDensely
+import Mathlib.GroupTheory.CommutingProbability
+import Mathlib.GroupTheory.Congruence.Defs
+import Mathlib.GroupTheory.Divisible
+import Mathlib.GroupTheory.DivisibleHull
+import Mathlib.GroupTheory.Exponent
+import Mathlib.GroupTheory.FiniteAbelian.Basic
+import Mathlib.GroupTheory.FinitelyPresentedGroup
+import Mathlib.GroupTheory.Finiteness
+import Mathlib.GroupTheory.GroupAction.FixedPoints
+import Mathlib.GroupTheory.GroupAction.Ring
+import Mathlib.GroupTheory.GroupAction.SubMulAction
+import Mathlib.GroupTheory.HNNExtension
+import Mathlib.GroupTheory.IndexNSmul
+import Mathlib.GroupTheory.MonoidLocalization.Basic
+import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.GroupTheory.QuotientGroup.Basic
+import Mathlib.GroupTheory.QuotientGroup.Defs
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-13.names" "signed-auto/batches/batch-13.ndjson"

@@ -1,0 +1,22 @@
+import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+import Mathlib.NumberTheory.Padics.AddChar
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+import Mathlib.NumberTheory.Padics.MahlerBasis
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.NumberTheory.Padics.PadicNorm
+import Mathlib.NumberTheory.Padics.PadicNumbers
+import Mathlib.NumberTheory.Padics.PadicVal.Basic
+import Mathlib.NumberTheory.Padics.ProperSpace
+import Mathlib.NumberTheory.Padics.RingHoms
+import Mathlib.NumberTheory.Padics.ValuativeRel
+import Mathlib.NumberTheory.Padics.WithVal
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.PellMatiyasevic
+import Mathlib.NumberTheory.PythagoreanTriples
+import Mathlib.NumberTheory.RamificationInertia.Valuation
+import Mathlib.NumberTheory.RatFunc.Ostrowski
+import Mathlib.NumberTheory.SumFourSquares
+import Mathlib.NumberTheory.Zsqrtd.Basic
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-18.names" "signed-auto/batches/batch-18.ndjson"

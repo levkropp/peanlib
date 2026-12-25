@@ -99,3 +99,15 @@ Fin logical/order types, 29 PNat gcd/lcm and coprime types, 11 finite sequence
 transformations, and 11 Int magnitude/order types. Reproduction details:
 [Fin logical](fin-logical/README.md), [PNat gcd](pnat-gcd/README.md),
 [finite data](finite-data/README.md), [Int magnitude](int-tranche-two/README.md).
+The third parallel tranche contributed 87 net new exact source slots:
+19 Fin/Nat bounded and subtraction-graph ports (five normalized exact
+imports retain separately reported original source type dependencies),
+27 non-duplicate PNat prime/capped arithmetic/division ports, 14 finite
+filter/antidiagonal ports, 13 automated Int sign-case ports and 14 automated
+binary-natural ports. One independently checked interval-disjointness PA
+certificate for bag intersection awaits a faithful exact import and earns
+no exact credit; an overlapping PNat coercion proof is retained but counted
+only once. The updated private, optional replay artifact handoff preserves
+the checker and independent replay audit and avoids duplicate compilation
+before the exact host check. Audit and timing details appear in each cohort
+README and in AGENTS.md.

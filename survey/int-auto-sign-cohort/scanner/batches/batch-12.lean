@@ -1,0 +1,22 @@
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Data.Rat.Defs
+import Mathlib.Data.Rat.Floor
+import Mathlib.Data.Rat.Init
+import Mathlib.Data.Rat.Lemmas
+import Mathlib.Data.Rat.NatSqrt.Defs
+import Mathlib.Data.Rat.Sqrt
+import Mathlib.Data.Rat.Star
+import Mathlib.Data.Sign.Basic
+import Mathlib.Data.Sign.Defs
+import Mathlib.FieldTheory.Differential.Basic
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.FieldTheory.Galois.IsGaloisGroup
+import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+import Mathlib.FieldTheory.IntermediateField.Basic
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.FieldTheory.PrimeField
+import Mathlib.FieldTheory.RatFunc.AsPolynomial
+import Mathlib.FieldTheory.RatFunc.Degree
+import Mathlib.FieldTheory.RatFunc.Valuation
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-12.names" "signed-auto/batches/batch-12.ndjson"

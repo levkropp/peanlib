@@ -1,0 +1,22 @@
+import Mathlib.Algebra.Ring.Subring.Defs
+import Mathlib.Algebra.SkewMonoidAlgebra.Basic
+import Mathlib.Algebra.SkewPolynomial.Basic
+import Mathlib.Algebra.Squarefree.Basic
+import Mathlib.Algebra.Star.Basic
+import Mathlib.Algebra.Star.Module
+import Mathlib.Algebra.Star.Rat
+import Mathlib.Algebra.Star.SelfAdjoint
+import Mathlib.Algebra.Star.Unitary
+import Mathlib.Algebra.TrivSqZeroExt.Basic
+import Mathlib.Algebra.Tropical.Basic
+import Mathlib.Algebra.Vertex.VertexOperator
+import Mathlib.Data.Countable.Basic
+import Mathlib.Data.FunLike.IsApply
+import Mathlib.Data.Int.AbsoluteValue
+import Mathlib.Data.Int.Associated
+import Mathlib.Data.Int.Basic
+import Mathlib.Data.Int.Bitwise
+import Mathlib.Data.Int.CardIntervalMod
+import Mathlib.Data.Int.Cast.Basic
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-09.names" "signed-auto/batches/batch-09.ndjson"

@@ -1,0 +1,22 @@
+import Mathlib.Algebra.Homology.HasNoLoop
+import Mathlib.Algebra.Lie.Basic
+import Mathlib.Algebra.Lie.Basis.Basic
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Algebra.Lie.Nilpotent
+import Mathlib.Algebra.Lie.Solvable
+import Mathlib.Algebra.Lie.Weights.Chain
+import Mathlib.Algebra.Lie.Weights.RootSystem
+import Mathlib.Algebra.Module.Basic
+import Mathlib.Algebra.Module.CharacterModule
+import Mathlib.Algebra.Module.End
+import Mathlib.Algebra.Module.Equiv.Basic
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Algebra.Module.LinearMap.End
+import Mathlib.Algebra.Module.LinearMap.Index
+import Mathlib.Algebra.Module.LinearMap.Rat
+import Mathlib.Algebra.Module.NatInt
+import Mathlib.Algebra.Module.Rat
+import Mathlib.Algebra.Module.Submodule.Ker
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-04.names" "signed-auto/batches/batch-04.ndjson"

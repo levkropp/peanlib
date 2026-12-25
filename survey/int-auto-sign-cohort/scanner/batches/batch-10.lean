@@ -1,0 +1,22 @@
+import Mathlib.Data.Int.Cast.Field
+import Mathlib.Data.Int.Cast.Lemmas
+import Mathlib.Data.Int.Cast.Pi
+import Mathlib.Data.Int.CharZero
+import Mathlib.Data.Int.ConditionallyCompleteOrder
+import Mathlib.Data.Int.DivMod
+import Mathlib.Data.Int.Fib.Basic
+import Mathlib.Data.Int.Fib.Lemmas
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.Int.Init
+import Mathlib.Data.Int.LeastGreatest
+import Mathlib.Data.Int.Lemmas
+import Mathlib.Data.Int.Log
+import Mathlib.Data.Int.ModEq
+import Mathlib.Data.Int.NatAbs
+import Mathlib.Data.Int.NatPrime
+import Mathlib.Data.Int.Order.Basic
+import Mathlib.Data.Int.Order.Lemmas
+import Mathlib.Data.Int.Order.Units
+import Mathlib.Data.Int.Sqrt
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-10.names" "signed-auto/batches/batch-10.ndjson"

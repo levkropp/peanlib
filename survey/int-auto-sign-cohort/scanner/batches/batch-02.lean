@@ -1,0 +1,22 @@
+import Mathlib.Algebra.Group.Commute.Basic
+import Mathlib.Algebra.Group.Commute.Defs
+import Mathlib.Algebra.Group.Commute.Units
+import Mathlib.Algebra.Group.Conj
+import Mathlib.Algebra.Group.Defs
+import Mathlib.Algebra.Group.Even
+import Mathlib.Algebra.Group.ForwardDiff
+import Mathlib.Algebra.Group.Hom.Defs
+import Mathlib.Algebra.Group.Hom.Instances
+import Mathlib.Algebra.Group.Int.Defs
+import Mathlib.Algebra.Group.Int.Even
+import Mathlib.Algebra.Group.Int.Units
+import Mathlib.Algebra.Group.ModEq
+import Mathlib.Algebra.Group.NatPowAssoc
+import Mathlib.Algebra.Group.Opposite
+import Mathlib.Algebra.Group.Pi.Lemmas
+import Mathlib.Algebra.Group.Pointwise.Set.Basic
+import Mathlib.Algebra.Group.Semiconj.Basic
+import Mathlib.Algebra.Group.Semiconj.Units
+import Mathlib.Algebra.Group.Subgroup.Defs
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-02.names" "signed-auto/batches/batch-02.ndjson"

@@ -42,6 +42,15 @@ assert.ok(UI.proofFileAccept(a,'verified')&&UI.proofFileAccept(a,'counterpart')&
 assert.ok(UI.proofFileAccept(b,'counterpart')&&UI.proofFileAccept(b,'outside')&&!UI.proofFileAccept(b,'verified'))
 assert.equal(live.files.filter(f=>UI.proofFileAccept(f,'verified')).length,new Set([...ctx.Peanlib_header.files.filter(row=>row[2]>0).map(row=>row[0]),...ctx.Peanlib_header.supplemental.exact.map(r=>r.path)]).size)
 assert.match(src('docs/map.js'),/Original grammar inventory:/);assert.match(src('docs/map.js'),/scope\.proofFileAccept/);assert.ok(src('docs/map.js').includes("fmt(f.displayVerified)+' / '+fmt(f.total)"))
+// Normalized source-type dependencies must remain visible apart from the
+// saved theorem's zero-axiom result.
+for(const r of ctx.Peanlib_header.supplemental.exact.filter(r=>r.exact.normalized)){
+ assert.ok(r.exact.source_type_axioms.length>0);assert.ok(r.exact.normalized_type)
+ assert.equal(r.exact.fresh_check_kind,'kernel_defeq_typed_let')
+ assert.equal(r.exact.axioms.length,0);assert.equal(r.exact.additional_premises.length,0)
+}
+assert.match(src('docs/map.js'),/e.source_type_axioms.map/);assert.match(src('docs/map.js'),/These dependencies belong to the original type spelling, not the saved normalized theorem/)
+assert.match(src('docs/map.js'),/Checked normalized type \(zero axioms\)/)
 // Regression: milestone uses combined exact counts and the full indexed denominator, not the direct grammar.
 const summary=ctx.Peanlib_header.summary,goal=UI.coverageGoal(summary)
 assert.equal(goal.target,Math.ceil(summary.total/20));assert.equal(goal.verified,summary.totalVerified);assert.equal(goal.remaining,Math.max(0,goal.target-summary.totalVerified))

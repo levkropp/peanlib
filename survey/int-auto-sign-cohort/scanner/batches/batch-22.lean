@@ -1,0 +1,22 @@
+import Mathlib.RingTheory.Norm.Basic
+import Mathlib.RingTheory.OrderOfVanishing.Basic
+import Mathlib.RingTheory.OrderOfVanishing.Noetherian
+import Mathlib.RingTheory.OreLocalization.Ring
+import Mathlib.RingTheory.Polynomial.Chebyshev
+import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+import Mathlib.RingTheory.Polynomial.Cyclotomic.Eval
+import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+import Mathlib.RingTheory.Polynomial.Dickson
+import Mathlib.RingTheory.Polynomial.Eisenstein.IsIntegral
+import Mathlib.RingTheory.Polynomial.GaussLemma
+import Mathlib.RingTheory.Polynomial.Hermite.Basic
+import Mathlib.RingTheory.Polynomial.Pochhammer
+import Mathlib.RingTheory.Polynomial.Selmer
+import Mathlib.RingTheory.Polynomial.ShiftedLegendre
+import Mathlib.RingTheory.PowerSeries.Binomial
+import Mathlib.RingTheory.PowerSeries.Exp
+import Mathlib.RingTheory.PowerSeries.Log
+import Mathlib.RingTheory.PowerSeries.WellKnown
+import Mathlib.RingTheory.Radical.NatInt
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-22.names" "signed-auto/batches/batch-22.ndjson"

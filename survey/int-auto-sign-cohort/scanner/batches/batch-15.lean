@@ -1,0 +1,22 @@
+import Mathlib.LinearAlgebra.RootSystem.IsValuedIn
+import Mathlib.LinearAlgebra.SModEq.Basic
+import Mathlib.LinearAlgebra.Span.Basic
+import Mathlib.LinearAlgebra.Span.Defs
+import Mathlib.LinearAlgebra.SpecialLinearGroup
+import Mathlib.LinearAlgebra.TensorProduct.Basic
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.LinearAlgebra.TensorProduct.Graded.Internal
+import Mathlib.LinearAlgebra.TensorProduct.Map
+import Mathlib.LinearAlgebra.TensorProduct.Tower
+import Mathlib.NumberTheory.ArithmeticFunction.Defs
+import Mathlib.NumberTheory.ArithmeticFunction.Liouville
+import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+import Mathlib.NumberTheory.Bernoulli
+import Mathlib.NumberTheory.BernoulliPolynomials
+import Mathlib.NumberTheory.ClassNumber.Finite
+import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
+import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+import Mathlib.NumberTheory.Dioph
+import Mathlib.NumberTheory.DiophantineApproximation.Basic
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-15.names" "signed-auto/batches/batch-15.ndjson"

@@ -141,6 +141,7 @@ if(!quick){
       console.log(audit.trimEnd().split('\n').at(-1))
     },
     ()=>node('tests/module.mjs'),
+    ()=>node('tests/replay-retention.mjs'),
     ()=>node('tools/tasks.mjs','check'),
     ()=>node('tools/verify.mjs','--jobs',jobs),
     ()=>nodeEnv({...process.env,PEANLIB_JOBS:String(compareJobs)},'survey/compare.mjs','--pure')

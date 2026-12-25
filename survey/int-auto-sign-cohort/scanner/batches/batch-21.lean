@@ -1,0 +1,22 @@
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+import Mathlib.RingTheory.Ideal.Int
+import Mathlib.RingTheory.Ideal.NatInt
+import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+import Mathlib.RingTheory.Ideal.Norm.RelNorm
+import Mathlib.RingTheory.Ideal.Operations
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.Int.Basic
+import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.RingTheory.Localization.Away.Basic
+import Mathlib.RingTheory.Localization.Basic
+import Mathlib.RingTheory.Localization.FractionRing
+import Mathlib.RingTheory.Localization.Rat
+import Mathlib.RingTheory.Multiplicity
+import Mathlib.RingTheory.Nilpotent.Exp
+import Mathlib.RingTheory.NonUnitalSubring.Defs
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-21.names" "signed-auto/batches/batch-21.ndjson"

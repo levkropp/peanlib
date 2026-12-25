@@ -1,0 +1,22 @@
+import Mathlib.Algebra.Group.Subgroup.Lattice
+import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+import Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas
+import Mathlib.Algebra.Group.Submonoid.Membership
+import Mathlib.Algebra.Group.Torsion
+import Mathlib.Algebra.Group.UniqueProds.VectorSpace
+import Mathlib.Algebra.Group.Units.Hom
+import Mathlib.Algebra.GroupWithZero.Action.Basic
+import Mathlib.Algebra.GroupWithZero.Action.Defs
+import Mathlib.Algebra.GroupWithZero.Basic
+import Mathlib.Algebra.GroupWithZero.Semiconj
+import Mathlib.Algebra.GroupWithZero.Units.Basic
+import Mathlib.Algebra.GroupWithZero.Units.Lemmas
+import Mathlib.Algebra.GroupWithZero.WithZero
+import Mathlib.Algebra.Homology.CochainComplexOpposite
+import Mathlib.Algebra.Homology.ComplexShapeSigns
+import Mathlib.Algebra.Homology.Embedding.AreComplementary
+import Mathlib.Algebra.Homology.Embedding.Basic
+import Mathlib.Algebra.Homology.Embedding.Boundary
+import Mathlib.Algebra.Homology.EulerCharacteristic
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-03.names" "signed-auto/batches/batch-03.ndjson"

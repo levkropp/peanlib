@@ -1,0 +1,22 @@
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Int.SuccPred
+import Mathlib.Data.NNRat.Defs
+import Mathlib.Data.NNRat.Floor
+import Mathlib.Data.NNRat.Lemmas
+import Mathlib.Data.Nat.Cast.SetInterval
+import Mathlib.Data.Nat.Choose.Lucas
+import Mathlib.Data.Nat.Digits.Div
+import Mathlib.Data.Nat.Digits.Lemmas
+import Mathlib.Data.Nat.Init
+import Mathlib.Data.Nat.ModEq
+import Mathlib.Data.Nat.Prime.Int
+import Mathlib.Data.Num.Bitwise
+import Mathlib.Data.Num.Lemmas
+import Mathlib.Data.Num.Prime
+import Mathlib.Data.Num.ZNum
+import Mathlib.Data.Rat.Cast.CharZero
+import Mathlib.Data.Rat.Cast.Defs
+import Mathlib.Data.Rat.Cast.Lemmas
+import Mathlib.Data.Rat.Cast.OfScientific
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-11.names" "signed-auto/batches/batch-11.ndjson"

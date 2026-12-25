@@ -1,0 +1,22 @@
+import Mathlib.NumberTheory.EllipticDivisibilitySequence
+import Mathlib.NumberTheory.FLT.Basic
+import Mathlib.NumberTheory.FLT.Four
+import Mathlib.NumberTheory.FLT.Three
+import Mathlib.NumberTheory.FactorisationProperties
+import Mathlib.NumberTheory.Fermat
+import Mathlib.NumberTheory.FrobeniusNumber
+import Mathlib.NumberTheory.FunctionField
+import Mathlib.NumberTheory.Harmonic.Defs
+import Mathlib.NumberTheory.Harmonic.Int
+import Mathlib.NumberTheory.Height.NumberField
+import Mathlib.NumberTheory.JacobiSum.Basic
+import Mathlib.NumberTheory.LegendreSymbol.Basic
+import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+import Mathlib.NumberTheory.LucasLehmer
+import Mathlib.NumberTheory.MulChar.Basic
+import Mathlib.NumberTheory.MulChar.Lemmas
+import Mathlib.NumberTheory.Multiplicity
+import Mathlib.NumberTheory.Niven
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-16.names" "signed-auto/batches/batch-16.ndjson"

@@ -1,11 +1,54 @@
 import assert from 'node:assert/strict'
 import {loadCatalog} from '../survey/catalog.mjs'
-import {supplementalCoverage,combinedCoverage} from '../tools/scope-coverage.mjs'
-import {json} from '../tools/environment.mjs'
+import {supplementalCoverage,combinedCoverage,auditExactMode} from '../tools/scope-coverage.mjs'
+import {json,read,sha} from '../tools/environment.mjs'
 import {floorPercent,inventory,lookup} from '../tools/progress.mjs'
 const catalog=loadCatalog(), empty=new Map(), ledger=json('sources/scope-evidence.json')
 const base=supplementalCoverage(catalog,empty,empty,ledger),first=base.exact[0]
 assert.ok(first,'The evidence ledger must have a checked supplemental port')
+// Normalized evidence is a separate mode, never a claim of zero axioms in the
+// original source type. Run the same metadata mutation regression even before
+// a normalized cohort is shipped (the synthetic branch is only metadata, not
+// a PA receipt and never inserted into the coverage ledger).
+const actualNormalized=ledger.entries.find(r=>r.normalized===true)
+const normalizedComparison=actualNormalized?read(actualNormalized.paCertificate.exact_import.comparison_path):'theorem clean : True := by trivial\n'
+const normalizedFresh=actualNormalized?read(actualNormalized.paCertificate.exact_import.fresh_import_path):'let source := `Example.original\nlet proof := `Example.clean\nlet deps := collectAxioms proof\nlet same := Kernel.isDefEq env {} raw.type clean.type\nlet assignment := Expr.letE `checked raw.type (mkConst proof) (.bvar 0) false\nlet check := Kernel.check env {} assignment\n'
+const modeEntry=actualNormalized??{
+ source:'Example.original',normalized:true,mathlibTypeAxioms:['propext'],normalizedType:'True',bridge:'Example.clean',
+ bridgeKernelChecked:true,bridgeAxioms:[],bridgeFile:'Comparison.lean',bridgeSHA256:sha(normalizedComparison),
+ paCertificate:{exact_comparison_test_axioms:[],exact_import:{
+  theorem:'Example.clean',comparison_path:'Comparison.lean',comparison_sha256:sha(normalizedComparison),
+  fresh_import_path:'Fresh.lean',fresh_import_sha256:sha(normalizedFresh),kernel:true,fresh_import:true,axioms:[],additional_premises:[],
+  normalized:true,source_type_axioms:['propext'],normalized_type:'True',fresh_check_kind:'kernel_defeq_typed_let'}}
+}
+auditExactMode(modeEntry,normalizedComparison,normalizedFresh)
+for(const mutation of [
+ t=>delete t.normalized,
+ (t,e)=>delete e.normalized,
+ (t,e)=>e.fresh_check_kind='raw_source_declaration',
+ (t,e)=>delete e.source_type_axioms,
+ t=>delete t.mathlibTypeAxioms,
+ (t,e)=>e.source_type_axioms=['tampered'],
+ (t,e)=>{t.mathlibTypeAxioms=[];e.source_type_axioms=[]},
+ (t,e)=>{t.mathlibTypeAxioms=['propext','propext'];e.source_type_axioms=['propext','propext']},
+ (t,e)=>delete e.normalized_type,
+ (t,e)=>e.normalized_type='tampered',
+ (t,e)=>{t.normalizedType='TamperedType';e.normalized_type='TamperedType'},
+ (t,e)=>e.axioms=['propext'],
+ (t,e)=>e.additional_premises=['unproved'],
+ t=>t.bridgeAxioms=['propext'],
+ t=>t.paCertificate.exact_comparison_test_axioms=['propext'],
+ (t,e)=>e.fresh_import_sha256='tampered',
+ (t,e)=>e.comparison_sha256='tampered',
+ (t,e)=>{delete t.normalized;delete t.mathlibTypeAxioms;delete t.normalizedType;delete e.normalized;delete e.source_type_axioms;delete e.normalized_type;delete e.fresh_check_kind},
+]){
+ const bad=structuredClone(modeEntry);mutation(bad,bad.paCertificate.exact_import)
+ assert.throws(()=>auditExactMode(bad,normalizedComparison,normalizedFresh),undefined,'Tampered normalization metadata must reject')
+}
+assert.throws(()=>auditExactMode(modeEntry,normalizedComparison+'\n',normalizedFresh),/comparison hash mismatch/)
+assert.throws(()=>auditExactMode(modeEntry,normalizedComparison,normalizedFresh+'\n'),/fresh import hash mismatch/)
+const legacy=ledger.entries.find(r=>r.paCertificate?.exact_import&&!r.normalized)
+auditExactMode(legacy,read(legacy.paCertificate.exact_import.comparison_path),read(legacy.paCertificate.exact_import.fresh_import_path))
 // Promoting a source name into the canonical ledger grows the grammar count,
 // never the combined count: a theorem is one source slot.
 const promoted=supplementalCoverage(catalog,new Map([[first.name,{}]]),empty,ledger)
@@ -32,10 +75,16 @@ assert.equal(after.totalDirectAwaitingProof,0)
 assert.equal(priorTranslation.get(first.name),'prior-PA-certificate')
 assert.equal(combinedCoverage(sameTarget,empty,empty,unported).totalDirectAwaitingProof,0)
 const data=inventory(),{summary}=data
-for(const port of data.supplemental.exact){const hit=lookup(data,port.name);assert.equal(hit.state,'verified');assert.equal(hit.supplemental,true);assert.deepEqual(hit.exact.axioms,[]);assert.equal(hit.exact.freshImport,true)}
+for(const port of data.supplemental.exact){const hit=lookup(data,port.name);assert.equal(hit.state,'verified');assert.equal(hit.supplemental,true);assert.deepEqual(hit.exact.axioms,[]);assert.equal(hit.exact.freshImport,true);if(port.exact.normalized){
+ assert.equal(hit.exact.normalized,true);assert.equal(hit.exact.view,port.exact.normalized_type)
+ assert.equal(hit.exact.freshCheckKind,'kernel_defeq_typed_let')
+ assert.deepEqual(hit.mathlibTypeAxioms,port.exact.source_type_axioms)
+}}
 assert.equal(summary.totalVerified,summary.verified+summary.supplementalExact)
+assert.equal(summary.supplementalNormalized,data.supplemental.exact.filter(r=>r.exact.normalized).length)
+assert.equal(summary.totalNormalized,summary.normalized+summary.supplementalNormalized)
 assert.equal(summary.globalFloorPercent,floorPercent(summary.totalVerified,summary.total))
 assert.equal(summary.recognizedPercent,floorPercent(summary.verified,summary.recognized))
 assert.equal(summary.totalAwaitingMatch,summary.paOnly+summary.supplementalAwaitingMatch-data.supplemental.exact.filter(r=>data.translated.has(r.name)).length)
 assert.deepEqual(combinedCoverage(data.all,data.compared,data.translated,data.supplemental),{totalVerified:summary.totalVerified,totalAwaitingMatch:summary.totalAwaitingMatch,totalDirectAwaitingProof:summary.totalDirectAwaitingProof})
-console.log('Supplementary promotion deduplicates; unported PA proof earns no exact-match credit; global and grammar metrics are independent.')
+console.log('Supplementary promotion deduplicates; unported PA proof earns no exact-match credit; normalized exact metadata and artifact hashes reject tampering; legacy exact records remain valid.')

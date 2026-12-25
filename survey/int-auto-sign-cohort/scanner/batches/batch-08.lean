@@ -1,0 +1,22 @@
+import Mathlib.Algebra.Polynomial.Smeval
+import Mathlib.Algebra.Polynomial.UnitTrinomial
+import Mathlib.Algebra.QuadraticAlgebra.Basic
+import Mathlib.Algebra.QuadraticAlgebra.Defs
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Regular.SMul
+import Mathlib.Algebra.Ring.Action.Rat
+import Mathlib.Algebra.Ring.Center
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.Divisibility.Lemmas
+import Mathlib.Algebra.Ring.Int.Defs
+import Mathlib.Algebra.Ring.Int.Field
+import Mathlib.Algebra.Ring.Int.Parity
+import Mathlib.Algebra.Ring.Int.Units
+import Mathlib.Algebra.Ring.NegOnePow
+import Mathlib.Algebra.Ring.Opposite
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Algebra.Ring.Periodic
+import Mathlib.Algebra.Ring.Rat
+import Mathlib.Algebra.Ring.Subring.Basic
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-08.names" "signed-auto/batches/batch-08.ndjson"

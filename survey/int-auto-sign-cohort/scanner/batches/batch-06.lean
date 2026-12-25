@@ -1,0 +1,22 @@
+import Mathlib.Algebra.Order.Floor.Semifield
+import Mathlib.Algebra.Order.Floor.Semiring
+import Mathlib.Algebra.Order.Group.Basic
+import Mathlib.Algebra.Order.Group.Int
+import Mathlib.Algebra.Order.Group.Unbundled.Int
+import Mathlib.Algebra.Order.GroupWithZero.Basic
+import Mathlib.Algebra.Order.GroupWithZero.Canonical
+import Mathlib.Algebra.Order.Interval.Set.Group
+import Mathlib.Algebra.Order.Module.Defs
+import Mathlib.Algebra.Order.Module.Rat
+import Mathlib.Algebra.Order.Monoid.LocallyFiniteOrder
+import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
+import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
+import Mathlib.Algebra.Order.Nonneg.Field
+import Mathlib.Algebra.Order.Positive.Field
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Algebra.Order.Ring.Archimedean
+import Mathlib.Algebra.Order.Ring.Cast
+import Mathlib.Algebra.Order.Ring.Int
+import Mathlib.Algebra.Order.Ring.Interval
+import SignedTypeScanner
+run_cmd SignedTypeScanner.scan "signed-auto/batches/batch-06.names" "signed-auto/batches/batch-06.ndjson"

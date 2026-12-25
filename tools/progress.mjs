@@ -99,6 +99,8 @@ export function inventory(){
     floorPercent:floorPercent(verified,total),recognizedPercent:floorPercent(verified,recognized)}
   const supplemental=supplementalCoverage(catalog,compared,translated)
   summary.supplementalExact=supplemental.exact.length
+  summary.supplementalNormalized=supplemental.exact.filter(r=>r.exact.normalized).length
+  summary.totalNormalized=summary.normalized+summary.supplementalNormalized
   summary.supplementalAwaitingMatch=supplemental.pending.length
   Object.assign(summary,combinedCoverage(all,compared,translated,supplemental))
   summary.globalFloorPercent=floorPercent(summary.totalVerified,total)
@@ -115,7 +117,9 @@ export function lookup(data,name){
   const extra=data.supplemental?.exact.find(r=>r.name===name)
   if(extra&&!data.compared.has(name))return {name,path:extra.path,line:extra.line,source:sourceLink(extra.path,extra.line),
     task:json(extra.taskPath),sha256:extra.task,state:'verified',supplemental:true,
-    exact:{name:extra.exact.theorem,axioms:extra.exact.axioms,premises:extra.exact.additional_premises,kernel:'defeq',freshImport:true},
+    ...(extra.exact.normalized?{mathlibTypeAxioms:extra.exact.source_type_axioms}:{}),
+    exact:{name:extra.exact.theorem,axioms:extra.exact.axioms,premises:extra.exact.additional_premises,kernel:'defeq',freshImport:true,
+      ...(extra.exact.normalized?{normalized:true,view:extra.exact.normalized_type,freshCheckKind:extra.exact.fresh_check_kind}:{})},
     files:{task:extra.taskPath,proof:extra.proofPath,replay:extra.replayPath,evidence:extra.evidencePath,comparison:extra.exact.comparison_path,freshImport:extra.exact.fresh_import_path}}
   const t=data.all.get(name)
   if(!t)return null
@@ -171,7 +175,7 @@ export function pages(write=false){
     '',
     'Across the entire pinned tree, '+s.totalVerified+' / '+s.total+' possible theorem slots gives a conservative floor of **'+s.globalFloorPercent+'%**. The canonical grammar has '+s.verified+' exact matches ('+s.distinctStatements+' distinct pinned formulas). The scanner recognizes '+s.recognized+' arithmetic targets. Every source-indexed theorem slot is classified: '+s.nat+' are first-order statements about Nat outside the current grammar, '+s.outside+' lie outside the Nat fragment, and '+s.unresolved+' names remain unresolved. Classification describes the current inventory grammar, not PA provability.',
     '',
-    'The kernel matched **'+s.normalized+'** of these ports through axiom-free, definitionally equal types. '+s.totalAwaitingMatch+' PA translations await exact comparison. '+s.totalDirectAwaitingProof+' recognized targets await a PA proof. Only exact matches count toward the percentage.',
+    '**'+s.totalNormalized+'** verified source ports use axiom-free normalized theorems at definitionally equal original types ('+s.normalized+' canonical + '+s.supplementalNormalized+' supplementary). '+s.totalAwaitingMatch+' PA translations await exact comparison. '+s.totalDirectAwaitingProof+' recognized targets await a PA proof. Only exact matches count toward the percentage.',
     '<!-- progress:end -->'
   ].join('\n')
   const updated=current.replace(/<!-- progress:start -->[\s\S]*?<!-- progress:end -->/,generated)
