@@ -358,3 +358,13 @@ events checked by the verified model and ordinary stock Lean. The
 larger raw instrumentation trace remains separate. This is not full
 binder/typechecker/native-machine soundness; it grants no Peanlib
 source proof credit.
+
+[Combined official-stock producer](refinement-m30-combined-stock/README-evidence.md):
+a distinct source candidate pinned at 0635186e36a48abecdb8b6631ecef31db10b353a
+shares task/proof parsing and checked body serialization while exposing
+the same report and standalone source bytes. Four balanced runs on a
+real 81,875-byte proof compare 13.729 s separate verification+emission
+against 10.765 s combined, approximately 21.6% producer elapsed savings;
+including independent standalone replay, 29.210 to 26.904 s (7.90%).
+The exact source and report match the historical checker, but the
+recorded producer revision is distinct. No native trust shortcut.

@@ -79,7 +79,7 @@ function addReceipt(groups,record){
 async function freshCheck(group){
  const worker=prover([])
  try{
-  const result=await worker.verify(JSON.parse(group.text.task),JSON.parse(group.text.proof),{receiptMode:group.receiptSchema?'checked':'legacy'})
+  const result=await worker.verify(JSON.parse(group.text.task),JSON.parse(group.text.proof),{receiptMode:group.receiptSchema?'checked':'legacy',...(group.receiptSchema?{checkerRevision:group.peanis}:{})})
   assert.ok(result.ok&&result.kernel&&result.summary.standalone,'Independent PA verification failed')
   assert.deepEqual(result.evidence.sha256,group.sha256,'Independent PA replay lineage differed')
   assert.equal(result.evidence.peanis,group.peanis,'Independent checker revision differed')

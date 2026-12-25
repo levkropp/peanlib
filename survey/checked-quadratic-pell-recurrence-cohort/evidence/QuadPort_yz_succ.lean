@@ -1,0 +1,30 @@
+import Replay
+import PellRecurrenceSupport
+import Lean.Util.CollectAxioms
+namespace Peanlib.CheckedQuadPort
+open Peanlib.CheckedPellRecurrence Peanlib.Compare
+theorem yz_succ {a:Nat} (a1:1<a) (n:Nat) : yzClean a a1 (n+1)=xzClean a a1 n+yzClean a a1 n*Int.ofNat a := by
+  have C : PellCert := by
+    refine ⟨?_,?_,?_,?_,?_,?_⟩
+    · intro a d no
+      exact Replay.exportedNegative (fun f0 _ => f0 a d no)
+    · intro a d x y p no
+      exact Replay.exportedNegative (fun _ t0 => t0 (fun f1 _ => f1 a d x y p no))
+    · intro a d n x y p no
+      exact Replay.exportedNegative (fun _ t0 => t0 (fun _ t1 => t1 (fun f2 _ => f2 a d n x y p no)))
+    · intro a d n no
+      exact Replay.exportedNegative (fun _ t0 => t0 (fun _ t1 => t1 (fun _ t2 => t2 (fun f3 _ => f3 a d n no))))
+    · intro a d n x y z w p q no
+      exact Replay.exportedNegative (fun _ t0 => t0 (fun _ t1 => t1 (fun _ t2 => t2 (fun _ t3 => t3 (fun f4 t4 => f4 a d n x y z w p q no)))))
+    · intro a d n x y z w p q no
+      exact Replay.exportedNegative (fun _ t0 => t0 (fun _ t1 => t1 (fun _ t2 => t2 (fun _ t3 => t3 (fun f4 t4 => t4 a d n x y z w p q no)))))
+  exact congrArg Int.ofNat (nextCF C a (a*a-1) n).2
+end Peanlib.CheckedQuadPort
+open Lean Meta Elab Command in
+run_cmd liftTermElabM do
+ let s ← getConstInfo ``Pell.yz_succ
+ let t ← getConstInfo ``Peanlib.CheckedQuadPort.yz_succ
+ let .ok true := Kernel.isDefEq (← getEnv) {} s.type t.type | throwError "Type mismatch: Pell.yz_succ"
+ let ax ← collectAxioms ``Peanlib.CheckedQuadPort.yz_succ
+ unless ax.isEmpty do throwError "Axioms in Pell.yz_succ: {ax}"
+ logInfo "exact zero-axiom: Pell.yz_succ"

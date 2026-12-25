@@ -24,6 +24,9 @@ export const pin='eeb77c79c5cb80abfa709301af9cc02f0c346081'
 // legacy checkout, library evidence or default verification route.
 // Public candidate source: levkropp/peanis branch v0.0.2-stock-candidate.
 export const checkedPin='5ec2bb3e7d589dc418d246a1c425bdadf5f21fb0'
+// Separate verified stock v0.0.3 candidate, never relabel old receipts.
+export const combinedPin='0635186e36a48abecdb8b6631ecef31db10b353a'
+export const combinedPeanis=process.env.PEANIS_FAST_ROOT_V3?resolve(process.env.PEANIS_FAST_ROOT_V3):null
 export const fastPeanis=process.env.PEANIS_FAST_ROOT?resolve(process.env.PEANIS_FAST_ROOT):null
 export const fastExe=fastPeanis&&join(fastPeanis,'.lake','build','bin',process.platform==='win32'?'peanis.exe':'peanis')
 export const peanis=process.env.PEANIS_ROOT?resolve(process.env.PEANIS_ROOT):
@@ -60,13 +63,28 @@ export function assertPeanis(){
   assert.deepEqual(JSON.parse(run(exe,['version'],{cwd:peanis})),{ok:true,lean:'4.33.1',name:'peanis',version:'0.0.1'})
 }
 export const cli=(args,status=0)=>run(exe,args,{cwd:peanis,status})
-export function assertFastPeanis(){
-  assert.ok(fastPeanis&&existsSync(fastExe),'Set PEANIS_FAST_ROOT to a built approved v0.0.2 checked stock candidate.')
-  assert.equal(git(fastPeanis,'rev-parse','HEAD'),checkedPin,'Unexpected checked Peanis revision')
-  assert.equal(git(fastPeanis,'status','--porcelain','--untracked-files=no'),'','Modified checked Peanis checkout')
-  assert.deepEqual(JSON.parse(run(fastExe,['version'],{cwd:fastPeanis})),{ok:true,lean:'4.33.1',name:'peanis',version:'0.0.2'})
+export const isCheckedPin=revision=>revision===checkedPin||revision===combinedPin
+export const preferredCheckedPin=()=>combinedPeanis?combinedPin:checkedPin
+export const hasFastPeanis=()=>Boolean(combinedPeanis||fastPeanis)
+export function checkedConfig(revision=preferredCheckedPin()){
+  assert.ok(isCheckedPin(revision),'Unapproved checked Peanis revision')
+  const combined=revision===combinedPin
+  const cwd=combined?combinedPeanis:fastPeanis
+  const exe=cwd&&join(cwd,'.lake','build','bin',process.platform==='win32'?'peanis.exe':'peanis')
+  return {revision,cwd,exe,combined,version:combined?'0.0.3':'0.0.2',envVar:combined?'PEANIS_FAST_ROOT_V3':'PEANIS_FAST_ROOT'}
 }
-export const fastCLI=(args,status=0)=>run(fastExe,args,{cwd:fastPeanis,status})
+export function assertFastPeanis(revision=preferredCheckedPin()){
+  const config=checkedConfig(revision)
+  assert.ok(config.cwd&&existsSync(config.exe),'Set '+config.envVar+' to the built approved '+config.version+' stock checker.')
+  assert.equal(git(config.cwd,'rev-parse','HEAD'),revision,'Unexpected checked Peanis revision')
+  assert.equal(git(config.cwd,'status','--porcelain','--untracked-files=no'),'','Modified checked Peanis checkout')
+  assert.deepEqual(JSON.parse(run(config.exe,['version'],{cwd:config.cwd})),{ok:true,lean:'4.33.1',name:'peanis',version:config.version})
+  return config
+}
+export const fastCLI=(args,status=0,revision=preferredCheckedPin())=>{
+ const c=checkedConfig(revision)
+ return run(c.exe,args,{cwd:c.cwd,status})
+}
 export function trialService(){
   assertPeanis()
   const child=spawn(exe,['serve'],{cwd:peanis,windowsHide:true,stdio:['pipe','pipe','inherit']})

@@ -3,7 +3,7 @@ import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
 import {mkdtempSync,mkdirSync,rmdirSync,unlinkSync} from 'node:fs'
 import {join} from 'node:path'
-import {root,peanis,exe,here,read,json,save,trialSession,fastPeanis,fastExe,assertFastPeanis,checkedPin} from './environment.mjs'
+import {root,peanis,exe,here,read,json,save,trialSession,assertFastPeanis} from './environment.mjs'
 import {standaloneSource,checkerPin,leanPin,receipt,readPair,paths,inspect,names,inventory,serialize,checkedSchema,assertReceiptRevision} from './records.mjs'
 import {request} from './proofs.mjs'
 
@@ -24,7 +24,6 @@ async function call(cmd,args,cwd,env){
   return stdout.replaceAll('\r\n','\n')
 }
 const checkCLI=args=>call(exe,args,peanis,process.env)
-const checkedCLI=args=>call(fastExe,args,fastPeanis,process.env)
 const stock=path=>call('lean',[path],root,{...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''})
 async function verify(id,trial,tmp){
   const {task,proof,evidence,replay}=paths(id)
@@ -38,11 +37,19 @@ async function verify(id,trial,tmp){
   // Do not duplicate the exact same decision procedure in a check subprocess.
   const recorded=json(evidence);assertReceiptRevision(recorded,id)
   const checked=recorded.receiptSchema===checkedSchema
-  if(checked)assertFastPeanis()
-  const report=JSON.parse(await (checked?checkedCLI(['verify-checked',...pins]):checkCLI(['verify',...pins])))
+  let report,raw
+  if(checked){
+    const config=assertFastPeanis(recorded.peanis),command=config.combined?'verify-emit-checked':'verify-checked'
+    const {emittedSource,...v}=JSON.parse(await call(config.exe,[command,...pins],config.cwd,process.env))
+    assert.equal(v.engine,'certificate-stock');assert.equal(v.receiptSchema,checkedSchema)
+    report={...v,checkerRevision:config.revision,preflight:trial,...(config.combined?{producerCommand:command}:{})}
+    if(config.combined){assert.equal(typeof emittedSource,'string','Missing independently checked emitted source');raw=emittedSource}
+    else {assert.equal(emittedSource,undefined);raw=await call(config.exe,['emit-checked',...pins],config.cwd,process.env)}
+  }else{
+    report=JSON.parse(await checkCLI(['verify',...pins]))
+    raw=await checkCLI(['emit',...pins])
+  }
   assert.deepEqual(report.checked,trial)
-  if(checked){assert.equal(report.engine,'certificate-stock');assert.equal(report.receiptSchema,checkedSchema);report.checkerRevision=checkedPin;report.preflight=trial}
-  const raw=await (checked?checkedCLI(['emit-checked',...pins]):checkCLI(['emit',...pins]))
   assert.ok(raw.endsWith('\nend Replay\n'))
   const src=checked?raw:standaloneSource(raw),path=join(tmp,id+'.lean')
   save(path,src)

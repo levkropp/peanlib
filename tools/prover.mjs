@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {mkdirSync,mkdtempSync,writeFileSync,readFileSync,realpathSync,unlinkSync,rmdirSync,existsSync} from 'node:fs'
 import {resolve,join,relative,isAbsolute,sep} from 'node:path'
-import {here,line,run,cli,sha,trialService,fastPeanis,fastCLI,assertFastPeanis,checkedPin} from './environment.mjs'
+import {here,line,run,cli,sha,trialService,hasFastPeanis,fastCLI,assertFastPeanis,preferredCheckedPin,isCheckedPin} from './environment.mjs'
 import {link} from './library.mjs'
 import {arithmeticSource} from './natural.mjs'
 import {pinTask,tree} from './validate.mjs'
@@ -89,10 +89,12 @@ export function prover(rows){
     }
     return {ok:results.some(r=>r.ok),kernel:false,results}
   }
-  async function verify(task,draft,{retainArtifacts=false,receiptMode='auto'}={}){
+  async function verify(task,draft,{retainArtifacts=false,receiptMode='auto',checkerRevision}={}){
     assert.equal(typeof retainArtifacts,'boolean','retainArtifacts must be a boolean')
     assert.ok(['auto','legacy','checked'].includes(receiptMode),'Unknown receipt verification mode')
-    if(receiptMode==='checked')assertFastPeanis()
+    assert.ok(checkerRevision===undefined||receiptMode==='checked'&&isCheckedPin(checkerRevision),'Explicit checker revision requires checked replay mode')
+    const selectedRevision=checkerRevision??preferredCheckedPin()
+    if(receiptMode==='checked')assertFastPeanis(selectedRevision)
     const candidate=link(rows,task,draft)
     const trial=await check(candidate)
     if(!trial.ok)return {ok:false,kernel:false,trial}
@@ -114,15 +116,19 @@ export function prover(rows){
       let report,raw,src
       // Optional exact separate stock checker checkout. Small submissions,
       // unsupported modes and explicit labelled fallback retain legacy provenance.
-      if(receiptMode==='checked'||(receiptMode==='auto'&&fastPeanis&&proofText.length>=2048)){
-        assertFastPeanis()
-        const fastReport=JSON.parse(fastCLI(['verify-checked',...inputs]))
+      if(receiptMode==='checked'||(receiptMode==='auto'&&hasFastPeanis()&&proofText.length>=2048)){
+        const config=assertFastPeanis(selectedRevision)
+        const fastCommand=config.combined?'verify-emit-checked':'verify-checked'
+        const {emittedSource,...fastReport}=JSON.parse(fastCLI([fastCommand,...inputs],0,config.revision))
         assert.deepEqual(fastReport.checked,trial)
+        if(config.combined)assert.equal(typeof emittedSource,'string','Missing combined source from successful stock check')
+        else assert.equal(emittedSource,undefined,'Unexpected emitted source in separate verification')
         if(fastReport.engine==='certificate-stock'){
           assert.equal(fastReport.receiptSchema,checkedSchema)
           assert.equal(fastReport.emitCommand,'emit-checked')
-          report={...fastReport,checkerRevision:checkedPin,preflight:trial}
-          raw=fastCLI(['emit-checked',...inputs]);src=raw
+          report={...fastReport,checkerRevision:config.revision,preflight:trial,
+            ...(config.combined?{producerCommand:fastCommand}:{})}
+          raw=config.combined?emittedSource:fastCLI(['emit-checked',...inputs],0,config.revision);src=raw
         }else{
           assert.equal(fastReport.receiptSchema,'peanis/legacy/v0','Unsupported fast fallback receipt')
           assert.notEqual(receiptMode,'checked','Recorded checked receipt must be reverified using its own schema')

@@ -1,0 +1,9 @@
+# Checked quadratic pell-recurrence cohort
+
+8 unique full Mathlib theorem types, independently exact stock Lean 4.33.1; normalized types only where raw type carries actual dependency metadata.
+
+Standalone checked PA pin `5ec2bb3e7d589dc418d246a1c425bdadf5f21fb0`, six zero-axiom declarations, negative export used directly. Two primitive recursive natural-state sequences are represented as two finite beta tables. PA certifies start, zero, step, totality, uniqueness and exact at-successor. Clean native negative-translation graph interpretation reads both traces by induction; total PA theorem provides the reverse graph-to-function equivalence, without extracting any arbitrary classically chosen witness. The pinned `Pell.pell`, `Pell.xn`, `Pell.yn` actual definition values are kernel-defeq to clean native pair recursion and projections. No Mathlib theorem reused as proof; exact host and fresh logs included.
+
+Rebuild Replay.lean standalone with empty LEAN_PATH and LEAN_SRC_PATH, then PellGraphHost and PellRecurrenceSupport, then GroupedPort with pinned Mathlib path plus cohort directory only, and GroupedFreshRaw in a separate fresh Lean process. Individual original Port and Fresh artifacts are also included for inspection or independent runs. GroupedPort contains all saved theorem declarations and their individual exact comparison blocks; GroupedFreshRaw runs the independent fresh raw original theorem addDecl and collectAxioms check for each source as distinct names. Do not mix legacy or other Replay module names.
+
+PA proof size 316,187 bytes; candidate stock verification 57.042 s. GroupedPort stock compile including all twelve exact comparisons ran 5.294 s; separate GroupedFreshRaw stock compile verifies all twelve raw source declarations. The actual executed grouped proof and audit sources are the ledger paths; no individual execution of the alternative per-source files is claimed. Machine-readable proof generator included.

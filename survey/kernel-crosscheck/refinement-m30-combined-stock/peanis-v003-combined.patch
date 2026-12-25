@@ -1,0 +1,566 @@
+From 0635186e36a48abecdb8b6631ecef31db10b353a Mon Sep 17 00:00:00 2001
+From: Peanis Research <research@local.invalid>
+Date: Fri, 25 Dec 2026 18:45:25 -0500
+Subject: [PATCH] Candidate v0.0.3: combine task-pinned stock verify and emit
+
+---
+ AGENTS.md                      |  2 +-
+ Main.lean                      | 22 ++++++++----
+ Peanis/Export.lean             | 18 ++++++++--
+ README.md                      |  3 +-
+ Tests.lean                     |  1 +
+ Tests/Combined.lean            |  9 +++++
+ docs/analysis.html             |  4 +--
+ docs/combined-cli.md           | 45 ++++++++++++++++++++++++
+ docs/index.html                |  4 +--
+ docs/interface.json            |  6 +++-
+ docs/language.html             | 16 +++++----
+ docs/library.html              |  4 +--
+ docs/mcp.html                  |  4 +--
+ docs/request.schema.json       |  2 +-
+ docs/verification.html         |  4 +--
+ lakefile.toml                  |  2 +-
+ mcp/test.mjs                   |  4 +--
+ scripts/combined-regression.py | 64 ++++++++++++++++++++++++++++++++++
+ scripts/interface.mjs          |  9 ++++-
+ 19 files changed, 189 insertions(+), 34 deletions(-)
+ create mode 100644 Tests/Combined.lean
+ create mode 100644 docs/combined-cli.md
+ create mode 100644 scripts/combined-regression.py
+
+diff --git a/AGENTS.md b/AGENTS.md
+index 1447880..97c2c31 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,4 +1,4 @@
+-# Peanis v0.0.2 proof agent
++# Peanis v0.0.3 candidate proof agent
+ 
+ Work from the checkout root. Build with `lake build` and the pinned Lean 4.33.1. No external Lean packages are required. If Elan in Windows PowerShell cannot find its home, set it for this session.
+ 
+diff --git a/Main.lean b/Main.lean
+index ee99878..2e7e695 100644
+--- a/Main.lean
++++ b/Main.lean
+@@ -40,22 +40,29 @@ def replayDirect (r : Request) : IO Bool := do
+ the legacy exporter; larger PA proofs use the exact certificate proof.
+ A failed fast attempt falls back to an independently checked legacy
+ receipt, with the correct emit command recorded for its actual schema. -/
+-def replayChecked (r : Request) (force : Bool) : IO Bool := do
++def replayChecked (r : Request) (force : Bool) (emitSource : Bool := false) : IO Bool := do
+   let useChecked := directSupported r && (force || Peanis.Export.preferChecked r.cert)
+   let mut checkedFailure : Option Json := none
+   if useChecked then
++    let (linked, standalone) := if emitSource then
++        let (linked, standalone) := Peanis.Export.sourceCheckedPair r.goal r.cert
++        (linked, some standalone)
++      else (Peanis.Export.sourceCheckedLinked r.goal r.cert, none)
+     let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"]}
+-      (Peanis.Export.sourceCheckedLinked r.goal r.cert)
++      linked
+     let ok := Peanis.Interface.checkedReplayPassed result.exitCode result.stdout && result.stderr.isEmpty
+     if ok then
+-      IO.println (Json.mkObj [("ok",true),("kernel",true),("engine","certificate-stock"),("receiptSchema","peanis/checked-pa/v1"),("verifiedBool",true),
+-        ("emitCommand","emit-checked"),("verificationSource","linked-stock-v1"),("taskPinned",true),("normalizedGoal",formJson r.goal),("checked",r.report),("stdout",result.stdout),("stderr",result.stderr)]).compress
++      let extra := standalone.toList.map fun src => ("emittedSource",Json.str src)
++      IO.println (Json.mkObj (([("ok",true),("kernel",true),("engine","certificate-stock"),("receiptSchema","peanis/checked-pa/v1"),("verifiedBool",true),
++        ("emitCommand","emit-checked"),("verificationSource","linked-stock-v1"),("taskPinned",true),("normalizedGoal",formJson r.goal),("checked",r.report),("stdout",result.stdout),("stderr",result.stderr)] : List (String × Json)) ++ extra)).compress
+       return true
+     checkedFailure := some (Json.mkObj [("stdout",result.stdout),("stderr",result.stderr),("exit",toJson result.exitCode.toNat)])
+-  let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"]} r.source
++  let src := r.source
++  let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"]} src
+   let ok := Peanis.Interface.replayPassed result.exitCode result.stdout r.estimate.isSome false
+   let engine := if directSupported r && !useChecked then "legacy-stock-small" else "legacy-stock-fallback"
+   let extra := checkedFailure.toList.map fun failure => ("checkedFailure",failure)
++  let extra := if emitSource && ok then extra ++ [("emittedSource",Json.str src)] else extra
+   IO.println (Json.mkObj (([("ok",ok),("kernel",ok),("engine",engine),("receiptSchema","peanis/legacy/v0"),("verifiedBool",ok),
+     ("emitCommand","emit"),("taskPinned",true),("normalizedGoal",formJson r.goal),("checked",r.report),("stdout",result.stdout),("stderr",result.stderr)] : List (String × Json)) ++ extra)).compress
+   return ok
+@@ -98,7 +105,7 @@ def showChecker (full : Bool) : IO UInt32 := do
+   return 0
+ 
+ def respond (s : String) (cmd : String) (task : Option String := none) : IO Bool := do
+-  if ["verify-direct","emit-direct","verify-fast","emit-fast","verify-checked","emit-checked"].contains cmd && task.isNone then
++  if ["verify-direct","emit-direct","verify-fast","emit-fast","verify-checked","emit-checked","verify-emit-checked"].contains cmd && task.isNone then
+     IO.println (Json.mkObj [("ok",false),("error","task_required")]).compress
+     return false
+   match parse s with
+@@ -131,6 +138,7 @@ def respond (s : String) (cmd : String) (task : Option String := none) : IO Bool
+         else "-- Direct stock mode unsupported; legacy fallback.\n" ++ r.source)
+     else if cmd == "verify-direct" && r.ok then return ← replayDirect r
+     else if ["verify-fast","verify-checked"].contains cmd && r.ok then return ← replayChecked r (cmd == "verify-checked")
++    else if cmd == "verify-emit-checked" && r.ok then return ← replayChecked r true true
+     else if ["emit-fast","emit-checked"].contains cmd && r.ok then
+       IO.print (if directSupported r && (cmd == "emit-checked" || Peanis.Export.preferChecked r.cert) then
+         Peanis.Export.sourceChecked r.goal r.cert else r.source)
+@@ -174,7 +182,7 @@ def main (args : List String) : IO UInt32 := do
+       (← IO.getStdout).flush
+     return 0
+   | [cmd, path, _] | [cmd, path] =>
+-    if ["self","self-verify","self-emit","reflect","verify","conserve","check","expand","emit","verify-direct","emit-direct","verify-fast","emit-fast","verify-checked","emit-checked"].contains cmd then
++    if ["self","self-verify","self-emit","reflect","verify","conserve","check","expand","emit","verify-direct","emit-direct","verify-fast","emit-fast","verify-checked","emit-checked","verify-emit-checked"].contains cmd then
+       fileRequest cmd path args[2]?
+     else
+       IO.eprintln "unknown command"
+diff --git a/Peanis/Export.lean b/Peanis/Export.lean
+index 83e123b..dfe09f7 100644
+--- a/Peanis/Export.lean
++++ b/Peanis/Export.lean
+@@ -323,17 +323,29 @@ private def checkedBody (p : Form) (d : Proof) : String :=
+ 
+ /-- The generated standalone source independently embeds all support.
+ Both receipt forms use literally the same checked proof body. -/
+-def sourceChecked (p : Form) (d : Proof) : String :=
++private def checkedStandalone (body : String) : String :=
+   "-- Self-contained certificate-specific stock PA proof. Use Lean 4.33.1.\n-- Receipt schema peanis/checked-pa/v1: exact Replay.verified and all legacy semantic outputs.\n" ++
+   "import Lean.Elab.Command\nimport Lean.Util.CollectAxioms\nimport Std.Data.HashMap\n\n" ++
+   library ++ "\n\n" ++ inlineModule (include_str "Direct.lean") ++
+   "\n\n" ++ inlineModule (include_str "Checked.lean") ++
+-  "\n" ++ checkedBody p d
++  "\n" ++ body
++
++def sourceChecked (p : Form) (d : Proof) : String :=
++  checkedStandalone (checkedBody p d)
+ 
+ /-- The first official-stock verification may reuse the already-built
+ exact checker support. Independent standalone replay still uses the
+ self-contained artifact above. No generated target/proof body changes. -/
++private def checkedLinked (body : String) : String :=
++  "import Peanis.Export\nimport Peanis.Checked\n" ++ body
++
+ def sourceCheckedLinked (p : Form) (d : Proof) : String :=
+-  "import Peanis.Export\nimport Peanis.Checked\n" ++ checkedBody p d
++  checkedLinked (checkedBody p d)
++
++/-- Both exact source forms share one serialization of the certificate-specific
++body. Standalone still embeds all support and requires independent stock replay. -/
++def sourceCheckedPair (p : Form) (d : Proof) : String × String :=
++  let body := checkedBody p d
++  (checkedLinked body, checkedStandalone body)
+ 
+ end Peanis.Export
+diff --git a/README.md b/README.md
+index 9fd341a..1ce2e95 100644
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+ <img src="docs/peanis.svg" alt="Peanis" width="78">
+ 
+-# Peanis v0.0.2
++# Peanis v0.0.3 candidate
+ 
+ Peanis is a proof language for agents working in **first-order Peano arithmetic (PA)** and **two-sorted arithmetic with arithmetical comprehension (ACA₀)**. Give it a fixed task and a JSON proof tree. It returns local diagnostics or a finite certificate you can replay in stock Lean.
+ 
+@@ -40,6 +40,7 @@ not a legacy receipt. Normal `verify` and `emit` retain their historical
+ behavior. `verify-checked` forces the exact certificate-specific path on
+ supported PA inputs. The older direct-derivation-only option remains an
+ experimental separate schema. See [the trust boundary](docs/direct-pa.md).
++Candidate v0.0.3 adds optional [combined task-pinned verification and emission](docs/combined-cli.md). It preserves independent stock standalone replay.
+ ## What you can prove and export
+ 
+ | Capability | Try it | Guarantee |
+diff --git a/Tests.lean b/Tests.lean
+index bb7c959..74f1554 100644
+--- a/Tests.lean
++++ b/Tests.lean
+@@ -4,6 +4,7 @@ import Tests.Self
+ import Tests.Direct
+ import Tests.DirectData
+ import Tests.Checked
++import Tests.Combined
+ 
+ open Peanis Peanis.Protocol Lean
+ 
+diff --git a/Tests/Combined.lean b/Tests/Combined.lean
+new file mode 100644
+index 0000000..68831b8
+--- /dev/null
++++ b/Tests/Combined.lean
+@@ -0,0 +1,9 @@
++import Peanis.Export
++namespace Tests.Combined
++open Peanis Peanis.Export
++/-- Experimental CLI shares the body without changing either source string. -/
++theorem linkedExact (p : Form) (d : Proof) :
++    (sourceCheckedPair p d).1 = sourceCheckedLinked p d := rfl
++theorem standaloneExact (p : Form) (d : Proof) :
++    (sourceCheckedPair p d).2 = sourceChecked p d := rfl
++end Tests.Combined
+diff --git a/docs/analysis.html b/docs/analysis.html
+index 35a0f98..4237cdd 100644
+--- a/docs/analysis.html
++++ b/docs/analysis.html
+@@ -35,7 +35,7 @@
+     <a href="#replay">Replay bounds</a>
+   </aside>
+   <article>
+-    <p class="kicker">Peanis / v0.0.2</p>
++    <p class="kicker">Peanis / v0.0.3</p>
+     <h1>Explicit error bounds</h1>
+     <p class="lead">Compute with signed rationals and complex pairs using only natural numbers. Each estimate is a formula with a proof you can replay.</p>
+     <section id="notation"><h2>Notation</h2>
+@@ -139,7 +139,7 @@
+   </article>
+ </main>
+ <footer><div class="wrap">
+-  <span>Peanis v0.0.2 &nbsp; / &nbsp; Lean 4.33.1</span>
++  <span>Peanis v0.0.3 &nbsp; / &nbsp; Lean 4.33.1</span>
+   <div class="links"><a href="request.schema.json">JSON Schema</a><a href="interface.json">Reference JSON</a><a href="https://github.com/levkropp/peanis/blob/main/AGENTS.md">Agent guide ↗</a><a href="peanis.svg" download>Logo SVG ↓</a></div>
+ </div></footer>
+ </body>
+diff --git a/docs/combined-cli.md b/docs/combined-cli.md
+new file mode 100644
+index 0000000..5482f38
+--- /dev/null
++++ b/docs/combined-cli.md
+@@ -0,0 +1,45 @@
++# Candidate v0.0.3: task-pinned combined stock verification and emission
++
++Opt in with:
++
++    .lake/build/bin/peanis verify-emit-checked PROOF.json TASK.json
++
++Both mandatory paths refer to the exact submission and authorized task. The
++command parses them once; mismatched mode/normalized goal, invalid input,
++incomplete proof and failed verification do not return emittedSource.
++The successful certificate-stock branch uses the same linked checker
++support, official Lean process and complete six-theorem zero-axiom audit
++as verify-checked. It generates the identical linked and self-contained
++source forms from one serialization of the certificate-specific body.
++No native proof shortcut or new object-language axiom is introduced.
++
++The command returns one JSON object, the exact existing verify-checked
++report plus emittedSource (a JSON string) on success:
++
++- ok, kernel, taskPinned, verifiedBool are true only for the corresponding
++  successful route.
++- engine=certificate-stock, receiptSchema=peanis/checked-pa/v1,
++  verificationSource=linked-stock-v1, emitCommand=emit-checked identify
++  the supported PA checked route; checked, normalizedGoal, stdout and stderr
++  retain their exact verify-checked semantics.
++- emittedSource is *not* itself an independent verification result.
++  Write its decoded UTF-8 bytes unchanged as Replay.lean, then independently
++  run the pinned stock Lean 4.33.1 executable on that exact self-contained
++  file, with no checker imports or external LEAN_PATH, requiring all six
++  exact axiom-audit lines and clean exit. Hash/task-pin both actual input files
++  and the source separately, and verify re-read bytes still match.
++- If the checked route is unsupported or fails, the existing legacy fallback
++  may succeed; the report then labels the actual legacy receipt schema and
++  emitCommand=emit. The source is the matching legacy raw source, never
++  falsely marked as checked. Do not count it under the checked provenance.
++- A failure response contains no emittedSource. Missing task is
++  task_required, mismatched normalized theory/goal is task_mismatch.
++  Existing verify-checked, emit-checked, verify-fast and legacy CLI modes
++  retain the original report and exact emitted source byte contracts.
++
++This is a distinct research candidate and not an overwrite of v0.0.2.
++A downstream consumer must explicitly opt in to the new exact checker
++revision, preserve prior receipt pins and separately validate receipt
++version handling. Its response must not be attributed to the old checkout.
++The MCP tool contract is otherwise unchanged. Independent standalone
++kernel checking remains mandatory and is never skipped by combining commands.
+diff --git a/docs/index.html b/docs/index.html
+index 7548b11..de68d26 100644
+--- a/docs/index.html
++++ b/docs/index.html
+@@ -27,7 +27,7 @@
+ <main id="content" class="wrap">
+ <section class="hero">
+   <div>
+-    <h1>Peanis<span class="version">v0.0.2</span></h1>
++    <h1>Peanis<span class="version">v0.0.3</span></h1>
+     <p>A proof language for AI agents working in Peano arithmetic and ACA₀. Check each certificate in Lean without classical choice.</p>
+     <div class="actions">
+       <a class="button" href="#start">Get started <span>↓</span></a>
+@@ -104,7 +104,7 @@ Prove  0 + S(n) = S(n)</pre>
+ </section>
+ </main>
+ <footer><div class="wrap">
+-  <span>Peanis v0.0.2 &nbsp; / &nbsp; Lean 4.33.1</span>
++  <span>Peanis v0.0.3 &nbsp; / &nbsp; Lean 4.33.1</span>
+   <div class="links"><a href="request.schema.json">JSON Schema</a><a href="interface.json">Reference JSON</a><a href="https://github.com/levkropp/peanis/blob/main/AGENTS.md">Agent guide ↗</a><a href="peanis.svg" download>Logo SVG ↓</a></div>
+ </div></footer>
+ </body>
+diff --git a/docs/interface.json b/docs/interface.json
+index 82da310..9650e27 100644
+--- a/docs/interface.json
++++ b/docs/interface.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "peanis",
+-  "version": "0.0.2",
++  "version": "0.0.3",
+   "lean": "4.33.1",
+   "request": [
+     "theory",
+@@ -110,6 +110,10 @@
+     [
+       "emit-checked FILE TASK",
+       "Emit standalone certificate-specific exact proof when supported; otherwise unchanged legacy source."
++    ],
++    [
++      "verify-emit-checked FILE TASK",
++      "Verify the task-pinned exact checked proof and return its matching standalone source in emittedSource on success. Retain its actual schema/emitCommand and independently replay the source in stock Lean."
+     ]
+   ],
+   "notation": {
+diff --git a/docs/language.html b/docs/language.html
+index b266054..e45d88c 100644
+--- a/docs/language.html
++++ b/docs/language.html
+@@ -34,7 +34,7 @@
+     <a href="#examples">Examples</a>
+   </aside>
+   <article>
+-    <p class="kicker">Peanis / v0.0.2</p>
++    <p class="kicker">Peanis / v0.0.3</p>
+     <h1>Language &amp; CLI</h1>
+     <p class="lead">Keep a fixed theorem in one file. Submit a JSON proof tree in another. Each hole returns a goal, a context and the path to replace.</p>
+     <section id="request"><h2>Request</h2>
+@@ -195,9 +195,8 @@ Prove  0 + S(n) = S(n)</pre>
+   <tr><td><code>check FILE [TASK]</code></td><td>Check the submission and report every reachable diagnostic.</td></tr>
+   <tr><td><code>verify FILE [TASK]</code></td><td>Check and replay the ordinary Lean export. Require both ok and kernel.</td></tr>
+   <tr><td><code>emit FILE [TASK]</code></td><td>Write a self-contained Lean file to stdout.</td></tr>
+-  <tr><td><code>verify-fast FILE TASK</code></td><td>Stock-only hybrid exact certificate verification, immutable task required. Use the returned receipt schema and emitCommand.</td></tr>
+-  <tr><td><code>verify-checked FILE TASK</code></td><td>Force the certificate-specific stock path for supported PA proofs, with labelled legacy fallback.</td></tr>
+-  <tr><td><code>emit-fast / emit-checked FILE TASK</code></td><td>Emit the matching standalone proof. Independently replay in stock Lean; use the actual emitCommand in a fallback result.</td></tr>
++  <tr><td><code>verify-direct FILE TASK</code></td><td>UNRELEASED option: official-stock direct PA derivation, task pin required. New receipt schema; unsupported or failed direct replay uses labelled legacy stock fallback.</td></tr>
++  <tr><td><code>emit-direct FILE TASK</code></td><td>UNRELEASED option: standalone direct stock PA source with explicit direct receipt schema, or labelled legacy source for unsupported modes.</td></tr>
+   <tr><td><code>expand FILE [TASK]</code></td><td>Return the checked primitive JSON proof with every dependency included.</td></tr>
+   <tr><td><code>library [QUERY]</code></td><td>Verify the library and list lemmas matching a case-sensitive substring.</td></tr>
+   <tr><td><code>library-index</code></td><td>Verify the library and return names and arities.</td></tr>
+@@ -210,7 +209,12 @@ Prove  0 + S(n) = S(n)</pre>
+   <tr><td><code>checker [form]</code></td><td>Return the checker program metadata, or the raw formula with three number slots.</td></tr>
+   <tr><td><code>reference</code></td><td>Print the machine-readable language and CLI reference.</td></tr>
+   <tr><td><code>schema</code></td><td>Print JSON Schema for requests, including incomplete proofs.</td></tr>
+-  <tr><td><code>version</code></td><td>Print release and Lean versions as JSON.</td></tr></tbody></table>
++  <tr><td><code>version</code></td><td>Print release and Lean versions as JSON.</td></tr>
++  <tr><td><code>verify-fast FILE TASK</code></td><td>Experimental hybrid stock-only proof receipt, exact certificate checked for large PA proofs; small or unsupported proofs use labelled legacy stock. Retain the actual emitCommand named in the result.</td></tr>
++  <tr><td><code>emit-fast FILE TASK</code></td><td>Emit the deterministic hybrid route; if verify-fast falls back, use the response's emitCommand instead.</td></tr>
++  <tr><td><code>verify-checked FILE TASK</code></td><td>Force experimental exact certificate-specific stock receipt for supported PA proofs, with labelled legacy fallback.</td></tr>
++  <tr><td><code>emit-checked FILE TASK</code></td><td>Emit standalone certificate-specific exact proof when supported; otherwise unchanged legacy source.</td></tr>
++  <tr><td><code>verify-emit-checked FILE TASK</code></td><td>Verify the task-pinned exact checked proof and return its matching standalone source in emittedSource on success. Retain its actual schema/emitCommand and independently replay the source in stock Lean.</td></tr></tbody></table>
+ <p>In file commands TASK pins the expanded formula and theory. For <code>conserve</code> use a PA task for the output. For <code>reflect</code> pin the original input. The returned statement is a new ACA₀ task. See <a href="verification.html">verification</a>.</p>
+ <p>Exit 0 indicates success, 1 a rejection, and 2 usage or I/O trouble. <code>serve</code> reads and writes one JSON value per line and exits 0 on EOF. Inspect each reply separately. For <code>verify</code> and <code>self-verify</code>, require both <code>ok:true</code> and <code>kernel:true</code>.</p>
+ </section>
+@@ -411,7 +415,7 @@ Prove  0 + S(n) = S(n)</pre>
+   </article>
+ </main>
+ <footer><div class="wrap">
+-  <span>Peanis v0.0.2 &nbsp; / &nbsp; Lean 4.33.1</span>
++  <span>Peanis v0.0.3 &nbsp; / &nbsp; Lean 4.33.1</span>
+   <div class="links"><a href="request.schema.json">JSON Schema</a><a href="interface.json">Reference JSON</a><a href="https://github.com/levkropp/peanis/blob/main/AGENTS.md">Agent guide ↗</a><a href="peanis.svg" download>Logo SVG ↓</a></div>
+ </div></footer>
+ </body>
+diff --git a/docs/library.html b/docs/library.html
+index 47a2b01..1531dad 100644
+--- a/docs/library.html
++++ b/docs/library.html
+@@ -37,7 +37,7 @@
+     <a href="#share">Sharing</a>
+   </aside>
+   <article>
+-    <p class="kicker">Peanis / v0.0.2</p>
++    <p class="kicker">Peanis / v0.0.3</p>
+     <h1>Lemma library</h1>
+     <p class="lead">Search 112 named PA lemmas. Open a row to copy a closed request, inspect its direct dependencies or reuse its proof.</p>
+     <section id="use"><h2>Specialization</h2>
+@@ -1309,7 +1309,7 @@
+   </article>
+ </main>
+ <footer><div class="wrap">
+-  <span>Peanis v0.0.2 &nbsp; / &nbsp; Lean 4.33.1</span>
++  <span>Peanis v0.0.3 &nbsp; / &nbsp; Lean 4.33.1</span>
+   <div class="links"><a href="request.schema.json">JSON Schema</a><a href="interface.json">Reference JSON</a><a href="https://github.com/levkropp/peanis/blob/main/AGENTS.md">Agent guide ↗</a><a href="peanis.svg" download>Logo SVG ↓</a></div>
+ </div></footer>
+ </body>
+diff --git a/docs/mcp.html b/docs/mcp.html
+index ddab394..3eb62df 100644
+--- a/docs/mcp.html
++++ b/docs/mcp.html
+@@ -34,7 +34,7 @@
+     <a href="#errors">Results & errors</a>
+   </aside>
+   <article>
+-    <p class="kicker">Peanis / v0.0.2</p>
++    <p class="kicker">Peanis / v0.0.3</p>
+     <h1>MCP reference</h1>
+     <p class="lead">Connect a proof agent to the local checker. Send JSON over stdio, repair proof trees and replay the result against an immutable task.</p>
+     <section id="setup"><h2>Setup</h2>
+@@ -152,7 +152,7 @@ args = [&quot;/absolute/path/to/peanis/mcp/server.mjs&quot;]</pre>
+   </article>
+ </main>
+ <footer><div class="wrap">
+-  <span>Peanis v0.0.2 &nbsp; / &nbsp; Lean 4.33.1</span>
++  <span>Peanis v0.0.3 &nbsp; / &nbsp; Lean 4.33.1</span>
+   <div class="links"><a href="request.schema.json">JSON Schema</a><a href="interface.json">Reference JSON</a><a href="https://github.com/levkropp/peanis/blob/main/AGENTS.md">Agent guide ↗</a><a href="peanis.svg" download>Logo SVG ↓</a></div>
+ </div></footer>
+ </body>
+diff --git a/docs/request.schema.json b/docs/request.schema.json
+index fa202f4..fe811fa 100644
+--- a/docs/request.schema.json
++++ b/docs/request.schema.json
+@@ -1,6 +1,6 @@
+ {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+-  "title": "Peanis 0.0.2 request",
++  "title": "Peanis 0.0.3 request",
+   "description": "Syntactic shapes only. Scope, theory, dependencies, task pinning and acceptance require Peanis.",
+   "type": "array",
+   "prefixItems": [
+diff --git a/docs/verification.html b/docs/verification.html
+index 9c1c071..1e42596 100644
+--- a/docs/verification.html
++++ b/docs/verification.html
+@@ -34,7 +34,7 @@
+     <a href="#research">RH research</a>
+   </aside>
+   <article>
+-    <p class="kicker">Peanis / v0.0.2</p>
++    <p class="kicker">Peanis / v0.0.3</p>
+     <h1>Verification</h1>
+     <p class="lead">Follow the proof from JSON to a primitive certificate, a theorem in Lean and an independent computation of the checker.</p>
+     <section id="kernel"><h2>What is checked</h2>
+@@ -121,7 +121,7 @@
+   </article>
+ </main>
+ <footer><div class="wrap">
+-  <span>Peanis v0.0.2 &nbsp; / &nbsp; Lean 4.33.1</span>
++  <span>Peanis v0.0.3 &nbsp; / &nbsp; Lean 4.33.1</span>
+   <div class="links"><a href="request.schema.json">JSON Schema</a><a href="interface.json">Reference JSON</a><a href="https://github.com/levkropp/peanis/blob/main/AGENTS.md">Agent guide ↗</a><a href="peanis.svg" download>Logo SVG ↓</a></div>
+ </div></footer>
+ </body>
+diff --git a/lakefile.toml b/lakefile.toml
+index eec9f5f..6cdd6e7 100644
+--- a/lakefile.toml
++++ b/lakefile.toml
+@@ -1,5 +1,5 @@
+ name = "peanis"
+-version = "0.0.2"
++version = "0.0.3"
+ defaultTargets = ["Audit", "Tests", "peanis"]
+ 
+ # include_str embeds these inputs in .olean files. Make edits invalidate
+diff --git a/mcp/test.mjs b/mcp/test.mjs
+index 064267f..298616e 100644
+--- a/mcp/test.mjs
++++ b/mcp/test.mjs
+@@ -98,7 +98,7 @@ assert.equal(responses.length, rows.length - 1)
+ const data = Object.fromEntries(responses.map(r => [r.id, r]))
+ const value = id => data[id].result.structuredContent
+ assert.equal(data[init].result.serverInfo.name, 'peanis')
+-assert.equal(data[init].result.serverInfo.version, '0.0.2')
++assert.equal(data[init].result.serverInfo.version, '0.0.3')
+ assert.equal(data[list].result.tools.length, 16)
+ assert.deepEqual(data[capabilities].result.tools, tools)
+ assert.deepEqual(data[hello].result.supportedVersions,[modern,...legacy])
+@@ -126,7 +126,7 @@ assert.deepEqual(value(reflect).request,example('peanispeanis'))
+ assert.equal(value(checker).totalClauses,127)
+ assert.ok(mismatches.every(i=>value(i).error==='task_mismatch'))
+ assert.deepEqual(JSON.parse(data[grammar].result.contents[0].text),reference)
+-assert.equal(JSON.parse(data[schema].result.contents[0].text).title,'Peanis 0.0.2 request')
++assert.equal(JSON.parse(data[schema].result.contents[0].text).title,'Peanis 0.0.3 request')
+ assert.equal(JSON.parse(data[formula].result.contents[0].text)[0],'allS')
+ assert.equal(data[templates].result.resourceTemplates.length,0)
+ assert.equal(data[listPrompts].result.prompts.length,3)
+diff --git a/scripts/combined-regression.py b/scripts/combined-regression.py
+new file mode 100644
+index 0000000..8f7adb9
+--- /dev/null
++++ b/scripts/combined-regression.py
+@@ -0,0 +1,64 @@
++#!/usr/bin/env python3
++"""Candidate combined CLI regression; use stock Lean 4.33.1 on PATH.
++Run from checkout root after lake build. Optional receipt directories can
++supply larger proof.json/task.json fixtures; no existing files are rewritten."""
++import hashlib,json,os,pathlib,subprocess,sys,tempfile
++root=pathlib.Path(__file__).resolve().parents[1]
++binary=root/".lake"/"build"/"bin"/("peanis.exe" if os.name=="nt" else "peanis")
++env={**os.environ,"LEAN_PATH":"","LEAN_SRC_PATH":""}
++sha=lambda b:hashlib.sha256(b).hexdigest()
++audit="".join("'Replay."+n+"' does not depend on any axioms\n" for n in ("verified","paProof","paSound","paConsistent","exportedNegative","exported")).encode()
++def run(args,rc=0):
++ p=subprocess.run([str(binary),*map(str,args)],cwd=root,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
++ assert p.returncode==rc and not p.stderr,(args,p.returncode,p.stdout[:150],p.stderr[:300])
++ return p.stdout
++def check_report(report,engine):
++ assert report["ok"] and report["kernel"] and report["taskPinned"] and report["engine"]==engine
++ if engine=="certificate-stock":
++  assert report["receiptSchema"]=="peanis/checked-pa/v1" and report["emitCommand"]=="emit-checked"
++  assert report["verificationSource"]=="linked-stock-v1" and report["verifiedBool"]
++  assert report["normalizedGoal"]==report["checked"]["goal"]
++  assert report["stdout"].replace("\r\n","\n").encode()==audit and not report["stderr"]
++ else:
++  assert report["receiptSchema"]=="peanis/legacy/v0" and report["emitCommand"]=="emit"
++def compare(proof,task,engine,out,label):
++ before={p:sha(p.read_bytes()) for p in (proof,task)}
++ base=json.loads(run(["verify-checked",proof,task]))
++ both=json.loads(run(["verify-emit-checked",proof,task]));src=both.pop("emittedSource").encode()
++ assert both==base,(label,"report changed")
++ check_report(both,engine)
++ assert src==run([both["emitCommand"],proof,task]).replace(b"\r\n",b"\n"),(label,"source changed")
++ file=out/"Replay.lean";file.write_bytes(src)
++ p=subprocess.run(["lean","Replay.lean"],cwd=out,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
++ assert p.returncode==0 and not p.stderr and file.read_bytes()==src and p.stdout.replace(b"\r\n",b"\n")==both["stdout"].replace("\r\n","\n").encode(),(label,p.returncode,p.stdout[:200],p.stderr[:200])
++ assert before=={p:sha(p.read_bytes()) for p in (proof,task)}
++ print(label,"exact report + standalone bytes + stock replay",sha(src),flush=True)
++def bad(args,rc,error=None):
++ report=json.loads(run(args,rc));assert not report["ok"] and "emittedSource" not in report
++ if error is not None:assert report["error"]==error,report
++ print("fail closed",args[0],error or "invalid proof",flush=True)
++with tempfile.TemporaryDirectory() as tmp:
++ out=pathlib.Path(tmp)
++ def fixture(name,raw):
++  p=out/name;p.write_text(json.dumps(raw,separators=(",",":")),encoding="utf-8");return p
++ def task(proof,name):
++  data=json.loads(proof.read_text(encoding="utf-8-sig"));data[2]="?";return fixture(name,data)
++ small=root/"Examples"/"induction.json";small_task=task(small,"small-task.json")
++ lib=root/"Examples"/"library.json";lib_task=task(lib,"library-task.json")
++ aca=fixture("aca.json",["aca0",["=",0,0],"rfl"]);aca_task=task(aca,"aca-task.json")
++ est=root/"Examples"/"rational_error.json";est_task=task(est,"estimate-task.json")
++ wrong_mode=fixture("wrong-mode.json",["aca0",json.loads(small_task.read_text())[1],"?"])
++ malformed=out/"malformed.json";malformed.write_text('["pa",',encoding="utf-8")
++ bad(["verify-emit-checked",small],1,"task_required")
++ bad(["verify-emit-checked",small,lib_task],1,"task_mismatch")
++ bad(["verify-emit-checked",small,wrong_mode],1,"task_mismatch")
++ bad(["verify-emit-checked",small_task,small_task],1)
++ bad(["verify-emit-checked",malformed,small_task],1)
++ bad(["verify-emit-checked",small,malformed],2)
++ compare(small,small_task,"certificate-stock",out,"induction")
++ compare(lib,lib_task,"certificate-stock",out,"library")
++ compare(aca,aca_task,"legacy-stock-fallback",out,"unsupported ACA fallback")
++ compare(est,est_task,"legacy-stock-fallback",out,"unsupported estimate fallback")
++ for arg in sys.argv[1:]:
++  d=pathlib.Path(arg).resolve();compare(d/"proof.json",d/"task.json","certificate-stock",out,d.name)
++print("combined regression passed")
+diff --git a/scripts/interface.mjs b/scripts/interface.mjs
+index d023ed9..313058f 100644
+--- a/scripts/interface.mjs
++++ b/scripts/interface.mjs
+@@ -12,6 +12,8 @@ const commands = [
+   ['check FILE [TASK]','Check the submission and report every reachable diagnostic.'],
+   ['verify FILE [TASK]','Check and replay the ordinary Lean export. Require both ok and kernel.'],
+   ['emit FILE [TASK]','Write a self-contained Lean file to stdout.'],
++  ["verify-direct FILE TASK","UNRELEASED option: official-stock direct PA derivation, task pin required. New receipt schema; unsupported or failed direct replay uses labelled legacy stock fallback."],
++  ["emit-direct FILE TASK","UNRELEASED option: standalone direct stock PA source with explicit direct receipt schema, or labelled legacy source for unsupported modes."],
+   ['expand FILE [TASK]','Return the checked primitive JSON proof with every dependency included.'],
+   ['library [QUERY]','Verify the library and list lemmas matching a case-sensitive substring.'],
+   ['library-index','Verify the library and return names and arities.'],
+@@ -24,7 +26,12 @@ const commands = [
+   ['checker [form]','Return the checker program metadata, or the raw formula with three number slots.'],
+   ['reference','Print the machine-readable language and CLI reference.'],
+   ['schema','Print JSON Schema for requests, including incomplete proofs.'],
+-  ['version','Print release and Lean versions as JSON.']
++  ['version','Print release and Lean versions as JSON.'],
++  ["verify-fast FILE TASK","Experimental hybrid stock-only proof receipt, exact certificate checked for large PA proofs; small or unsupported proofs use labelled legacy stock. Retain the actual emitCommand named in the result."],
++  ["emit-fast FILE TASK","Emit the deterministic hybrid route; if verify-fast falls back, use the response's emitCommand instead."],
++  ["verify-checked FILE TASK","Force experimental exact certificate-specific stock receipt for supported PA proofs, with labelled legacy fallback."],
++  ["emit-checked FILE TASK","Emit standalone certificate-specific exact proof when supported; otherwise unchanged legacy source."],
++  ["verify-emit-checked FILE TASK","Verify the task-pinned exact checked proof and return its matching standalone source in emittedSource on success. Retain its actual schema/emitCommand and independently replay the source in stock Lean."]
+ ]
+ const examples = {
+   holes:'Resolve two induction holes for zero plus n.',
+-- 
+2.56.1
+

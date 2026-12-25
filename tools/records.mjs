@@ -2,7 +2,7 @@ import {readdirSync,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {exportPremise} from './premise.mjs'
 import {pinDraft} from './validate.mjs'
-import {here,read,json,line,pretty,sha,pin,checkedPin,run} from './environment.mjs'
+import {here,read,json,line,pretty,sha,pin,checkedPin,combinedPin,isCheckedPin,run} from './environment.mjs'
 
 export const names=(dir='tasks',ext='.json')=>readdirSync(here(dir)).filter(x=>x.endsWith(ext)).map(x=>x.slice(0,-ext.length)).sort()
 export function paths(id){
@@ -62,10 +62,12 @@ const checkedOrder=['Replay.verified','Replay.paProof','Replay.paSound','Replay.
 export function assertReceiptRevision(r,label='Receipt'){
   if(r.receiptSchema===undefined){assert.equal(r.peanis,pin,label+' historical Peanis revision mismatch');return}
   assert.equal(r.receiptSchema,checkedSchema,label+' unknown receipt schema')
-  assert.equal(r.peanis,checkedPin,label+' checked Peanis revision mismatch')
+  assert.ok(isCheckedPin(r.peanis),label+' checked Peanis revision mismatch')
 }
 function reportCheckedReplay(id,task,proof,raw,src,v,log){
-  assert.equal(v.checkerRevision,checkedPin,id+' unapproved checked revision')
+  assert.ok(isCheckedPin(v.checkerRevision),id+' unapproved checked revision')
+  assert.equal(v.producerCommand,v.checkerRevision===combinedPin?'verify-emit-checked':undefined,id+' version-specific producer mismatch')
+  assert.ok(!Object.hasOwn(v,'emittedSource'),id+' emitted source must be bound as artifact, not report')
   assert.equal(v.receiptSchema,checkedSchema)
   pinDraft(JSON.parse(task),JSON.parse(proof))
   assert.equal(src,raw,id+' checked source must already be standalone')
@@ -84,7 +86,7 @@ function reportCheckedReplay(id,task,proof,raw,src,v,log){
   assert.equal(v.stderr,'')
   assert.equal(v.stdout.replaceAll('\r\n','\n'),expectedLog(checkedOrder))
   assert.equal(log,expectedLog(checkedOrder))
-  return {id,receiptSchema:checkedSchema,peanis:checkedPin,lean:'4.33.1',theory:'pa',sha256:{
+  return {id,receiptSchema:checkedSchema,peanis:v.checkerRevision,lean:'4.33.1',theory:'pa',sha256:{
     task:sha(task),proof:sha(proof),emit:sha(raw),replay:sha(src)},zeroAxiomDeclarations:conclusions(),
     ordinaryExportPremise:exportPremise(raw),standalone:log,verification:{...v,stdout:v.stdout.replaceAll('\r\n','\n')}}
 }

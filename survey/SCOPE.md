@@ -388,3 +388,11 @@ defined finite set in Mathlib is interpreted by a first-order PA pair of
 power/cardinality traces. Host uses the audited standard Lean axioms;
 the PA projection itself has zero axioms. This semantic result remains
 separate from exact coverage.
+
+The [irrationality of √2](sqrt-two-irrational-semantic/README.md) is
+a fully verified arithmetic equivalence for landmark #1. The original
+Irrational statement is equivalent, with disclosed standard host axioms,
+to the unrestricted first-order PA theorem that no natural square equals
+2. The PA proof and coded target are axiom-free. This semantic proof
+changes the landmark's formulation/proof status, not the exact source
+coverage percentage.

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {read,json,pin,checkedPin,sha} from '../tools/environment.mjs'
+import {read,json,pin,checkedPin,combinedPin,sha} from '../tools/environment.mjs'
 import {reportReplay,assertReceiptRevision,checkedSchema} from '../tools/records.mjs'
 import {loadCatalog} from '../survey/catalog.mjs'
 import {supplementalCoverage} from '../tools/scope-coverage.mjs'
@@ -56,3 +56,23 @@ assert.equal(m.receipt.sha256.task,sha(fresh.artifactText.task))
 assert.equal(m.receipt.sha256.proof,sha(fresh.artifactText.proof))
 assert.equal(m.receipt.sha256.replay,sha(fresh.artifactText.replay))
 console.log('Dual stock receipt schemas bind exact approved checker revisions, preserve historic proof lineages and reject tampering; actual new checked source certificate remains exportable.')
+const oldOddDir='survey/checked-odd-square-cohort/evidence/'
+const oldOdd=json(oldOddDir+'evidence.json'),v3Path='survey/dedicated-checker/v003-combined-receipt/evidence.json',v3=json(v3Path)
+const oddTask=read(oldOddDir+'task.json'),oddProof=read(oldOddDir+'proof.json'),oddReplay=read(oldOddDir+'Replay.lean')
+assert.equal(oldOdd.peanis,checkedPin)
+assert.equal(v3.peanis,combinedPin)
+assert.equal(v3.verification.producerCommand,'verify-emit-checked')
+assert.deepEqual(v3.sha256,oldOdd.sha256)
+assert.deepEqual(reportReplay(v3.id,oddTask,oddProof,oddReplay,oddReplay,v3.verification,v3.standalone),v3)
+assert.throws(()=>reportReplay(v3.id,oddTask,oddProof,oddReplay,oddReplay,{...v3.verification,checkerRevision:checkedPin},v3.standalone))
+assert.throws(()=>reportReplay(v3.id,oddTask,oddProof,oddReplay,oddReplay,{...v3.verification,producerCommand:'verify-checked'},v3.standalone))
+const pair=ledger.entries.filter(e=>['Int.sq_mod_four_eq_one_of_odd','Int.eight_dvd_sq_sub_one_of_odd'].includes(e.source))
+assert.equal(pair.length,2)
+const combined=structuredClone(pair[1]);combined.paCertificate.evidence_path=v3Path
+assert.equal(supplementalCoverage(catalog,new Map(),new Map(),{...ledger,entries:[combined]}).exact.length,1)
+const versions=createReceiptIndex({canonicalIds:[],ledger:{...ledger,entries:[pair[0],combined]}}).lookup(oddTask,{artifacts:true})
+assert.equal(versions.receipts.length,2)
+assert.deepEqual(new Set(versions.receipts.map(e=>e.peanis)),new Set([checkedPin,combinedPin]))
+assert.equal(versions.proofLineageCount,1)
+assert.equal(versions.ambiguousProofLineage,false)
+console.log('Combined stock v0.0.3 receipt preserves original proof bytes, its actual checker pin and separate command provenance; no added source credit.')
