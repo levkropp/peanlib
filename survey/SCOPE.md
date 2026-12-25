@@ -198,3 +198,13 @@ independent PA totality/functionality receipts and is not counted as a source
 port itself. The extended naturals include original full-domain top/finite
 laws and arithmetic/order conversions, not finite specializations of generic
 WithTop theorems. All counted proofs are checked using pinned stock Lean.
+
+The tenth parallel release adds 86 exact source slots: 37 extended natural
+arithmetic and power sources, including multiplication by infinity and zero
+and both finite and extended exponents; 20 Fin structural order, injection,
+involution and cast sources; 14 additional scalar factorization sources;
+10 signed bit/division source types; and five binary index shift, order,
+and full weighted reconstruction sources. All original types and explicit
+raw dependency closure claims passed independent pinned stock-Lean checks.
+The shared clean Nat/Int bitwise computational view is reusable gateway
+support. It earns no source-slot credit apart from separately exact imports.

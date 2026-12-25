@@ -1,0 +1,50 @@
+import {read,here,json,sha,run} from '../../tools/environment.mjs'
+import {loadCatalog} from '../../survey/catalog.mjs'
+import {prover,saveResult,installReplayArtifacts} from '../../tools/prover.mjs'
+import {mkdirSync,writeFileSync,copyFileSync,existsSync} from 'node:fs'
+import {join,delimiter} from 'node:path'
+const base=here('.work/fin-gcd6'),plans=json('.work/fin-gcd6/plans.json'),out=join(base,'evidence')
+mkdirSync(out,{recursive:true})
+const worker=prover(json('pa.json')),idx=Number(process.argv[2]??0),jobs=Number(process.argv[3]??1)
+const srcs=new Map();for(const {path,decls}of loadCatalog().files.values())for(const[n,,k]of decls)if(k==='t')srcs.set(n,'Mathlib.'+path.replaceAll('/','.'))
+const stock={...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''},mathlib=process.env.LEAN_PATH
+const supportNames=['subGraph','minGraph','maxGraph','divGraph','modGraph','dvdGraph','gcdGraph','lcmGraph'],tick=String.fromCharCode(96)
+const expected=n=>"'"+n+"' does not depend on any axioms\n"
+const resultPath=join(base,'corrected-results-'+idx+'.json'),results=existsSync(resultPath)?JSON.parse(read('.work/fin-gcd6/corrected-results-'+idx+'.json')):[]
+for(const [j,[id,batch]] of [...Map.groupBy(plans,x=>x.id).entries()].entries()){
+ if(j%jobs!==idx||batch.every(r=>results.some(q=>q.source===r.name)))continue
+ const dir=join(out,id)
+ try{
+  if(!existsSync(join(dir,'evidence.json'))){let p=batch[0],res=await worker.verify(p.task,[p.task[0],p.task[1],p.proof],{retainArtifacts:true});if(!res.ok||!res.arithmeticSource){console.log('PA MISS',id);continue}saveResult(res,dir);installReplayArtifacts(res,dir)}
+  if(!existsSync(join(dir,'Replay.olean')))run('lean',['--root=.','-o','Replay.olean','Replay.lean'],{cwd:dir,env:stock})
+  if(!existsSync(join(dir,'Arithmetic.olean')))run('lean',['--root=.','-o','Arithmetic.olean','Arithmetic.lean'],{cwd:dir,env:{...stock,LEAN_PATH:dir}})
+  if(!existsSync(join(dir,'GraphSupport.olean'))){copyFileSync(here('survey/fin-structural/GraphSupport.lean'),join(dir,'GraphSupport.lean'));let a=run('lean',['--root=.','-o','GraphSupport.olean','GraphSupport.lean'],{cwd:dir,env:stock});if(a!==supportNames.map(n=>expected('Peanlib.SubgraphSupport.'+n)).join(''))throw Error(a)}
+  const env={...stock,LEAN_PATH:dir+delimiter+mathlib}
+  for(const p of batch){
+   if(results.some(q=>q.source===p.name))continue
+   const key=sha(p.name).slice(0,12),ns='Peanlib.FinStructural',thm=ns+'.exact_'+key
+   let done=false
+   for(const mode of ['Raw','Normalized']){
+    if(mode==='Normalized'&&!p.normalizedType)continue
+    const norm=mode==='Normalized',mod='FinExact'+mode+'_'+key,chk='Check'+mod,rep='ExactImport'+mode+'_'+key+'.log',checked=ns+'.checked_'+key
+    const exact='import GraphSupport\nimport Arithmetic\nimport '+srcs.get(p.name)+'\nnamespace '+ns+'\nset_option maxHeartbeats 8000000\ntheorem exact_'+key+' : '+(norm?p.normalizedType:'type_of% @'+p.name)+' := by\n'+(p.binders.length?'  intro '+p.binders.join(' ')+'\n':'')+'  have certificate := Replay.arithmetic '+p.args.join(' ')+'\n  exact '+p.host+'\nend '+ns+'\n#print axioms '+thm+'\n'
+    try{
+     writeFileSync(join(dir,mod+'.lean'),exact)
+     let log=run('lean',['--root=.','-o',mod+'.olean',mod+'.lean'],{cwd:dir,env})
+     if(log!==expected(thm))throw Error('nonempty axiom deps '+log)
+     let fresh='import '+mod+'\nimport Lean.Util.CollectAxioms\nopen Lean Elab Command\nrun_cmd liftTermElabM do\n  let env ← getEnv\n  let source := '+tick+p.name+'\n  let proof := '+tick+thm+'\n  let some (.thmInfo raw) := env.find? source | throwError "source missing"\n  let some (.thmInfo clean) := env.find? proof | throwError "proof missing"\n  if clean.value.getUsedConstants.contains source then throwError "source theorem used as proof"\n  unless clean.value.getUsedConstants.contains '+tick+'Replay.arithmetic do throwError "PA export missing"\n  let proofDeps ← collectAxioms proof\n  unless proofDeps.isEmpty do throwError "saved theorem not axiom-free"\n  let mut rawDeps : Array String := #[]\n  for c in raw.type.getUsedConstants do\n    for ax in ← collectAxioms c do\n      unless rawDeps.contains ax.toString do rawDeps := rawDeps.push ax.toString\n'
+     fresh+=norm?'  unless !rawDeps.isEmpty do throwError "raw dependency list unexpectedly empty"\n  let .ok true := Kernel.isDefEq env {} raw.type clean.type | throwError "kernel rejected type conversion"\n  let assignment := Expr.letE '+tick+'checked raw.type (mkConst proof) (.bvar 0) false\n  let .ok _ := Kernel.check env {} assignment | throwError "kernel rejected raw typed assignment"\n  IO.println ((toJson rawDeps).compress)\n#print axioms '+thm+'\n':'  unless rawDeps.isEmpty do throwError "raw type dependencies not empty"\n  addDecl (.thmDecl {name := '+tick+checked+', levelParams := raw.levelParams, type := raw.type, value := mkConst proof})\n  let checkedDeps ← collectAxioms '+tick+checked+'\n  unless checkedDeps.isEmpty do throwError "raw exact assignment not axiom-free"\n#print axioms '+thm+'\n#print axioms '+checked+'\n'
+     writeFileSync(join(dir,chk+'.lean'),fresh)
+     const report=run('lean',[chk+'.lean'],{cwd:dir,env}),rawDeps=norm?JSON.parse(report.split('\n')[0]):[]
+     if(norm&&!rawDeps.length)throw Error('normalized raw dependency array empty')
+     if(report!==(norm?JSON.stringify(rawDeps)+'\n'+expected(thm):expected(thm)+expected(checked)))throw Error('bad fresh audit '+report)
+     writeFileSync(join(dir,rep),report)
+     results.push({source:p.name,id,theorem:thm,checked:norm?thm:checked,task:p.task,arithmeticStatement:p.ast,bridgePath:id+'/'+mod+'.lean',freshPath:id+'/'+chk+'.lean',reportPath:id+'/'+rep,normalized:norm,sourceTypeAxioms:rawDeps,normalizedType:norm?p.normalizedType:null,freshCheckKind:norm?'kernel_defeq_typed_let':'raw_source_declaration'})
+     writeFileSync(resultPath,JSON.stringify(results,null,2)+'\n');console.log('VERIFIED',p.name,mode,rawDeps, 'worker total',results.length);done=true;break
+    }catch(e){console.log('EXACT MISS',p.name,mode,e.message.slice(-800))}
+   }
+   if(!done)console.log('UNPORTED',p.name)
+  }
+ }catch(e){console.log('GROUP FAIL',id,e.message.slice(-1200))}
+}
+await worker.close()

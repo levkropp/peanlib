@@ -78,3 +78,11 @@ conservatively declines on fuel exhaustion; it is **not** an upstream-ready
 behavior-preserving full checker or proof of the shipped binary. Pointer and
 publication semantics, intended data binding, full inferences and the
 serialization/axiom closure acceptance path remain open.
+
+The [fourth milestone](refinement-m4/README.md) separately implements a
+restricted serialized-checking wrapper with complete offered-byte binding,
+full declaration policy checks, a Rust-native source tie and formal
+worklist/closure model proofs. It passes positive and negative real Rust
+fixtures on the unmodified baseline checker. The actual operational
+worklist/decoder/arena refinements and typechecking soundness remain open,
+so this is a promising restricted mode, not a replacement release verifier.

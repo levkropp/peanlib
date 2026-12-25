@@ -1,0 +1,72 @@
+[
+  {
+    "source": "Int.bodd_zero",
+    "id": "parity_auto_b08834f2b77d044a",
+    "alias": "sbit_auto_int_bodd_zero",
+    "normalizedType": "ibodd (0:Int)=false",
+    "theorem": "theorem sbit_auto_int_bodd_zero : ibodd (0:Int)=false := by\n  exact boolFromNatCF (ntestToNatCF Replay_parity_auto_b08834f2b77d044a.exportedNegative 0)"
+  },
+  {
+    "source": "Int.bodd_one",
+    "id": "parity_auto_b08834f2b77d044a",
+    "alias": "sbit_auto_int_bodd_one",
+    "normalizedType": "ibodd (1:Int)=true",
+    "theorem": "theorem sbit_auto_int_bodd_one : ibodd (1:Int)=true := by\n  exact boolFromNatCF (ntestToNatCF Replay_parity_auto_b08834f2b77d044a.exportedNegative 1)"
+  },
+  {
+    "source": "Int.bodd_two",
+    "id": "parity_auto_b08834f2b77d044a",
+    "alias": "sbit_auto_int_bodd_two",
+    "normalizedType": "ibodd (2:Int)=false",
+    "theorem": "theorem sbit_auto_int_bodd_two : ibodd (2:Int)=false := by\n  exact boolFromNatCF (ntestToNatCF Replay_parity_auto_b08834f2b77d044a.exportedNegative 2)"
+  },
+  {
+    "source": "Int.bodd_coe",
+    "id": "parity_auto_b08834f2b77d044a",
+    "alias": "sbit_auto_int_bodd_coe",
+    "normalizedType": "\u2200 n:Nat, ibodd (n:Int)=ntest n 0",
+    "theorem": "theorem sbit_auto_int_bodd_coe : \u2200 n:Nat, ibodd (n:Int)=ntest n 0 := by\n  intro n\n  apply boolFromNatCF\n  exact (ntestToNatCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n).trans (ntestToNatCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n).symm"
+  },
+  {
+    "source": "Int.bodd_add_div2",
+    "id": "parity_auto_b08834f2b77d044a",
+    "alias": "sbit_auto_int_bodd_add_div2",
+    "normalizedType": "\u2200 n:Int, cond (ibodd n) 1 0 + 2*Int.div2 n=n",
+    "theorem": "theorem sbit_auto_int_bodd_add_div2 : \u2200 n:Int, cond (ibodd n) 1 0 + 2*Int.div2 n=n := by\n  exact signedBoddAddDiv2CF Replay_parity_auto_b08834f2b77d044a.exportedNegative"
+  },
+  {
+    "source": "Int.bit_decomp",
+    "id": "parity_auto_b08834f2b77d044a",
+    "alias": "sbit_auto_int_bit_decomp",
+    "normalizedType": "\u2200 n:Int, Int.bit (ibodd n) (Int.div2 n)=n",
+    "theorem": "theorem sbit_auto_int_bit_decomp : \u2200 n:Int, Int.bit (ibodd n) (Int.div2 n)=n := by\n  intro n\n  exact (signedBitValCF _ _).trans ((intAddCommCF _ _).trans (signedBoddAddDiv2CF Replay_parity_auto_b08834f2b77d044a.exportedNegative n))"
+  },
+  {
+    "source": "Int.bodd_bit",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sbit_auto_int_bodd_bit",
+    "normalizedType": "\u2200 (b:Bool) (n:Int), ibodd (Int.bit b n)=b",
+    "theorem": "theorem sbit_auto_int_bodd_bit : \u2200 (b:Bool) (n:Int), ibodd (Int.bit b n)=b := by\n  exact signedBoddBitCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "Int.testBit_bit_zero",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sbit_auto_int_testbit_bit_zero",
+    "normalizedType": "\u2200 (b:Bool) (n:Int), itest (Int.bit b n) 0=b",
+    "theorem": "theorem sbit_auto_int_testbit_bit_zero : \u2200 (b:Bool) (n:Int), itest (Int.bit b n) 0=b := by\n  exact signedBoddBitCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "Int.testBit_bit_succ",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sbit_auto_int_testbit_bit_succ",
+    "normalizedType": "\u2200 (m:Nat) (b:Bool) (n:Int), itest (Int.bit b n) m.succ=itest n m",
+    "theorem": "theorem sbit_auto_int_testbit_bit_succ : \u2200 (m:Nat) (b:Bool) (n:Int), itest (Int.bit b n) m.succ=itest n m := by\n  intro m b n\n  exact signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative b n m"
+  },
+  {
+    "source": "Int.div2_bit",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sbit_auto_int_div2_bit",
+    "normalizedType": null,
+    "theorem": "theorem sbit_auto_int_div2_bit : \u2200 (b:Bool) (n:Int), Int.div2 (Int.bit b n)=n := by\n  exact signedDiv2BitCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  }
+]
