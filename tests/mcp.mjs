@@ -55,6 +55,18 @@ call('mathlib',{name:'Nat.odd_iff'},r=>{
   assert.deepEqual(r.exact.premises,[])
   assert.equal(sha(line(r.task)),r.sha256)
 })
+call('mathlib',{name:'Nat.multichoose_one_right'},r=>{
+  assert.equal(r.state,'verified')
+  assert.deepEqual(r.mathlibTypeAxioms,['Quot.sound','propext'])
+  assert.equal(r.exact.name,'Peanlib.AsMathlib.nat_multichoose_one_right')
+  assert.match(r.exact.view,/multiNat/)
+  assert.deepEqual(r.exact.axioms,[])
+  assert.deepEqual(r.exact.premises,[])
+})
+for(const [name,terms] of [['asc_factorial',[2,4,120]],['desc_factorial',[3,4,0]],
+    ['multichoose',[3,4,15]],['central_binom',[4,70]]]){
+  call('predicate',{name,terms},r=>assert.ok(r.closed&&r.ok&&!r.kernel))
+}
 call('mathlib',{name:'Nat.totient_prime'},r=>{
   assert.equal(r.state,'verified')
   assert.deepEqual(r.mathlibTypeAxioms,['Classical.choice','Quot.sound','propext'])

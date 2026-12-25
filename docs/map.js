@@ -2,12 +2,14 @@
 ;(()=>{
   const {$,esc,fmt,percent,file,link,pre,source,badge,buttons,norm,page}=PeanlibUI
   const {summary:s,files,grouped,lemmas}=Peanlib_header
-  const all=files.map(([path,key,verified,recognized,total,unknown,others,state,paOnly])=>({
-    path,key,verified,recognized,total,unknown,others,state,paOnly,search:norm(path+'.lean')}))
+  const scope=PeanlibScopeUI; if(scope.d.revision!==s.revision)throw Error("Scope revision does not match Mathlib")
+  const all=files.map(([path,key,verified,recognized,total,unknown,others,state,paOnly,nat,outside])=>({
+    path,key,verified,recognized,total,unknown,others,state,paOnly,nat,outside,search:norm(path+'.lean')}))
   const byPath=new Map(all.map(x=>[x.path,x]))
   const goals=new Map(Peanlib_arithmetic.goals.map(([n,p,l,f,req,hash,id,statement,needs,counterpart,typeAxioms,view])=>[n,{n,p,l,f,req,hash,id,statement,needs,counterpart,typeAxioms,view}]))
-  const statusOf=([name,,kind,ast])=>kind==='?'?'unknown':kind==='d'?'definition':ast?
-    (goals.get(name)?.id?'verified':goals.get(name)?.counterpart?'counterpart':'open'):'unreviewed'
+  const statusOf=([name,,kind,ast,cls])=>kind==='?'?'unknown':kind==='d'?'definition':
+    (cls==='arithmetic'||ast)?(goals.get(name)?.id?'verified':goals.get(name)?.counterpart?'counterpart':'open'):
+    cls==='nat'?'nat':'outside'
   const set=(id,v)=>{$(id).textContent=v}
   set('lemmaCount',fmt(lemmas))
   set('floor',s.floorPercent)
@@ -15,19 +17,27 @@
   set('verified',fmt(s.verified))
   set('paOnly',fmt(s.paOnly))
   set('open',fmt(s.awaitingProof))
-  set('unknown',fmt(s.unclassified))
+  set('outside',fmt(s.outside))
   set('knownCount',fmt(s.verified)+' / '+fmt(s.recognized)+' · '+percent(s.recognizedPercent))
   $('meter').max=s.recognized
   $('meter').value=s.verified
   set('pin','Mathlib @ '+s.revision.slice(0,8)+' ↗')
   $('pin').href='https://github.com/leanprover-community/mathlib4/tree/'+s.revision+'/Mathlib'
   set('methodCount','We scanned all '+fmt(s.files)+' Mathlib source files in this revision. The global denominator includes '+fmt(s.theorems)+
-    ' named theorems and '+fmt(s.unresolved)+' unresolved names, even when the arithmetic encoding is unknown. '+fmt(s.otherDeclarations)+
-    ' other declarations are available in the explorer. '+fmt(s.verified)+' source matches use '+fmt(s.distinctStatements)+' distinct pinned PA formulas. Filters never change the totals.')
+    ' named theorems and '+fmt(s.unresolved)+' unresolved names. Every theorem slot is classified syntactically: '+fmt(s.recognized)+
+    ' arithmetic targets accepted by the current grammar, '+fmt(s.nat)+' first-order statements about Nat outside that grammar, and '+fmt(s.outside)+
+    ' statements outside the Nat fragment. '+fmt(s.otherDeclarations)+' other declarations are available in the explorer. '+fmt(s.verified)+
+    ' source matches use '+fmt(s.distinctStatements)+' distinct pinned PA formulas. Filters never change the totals.')
   $('scopeLinks').innerHTML=file('sources/mathlib.json','Source inventory')+file('survey/Scan.lean','Signature scanner')+
     file('sources/targets.json','Target hashes')+file('sources/counterparts.json','PA translations')+file('sources/type-dependencies.json','Type audits')+file('sources/comparisons.json','Comparison record')+link('guide.html#evidence','Replay the checks')
   for(const key of Object.keys(grouped).sort())$('area').add(new Option(key+' ('+fmt(grouped[key])+')',key))
-  const loaded=new Set(),pending=new Map()
+  for(const [i,lane] of scope.d.lanes.entries())$('scopeLane').add(new Option(scope.label(i),lane))
+  $('scopeLegend').innerHTML=scope.d.lanes.map((_,i)=>'<span><i class="mark" style="background:'+scope.color(i)+'"></i>'+esc(scope.label(i))+'</span>').join('')
+  const loaded=new Set(),pending=new Map(),scopeLoaded=new Set(),scopePending=new Map()
+  globalThis.PeanlibScopeCatalog={add(key,rows){if(!Object.hasOwn(grouped,key))throw Error('Unknown scope catalog');for(const [path,data] of rows){const f=byPath.get(path);if(!f||f.key!==key)throw Error('Inconsistent scope catalog');f.scopeRows=data}scopeLoaded.add(key)}}
+  function loadScope(key){if(scopeLoaded.has(key))return Promise.resolve();if(!scopePending.has(key))scopePending.set(key,new Promise((ok,fail)=>{const node=document.createElement('script');node.src='scope-catalog/'+key+'.js';const error=()=>{scopePending.delete(key);fail(Error('Could not load scope catalog '+key))};node.onload=()=>scopeLoaded.has(key)?ok():error();node.onerror=error;document.head.appendChild(node)}));return scopePending.get(key)}
+  function scopeOf(f,d){if(!f.scopeRows||!f.decls)return null;if(f.scopeRows.length!==f.decls.length)throw Error('Scope and source catalogs differ for '+f.path);if(!f.scopeByDecl)f.scopeByDecl=new Map(f.decls.map((row,i)=>[row,f.scopeRows[i]]));return f.scopeByDecl.get(d)||null}
+  function matchesLane(f,d){const rec=scopeOf(f,d);return !$('scopeLane').value||(rec&&scope.accepts(rec[0],$('scopeLane').value))}
   globalThis.PeanlibIndex={add(key,rows){
     if(!Object.hasOwn(grouped,key))throw Error('Unknown catalog')
     for(const [path,,imports,decls] of rows){
@@ -38,7 +48,7 @@
     }
     loaded.add(key)
   }}
-  function load(key){
+  function loadBase(key){
     if(loaded.has(key))return Promise.resolve()
     if(!pending.has(key))pending.set(key,new Promise((ok,fail)=>{
       const node=document.createElement('script')
@@ -51,7 +61,10 @@
     return pending.get(key)
   }
 
+  function load(key){return Promise.all([loadBase(key),loadScope(key)])}
+
   const home=byPath.get('Data/Nat/Dist')??all[0]
+  let colorMode='proof'
   let active=home,focus='',shown=all,view='map',at=0,rev=0,detailRev=0,filter='',matches=new Map()
   const size=10
   function error(e){$('detail').innerHTML='<p role="alert" class="error">'+esc(e.message)+'</p>'}
@@ -94,6 +107,8 @@
     const [name,line]=d,target=goals.get(name),state=statusOf(d)
     let html='<div class="crumbs">'+local(f,'','← '+f.path+'.lean')+badge(state)+'</div><h3><code>'+esc(name)+'</code></h3>'+
       '<div class="links">'+link(source(f.path,line),'Mathlib line '+line+' ↗')+'</div>'
+    const rec=scopeOf(f,d)
+    if(rec){const [lane,ev,st]=rec,review=scope.d.reviews[f.path+'\0'+name];html+='<div class="scope-inspector"><h4>Research scope</h4><p><i class="mark" style="background:'+scope.color(lane)+'"></i> '+esc(scope.label(lane))+'</p><p class="small">'+esc(scope.evidenceText(scope.d.evidence[ev]))+' · '+esc(scope.statusText(scope.d.statuses[st]))+'</p><p class="small">This is an encoding review route, not PA proof credit.</p>'+ (review?'<p class="small"><b>Proposed encoding:</b> '+esc(review.encoding)+'</p><p class="small"><b>Next obligation:</b> '+esc(review.obligation)+'</p>':'')+'</div>'}
     if(state==='verified'){
       html+='<div class="statement">'+esc(target.statement)+'</div><p class="small">PA certificate · standalone Lean proof · exact Mathlib type. This comparison uses the unconditional negative export and has zero axiom dependencies.</p>'+
         buttons(target.id)+'<div class="links">'+link('library.html#'+target.id,'Use '+target.id+' →')+file('sources/comparisons.json','Comparison')+'</div>'
@@ -110,7 +125,8 @@
         link('guide.html#counterparts','Why is the comparison open?')+'</div>'
     }else{
       const explanation={open:'This statement has an arithmetic translation. The translation is a proposed goal. It has no verified port here.',
-        unreviewed:'The current arithmetic grammar does not recognize this theorem. Its PA status is unknown.',
+        nat:'This is a first-order statement about Nat outside the current arithmetic translation grammar. It is not an accepted PA target yet, but extending the grammar or adding an interpretation could bring it into scope.',
+        outside:'This theorem lies outside the first-order Nat fragment: its type involves another data type, a higher-order object, typeclasses or functions.',
         unknown:'The source index contains this name, but the compiled declaration kind was unresolved. It remains in the denominator.',
         definition:'This declaration is available for context. Only theorem slots count toward coverage.'}
       html+='<p class="small">'+explanation[state]+'</p>'
@@ -128,7 +144,7 @@
   async function inspect(){
     const token=++detailRev,f=active,aside=$('detail')
     if(!shown.length){aside.innerHTML='<h3>No selection</h3><p class="small">Clear your search to see every file again.</p>';return}
-    if(!f.decls){
+    if(!f.decls||!f.scopeRows){
       aside.innerHTML='<h3>'+esc(f.path)+'</h3><p class="small">Reading source index…</p>'
       await load(f.key)
       if(token!==detailRev)return
@@ -137,12 +153,13 @@
     if(d){aside.innerHTML=showDeclaration(f,d);handles();return}
     const parts=f.path.split('/'),name=parts.pop()
     const match=matches.get(f.path)
-    const sourceNames=match?.length?match:f.decls
-    const order={verified:0,counterpart:1,open:2,unreviewed:3,unknown:4,definition:5}
+    const sourceNames=(match?.length?match:f.decls).filter(row=>matchesLane(f,row))
+    const order={verified:0,counterpart:1,open:2,nat:3,outside:4,unknown:5,definition:6}
     const ordered=[...sourceNames].sort((a,b)=>order[statusOf(a)]-order[statusOf(b)]||a[1]-b[1])
-    const counts=fmt(f.verified)+' verified · '+fmt(f.paOnly)+' awaiting comparison · '+fmt(f.recognized-f.verified-f.paOnly)+' awaiting proof · '+fmt(f.total-f.recognized)+' to classify'
+    const counts=fmt(f.verified)+' verified · '+fmt(f.paOnly)+' awaiting comparison · '+fmt(f.recognized-f.verified-f.paOnly)+' awaiting proof · '+
+      fmt(f.nat)+' Nat outside grammar · '+fmt(f.outside)+' outside Nat fragment'+(f.unknown?' · '+fmt(f.unknown)+' unresolved':'')
     aside.innerHTML='<div class="crumbs"><span>'+esc(['Mathlib',...parts].join(' / '))+'</span>'+badge(f.state)+'</div>'+
-      '<h3>'+esc(name)+'.lean</h3><p class="small">'+counts+'</p><div class="links">'+link(source(f.path),'View source ↗')+
+      '<h3>'+esc(name)+'.lean</h3><p class="small">'+counts+'</p><div class="scope-inspector"><h4>Research lanes in this file</h4><p class="small">'+scope.counts(f.path,true).map(([i,n])=>esc(scope.label(i))+' · '+fmt(n)).join('  |  ')+'</p></div><div class="links">'+link(source(f.path),'View source ↗')+
       '<a href="'+esc(pathLink(f))+'">Permalink</a></div>'+
       '<details><summary>'+fmt(f.imports.length)+' direct Mathlib imports</summary><div class="stack">'+
       f.imports.map(p=>local(byPath.get(p),'',p+'.lean')).join('')+'</div></details>'+
@@ -152,7 +169,7 @@
       const n=60
       const box=$('declarations')
       box.innerHTML=ordered.slice(i*n,i*n+n).map(row=>
-        '<button class="row" data-name="'+esc(row[0])+'"><span>'+esc(row[0])+'</span>'+badge(statusOf(row))+'</button>').join('')
+        '<button class="row" data-name="'+esc(row[0])+'"><span>'+esc(row[0])+(colorMode==='scope'&&scopeOf(f,row)?'<small>'+esc(scope.label(scopeOf(f,row)[0]))+'</small>':'')+'</span>'+badge(statusOf(row))+'</button>').join('')
       box.querySelectorAll('button').forEach(b=>b.onclick=()=>goToFile(f,b.dataset.name))
       box.scrollTop=0
       $('dpager').hidden=ordered.length<=n
@@ -162,8 +179,9 @@
     handles()
   }
 
-  const canvas=$('map'),tooltip=$('tooltip'),box=$('drawing')
-  const colors={matched:'#109f71',partial:'#eb9e37',ready:'#7465ed',counterpart:'#2180b5',unreviewed:'#c6ccdb',other:'#e8ebf1'}
+  const canvas=$('map'),tooltip=$('tooltip'),box=$('drawing'),hoverCell=$('hoverCell')
+  const scopeColor=f=>scope.color(scope.dominant(f.path,$('scopeLane').value))
+  const colors={matched:'#109f71',partial:'#eb9e37',ready:'#7465ed',counterpart:'#2180b5',nat:'#9a86d6',outside:'#c6ccdb',other:'#e8ebf1'}
   let cols=0,step=0,pad=3
   function draw(){
     if(view!=='map'||!shown.length)return
@@ -182,7 +200,7 @@
     const side=step-(step>=11?2:1)
     for(let i=0;i<shown.length;i++){
       const f=shown[i],x=pad+(i%cols)*step,y=pad+Math.floor(i/cols)*step
-      ctx.fillStyle=colors[f.state]
+      ctx.fillStyle=colorMode==='scope'?scopeColor(f):colors[f.state]
       ctx.fillRect(x,y,side,side)
     }
     const i=shown.indexOf(active)
@@ -196,20 +214,20 @@
   function hit(e){
     const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left-pad,y=e.clientY-rect.top-pad
     const c=Math.floor(x/step),r=Math.floor(y/step)
-    return r>=0&&c>=0&&c<cols?shown[r*cols+c]:null
+    return step>0&&r>=0&&c>=0&&c<cols?shown[r*cols+c]:null
   }
   canvas.onpointermove=e=>{
-    const f=hit(e)
-    tooltip.hidden=!f
-    if(!f)return
-    tooltip.innerHTML='<b>'+esc(f.path)+'.lean</b><span>'+fmt(f.verified)+' verified · '+fmt(f.total)+' potential targets</span>'
-    const r=box.getBoundingClientRect()
-    tooltip.style.left=Math.max(0,Math.min(r.width-tooltip.offsetWidth,e.clientX-r.left+13))+'px'
-    tooltip.style.top=Math.max(0,Math.min(r.height-tooltip.offsetHeight,e.clientY-r.top-55))+'px'
+    const f=hit(e);tooltip.hidden=hoverCell.hidden=!f;if(!f)return
+    const i=shown.indexOf(f),x=pad+(i%cols)*step,y=pad+Math.floor(i/cols)*step,side=step-(step>=11?2:1)
+    hoverCell.style.left=x+'px';hoverCell.style.top=y+'px';hoverCell.style.width=side+'px';hoverCell.style.height=side+'px'
+    const lane=scope.dominant(f.path,$('scopeLane').value)
+    tooltip.innerHTML='<b>'+esc(f.path)+'.lean</b><span>'+fmt(f.verified)+' exact ports · '+fmt(f.recognized)+' current arithmetic · '+fmt(f.total)+' theorem slots</span>'+(lane===undefined?'':'<span class="tooltip-lane">'+esc(scope.label(lane))+' · review lane</span>')
+    const r=box.getBoundingClientRect();const pos=scope.tooltipPosition(r.width,r.height,tooltip.offsetWidth,tooltip.offsetHeight,x,y,side,side)
+    tooltip.style.left=pos.left+'px';tooltip.style.top=pos.top+'px'
   }
-  canvas.onpointerleave=()=>tooltip.hidden=true
+  canvas.onpointerleave=()=>{tooltip.hidden=hoverCell.hidden=true}
   canvas.onclick=e=>{
-    const f=hit(e);tooltip.hidden=true
+    const f=hit(e);tooltip.hidden=hoverCell.hidden=true
     if(f){route(f);if(innerWidth<=850)$('detail').scrollIntoView({block:'nearest'})}
   }
   canvas.onkeydown=e=>{
@@ -223,7 +241,7 @@
       const found=matches.get(f.path)
       return '<button class="row '+(active===f?'selected':'')+'" data-i="'+i+'"><span><strong>'+esc(f.path)+'.lean</strong><small>'+
         (found?.length?esc(found[0][0])+(found.length>1?' +'+fmt(found.length-1)+' more':''):fmt(f.total)+' theorem slots · '+fmt(f.verified)+' verified')+
-        '</small></span>'+badge(f.state)+'</button>'
+        '</small></span>'+(colorMode==='scope'?'<span class="tag"><i class="mark" style="background:'+scopeColor(f)+'"></i>'+esc(scope.label(scope.dominant(f.path,$('scopeLane').value))||'Other')+'</span>':badge(f.state))+'</button>'
     }).join('')
     $('results').querySelectorAll('button').forEach(b=>b.onclick=()=>{
       const f=subset[Number(b.dataset.i)],m=matches.get(f.path)
@@ -239,13 +257,14 @@
     $('mapView').hidden=view!=='map'||!shown.length
     $('listView').hidden=view!=='list'||!shown.length
     $('empty').hidden=shown.length>0
-    tooltip.hidden=true
+    tooltip.hidden=hoverCell.hidden=true
+    $('proofMode').setAttribute('aria-pressed',String(colorMode==='proof'));$('scopeMode').setAttribute('aria-pressed',String(colorMode==='scope'));$('proofLegend').hidden=colorMode!=='proof';$('scopeLegend').hidden=colorMode!=='scope';$('mapHint').textContent=colorMode==='scope'?'Each square is a file; color shows its dominant research lane, not PA expressibility. Select a square to see individual declarations.':'Each square is one file. Select a square or use the arrow keys to inspect its declarations.'
     if(view==='map')draw()
     else if(shown.length)list()
   }
   function clear(){
     rev++
-    $('query').value='';$('area').value='';$('state').value=''
+    $('query').value='';$('area').value='';$('state').value='';$('scopeLane').value=''
   }
   function accept(f,kind){
     if(!kind)return true
@@ -253,11 +272,13 @@
     if(kind==='arithmetic')return f.recognized>0
     if(kind==='counterpart')return f.paOnly>0
     if(kind==='unproved')return f.recognized>f.verified+f.paOnly
+    if(kind==='nat')return f.nat>0
+    if(kind==='outside')return f.outside>0
     return f.state===kind
   }
   async function search(){
     const token=++rev,q=norm($('query').value).replace(/^mathlib /,''),area=$('area').value,state=$('state').value
-    const pool=all.filter(f=>(!area||f.key===area)&&accept(f,state))
+    const lane=$('scopeLane').value;const pool=all.filter(f=>(!area||f.key===area)&&accept(f,state)&&(!lane||scope.counts(f.path,true).some(([id])=>scope.accepts(id,lane))))
     if(q){
       set('resultCount','Searching…')
       const groups=[...new Set(pool.map(f=>f.key))]
@@ -268,7 +289,7 @@
     shown=pool.filter(f=>{
       if(!q)return true
       if(!f.terms)f.terms=f.decls.map(row=>norm(row[0]))
-      const hits=f.decls.filter((_,i)=>f.terms[i].includes(q))
+      const hits=f.decls.filter((row,i)=>f.terms[i].includes(q)&&matchesLane(f,row))
       if(hits.length)matches.set(f.path,hits)
       return hits.length||f.search.includes(q)
     })
@@ -283,6 +304,9 @@
   let timer
   $('query').oninput=()=>{rev++;clearTimeout(timer);timer=setTimeout(()=>search().catch(error),110)}
   $('area').onchange=$('state').onchange=()=>search().catch(error)
+  $('scopeLane').onchange=()=>{if($('scopeLane').value)colorMode='scope';search().catch(error)}
+  $('proofMode').onclick=()=>{colorMode='proof';render();inspect().catch(error)}
+  $('scopeMode').onclick=()=>{colorMode='scope';render();inspect().catch(error)}
   $('reset').onclick=()=>{clearTimeout(timer);clear();filter='';matches.clear();shown=all;at=0;view='map';route(home)}
   $('tiles').onclick=()=>{view='map';render()}
   $('rows').onclick=()=>{view='list';at=0;render()}

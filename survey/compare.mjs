@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {availableParallelism} from 'node:os'
 import {resolve,delimiter} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {here,save,sha,pretty,read,run,pin} from '../tools/environment.mjs'
@@ -71,7 +72,8 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
     console.log('Generated comparison sources under '+stage+' without running Lean.')
   }else{
     leanPin()
-    const log=await checkPlan(stage,plan,Number(process.env.PEANLIB_JOBS??'2'))
+    const defaultJobs=Math.max(1,Math.min(16,availableParallelism()))
+    const log=await checkPlan(stage,plan,Number(process.env.PEANLIB_JOBS??defaultJobs))
     save(stage+'pure.log',log)
     assert.doesNotMatch(log,/depends on axioms:|uses .*sorry|error:/)
     assert.equal(log.match(/does not depend on any axioms/g)?.length,6*(rows.length+support.length))

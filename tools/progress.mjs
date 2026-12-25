@@ -18,12 +18,13 @@ export function floorPercent(n,d){
   assert.ok(Number.isSafeInteger(n)&&Number.isSafeInteger(d)&&0<=n&&n<=d&&d>0)
   return (Number(10000000n*BigInt(n)/BigInt(d))/1e5).toFixed(5)
 }
-export function classify({verified,recognized,total,paOnly=0}){
+export function classify({verified,recognized,total,paOnly=0,nat=0}){
   if(verified>0&&total===verified)return 'matched'
   if(verified>0)return 'partial'
   if(paOnly>0)return 'counterpart'
   if(recognized>0)return 'ready'
-  return total?'unreviewed':'other'
+  if(nat>0)return 'nat'
+  return total?'outside':'other'
 }
 export function inventory(){
   const catalog=loadCatalog()
@@ -49,20 +50,23 @@ export function inventory(){
     assert.ok(!compared.has(name))
   }
   const files=[],grouped={}
-  let verified=0,recognized=0,total=0,reviewedFiles=0,started=0
+  let verified=0,recognized=0,total=0,nat=0,outside=0,reviewedFiles=0,started=0
   for(const {path,key,decls} of catalog.files.values()){
-    const count={path,key,verified:0,paOnly:0,recognized:0,total:0,unknown:0,others:0}
-    for(const [name,,kind,ast] of decls){
+    const count={path,key,verified:0,paOnly:0,recognized:0,total:0,unknown:0,others:0,nat:0,outside:0}
+    for(const [name,,kind,ast,cls] of decls){
       if(kind==='d'){count.others++;continue}
       if(kind==='?')count.unknown++
       count.total++
-      if(ast){
+      if(cls==='arithmetic'){
+        assert.ok(ast)
         count.recognized++
         if(compared.has(name)){
           assert.equal(all.get(name).path,path)
           count.verified++
         }else if(translated.has(name))count.paOnly++
-      }
+      }else if(cls==='nat')count.nat++
+      else if(cls==='outside')count.outside++
+      else assert.equal(kind,'?','Missing classification for '+name)
     }
     count.state=classify(count)
     if(count.state==='matched')reviewedFiles++
@@ -71,10 +75,15 @@ export function inventory(){
     verified+=count.verified
     recognized+=count.recognized
     total+=count.total
+    nat+=count.nat
+    outside+=count.outside
     grouped[key]=(grouped[key]||0)+1
   }
   assert.equal(total,stats.theorems+stats.unresolved)
+  assert.equal(total,recognized+nat+outside+stats.unresolved)
   assert.equal(recognized,stats.recognized)
+  assert.equal(nat,stats.nat)
+  assert.equal(outside,stats.outside)
   assert.equal(verified,matches.length)
   const paOnly=translated.size,awaitingProof=recognized-verified-paOnly
   assert.ok(total>=recognized&&awaitingProof>=0)
@@ -82,7 +91,7 @@ export function inventory(){
   files.sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0)
   const distinctStatements=new Set(matches.map(r=>r.task)).size
   const summary={distinctStatements,revision:manifest.revision,files:files.length,theorems:stats.theorems,unresolved:stats.unresolved,
-    otherDeclarations:stats.others,total,verified,recognized,open:recognized-verified,unclassified:total-recognized,
+    otherDeclarations:stats.others,total,verified,recognized,nat,outside,open:recognized-verified,
     typeDependencies:[...typeAxioms.values()].filter(deps=>deps.length).length,
     normalized:matches.filter(m=>m.normalized).length,
     started,paOnly,awaitingProof,allTheoremsMatched:reviewedFiles,
@@ -93,7 +102,7 @@ export function inventory(){
 export function status({summary}){
   return {theory:'pa',peanis:pin,scope:'All source-indexed theorem declarations in pinned Mathlib plus unresolved names',
     ...summary,exactPAProvableDenominator:null,
-    note:'The lower bound divides verified ports by all potential theorem slots. Open comparisons include verified PA translations awaiting an exact Lean type match and targets awaiting a PA proof. Neither percentage classifies PA provability.'}
+    note:'The lower bound divides verified ports by all potential theorem slots. Open comparisons include verified PA translations awaiting an exact Lean type match and targets awaiting a PA proof. Each slot is classified syntactically as arithmetic, nat or outside; these classes describe the inventory grammar, not PA provability.'}
 }
 
 export function lookup(data,name){
@@ -125,7 +134,7 @@ export function snapshot(){
   })
   const goals=[...all.values()].map(x=>[x.name,x.path,x.line,x.task[1],x.requires,x.sha256,
     compared.get(x.name)?.id??null,compared.get(x.name)?.statement??null,compared.get(x.name)?.needs??[],translated.get(x.name)??null,data.typeAxioms.get(x.name),compared.get(x.name)?.exactView??null])
-  const outline=files.map(x=>[x.path,x.key,x.verified,x.recognized,x.total,x.unknown,x.others,x.state,x.paOnly])
+  const outline=files.map(x=>[x.path,x.key,x.verified,x.recognized,x.total,x.unknown,x.others,x.state,x.paOnly,x.nat,x.outside])
   return {header:{summary,grouped,files:outline,peanis:pin,lemmas:names.length,explicit},
     arithmetic:{goals},library:{names,definitions:json('formulas.json').definitions}}
 }
@@ -149,7 +158,7 @@ export function pages(write=false){
     '<!-- progress:start -->',
     '**'+data.header.lemmas+' standalone PA lemmas** · '+data.library.definitions.length+' predicate templates · **'+s.verified+' exact Mathlib matches** ('+s.distinctStatements+' distinct pinned formulas).',
     '',
-    'Across the entire pinned tree, '+s.verified+' / '+s.total+' possible theorem slots gives a conservative floor of **'+s.floorPercent+'%**. The scanner recognizes '+s.recognized+' arithmetic targets. '+s.unclassified+' potential targets remain unclassified.',
+    'Across the entire pinned tree, '+s.verified+' / '+s.total+' possible theorem slots gives a conservative floor of **'+s.floorPercent+'%**. The scanner recognizes '+s.recognized+' arithmetic targets. Every source-indexed theorem slot is classified: '+s.nat+' are first-order statements about Nat outside the current grammar, '+s.outside+' lie outside the Nat fragment, and '+s.unresolved+' names remain unresolved. Classification describes the current inventory grammar, not PA provability.',
     '',
     'The kernel matched **'+s.normalized+'** of these ports through axiom-free, definitionally equal types. '+s.paOnly+' PA translations await exact comparison. '+s.awaitingProof+' recognized targets await a PA proof. Only exact matches count toward the percentage.',
     '<!-- progress:end -->'

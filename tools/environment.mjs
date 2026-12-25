@@ -1,4 +1,5 @@
-import {spawnSync,spawn} from 'node:child_process'
+import {spawnSync,spawn,execFile} from 'node:child_process'
+import {promisify} from 'node:util'
 import {createInterface} from 'node:readline'
 import {existsSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {join,resolve,dirname} from 'node:path'
@@ -25,6 +26,19 @@ export function run(cmd,args,{status=0,cwd=root,...options}={}){
   const p=spawnSync(cmd,args,{cwd,encoding:'utf8',timeout:1800000,maxBuffer:256<<20,windowsHide:true,...options})
   if(p.error)throw p.error
   if(p.status!==status)throw Error(cmd+' '+args.join(' ')+' returned '+(p.signal||p.status)+'\n'+(p.stderr||'').slice(-1000)+'\n'+(p.stdout||'').slice(-1800))
+  return p.stdout.replaceAll('\r\n','\n')
+}
+const execute=promisify(execFile)
+export async function runAsync(cmd,args,{status=0,cwd=root,timeout=1800000,maxBuffer=256<<20,windowsHide=true,...options}={}){
+  let p
+  try{
+    p=await execute(cmd,args,{cwd,encoding:'utf8',timeout,maxBuffer,windowsHide,...options})
+  }catch(e){
+    if(typeof e.code==='number'&&e.code===status)return (e.stdout??'').replaceAll('\r\n','\n')
+    if(e.stdout===undefined&&e.stderr===undefined)throw e
+    throw Error(cmd+' '+args.join(' ')+' returned '+(e.signal||e.code)+'\n'+(e.stderr||'').slice(-1000)+'\n'+(e.stdout||'').slice(-1800))
+  }
+  if(status!==0)throw Error(cmd+' '+args.join(' ')+' returned '+status+'\n'+(p.stderr||'').slice(-1000)+'\n'+(p.stdout||'').slice(-1800))
   return p.stdout.replaceAll('\r\n','\n')
 }
 export const git=(cwd,...args)=>run('git',['--no-replace-objects','-c','safe.directory='+resolve(cwd).replaceAll('\\','/'),'-C',cwd,...args]).trimEnd()

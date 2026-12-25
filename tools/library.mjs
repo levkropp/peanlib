@@ -1,6 +1,7 @@
 // A portable Peanis local library. There is no trusted registration event.
 // Linking copies the minimal dependency closure into the proof field.
 import {readFileSync,existsSync,writeFileSync} from 'node:fs'
+import {availableParallelism} from 'node:os'
 import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
 import {entries} from './proofs.mjs'
@@ -87,17 +88,51 @@ export function link(rows,task,draft){
   return result
 }
 
-export async function auditLibrary(rows){
-  await trialSession(async check=>{
-    // The checker must inspect even unused declarations.
-    const request=['pa',['=',0,0],['library',rows,'rfl']]
-    const r=await check(request)
-    assert.ok(r.ok&&r.theory==='pa'&&!r.issues.length)
-    for(const [name] of rows)assert.ok(r.imports.includes(name),name)
-    const broken=structuredClone(request)
-    broken[2][1].at(-1)[2]='?'
-    assert.equal((await check(broken)).ok,false)
-  })
+function auditChunks(rows,jobs){
+  if(jobs===1||rows.length<2)return [rows]
+  const count=Math.min(rows.length,Math.max(jobs,Math.round(jobs*1.5)))
+  const by=new Map(rows.map(row=>[row[0],row]))
+  const chunks=[]
+  for(let i=0;i<count;i++){
+    const lo=Math.floor(i*rows.length/count),hi=Math.floor((i+1)*rows.length/count)
+    if(lo>=hi)continue
+    const keep=new Set()
+    const include=name=>{
+      if(keep.has(name)||!by.has(name))return
+      keep.add(name)
+      for(const dep of refs(by.get(name)[2]))include(dep)
+    }
+    for(let j=lo;j<hi;j++)include(rows[j][0])
+    chunks.push(rows.filter(([name])=>keep.has(name)))
+  }
+  return chunks.sort((a,b)=>b.length-a.length)
+}
+export async function auditLibrary(rows,jobs=Math.max(1,Math.min(16,availableParallelism()))){
+  assert.ok(Number.isSafeInteger(jobs)&&jobs>=1&&jobs<=16,'Use audit jobs 1..16')
+  const chunks=auditChunks(rows,jobs)
+  let next=0,failure
+  async function worker(){
+    await trialSession(async check=>{
+      while(!failure){
+        const chunk=chunks[next++]
+        if(!chunk)break
+        try{
+          // The checker must inspect even unused declarations.
+          const request=['pa',['=',0,0],['library',chunk,'rfl']]
+          const r=await check(request)
+          assert.ok(r.ok&&r.theory==='pa'&&!r.issues.length)
+          for(const [name] of chunk)assert.ok(r.imports.includes(name),name)
+          const broken=structuredClone(request)
+          broken[2][1].at(-1)[2]='?'
+          assert.equal((await check(broken)).ok,false)
+        }catch(e){failure??=e;throw e}
+      }
+    })
+  }
+  const workers=Array.from({length:Math.min(jobs,chunks.length)},worker)
+  const results=await Promise.allSettled(workers)
+  const stopped=results.find(r=>r.status==='rejected')
+  if(stopped)throw failure??stopped.reason
 }
 function input(file){return parse(readFileSync(resolve(file),'utf8'))}
 if(process.argv[1]?.replaceAll('\\','/').endsWith('/tools/library.mjs')){

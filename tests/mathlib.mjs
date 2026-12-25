@@ -14,7 +14,7 @@ const inherit=args.includes('--lean-path')
 const base=environment(checkout(),inherit)
 mkdirSync(here('.work'),{recursive:true})
 const tmp=mkdtempSync(here('.work','conversion-'))
-const dir=join(tmp,'View'),names=['Nat.odd_iff','Nat.prime_two','Nat.dist_comm','Nat.totient_two']
+const dir=join(tmp,'View'),names=['Nat.odd_iff','Nat.prime_two','Nat.dist_comm','Nat.totient_two','Nat.multichoose_one_right']
 const cli=(args,status=0)=>run(process.execPath,['peanlib.mjs',...args],{status})
 const input=name=>readFileSync(join(dir,name),'utf8')
 const env={...base,LEAN_PATH:[dir,base.LEAN_PATH].join(delimiter)}
@@ -28,9 +28,9 @@ assert.deepEqual(r.mathlib.axioms,[])
 assert.equal(r.mathlib.importChecked,true)
 assert.equal(r.mathlib.kernel,true)
 assert.deepEqual(r.mathlib.exports.map(x=>x.name),names)
-assert.deepEqual(r.mathlib.exports.map(x=>x.normalized),[true,true,false,true])
+assert.deepEqual(r.mathlib.exports.map(x=>x.normalized),[true,true,false,true,true])
 assert.deepEqual(r.mathlib.exports.map(x=>x.mathlibTypeAxioms),[
-  ['propext'],['propext'],[],['Classical.choice','Quot.sound','propext']])
+  ['propext'],['propext'],[],['Classical.choice','Quot.sound','propext'],['Quot.sound','propext']])
 for(const item of r.mathlib.exports){
   assert.deepEqual(item.axioms,[])
   assert.deepEqual(item.premises,[])

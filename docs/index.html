@@ -5,9 +5,9 @@
 <meta name="color-scheme" content="light">
 <title>Peanlib · Mathlib in Peano arithmetic</title>
 <meta name="description" content="Explore PA certificates, standalone Lean proofs and the full pinned Mathlib source inventory.">
-<link rel="icon" href="peanis.svg"><link rel="stylesheet" href="site.css">
+<link rel="icon" href="peanis.svg"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="scope.css">
 <script defer src="header.js"></script><script defer src="arithmetic.js"></script>
-<script defer src="site.js"></script><script defer src="map.js"></script>
+<script defer src="site.js"></script><script defer src="scope-map.js"></script><script defer src="scope-explorer.js"></script><script defer src="map.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip navigation</a>
@@ -34,7 +34,7 @@
         <div><span><i class="mark matched"></i>Exact ports</span><strong id="verified">—</strong></div>
         <div><span><i class="mark counterpart"></i>Awaiting match</span><strong id="paOnly">—</strong></div>
         <div><span><i class="mark ready"></i>Awaiting proof</span><strong id="open">—</strong></div>
-        <div><span><i class="mark unreviewed"></i>To classify</span><strong id="unknown">—</strong></div>
+        <div><span><i class="mark outside"></i>Outside Nat fragment</span><strong id="outside">-</strong></div>
       </div>
       <div class="metertext"><span>Recognized arithmetic across Mathlib</span><b id="knownCount"></b></div>
       <progress id="meter" aria-label="Progress among automatically recognized statements" value="0" max="1"></progress>
@@ -44,13 +44,14 @@
     <div class="prose">
       <p id="methodCount"></p>
       <p>PA provability is undecidable in general. Abstract objects may admit several arithmetic encodings. We cannot give an exact total for “everything in Mathlib that PA can prove.” Counting every possible theorem slot gives a conservative minimum for the share ported within this named inventory. Percentages round down.</p>
-      <p>The second meter uses the arithmetic grammar across <strong>all</strong> files. It can shrink when the grammar grows. A well-formed translation earns no proof credit. An unclassified theorem may be portable. We do not count declarations outside the source index, including compiler helpers, Lean core and external packages.</p>
+      <p>The second meter uses the arithmetic grammar across <strong>all</strong> files. It can shrink when the grammar grows. A well-formed translation earns no proof credit. Every source-indexed theorem slot is classified syntactically: arithmetic targets accepted by the current grammar, first-order Nat statements outside that grammar, statements outside the Nat fragment, or unresolved source-indexed names. A theorem classified as Nat-only may become portable when the grammar or an interpretation grows; the classification does not assert PA unprovability. We do not count declarations outside the source index, including compiler helpers, Lean core and external packages.</p>
       <p>A verified port needs an unchanged PA task, successful Peanis verification, a standalone replay, a Lean equivalence for the exported proposition and a proof accepted at the exact original Mathlib type. A file marked “All matched” has a match for every indexed theorem and no unresolved names. Definitions and infrastructure are tracked separately.</p>
       <p>Every proof in Peanlib is PA. An entry awaiting a match already has a PA certificate and a Lean replay. Only a kernel check against the original Mathlib type earns exact credit. This includes definitionally equal, axiom-free types. <a href="guide.html#counterparts">See how conversion works.</a></p>
       <div id="scopeLinks" class="links"></div>
     </div>
   </details>
 
+  <section class="paper scope-teaser" aria-label="Research scope audit"><div><div class="overline">New scope audit · pinned Mathlib</div><h3>54,087 prioritized theorem slots</h3><p>Source-only review identified 42,334 leads; elaborated Lean type footprints expand the review queue to 54,087. All 257,452 source declaration slots were indexed. These are research leads, not a claim of PA expressibility.</p></div><a class="button primary" href="scope.html">Explore research scope →</a></section>
   <section class="explore" aria-labelledby="exploreTitle">
     <div class="sectionTitle"><h2 id="exploreTitle">Source explorer</h2><a class="pin" id="pin"></a></div>
     <div class="controls">
@@ -61,30 +62,33 @@
       <select id="state" aria-label="File status">
         <option value="">All statuses</option><option value="verified">Has verified ports</option><option value="arithmetic">Has arithmetic targets</option>
         <option value="counterpart">Awaiting exact comparison</option><option value="unproved">Has unproved targets</option>
-        <option value="ready">Open targets only</option><option value="unreviewed">To classify</option>
+        <option value="ready">Open targets only</option><option value="nat">Has Nat statements outside grammar</option>
+        <option value="outside">Has statements outside Nat fragment</option>
         <option value="matched">All matched</option><option value="partial">Partial</option><option value="other">No theorem slots</option>
       </select>
+      <select id="scopeLane" aria-label="Research lane"><option value="">All research lanes</option><option value="priority">First expansion queue</option></select>
       <button id="reset" type="button">Reset</button>
     </div>
     <div class="workspace">
       <div class="panel visual">
         <div class="paneltop">
           <h3 id="resultCount" aria-live="polite"></h3>
+          <div class="scope-map-toggles"><div class="switch" role="group" aria-label="Color by"><button id="proofMode" aria-pressed="true">Proof status</button><button id="scopeMode" aria-pressed="false">Research lane</button></div>
           <div class="switch" role="group" aria-label="View">
             <button id="tiles" aria-pressed="true">Map</button><button id="rows" aria-pressed="false">List</button>
-          </div>
+          </div></div>
         </div>
         <div id="mapView">
           <div class="drawing" id="drawing">
             <canvas id="map" tabindex="0" role="group" aria-label="Source files in alphabetical order. Use arrow keys to choose a file or switch to list view."></canvas>
-            <div id="tooltip" class="tooltip" hidden></div>
+            <div id="hoverCell" class="scope-hover-cell" hidden></div><div id="tooltip" class="tooltip" hidden></div>
           </div>
-          <div class="legend">
+          <div class="legend" id="proofLegend">
             <span><i class="mark matched"></i>All matched</span><span><i class="mark partial"></i>Partial</span>
-            <span><i class="mark counterpart"></i>Awaiting match</span><span><i class="mark ready"></i>Awaiting proof</span><span><i class="mark unreviewed"></i>To classify</span>
+            <span><i class="mark counterpart"></i>Awaiting match</span><span><i class="mark ready"></i>Awaiting proof</span><span><i class="mark nat"></i>Nat outside grammar</span><span><i class="mark outside"></i>Outside Nat fragment</span>
             <span><i class="mark other"></i>No theorem slots</span>
           </div>
-          <p class="hint">Each square is one file. Select a square or use the arrow keys to inspect its declarations.</p>
+          <div class="legend" id="scopeLegend" hidden></div><p class="hint" id="mapHint">Each square is one file. Select a square or use the arrow keys to inspect its declarations.</p>
         </div>
         <div id="listView" hidden><div id="results" class="stack"></div><div id="pager" class="pager"></div></div>
         <div class="empty" id="empty" hidden>No files match. Try a broader search or reset the filters.</div>

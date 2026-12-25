@@ -1,19 +1,51 @@
 // Run from a checkout with a built Peanis executable.
 import assert from 'node:assert/strict'
-import {here,read,json,run,line,save,cli,trialSession,peanis} from './environment.mjs'
+import {availableParallelism} from 'node:os'
+import {here,read,json,runAsync,line,save,cli,trialSession,peanis} from './environment.mjs'
 import {inventory,receipt,paths,checkerPin,leanPin,expectedLog} from './records.mjs'
 import {refreshLibrary,specialize,link,formula,auditLibrary} from './library.mjs'
 import {exportPremise} from './premise.mjs'
 import {request} from './proofs.mjs'
 
 const quick=process.argv.includes('--quick')
-const jobs=process.env.PEANLIB_JOBS??'2'
+const cores=Math.max(1,availableParallelism())
+const jobs=process.env.PEANLIB_JOBS??String(Math.max(1,Math.min(16,cores)))
+const testJobs=Number(process.env.PEANLIB_TEST_JOBS??Math.max(1,Math.min(16,cores)))
 assert.ok(/^([1-9]|1[0-6])$/.test(jobs),'PEANLIB_JOBS must be 1..16')
+assert.ok(Number.isSafeInteger(testJobs)&&testJobs>=1&&testJobs<=16,'PEANLIB_TEST_JOBS must be 1..16')
 assert.ok(process.argv.slice(2).every(f=>f==='--quick'))
-const node=(...args)=>console.log(run(process.execPath,args,{timeout:21600000}).trimEnd())
+async function show(promise){
+  const out=(await promise).trimEnd()
+  if(out)console.log(out)
+  return out
+}
+const node=(...args)=>show(runAsync(process.execPath,args,{timeout:21600000}))
+const nodeEnv=(env,...args)=>show(runAsync(process.execPath,args,{timeout:21600000,env}))
+async function pool(tasks,limit=testJobs){
+  let next=0,first
+  async function worker(){
+    while(!first&&next<tasks.length){
+      const task=tasks[next++]
+      try{await task()}catch(e){first??=e}
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(limit,tasks.length)},worker))
+  if(first)throw first
+}
+const quickSuite=[
+  ()=>node('tools/contract.mjs'),
+  ()=>node('tests/inventory.mjs'),
+  ()=>node('survey/targets.mjs','--screen'),
+  ()=>node('tests/linear.mjs'),
+  ()=>node('tests/arithmetic.mjs'),
+  ()=>node('tests/rewrite.mjs'),
+  ()=>node('tests/mcp.mjs')
+]
 leanPin()
 checkerPin()
 const ids=inventory()
+const quickRun=pool(quickSuite)
+quickRun.catch(()=>{})
 for(const id of ids){
   assert.deepEqual(request(id),json(paths(id).proof))
   assert.equal(receipt(id).theory,'pa')
@@ -97,20 +129,19 @@ assert.equal(r.stdout.replaceAll('\r\n','\n'),expectedLog(['Replay.exportedNegat
 const wrong=JSON.parse(cli(['check',pins[0],here(paths('matrix_blocks').task)],1))
 assert.equal(wrong.error,'task_mismatch')
 console.log(ids.length,'pinned PA tasks,',rows.length,'portable statements, linkage and pin tests passed')
-node('tools/contract.mjs')
-node('tests/inventory.mjs')
-node('survey/targets.mjs','--screen')
-node('tests/linear.mjs')
-node('tests/arithmetic.mjs')
-node('tests/rewrite.mjs')
-node('tests/mcp.mjs')
+await quickRun
 if(!quick){
-  const audit=run('lake',['env','lean','Audit.lean'],{cwd:peanis})
-  assert.match(audit,/Checked [1-9]\d* project theorems with zero axiom dependencies/)
-  console.log(audit.trimEnd().split('\n').at(-1))
-  node('tests/module.mjs')
-  node('tools/tasks.mjs','check')
-  node('tools/verify.mjs','--jobs',jobs)
-  node('survey/compare.mjs','--pure')
+  const compareJobs=Math.max(1,Math.min(4,Math.floor(Number(jobs)/2)))
+  await pool([
+    async()=>{
+      const audit=await runAsync('lake',['env','lean','Audit.lean'],{cwd:peanis,timeout:21600000})
+      assert.match(audit,/Checked [1-9]\d* project theorems with zero axiom dependencies/)
+      console.log(audit.trimEnd().split('\n').at(-1))
+    },
+    ()=>node('tests/module.mjs'),
+    ()=>node('tools/tasks.mjs','check'),
+    ()=>node('tools/verify.mjs','--jobs',jobs),
+    ()=>nodeEnv({...process.env,PEANLIB_JOBS:String(compareJobs)},'survey/compare.mjs','--pure')
+  ])
 }
 console.log('Peanlib '+(quick?'quick':'full')+' checks passed.')

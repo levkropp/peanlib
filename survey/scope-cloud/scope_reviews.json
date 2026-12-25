@@ -1,0 +1,275 @@
+{
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "review_method": "Exact pinned source line was inspected; proposed encodings are mathematical review notes, not checker receipts. A source-code statement can need section context/implicit parameters. Formal bridges/certificates must be recorded separately.",
+  "records": [
+    {
+      "path": "Data/Nat/Choose/Bounds",
+      "name": "Nat.choose_le_pow",
+      "line": 54,
+      "kind": "t",
+      "review_status": "concrete_PA_encoding_candidate",
+      "encoding": "∀ n k, choose(n,k) ≤ pow(n,k), with both functions replaced by finite Pascal-recursion and power-recursion graphs.",
+      "obligation": "Validate the exact binomial graph (including k>n and 0^0); prove graph totality, correctness and the inequality. The scanner rejects this source despite familiar operations."
+    },
+    {
+      "path": "Data/Nat/Prime/Basic",
+      "name": "Nat.Prime.eq_one_of_pow",
+      "line": 162,
+      "kind": "t",
+      "review_status": "concrete_PA_encoding_candidate",
+      "encoding": "∀ x,n,p, Pow(x,n,p) ∧ Prime(p) → n=1. Prime is arithmetic bounded divisibility.",
+      "obligation": "Check exact Mathlib exponent conventions; handle n=0, x=0,1 and n≥2, proving nontrivial factorization in PA."
+    },
+    {
+      "path": "Data/Nat/Prime/Defs",
+      "name": "Nat.minFac_prime",
+      "line": 290,
+      "kind": "t",
+      "review_status": "concrete_PA_encoding_candidate",
+      "encoding": "Define a bounded least-factor graph for n≥2; reproduce Mathlib's exceptional minFac(0)=2 and minFac(1)=1. For n≠1, each graph value is prime.",
+      "obligation": "Check the exceptional values directly and prove minimality/prime proof in PA, then exact source bridge."
+    },
+    {
+      "path": "Data/Nat/Bits",
+      "name": "Nat.shiftRight_eq",
+      "line": 130,
+      "kind": "t",
+      "review_status": "concrete_PA_encoding_candidate",
+      "encoding": "For nonnegative x,k the right-shift graph may be represented by q=floor(x/2^k) using Euclidean division and power graphs; both source spellings must map to the same graph.",
+      "obligation": "Check Mathlib Nat.shiftRight and HShiftRight definitions, prove source graph identification and PA certificate."
+    },
+    {
+      "path": "Data/Nat/Squarefree",
+      "name": "Nat.sq_mul_squarefree",
+      "line": 339,
+      "kind": "t",
+      "review_status": "concrete_PA_encoding_candidate",
+      "encoding": "∀ n ∃ a,b (b*b*a=n ∧ ∀ p (Prime(p) → ¬∃ c, p*p*c=a)). Includes n=0 via a=1,b=0.",
+      "obligation": "Prove decomposition by well-founded induction on n or maximal square divisor; precise Squarefree equivalence and PA replay."
+    },
+    {
+      "path": "Data/Int/Basic",
+      "name": "Int.natAbs_surjective",
+      "line": 57,
+      "kind": "t",
+      "review_status": "concrete_PA_encoding_candidate",
+      "encoding": "Encode a signed integer by sign-and-magnitude (normalize zero). ∀ n ∃ z Abs(z,n); choose nonnegative code for n.",
+      "obligation": "Formal representation and quotient-free bridge to Int; independent PA witness proof."
+    },
+    {
+      "path": "Data/Int/Basic",
+      "name": "Int.gcd_emod",
+      "line": 89,
+      "kind": "t",
+      "review_status": "concrete_PA_encoding_candidate",
+      "encoding": "Signed integer codes with exact Lean Euclidean remainder convention; natural gcd of magnitudes; equality Gcd(Emod(m,n),n)=Gcd(m,n).",
+      "obligation": "Check n=0 and signs; prove arithmetic remainder and gcd identities and source bridge."
+    },
+    {
+      "path": "Algebra/Ring/Rat",
+      "name": "Rat.num_div_den",
+      "line": 78,
+      "kind": "t",
+      "review_status": "concrete_PA_encoding_candidate",
+      "encoding": "A rational is reduced signed numerator/positive denominator, equality by cross multiplication. Every represented r agrees with its numerator divided by denominator.",
+      "obligation": "Check exact Rat normalization and casts; prove well-formedness and arithmetic equality, plus exact bridge."
+    },
+    {
+      "path": "Data/Finset/Card",
+      "name": "Finset.card_range",
+      "line": 174,
+      "kind": "t",
+      "review_status": "concrete_PA_encoding_candidate",
+      "encoding": "Represent range(n) by canonical finite code for 0,…,n−1; card is length of sorted duplicate-free sequence. The identity becomes ∀ n Len(Range(n),n).",
+      "obligation": "Build finite-list/range code, prove card and membership bridges, PA replay."
+    },
+    {
+      "path": "Data/Nat/Factorization/Defs",
+      "name": "Nat.factorization_mul",
+      "line": 155,
+      "kind": "t",
+      "review_status": "concrete_PA_encoding_candidate",
+      "encoding": "For a,b≠0, define v_p(n) by maximal exponent p^k∣n for prime p, zero for nonprime; pointwise equality v_p(ab)=v_p(a)+v_p(b). Finite-support extensional equality maps to ∀ p over Nat.",
+      "obligation": "Verify Finsupp support and nonprime convention. Prove valuation multiplicativity (Euclid lemma etc.) and bridge to the original function equality."
+    },
+    {
+      "path": "Data/Matrix/Mul",
+      "name": "Matrix.mul_apply",
+      "line": 298,
+      "kind": "t",
+      "review_status": "finite_specialization_or_schema_review",
+      "encoding": "For explicitly finite dimensions and coded coefficient rings (e.g. Nat/Int/Rat), use flattened finite sequences and bounded dot-product recursions.",
+      "obligation": "The original statement is polymorphic in indices and coefficient type. Distinguish a finite-coded specialization or general proof schema from an exact equivalence at full Mathlib type. Do not count a specialization as a full port."
+    },
+    {
+      "path": "SetTheory/Cardinal/Finite",
+      "name": "Nat.card_eq_fintype_card",
+      "line": 45,
+      "kind": "t",
+      "review_status": "finite_specialization_or_schema_review",
+      "encoding": "For a finite coded domain with explicit enumeration, cardinality is the number of distinct codes; potential uniform schema for those instances.",
+      "obligation": "Original theorem quantifies arbitrary Type with Fintype; a coded finite presentation must be shown to preserve the relevant equality, not assumed."
+    },
+    {
+      "path": "Analysis/Real/Sqrt",
+      "name": "Real.sqrt_sq_eq_abs",
+      "line": 189,
+      "kind": "t",
+      "review_status": "ACA0_or_real_interpretation_review",
+      "encoding": "For represented reals, consider fast Cauchy sequences and explicit square-root/absolute-value constructions, or an arithmetic schema over rational approximants.",
+      "obligation": "Full arbitrary-real equivalence is not established by a rational special case. Need chosen real interpretation, exact proof of correspondence and any ACA0→PA conservation step only for first-order consequences."
+    },
+    {
+      "path": "SetTheory/Cardinal/Continuum",
+      "name": "Cardinal.aleph0_lt_continuum",
+      "line": 65,
+      "kind": "t",
+      "review_status": "full_generality_not_yet_mapped",
+      "encoding": "States Cantor cardinal inequality involving all reals/sets; no natural-coded full-semantics interpretation proposed here.",
+      "obligation": "An arithmetic diagonalization or finite-cardinality analog is not automatically equivalent to unrestricted cardinal semantics. Do not classify impossible or resolved; require explicit interpretation."
+    },
+    {
+      "path": "NumberTheory/LSeries/RiemannZeta",
+      "name": "RiemannHypothesis",
+      "line": 185,
+      "kind": "d",
+      "review_status": "external_equivalence_locally_rechecked",
+      "formal_equivalence": "external_host_bridge_locally_verified_axioms_nonempty",
+      "encoding": "Local RiemannPeano/Port/Equivalence.lean theorem peanis_mertens_iff_riemannHypothesis identifies the exact RH proposition with the closed arithmetic Mertens growth criterion ∀ positive k, ∃ C, ∀ positive n, |M(n)|^(2k) ≤ C*n^(k+2).",
+      "obligation": "Local Lean replay on 2026-12-25 returned exit 0 with these three host axioms; this is not a choice-free semantic bridge. Source is a Prop definition, not a theorem slot, and no PA proof of the unresolved RH growth criterion is reported.",
+      "host_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "Data/Nat/Bits",
+      "name": "Nat.div2_val",
+      "line": 48,
+      "kind": "t",
+      "review_status": "choice_free_bridge_locally_rechecked",
+      "formal_equivalence": "definitional_bridge_locally_verified",
+      "host_axioms": [],
+      "encoding": "∀ n, div2 n = n / 2; unfold div2 to Nat.div by 2; local proof of exact type in Peanlib.ScopeExamples.div2_val.",
+      "evidence_path": "survey/ScopeExamples.lean",
+      "obligation": "PA certificate, kernel check and standalone replay verified. An original-type comparison ran but still depends on propext; establish an axiom-free exact import before canonical exact-port promotion.",
+      "scope_pa_replay": {
+        "evidence_path": "survey/scope-proofs/scope_div2_val/evidence.json",
+        "task_sha256": "5c38121ee1caf06d289b9245c21dabacc154108bb079c3f8ee9e100f69461eca",
+        "proof_sha256": "ccf1ced245074eb24e950a5345b6ecf56a41db7b0878f95dfa6e3e166760ee79",
+        "replay_sha256": "cd239a9813110b17b33ecd0a8e5836880a0b488118e730c73396687579fec243",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "axiom_free_exact_import_open",
+        "exact_comparison_test_axioms": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "path": "Data/Nat/Bits",
+      "name": "Nat.div2_zero",
+      "line": 86,
+      "kind": "t",
+      "review_status": "choice_free_bridge_locally_rechecked",
+      "formal_equivalence": "definitional_bridge_locally_verified",
+      "host_axioms": [],
+      "encoding": "div2 0 = 0; unfold div2 to Nat.div by 2; local proof of exact type in Peanlib.ScopeExamples.div2_zero.",
+      "evidence_path": "survey/ScopeExamples.lean",
+      "obligation": "PA certificate, kernel check and standalone replay verified. An original-type comparison ran but still depends on propext; establish an axiom-free exact import before canonical exact-port promotion.",
+      "scope_pa_replay": {
+        "evidence_path": "survey/scope-proofs/scope_div2_zero/evidence.json",
+        "task_sha256": "d2b3435984bb889b357e81b0e162a9db00d985834048bfcac69e06ecccd77bf8",
+        "proof_sha256": "ad9c7fcdc348180f651d1a0af06f915a959ddda54c9221a120516da9a7d52e02",
+        "replay_sha256": "db5b8222041e8c18c27115c8543bccdd95227a44a43af967a5baee396d8d1577",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "axiom_free_exact_import_open",
+        "exact_comparison_test_axioms": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "path": "Data/Nat/Bits",
+      "name": "Nat.div2_one",
+      "line": 88,
+      "kind": "t",
+      "review_status": "choice_free_bridge_locally_rechecked",
+      "formal_equivalence": "definitional_bridge_locally_verified",
+      "host_axioms": [],
+      "encoding": "div2 1 = 0; unfold div2 to Nat.div by 2; local proof of exact type in Peanlib.ScopeExamples.div2_one.",
+      "evidence_path": "survey/ScopeExamples.lean",
+      "obligation": "PA certificate, kernel check and standalone replay verified. An original-type comparison ran but still depends on propext; establish an axiom-free exact import before canonical exact-port promotion.",
+      "scope_pa_replay": {
+        "evidence_path": "survey/scope-proofs/scope_div2_one/evidence.json",
+        "task_sha256": "27b4d3b707167fb0b1d67759e5cd92a8445c6e6fc7a72d73e7be522f87994aba",
+        "proof_sha256": "d8deffe2ecd50ae5ef0440c08d2aef02d0cff4c57c0b532c93a5921c504b984f",
+        "replay_sha256": "476d093ff048f8bb289acce0cb4459e9466e55173ee6113e2a64a79346eade24",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "axiom_free_exact_import_open",
+        "exact_comparison_test_axioms": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "path": "Data/Nat/Bits",
+      "name": "Nat.div2_two",
+      "line": 90,
+      "kind": "t",
+      "review_status": "choice_free_bridge_locally_rechecked",
+      "formal_equivalence": "definitional_bridge_locally_verified",
+      "host_axioms": [],
+      "encoding": "div2 2 = 1; unfold div2 to Nat.div by 2; local proof of exact type in Peanlib.ScopeExamples.div2_two.",
+      "evidence_path": "survey/ScopeExamples.lean",
+      "obligation": "PA certificate, kernel check and standalone replay verified. An original-type comparison ran but still depends on propext; establish an axiom-free exact import before canonical exact-port promotion.",
+      "scope_pa_replay": {
+        "evidence_path": "survey/scope-proofs/scope_div2_two/evidence.json",
+        "task_sha256": "2b350643e72bd4ffde2731a84529fcfe2618ac22f557592dd7f87b86b70159be",
+        "proof_sha256": "706c43a02581299b36143be39d780c4d2400c0c1f6d6057184b6c93574d36c71",
+        "replay_sha256": "fe213765145ba49417ab9b4d7c25cbb19079b80f24a142bb4e59fc147036107a",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "axiom_free_exact_import_open",
+        "exact_comparison_test_axioms": [
+          "propext"
+        ]
+      }
+    }
+  ]
+}

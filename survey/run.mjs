@@ -34,7 +34,7 @@ const table=new Map(rows)
 assert.equal(table.size,rows.length)
 assert.deepEqual(new Set(table.keys()),new Set(['Mathlib',...srcpath.keys()]))
 const chunks=new Map()
-const stats={files:0,theorems:0,unresolved:0,others:0,recognized:0}
+const stats={files:0,theorems:0,unresolved:0,others:0,recognized:0,nat:0,outside:0}
 const order=(a,b)=>a<b?-1:a>b?1:0
 const ilean=module=>JSON.parse(readFileSync(join(root,'.lake','build','lib','lean',module.replaceAll('.','/')+'.ilean'),'utf8'))
 assert.deepEqual(Object.keys(ilean('Mathlib').decls),[],'Additional root declarations need a scope review')
@@ -52,11 +52,17 @@ for(const {path,blob,module} of sources){
     const s=info.get(name)
     const kind=s?.[1]??'?'
     const line=loc[4]+1
-    if(kind==='t')stats.theorems++
-    else if(kind==='?')stats.unresolved++
+    const ast=s?.[2]??null
+    let cls=null
+    if(kind==='t'){
+      stats.theorems++
+      cls=s?.[3]
+      assert.ok(['arithmetic','nat','outside'].includes(cls),name+' has no classification')
+      if(cls==='arithmetic'){assert.ok(ast);stats.recognized++}
+      else{assert.equal(ast,null);stats[cls]++}
+    }else if(kind==='?')stats.unresolved++
     else stats.others++
-    if(s?.[2])stats.recognized++
-    decls.push(s?.[2]?[name,line,kind,s[2]]:[name,line,kind])
+    decls.push(cls?[name,line,kind,ast,cls]:[name,line,kind])
   }
   decls.sort((a,b)=>a[1]-b[1]||order(a[0],b[0]))
   const key=path.includes('/')?path.split('/')[0]:'Root'
@@ -64,6 +70,7 @@ for(const {path,blob,module} of sources){
   if(!chunks.has(key))chunks.set(key,[])
   chunks.get(key).push([path,blob,imports,decls])
 }
+assert.equal(stats.theorems,stats.recognized+stats.nat+stats.outside)
 function check(file,src){
   if(write)save(file,src)
   assert.ok(existsSync(here(file))&&read(file)===src,'Stale '+file)

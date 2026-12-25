@@ -1,0 +1,81 @@
+# Scope audit: which parts of Mathlib can be ported?
+
+The existing catalog is complete as a source-indexed inventory, not as an
+assessment of PA expressibility. Keep its syntax classes for compatibility and
+layer an evidence-based scope review on top. In particular, `outside` means
+outside the current first-order Nat scanner, **not** outside Peanis, ACA0 or PA.
+
+## Independent axes
+
+1. **Source declaration:** theorem, proposition-valued definition, other
+   definition/structure, or unresolved name. Definitions are encoding work,
+   not theorem proofs; retain them as a separate denominator.
+2. **Encoding route:** direct Nat grammar; direct arithmetic with missing
+   operations; signed or rational numbers; finite objects (lists, arrays,
+   finite sums, finite groups/graphs/matrices); effective/representable
+   countable objects; analytic statement with an explicit arithmetical
+   reformulation; general second-order objects; arbitrary types, powersets,
+   higher universes or structures; or unassessed. A route is a review candidate,
+   not a claim that every declaration in the family is translatable.
+3. **Evidence:** unreviewed; proposed encoding; reviewed structural encoding;
+   pin plus host-verified equivalence (record exact theorem, hash, assumptions
+   and all axioms); choice-free bridge; PA certificate accepted; exact source
+   type import. Keep these facts independent: a semantic bridge is not a PA
+   derivation, and a PA derivation need not have an exact Mathlib import.
+4. **Foundation:** first-order PA, ACA0 with conservation applied when
+   appropriate, stronger assumptions required by a particular proof, or unknown.
+   A proof that uses choice or comprehension is evidence about that proof,
+   not a lower bound on the strength required for the theorem.
+
+Never use 'equivalent to True' obtained merely from the existing Mathlib proof
+as an encoding. A correspondence must preserve the mathematical content,
+parameters and quantifiers in scope. A finite specialization of a theorem over
+arbitrary structures is useful, but is not the original theorem in full
+mathematical generality. Label the specialization, and never count it as exact.
+
+## Denominators and metrics
+
+The current pinned source universe is 202,064 theorem slots (202,058 resolved
+and six unresolved), plus 55,388 other declarations. This is a fixed inventory
+coverage denominator, not a count of all PA-provable theorems. Initial syntax
+coverage: 630 accepted grammar targets, of which 626 are exact matches; 580 Nat
+statements outside the grammar; 200,848 other theorem statements unassessed for
+arithmetic expressibility. All numbers refer to Mathlib revision
+`0df444a360eaa60ab8c11dca51a86af692955474`.
+
+Publish separate measures:
+
+- source inventory reviewed / fixed source universe;
+- explicit arithmetic encodings / reviewed source theorem slots;
+- source theorem slots with a checked PA certificate / evidenced, pinned
+  theorem targets;
+- exact original-type imports / evidenced, pinned theorem targets;
+- definition encodings / reviewed definitions (separate from proofs).
+
+A target only enters the evidenced theorem denominator after a specific
+arithmetic statement and corresponding source-level mapping have been recorded;
+heuristic queue labels do not enter it. Track unique source declarations and
+unique arithmetic pins independently. Keep the fixed-universe lower-bound
+percentage alongside the evolving eligible-target metrics, and expose open
+and unassessed classes. There is no general algorithm that computes the exact
+PA-provable subset of arbitrary presentations of mathematics. For this finite
+inventory we can improve the lower bound by verified encodings and certificates,
+but we must not infer impossibility merely from a failed parser or proof search.
+
+## Reproduce local evidence
+
+`ScopeAudit.lean` is an optional scanner of elaborated expression types and
+proposition-valued definition bodies. It does not inspect theorem proofs and
+never modifies the existing catalog. It emits syntactic domain-head and constant
+footprints to `.work/scope-footprints.ndjson` when run in the pinned Mathlib
+Lean environment. Use these footprints for classification, never for proof
+acceptance.
+
+`ScopeExamples.lean` independently checks four definitional equivalences for
+`Nat.div2`. Each was accepted in Lean 4.33.1 with zero axiom dependencies; their
+original source names were in the old `nat` bucket. All four arithmetic PA certificates and standalone replays are checked in `survey/scope-proofs/`; the canonical exact import still awaits an axiom-free comparison. A test of the exact source types reported propext, so no exact port credit is claimed. The RH definition in Mathlib is a distinct example: the
+sibling riemann-peano project has an actual arithmetic equivalence theorem, but
+its analytic bridge uses propext, Classical.choice and Quot.sound, and the
+pinned Mertens goal remains open in PA. See `sources/scope-evidence.json` for
+concrete reviewed entries.
+The source-only audit queued 42,334 theorem slots; ingesting Lean footprints from all 257,446 resolved source declarations expands the prioritized review queue to 54,087 theorem slots. Both are heuristics, not an eligible denominator.

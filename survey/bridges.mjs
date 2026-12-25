@@ -6,6 +6,10 @@ import {read,sha} from '../tools/environment.mjs'
 import {receipt,paths} from '../tools/records.mjs'
 
 const graphFns={
+  multichoose:['multiNat','nMultiIff','factorial_total'],
+  centralBinom:['centralNat','nCentralIff','factorial_total'],
+  ascFactorial:['ascend','nAscIff','factorial_total'],
+  descFactorial:['descend','nDescIff','factorial_total'],
   totient:['phiNat','nTotientIff','totient_total'],
   choose:['chooseNat','nChooseIff','factorial_total'],
   fib:['fibNat','nFibIff','fib_total'],
@@ -122,7 +126,7 @@ run_cmd do
 end ${resultNs(id)}
 `
   const needs=[...new Set(target.requires.map(k=>graphFns[k]?.[2]).filter(Boolean).concat(extra))]
-  return {id,needs,ast:target.ast,normalized:target.requires.some(p=>['prime','odd','totient'].includes(p)),name:target.name,module:'Mathlib.'+target.path.replaceAll('/','.'),prelude,cert,code,statement,task:r.sha256.task,replay:r.sha256.replay}
+  return {id,needs,ast:target.ast,normalized:target.requires.some(p=>['prime','odd','totient','multichoose'].includes(p)),name:target.name,module:'Mathlib.'+target.path.replaceAll('/','.'),prelude,cert,code,statement,task:r.sha256.task,replay:r.sha256.replay}
 }
 
 // Every non-primitive recursion needs its own proved totality. Include
@@ -142,7 +146,8 @@ export function comparisonLemmas(){
     .replace('end Peanlib.Compare',read('survey/Numbers.lean.inc')+'\n'+read('survey/Recurrence.lean.inc')+'\n'+
       read('survey/Roots.lean.inc')+'\n'+read('survey/Logarithms.lean.inc')+'\n'+
       read('survey/Fibonacci.lean.inc')+'\n'+read('survey/Choose.lean.inc')+'\n'+
-      read('survey/Bounded.lean.inc')+'\n'+read('survey/Elementary.lean.inc')+'\n'+read('survey/Totient.lean.inc')+'\nend Peanlib.Compare')
+      read('survey/Bounded.lean.inc')+'\n'+read('survey/Elementary.lean.inc')+'\n'+read('survey/Totient.lean.inc')+'\n'+
+      read('survey/Selections.lean.inc')+'\nend Peanlib.Compare')
 }
 
 export function pureModule(rows){

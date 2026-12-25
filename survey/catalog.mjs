@@ -13,7 +13,7 @@ export function loadCatalog(){
   const manifest=json('sources/mathlib.json')
   assert.equal(manifest.repository,repository)
   assert.equal(manifest.revision,revision)
-  const files=new Map(),candidates=new Map(),stats={files:0,theorems:0,unresolved:0,others:0,recognized:0}
+  const files=new Map(),candidates=new Map(),stats={files:0,theorems:0,unresolved:0,others:0,recognized:0,nat:0,outside:0}
   for(const [key,hash] of Object.entries(manifest.chunks)){
     assert.match(key,/^[a-zA-Z0-9_]+$/)
     const src=read('docs/catalog/'+key+'.js')
@@ -25,22 +25,28 @@ export function loadCatalog(){
       assert.ok(!files.has(path))
       assert.match(blob,/^[0-9a-f]{40}$/)
       stats.files++
-      for(const [name,line,kind,ast] of decls){
+      for(const [name,line,kind,ast,cls] of decls){
         assert.ok(Number.isSafeInteger(line)&&line>0)
         assert.ok(['t','d','?'].includes(kind))
-        if(kind==='t')stats.theorems++
-        else if(kind==='?')stats.unresolved++
+        if(kind==='t'){
+          stats.theorems++
+          assert.ok(['arithmetic','nat','outside'].includes(cls),'Missing classification '+name)
+          if(cls==='arithmetic'){
+            assert.ok(ast)
+            assert.ok(!candidates.has(name),'Ambiguous candidate '+name)
+            candidates.set(name,{name,line,path,ast})
+            stats.recognized++
+          }else{
+            assert.equal(ast,null)
+            stats[cls]++
+          }
+        }else if(kind==='?')stats.unresolved++
         else stats.others++
-        if(ast){
-          assert.equal(kind,'t')
-          assert.ok(!candidates.has(name),'Ambiguous candidate '+name)
-          candidates.set(name,{name,line,path,ast})
-          stats.recognized++
-        }
       }
       files.set(path,{path,blob,imports,decls,key})
     }
   }
+  assert.equal(stats.theorems,stats.recognized+stats.nat+stats.outside)
   assert.deepEqual(stats,manifest.stats)
   for(const {imports} of files.values())
     for(const path of imports)assert.ok(files.has(path),'Missing imported source '+path)

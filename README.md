@@ -32,14 +32,19 @@ Peanis also accepts ACA₀ derivations. Peanlib rejects ACA₀ tasks and submiss
 ## Explore the library
 
 <!-- progress:start -->
-**989 standalone PA lemmas** · 44 predicate templates · **558 exact Mathlib matches** (552 distinct pinned formulas).
+**1082 standalone PA lemmas** · 48 predicate templates · **626 exact Mathlib matches** (620 distinct pinned formulas).
 
-Across the entire pinned tree, 558 / 202064 possible theorem slots gives a conservative floor of **0.27615%**. The scanner recognizes 562 arithmetic targets. 201502 potential targets remain unclassified.
+Across the entire pinned tree, 626 / 202064 possible theorem slots gives a conservative floor of **0.30980%**. The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
 
-The kernel matched **131** of these ports through axiom-free, definitionally equal types. 0 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
+The kernel matched **139** of these ports through axiom-free, definitionally equal types. 0 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
 <!-- progress:end -->
 
-The library includes order and arithmetic, truncated subtraction, distance, divisibility, quotient and remainder, modular congruence, parity, GCD, LCM, coprimality, Euler’s totient, natural powers, factorials, Fibonacci numbers, binomial coefficients, integer square roots, floor and ceiling logarithms, finite maps and permutations, coded arrays, sums, products and matrix indexing. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.
+### Evidence-aware research scope
+
+See the [research scope explorer](docs/scope.html) and [scope methodology](survey/SCOPE.md). The first source audit reconciled 257,452 declaration slots (202,064 theorem slots and 55,388 other declarations), with a **42,334-theorem source-only research queue**. The elaborated Lean type audit matched all 257,446 resolved declarations, expanding the current review queue to **54,087 theorem slots**. The queue is not a proven PA-eligible denominator. The existing exact proof coverage above remains independent of candidate encodings, external equivalences, and local PA certificate checks.
+
+
+The library includes order and arithmetic, truncated subtraction, distance, divisibility, quotient and remainder, modular congruence, parity, GCD, LCM, coprimality, Euler’s totient, natural powers, factorials, Fibonacci numbers, binomial coefficients, selections with repetition, rising and falling factorials, integer square roots, floor and ceiling logarithms, finite maps and permutations, coded arrays, sums, products and matrix indexing. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.
 
 The [Bézout proof](replays/bezout.lean) uses two natural coefficients on each side of the identity. Its [bounded congruence solution](replays/solve_linear_congruence.lean) supports the [two-generator Frobenius bound](replays/nat_frobenius.lean). The [digit lemma](replays/remainder_of_quotient.lean) relates remainders to quotients and handles division by zero explicitly.
 
@@ -100,6 +105,19 @@ A [preview](examples/rewrite.preview.json) has just `steps`. It checks every gen
 Each `{name,path,terms}` step specializes a PA lemma to an unconditional `iff`. The path starts at the current goal. Follow child 1 or 2 of `imp`, `and` or `iff` and child 1 of `not`, `all` or `ex`. Use `[]` for the whole goal. Terms use the number slots at the occurrence. Here `[1,1,2,1]` reaches ¬Even n and `["v",1]` selects n under m. The matching side determines the direction. Steps run in order.
 
 [The general Lean construction](tools/Rewriting.lean.inc) derives both directions in every such context. An implication reverses the direction in its hypothesis. A quantifier lifts the variables when the proof is specialized. `Peanlib.Rewriting.Context.accept_back` proves that a checked solution of the rewritten formula gives an accepted certificate for the closed original goal. See [Rewriting.lean](examples/Rewriting.lean) with any generated module. The CLI and `peanlib_rewrite` construct ordinary proof terms outside the checker. Every finished result goes through the same verification as `verify`.
+
+## Count ordered selections
+
+The four new templates put the result last. They expand into the existing binomial and factorial graphs. Subtraction stops at zero.
+
+| Predicate | Value | Example |
+| --- | --- | --- |
+| `multichoose n k z` | Choose k items with repetition from n types | `multichoose 3 4 15` |
+| `central_binom n z` | Choose n out of 2n | `central_binom 4 70` |
+| `asc_factorial n k z` | Multiply k consecutive naturals starting at n | `asc_factorial 2 4 120` |
+| `desc_factorial n k z` | Multiply k consecutive naturals descending from n | `desc_factorial 3 4 0` |
+
+PA proves [the recurrence for selection with repetition](replays/nat_multichoose_succ_succ.lean), [divisibility of the central coefficient by n + 1](replays/nat_succ_dvd_central_binom.lean) and [the product formula for adjacent intervals](replays/nat_asc_factorial_mul_asc_factorial.lean). Try `node peanlib.mjs formula multichoose '[3,4,15]'` to see the expanded goal. A formula alone gives no proof.
 
 ## Count coprime residues
 
@@ -215,7 +233,7 @@ The [inventory](sources/mathlib.json) covers all 8,311 tracked source files unde
 
 There is no general decision procedure for PA provability, and abstract statements do not come with unique encodings. The exact PA-portable denominator is unknown. Our conservative floor counts every source-indexed theorem and unresolved name as a possible target. It is confined to this named inventory. The arithmetic meter uses all signatures recognized by the current grammar across the whole tree. It can decrease when the grammar improves. Neither meter measures proof effort or the proportion of a particular research project completed.
 
-[Proposed targets](sources/targets.json) are closed PA formulas accepted with a single proof hole. For each nonprimitive operation the [translator](survey/translate.mjs) introduces a graph result local to the atom. Some graph definitions remain proposals. The grammar omits many arithmetic encodings. Unrecognized declarations are unclassified.
+[Proposed targets](sources/targets.json) are closed PA formulas accepted with a single proof hole. For each nonprimitive operation the [translator](survey/translate.mjs) introduces a graph result local to the atom. Some graph definitions remain proposals. The grammar omits many arithmetic encodings. Every non-recognized source-indexed theorem slot is classified by the scanner: `nat` means a first-order statement about natural numbers outside the current grammar, and `outside` means its type involves another data type, a higher-order object, typeclasses or functions. Unresolved source-indexed names remain a small separate class. This explains the inventory grammar, not PA provability.
 
 The [translation ledger](sources/counterparts.json) holds proved PA translations awaiting an exact match. Every such lemma has the same PA checks and independent Lean replay. It earns no source credit until Lean proves the correspondence and checks the original type.
 
@@ -227,10 +245,12 @@ Run `node peanlib.mjs mathlib Nat.odd_iff`. The [type audit](sources/type-depend
 
 For `Nat.totient`, the original type reaches `propext`, `Quot.sound` and `Classical.choice` through finite set operations. Peanlib [counts coprime indices](survey/Totient.lean.inc) by filtering a list. Lean checks that the result is definitionally equal to Mathlib’s totient at a variable input. No equation is assumed. The alias must use the PA-derived theorem. The audit rejects a direct reference to the original proof.
 
+For `Nat.multichoose`, the [Lean comparison](survey/Selections.lean.inc) proves the recursive equations by well-founded induction and relates them to the PA formula for choosing k out of n + k − 1. The original source type reaches `Quot.sound` and `propext` through its recursion machinery. The PA-derived alias uses neither.
+
 With the pinned Mathlib environment described below, build both modules in a fresh directory.
 
 ```sh
-node peanlib.mjs module View --mathlib Nat.odd_iff Nat.prime_two Nat.dist_comm Nat.totient_two
+node peanlib.mjs module View --mathlib Nat.odd_iff Nat.prime_two Nat.dist_comm Nat.totient_two Nat.multichoose_one_right
 ```
 
 `Peanlib.lean` stays independent. `AsMathlib.lean` imports it and supplies exact aliases such as `Peanlib.AsMathlib.nat_prime_two`. A fresh process imports `AsMathlib.olean`, rechecks the types and verifies zero axiom dependencies. See [MathlibView.lean](examples/MathlibView.lean). Add `--lean-path` to use an existing Mathlib search path. The MCP equivalent is `peanlib_module` with `mathlib` set to `lake` or `lean-path`.
@@ -249,7 +269,7 @@ node tools/test.mjs
 node survey/compare.mjs --pure
 ```
 
-The quick suite checks the whole portable library, task pins, source and display data, linked kernel replay, MCP and adversarial requests. The full suite also checks the pinned Peanis audit, regenerates all submissions in memory, calls the checker and kernel for every theorem and repeats the standalone replays and pure Lean comparisons. Set `PEANLIB_JOBS` between 1 and 16 to bound simultaneous checks. The default is 2. Use `tests/browser.html` from a local HTTP server to test the static application.
+The quick suite checks the whole portable library, task pins, source and display data, linked kernel replay, MCP and adversarial requests. The full suite also checks the pinned Peanis audit, regenerates all submissions in memory, calls the checker and kernel for every theorem and repeats the standalone replays and pure Lean comparisons. Independent Node checks run concurrently; set `PEANLIB_TEST_JOBS` between 1 and 16 to bound them. Set `PEANLIB_JOBS` between 1 and 16 to bound simultaneous checker and Lean workers. Both default to the number of available CPUs, capped at 16. Use `tests/browser.html` from a local HTTP server to test the static application.
 
 For the optional signature inventory and exact-type check, use a clean, built checkout of the pinned Mathlib with all `.ilean` files. Set `MATHLIB_ROOT` to its absolute path. If this is a Lake dependency, set `MATHLIB_WORKSPACE` to its parent project. Alternatively pass `--lean-path` to each of the commands below when `LEAN_PATH` already resolves the pinned modules.
 

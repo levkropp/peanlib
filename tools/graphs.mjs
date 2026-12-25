@@ -65,6 +65,19 @@ export const choose=(n,k,z)=>{
   return and(imp(lt(n,k),eq(z,0)),imp(le(k,n),exists([r,x,y,w],conj(
     eq(add(k,r),n),factorial(n,x),factorial(k,y),factorial(r,w),eq(mul(mul(y,w),z),x)))))
 }
+// All four abbreviations are natural-number graphs. They use the
+// existing choose graph, including its zero value off the triangle.
+export const centralBinom=(n,z)=>choose(mul(2,n),n,z)
+export const multichoose=(n,k,z)=>{
+  const row=v('row')
+  return ex(row,and(sub(add(n,k),1,row),choose(row,k,z)))
+}
+const orderedSelections=(pick,n,k,z)=>{
+  const [f,y]=vars('orders selections')
+  return exists([f,y],conj(factorial(k,f),pick(n,k,y),eq(z,mul(f,y))))
+}
+export const descFactorial=(n,k,z)=>orderedSelections(choose,n,k,z)
+export const ascFactorial=(n,k,z)=>orderedSelections(multichoose,n,k,z)
 export const totient=(n,z)=>recurrence(n,z,0,(i,x,write)=>and(
   imp(coprime(n,i),write(s(x))),imp(['not',coprime(n,i)],write(x))))
 export const log=(b,n,z)=>{
@@ -80,5 +93,6 @@ export const clog=(b,n,z)=>{
 export const log2=(n,z)=>log(2,n,z)
 
 export const graphs={sub,pred,dist:distance,min:minimum,max:maximum,mod:remainder,div:quotient,
-  gcd,lcm,sqrt,pow:power,factorial,fib,choose,totient,log,clog,log2}
+  gcd,lcm,sqrt,pow:power,factorial,fib,choose,totient,log,clog,log2,
+  centralBinom,multichoose,ascFactorial,descFactorial}
 export const predicates={dvd:divides,prime,modEq,coprime,even,odd}

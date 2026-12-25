@@ -5,7 +5,7 @@
 -/
 import Mathlib
 
-open Lean
+open Lean Meta Elab Command
 namespace Peanlib.Survey
 
 private def app (op : String) (args : Array Json) : Json :=
@@ -48,6 +48,7 @@ private partial def term (a : Expr) : Option Json := do
         | `Nat.succ => some "s" | `Nat.pred => some "pred"
         | `Nat.factorial => some "factorial" | `Nat.sqrt => some "sqrt"
         | `Nat.log2 => some "log2" | `Nat.totient => some "totient"
+        | `Nat.centralBinom => some "centralBinom"
         | `Nat.fib => some "fib" | _ => none
       return app tag #[← term xs[0]!]
     if xs.size == 2 then
@@ -57,6 +58,8 @@ private partial def term (a : Expr) : Option Json := do
         | `Nat.min => some "min" | `Nat.max => some "max" | `Nat.dist => some "dist"
         | `Nat.gcd => some "gcd" | `Nat.lcm => some "lcm" | `Nat.choose => some "choose"
         | `Nat.log => some "log" | `Nat.clog => some "clog"
+        | `Nat.ascFactorial => some "ascFactorial" | `Nat.descFactorial => some "descFactorial"
+        | `Nat.multichoose => some "multichoose"
         | _ => none
       return app tag #[← term xs[0]!, ← term xs[1]!]
     if xs.size == 4 && nat xs[0]! then
@@ -128,10 +131,125 @@ private partial def formula (a : Expr) : Option Json := do
       return if swap then app tag #[r,l] else app tag #[l,r]
     none
 
+-- Classify every non-recognized theorem as either a first-order statement
+-- about Nat outside the current translation grammar, or outside that fragment.
+-- This is a syntactic inventory classification, not a PA-provability claim.
+private def classifyNatType (e : Expr) : MetaM Bool := do
+  let e ← whnf e
+  return e.isConstOf `Nat
+
+private def classifyProofType (ty : Expr) : MetaM Bool :=
+  Meta.isProp ty
+
+private partial def classifyNatTerm (e : Expr) : MetaM Bool := do
+  let e := e.consumeMData
+  match e with
+  | .mdata _ b => classifyNatTerm b
+  | .letE _ t v b _ =>
+    if (← classifyNatType t) then
+      if (← classifyNatTerm v) then classifyNatTerm (b.instantiate1 v) else return false
+    else return false
+  | .lam .. | .forallE .. => return false
+  | _ => do
+    let ty ← whnf (← inferType e)
+    unless ty.isConstOf `Nat do return false
+    match e with
+    | .const .. | .lit .. | .bvar .. | .fvar .. => return true
+    | .app .. => classifyNatApp e
+    | _ => return false
+
+where
+  classifyNatApp (e : Expr) : MetaM Bool := do
+    let f := e.getAppFn
+    let args := e.getAppArgs
+    let rec go (ty : Expr) (i : Nat) : MetaM Bool := do
+      if i < args.size then
+        let ty ← whnf ty
+        match ty with
+        | .forallE _ dom body bi =>
+          let arg := args[i]!
+          let aty ← inferType arg
+          if (← classifyProofType aty) then
+            go (body.instantiate1 arg) (i + 1)
+          else if (← classifyNatType dom) then
+            if (← classifyNatTerm arg) then go (body.instantiate1 arg) (i + 1) else return false
+          else
+            match bi with
+            | .implicit | .strictImplicit | .instImplicit =>
+              go (body.instantiate1 arg) (i + 1)
+            | _ => return false
+        | _ => return false
+      else return true
+    go (← inferType f) 0
+
+private partial def classifyNatProp (e : Expr) : MetaM Bool := do
+  let e := e.consumeMData
+  match e with
+  | .mdata _ b => classifyNatProp b
+  | .forallE _ dom body _ =>
+    if (← classifyNatType dom) then
+      withLocalDeclD `x dom fun x => classifyNatProp (body.instantiate1 x)
+    else if !body.hasLooseBVar 0 then
+      if (← Meta.isProp dom) then
+        if (← classifyNatProp dom) then classifyNatProp body else return false
+      else return false
+    else return false
+  | .letE _ t v b _ =>
+    if (← classifyNatType t) then
+      if (← classifyNatTerm v) then classifyNatProp (b.instantiate1 v) else return false
+    else if (← Meta.isProp t) then
+      classifyNatProp (b.instantiate1 v)
+    else return false
+  | .lam .. => return false
+  | _ =>
+    let (op, xs) := e.getAppFnArgs
+    if op == `False && xs.isEmpty then return true
+    if op == `True && xs.isEmpty then return true
+    if op == `Not && xs.size == 1 then return (← classifyNatProp xs[0]!)
+    if (op == `And || op == `Or || op == `Iff) && xs.size == 2 then
+      unless (← classifyNatProp xs[0]!) do return false
+      return (← classifyNatProp xs[1]!)
+    if (op == `Exists || op == `ExistsUnique) && xs.size == 2 then
+      match (xs[1]!).consumeMData with
+      | .lam _ dom body _ =>
+        unless (← classifyNatType dom) do return false
+        return (← withLocalDeclD `x dom fun x => classifyNatProp (body.instantiate1 x))
+      | _ => return false
+    unless (← Meta.isProp e) do return false
+    if xs.isEmpty then return false
+    classifyPropApp e
+
+where
+  classifyPropApp (e : Expr) : MetaM Bool := do
+    let f := e.getAppFn
+    let args := e.getAppArgs
+    let rec go (ty : Expr) (i : Nat) : MetaM Bool := do
+      if i < args.size then
+        let ty ← whnf ty
+        match ty with
+        | .forallE _ dom body bi =>
+          let arg := args[i]!
+          let aty ← inferType arg
+          if (← classifyProofType aty) then
+            go (body.instantiate1 arg) (i + 1)
+          else if (← classifyNatType dom) then
+            if (← classifyNatTerm arg) then go (body.instantiate1 arg) (i + 1) else return false
+          else
+            match bi with
+            | .implicit | .strictImplicit | .instImplicit =>
+              go (body.instantiate1 arg) (i + 1)
+            | _ => return false
+        | _ => return false
+      else return true
+    go (← inferType f) 0
+
+private def classifyTheorem (type : Expr) : TermElabM String := do
+  if (← classifyNatProp type.consumeMData) then return "nat" else return "outside"
+
 -- Emit per-module arrays so a second pass can join against .ilean source
 -- locations. Only compiler-recognized theorems qualify as proof obligations.
 set_option maxHeartbeats 0 in
-run_cmd do
+run_cmd Lean.Elab.Command.liftTermElabM do
   let env ← getEnv
   let out ← IO.FS.Handle.mk ".work/declarations.ndjson" .write
   let mut count := 0
@@ -140,12 +258,14 @@ run_cmd do
     let mut rows : Array Json := #[]
     for d in data.constants do
       let name := d.name.toString
-      let row := match d with
+      let row ← match d with
         | .thmInfo t =>
           match formula t.type with
-          | some tree => Json.arr #[.str name, .str "t", tree]
-          | none => Json.arr #[.str name, .str "t"]
-        | _ => Json.arr #[.str name, .str "d"]
+          | some tree => pure (Json.arr #[.str name, .str "t", tree, .str "arithmetic"])
+          | none =>
+            let cls ← classifyTheorem t.type
+            pure (Json.arr #[.str name, .str "t", Json.null, .str cls])
+        | _ => pure (Json.arr #[.str name, .str "d"])
       rows := rows.push row
     out.putStrLn (Json.arr #[.str mod.module.toString, .arr rows]).compress
     count := count + 1

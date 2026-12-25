@@ -1,0 +1,32 @@
+import fs from 'node:fs'
+import vm from 'node:vm'
+import assert from 'node:assert/strict'
+const src=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8')
+const manifest=JSON.parse(src('sources/mathlib.json'))
+const ctx=vm.createContext({URLSearchParams})
+const run=p=>vm.runInContext(src(p),ctx)
+run('docs/scope-map.js');run('docs/scope-explorer.js');run('docs/scope-data.js')
+const S=ctx.PeanlibScopeMap,UI=ctx.PeanlibScopeUI,D=ctx.PeanlibScope
+assert.equal(S.revision,manifest.revision);assert.equal(S.footprints_matched,257446)
+let rows=0,files=0,source,scope
+ctx.PeanlibIndex={add:(k,r)=>source=[k,r]};ctx.PeanlibScopeCatalog={add:(k,r)=>scope=[k,r]}
+for(const chunk of Object.keys(manifest.chunks)){
+ run('docs/catalog/'+chunk+'.js');run('docs/scope-catalog/'+chunk+'.js');assert.equal(source[0],scope[0]);assert.equal(source[1].length,scope[1].length)
+ for(let i=0;i<source[1].length;i++){
+  const [path,,,decls]=source[1][i], [p,meta]=scope[1][i];assert.equal(p,path);assert.equal(meta.length,decls.length);assert.ok(S.files[path]);files++
+  const counted=S.files[path].flat().reduce((a,[,n])=>a+n,0);assert.equal(counted,meta.length);rows+=meta.length
+  for(const [lane,evidence,status]of meta){assert.ok(S.lanes[lane]&&S.evidence[evidence]&&S.statuses[status])}
+ }
+}
+assert.equal(files,8311);assert.equal(rows,257452)
+const pCount=Object.entries(D.summary.all_declarations_by_research_lane).filter(([k])=>UI.priority.has(k)).reduce((a,[,x])=>a+(x.t||0),0)
+assert.equal(pCount,54087);assert.ok(UI.counts('Data/Nat/Bits').length);assert.ok(UI.accepts(S.lanes.indexOf('nat_grammar_extension'),'priority'))
+// Regression: right-edge, left-edge, top/bottom and exceptionally narrow boxes.
+for(const W of [110,260,500,900])for(const H of [40,100,400])for(const w of [80,100,250])for(const h of [24,50,120])for(const x of [0,Math.floor(W/2),W-8])for(const y of [0,Math.floor(H/2),H-8]){
+ const {left,top}=UI.tooltipPosition(W,H,w,h,x,y,7,7)
+ assert.ok(left+w<=x||left>=x+7||top+h<=y||top>=y+7,`tooltip covers cell ${W},${H},${w},${h},${x},${y}`)
+}
+const right=UI.tooltipPosition(600,400,190,60,580,240,8,8);assert.ok(right.left+190<580)
+for(const file of ['index.html','scope.html'])for(const m of src('docs/'+file).matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g))if(!m[1].startsWith('https:'))assert.ok(fs.existsSync(new URL('../docs/'+m[1],import.meta.url)),m[1])
+assert.match(src('docs/map.js'),/scope\.tooltipPosition/);assert.match(src('docs/index.html'),/id="scopeLane"/)
+console.log('All '+rows.toLocaleString()+' declaration lanes align, '+pCount.toLocaleString()+' prioritized theorem slots, and tooltip positioning passes all 972 edge cases.')
