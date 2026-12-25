@@ -1,0 +1,64 @@
+[
+  {
+    "source": "Int.modEq_iff_add_fac",
+    "alias": "modEq_iff_add_fac",
+    "id": "modeq_auto_0c884883ada34103",
+    "theorem": "theorem modEq_iff_add_fac {a b n:Int} : Int.ModEq n a b \u2194 \u2203 t:Int,b=a+n*t :=\n  modEqAddCF Replay_modeq_auto_0c884883ada34103.exportedNegative",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.ModEq.pow",
+    "alias": "ModEq_pow",
+    "id": "modeq_auto_cf5130c66e05c95b",
+    "theorem": "theorem ModEq_pow {n a b:Int} (m:Nat) (h:Int.ModEq n a b) : Int.ModEq n (Int.pow a m) (Int.pow b m) :=\n  modPowCF Replay_modeq_auto_cf5130c66e05c95b.exportedNegative Replay_divext_auto_8023228f2c6e6f69.exportedNegative m h",
+    "secondary": [
+      "divext_auto_8023228f2c6e6f69"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.gcd_a_modEq",
+    "alias": "gcd_a_modEq",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "theorem": "theorem gcd_a_modEq (a b:Nat) : Int.ModEq (Int.ofNat b) (Int.ofNat a*Nat.gcdA a b) (Int.ofNat (Nat.gcd a b)) :=\n  gcdModCF Replay_zxgcd_auto_458331cfd9516096.exportedNegative Replay_modeq_auto_0c884883ada34103.exportedNegative a b",
+    "secondary": [
+      "modeq_auto_0c884883ada34103"
+    ],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.mod_coprime",
+    "alias": "mod_coprime",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "theorem": "theorem mod_coprime {a b:Nat} (hab:Nat.gcd a b=1) : \u2203 y:Int,Int.ModEq (Int.ofNat b) (Int.ofNat a*y) 1 :=\n  coprimeModCF Replay_zxgcd_auto_458331cfd9516096.exportedNegative Replay_modeq_auto_0c884883ada34103.exportedNegative hab",
+    "secondary": [
+      "modeq_auto_0c884883ada34103"
+    ],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.existsUnique_equiv",
+    "alias": "existsUnique_equiv",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "theorem": "theorem existsUnique_equiv (a:Int) {b:Int} (hb:0<b) : \u2203 z:Int,0\u2264z \u2227 z<b \u2227 Int.ModEq b z a :=\n  representativeIntCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative a hb",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.existsUnique_equiv_nat",
+    "alias": "existsUnique_equiv_nat",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "theorem": "theorem existsUnique_equiv_nat (a:Int) {b:Int} (hb:0<b) : \u2203 z:Nat,Int.ofNat z<b \u2227 Int.ModEq b (Int.ofNat z) a :=\n  representativeCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative a hb",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  }
+]

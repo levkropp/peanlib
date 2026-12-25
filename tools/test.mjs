@@ -139,6 +139,12 @@ assert.ok(r.ok&&r.kernel&&r.checked.ok&&r.checked.theory==='pa')
 assert.equal(r.stdout.replaceAll('\r\n','\n'),expectedLog(['Replay.exportedNegative','Replay.exported']))
 const wrong=JSON.parse(cli(['check',pins[0],here(paths('matrix_blocks').task)],1))
 assert.equal(wrong.error,'task_mismatch')
+// The task pin is enforced by the commands that actually verify and emit,
+// not only by a separate check invocation.
+for(const command of ['verify','emit']){
+  const mismatch=JSON.parse(cli([command,pins[0],here(paths('matrix_blocks').task)],1))
+  assert.equal(mismatch.error,'task_mismatch',command+' accepted wrong task')
+}
 console.log(ids.length,'pinned PA tasks,',rows.length,'portable statements, linkage and pin tests passed')
 await quickRun
 if(!quick){

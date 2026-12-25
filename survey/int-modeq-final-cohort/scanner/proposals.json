@@ -1,0 +1,40 @@
+[
+  {
+    "source": "Int.ModEq.instRefl",
+    "alias": "ModEq_instRefl",
+    "id": "modeq_auto_8c41087a147d475c",
+    "theorem": "theorem ModEq_instRefl (n:Int) : Std.Refl (Int.ModEq n) :=\n  by\n    refine \u27e8fun x=>?_\u27e9\n    exact (modEqBridge (encode n) (encode x) (encode x) (decode_encode n) (decode_encode x) (decode_encode x)).mp (Replay_modeq_auto_8c41087a147d475c.exportedNegative (encode n).pos (encode n).neg (encode x).pos (encode x).neg)",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.ModEq.instIsTrans",
+    "alias": "ModEq_instIsTrans",
+    "id": "modeq_auto_66b9e12ed291658a",
+    "theorem": "theorem ModEq_instIsTrans (n:Int) : IsTrans Int (Int.ModEq n) :=\n  by\n    refine \u27e8fun a b c h k=>?_\u27e9\n    exact ((congrImp (modEqBridge (encode n) (encode a) (encode b) (decode_encode n) (decode_encode a) (decode_encode b)) (congrImp (modEqBridge (encode n) (encode b) (encode c) (decode_encode n) (decode_encode b) (decode_encode c)) (modEqBridge (encode n) (encode a) (encode c) (decode_encode n) (decode_encode a) (decode_encode c)))).mp (Replay_modeq_auto_66b9e12ed291658a.exportedNegative (encode n).pos (encode n).neg (encode a).pos (encode a).neg (encode b).pos (encode b).neg (encode c).pos (encode c).neg)) h k",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.natCast_modEq_iff",
+    "alias": "natCast_modEq_iff",
+    "id": "mod_eq_iff_remainders",
+    "theorem": "theorem natCast_modEq_iff {a b n:Nat} : Int.ModEq (Int.ofNat n) (Int.ofNat a) (Int.ofNat b) \u2194 Nat.ModEq n a b :=\n  by\n    let P:Prop := \u00ac\u2200 u:Nat, (\u00ac\u2200 v:Nat,a+n*u=b+n*v\u2192False)\u2192False\n    have H:=IntModEqFinalReplay_mod_eq_iff_remainders.exportedNegative n a b (a%n) (b%n) ((nmodIff a n (a%n)).mpr rfl) ((nmodIff b n (b%n)).mpr rfl)\n    have E:P\u2194a%n=b%n:=(nBiIff (Iff.rfl : P\u2194P) (Iff.rfl : (a%n=b%n)\u2194(a%n=b%n))).mp H\n    have F:=modMagnitudeCF (Int.ofNat n) (Int.ofNat a) (Int.ofNat b)\n    change (\u00ac\u2200 u:Nat,(\u00ac\u2200 v:Nat,(a+0)+n*u=(0+b)+n*v\u2192False)\u2192False) \u2194 Int.ModEq (Int.ofNat n) (Int.ofNat a) (Int.ofNat b) at F\n    rw [Nat.add_zero,Nat.zero_add] at F\n    exact F.symm.trans E",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.modEq_and_modEq_iff_modEq_mul",
+    "alias": "modEq_and_modEq_iff_modEq_mul",
+    "id": "lcm_of_coprime",
+    "theorem": "theorem modEq_and_modEq_iff_modEq_mul {a b m n:Int} (hmn:Nat.gcd m.natAbs n.natAbs=1) : (Int.ModEq m a b \u2227 Int.ModEq n a b) \u2194 Int.ModEq (m*n) a b :=\n  by\n    let A:=(encode a).pos+(encode b).neg\n    let B:=(encode a).neg+(encode b).pos\n    let l:=Nat.lcm m.natAbs n.natAbs\n    have hk := IntModEqFinalReplay_lcm_of_coprime.exportedNegative m.natAbs n.natAbs ((nCoprimeIff _ _).mpr hmn)\n    have L:m.natAbs*n.natAbs=l:=(nLcmIff _ _ _).mp hk\n    have H := Replay_gcdint_auto_3df982177d5d46d1.exportedNegative m.natAbs n.natAbs A B l ((nLcmIff _ _ _).mpr rfl)\n    have K:(Int.ModEq m a b \u2227 Int.ModEq n a b)\u2194Int.ModEq (Int.ofNat l) a b := (stableIffBridge (signedModPairCF m n a b) (modMagnitudeCF (Int.ofNat l) a b) (fun h=> \u27e8stableModEq m a b (fun k=>h (fun p=>k p.1)),stableModEq n a b (fun k=>h (fun p=>k p.2))\u27e9) (stableModEq (Int.ofNat l) a b)).mp H\n    have R:=modMagnitudeCF (m*n) a b\n    rw [natAbsMulCF,L] at R\n    exact K.trans ((modMagnitudeCF (Int.ofNat l) a b).symm.trans R)",
+    "secondary": [
+      "gcdint_auto_3df982177d5d46d1"
+    ],
+    "rawDeps": [],
+    "normalizedType": false
+  }
+]

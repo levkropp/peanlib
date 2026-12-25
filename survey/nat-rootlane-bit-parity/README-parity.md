@@ -1,0 +1,3 @@
+# Binary quotient, Boolean decision, and pair source theorem ports
+
+The quotient successor is certified by Euclidean division and both full parity residues. The recursive binary pair is normalized through a clean primitive recursive equivalent and interpreted as n=2q+b with b bounded; unbounded natural quotient/remainder uniqueness is the PA certificate that drives the exact pair result. The Boolean-decide bit reconstruction reuses the identical previously audited arithmetic split task. Its raw original source type has no axiom dependency; it is saved as a direct original declaration and independently fresh-imported.

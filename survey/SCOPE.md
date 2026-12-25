@@ -334,3 +334,17 @@ names and do not increase coverage. All counted slots have independently
 audited official stock Lean evidence. M21-M23 slean and Peanis stock
 certificate-specific optimization remain research-only archives;
 the legacy public proof checker pin and source evidence remain unchanged.
+
+The twenty-second parallel release adds 89 net new exact source
+theorem slots: 23 signed integer interval and congruence statements,
+12 natural bitwise algebra/parity/order statements, 26 full arbitrary
+finite-function/finite-predicate search and encoding statements, and
+28 concrete squarefree and signed Möbius statements. The exact original
+source types remain independently audited in official stock Lean.
+Verification avoids one redundant check subprocess while retaining the
+independent initial trial, task-pinned verified report, original input
+byte checks, standalone stock proof, and fresh source import. Valid
+source names with internal question/exclamation marks are now safely
+constructed as explicit Lean.Name values; unsafe strings remain
+rejected. Dedicated checker and slean conversion research are separate
+from production proof credit.

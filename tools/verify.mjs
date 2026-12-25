@@ -32,8 +32,9 @@ async function verify(id,trial,tmp){
     console.log(id,'standalone ✓')
     return
   }
-  const pins=[here(proof),here(task)]
-  assert.deepEqual(JSON.parse(await checkCLI(['check',...pins])),trial)
+  const pins=[here(proof),here(task)],original=[read(task),read(proof)]
+  // The serve-stream trial is compared to the task-pinned verified report.
+  // Do not duplicate the exact same decision procedure in a check subprocess.
   const report=JSON.parse(await checkCLI(['verify',...pins]))
   assert.deepEqual(report.checked,trial)
   const raw=await checkCLI(['emit',...pins])
@@ -42,6 +43,7 @@ async function verify(id,trial,tmp){
   save(path,src)
   let log
   try{log=await stock(path)}finally{unlinkSync(here(path))}
+  assert.deepEqual([read(task),read(proof)],original,id+' input changed during verification')
   const result=inspect(id,raw,src,report,log)
   if(refresh){save(replay,src);save(evidence,serialize(result))}
   assert.equal(read(replay),src,id+' stale replay')

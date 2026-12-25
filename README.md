@@ -32,11 +32,11 @@ Peanis also accepts ACA₀ derivations. Peanlib rejects ACA₀ tasks and submiss
 ## Explore the library
 
 <!-- progress:start -->
-**1104 standalone PA library lemmas** · 58 predicate templates · **2691 verified Mathlib source types** (626 canonical + 2065 supplementary exact ports).
+**1104 standalone PA library lemmas** · 58 predicate templates · **2780 verified Mathlib source types** (626 canonical + 2154 supplementary exact ports).
 
-Across the entire pinned tree, 2691 / 202064 possible theorem slots gives a conservative floor of **1.33175%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
+Across the entire pinned tree, 2780 / 202064 possible theorem slots gives a conservative floor of **1.37580%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
 
-**1562** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 1423 supplementary). 5 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
+**1636** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 1497 supplementary). 5 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
 <!-- progress:end -->
 
 ### Evidence-aware research scope

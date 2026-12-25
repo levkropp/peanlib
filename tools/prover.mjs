@@ -106,7 +106,9 @@ export function prover(rows){
       const taskText=line(task),proofText=line(candidate)
       writeFileSync(inputs[0],proofText,{flag:'wx'})
       writeFileSync(inputs[1],taskText,{flag:'wx'})
-      assert.deepEqual(JSON.parse(cli(['check',...inputs])),trial)
+      // The separately checked trial is compared to the report from the actual
+      // task-pinned stock verification. Another identical CLI check would only
+      // repeat parsing and the same decision procedure in a new process.
       const report=JSON.parse(cli(['verify',...inputs]))
       assert.deepEqual(report.checked,trial)
       const raw=cli(['emit',...inputs])
@@ -117,6 +119,8 @@ export function prover(rows){
       const stock=stockEnvironment(),compiler=retainArtifacts?compilerVersion(dir):null
       const args=sidecar||retainArtifacts?['--root=.','-o','Replay.olean','Replay.lean']:['Replay.lean']
       const log=run('lean',args,{cwd:dir,env:stock})
+      assert.equal(readFileSync(inputs[0],'utf8'),proofText,'Proof input changed during verification')
+      assert.equal(readFileSync(inputs[1],'utf8'),taskText,'Task input changed during verification')
       const evidence=reportReplay('result',taskText,proofText,raw,src,report,log)
       if(sidecar){
         writeFileSync(natural,sidecar.src,{flag:'wx'})

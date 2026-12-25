@@ -311,3 +311,13 @@ unique closed constructor/literal argument/type pairs, covering
 is executable-model checking plus soundness metatheorem, with a
 smaller ordinary stock-checked prefix; it is not full actual native
 conversion or a stock proof of every event.
+
+[M24](refinement-m24-permits/README.md) reconstructs and verifies
+956 distinct actual selected conversion pairs, involving Bool.true and
+PA formula permissibility, from finite exact stock rule authority and
+structured raw readback. [M24b](refinement-m24b-batched/README.md)
+rechecks all 956 pairs in 15 independent ordinary stock Lean batches,
+rather than rely on a single large reduction. The original bounded
+monolithic attempt timed out; the batched supplement discharged its
+selected cases. This is verified coverage of specific native
+conversion events, not a proof of all native success paths.

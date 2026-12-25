@@ -1,0 +1,63 @@
+# Dedicated native Peanis checker research
+
+Goal: increase verified Peanlib throughput, not replace its first-order
+PA foundation or admit any new trusted axioms. Production uses the
+official stock Lean checker and independently checked Mathlib bridges.
+
+The first direct reference is the existing Peanis.check and Peanis.accept
+with the official stock Lean check_correct and accept_sound theorems.
+The compact typed proof trace in lean-reference/TraceCore.lean is a
+separate experimental representation. It checks exact indexed prior
+judgments, rejects forward/wrong-context references, implements the
+nine PA proof rules and reconstructs the exact original certificate.
+The actual evaluator and verifiedIsPA/verifiedSound report zero axioms
+in stock Lean. It excludes the ACA0-only proof operations. It is not a
+verified compiled executable: proof fields erase during compilation,
+and the underlying runtime still needs a refinement guarantee.
+
+All three existing small, medium and large input data fixtures passed
+exact reconstructed-constructor-data checks and adverse examples.
+Measurements within Lean showed direct compiled acceptance below the
+1ms timer resolution, while the redundant trace context checks and
+reconstruction took 219ms (2734 rows) and 1806ms (6976 rows).
+Consequently the preferred native executable path is the direct compact
+typed input decoder plus recursive PA checker, not a context-heavy
+proof trace unless a more efficient verified interning scheme warrants
+one. These are individual exploratory measurements, not total port
+throughput measurements.
+
+## Planned executable assurance
+
+Use the HOL4/CakeML verified compiler pipeline as the leading path to
+machine code assurance. Candle is an end-to-end verified HOL Light
+implementation; Peanis does not require a generic higher-order logic
+kernel. Instead verify the particular PA proof checker, exact
+constructor stream decoder, target binding and failure behavior
+against the independent PA specification, then obtain a verified
+translation and compilation result linking the actual executable
+binary to that checker. Require that accepted proof certificates have
+a valid PA derivation; reject type mismatches, malformed encodings,
+forward/cyclic references, invalid proof rules, extra input and wrong
+authorized targets. No compiled Boolean output or unverified translation
+is entitled to proof credit.
+
+Even a fully verified PA-native checker cannot by itself certify the
+unmodified Mathlib source type. Preserve an official stock-Lean
+standalone proof and exact fresh-in-source comparison. A genuinely
+independent verified native checker may eventually replace redundant
+PA verification passes while preserving both independent validation
+and the source-bridge proof. Existing historical receipts and exact
+checker provenance remain bound to their original pin.
+
+## Automated alias exploration
+
+alias-discovery/AliasScan.lean is an untrusted candidate search against
+the pinned compiled Mathlib environment, not a checker or evidence
+generator. With 2737 known distinct existing/queued source types,
+it inspected 199317 uncredited indexed theorem names (2 names missing
+from the imported environment) and found zero new matches under its
+raw alpha/binder-insensitive structural fingerprint followed by stock
+kernel definitional equality. This is not a proof that no further
+definitionally equivalent or arithmetizable theorem exists; it only
+rules out a cheap additional raw-type alias batch under this specific
+fingerprint. No credit is granted.

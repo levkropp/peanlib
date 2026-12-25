@@ -1,0 +1,3 @@
+# Full natural XOR ordered trichotomy and less-than cases
+
+The PA trichotomy is proved at the highest set bit of the triple XOR, using the PA base-2 logarithm graph and totality; all three-operand Boolean truth cases are verified, and all higher digit equalities plus a low digit difference feed the separately proved PA lexicographic natural order theorem. The less-than cases theorem derives the nonzero triple XOR from arbitrary binary-digit equality and uses the PA symmetry result. Lean source wrappers construct the exact disjunctions through decidable natural comparisons, using the PA impossibility result if no disjunct holds. Both original Mathlib raw type dependency arrays are preserved.
