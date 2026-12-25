@@ -52,6 +52,8 @@ async function inspect(h,r){
   for(const name of ['comparison_path','fresh_import_path'])assert.ok(rendered.includes(r.exact[name]),'Missing original '+name+' on '+r.name)
   if(r.exact.fresh_import_report_path)assert.ok(rendered.includes(r.exact.fresh_import_report_path),'Missing recorded fresh audit report')
   assert.ok(rendered.includes('Supplementary exact'))
+  assert.match(rendered,/This exact source theorem counts toward global verified coverage/)
+  assert.doesNotMatch(rendered,/does not grant PA proof credit|not PA proof credit|Proposed encoding:/)
   if(r.exact.normalized){
    assert.match(rendered,/Dependencies of the original Mathlib type/)
    for(const ax of r.exact.source_type_axioms)assert.ok(rendered.includes('<code>'+ax+'</code>'))
@@ -61,6 +63,7 @@ async function inspect(h,r){
   }else assert.match(rendered,/axiom-free exact source import/)
  }else{
   assert.match(rendered,/Awaiting match/);assert.match(rendered,/receives no exact coverage credit/)
+  assert.match(rendered,/PA derivation is verified, but this source slot earns no exact coverage credit/)
   assert.doesNotMatch(rendered,/Counted in global verified coverage/)
  }
  return rendered
@@ -71,11 +74,15 @@ assert.match(nodes.get('detail').innerHTML,/Dist\.lean/)
 assert.equal(requests.length,0,'Initial warm dashboard must not fetch catalogs or supplemental detail')
 ui.route(ui.home,'Nat.dist_comm');await ui.inspect()
 assert.match(nodes.get('detail').innerHTML,/replays\/nat_dist_comm.lean/)
+assert.match(nodes.get('detail').innerHTML,/This exact source theorem counts toward global verified coverage/)
+assert.doesNotMatch(nodes.get('detail').innerHTML,/does not grant PA proof credit|not PA proof credit|Proposed encoding:/)
 assert.equal(detailRequests(live).length,0,'Canonical source should not fetch supplemental detail')
 // All-scope substring/declaration search still loads original catalogs but
 // does not request any proof details for unrelated definitions.
 nodes.get('query').value='RiemannHypothesis';await ui.search();await ui.inspect()
 assert.match(nodes.get('detail').innerHTML,/RiemannHypothesis/)
+assert.match(nodes.get('detail').innerHTML,/encoding-review classification; it does not grant PA proof credit/)
+assert.doesNotMatch(nodes.get('detail').innerHTML,/This exact source theorem counts toward global verified coverage/)
 assert.equal(detailRequests(live).length,0)
 assert.equal(requests.length,2*Object.keys(ctx.Peanlib_header.grouped).length)
 // Apply existing status filters before any detail retrieval.
