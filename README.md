@@ -32,11 +32,11 @@ Peanis also accepts ACA₀ derivations. Peanlib rejects ACA₀ tasks and submiss
 ## Explore the library
 
 <!-- progress:start -->
-**1104 standalone PA library lemmas** · 58 predicate templates · **1554 verified Mathlib source types** (626 canonical + 928 supplementary exact ports).
+**1104 standalone PA library lemmas** · 58 predicate templates · **1676 verified Mathlib source types** (626 canonical + 1050 supplementary exact ports).
 
-Across the entire pinned tree, 1554 / 202064 possible theorem slots gives a conservative floor of **0.76906%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
+Across the entire pinned tree, 1676 / 202064 possible theorem slots gives a conservative floor of **0.82944%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
 
-**659** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 520 supplementary). 1 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
+**733** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 594 supplementary). 5 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
 <!-- progress:end -->
 
 ### Evidence-aware research scope

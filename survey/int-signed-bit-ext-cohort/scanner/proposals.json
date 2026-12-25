@@ -1,0 +1,51 @@
+[
+  {
+    "source": "Int.bitwise_bit",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sbitext_auto_int_bitwise_bit",
+    "normalizedType": "\u2200 (f:Bool\u2192Bool\u2192Bool) (a:Bool) (m:Int) (b:Bool) (n:Int), cleanIBitwise f (Int.bit a m) (Int.bit b n)=Int.bit (f a b) (cleanIBitwise f m n)",
+    "theorem": "theorem sbitext_auto_int_bitwise_bit : \u2200 (f:Bool\u2192Bool\u2192Bool) (a:Bool) (m:Int) (b:Bool) (n:Int), cleanIBitwise f (Int.bit a m) (Int.bit b n)=Int.bit (f a b) (cleanIBitwise f m n) := by\n  intro f a m b n\n  apply itestExtCF Replay_parity_auto_b08834f2b77d044a.exportedNegative\n  intro k\n  cases k with\n  | zero =>\n    rw [signedPointwiseCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative]\n  | succ k =>\n    rw [signedPointwiseCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedPointwiseCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative]"
+  },
+  {
+    "source": "Int.lor_bit",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sbitext_auto_int_lor_bit",
+    "normalizedType": "\u2200 (a:Bool) (m:Int) (b:Bool) (n:Int), cleanILor (Int.bit a m) (Int.bit b n)=Int.bit (a || b) (cleanILor m n)",
+    "theorem": "theorem sbitext_auto_int_lor_bit : \u2200 (a:Bool) (m:Int) (b:Bool) (n:Int), cleanILor (Int.bit a m) (Int.bit b n)=Int.bit (a || b) (cleanILor m n) := by\n  intro a m b n\n  apply itestExtCF Replay_parity_auto_b08834f2b77d044a.exportedNegative\n  intro k\n  cases k with\n  | zero =>\n    rw [signedLorPointCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative]\n  | succ k =>\n    rw [signedLorPointCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedLorPointCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative]"
+  },
+  {
+    "source": "Int.land_bit",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sbitext_auto_int_land_bit",
+    "normalizedType": "\u2200 (a:Bool) (m:Int) (b:Bool) (n:Int), cleanILand (Int.bit a m) (Int.bit b n)=Int.bit (a && b) (cleanILand m n)",
+    "theorem": "theorem sbitext_auto_int_land_bit : \u2200 (a:Bool) (m:Int) (b:Bool) (n:Int), cleanILand (Int.bit a m) (Int.bit b n)=Int.bit (a && b) (cleanILand m n) := by\n  intro a m b n\n  apply itestExtCF Replay_parity_auto_b08834f2b77d044a.exportedNegative\n  intro k\n  cases k with\n  | zero =>\n    rw [signedLandPointCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative]\n  | succ k =>\n    rw [signedLandPointCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedLandPointCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative]"
+  },
+  {
+    "source": "Int.ldiff_bit",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sbitext_auto_int_ldiff_bit",
+    "normalizedType": "\u2200 (a:Bool) (m:Int) (b:Bool) (n:Int), cleanILdiff (Int.bit a m) (Int.bit b n)=Int.bit (a && !b) (cleanILdiff m n)",
+    "theorem": "theorem sbitext_auto_int_ldiff_bit : \u2200 (a:Bool) (m:Int) (b:Bool) (n:Int), cleanILdiff (Int.bit a m) (Int.bit b n)=Int.bit (a && !b) (cleanILdiff m n) := by\n  intro a m b n\n  apply itestExtCF Replay_parity_auto_b08834f2b77d044a.exportedNegative\n  intro k\n  cases k with\n  | zero =>\n    rw [signedLdiffPointCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative]\n  | succ k =>\n    rw [signedLdiffPointCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedLdiffPointCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative]"
+  },
+  {
+    "source": "Int.lxor_bit",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sbitext_auto_int_lxor_bit",
+    "normalizedType": "\u2200 (a:Bool) (m:Int) (b:Bool) (n:Int), cleanIXor (Int.bit a m) (Int.bit b n)=Int.bit (xor a b) (cleanIXor m n)",
+    "theorem": "theorem sbitext_auto_int_lxor_bit : \u2200 (a:Bool) (m:Int) (b:Bool) (n:Int), cleanIXor (Int.bit a m) (Int.bit b n)=Int.bit (xor a b) (cleanIXor m n) := by\n  intro a m b n\n  apply itestExtCF Replay_parity_auto_b08834f2b77d044a.exportedNegative\n  intro k\n  cases k with\n  | zero =>\n    rw [signedXorPointCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative]\n  | succ k =>\n    rw [signedXorPointCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedXorPointCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative]"
+  },
+  {
+    "source": "Int.lnot_bit",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sbitext_auto_int_lnot_bit",
+    "normalizedType": null,
+    "theorem": "theorem sbitext_auto_int_lnot_bit : \u2200 (b:Bool) (n:Int), Int.lnot (Int.bit b n)=Int.bit (!b) (Int.lnot n) := by\n  intro b n\n  apply itestExtCF Replay_parity_auto_b08834f2b77d044a.exportedNegative\n  intro k\n  cases k with\n  | zero =>\n    rw [signedTestBitLnotCF,signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative]\n  | succ k =>\n    rw [signedTestBitLnotCF,signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,signedTestBitLnotCF]"
+  },
+  {
+    "source": "Int.testBit_lnot",
+    "id": "parity_auto_b08834f2b77d044a",
+    "alias": "sbitext_auto_int_testbit_lnot",
+    "normalizedType": "\u2200 (n:Int) (k:Nat), itest (Int.lnot n) k=Bool.not (itest n k)",
+    "theorem": "theorem sbitext_auto_int_testbit_lnot : \u2200 (n:Int) (k:Nat), itest (Int.lnot n) k=Bool.not (itest n k) := by\n  exact signedTestBitLnotArithmeticCF Replay_parity_auto_b08834f2b77d044a.exportedNegative"
+  }
+]

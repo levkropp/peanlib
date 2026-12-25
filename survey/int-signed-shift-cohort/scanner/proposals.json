@@ -1,0 +1,93 @@
+[
+  {
+    "source": "Int.shiftLeft_neg",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sshift_auto_int_shiftleft_neg",
+    "normalizedType": null,
+    "theorem": "theorem sshift_auto_int_shiftleft_neg : \u2200 (m n:Int), m <<< (-n)=m >>> n := by\n  exact shiftNegLRCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "Int.shiftRight_neg",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sshift_auto_int_shiftright_neg",
+    "normalizedType": null,
+    "theorem": "theorem sshift_auto_int_shiftright_neg : \u2200 (m n:Int), m >>> (-n)=m <<< n := by\n  exact shiftNegRLCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "Int.shiftLeft_natCast",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sshift_auto_int_shiftleft_natcast",
+    "normalizedType": null,
+    "theorem": "theorem sshift_auto_int_shiftleft_natcast : \u2200 (m n:Nat), (m:Int) <<< (n:Int)=((m<<<n:Nat):Int) := by\n  intro m n\n  exact (shiftLeftPosCertCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative (Int.ofNat m) n).trans ((leftStepsOfNatCF m n).trans (congrArg Int.ofNat (natShiftFalseCF m n)))"
+  },
+  {
+    "source": "Int.shiftRight_natCast",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sshift_auto_int_shiftright_natcast",
+    "normalizedType": null,
+    "theorem": "theorem sshift_auto_int_shiftright_natcast : \u2200 (m n:Nat), (m:Int) >>> (n:Int)=((m>>>n:Nat):Int) := by\n  intro m n\n  exact (shiftRightPosCertCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative (Int.ofNat m) n).trans (rightStepsOfNatCF m n)"
+  },
+  {
+    "source": "Int.shiftLeft_negSucc",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sshift_auto_int_shiftleft_negsucc",
+    "normalizedType": null,
+    "theorem": "theorem sshift_auto_int_shiftleft_negsucc : \u2200 (m n:Nat), Int.negSucc m <<< (n:Int)=Int.negSucc (Nat.shiftLeft' true m n) := by\n  intro m n\n  exact (shiftLeftPosCertCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative (Int.negSucc m) n).trans (leftStepsNegSuccCF m n)"
+  },
+  {
+    "source": "Int.shiftRight_negSucc",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sshift_auto_int_shiftright_negsucc",
+    "normalizedType": null,
+    "theorem": "theorem sshift_auto_int_shiftright_negsucc : \u2200 (m n:Nat), Int.negSucc m >>> (n:Int)=Int.negSucc (m>>>n) := by\n  intro m n\n  exact (shiftRightPosCertCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative (Int.negSucc m) n).trans (rightStepsNegSuccCF m n)"
+  },
+  {
+    "source": "Int.shiftRight_add'",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sshift_auto_int_shiftright_add_prime",
+    "normalizedType": null,
+    "theorem": "theorem sshift_auto_int_shiftright_add_prime : \u2200 (m:Int) (n k:Nat), m >>> ((n:Int)+(k:Int))=(m >>> (n:Int)) >>> (k:Int) := by\n  exact shiftRightAddNatCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "Int.shiftLeft_natCast_right",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sshift_auto_int_shiftleft_natcast_right",
+    "normalizedType": null,
+    "theorem": "theorem sshift_auto_int_shiftleft_natcast_right : \u2200 (m:Int) (n:Nat), m <<< (n:Int)=m<<<n := by\n  exact shiftNatLeftFromGraphCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "Int.shiftRight_natCast_right",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sshift_auto_int_shiftright_natcast_right",
+    "normalizedType": null,
+    "theorem": "theorem sshift_auto_int_shiftright_natcast_right : \u2200 (m:Int) (n:Nat), m >>> (n:Int)=m>>>n := by\n  exact shiftNatRightFromGraphCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "Int.shiftLeft_add'",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sshift_auto_int_shiftleft_add_prime",
+    "normalizedType": null,
+    "theorem": "theorem sshift_auto_int_shiftleft_add_prime : \u2200 (m:Int) (n:Nat) (k:Int), m <<< ((n:Int)+k)=(m <<< (n:Int)) <<< k := by\n  exact shiftAddSignCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "Int.shiftLeft_sub",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sshift_auto_int_shiftleft_sub",
+    "normalizedType": null,
+    "theorem": "theorem sshift_auto_int_shiftleft_sub : \u2200 (m:Int) (n:Nat) (k:Int), m <<< ((n:Int)-k)=(m <<< (n:Int)) >>> k := by\n  exact shiftSubSignCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "Int.zero_shiftLeft'",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sshift_auto_int_zero_shiftleft_prime",
+    "normalizedType": null,
+    "theorem": "theorem sshift_auto_int_zero_shiftleft_prime : \u2200 (n:Int), (0:Int)<<<n=0 := by\n  exact shiftLeftZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "Int.zero_shiftRight'",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sshift_auto_int_zero_shiftright_prime",
+    "normalizedType": null,
+    "theorem": "theorem sshift_auto_int_zero_shiftright_prime : \u2200 (n:Int), (0:Int)>>>n=0 := by\n  exact shiftRightZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  }
+]

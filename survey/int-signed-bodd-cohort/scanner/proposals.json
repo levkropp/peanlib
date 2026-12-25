@@ -1,0 +1,37 @@
+[
+  {
+    "source": "Int.bodd_add",
+    "id": "modeq_auto_89db5769f79d04b3",
+    "alias": "sbodd_auto_int_bodd_add",
+    "normalizedType": "\u2200 (m n:Int), ibodd (m+n)=xor (ibodd m) (ibodd n)",
+    "theorem": "theorem sbodd_auto_int_bodd_add : \u2200 (m n:Int), ibodd (m+n)=xor (ibodd m) (ibodd n) := by\n  let F : \u2200 m a b c d:Int, Int.ModEq m a b \u2192 Int.ModEq m c d \u2192 Int.ModEq m (a+c) (b+d) := fun x0 x1 x2 x3 x4 => (congrImp (modEqBridge (encode x0) (encode x1) (encode x2) (decode_encode x0) (decode_encode x1) (decode_encode x2)) (congrImp (modEqBridge (encode x0) (encode x3) (encode x4) (decode_encode x0) (decode_encode x3) (decode_encode x4)) (modEqBridge (encode x0) (rawAdd (encode x1) (encode x3)) (rawAdd (encode x2) (encode x4)) (decode_encode x0) (add_correct (encode x1) (encode x3) (decode_encode x1) (decode_encode x3)) (add_correct (encode x2) (encode x4) (decode_encode x2) (decode_encode x4))))).mp (Replay_modeq_auto_89db5769f79d04b3.exportedNegative (encode x0).pos (encode x0).neg (encode x1).pos (encode x1).neg (encode x2).pos (encode x2).neg (encode x3).pos (encode x3).neg (encode x4).pos (encode x4).neg)\n  intro m n\n  exact parityAddCF Replay_parity_auto_b08834f2b77d044a.exportedNegative F m n"
+  },
+  {
+    "source": "Int.bodd_mul",
+    "id": "modeq_auto_cf5130c66e05c95b",
+    "alias": "sbodd_auto_int_bodd_mul",
+    "normalizedType": "\u2200 (m n:Int), ibodd (m*n)=(ibodd m && ibodd n)",
+    "theorem": "theorem sbodd_auto_int_bodd_mul : \u2200 (m n:Int), ibodd (m*n)=(ibodd m && ibodd n) := by\n  let F : \u2200 m a b c d:Int, Int.ModEq m a b \u2192 Int.ModEq m c d \u2192 Int.ModEq m (a*c) (b*d) := fun x0 x1 x2 x3 x4 => (congrImp (modEqBridge (encode x0) (encode x1) (encode x2) (decode_encode x0) (decode_encode x1) (decode_encode x2)) (congrImp (modEqBridge (encode x0) (encode x3) (encode x4) (decode_encode x0) (decode_encode x3) (decode_encode x4)) (modEqBridge (encode x0) (rawMul (encode x1) (encode x3)) (rawMul (encode x2) (encode x4)) (decode_encode x0) (mul_correct (encode x1) (encode x3) (decode_encode x1) (decode_encode x3)) (mul_correct (encode x2) (encode x4) (decode_encode x2) (decode_encode x4))))).mp (Replay_modeq_auto_cf5130c66e05c95b.exportedNegative (encode x0).pos (encode x0).neg (encode x1).pos (encode x1).neg (encode x2).pos (encode x2).neg (encode x3).pos (encode x3).neg (encode x4).pos (encode x4).neg)\n  intro m n\n  exact parityMulCF Replay_parity_auto_b08834f2b77d044a.exportedNegative F m n"
+  },
+  {
+    "source": "Int.bodd_subNatNat",
+    "id": "modeq_auto_296e36505d13716f",
+    "alias": "sbodd_auto_int_bodd_subnatnat",
+    "normalizedType": "\u2200 (m n:Nat), ibodd (Int.subNatNat m n)=xor (ntest m 0) (ntest n 0)",
+    "theorem": "theorem sbodd_auto_int_bodd_subnatnat : \u2200 (m n:Nat), ibodd (Int.subNatNat m n)=xor (ntest m 0) (ntest n 0) := by\n  let F : \u2200 m a b c d:Int, Int.ModEq m a b \u2192 Int.ModEq m c d \u2192 Int.ModEq m (a-c) (b-d) := fun x0 x1 x2 x3 x4 => (congrImp (modEqBridge (encode x0) (encode x1) (encode x2) (decode_encode x0) (decode_encode x1) (decode_encode x2)) (congrImp (modEqBridge (encode x0) (encode x3) (encode x4) (decode_encode x0) (decode_encode x3) (decode_encode x4)) (modEqBridge (encode x0) (rawAdd (encode x1) (rawNeg (encode x3))) (rawAdd (encode x2) (rawNeg (encode x4))) (decode_encode x0) (add_correct (encode x1) (rawNeg (encode x3)) (decode_encode x1) (neg_correct (encode x3) (decode_encode x3))) (add_correct (encode x2) (rawNeg (encode x4)) (decode_encode x2) (neg_correct (encode x4) (decode_encode x4)))))).mp (Replay_modeq_auto_296e36505d13716f.exportedNegative (encode x0).pos (encode x0).neg (encode x1).pos (encode x1).neg (encode x2).pos (encode x2).neg (encode x3).pos (encode x3).neg (encode x4).pos (encode x4).neg)\n  intro m n\n  rw [subNatNatCF]\n  exact paritySubCF Replay_parity_auto_b08834f2b77d044a.exportedNegative F (Int.ofNat m) (Int.ofNat n)"
+  },
+  {
+    "source": "Int.bodd_neg",
+    "id": "modeq_auto_de20b5d64ca96707",
+    "alias": "sbodd_auto_int_bodd_neg",
+    "normalizedType": "\u2200 (m:Int), ibodd (-m)=ibodd m",
+    "theorem": "theorem sbodd_auto_int_bodd_neg : \u2200 (m:Int), ibodd (-m)=ibodd m := by\n  let F : \u2200 m a b:Int, Int.ModEq m a b \u2192 Int.ModEq m (-a) (-b) := fun x0 x1 x2 => (congrImp (modEqBridge (encode x0) (encode x1) (encode x2) (decode_encode x0) (decode_encode x1) (decode_encode x2)) (modEqBridge (encode x0) (rawNeg (encode x1)) (rawNeg (encode x2)) (decode_encode x0) (neg_correct (encode x1) (decode_encode x1)) (neg_correct (encode x2) (decode_encode x2)))).mp (Replay_modeq_auto_de20b5d64ca96707.exportedNegative (encode x0).pos (encode x0).neg (encode x1).pos (encode x1).neg (encode x2).pos (encode x2).neg)\n  intro m\n  exact parityNegCF Replay_parity_auto_b08834f2b77d044a.exportedNegative F m"
+  },
+  {
+    "source": "Int.bodd_negOfNat",
+    "id": "modeq_auto_de20b5d64ca96707",
+    "alias": "sbodd_auto_int_bodd_negofnat",
+    "normalizedType": "\u2200 (n:Nat), ibodd (Int.negOfNat n)=ntest n 0",
+    "theorem": "theorem sbodd_auto_int_bodd_negofnat : \u2200 (n:Nat), ibodd (Int.negOfNat n)=ntest n 0 := by\n  let F : \u2200 m a b:Int, Int.ModEq m a b \u2192 Int.ModEq m (-a) (-b) := fun x0 x1 x2 => (congrImp (modEqBridge (encode x0) (encode x1) (encode x2) (decode_encode x0) (decode_encode x1) (decode_encode x2)) (modEqBridge (encode x0) (rawNeg (encode x1)) (rawNeg (encode x2)) (decode_encode x0) (neg_correct (encode x1) (decode_encode x1)) (neg_correct (encode x2) (decode_encode x2)))).mp (Replay_modeq_auto_de20b5d64ca96707.exportedNegative (encode x0).pos (encode x0).neg (encode x1).pos (encode x1).neg (encode x2).pos (encode x2).neg)\n  intro n\n  rw [negOfNatCF]\n  exact parityNegCF Replay_parity_auto_b08834f2b77d044a.exportedNegative F (Int.ofNat n)"
+  }
+]

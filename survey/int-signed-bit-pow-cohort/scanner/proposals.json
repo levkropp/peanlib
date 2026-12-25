@@ -1,0 +1,51 @@
+[
+  {
+    "source": "Int.shiftLeft_eq_mul_pow",
+    "id": "sbitpow_auto_2dd5ee3c980d64fa",
+    "alias": "sbitpow_auto_int_shiftleft_eq_mul_pow",
+    "normalizedType": "\u2200 (m:Int) (n:Nat), m<<<(n:Int)=m*Int.ofNat (Nat.pow 2 n)",
+    "theorem": "theorem sbitpow_auto_int_shiftleft_eq_mul_pow : \u2200 (m:Int) (n:Nat), m<<<(n:Int)=m*Int.ofNat (Nat.pow 2 n) := by\n  exact signedShiftPowCF Replay_sbitpow_auto_2dd5ee3c980d64fa.exportedNegative"
+  },
+  {
+    "source": "Int.one_shiftLeft",
+    "id": "sbitpow_auto_2dd5ee3c980d64fa",
+    "alias": "sbitpow_auto_int_one_shiftleft",
+    "normalizedType": "\u2200 (n:Nat), (1:Int)<<<(n:Int)=Int.ofNat (Nat.pow 2 n)",
+    "theorem": "theorem sbitpow_auto_int_one_shiftleft : \u2200 (n:Nat), (1:Int)<<<(n:Int)=Int.ofNat (Nat.pow 2 n) := by\n  exact oneShiftPowCF Replay_sbitpow_auto_2dd5ee3c980d64fa.exportedNegative"
+  },
+  {
+    "source": "Int.bit_val",
+    "id": "sbitpow_auto_2dd5ee3c980d64fa",
+    "alias": "sbitpow_auto_int_bit_val",
+    "normalizedType": null,
+    "theorem": "theorem sbitpow_auto_int_bit_val : \u2200 (b:Bool) (n:Int), Int.bit b n=2*n+cond b 1 0 := by\n  exact bitValPACF Replay_sbitpow_auto_2dd5ee3c980d64fa.exportedNegative"
+  },
+  {
+    "source": "Int.bit_zero",
+    "id": "sbitpow_auto_2dd5ee3c980d64fa",
+    "alias": "sbitpow_auto_int_bit_zero",
+    "normalizedType": null,
+    "theorem": "theorem sbitpow_auto_int_bit_zero : Int.bit false 0=0 := by\n  exact bitValPACF Replay_sbitpow_auto_2dd5ee3c980d64fa.exportedNegative false 0"
+  },
+  {
+    "source": "Int.div2_val",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sbitpow_auto_int_div2_val",
+    "normalizedType": null,
+    "theorem": "theorem sbitpow_auto_int_div2_val : \u2200 (n:Int), Int.div2 n=n/2 := by\n  intro n\n  have E : Int.bit (ibodd n) (Int.div2 n)=n :=\n    (signedBitValCF _ _).trans ((intAddCommCF _ _).trans (signedBoddAddDiv2CF Replay_parity_auto_b08834f2b77d044a.exportedNegative n))\n  have Q := (signedDiv2BitCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative (ibodd n) (Int.div2 n)).symm.trans (signedDiv2CF (Int.bit (ibodd n) (Int.div2 n)))\n  rw [E] at Q\n  exact Q"
+  },
+  {
+    "source": "Int.bit_coe_nat",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sbitpow_auto_int_bit_coe_nat",
+    "normalizedType": null,
+    "theorem": "theorem sbitpow_auto_int_bit_coe_nat : \u2200 (b:Bool) (n:Nat), Int.bit b (n:Int)=(Nat.bit b n:Int) := by\n  intro b n\n  apply itestExtCF Replay_parity_auto_b08834f2b77d044a.exportedNegative\n  intro k\n  cases k with\n  | zero =>\n    change itest (Int.bit b (Int.ofNat n)) 0=ntest (Nat.bit b n) 0\n    rw [signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,ntestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative]\n  | succ k =>\n    change itest (Int.bit b (Int.ofNat n)) k.succ=ntest (Nat.bit b n) k.succ\n    rw [signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,ntestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative]\n    rfl"
+  },
+  {
+    "source": "Int.bit_negSucc",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "sbitpow_auto_int_bit_negsucc",
+    "normalizedType": null,
+    "theorem": "theorem sbitpow_auto_int_bit_negsucc : \u2200 (b:Bool) (n:Nat), Int.bit b (Int.negSucc n)=Int.negSucc (Nat.bit (!b) n) := by\n  intro b n\n  apply itestExtCF Replay_parity_auto_b08834f2b77d044a.exportedNegative\n  intro k\n  cases k with\n  | zero =>\n    change itest (Int.bit b (Int.negSucc n)) 0=Bool.not (ntest (Nat.bit (!b) n) 0)\n    rw [signedTestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,ntestBitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative]\n    cases b <;> rfl\n  | succ k =>\n    change itest (Int.bit b (Int.negSucc n)) k.succ=Bool.not (ntest (Nat.bit (!b) n) k.succ)\n    rw [signedTestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative,ntestBitSuccCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative]\n    rfl"
+  }
+]

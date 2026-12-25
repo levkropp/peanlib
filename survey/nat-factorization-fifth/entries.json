@@ -1,0 +1,610 @@
+[
+  {
+    "source": "Nat.factorization_factorial_le_div_pred",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-factorization-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} (_x1 : (Peanlib.MathlibView.prime _x0)) (_x2 : Nat), ((Peanlib.FactorizationView.scalarFactor (Peanlib.Compare.facNat _x2) _x0) ≤ (_x2 / (_x0 - (1:Nat))))",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"prime\",[\"v\",1]],[\"le\",[\"factorization\",[\"factorial\",[\"v\",0]],[\"v\",1]],[\"div\",[\"v\",0],[\"sub\",[\"v\",1],[\"num\",\"1\"]]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-factorization-fifth/evidence/struct_86cde736235b2be4/ExtraExactNormalized.lean",
+    "bridgeSHA256": "d31d6aa762ca8dde6ce5faf7e17f7f0238777cc990deebc41a07567b6b40170e",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-factorization-fifth/evidence/struct_86cde736235b2be4/GraphBridge.lean",
+        "sha256": "47fb345c0225735a43c9d2b9ed44009a4286c76c182cbee3139c672b321bec2a",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "factorial_total",
+        "task": "dca00d167580e6b47f633c58ae40794a93c6c2a50b0491c314b7ffd171b407e6",
+        "replay": "a56cb711ef17c4e7f1aae51c4038b71a5eceabf78634dee971a5fdd83a7462ae"
+      },
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-factorization-fifth/evidence/struct_86cde736235b2be4/evidence.json",
+      "task_sha256": "86cde736235b2be43a6d00621c76fe824d425e8a7d67735b30d0cf9ab7c56620",
+      "proof_sha256": "b9953481eb1b684377d1331486fb2d4e8f370d36d7c37adaf2a168853e01c9b6",
+      "replay_sha256": "6e14e60d6d1bb6d6301196ca008798a4fb2e35448027f7a4920a75a5d0c6243a",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-factorization-fifth/evidence/struct_86cde736235b2be4/ExtraExactNormalized.lean",
+        "comparison_sha256": "d31d6aa762ca8dde6ce5faf7e17f7f0238777cc990deebc41a07567b6b40170e",
+        "fresh_import_path": "survey/nat-factorization-fifth/evidence/struct_86cde736235b2be4/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "91c2a6260bc5f0b5ff8acb8e940469f45c9beabae82092da80eb13a179af8618",
+        "fresh_import_report_path": "survey/nat-factorization-fifth/evidence/struct_86cde736235b2be4/ExtraExactImport.log",
+        "fresh_import_report_sha256": "f9e54d1e4e051d9f1aaef70608ffa24783ef838ba572ed3c9700f6278abdaf91",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} (_x1 : (Peanlib.MathlibView.prime _x0)) (_x2 : Nat), ((Peanlib.FactorizationView.scalarFactor (Peanlib.Compare.facNat _x2) _x0) ≤ (_x2 / (_x0 - (1:Nat))))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.factorization_factorial_mul",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-factorization-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} {_x1 : Nat} (_x2 : (Peanlib.MathlibView.prime _x1)), ((Peanlib.FactorizationView.scalarFactor (Peanlib.Compare.facNat (_x1 * _x0)) _x1) = ((Peanlib.FactorizationView.scalarFactor (Peanlib.Compare.facNat _x0) _x1) + _x0))",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"prime\",[\"v\",0]],[\"=\",[\"factorization\",[\"factorial\",[\"*\",[\"v\",0],[\"v\",1]]],[\"v\",0]],[\"+\",[\"factorization\",[\"factorial\",[\"v\",1]],[\"v\",0]],[\"v\",1]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-factorization-fifth/evidence/struct_b731eb7ee6a819b0/ExtraExactNormalized.lean",
+    "bridgeSHA256": "2b7e642f97912bed4ac92307706608a08befc5ca1b17987724b999fa918294ed",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-factorization-fifth/evidence/struct_b731eb7ee6a819b0/GraphBridge.lean",
+        "sha256": "dabc94628e0bb72d945d56d3d3669c87669c8723dbe7e8cc6b53ccd5721c50bc",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "factorial_total",
+        "task": "dca00d167580e6b47f633c58ae40794a93c6c2a50b0491c314b7ffd171b407e6",
+        "replay": "a56cb711ef17c4e7f1aae51c4038b71a5eceabf78634dee971a5fdd83a7462ae"
+      },
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-factorization-fifth/evidence/struct_b731eb7ee6a819b0/evidence.json",
+      "task_sha256": "b731eb7ee6a819b0a353c1e02a119266ebbe323f03e800aa7e05cee188afb990",
+      "proof_sha256": "ef1a57afee27db907ef0732df942530e500b99070b4fe44afba09b405cc5bf6e",
+      "replay_sha256": "6c4bde29c9bc7781ff969ff9ec32106719eba62eb8aa5fffd64596be7fc9c645",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-factorization-fifth/evidence/struct_b731eb7ee6a819b0/ExtraExactNormalized.lean",
+        "comparison_sha256": "2b7e642f97912bed4ac92307706608a08befc5ca1b17987724b999fa918294ed",
+        "fresh_import_path": "survey/nat-factorization-fifth/evidence/struct_b731eb7ee6a819b0/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "2e886afb6fe1fcc1b3e9d773cbe47c9003df5a1ace91d9180f5964bdcefafd36",
+        "fresh_import_report_path": "survey/nat-factorization-fifth/evidence/struct_b731eb7ee6a819b0/ExtraExactImport.log",
+        "fresh_import_report_sha256": "f9e54d1e4e051d9f1aaef70608ffa24783ef838ba572ed3c9700f6278abdaf91",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} {_x1 : Nat} (_x2 : (Peanlib.MathlibView.prime _x1)), ((Peanlib.FactorizationView.scalarFactor (Peanlib.Compare.facNat (_x1 * _x0)) _x1) = ((Peanlib.FactorizationView.scalarFactor (Peanlib.Compare.facNat _x0) _x1) + _x0))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.factorization_factorial_mul_succ",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-factorization-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} {_x1 : Nat} (_x2 : (Peanlib.MathlibView.prime _x1)), ((Peanlib.FactorizationView.scalarFactor (Peanlib.Compare.facNat (_x1 * (Nat.succ _x0))) _x1) = (Nat.succ ((Peanlib.FactorizationView.scalarFactor (Peanlib.Compare.facNat (_x1 * _x0)) _x1) + (Peanlib.FactorizationView.scalarFactor (Nat.succ _x0) _x1))))",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"prime\",[\"v\",0]],[\"=\",[\"factorization\",[\"factorial\",[\"*\",[\"v\",0],[\"+\",[\"v\",1],[\"num\",\"1\"]]]],[\"v\",0]],[\"+\",[\"+\",[\"factorization\",[\"factorial\",[\"*\",[\"v\",0],[\"v\",1]]],[\"v\",0]],[\"factorization\",[\"+\",[\"v\",1],[\"num\",\"1\"]],[\"v\",0]]],[\"num\",\"1\"]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-factorization-fifth/evidence/struct_c5a1b44b79f96ed0/ExtraExactNormalized.lean",
+    "bridgeSHA256": "84d6ae2c58d6d022de0bec18b93432c49f230d02d15e830905ae5f8a3f40bf1e",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-factorization-fifth/evidence/struct_c5a1b44b79f96ed0/GraphBridge.lean",
+        "sha256": "151380c085f955d389034ce17ac1297098305af1c837cc0e916e758e6e9247e4",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "factorial_total",
+        "task": "dca00d167580e6b47f633c58ae40794a93c6c2a50b0491c314b7ffd171b407e6",
+        "replay": "a56cb711ef17c4e7f1aae51c4038b71a5eceabf78634dee971a5fdd83a7462ae"
+      },
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-factorization-fifth/evidence/struct_c5a1b44b79f96ed0/evidence.json",
+      "task_sha256": "c5a1b44b79f96ed064ba251704dad15efc6588e54c7377cfec64e2d60ba83df9",
+      "proof_sha256": "84e177355716a5575ed60162856b1658c662d21eeccf27a61c69f24f69685373",
+      "replay_sha256": "5a7bca72a0ea35ff455fc695ef7ab3ab7b52c157f237a90a8fae7efe6fa1eed4",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-factorization-fifth/evidence/struct_c5a1b44b79f96ed0/ExtraExactNormalized.lean",
+        "comparison_sha256": "84d6ae2c58d6d022de0bec18b93432c49f230d02d15e830905ae5f8a3f40bf1e",
+        "fresh_import_path": "survey/nat-factorization-fifth/evidence/struct_c5a1b44b79f96ed0/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "2e6e8680f76808af72b5e8dabf925e8952c43b354b104a2cd7bee193dbd2aca6",
+        "fresh_import_report_path": "survey/nat-factorization-fifth/evidence/struct_c5a1b44b79f96ed0/ExtraExactImport.log",
+        "fresh_import_report_sha256": "f9e54d1e4e051d9f1aaef70608ffa24783ef838ba572ed3c9700f6278abdaf91",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} {_x1 : Nat} (_x2 : (Peanlib.MathlibView.prime _x1)), ((Peanlib.FactorizationView.scalarFactor (Peanlib.Compare.facNat (_x1 * (Nat.succ _x0))) _x1) = (Nat.succ ((Peanlib.FactorizationView.scalarFactor (Peanlib.Compare.facNat (_x1 * _x0)) _x1) + (Peanlib.FactorizationView.scalarFactor (Nat.succ _x0) _x1))))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "padicValNat_factorial_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-factorization-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ (_x0 : Nat) [_x1 : Fact (Peanlib.MathlibView.prime _x0)] (_x2 : Nat), ((Peanlib.ValuationView.padicValNat _x0 (Peanlib.Compare.facNat _x2)) ≤ _x2)",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"prime\",[\"v\",1]],[\"le\",[\"valuation\",[\"v\",1],[\"factorial\",[\"v\",0]]],[\"v\",0]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-factorization-fifth/evidence/struct_16518594775f1c69/ExtraExactNormalized.lean",
+    "bridgeSHA256": "6e1fa7c239c7ea993cb3db6b43217566b2964cfcd41cf2673742f03cc02229b7",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-factorization-fifth/evidence/struct_16518594775f1c69/GraphBridge.lean",
+        "sha256": "70ddbae7d6a9e54891e02d85c0354b3d538cc6b9501aac9de9988b14cbaff8b1",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "factorial_total",
+        "task": "dca00d167580e6b47f633c58ae40794a93c6c2a50b0491c314b7ffd171b407e6",
+        "replay": "a56cb711ef17c4e7f1aae51c4038b71a5eceabf78634dee971a5fdd83a7462ae"
+      },
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-factorization-fifth/evidence/struct_16518594775f1c69/evidence.json",
+      "task_sha256": "16518594775f1c69c5be36d9914e6780ac7debad519e9498c3c83925139fd37f",
+      "proof_sha256": "59f4a1dcdf8daafedaeb2613d310139abbdbe6f3d6a90663782e949d3f27a665",
+      "replay_sha256": "36b4790ea443d7606fab687f04879259bac10280cd1f42c878423fec8a8d7c4d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-factorization-fifth/evidence/struct_16518594775f1c69/ExtraExactNormalized.lean",
+        "comparison_sha256": "6e1fa7c239c7ea993cb3db6b43217566b2964cfcd41cf2673742f03cc02229b7",
+        "fresh_import_path": "survey/nat-factorization-fifth/evidence/struct_16518594775f1c69/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "0af356a91207c6824099d6095847a5a93e9fd771f8b3534f985307fd1e93ae92",
+        "fresh_import_report_path": "survey/nat-factorization-fifth/evidence/struct_16518594775f1c69/ExtraExactImport.log",
+        "fresh_import_report_sha256": "f9e54d1e4e051d9f1aaef70608ffa24783ef838ba572ed3c9700f6278abdaf91",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ (_x0 : Nat) [_x1 : Fact (Peanlib.MathlibView.prime _x0)] (_x2 : Nat), ((Peanlib.ValuationView.padicValNat _x0 (Peanlib.Compare.facNat _x2)) ≤ _x2)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "padicValNat_factorial_lt_of_ne_zero",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-factorization-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ (_x0 : Nat) [_x1 : Fact (Peanlib.MathlibView.prime _x0)] {_x2 : Nat} (_x3 : (¬ (_x2 = (0:Nat)))), ((Peanlib.ValuationView.padicValNat _x0 (Peanlib.Compare.facNat _x2)) < _x2)",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"prime\",[\"v\",1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],[\"num\",\"0\"]]],[\"lt\",[\"valuation\",[\"v\",1],[\"factorial\",[\"v\",0]]],[\"v\",0]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-factorization-fifth/evidence/struct_122cd14eaf752b01/ExtraExactNormalized.lean",
+    "bridgeSHA256": "b8a6dca662a352380b105c7612d5b4610b162a71d6c388565878ecfbcb5ca29a",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-factorization-fifth/evidence/struct_122cd14eaf752b01/GraphBridge.lean",
+        "sha256": "c16812b7f16802509bac1568a3cc2e0dde174245f20269b521b6bc4213d1dc2b",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "factorial_total",
+        "task": "dca00d167580e6b47f633c58ae40794a93c6c2a50b0491c314b7ffd171b407e6",
+        "replay": "a56cb711ef17c4e7f1aae51c4038b71a5eceabf78634dee971a5fdd83a7462ae"
+      },
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-factorization-fifth/evidence/struct_122cd14eaf752b01/evidence.json",
+      "task_sha256": "122cd14eaf752b01a6096a06635b5c1a9c39d0bc1f2d5a6959c4ce6bf9dbb44f",
+      "proof_sha256": "08cd5686964496e486a981df3547e66daf0e6062d8395611a85b235afdd78688",
+      "replay_sha256": "fe6d2fdde9bb569b7f66f0338ca7d08fcbafb2ce6de75a0a03a55ffbc864733f",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-factorization-fifth/evidence/struct_122cd14eaf752b01/ExtraExactNormalized.lean",
+        "comparison_sha256": "b8a6dca662a352380b105c7612d5b4610b162a71d6c388565878ecfbcb5ca29a",
+        "fresh_import_path": "survey/nat-factorization-fifth/evidence/struct_122cd14eaf752b01/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "0e0319d0ceb2648680b7eebc8299c6934ad466f8c23744b9e813230208f9e756",
+        "fresh_import_report_path": "survey/nat-factorization-fifth/evidence/struct_122cd14eaf752b01/ExtraExactImport.log",
+        "fresh_import_report_sha256": "f9e54d1e4e051d9f1aaef70608ffa24783ef838ba572ed3c9700f6278abdaf91",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ (_x0 : Nat) [_x1 : Fact (Peanlib.MathlibView.prime _x0)] {_x2 : Nat} (_x3 : (¬ (_x2 = (0:Nat)))), ((Peanlib.ValuationView.padicValNat _x0 (Peanlib.Compare.facNat _x2)) < _x2)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "padicValNat_factorial_mul",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-factorization-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} (_x1 : Nat) [_x2 : Fact (Peanlib.MathlibView.prime _x0)], ((Peanlib.ValuationView.padicValNat _x0 (Peanlib.Compare.facNat (_x0 * _x1))) = ((Peanlib.ValuationView.padicValNat _x0 (Peanlib.Compare.facNat _x1)) + _x1))",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"prime\",[\"v\",1]],[\"=\",[\"valuation\",[\"v\",1],[\"factorial\",[\"*\",[\"v\",1],[\"v\",0]]]],[\"+\",[\"valuation\",[\"v\",1],[\"factorial\",[\"v\",0]]],[\"v\",0]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-factorization-fifth/evidence/struct_ccc67e13547f1a48/ExtraExactNormalized.lean",
+    "bridgeSHA256": "6e5a9777b6fa9d60cf9bfc3ce381536ea7907225e8435d74e84b86e8888c3876",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-factorization-fifth/evidence/struct_ccc67e13547f1a48/GraphBridge.lean",
+        "sha256": "7f700db1e824074f1f77a8daf68266079c70bd38e8e62297fc27a418f9179376",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "factorial_total",
+        "task": "dca00d167580e6b47f633c58ae40794a93c6c2a50b0491c314b7ffd171b407e6",
+        "replay": "a56cb711ef17c4e7f1aae51c4038b71a5eceabf78634dee971a5fdd83a7462ae"
+      },
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-factorization-fifth/evidence/struct_ccc67e13547f1a48/evidence.json",
+      "task_sha256": "ccc67e13547f1a485c93503fd7cc41fb894624230800dff69a2405aecd4f73ae",
+      "proof_sha256": "d846fa6b36196cabd5ba747101d0a2fa948ed9a668e257fafb3966c4f3d0ae66",
+      "replay_sha256": "11118d9805b7ee805e790ddcfedce35bc6f82357fbbcdf268adc7726c0bf6317",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-factorization-fifth/evidence/struct_ccc67e13547f1a48/ExtraExactNormalized.lean",
+        "comparison_sha256": "6e5a9777b6fa9d60cf9bfc3ce381536ea7907225e8435d74e84b86e8888c3876",
+        "fresh_import_path": "survey/nat-factorization-fifth/evidence/struct_ccc67e13547f1a48/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "e59b7a70d2a401b92f054d9bc29d4e8eaf668e907b36e1710c6e6b20d2ea47e9",
+        "fresh_import_report_path": "survey/nat-factorization-fifth/evidence/struct_ccc67e13547f1a48/ExtraExactImport.log",
+        "fresh_import_report_sha256": "f9e54d1e4e051d9f1aaef70608ffa24783ef838ba572ed3c9700f6278abdaf91",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} (_x1 : Nat) [_x2 : Fact (Peanlib.MathlibView.prime _x0)], ((Peanlib.ValuationView.padicValNat _x0 (Peanlib.Compare.facNat (_x0 * _x1))) = ((Peanlib.ValuationView.padicValNat _x0 (Peanlib.Compare.facNat _x1)) + _x1))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "padicValNat_factorial_mul_add",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-factorization-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} {_x1 : Nat} (_x2 : Nat) [_x3 : Fact (Peanlib.MathlibView.prime _x0)] (_x4 : (_x1 < _x0)), ((Peanlib.ValuationView.padicValNat _x0 (Peanlib.Compare.facNat ((_x0 * _x2) + _x1))) = (Peanlib.ValuationView.padicValNat _x0 (Peanlib.Compare.facNat (_x0 * _x2))))",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"prime\",[\"v\",2]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",2]],[\"=\",[\"valuation\",[\"v\",2],[\"factorial\",[\"+\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",1]]]],[\"valuation\",[\"v\",2],[\"factorial\",[\"*\",[\"v\",2],[\"v\",0]]]]]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-factorization-fifth/evidence/struct_86330c07cb167b02/ExtraExactNormalized.lean",
+    "bridgeSHA256": "4d634294c30a2c430e121b052bf58b4174a15f1a1dcc13bbfe3c3ee0c50477f1",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-factorization-fifth/evidence/struct_86330c07cb167b02/GraphBridge.lean",
+        "sha256": "e6793277ef89abc21ba75f6e342d464ee2250ca14f6cb8a68e61707cd849a934",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "factorial_total",
+        "task": "dca00d167580e6b47f633c58ae40794a93c6c2a50b0491c314b7ffd171b407e6",
+        "replay": "a56cb711ef17c4e7f1aae51c4038b71a5eceabf78634dee971a5fdd83a7462ae"
+      },
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-factorization-fifth/evidence/struct_86330c07cb167b02/evidence.json",
+      "task_sha256": "86330c07cb167b02bf9d8a4febe8505c51831b68e0f66b1633b7abf2fcf296ec",
+      "proof_sha256": "76013e8f3f4317f978df16d11303cd0eb628ec43f6e463c04c2e364fc17b0a14",
+      "replay_sha256": "2bd74af16a8b57b0a51b48477eabe9601b76503f35934f0e0719b7ba672dc62c",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-factorization-fifth/evidence/struct_86330c07cb167b02/ExtraExactNormalized.lean",
+        "comparison_sha256": "4d634294c30a2c430e121b052bf58b4174a15f1a1dcc13bbfe3c3ee0c50477f1",
+        "fresh_import_path": "survey/nat-factorization-fifth/evidence/struct_86330c07cb167b02/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "b07d45edcdd93a64931b00b1732c630d94184983348d9e674df0cc60fb9ea483",
+        "fresh_import_report_path": "survey/nat-factorization-fifth/evidence/struct_86330c07cb167b02/ExtraExactImport.log",
+        "fresh_import_report_sha256": "f9e54d1e4e051d9f1aaef70608ffa24783ef838ba572ed3c9700f6278abdaf91",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} {_x1 : Nat} (_x2 : Nat) [_x3 : Fact (Peanlib.MathlibView.prime _x0)] (_x4 : (_x1 < _x0)), ((Peanlib.ValuationView.padicValNat _x0 (Peanlib.Compare.facNat ((_x0 * _x2) + _x1))) = (Peanlib.ValuationView.padicValNat _x0 (Peanlib.Compare.facNat (_x0 * _x2))))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "padicValNat_mul_div_factorial",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-factorization-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} (_x1 : Nat) [_x2 : Fact (Peanlib.MathlibView.prime _x0)], ((Peanlib.ValuationView.padicValNat _x0 (Peanlib.Compare.facNat (_x0 * (_x1 / _x0)))) = (Peanlib.ValuationView.padicValNat _x0 (Peanlib.Compare.facNat _x1)))",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"prime\",[\"v\",1]],[\"=\",[\"valuation\",[\"v\",1],[\"factorial\",[\"*\",[\"v\",1],[\"div\",[\"v\",0],[\"v\",1]]]]],[\"valuation\",[\"v\",1],[\"factorial\",[\"v\",0]]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-factorization-fifth/evidence/struct_5050058f82f0d762/ExtraExactNormalized.lean",
+    "bridgeSHA256": "31a79b804f95e762d75b0b7f9fcc922043d1c9e2f684e2be7a3079b0632d88ac",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-factorization-fifth/evidence/struct_5050058f82f0d762/GraphBridge.lean",
+        "sha256": "62530a5d501e0596a8484038092ed4b0541eb435e3984b3a8a68c8ea7ee5bea7",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "factorial_total",
+        "task": "dca00d167580e6b47f633c58ae40794a93c6c2a50b0491c314b7ffd171b407e6",
+        "replay": "a56cb711ef17c4e7f1aae51c4038b71a5eceabf78634dee971a5fdd83a7462ae"
+      },
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-factorization-fifth/evidence/struct_5050058f82f0d762/evidence.json",
+      "task_sha256": "5050058f82f0d762c410b16b01cc752fa3c454ae268dfd7258073ed232495d5f",
+      "proof_sha256": "2b6d4869accbaeeadefa9865df00083e5ecfdf8361fda927f778fbba140f4f5d",
+      "replay_sha256": "204f4930d6b192fe81b43ae61799eae906d8506a6cc97c99b3094308675b4ab6",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-factorization-fifth/evidence/struct_5050058f82f0d762/ExtraExactNormalized.lean",
+        "comparison_sha256": "31a79b804f95e762d75b0b7f9fcc922043d1c9e2f684e2be7a3079b0632d88ac",
+        "fresh_import_path": "survey/nat-factorization-fifth/evidence/struct_5050058f82f0d762/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "2fb2c61847891fd26d858a4423b9e3708c476302694028d0b4e45190f413456e",
+        "fresh_import_report_path": "survey/nat-factorization-fifth/evidence/struct_5050058f82f0d762/ExtraExactImport.log",
+        "fresh_import_report_sha256": "f9e54d1e4e051d9f1aaef70608ffa24783ef838ba572ed3c9700f6278abdaf91",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} (_x1 : Nat) [_x2 : Fact (Peanlib.MathlibView.prime _x0)], ((Peanlib.ValuationView.padicValNat _x0 (Peanlib.Compare.facNat (_x0 * (_x1 / _x0)))) = (Peanlib.ValuationView.padicValNat _x0 (Peanlib.Compare.facNat _x1)))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  }
+]

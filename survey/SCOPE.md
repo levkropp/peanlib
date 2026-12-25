@@ -208,3 +208,16 @@ and full weighted reconstruction sources. All original types and explicit
 raw dependency closure claims passed independent pinned stock-Lean checks.
 The shared clean Nat/Int bitwise computational view is reusable gateway
 support. It earns no source-slot credit apart from separately exact imports.
+
+The eleventh parallel release adds 122 distinct exact source slots: 37 signed
+bitwise/shift and power-spelling sources, 46 full Fin.succAbove and predAbove
+finite-hole embedding/inverse/order sources, 25 scalar factorization and
+Legendre-style factorial valuation sources, eight quantified ENat sources over
+its complete sentinel domain, and six binary index sources. All 15 indexed
+Nat.bitIndices source theorem slots now have exact ports. Four separate Int
+function-equality sources have a verified zero-axiom pointwise reformulation
+with an audited exact original-type iff using propext and Quot.sound; their
+original equality is not kernel-definitional to the pointwise proposition.
+They are transparently recorded as reviewed PA-only awaiting exact import,
+not four additional exact source slots. A separate raw source dependency
+audit confirms their recorded [propext] closure; no gate is weakened.

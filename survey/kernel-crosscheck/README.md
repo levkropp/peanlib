@@ -86,3 +86,12 @@ worklist/closure model proofs. It passes positive and negative real Rust
 fixtures on the unmodified baseline checker. The actual operational
 worklist/decoder/arena refinements and typechecking soundness remain open,
 so this is a promising restricted mode, not a replacement release verifier.
+
+The [fifth milestone](refinement-m5/README.md) formalizes independent
+first-order monomorphic nondependent typing, mechanically recognizes actual
+source application/lookup paths, and proves soundness for a concrete
+executable normal-fragment model. Its closed theorem assumes a well-formed
+signature, not an oracle for typing or conversion. The actual Rust runtime
+refinement, dependent typing, inductive/recursor and full Peanis coverage
+remain unproved; an accepted diagnostic identity example is not an actual
+full Peanis certificate. Stock Lean remains the sole release verifier.
