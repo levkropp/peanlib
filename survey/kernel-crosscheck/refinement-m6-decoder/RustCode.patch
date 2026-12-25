@@ -1,0 +1,1034 @@
+diff --git a/engines/slean-kernel/examples/binding_probe.rs b/engines/slean-kernel/examples/binding_probe.rs
+new file mode 100644
+index 0000000..5e0953b
+--- /dev/null
++++ b/engines/slean-kernel/examples/binding_probe.rs
+@@ -0,0 +1,34 @@
++//! Research-only harness; caller is responsible for independent stock authentication.
++//! Arguments: candidate expected structured string components...
++#![forbid(unsafe_code)]
++use slean_kernel::kcheck::policy_binding_research::check_bound_export;
++use slean_olean::ndjson::restricted::{NamePart, read_bound};
++fn main() {
++    let args: Vec<_> = std::env::args().collect();
++    if args.len() < 4 {
++        eprintln!("usage: binding_probe candidate expected component ...");
++        std::process::exit(2)
++    }
++    let candidate = std::fs::read(&args[1]).expect("candidate");
++    let expected = std::fs::read(&args[2]).expect("expected");
++    let target: Vec<_> = args[3..].iter().map(|s| NamePart::Str(s.clone())).collect();
++    match read_bound(&candidate, &expected, &target) {
++        Ok(b) => println!(
++            "DECODER_ACCEPT lines={} decls={} allocated={:?}",
++            b.export.lines,
++            b.export.decls.len(),
++            b.export.store.counts()
++        ),
++        Err(e) => {
++            println!("DECODER_REJECT {e}");
++            std::process::exit(1)
++        }
++    }
++    match check_bound_export(&candidate, &expected, &target) {
++        Ok(()) => println!("POLICY_AND_KERNEL_ACCEPT"),
++        Err(e) => {
++            println!("POLICY_OR_KERNEL_REJECT {e}");
++            std::process::exit(1)
++        }
++    }
++}
+diff --git a/engines/slean-kernel/src/kcheck/mod.rs b/engines/slean-kernel/src/kcheck/mod.rs
+index a6a02da..87bff56 100644
+--- a/engines/slean-kernel/src/kcheck/mod.rs
++++ b/engines/slean-kernel/src/kcheck/mod.rs
+@@ -273,3 +273,5 @@ fn run() -> Result<i32, String> {
+         },
+     }
+ }
++
++pub mod policy_binding_research;
+diff --git a/engines/slean-kernel/src/kcheck/policy_binding_research.rs b/engines/slean-kernel/src/kcheck/policy_binding_research.rs
+new file mode 100644
+index 0000000..362ef0d
+--- /dev/null
++++ b/engines/slean-kernel/src/kcheck/policy_binding_research.rs
+@@ -0,0 +1,234 @@
++//! Restricted sequential canonical serialized binding and closure research prototype.
++#![forbid(unsafe_code)]
++// A restricted experimental serialized-input policy. Never use this alone as a proof of the kernel.
++use slean_olean::ndjson::{
++    Export,
++    restricted::{self, NamePart},
++};
++use slean_term::decl::{ConstantInfo, DefinitionSafety};
++use slean_term::{ExprView, NameId, Terms};
++use std::collections::HashSet;
++
++fn allowed(c: &ConstantInfo) -> bool {
++    match c {
++        ConstantInfo::Defn(d) => d.safety == DefinitionSafety::Safe,
++        ConstantInfo::Thm(_) => true,
++        ConstantInfo::Induct(d) => !d.is_unsafe,
++        ConstantInfo::Ctor(d) => !d.is_unsafe,
++        ConstantInfo::Rec(d) => !d.is_unsafe,
++        ConstantInfo::Axiom(_) | ConstantInfo::Quot(_) | ConstantInfo::Opaque(_) => false,
++    }
++}
++
++fn strict_policy(export: &Export, target: NameId) -> Result<(), String> {
++    let mut names = HashSet::new();
++    let mut target_seen = false;
++    let mut constants = Vec::new();
++    for d in &export.decls {
++        for c in d.constants() {
++            if !allowed(&c) || !names.insert(c.name()) {
++                return Err("forbidden declaration kind or duplicate name".into());
++            }
++            if c.name() == target {
++                if target_seen || !matches!(c, ConstantInfo::Thm(_)) {
++                    return Err("target is ambiguous or not a theorem".into());
++                }
++                target_seen = true;
++            }
++            constants.push(c);
++        }
++    }
++    if !target_seen {
++        return Err("requested theorem absent".into());
++    }
++
++    // Audit *all* supplied constants, not just a name selected with --only.
++    let mut todo = Vec::new();
++    for c in &constants {
++        if c.related().any(|n| !names.contains(n)) {
++            return Err("missing related inductive declaration".into());
++        }
++        let block = match c {
++            ConstantInfo::Defn(d) => d.all.as_slice(),
++            ConstantInfo::Thm(t) => t.all.as_slice(),
++            _ => &[],
++        };
++        if block.iter().any(|n| !names.contains(n)) {
++            return Err("missing mutual-block member".into());
++        }
++        todo.extend(c.exprs());
++    }
++    // for_each_expr enumerates allocated non-hole expression rows. No direct lookup until membership.
++    let mut allocated = HashSet::new();
++    export.store.for_each_expr(|id, _| {
++        allocated.insert(id);
++    });
++    // The validated serialized arena has no omitted or aliased expression IDs.
++    // Check even unused rows for closed-world declaration dependencies.
++    let mut invalid = false;
++    export.store.for_each_expr(|id, node| {
++        if node.has_mvar() || node.has_fvar() {
++            invalid = true;
++        }
++        match export.store.expr_view(id) {
++            ExprView::Const(n, _) | ExprView::Proj(n, _, _) if !names.contains(&n) => {
++                invalid = true
++            }
++            ExprView::MVar(_) | ExprView::FVar(_) | ExprView::Str(_) => invalid = true,
++            _ => {}
++        }
++    });
++    if invalid {
++        return Err("unbound or forbidden serialized expression".into());
++    }
++    let mut seen = HashSet::new();
++    while let Some(e) = todo.pop() {
++        if !allocated.contains(&e) {
++            return Err("missing expression or proof".into());
++        }
++        if !seen.insert(e) {
++            continue;
++        }
++        let node = export.store.expr(e);
++        if node.has_mvar() || node.has_fvar() {
++            return Err("metavariable or free variable".into());
++        }
++        let v = export.store.expr_view(e);
++        match v {
++            ExprView::Const(n, _) | ExprView::Proj(n, _, _) if !names.contains(&n) => {
++                return Err("missing referenced constant".into());
++            }
++            ExprView::MVar(_) | ExprView::FVar(_) | ExprView::Str(_) => {
++                return Err("outside the restricted expression fragment".into());
++            }
++            _ => {}
++        }
++        todo.extend(v.subterms().into_iter().flatten());
++    }
++    Ok(())
++}
++
++/// The caller must authenticate the expected bytes out of band (stock-exported target manifest).
++/// Compare full bytes before decoding the SAME memory slice; no hash collision/TOCTOU assumption.
++/// No --only, read-only, olean loader, external theorem source or caller-selected options.
++pub fn check_bound_export(
++    candidate: &[u8],
++    expected: &[u8],
++    target: &[NamePart],
++) -> Result<(), String> {
++    let bound = restricted::read_bound(candidate, expected, target)?;
++    let export = bound.export;
++    strict_policy(&export, bound.target)?;
++    let options = crate::CheckOptions {
++        threads: 1,
++        only: None,
++        keep_going: false,
++        theorem_values: None,
++        ..crate::CheckOptions::default()
++    };
++    let report = crate::nbe::check_export_nbe(&export.store, &export.decls, &options);
++    if report.result.is_err() || !report.errors.is_empty() {
++        return Err("full kernel check failed or declined".into());
++    }
++    Ok(())
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use slean_olean::ndjson::write as w;
++    use slean_term::BinderInfo;
++
++    const HASH: &str = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6";
++    fn line(out: &mut Vec<u8>, f: impl FnOnce(&mut Vec<u8>)) {
++        f(out);
++        out.push(b'\n');
++    }
++    fn identity(name: &str) -> Vec<u8> {
++        let mut v = Vec::new();
++        line(&mut v, |o| w::meta(o, "4.33.1", HASH));
++        line(&mut v, |o| w::name_str(o, 1, 0, name));
++        line(&mut v, |o| w::name_str(o, 2, 0, "P"));
++        line(&mut v, |o| w::name_str(o, 3, 0, "x"));
++        line(&mut v, |o| w::expr_sort(o, 0, 0));
++        line(&mut v, |o| w::expr_bvar(o, 1, w::Num::Small(0)));
++        line(&mut v, |o| w::expr_bvar(o, 2, w::Num::Small(1)));
++        line(&mut v, |o| w::expr_pi(o, 3, 3, 1, 2, BinderInfo::Default));
++        line(&mut v, |o| w::expr_pi(o, 4, 2, 0, 3, BinderInfo::Default));
++        line(&mut v, |o| w::expr_lam(o, 5, 3, 1, 1, BinderInfo::Default));
++        line(&mut v, |o| w::expr_lam(o, 6, 2, 0, 5, BinderInfo::Default));
++        v.extend_from_slice(
++            b"{\"thm\":{\"all\":[1],\"levelParams\":[],\"name\":1,\"type\":4,\"value\":6}}\n",
++        );
++        v
++    }
++    fn changed(input: &[u8], a: &str, b: &str) -> Vec<u8> {
++        let s = std::str::from_utf8(input).unwrap();
++        assert!(s.contains(a), "fixture fragment missing: {a}");
++        s.replace(a, b).into_bytes()
++    }
++    fn reject(data: &[u8], target: &[NamePart], contains: &str) {
++        let e = check_bound_export(data, data, target).expect_err("unexpectedly accepted");
++        assert!(e.contains(contains), "expected {contains:?}, found {e:?}");
++    }
++    #[test]
++    fn actual_bound_checker_and_malformed_rows() {
++        let good = identity("identity");
++        let t = vec![NamePart::Str("identity".into())];
++        check_bound_export(&good, &good, &t).expect("valid identity");
++        let changed_bytes = changed(&good, "4.33.1", "4.33.2");
++        assert_eq!(
++            check_bound_export(&changed_bytes, &good, &t).unwrap_err(),
++            "export bytes differ from expected"
++        );
++        reject(&changed_bytes, &t, "unexpected stock Lean toolchain");
++        reject(
++            &changed(&good, "\"bvar\":0,\"ie\":1", "\"bvar\":0,\"ie\":1,\"ie\":1"),
++            &t,
++            "duplicate object key",
++        );
++        reject(
++            &changed(
++                &good,
++                "\"body\":2,\"name\":3,\"type\":1",
++                "\"body\":6,\"name\":3,\"type\":1",
++            ),
++            &t,
++            "serialized reference order",
++        );
++        reject(
++            &changed(&good, "\"bvar\":1,\"ie\":2", "\"bvar\":0,\"ie\":2"),
++            &t,
++            "aliased internal identifier",
++        );
++        reject(
++            &changed(&good, "\"sort\":0", "\"sort\":1"),
++            &t,
++            "serialized reference order",
++        );
++        reject(
++            &changed(&good, "\"name\":1,\"type\":4", "\"name\":9,\"type\":4"),
++            &t,
++            "serialized reference order",
++        );
++        reject(
++            &good,
++            &[NamePart::Str("absent".into())],
++            "target not defined",
++        );
++        let mut ax = good.clone();
++        ax.extend_from_slice(b"{\"in\":4,\"str\":{\"pre\":0,\"str\":\"evil\"}}\n{\"axiom\":{\"isUnsafe\":false,\"levelParams\":[],\"name\":4,\"type\":0}}\n");
++        reject(&ax, &t, "forbidden declaration kind");
++    }
++    #[test]
++    fn target_identity_is_structured_not_display_text() {
++        let good = identity("a.b");
++        check_bound_export(&good, &good, &[NamePart::Str("a.b".into())])
++            .expect("exact single component");
++        reject(
++            &good,
++            &[NamePart::Str("a".into()), NamePart::Str("b".into())],
++            "target not defined",
++        );
++    }
++}
+diff --git a/engines/slean-olean/src/ndjson/binding_order.rs b/engines/slean-olean/src/ndjson/binding_order.rs
+new file mode 100644
+index 0000000..850695b
+--- /dev/null
++++ b/engines/slean-olean/src/ndjson/binding_order.rs
+@@ -0,0 +1,45 @@
++//! Pure, fail-closed source-reference gate for the research decoder.
++#![forbid(unsafe_code)]
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++#[repr(u8)]
++pub enum Kind {
++    Name = 0,
++    Level = 1,
++    Expr = 2,
++}
++
++#[derive(Clone, Debug)]
++pub struct Event {
++    pub refs: Vec<(Kind, u64)>,
++    pub publish: Option<(Kind, u64)>,
++}
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct Counts(pub [u64; 3]);
++
++impl Counts {
++    pub fn new() -> Self {
++        Self([1, 1, 0])
++    }
++
++    // Source-tied to OrderModel.step: every reference must be below the
++    // previous typed count, and publication must be the exact next place.
++    pub fn accept(&mut self, event: &Event) -> bool {
++        if !event
++            .refs
++            .iter()
++            .all(|(kind, id)| *id < self.0[*kind as usize])
++        {
++            return false;
++        }
++        if let Some((kind, id)) = event.publish {
++            let k = kind as usize;
++            if id != self.0[k] || id >= (1u64 << 31) {
++                return false;
++            }
++            self.0[k] = id + 1;
++        }
++        true
++    }
++}
+diff --git a/engines/slean-olean/src/ndjson/mod.rs b/engines/slean-olean/src/ndjson/mod.rs
+index 62fb034..7e65bf2 100644
+--- a/engines/slean-olean/src/ndjson/mod.rs
++++ b/engines/slean-olean/src/ndjson/mod.rs
+@@ -24,6 +24,8 @@ pub mod fast;
+ pub mod parse;
+ mod read;
+ pub mod write;
++pub mod restricted;
++mod binding_order;
+ 
+ pub use parse::{Arenas, Comp, DRec, ERec, FastRec, LRec, MetaRec, NumSpan, Rec, Span, Text};
+ pub use read::{Export, ExportDecl, ExportError, ExportFile, Meta, ReadOptions, read_bytes};
+diff --git a/engines/slean-olean/src/ndjson/restricted.rs b/engines/slean-olean/src/ndjson/restricted.rs
+new file mode 100644
+index 0000000..ce99e62
+--- /dev/null
++++ b/engines/slean-olean/src/ndjson/restricted.rs
+@@ -0,0 +1,674 @@
++//! Research-only fail-closed canonical dense NDJSON binding.
++//! Stock proof of the source-linked finite table protocol is a separate research artifact.
++//! This path deliberately bypasses the concurrent NDJSON bulk writer.
++#![forbid(unsafe_code)]
++
++use super::binding_order::{Counts, Event, Kind};
++use super::{Arenas, Comp, DRec, ERec, Export, LRec, Meta, Rec, Text, parse, write};
++use slean_term::decl::{ConstantInfo, ExportDecl, Parts};
++use slean_term::*;
++use std::collections::{HashMap, HashSet};
++use std::hash::Hash;
++
++type Result<T> = std::result::Result<T, String>;
++fn fail<T>(s: &str) -> Result<T> {
++    Err(s.to_owned())
++}
++fn index(i: u64) -> Result<usize> {
++    usize::try_from(i).map_err(|_| "index overflow".into())
++}
++fn count(i: u64) -> Result<u32> {
++    u32::try_from(i).map_err(|_| "count overflow".into())
++}
++
++/// A structured name component; never compare the printed dotted name.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub enum NamePart {
++    Str(String),
++    Num(String),
++}
++
++#[derive(Clone)]
++struct Table<T: Copy + Eq + Hash> {
++    values: Vec<T>,
++    ids: HashSet<T>,
++    reverse: HashMap<T, u64>,
++}
++impl<T: Copy + Eq + Hash> Table<T> {
++    fn new() -> Self {
++        Self {
++            values: Vec::new(),
++            ids: HashSet::new(),
++            reverse: HashMap::new(),
++        }
++    }
++    fn get(&self, i: u64) -> Result<T> {
++        self.values
++            .get(index(i)?)
++            .copied()
++            .ok_or_else(|| "undefined or forward serialized reference".into())
++    }
++    // REFINEMENT: exact next index, injective internal IDs, then append.
++    fn push(&mut self, i: u64, v: T) -> Result<()> {
++        if index(i)? != self.values.len() || !self.ids.insert(v) {
++            return fail("non-dense serialized index or aliased internal identifier");
++        }
++        self.values.push(v);
++        self.reverse.insert(v, i);
++        Ok(())
++    }
++    fn inverse(&self, v: T) -> Result<u64> {
++        self.reverse
++            .get(&v)
++            .copied()
++            .ok_or_else(|| "unbound internal identifier".into())
++    }
++}
++
++struct Maps {
++    names: Table<NameId>,
++    levels: Table<LevelId>,
++    exprs: Table<ExprId>,
++}
++impl Maps {
++    fn new() -> Result<Self> {
++        let mut s = Self {
++            names: Table::new(),
++            levels: Table::new(),
++            exprs: Table::new(),
++        };
++        s.names.push(0, NameId::ANONYMOUS)?;
++        s.levels.push(0, LevelId::ZERO)?;
++        Ok(s)
++    }
++}
++impl Parts<u64, u64, u64> for Maps {
++    type Name = NameId;
++    type Expr = ExprId;
++    type Count = u32;
++    type Error = String;
++    fn name(&mut self, n: u64) -> Result<NameId> {
++        self.names.get(n)
++    }
++    fn expr(&mut self, e: u64) -> Result<ExprId> {
++        self.exprs.get(e)
++    }
++    fn count(&mut self, c: u64, _: &'static str) -> Result<u32> {
++        count(c)
++    }
++}
++struct Inverse<'a>(&'a Maps);
++impl Parts<NameId, ExprId, u32> for Inverse<'_> {
++    type Name = u64;
++    type Expr = u64;
++    type Count = u64;
++    type Error = String;
++    fn name(&mut self, n: NameId) -> Result<u64> {
++        self.0.names.inverse(n)
++    }
++    fn expr(&mut self, e: ExprId) -> Result<u64> {
++        self.0.exprs.inverse(e)
++    }
++    fn count(&mut self, c: u32, _: &'static str) -> Result<u64> {
++        Ok(u64::from(c))
++    }
++}
++
++fn text(ar: &Arenas, t: Text) -> Result<&str> {
++    match t {
++        Text::At(s) => Ok(ar.str(s)),
++        Text::Id(_) => fail("unexpected interned parser text"),
++    }
++}
++
++/// Re-encode each complete parsed row. This makes erased duplicate JSON keys,
++/// extra fields, ignored nonempty metadata and noncanonical numeric spelling fail closed.
++fn canonical(r: &Rec, ar: &Arenas, expected: &[u8]) -> Result<()> {
++    let mut out = Vec::new();
++    use write::{Num, *};
++    match r {
++        Rec::Meta(m) => meta(&mut out, &m.lean_version, &m.lean_githash),
++        Rec::Name { id, pre, comp } => match comp {
++            Comp::Str(t) => name_str(&mut out, *id, *pre, text(ar, *t)?),
++            Comp::Num(n) => name_num(&mut out, *id, *pre, Num::Small(*n)),
++            Comp::Big(t) => name_num(&mut out, *id, *pre, Num::Digits(text(ar, *t)?)),
++        },
++        Rec::Level { id, l } => match *l {
++            LRec::Succ(a) => level_succ(&mut out, *id, a),
++            LRec::Max(a, b) => level_max(&mut out, *id, false, a, b),
++            LRec::IMax(a, b) => level_max(&mut out, *id, true, a, b),
++            LRec::Param(n) => level_param(&mut out, *id, n),
++        },
++        Rec::Expr { id, e } => match *e {
++            ERec::BVar(i) => expr_bvar(&mut out, *id, Num::Small(i)),
++            ERec::Sort(l) => expr_sort(&mut out, *id, l),
++            ERec::Const(n, ls) => expr_const(&mut out, *id, n, ar.nums(ls)),
++            ERec::App(f, a) => expr_app(&mut out, *id, f, a),
++            ERec::Lam(n, t, b, i) => expr_lam(&mut out, *id, n, t, b, i),
++            ERec::Pi(n, t, b, i) => expr_pi(&mut out, *id, n, t, b, i),
++            ERec::Let(n, t, v, b, d) => expr_let(&mut out, *id, n, t, v, b, d),
++            ERec::Proj(n, i, e) => expr_proj(&mut out, *id, n, Num::Small(i), e),
++            ERec::NatSmall(n) => expr_nat(&mut out, *id, Num::Small(n)),
++            ERec::NatBig(s) => expr_nat(&mut out, *id, Num::Digits(ar.str(s))),
++            ERec::Str(_) => return fail("strings outside restricted proof fragment"),
++            ERec::MData(e) => expr_mdata(&mut out, *id, b"{}", e),
++        },
++        Rec::Decl(d) => decl(&mut out, d, |c| Num::Small(*c)),
++        Rec::FastDecl(_) => return fail("fast path unavailable in restricted parser"),
++    }
++    if out.as_slice() != expected {
++        return fail("noncanonical or ambiguous serialized record");
++    }
++    Ok(())
++}
++
++#[derive(Clone)]
++enum NRow {
++    Anonymous,
++    Str(NameId, String),
++    Num(NameId, String),
++}
++#[derive(Clone)]
++struct ERow {
++    view: ExprView,
++    levels: Option<Vec<LevelId>>,
++    big_nat: Option<String>,
++    lbr: u32,
++    param: bool,
++}
++fn name_matches(t: &impl Terms, id: NameId, row: &NRow) -> bool {
++    match (t.name_view(id), row) {
++        (NameView::Anonymous, NRow::Anonymous) => true,
++        (NameView::Str(a, s), NRow::Str(b, v)) => a == *b && t.str(s) == v,
++        (NameView::Num(a, i), NRow::Num(b, v)) => a == *b && t.name_number_digits(i).as_ref() == v,
++        _ => false,
++    }
++}
++fn expr_matches(t: &impl Terms, id: ExprId, row: &ERow) -> bool {
++    if t.expr_view(id) != row.view {
++        return false;
++    }
++    let node = t.expr(id);
++    if node.has_fvar()
++        || node.has_expr_mvar()
++        || node.has_level_mvar()
++        || node.has_level_param() != row.param
++        || node.loose_bvar_range() != row.lbr
++    {
++        return false;
++    }
++    match row.view {
++        ExprView::Const(_, ls) => row.levels.as_ref().is_some_and(|v| t.levels(ls) == v),
++        ExprView::Nat(NatValue::Big(n)) => row
++            .big_nat
++            .as_ref()
++            .is_some_and(|x| t.nat(n).to_string() == *x),
++        ExprView::MData(m, _) => t.mdata(m).0.is_empty(),
++        _ => row.levels.is_none() && row.big_nat.is_none(),
++    }
++}
++// Exact checked-length zip; source-tied to the generic Lean readback theorem.
++fn verify_rows<I: Copy, T>(ids: &[I], rows: &[T], mut matches: impl FnMut(I, &T) -> bool) -> bool {
++    ids.len() == rows.len() && ids.iter().zip(rows).all(|(&i, row)| matches(i, row))
++}
++fn get_row(rows: &[ERow], id: u64) -> Result<&ERow> {
++    rows.get(index(id)?)
++        .ok_or_else(|| "undefined expression cache predecessor".into())
++}
++
++fn event(r: &Rec, ar: &Arenas) -> Result<Event> {
++    use Kind::{Expr as E, Level as L, Name as N};
++    let mut refs = Vec::new();
++    let publish = match r {
++        Rec::Meta(_) => None,
++        Rec::Name { id, pre, .. } => {
++            refs.push((N, *pre));
++            Some((N, *id))
++        }
++        Rec::Level { id, l } => {
++            match *l {
++                LRec::Succ(a) => refs.push((L, a)),
++                LRec::Max(a, b) | LRec::IMax(a, b) => refs.extend([(L, a), (L, b)]),
++                LRec::Param(n) => refs.push((N, n)),
++            }
++            Some((L, *id))
++        }
++        Rec::Expr { id, e } => {
++            match *e {
++                ERec::BVar(_) | ERec::NatSmall(_) | ERec::NatBig(_) => {}
++                ERec::Sort(l) => refs.push((L, l)),
++                ERec::Const(n, ls) => {
++                    refs.push((N, n));
++                    refs.extend(ar.nums(ls).iter().map(|&l| (L, l)));
++                }
++                ERec::App(f, a) => refs.extend([(E, f), (E, a)]),
++                ERec::Lam(n, t, b, _) | ERec::Pi(n, t, b, _) => {
++                    refs.extend([(N, n), (E, t), (E, b)])
++                }
++                ERec::Let(n, t, v, b, _) => refs.extend([(N, n), (E, t), (E, v), (E, b)]),
++                ERec::Proj(n, _, e) => refs.extend([(N, n), (E, e)]),
++                ERec::MData(e) => refs.push((E, e)),
++                ERec::Str(_) => return fail("string outside fragment"),
++            }
++            Some((E, *id))
++        }
++        Rec::Decl(d) => {
++            for c in d.constants() {
++                refs.extend(c.names().map(|&n| (N, n)));
++                refs.extend(c.exprs().map(|e| (E, e)));
++            }
++            None
++        }
++        Rec::FastDecl(_) => return fail("unexpected fast declaration"),
++    };
++    Ok(Event { refs, publish })
++}
++
++struct Build {
++    maps: Maps,
++    names: Vec<NRow>,
++    levels: Vec<(LevelView, bool)>,
++    exprs: Vec<ERow>,
++    decls: Vec<ExportDecl>,
++    source_decls: Vec<DRec>,
++    meta: Option<Meta>,
++}
++impl Build {
++    fn new() -> Result<Self> {
++        Ok(Self {
++            maps: Maps::new()?,
++            names: vec![NRow::Anonymous],
++            levels: vec![(LevelView::Zero, false)],
++            exprs: vec![],
++            decls: vec![],
++            source_decls: vec![],
++            meta: None,
++        })
++    }
++    fn lvl(&self, i: u64) -> Result<bool> {
++        self.levels
++            .get(index(i)?)
++            .map(|r| r.1)
++            .ok_or_else(|| "undefined level".into())
++    }
++    fn record(&mut self, b: &mut Builder<'_>, r: Rec, ar: &Arenas) -> Result<()> {
++        match r {
++            Rec::Name { id, pre, comp } => {
++                let p = self.maps.names.get(pre)?;
++                let (n, row) = match comp {
++                    Comp::Str(t) => {
++                        let s = text(ar, t)?;
++                        (b.mk_name_str(p, s), NRow::Str(p, s.to_owned()))
++                    }
++                    Comp::Num(n) => (b.mk_name_num(p, n), NRow::Num(p, n.to_string())),
++                    Comp::Big(t) => {
++                        let s = text(ar, t)?;
++                        let n = Natural::from_decimal(s.as_bytes()).ok_or("bad name numeral")?;
++                        (b.mk_name_num_of(p, &n), NRow::Num(p, s.to_owned()))
++                    }
++                };
++                self.maps.names.push(id, n)?;
++                self.names.push(row);
++            }
++            Rec::Level { id, l } => {
++                let (v, flag) = match l {
++                    LRec::Succ(a) => (LevelView::Succ(self.maps.levels.get(a)?), self.lvl(a)?),
++                    LRec::Max(a, c) => (
++                        LevelView::Max(self.maps.levels.get(a)?, self.maps.levels.get(c)?),
++                        self.lvl(a)? || self.lvl(c)?,
++                    ),
++                    LRec::IMax(a, c) => (
++                        LevelView::IMax(self.maps.levels.get(a)?, self.maps.levels.get(c)?),
++                        self.lvl(a)? || self.lvl(c)?,
++                    ),
++                    LRec::Param(n) => (LevelView::Param(self.maps.names.get(n)?), true),
++                };
++                let l = b.intern_level(v);
++                self.maps.levels.push(id, l)?;
++                self.levels.push((v, flag));
++            }
++            Rec::Expr { id, e } => {
++                let rows = &self.exprs;
++                let maps = &self.maps;
++                let n = |i| maps.names.get(i);
++                let x = |i| maps.exprs.get(i);
++                let rr = |i| get_row(rows, i);
++                let mut ls = None;
++                let mut big = None;
++                let (v, lbr, param) = match e {
++                    ERec::BVar(i) => {
++                        let i = count(i)?;
++                        (
++                            ExprView::BVar(i),
++                            i.checked_add(1).ok_or("bvar overflow")?,
++                            false,
++                        )
++                    }
++                    ERec::Sort(l) => (ExprView::Sort(maps.levels.get(l)?), 0, self.lvl(l)?),
++                    ERec::Const(c, levels) => {
++                        let ids = ar
++                            .nums(levels)
++                            .iter()
++                            .map(|&l| maps.levels.get(l))
++                            .collect::<Result<Vec<_>>>()?;
++                        let mut p = false;
++                        for &l in ar.nums(levels) {
++                            p |= self.lvl(l)?;
++                        }
++                        let il = b.intern_levels(&ids);
++                        ls = Some(ids);
++                        (ExprView::Const(n(c)?, il), 0, p)
++                    }
++                    ERec::App(f, a) => (
++                        ExprView::App(x(f)?, x(a)?),
++                        rr(f)?.lbr.max(rr(a)?.lbr),
++                        rr(f)?.param || rr(a)?.param,
++                    ),
++                    ERec::Lam(nm, t, c, i) => (
++                        ExprView::Lam(n(nm)?, x(t)?, x(c)?, i),
++                        rr(t)?.lbr.max(rr(c)?.lbr.saturating_sub(1)),
++                        rr(t)?.param || rr(c)?.param,
++                    ),
++                    ERec::Pi(nm, t, c, i) => (
++                        ExprView::Pi(n(nm)?, x(t)?, x(c)?, i),
++                        rr(t)?.lbr.max(rr(c)?.lbr.saturating_sub(1)),
++                        rr(t)?.param || rr(c)?.param,
++                    ),
++                    ERec::Let(nm, t, val, c, d) => (
++                        ExprView::Let(n(nm)?, x(t)?, x(val)?, x(c)?, d),
++                        rr(t)?
++                            .lbr
++                            .max(rr(val)?.lbr)
++                            .max(rr(c)?.lbr.saturating_sub(1)),
++                        rr(t)?.param || rr(val)?.param || rr(c)?.param,
++                    ),
++                    ERec::Proj(nm, i, c) => (
++                        ExprView::Proj(n(nm)?, count(i)?, x(c)?),
++                        rr(c)?.lbr,
++                        rr(c)?.param,
++                    ),
++                    ERec::NatSmall(k) => (ExprView::Nat(NatValue::Small(k)), 0, false),
++                    ERec::NatBig(s) => {
++                        let s = ar.str(s);
++                        let nat =
++                            Natural::from_decimal(s.as_bytes()).ok_or("bad numeric literal")?;
++                        let id = b.intern_big_nat(nat);
++                        big = Some(s.to_owned());
++                        (ExprView::Nat(NatValue::Big(id)), 0, false)
++                    }
++                    ERec::MData(c) => {
++                        let m = b.intern_mdata(KVMap(Vec::new()));
++                        (ExprView::MData(m, x(c)?), rr(c)?.lbr, rr(c)?.param)
++                    }
++                    ERec::Str(_) => return fail("string literal outside fragment"),
++                };
++                let e = b.intern_expr(v);
++                self.maps.exprs.push(id, e)?;
++                self.exprs.push(ERow {
++                    view: v,
++                    levels: ls,
++                    big_nat: big,
++                    lbr,
++                    param,
++                });
++            }
++            Rec::Decl(d) => {
++                let d = *d;
++                let mapped = d.clone().map(&mut self.maps)?;
++                if mapped.clone().map(&mut Inverse(&self.maps))? != d {
++                    return fail("declaration round-trip mismatch");
++                }
++                self.source_decls.push(d);
++                self.decls.push(mapped);
++            }
++            Rec::Meta(m) => {
++                if self.meta.is_some() {
++                    return fail("multiple metadata records");
++                }
++                if m.lean_version != "4.33.1"
++                    || m.lean_githash != "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
++                {
++                    return fail("unexpected stock Lean toolchain metadata");
++                }
++                self.meta = Some(Meta {
++                    exporter_name: m.exporter_name,
++                    exporter_version: m.exporter_version,
++                    format_version: m.format_version,
++                    lean_version: m.lean_version,
++                    lean_githash: m.lean_githash,
++                });
++            }
++            Rec::FastDecl(_) => return fail("unexpected fast declaration"),
++        }
++        Ok(())
++    }
++
++    fn matches_target(&self, mut at: NameId, target: &[NamePart]) -> Result<bool> {
++        for part in target.iter().rev() {
++            let i = index(self.maps.names.inverse(at)?)?;
++            let row = self.names.get(i).ok_or("missing serialized name")?;
++            at = match (row, part) {
++                (NRow::Str(p, s), NamePart::Str(w)) if s == w => *p,
++                (NRow::Num(p, s), NamePart::Num(w)) if s == w => *p,
++                _ => return Ok(false),
++            };
++        }
++        Ok(at == NameId::ANONYMOUS)
++    }
++    // Require exact live-set equality. No lookup with an unknown id precedes these checks.
++    fn final_check(&self, store: &Frozen) -> Result<()> {
++        store.validate()?;
++        // Check the reverse table, not merely bijection cardinality.
++        for (i, &v) in self.maps.names.values.iter().enumerate() {
++            if self.maps.names.inverse(v)? != u64::try_from(i).map_err(|_| "index overflow")? {
++                return fail("name inverse mismatch");
++            }
++        }
++        for (i, &v) in self.maps.levels.values.iter().enumerate() {
++            if self.maps.levels.inverse(v)? != u64::try_from(i).map_err(|_| "index overflow")? {
++                return fail("level inverse mismatch");
++            }
++        }
++        for (i, &v) in self.maps.exprs.values.iter().enumerate() {
++            if self.maps.exprs.inverse(v)? != u64::try_from(i).map_err(|_| "index overflow")? {
++                return fail("expression inverse mismatch");
++            }
++        }
++        let mut ns = HashSet::new();
++        store.for_each_name(|i, _| {
++            ns.insert(i);
++        });
++        let mut es = HashSet::new();
++        store.for_each_expr(|i, _| {
++            es.insert(i);
++        });
++        let ls: HashSet<_> = (0..store.counts().levels)
++            .filter_map(|i| {
++                let id = LevelId(i);
++                (store.level(id).kind() != LevelKind::Hole).then_some(id)
++            })
++            .collect();
++        if ns != self.maps.names.ids || es != self.maps.exprs.ids || ls != self.maps.levels.ids {
++            return fail("frozen allocated set does not match serialized IDs");
++        }
++        if !verify_rows(&self.maps.names.values, &self.names, |i, row| {
++            name_matches(store, i, row)
++        }) {
++            return fail("name readback mismatch");
++        }
++        if !verify_rows(&self.maps.levels.values, &self.levels, |i, (v, p)| {
++            let n = store.level(i);
++            n.view() == *v && !n.has_mvar() && n.has_param() == *p
++        }) {
++            return fail("level readback mismatch");
++        }
++        if !verify_rows(&self.maps.exprs.values, &self.exprs, |i, row| {
++            expr_matches(store, i, row)
++        }) {
++            return fail("expression readback mismatch");
++        }
++        Ok(())
++    }
++}
++
++// Serialize from actual frozen views, not from the parsed fields or the
++// expected ERow/NRow values used at construction. This independently checks
++// builder field mapping and transport back into the authenticated byte graph.
++fn reencode_bound(s: &Build, store: &Frozen, bytes: &[u8]) -> Result<()> {
++    use write::{Num, *};
++    let mut di = 0usize;
++    let mut declared_end = 0usize;
++    let inv = |e: ExprId| s.maps.exprs.inverse(e);
++    let invn = |n: NameId| s.maps.names.inverse(n);
++    let invl = |l: LevelId| s.maps.levels.inverse(l);
++    let numstr = |n: NameNumber| store.name_number_digits(n).into_owned();
++    for line in bytes[..bytes.len() - 1].split(|&c| c == b'\n') {
++        let mut ar = Arenas::default();
++        let rec = parse::parse_line(line, &mut ar).map_err(|e| e.to_string())?;
++        let mut out = Vec::new();
++        match rec {
++            Rec::Meta(_) => {
++                let m = s.meta.as_ref().ok_or("missing bound metadata")?;
++                meta(&mut out, &m.lean_version, &m.lean_githash)
++            }
++            Rec::Name { id, .. } => match store.name_view(s.maps.names.get(id)?) {
++                NameView::Str(p, v) => name_str(&mut out, id, invn(p)?, store.str(v)),
++                NameView::Num(p, NameNumber::Small(v)) => {
++                    name_num(&mut out, id, invn(p)?, Num::Small(v))
++                }
++                NameView::Num(p, v) => name_num(&mut out, id, invn(p)?, Num::Digits(&numstr(v))),
++                NameView::Anonymous => return fail("unexpected anonymous readback"),
++            },
++            Rec::Level { id, .. } => match store.level_view(s.maps.levels.get(id)?) {
++                LevelView::Succ(a) => level_succ(&mut out, id, invl(a)?),
++                LevelView::Max(a, b) => level_max(&mut out, id, false, invl(a)?, invl(b)?),
++                LevelView::IMax(a, b) => level_max(&mut out, id, true, invl(a)?, invl(b)?),
++                LevelView::Param(n) => level_param(&mut out, id, invn(n)?),
++                _ => return fail("unexpected level readback"),
++            },
++            Rec::Expr { id, .. } => match store.expr_view(s.maps.exprs.get(id)?) {
++                ExprView::BVar(i) => expr_bvar(&mut out, id, Num::Small(u64::from(i))),
++                ExprView::Sort(l) => expr_sort(&mut out, id, invl(l)?),
++                ExprView::Const(n, ls) => {
++                    let ls = store
++                        .levels(ls)
++                        .iter()
++                        .map(|&l| invl(l))
++                        .collect::<Result<Vec<_>>>()?;
++                    expr_const(&mut out, id, invn(n)?, &ls)
++                }
++                ExprView::App(f, a) => expr_app(&mut out, id, inv(f)?, inv(a)?),
++                ExprView::Lam(n, t, b, i) => expr_lam(&mut out, id, invn(n)?, inv(t)?, inv(b)?, i),
++                ExprView::Pi(n, t, b, i) => expr_pi(&mut out, id, invn(n)?, inv(t)?, inv(b)?, i),
++                ExprView::Let(n, t, v, b, d) => {
++                    expr_let(&mut out, id, invn(n)?, inv(t)?, inv(v)?, inv(b)?, d)
++                }
++                ExprView::Proj(n, i, e) => {
++                    expr_proj(&mut out, id, invn(n)?, Num::Small(u64::from(i)), inv(e)?)
++                }
++                ExprView::Nat(NatValue::Small(n)) => expr_nat(&mut out, id, Num::Small(n)),
++                ExprView::Nat(NatValue::Big(n)) => {
++                    expr_nat(&mut out, id, Num::Digits(&store.nat(n).to_string()))
++                }
++                ExprView::MData(m, e) if store.mdata(m).0.is_empty() => {
++                    expr_mdata(&mut out, id, b"{}", inv(e)?)
++                }
++                _ => return fail("unexpected expression readback"),
++            },
++            Rec::Decl(_) => {
++                let d = s.decls.get(di).ok_or("missing declaration readback")?;
++                let restored = d.clone().map(&mut Inverse(&s.maps))?;
++                decl(&mut out, &restored, |c| Num::Small(*c));
++                di = di.checked_add(1).ok_or("declaration count overflow")?;
++                declared_end = di;
++            }
++            Rec::FastDecl(_) => return fail("unexpected fast declaration"),
++        }
++        if out.as_slice() != line {
++            return fail("authenticated bytes differ from actual frozen row/declaration readback");
++        }
++    }
++    if declared_end != s.decls.len() {
++        return fail("incomplete declaration readback");
++    }
++    Ok(())
++}
++
++/// The exported structured theorem locator is resolved in the same bound arena.
++pub struct BoundExport {
++    pub export: Export,
++    pub target: NameId,
++}
++
++/// Dense canonical subset of lean4export. Authentication of expected bytes/target is the caller's duty.
++/// No fast parser or concurrent bulk placement is used. All original records are
++/// canonicalized and checked before acceptance; each constructed row is verified again after freezing.
++pub fn read_bound(candidate: &[u8], expected: &[u8], target: &[NamePart]) -> Result<BoundExport> {
++    if candidate != expected {
++        return fail("export bytes differ from expected");
++    }
++    if candidate.is_empty() || candidate.last() != Some(&b'\n') || target.is_empty() {
++        return fail("invalid envelope");
++    }
++    let store = Store::new();
++    let mut s = Build::new()?;
++    let mut lines = 0u64;
++    let mut order = Counts::new();
++    {
++        let mut b = store.builder();
++        for line in candidate[..candidate.len() - 1].split(|&c| c == b'\n') {
++            if line.is_empty() || line.len() > 16 * 1024 * 1024 {
++                return fail("empty or oversized serialized line");
++            }
++            let mut ar = Arenas::default();
++            let r = parse::parse_line(line, &mut ar).map_err(|e| e.to_string())?;
++            if matches!(r, Rec::Meta(_)) != (lines == 0) {
++                return fail("metadata must be exactly first");
++            }
++            canonical(&r, &ar, line)?;
++            if !order.accept(&event(&r, &ar)?) {
++                return fail("serialized reference order or duplicate identity");
++            }
++            s.record(&mut b, r, &ar)?;
++            lines = lines.checked_add(1).ok_or("line count overflow")?;
++        }
++    }
++    if order.0
++        != [
++            u64::try_from(s.names.len()).map_err(|_| "name count")?,
++            u64::try_from(s.levels.len()).map_err(|_| "level count")?,
++            u64::try_from(s.exprs.len()).map_err(|_| "expr count")?,
++        ]
++    {
++        return fail("reference/order construction mismatch");
++    }
++    let store = store.freeze();
++    s.final_check(&store)?;
++    reencode_bound(&s, &store, candidate)?;
++    let mut at = None;
++    let mut names = HashSet::new();
++    for d in &s.decls {
++        for c in d.constants() {
++            let id = c.name();
++            if !names.insert(id) {
++                return fail("duplicate declaration identity");
++            }
++            if s.matches_target(id, target)? {
++                if at.is_some() || !matches!(c, ConstantInfo::Thm(_)) {
++                    return fail("target ambiguous or not theorem");
++                }
++                at = Some(id);
++            }
++        }
++    }
++    let target = at.ok_or("target not defined")?;
++    Ok(BoundExport {
++        export: Export {
++            store,
++            meta: s.meta,
++            decls: s.decls,
++            lines,
++        },
++        target,
++    })
++}

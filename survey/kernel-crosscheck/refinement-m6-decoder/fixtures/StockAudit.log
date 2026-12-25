@@ -1,0 +1,14 @@
+Examples.zero_add : @Eq.{1} Bool
+  (Peanis.accept Peanis.Theory.pa (Peanis.Form.allN Examples.leftZero) Examples.proofLeftZero) Bool.true
+Examples.zero_add_nat : ΓêÇ (k : Nat),
+  @Eq.{1} Nat
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k)
+    k
+Peanis.Mertens.closed : @Eq.{1} Bool
+  (Peanis.Form.scoped (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) Peanis.Mertens.target)
+  Bool.true
+'Examples.zero_add' does not depend on any axioms
+'Examples.zero_add_nat' does not depend on any axioms
+'Peanis.Mertens.closed' does not depend on any axioms

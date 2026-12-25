@@ -221,3 +221,13 @@ original equality is not kernel-definitional to the pointwise proposition.
 They are transparently recorded as reviewed PA-only awaiting exact import,
 not four additional exact source slots. A separate raw source dependency
 audit confirms their recorded [propext] closure; no gate is weakened.
+
+The twelfth parallel release adds 86 distinct exact source slots: 34 Fin
+modular/cast/embedding/quantified parity sources; 20 concrete scalar natural
+minimum-factor/valuation division sources; 12 prime-factor-list product,
+member primality/divisibility and sortedness sources; all seven indexed
+Mathlib BitVec source theorem slots; and 13 signed ZMod cast/congruence
+sources with the original modulus-zero integer case preserved. The clean
+minimum-factor existence/uniqueness graph gateway is separate from credited
+source theorems. All accepted sources use pinned stock Lean, and no candidate
+or duplicate proof slot is credited.

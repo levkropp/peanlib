@@ -1,0 +1,145 @@
+[
+  {
+    "source": "ZMod.intCast_eq_intCast_iff",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zmodint_auto_zmod_intcast_eq_intcast_iff",
+    "normalizedType": "\u2200 (a b:Int) (c:Nat), zint c a=zint c b \u2194 Int.ModEq (c:Int) a b",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmodint_auto_zmod_intcast_eq_intcast_iff : \u2200 (a b:Int) (c:Nat), zint c a=zint c b \u2194 Int.ModEq (c:Int) a b := by\n  intro a b c\n  exact signedCastEqCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative c a b"
+  },
+  {
+    "source": "ZMod.intCast_eq_intCast_iff'",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zmodint_auto_zmod_intcast_eq_intcast_iff_prime",
+    "normalizedType": "\u2200 (a b:Int) (c:Nat), zint c a=zint c b \u2194 a%(c:Int)=b%(c:Int)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmodint_auto_zmod_intcast_eq_intcast_iff_prime : \u2200 (a b:Int) (c:Nat), zint c a=zint c b \u2194 a%(c:Int)=b%(c:Int) := by\n  intro a b c\n  exact signedCastEqCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative c a b"
+  },
+  {
+    "source": "ZMod.val_intCast",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zmodint_auto_zmod_val_intcast",
+    "normalizedType": "\u2200 (n:Nat) (a:Int) [h : @NeZero Nat \u27e80\u27e9 n], Int.ofNat (zint n a).val=a%(n:Int)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmodint_auto_zmod_val_intcast : \u2200 (n:Nat) (a:Int) [h : @NeZero Nat \u27e80\u27e9 n], Int.ofNat (zint n a).val=a%(n:Int) := by\n  intro n a h\n  exact signedCastValCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative n (@NeZero.ne Nat \u27e80\u27e9 n h) a"
+  },
+  {
+    "source": "ZMod.intCast_zmod_eq_zero_iff_dvd",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zmodint_auto_zmod_intcast_zmod_eq_zero_iff_dvd",
+    "normalizedType": "\u2200 (a:Int) (b:Nat), zint b a=zzero b \u2194 (b:Int)\u2223a",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmodint_auto_zmod_intcast_zmod_eq_zero_iff_dvd : \u2200 (a:Int) (b:Nat), zint b a=zzero b \u2194 (b:Int)\u2223a := by\n  intro a b\n  exact signedCastDvdCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative b a"
+  },
+  {
+    "source": "ZMod.intCast_eq_intCast_iff_dvd_sub",
+    "id": "modeq_auto_0c884883ada34103",
+    "alias": "zmodint_auto_zmod_intcast_eq_intcast_iff_dvd_sub",
+    "normalizedType": "\u2200 (a b:Int) (c:Nat), zint c a=zint c b \u2194 (c:Int)\u2223b-a",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmodint_auto_zmod_intcast_eq_intcast_iff_dvd_sub : \u2200 (a b:Int) (c:Nat), zint c a=zint c b \u2194 (c:Int)\u2223b-a := by\n  intro a b c\n  let F : \u2200 x0 x1 x2:Int, Int.ModEq x0 x1 x2 \u2194 x0\u2223x2-x1 := fun x0 x1 x2 => (stableIffBridge (modEqBridge (encode x0) (encode x1) (encode x2) (decode_encode x0) (decode_encode x1) (decode_encode x2)) (dvdBridge (encode x0) (rawAdd (encode x2) (rawNeg (encode x1))) (decode_encode x0) (add_correct (encode x2) (rawNeg (encode x1)) (decode_encode x2) (neg_correct (encode x1) (decode_encode x1)))) (stableModEq x0 x1 x2) (stableDvd x0 (x2 - x1))).mp (Replay_modeq_auto_0c884883ada34103.exportedNegative (encode x0).pos (encode x0).neg (encode x1).pos (encode x1).neg (encode x2).pos (encode x2).neg)\n  exact (signedCastEqCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative c a b).trans (F c a b)"
+  },
+  {
+    "source": "ZMod.coe_intCast",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zmodint_auto_zmod_coe_intcast",
+    "normalizedType": "\u2200 (n:Nat) (a:Int), zout n (zint n a)=a%(n:Int)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmodint_auto_zmod_coe_intcast : \u2200 (n:Nat) (a:Int), zout n (zint n a)=a%(n:Int) := by\n  exact signedCastOutCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "ZMod.intCast_zmod_cast",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zmodint_auto_zmod_intcast_zmod_cast",
+    "normalizedType": "\u2200 (n:Nat) (a:ZMod n), zint n (zout n a)=a",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmodint_auto_zmod_intcast_zmod_cast : \u2200 (n:Nat) (a:ZMod n), zint n (zout n a)=a := by\n  exact castRightInverseCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "ZMod.intCast_rightInverse",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zmodint_auto_zmod_intcast_rightinverse",
+    "normalizedType": "\u2200 (n:Nat), Function.RightInverse (zout n) (zint n)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmodint_auto_zmod_intcast_rightinverse : \u2200 (n:Nat), Function.RightInverse (zout n) (zint n) := by\n  exact castRightInverseCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "ZMod.intCast_surjective",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zmodint_auto_zmod_intcast_surjective",
+    "normalizedType": "\u2200 (n:Nat), Function.Surjective (zint n)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmodint_auto_zmod_intcast_surjective : \u2200 (n:Nat), Function.Surjective (zint n) := by\n  intro n a\n  exact \u27e8zout n a,castRightInverseCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative n a\u27e9"
+  },
+  {
+    "source": "ZMod.intCast_eq_iff",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zmodint_auto_zmod_intcast_eq_iff",
+    "normalizedType": "\u2200 (p:Nat) (n:Int) (z:ZMod p) [h : @NeZero Nat \u27e80\u27e9 p], zint p n=z \u2194 \u2203 k:Int,n=Int.ofNat z.val+(p:Int)*k",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmodint_auto_zmod_intcast_eq_iff : \u2200 (p:Nat) (n:Int) (z:ZMod p) [h : @NeZero Nat \u27e80\u27e9 p], zint p n=z \u2194 \u2203 k:Int,n=Int.ofNat z.val+(p:Int)*k := by\n  intro p n z h\n  exact signedCastEqDecompCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative p (@NeZero.ne Nat \u27e80\u27e9 p h) n z"
+  },
+  {
+    "source": "ZMod.intCast_mod",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zmodint_auto_zmod_intcast_mod",
+    "normalizedType": "\u2200 (a:Int) (b:Nat), zint b (a%(b:Int))=zint b a",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmodint_auto_zmod_intcast_mod : \u2200 (a:Int) (b:Nat), zint b (a%(b:Int))=zint b a := by\n  intro a b\n  exact signedCastModCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative b a"
+  },
+  {
+    "source": "ZMod.natCast_eq_natCast_iff",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zmodint_auto_zmod_natcast_eq_natcast_iff",
+    "normalizedType": "\u2200 (a b c:Nat), zcast c a=zcast c b \u2194 Nat.ModEq c a b",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmodint_auto_zmod_natcast_eq_natcast_iff : \u2200 (a b c:Nat), zcast c a=zcast c b \u2194 Nat.ModEq c a b := by\n  intro a b c\n  exact natCastEqCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative c a b"
+  },
+  {
+    "source": "ZMod.natCast_eq_natCast_iff'",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zmodint_auto_zmod_natcast_eq_natcast_iff_prime",
+    "normalizedType": "\u2200 (a b c:Nat), zcast c a=zcast c b \u2194 a%c=b%c",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmodint_auto_zmod_natcast_eq_natcast_iff_prime : \u2200 (a b c:Nat), zcast c a=zcast c b \u2194 a%c=b%c := by\n  intro a b c\n  exact natCastEqCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative c a b"
+  }
+]

@@ -1,0 +1,34 @@
+RAW_TYPE BitVec.ofFin_intCast: [propext, Quot.sound]
+RAW_TYPE BitVec.toFin_intCast: [propext, Quot.sound]
+RAW_TYPE BitVec.toNat_injective: []
+RAW_TYPE BitVec.toFin_injective: []
+RAW_TYPE BitVec.toFin_nsmul: [propext, Classical.choice, Quot.sound]
+RAW_TYPE BitVec.toFin_zsmul: [propext, Quot.sound, Classical.choice]
+RAW_TYPE BitVec.toFin_pow: [propext, Quot.sound]
+'BitVec.ofInt' depends on axioms: [propext]
+'BitVec.toFin' does not depend on any axioms
+'BitVec.ofFin' does not depend on any axioms
+'BitVec.toNat' does not depend on any axioms
+'BitVec.instCommRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem BitVec.toFin_intCast : ∀ {w : ℕ} (z : ℤ), (↑z).toFin = ↑z :=
+fun {w} z =>
+  Eq.mpr (id (congrArg (fun _a => _a.toFin = ↑z) (Eq.symm (BitVec.ofFin_intCast z)))) (Eq.refl { toFin := ↑z }.toFin)
+theorem BitVec.toFin_nsmul : ∀ {w : ℕ} (n : ℕ) (x : BitVec w), (n • x).toFin = n • x.toFin :=
+fun {w} n x =>
+  Eq.trans (BitVec.toFin_mul (↑n) x)
+    (of_eq_true (Eq.trans (congrArg (Eq (↑n * x.toFin)) (nsmul_eq_mul n x.toFin)) (eq_self (↑n * x.toFin))))
+theorem BitVec.toFin_zsmul : ∀ {w : ℕ} (z : ℤ) (x : BitVec w), (z • x).toFin = z • x.toFin :=
+fun {w} z x =>
+  Eq.trans (BitVec.toFin_mul (↑z) x)
+    (of_eq_true
+      (Eq.trans
+        (congr (congrArg Eq (congrFun' (congrArg HMul.hMul (BitVec.toFin_intCast z)) x.toFin)) (zsmul_eq_mul x.toFin z))
+        (eq_self (↑z * x.toFin))))
+theorem BitVec.toFin_pow : ∀ {w : ℕ} (x : BitVec w) (n : ℕ), (x ^ n).toFin = x.toFin ^ n :=
+fun {w} x n =>
+  Nat.recAux (of_eq_true (Eq.trans (congr (congrArg Eq Nat.cast_one) (pow_zero x.toFin)) (eq_self 1)))
+    (fun n ih =>
+      of_eq_true
+        (Eq.trans (congrFun' (congrArg Eq (congrFun' (congrArg HMul.hMul ih) x.toFin)) (x.toFin ^ n * x.toFin))
+          (eq_self (x.toFin ^ n * x.toFin))))
+    n

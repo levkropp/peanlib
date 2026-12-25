@@ -1,0 +1,75 @@
+[
+  {
+    "source": "BitVec.toFin_intCast",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "bv_auto_bitvec_tofin_intcast",
+    "normalizedType": "\u2200 (w:Nat) (z:Int), (cleanBitVecCast w z).toFin=cleanFinCast w z",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem bv_auto_bitvec_tofin_intcast : \u2200 (w:Nat) (z:Int), (cleanBitVecCast w z).toFin=cleanFinCast w z := by\n  exact finBvCastCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "BitVec.ofFin_intCast",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "bv_auto_bitvec_offin_intcast",
+    "normalizedType": "\u2200 (w:Nat) (z:Int), BitVec.ofFin (cleanFinCast w z)=cleanBitVecCast w z",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem bv_auto_bitvec_offin_intcast : \u2200 (w:Nat) (z:Int), BitVec.ofFin (cleanFinCast w z)=cleanBitVecCast w z := by\n  intro w z\n  exact bvEqCF _ _ (finBvCastCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative w z).symm"
+  },
+  {
+    "source": "BitVec.toNat_injective",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "bv_auto_bitvec_tonat_injective",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem bv_auto_bitvec_tonat_injective : \u2200 (w:Nat) (a b:BitVec w), a.toNat=b.toNat\u2192a=b := by\n  intro w a b h\n  exact bvToNatInjectiveCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative h"
+  },
+  {
+    "source": "BitVec.toFin_injective",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "bv_auto_bitvec_tofin_injective",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem bv_auto_bitvec_tofin_injective : \u2200 (w:Nat) (a b:BitVec w), a.toFin=b.toFin\u2192a=b := by\n  intro w a b h\n  exact bvToFinInjectiveCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative h"
+  },
+  {
+    "source": "BitVec.toFin_nsmul",
+    "id": "bvmod_auto_f0dff2d15d3ce271",
+    "alias": "bv_auto_bitvec_tofin_nsmul",
+    "normalizedType": "\u2200 (w n:Nat) (x:BitVec w), (cleanBVNSMul w n x).toFin=cleanFinNSMul w n x.toFin",
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorem": "theorem bv_auto_bitvec_tofin_nsmul : \u2200 (w n:Nat) (x:BitVec w), (cleanBVNSMul w n x).toFin=cleanFinNSMul w n x.toFin := by\n  exact bvNSMulCF Replay_bvmod_auto_f0dff2d15d3ce271.exportedNegative"
+  },
+  {
+    "source": "BitVec.toFin_pow",
+    "id": "bvmod_auto_f0dff2d15d3ce271",
+    "alias": "bv_auto_bitvec_tofin_pow",
+    "normalizedType": "\u2200 (w:Nat) (x:BitVec w) (n:Nat), (cleanBVPow w x n).toFin=cleanFinPow w n x.toFin",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem bv_auto_bitvec_tofin_pow : \u2200 (w:Nat) (x:BitVec w) (n:Nat), (cleanBVPow w x n).toFin=cleanFinPow w n x.toFin := by\n  exact bvPowCF Replay_bvmod_auto_f0dff2d15d3ce271.exportedNegative"
+  },
+  {
+    "source": "BitVec.toFin_zsmul",
+    "id": "bvmod_auto_0e832c871fa4905c",
+    "alias": "bv_auto_bitvec_tofin_zsmul",
+    "normalizedType": "\u2200 (w:Nat) (z:Int) (x:BitVec w), (cleanBVZSMul w z x).toFin=cleanFinZSMul w z x.toFin",
+    "rawDeps": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "theorem": "theorem bv_auto_bitvec_tofin_zsmul : \u2200 (w:Nat) (z:Int) (x:BitVec w), (cleanBVZSMul w z x).toFin=cleanFinZSMul w z x.toFin := by\n  exact bvZSMulCF Replay_bvmod_auto_f0dff2d15d3ce271.exportedNegative Replay_bvmod_auto_0e832c871fa4905c.exportedNegative Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  }
+]

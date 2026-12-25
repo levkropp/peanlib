@@ -95,3 +95,35 @@ signature, not an oracle for typing or conversion. The actual Rust runtime
 refinement, dependent typing, inductive/recursor and full Peanis coverage
 remain unproved; an accepted diagnostic identity example is not an actual
 full Peanis certificate. Stock Lean remains the sole release verifier.
+
+The [sixth milestone](refinement-m6/README.md) implements a real fail-closed
+restricted normal-fragment research checker, tied to the independent M5
+judgment and authenticated serialized inputs. It has no fallback to the
+unverified ordinary evaluator. A [measured syntax inventory](refinement-m6/Coverage.log)
+shows it admits **zero** of the 1,076 actual audited Peanis theorem types and
+proof bodies; 1,033 contain dependent Pi and 937 contain universe arguments.
+Those measurements identify the next verification obligations, not proof
+coverage. The model/runtime boundaries, dependent typing, universe
+substitution, and real inductive/recursor paths remain open. This narrow
+research mode cannot yet accelerate Peanlib and is not a release gate.
+
+The complementary [M6 decoder milestone](refinement-m6-decoder/README.md)
+contains three authenticated proof closures exported independently by the
+stock-built lean4export v4.33.0 at the pinned Lean 4.33.1 toolchain. The
+real restricted slean decoder and actual kernel accepted all three. Formal
+sequential event, graph binding, closure and typed schema model proofs pass
+stock Lean. The Rust decoder/allocator/accessor and lexical codec semantics
+remain explicit trust boundaries, and this result does not prove full
+actual typechecking soundness or permit stock gate replacement.
+
+The [M7 dependent typing milestone](refinement-m7/README.md) uses the
+upstream Lean4Lean declarative dependent type relation and proves a
+structural dependent checker sound under its supplied environment. It also
+source-links selected Rust universe substitution and ordinary environment
+operations, with explicit computational representation premises. In a
+stock proof-term inventory, 91 of 1,076 project theorem targets pass that
+structural checker **conditional on a trusted stock signature**, not full
+serialized closure checking. The next practical target is an authenticated,
+independently stock-validated immutable baseline plus a verified checker for
+new declarations. Actual Rust runtime/refinement and reduction support remain
+open. This is not a Peanlib coverage count or a release trust change.
