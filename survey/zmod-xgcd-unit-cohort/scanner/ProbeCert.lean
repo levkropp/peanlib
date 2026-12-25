@@ -1,0 +1,3 @@
+import ZModXgcdSupport
+import ZModXgcdReplay_458331cfd9516096
+example : Peanlib.ZModInt.XgcdStepCert := Replay_zxgcd_auto_458331cfd9516096.exportedNegative

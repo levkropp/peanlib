@@ -1,0 +1,18 @@
+STOCK_REPLAY_CORE_ALL_ZERO_AXIOMS 520/520
+Peanis.ReplayBlock.link : ΓêÇ (m : Peanis.Theory) (p : Peanis.Form) (s : Peanis.ReplayBlock.State) (k : Nat)
+  (h : @Eq.{1} Bool (Peanis.ReplayBlock.Block.passed (Peanis.ReplayBlock.take m s k)) Bool.true)
+  (tail :
+    @Eq.{1} Bool (Peanis.ReplayBlock.done m p (Peanis.ReplayBlock.Block.rest (Peanis.ReplayBlock.take m s k)))
+      Bool.true),
+  @Eq.{1} Bool (Peanis.ReplayBlock.done m p s) Bool.true
+'Peanis.ReplayBlock.link' does not depend on any axioms
+STOCK_RULESSTOCK_ALL_ZERO_AXIOMS 84/84
+StockRules.boolFalse.{u_1} : @Eq.{imax (u_1 + 1) u_1}
+  ((m : Bool ΓåÆ Sort u_1) ΓåÆ (a : m Bool.false) ΓåÆ (b : m Bool.true) ΓåÆ m Bool.false)
+  (fun (m : Bool ΓåÆ Sort u_1) (a : m Bool.false) (b : m Bool.true) => @Bool.rec.{u_1} m a b Bool.false)
+  fun (m : Bool ΓåÆ Sort u_1) (a : m Bool.false) (x : m Bool.true) => a
+'StockRules.boolFalse' does not depend on any axioms
+STOCK_PEANISRULES_ALL_ZERO_AXIOMS 363/363
+CheckerRules.scopedBot : @Eq.{1} ((n s : Nat) ΓåÆ Bool) (fun (n s : Nat) => Peanis.Form.scoped n s Peanis.Form.bot)
+  fun (x x_1 : Nat) => Bool.true
+'CheckerRules.scopedBot' does not depend on any axioms

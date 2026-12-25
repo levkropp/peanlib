@@ -1,0 +1,24 @@
+import Union
+import RuleAuthority
+import StableCertificate
+import StockRulesCertificate
+import CheckerRulesCertificate
+#print axioms FixedBaseline.merge_preserve
+#print axioms FixedBaseline.merge_right
+#print axioms FixedBaseline.merge_conflict_impossible
+#print axioms FixedBaseline.merge_stock_origin
+#print axioms FixedBaselineRules.bound_rule_payload
+#print axioms FixedBaselineRules.authorized_reflexive_eq
+#print axioms StableCertificate.fixed_target_present
+#print axioms StableCertificate.fixed_plan_check
+#print axioms StableCertificate.fixed_plan
+#print axioms StableCertificate.fixed_unique
+#print axioms StockRulesCertificate.fixed_target_present
+#print axioms StockRulesCertificate.fixed_plan_check
+#print axioms StockRulesCertificate.fixed_plan
+#print axioms StockRulesCertificate.fixed_unique
+#print axioms CheckerRulesCertificate.fixed_target_present
+#print axioms CheckerRulesCertificate.fixed_plan_check
+#print axioms CheckerRulesCertificate.fixed_plan
+#print axioms CheckerRulesCertificate.fixed_unique
+

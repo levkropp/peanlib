@@ -184,3 +184,12 @@ the 44 actual exported reflexivity rule projections; their authenticated
 source and runtime identity remain separate requirements. Wrong-key
 cache tests are not a full implementation soundness proof, and the
 high-performance evaluator is not yet integrated.
+
+The [M11 stable Replay baseline and rule authority milestone](refinement-m11-replay-baseline/README.md)
+independently stock-builds the immutable reusable prelude, all closure
+declarations and 44 exact reflexive rule bodies. The runtime fixed union
+contains 570 distinct identities. On both genuine Replay fixtures,
+candidate-new inductive groups disappear; all 34/35 new declarations
+remain untrusted. Optimized binding-only tests take under 0.09 seconds
+per warmed receipt, not including full proof checking. No proof release
+trust is changed.

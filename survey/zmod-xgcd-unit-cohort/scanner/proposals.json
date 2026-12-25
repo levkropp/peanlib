@@ -1,0 +1,310 @@
+[
+  {
+    "source": "Nat.gcd_eq_gcd_ab",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_nat_gcd_eq_gcd_ab",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem zxgcd_auto_nat_gcd_eq_gcd_ab : \u2200 (x y:Nat), Int.ofNat (Nat.gcd x y)=(x:Int)*Nat.gcdA x y+(y:Int)*Nat.gcdB x y := by\n  exact intGcdBezoutCF Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "Nat.xgcdAux_val",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_nat_xgcdaux_val",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem zxgcd_auto_nat_xgcdaux_val : \u2200 (x y:Nat), Nat.xgcdAux x 1 0 y 0 1=(Nat.gcd x y,Nat.xgcd x y) := by\n  exact natXgcdInitialCF Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "Nat.exists_mul_mod_eq_gcd",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_nat_exists_mul_mod_eq_gcd",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem zxgcd_auto_nat_exists_mul_mod_eq_gcd : \u2200 (k n:Nat), Nat.gcd n k<k\u2192\u2203 m:Nat,m<k\u2227n*m%k=Nat.gcd n k := by\n  exact natExistsMulModGcdCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.inv_zero",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zxgcd_auto_zmod_inv_zero",
+    "normalizedType": "\u2200 (n:Nat), zinv n (zzero n)=zzero n",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_inv_zero : \u2200 (n:Nat), zinv n (zzero n)=zzero n := by\n  exact zinvZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "ZMod.mul_inv_eq_gcd",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_mul_inv_eq_gcd",
+    "normalizedType": "\u2200 (n:Nat) (a:ZMod n), zmul n a (zinv n a)=zcast n (Nat.gcd a.val n)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_mul_inv_eq_gcd : \u2200 (n:Nat) (a:ZMod n), zmul n a (zinv n a)=zcast n (Nat.gcd a.val n) := by\n  exact zmulInvGcdCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.inv_one",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_inv_one",
+    "normalizedType": "\u2200 (n:Nat), zinv n (zone n)=zone n",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_inv_one : \u2200 (n:Nat), zinv n (zone n)=zone n := by\n  exact zinvOneCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.isUnit_iff_coprime",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_isunit_iff_coprime",
+    "normalizedType": "\u2200 (m n:Nat), zunit n (zcast n m)\u2194Nat.gcd m n=1",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_isunit_iff_coprime : \u2200 (m n:Nat), zunit n (zcast n m)\u2194Nat.gcd m n=1 := by\n  intro m n\n  exact zunitNatCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative n m"
+  },
+  {
+    "source": "ZMod.coprime_mod_iff_coprime",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_coprime_mod_iff_coprime",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem zxgcd_auto_zmod_coprime_mod_iff_coprime : \u2200 (m n:Nat), Nat.gcd (m%n) n=1\u2194Nat.gcd m n=1 := by\n  exact zmodCoprimeModCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.isUnit_prime_iff_not_dvd",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_isunit_prime_iff_not_dvd",
+    "normalizedType": "\u2200 (n p:Nat), znatPrime p\u2192(zunit n (zcast n p)\u2194\u00acp\u2223n)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_isunit_prime_iff_not_dvd : \u2200 (n p:Nat), znatPrime p\u2192(zunit n (zcast n p)\u2194\u00acp\u2223n) := by\n  exact zmodPrimeUnitCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.isUnit_prime_of_not_dvd",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_isunit_prime_of_not_dvd",
+    "normalizedType": "\u2200 (n p:Nat), znatPrime p\u2192(\u00acp\u2223n)\u2192zunit n (zcast n p)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_isunit_prime_of_not_dvd : \u2200 (n p:Nat), znatPrime p\u2192(\u00acp\u2223n)\u2192zunit n (zcast n p) := by\n  intro n p hp\n  exact (zmodPrimeUnitCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative n p hp).mpr"
+  },
+  {
+    "source": "ZMod.prime_natCast_not_isUnit_pow",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_prime_natcast_not_isunit_pow",
+    "normalizedType": "\u2200 (p d:Nat), znatPrime p\u21920<d\u2192\u00aczunit (Nat.pow p d) (zcast (Nat.pow p d) p)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_prime_natcast_not_isunit_pow : \u2200 (p d:Nat), znatPrime p\u21920<d\u2192\u00aczunit (Nat.pow p d) (zcast (Nat.pow p d) p) := by\n  exact zprimePowNonUnitCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.coe_mul_inv_eq_one",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_coe_mul_inv_eq_one",
+    "normalizedType": "\u2200 (n x:Nat), Nat.gcd x n=1\u2192zmul n (zcast n x) (zinv n (zcast n x))=zone n",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_coe_mul_inv_eq_one : \u2200 (n x:Nat), Nat.gcd x n=1\u2192zmul n (zcast n x) (zinv n (zcast n x))=zone n := by\n  exact zmodNatMulInvCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.mul_val_inv",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_mul_val_inv",
+    "normalizedType": "\u2200 (m n:Nat), Nat.gcd m n=1\u2192zmul n (zcast n m) (zcast n (zinv n (zcast n m)).val)=zone n",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_mul_val_inv : \u2200 (m n:Nat), Nat.gcd m n=1\u2192zmul n (zcast n m) (zcast n (zinv n (zcast n m)).val)=zone n := by\n  exact zmodNatMulValInvCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.val_inv_mul",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_val_inv_mul",
+    "normalizedType": "\u2200 (m n:Nat), Nat.gcd m n=1\u2192zmul n (zcast n (zinv n (zcast n m)).val) (zcast n m)=zone n",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_val_inv_mul : \u2200 (m n:Nat), Nat.gcd m n=1\u2192zmul n (zcast n (zinv n (zcast n m)).val) (zcast n m)=zone n := by\n  exact zmodValInvMulCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.coe_unitOfCoprime",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_coe_unitofcoprime",
+    "normalizedType": "\u2200 (n x:Nat) (h:Nat.gcd x n=1), (zunitOfNatCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative n x h).val=zcast n x",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_coe_unitofcoprime : \u2200 (n x:Nat) (h:Nat.gcd x n=1), (zunitOfNatCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative n x h).val=zcast n x := by\n  exact zcoeUnitNatCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.val_coe_unit_coprime",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_val_coe_unit_coprime",
+    "normalizedType": "\u2200 (n:Nat) (u:zunits n), Nat.gcd u.val.val n=1",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_val_coe_unit_coprime : \u2200 (n:Nat) (u:zunits n), Nat.gcd u.val.val n=1 := by\n  exact zvalUnitCoprimeCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.inv_coe_unit",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_inv_coe_unit",
+    "normalizedType": "\u2200 (n:Nat) (u:zunits n), zinv n u.val=u.inv",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_inv_coe_unit : \u2200 (n:Nat) (u:zunits n), zinv n u.val=u.inv := by\n  exact zinvUnitCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.mul_inv_of_unit",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_mul_inv_of_unit",
+    "normalizedType": "\u2200 (n:Nat) (a:ZMod n), zunit n a\u2192zmul n a (zinv n a)=zone n",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_mul_inv_of_unit : \u2200 (n:Nat) (a:ZMod n), zunit n a\u2192zmul n a (zinv n a)=zone n := by\n  exact zmulInvUnitCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.inv_mul_of_unit",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_inv_mul_of_unit",
+    "normalizedType": "\u2200 (n:Nat) (a:ZMod n), zunit n a\u2192zmul n (zinv n a) a=zone n",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_inv_mul_of_unit : \u2200 (n:Nat) (a:ZMod n), zunit n a\u2192zmul n (zinv n a) a=zone n := by\n  exact zinvMulUnitCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.inv_eq_of_mul_eq_one",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_inv_eq_of_mul_eq_one",
+    "normalizedType": "\u2200 (n:Nat) (a b:ZMod n), zmul n a b=zone n\u2192zinv n a=b",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_inv_eq_of_mul_eq_one : \u2200 (n:Nat) (a b:ZMod n), zmul n a b=zone n\u2192zinv n a=b := by\n  exact zinvEqCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.inv_neg_one",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_inv_neg_one",
+    "normalizedType": "\u2200 (n:Nat), zinv n (zneg n (zone n))=zneg n (zone n)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_inv_neg_one : \u2200 (n:Nat), zinv n (zneg n (zone n))=zneg n (zone n) := by\n  exact zinvNegOneCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.inv_mul_eq_one_of_isUnit",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_inv_mul_eq_one_of_isunit",
+    "normalizedType": "\u2200 (n:Nat) (a:ZMod n), zunit n a\u2192\u2200 (b:ZMod n), zmul n (zinv n a) b=zone n\u2194a=b",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_inv_mul_eq_one_of_isunit : \u2200 (n:Nat) (a:ZMod n), zunit n a\u2192\u2200 (b:ZMod n), zmul n (zinv n a) b=zone n\u2194a=b := by\n  intro n a ha b\n  exact zinvMulEqOneIffCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative n a b ha"
+  },
+  {
+    "source": "ZMod.isUnit_inv",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_isunit_inv",
+    "normalizedType": "\u2200 (n:Nat) (a:Int), zunit n (zint n a)\u2192zunit n (zinv n (zint n a))",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_isunit_inv : \u2200 (n:Nat) (a:Int), zunit n (zint n a)\u2192zunit n (zinv n (zint n a)) := by\n  exact zinvIsUnitCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.coe_int_mul_inv_eq_one",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_coe_int_mul_inv_eq_one",
+    "normalizedType": "\u2200 (n:Nat) (a:Int), icoprimeX a (n:Int)\u2192zmul n (zint n a) (zinv n (zint n a))=zone n",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_coe_int_mul_inv_eq_one : \u2200 (n:Nat) (a:Int), icoprimeX a (n:Int)\u2192zmul n (zint n a) (zinv n (zint n a))=zone n := by\n  exact zmodIntMulInvCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.coe_int_inv_mul_eq_one",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_coe_int_inv_mul_eq_one",
+    "normalizedType": "\u2200 (n:Nat) (a:Int), icoprimeX a (n:Int)\u2192zmul n (zinv n (zint n a)) (zint n a)=zone n",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_coe_int_inv_mul_eq_one : \u2200 (n:Nat) (a:Int), icoprimeX a (n:Int)\u2192zmul n (zinv n (zint n a)) (zint n a)=zone n := by\n  exact zmodIntInvMulCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.coe_int_mul_val_inv",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_coe_int_mul_val_inv",
+    "normalizedType": "\u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (a:Int), icoprimeX a (n:Int)\u2192zmul n (zint n a) (zcast n (zinv n (zint n a)).val)=zone n",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_coe_int_mul_val_inv : \u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (a:Int), icoprimeX a (n:Int)\u2192zmul n (zint n a) (zcast n (zinv n (zint n a)).val)=zone n := by\n  intro n h a\n  exact zmodIntMulValInvCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative n (@NeZero.ne Nat \u27e80\u27e9 n h) a"
+  },
+  {
+    "source": "ZMod.coe_int_val_inv_mul",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_coe_int_val_inv_mul",
+    "normalizedType": "\u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (a:Int), icoprimeX a (n:Int)\u2192zmul n (zcast n (zinv n (zint n a)).val) (zint n a)=zone n",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_coe_int_val_inv_mul : \u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (a:Int), icoprimeX a (n:Int)\u2192zmul n (zcast n (zinv n (zint n a)).val) (zint n a)=zone n := by\n  intro n h a\n  exact zmodIntValInvMulCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative n (@NeZero.ne Nat \u27e80\u27e9 n h) a"
+  },
+  {
+    "source": "ZMod.coe_unitOfIsCoprime",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zxgcd_auto_zmod_coe_unitofiscoprime",
+    "normalizedType": "\u2200 (n:Nat) (a:Int) (h:icoprimeX a (n:Int)), (zunitOfIntCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative n a h).val=zint n a",
+    "rawDeps": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_coe_unitofiscoprime : \u2200 (n:Nat) (a:Int) (h:icoprimeX a (n:Int)), (zunitOfIntCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative n a h).val=zint n a := by\n  exact zcoeUnitIntCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.coe_int_isUnit_iff_isCoprime",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zxgcd_auto_zmod_coe_int_isunit_iff_iscoprime",
+    "normalizedType": "\u2200 (a:Int) (n:Nat), zunit n (zint n a)\u2194icoprimeX (n:Int) a",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zxgcd_auto_zmod_coe_int_isunit_iff_iscoprime : \u2200 (a:Int) (n:Nat), zunit n (zint n a)\u2194icoprimeX (n:Int) a := by\n  intro a n\n  exact (zunitIntCoprimeCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative n a).trans (icoprimeCommXCF a (n:Int))"
+  }
+]

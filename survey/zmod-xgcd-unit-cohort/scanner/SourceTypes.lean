@@ -1,0 +1,9 @@
+import ZModXgcdSupport
+#check @ZMod.mul_val_inv
+#check @ZMod.val_inv_mul
+#check @ZMod.coe_unitOfCoprime
+#check @ZMod.coe_unitOfIsCoprime
+#check @ZMod.inv_mul_eq_one_of_isUnit
+#check @ZMod.isUnit_inv
+#check @ZMod.prime_natCast_not_isUnit_pow
+#check @Nat.xgcdAux_val

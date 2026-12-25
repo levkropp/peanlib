@@ -267,3 +267,15 @@ evidence records (Nat.four_dvd_or_exists_odd_prime_and_dvd_of_two_lt)
 was already counted through the canonical route and adds no net credit. Noncredit clean gateways
 and separate slean metatheory experiments do not count as sources.
 The denominator remains fixed and release verification is stock Lean.
+
+The sixteenth parallel release adds 86 net new exact source slots from
+88 independently verified supplementary records: 27 positive-natural
+source statements including extended-GCD polynomial invariants and
+bounded prime divisor existence; 27 nonnegative-rational source
+statements using actual clean coordinates and order; 29 modular
+inverse/unit and natural extended-GCD statements; and five scalar
+logarithm, binomial valuation, prime-count interval bound and
+distinct-prime cardinality statements. Two evidence records already
+have canonical exact credit (Nat.exists_mul_mod_eq_gcd and
+ZMod.coprime_mod_iff_coprime); neither is counted twice. Official stock
+Lean remains the only release gate.
