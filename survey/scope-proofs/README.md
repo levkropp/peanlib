@@ -1,0 +1,5 @@
+# Supplementary PA scope ports
+
+Each directory has the unchanged pinned `task.json`, full `proof.json`, standalone `Replay.lean`, `Arithmetic.lean` and audited evidence. `ScopeExactChoiceFree.lean` uses the certificate-derived arithmetic theorem and Peanlib’s recursive quotient/remainder identity, not the source theorem. `CheckScopeImport.lean` freshly imports the exact source type. All four kernel-checked with zero axioms, no extra premises. They are deliberately outside the canonical scanner-generated exact-match ledger until the grammar is extended.
+
+To reproduce, use Lean 4.33.1 and the pinned Mathlib checkout. From each directory, clear Lean search paths and build `Replay.lean` and `Arithmetic.lean`, then set `LEAN_PATH` to that directory and the pinned Mathlib dependency paths. Run `lean --root=. -o ScopeExactChoiceFree.olean ScopeExactChoiceFree.lean` and `lean CheckScopeImport.lean`. Every printed declaration must have zero axiom dependencies. The standalone proof is separately reproducible by `lean Replay.lean`.

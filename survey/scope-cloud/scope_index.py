@@ -256,6 +256,13 @@ def main():
                                     assert receipt['sha256'][field]==pr[field+'_sha256']==sha((ep.parent/filename).read_bytes().replace(b'\r\n',b'\n'))
                                 record['pa_certificate']='scope_replay_verified'
                                 status='nat_bridge_PA_replay_verified_exact_import_pending'
+                                exact_scope=pr.get('exact_import')
+                                if exact_scope:
+                                    assert exact_scope['kernel'] and exact_scope['fresh_import'] and exact_scope['axioms']==[] and exact_scope['additional_premises']==[]
+                                    for f,h in [('comparison_path','comparison_sha256'),('fresh_import_path','fresh_import_sha256')]:
+                                        assert sha((cat/exact_scope[f]).read_bytes().replace(b'\r\n',b'\n'))==exact_scope[h]
+                                    record['formal_equivalence']='scope_exact_type_import_verified'
+                                    status='scope_exact_pa_port_recorded'
                     if fp:
                         record['elaborated_footprint']={'type_domain_heads':fp[0][0],'type_constants':fp[0][1]}
                         if fp[1]:

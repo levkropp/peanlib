@@ -36,10 +36,12 @@ assert rh['formal_equivalence']=='external_host_bridge_locally_verified_axioms_n
 assert set(rh['manual_review']['host_axioms'])=={'propext','Classical.choice','Quot.sound'}
 for suffix in ['val','zero','one','two']:
     r=records['Data/Nat/Bits',f'Nat.div2_{suffix}']
-    assert r['direct_syntax']=='nat' and r['formal_equivalence']=='definitional_bridge_locally_verified'
+    assert r['direct_syntax']=='nat' and r['formal_equivalence'] in {'definitional_bridge_locally_verified','scope_exact_type_import_verified'}
     assert r['manual_review']['host_axioms']==[]
     if r['manual_review'].get('scope_pa_replay'):
-        assert r['pa_certificate']=='scope_replay_verified' and r['status']=='nat_bridge_PA_replay_verified_exact_import_pending'
+        assert r['pa_certificate']=='scope_replay_verified' and r['status'] in {'nat_bridge_PA_replay_verified_exact_import_pending','scope_exact_pa_port_recorded'}
+        if r['status']=='scope_exact_pa_port_recorded':
+            assert r['manual_review']['scope_pa_replay']['exact_import']['axioms']==[] and r['manual_review']['scope_pa_replay']['exact_import']['fresh_import']
         assert r['manual_review']['scope_pa_replay']['kernel'] and r['manual_review']['scope_pa_replay']['standalone']
     else:
         assert r['pa_certificate']=='not_established' and r['status']=='nat_bridge_locally_verified_PA_certificate_pending'

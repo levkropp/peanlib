@@ -108,7 +108,7 @@
     let html='<div class="crumbs">'+local(f,'','← '+f.path+'.lean')+badge(state)+'</div><h3><code>'+esc(name)+'</code></h3>'+
       '<div class="links">'+link(source(f.path,line),'Mathlib line '+line+' ↗')+'</div>'
     const rec=scopeOf(f,d)
-    if(rec){const [lane,ev,st]=rec,review=scope.d.reviews[f.path+'\0'+name];html+='<div class="scope-inspector"><h4>Research scope</h4><p><i class="mark" style="background:'+scope.color(lane)+'"></i> '+esc(scope.label(lane))+'</p><p class="small">'+esc(scope.evidenceText(scope.d.evidence[ev]))+' · '+esc(scope.statusText(scope.d.statuses[st]))+'</p><p class="small">This is an encoding review route, not PA proof credit.</p>'+ (review?'<p class="small"><b>Proposed encoding:</b> '+esc(review.encoding)+'</p><p class="small"><b>Next obligation:</b> '+esc(review.obligation)+'</p>':'')+'</div>'}
+    if(rec){const [lane,ev,st]=rec,review=scope.d.reviews[f.path+'\0'+name];html+='<div class="scope-inspector"><h4>Research scope</h4><p><i class="mark" style="background:'+scope.color(lane)+'"></i> '+esc(scope.label(lane))+'</p><p class="small">'+esc(scope.evidenceText(scope.d.evidence[ev]))+' · '+esc(scope.statusText(scope.d.statuses[st]))+'</p><p class="small">This is an encoding review route, not PA proof credit.</p>'+ (review?'<p class="small"><b>Proposed encoding:</b> '+esc(review.encoding)+'</p><p class="small"><b>Next obligation:</b> '+esc(review.obligation)+'</p>':'')+(review?.scope_pa_replay?'<div class="links">'+file(review.scope_pa_replay.evidence_path,'PA replay evidence')+file(review.scope_pa_replay.evidence_path.replace(/evidence\.json$/,'task.json'),'Pinned task')+file(review.scope_pa_replay.evidence_path.replace(/evidence\.json$/,'Replay.lean'),'Standalone Lean replay')+(review.scope_pa_replay.exact_import?file(review.scope_pa_replay.exact_import.comparison_path,'Exact type proof')+file(review.scope_pa_replay.exact_import.fresh_import_path,'Fresh import check'):'')+'</div>':'')+'</div>'}
     if(state==='verified'){
       html+='<div class="statement">'+esc(target.statement)+'</div><p class="small">PA certificate · standalone Lean proof · exact Mathlib type. This comparison uses the unconditional negative export and has zero axiom dependencies.</p>'+
         buttons(target.id)+'<div class="links">'+link('library.html#'+target.id,'Use '+target.id+' →')+file('sources/comparisons.json','Comparison')+'</div>'
@@ -125,7 +125,7 @@
         link('guide.html#counterparts','Why is the comparison open?')+'</div>'
     }else{
       const explanation={open:'This statement has an arithmetic translation. The translation is a proposed goal. It has no verified port here.',
-        nat:'This is a first-order statement about Nat outside the current arithmetic translation grammar. It is not an accepted PA target yet, but extending the grammar or adding an interpretation could bring it into scope.',
+        nat:'This is a first-order statement about Nat outside the current arithmetic translation grammar. See the research evidence above for independently verified encodings, certificates or exact imports.',
         outside:'This theorem lies outside the first-order Nat fragment: its type involves another data type, a higher-order object, typeclasses or functions.',
         unknown:'The source index contains this name, but the compiled declaration kind was unresolved. It remains in the denominator.',
         definition:'This declaration is available for context. Only theorem slots count toward coverage.'}

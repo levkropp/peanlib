@@ -15,6 +15,8 @@ with gzip.open(out/'slots.ndjson.gz','rt',encoding='utf8') as f:
         t=r.get('manual_review')
         if status=='recognized_target_proof_pending':
             tasks.append((5,r['path'],r['line'],r['name'],'recognized pinned target (hard number theory; long-horizon)',str(r.get('target_ops')),r['target_sha256']))
+        elif status=='scope_exact_pa_port_recorded':
+            tasks.append((8,r['path'],r['line'],r['name'],'Supplementary exact PA port checked; canonical inventory integration separate',t['obligation'],t['scope_pa_replay']['exact_import']['comparison_path']))
         elif status=='nat_bridge_PA_replay_verified_exact_import_pending':
             tasks.append((1,r['path'],r['line'],r['name'],'PA certificate and standalone replay checked; axiom-free exact import pending',t['obligation'],t['scope_pa_replay']['evidence_path']))
         elif status=='nat_bridge_locally_verified_PA_certificate_pending':

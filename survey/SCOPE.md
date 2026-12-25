@@ -73,7 +73,7 @@ acceptance.
 
 `ScopeExamples.lean` independently checks four definitional equivalences for
 `Nat.div2`. Each was accepted in Lean 4.33.1 with zero axiom dependencies; their
-original source names were in the old `nat` bucket. All four arithmetic PA certificates and standalone replays are checked in `survey/scope-proofs/`; the canonical exact import still awaits an axiom-free comparison. A test of the exact source types reported propext, so no exact port credit is claimed. The RH definition in Mathlib is a distinct example: the
+original source names were in the old `nat` bucket. All four arithmetic PA certificates, standalone replays and exact source-type fresh imports are checked with zero axioms in `survey/scope-proofs/`. The earlier propext dependency was eliminated using Peanlib’s recursive division/remainder proof. These are supplementary exact ports (not yet integrated in the canonical grammar/comparison ledger). The RH definition in Mathlib is a distinct example: the
 sibling riemann-peano project has an actual arithmetic equivalence theorem, but
 its analytic bridge uses propext, Classical.choice and Quot.sound, and the
 pinned Mertens goal remains open in PA. See `sources/scope-evidence.json` for
