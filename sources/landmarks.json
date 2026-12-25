@@ -1523,61 +1523,125 @@
       "id": "ConPA",
       "group": "limits",
       "title": "Consistency of Peano arithmetic, Con(PA)",
-      "route": "Foundations / metamathematics",
-      "formulation": "mathematically-expressible",
-      "proof": "not-verified",
+      "route": "Number-coded finite PA derivations / metamathematics",
+      "formulation": "external-formalized",
       "strength": "known-unprovable",
       "names": [],
-      "note": "PA cannot prove its own standard arithmetized consistency statement assuming PA is consistent. This is a metatheoretic limit, not a claim that Con(PA) is unformulable or a formal Peanlib result.",
+      "note": "Peanis proves consistency of its PA calculus externally in Lean (and rejects every certificate for false). Foundation separately formulates the standard first-order consistency sentence and proves its unprovability conditional on consistency. Peanis's self-checker is second-order; a checked Peanis first-order encoding/bridge to Con(PA) is still pending. Neither the external proof nor this statement is a PA derivation.",
       "acl2": false,
       "nqthm": false,
-      "externalLinks": [],
+      "externalLinks": [
+        {
+          "label": "Foundation: consistency in the standard natural-number model",
+          "url": "https://github.com/FormalizedFormalLogic/Foundation/blob/7c74089c2442ee211abfa1e2dd5a75091800f57b/Foundation/FirstOrder/Bootstrapping/Consistency.lean#L70-L73"
+        },
+        {
+          "label": "Foundation: second incompleteness theorem",
+          "url": "https://github.com/FormalizedFormalLogic/Foundation/blob/7c74089c2442ee211abfa1e2dd5a75091800f57b/Foundation/FirstOrder/Incompleteness/Second.lean#L15-L19"
+        }
+      ],
       "evidenceLinks": [
+        {
+          "label": "Peanis: consistent and rejectsFalse (official stock Lean metatheorems)",
+          "url": "https://github.com/levkropp/peanis/blob/eeb77c79c5cb80abfa709301af9cc02f0c346081/Peanis/Correctness.lean#L167-L171"
+        },
+        {
+          "label": "Peanis: self-checker is second-order",
+          "url": "https://github.com/levkropp/peanis/blob/eeb77c79c5cb80abfa709301af9cc02f0c346081/Peanis/Self/Scope.lean#L8-L9"
+        },
         {
           "label": "Gödel incompleteness overview",
           "url": "https://plato.stanford.edu/entries/goedel-incompleteness/"
         }
-      ]
+      ],
+      "formulationLink": {
+        "label": "Foundation: first-order consistency sentence and semantics",
+        "url": "https://github.com/FormalizedFormalLogic/Foundation/blob/7c74089c2442ee211abfa1e2dd5a75091800f57b/Foundation/FirstOrder/Bootstrapping/Consistency.lean#L31-L37"
+      }
     },
     {
       "id": "Goodstein",
       "group": "limits",
       "title": "Goodstein's theorem (standard increasing-base sequences)",
-      "route": "Natural arithmetic",
-      "formulation": "mathematically-expressible",
-      "proof": "not-verified",
+      "route": "Natural arithmetic / coding hereditary-base sequences",
+      "formulation": "external-formalized",
       "strength": "known-unprovable",
       "names": [],
-      "note": "Universal termination of standard Goodstein sequences is true in the standard model, arithmetically expressible and not provable in PA (Kirby–Paris). This is documented external metatheory, not Peanlib proof credit.",
+      "note": "Universal termination of standard Goodstein sequences has a first-order arithmetic encoding and a Lean-checked standard-model faithfulness theorem in the external GoodsteinPA project. Kirby–Paris establishes PA unprovability; external formalization is not a Peanis bridge or a PA proof. The experimental external project reports passing CI; we have not independently replayed it.",
       "acl2": false,
       "nqthm": false,
-      "externalLinks": [],
+      "externalLinks": [
+        {
+          "label": "GoodsteinPA: PA unprovability and independence",
+          "url": "https://github.com/gotrevor/goodstein-independence/blob/8a8d0fa1eaaa1308a1e28700802b799b2bd97e90/GoodsteinPA/Statement.lean#L50-L74"
+        },
+        {
+          "label": "LeanGallery: positive Goodstein termination theorem",
+          "url": "https://github.com/gotrevor/lean-gallery/blob/8748972f22c2de13374144d13e24966ce1b3c8ec/LeanGallery/Logic/Goodstein/Statement.lean#L38-L43"
+        },
+        {
+          "label": "External CI (passing at pinned commit)",
+          "url": "https://github.com/gotrevor/goodstein-independence/actions/runs/47819775480"
+        },
+        {
+          "label": "Pinned Mathlib 1000 registry (names only, no formalization)",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/docs/1000.yaml#L1434-L1438"
+        }
+      ],
       "evidenceLinks": [
         {
           "label": "Kirby–Paris (1982), original paper",
           "url": "https://logic.amu.edu.pl/images/3/3c/Kirbyparis.pdf"
         }
-      ]
+      ],
+      "formulationLink": {
+        "label": "GoodsteinPA: first-order sentence and standard-model faithfulness",
+        "url": "https://github.com/gotrevor/goodstein-independence/blob/8a8d0fa1eaaa1308a1e28700802b799b2bd97e90/GoodsteinPA/Encoding.lean#L86-L94"
+      }
     },
     {
       "id": "ParisHarrington",
       "group": "limits",
       "title": "Paris–Harrington strengthened finite Ramsey theorem",
-      "route": "Finite arithmetic / combinatorics",
-      "formulation": "mathematically-expressible",
-      "proof": "not-verified",
+      "route": "Finite arithmetic / coded colorings and homogeneous sets",
+      "formulation": "external-formalized",
       "strength": "known-unprovable",
       "names": [],
-      "note": "The extra size condition yields a true arithmetic assertion unprovable in PA. Ordinary finite Ramsey is a distinct result. External metatheoretic evidence only.",
+      "note": "A strengthened finite Ramsey theorem with an additional relative-size condition. The external Lean project proves the existence of a Σ₁ arithmetic predicate for the finite-coloring property, pointwise equivalent in Nat, and PA unprovability of its universal-existential closure. Ordinary finite Ramsey is distinct. External CI passed; the experimental project has not been independently replayed or bridged to Peanis here.",
       "acl2": false,
       "nqthm": false,
-      "externalLinks": [],
+      "externalLinks": [
+        {
+          "label": "GoodsteinPA: finite combinatorial property PH",
+          "url": "https://github.com/gotrevor/goodstein-independence/blob/8a8d0fa1eaaa1308a1e28700802b799b2bd97e90/GoodsteinPA/PH/Statement.lean#L31-L47"
+        },
+        {
+          "label": "GoodsteinPA: primitive-recursive coloring encoding and Σ₁ definability",
+          "url": "https://github.com/gotrevor/goodstein-independence/blob/8a8d0fa1eaaa1308a1e28700802b799b2bd97e90/GoodsteinPA/PH/Computable.lean#L502-L545"
+        },
+        {
+          "label": "GoodsteinPA: truth in the standard model",
+          "url": "https://github.com/gotrevor/goodstein-independence/blob/8a8d0fa1eaaa1308a1e28700802b799b2bd97e90/GoodsteinPA/PH/Truth.lean#L28"
+        },
+        {
+          "label": "External CI (passing at pinned commit)",
+          "url": "https://github.com/gotrevor/goodstein-independence/actions/runs/47819775480"
+        },
+        {
+          "label": "Pinned Mathlib 1000 registry (name only, no formalization)",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/docs/1000.yaml#L3617-L3619"
+        }
+      ],
       "evidenceLinks": [
         {
           "label": "Paris–Harrington (1977), original paper",
           "url": "https://www1.karlin.mff.cuni.cz/~krajicek/ph.pdf"
         }
-      ]
+      ],
+      "formulationLink": {
+        "label": "GoodsteinPA: first-order Σ₁ predicate existence and PA unprovability",
+        "url": "https://github.com/gotrevor/goodstein-independence/blob/8a8d0fa1eaaa1308a1e28700802b799b2bd97e90/GoodsteinPA/PH/Main.lean#L26-L37"
+      }
     }
   ]
 }

@@ -3,8 +3,8 @@
 const GROUP={hundred:"100 famous theorems",top500:"Top 500 problems",open:"Selected PA questions",limits:"Limits and foundations"};
 const LABELS={
  group:GROUP,
- formulation:{verified:"Verified formulation",partial:"Partial formulation / bridge",candidate:"Candidate formulation","mathematically-expressible":"Mathematically expressible (not machine-verified)","foundation-schema":"Foundational schema",unreviewed:"Not yet reviewed"},
- proof:{verified:"Verified landmark PA proof",partial:"Partial proof / related evidence","certificate-awaiting-match":"PA certificate awaiting exact match","not-verified":"No verified PA proof","foundation-rule":"Foundation rule","not-applicable":"Not applicable"},
+ formulation:{verified:"Verified formulation","external-formalized":"First-order formulation (external Lean)",partial:"Partial formulation / bridge",candidate:"Candidate formulation","mathematically-expressible":"Mathematically expressible (not machine-verified)","foundation-schema":"Foundational schema",unreviewed:"Not yet reviewed"},
+ proof:{verified:"Verified landmark PA proof",partial:"Partial proof / related evidence","certificate-awaiting-match":"PA certificate awaiting exact match","not-verified":"No verified PA proof",unprovable:"Unprovable in PA","foundation-rule":"Foundation rule","not-applicable":"Not applicable"},
  strength:{"verified-pa":"Verified in PA","not-established":"Not established","known-unprovable":"Known PA unprovability (documented)","not-applicable":"Not applicable"},
  acl2:{"yes":"Listed ACL2 mechanization","no":"Not listed in ACL2"},
  nqthm:{"yes":"Listed NQTHM mechanization","no":"Not listed in NQTHM"},
@@ -15,11 +15,12 @@ const LABELS={
 };
 const axes=["group","formulation","proof","strength","acl2","nqthm","externalStatus"];
 const ids={group:"landmarkGroup",formulation:"landmarkFormulation",proof:"landmarkProof",strength:"landmarkStrength",acl2:"landmarkAcl2",nqthm:"landmarkNqthm",externalStatus:"landmarkExternalStatus"};
-const value=(row,k)=>typeof row[k]==="boolean"?(row[k]?"yes":"no"):(row[k]??(k==="externalStatus"?"not-reported":"unknown"));
+const value=(row,k)=>k==="proof"&&row.strength==="known-unprovable"?"unprovable":typeof row[k]==="boolean"?(row[k]?"yes":"no"):(row[k]??(k==="externalStatus"?"not-reported":"unknown"));
 const textLabel=(k,v)=>LABELS[k]?.[v]??(v==="unknown"?"Not reported":String(v).replace(/[-_]/g," "));
 const category=(k,v)=>{
  if((k==="proof"||k==="formulation")&&v==="verified"||k==="strength"&&v==="verified-pa"||k==="declaration"&&v==="exact")return "verified";
- if(k==="strength"&&v==="known-unprovable")return "limit";
+ if(k==="strength"&&v==="known-unprovable"||k==="proof"&&v==="unprovable")return "limit";
+ if(k==="formulation"&&v==="external-formalized")return "external";
  if(v==="partial"||v==="certificate-awaiting-match"||v==="pa-only")return "partial";
  if(["candidate","mathematically-expressible","not-established","not-verified","grammar-target"].includes(v))return "open";
  return "";
@@ -117,7 +118,10 @@ function card(row){
  article.append(heading);
  const grid=mk("dl","landmark-statusgrid");
  for(const [k,caption] of [["formulation","Formulation"],["proof","PA proof"],["strength","Logical strength"],["acl2","ACL2"],["nqthm","NQTHM"]]){
-  const block=mk("div");const dd=mk("dd");dd.append(pill(k,value(row,k)));block.append(mk("dt",null,caption),dd);grid.append(block);
+  const block=mk("div");const dd=mk("dd");const badge=pill(k,value(row,k));
+  const a=k==="formulation"&&row.formulationLink?link("",row.formulationLink.url):null;
+  if(a){a.setAttribute("aria-label",row.formulationLink.label);a.append(badge);dd.append(a);}else dd.append(badge);
+  block.append(mk("dt",null,caption),dd);grid.append(block);
  }
  article.append(grid);
  if(row.group==="top500"||row.externalStatus){
@@ -152,6 +156,7 @@ function card(row){
   }
   source.append(ul);
  }else source.append(mk("p","empty-note","No pinned Mathlib declaration has been assigned to this landmark in this tracker."));
+ if(row.formulationLink)addLinks(detail,"First-order formulation",[row.formulationLink]);
  addLinks(detail,"PA / formulation evidence",row.evidenceLinks);
  addLinks(detail,"External references",row.externalLinks);
  article.append(detail);return article;

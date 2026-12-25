@@ -18,6 +18,11 @@ assert.equal(live.summary.acl2,44)
 assert.equal(live.summary.nqthm,4)
 assert.equal(live.rows.filter(r=>r.group==='hundred'&&r.strength==='known-unprovable').length,0)
 assert.equal(live.rows.filter(r=>r.strength==='known-unprovable').length,3)
+for(const r of live.rows.filter(r=>r.strength==='known-unprovable')){
+  assert.equal(r.proof,'unprovable');assert.equal(r.formulation,'external-formalized');
+  assert.match(r.formulationLink.url,/^https:\/\/github\.com\//);assert.equal(r.declarations.length,0);
+}
+assert.equal(live.rows.filter(r=>r.proof==='unprovable').length,3)
 const get=(d,id)=>d.rows.find(r=>r.id===id)
 assert.equal(get(live,'RH').formulation,'verified')
 assert.equal(get(live,'RH').proof,'not-verified')
@@ -46,6 +51,11 @@ assert.equal(get(buildLandmarks(base),'60').proof,'verified')
 const bad=json('sources/landmarks.json')
 bad.rows.find(r=>r.id==='1').strength='known-unprovable'
 assert.throws(()=>buildLandmarks(base,bad),/Nonprovability/)
+const conflict=json('sources/landmarks.json')
+conflict.rows.find(r=>r.id==='ConPA').names=['Nat.gcd_eq_gcd_ab']
+assert.throws(()=>buildLandmarks(base,conflict),/Nonprovability/)
+const badLink=json('sources/landmarks.json');delete badLink.rows.find(r=>r.id==='ConPA').formulationLink
+assert.throws(()=>buildLandmarks(base,badLink),/External formulation/)
 assert.ok(read('docs/index.html').includes('landmarks.html'))
 assert.ok(read('docs/scope.html').includes('landmarks.html'))
 console.log('Pinned 100 landmarks, audited live status, automatic transitions, separated PA limits and external ACL2 leads all verified.')

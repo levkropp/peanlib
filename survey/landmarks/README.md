@@ -17,11 +17,12 @@ declarations in our pinned Mathlib source inventory.
 Three independent axes are intentionally maintained:
 
 * Formulation: checked source match/explicit reviewed arithmetic bridge;
+  external first-order Lean formulation (linked, not a Peanis bridge);
   partial; mathematical expressibility not yet machine-checked;
   candidate; unreviewed; or foundational schema.
 * PA proof: an exact all-declaration landmark match; partial exact
-  evidence; PA certificate awaiting original type; not verified; or
-  foundational rule. Definitions are not proof slots.
+  evidence; PA certificate awaiting original type; not verified; documented
+  unprovability in PA; or foundational rule. Definitions are not proof slots.
 * Strength: verified in PA; not established; or a **documented external**
   PA nonprovability result with the relevant assumptions. Independence
   from another theory is not PA nonprovability. No failure to find a
@@ -37,8 +38,13 @@ statements are candidates/unreviewed, not proven inexpressible. The
 Riemann hypothesis has a separate checked arithmetic formulation but an
 open PA proof question. Con(PA), standard Goodstein termination, and the
 strengthened finite Paris–Harrington statement serve as separate
-literature-supported boundary examples. None is an extra source theorem
-slot.
+literature-supported boundary examples. Their first-order Lean formulations
+are linked to pinned external source files. Peanis itself proves consistency
+of its calculus in Lean, but its self-checker formula is second-order, not
+yet a checked first-order bridge to Con(PA). Goodstein and Paris-Harrington
+are formalized externally in the experimental GoodsteinPA project, whose
+pinned CI reports success; we have not independently replayed that external
+project. None is an extra source theorem slot.
 
 tools/landmarks.mjs derives each current source status from the same
 audited inventory passed to tools/progress.mjs, including canonical and

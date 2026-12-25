@@ -5,7 +5,7 @@ import {json} from './environment.mjs'
 import {sourceLink} from '../survey/catalog.mjs'
 
 const firstOrderEvidence=new Set(['exact','defined'])
-const validFormulation=new Set(['verified','partial','candidate','mathematically-expressible','foundation-schema','unreviewed'])
+const validFormulation=new Set(['verified','external-formalized','partial','candidate','mathematically-expressible','foundation-schema','unreviewed'])
 const validStrength=new Set(['verified-pa','not-established','known-unprovable','not-applicable'])
 const validGroups=new Set(['hundred','top500','open','limits'])
 const safeLink=s=>typeof s==='string'&&s.startsWith('https://')
@@ -58,6 +58,8 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
     assert.ok(row.proof===undefined||['foundation-rule','not-verified'].includes(row.proof),'Only audited data can grant proof')
     assert.ok(row.strength===undefined||['not-established','known-unprovable','not-applicable'].includes(row.strength),'Only audited data can grant PA strength')
     const ext=links(row.externalLinks), eLinks=links(row.evidenceLinks)
+    const formulationLink=row.formulationLink?links([row.formulationLink])[0]:undefined
+    if(row.formulation==='external-formalized')assert.ok(formulationLink,'External formulation requires a specific linked source '+id)
     if(group==='hundred')ext.push({label:'Current Lean 100-theorem entry',url:registry.leanStatusUrl+'#'+id})
     const declarations=names.map(name=>{
       const match=indexed.get(name)
@@ -77,7 +79,11 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
     const numDefined=declarations.filter(d=>firstOrderEvidence.has(d.status)).length
     const fullyExact=declarations.length>0&&numExact===declarations.length
     let formulation=row.formulation,proof=row.proof??'not-verified',strength=row.strength??'not-established'
-    if(fullyExact){
+    if(strength==='known-unprovable'){
+      assert.ok(group==='limits'&&eLinks.length&&numExact===0&&numPending===0,
+        'Nonprovability requires a separate explicit metatheoretic reference and no conflicting PA evidence '+id)
+      proof='unprovable'
+    }else if(fullyExact){
       formulation='verified';proof='verified';strength='verified-pa'
     }else if(numExact>0){formulation='partial';proof='partial'}
     else if(numPending>0){formulation='partial';proof='certificate-awaiting-match'}
@@ -85,11 +91,7 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
     // A metadata assertion of a verified formulation needs reviewed ledger evidence.
     if(formulation==='verified')assert.ok(fullyExact||numDefined===declarations.length&&numDefined>0,
       'Missing checked formulation evidence '+id)
-    if(strength==='known-unprovable'){
-      assert.ok(group==='limits'&&eLinks.length&&numExact===0&&numPending===0,
-        'Nonprovability requires a separate explicit metatheoretic reference '+id)
-      assert.ok(formulation!=='verified'||numDefined>0)
-    }
+    if(strength==='known-unprovable')assert.ok(formulation!=='verified'||numDefined>0)
     if(proof==='foundation-rule'){assert.equal(id,'74');strength='not-applicable'}
     assert.ok(validStrength.has(strength))
     let mathlibStatus=mapped.length?(mapped.length===declarations.length?'indexed':'partial-index'):
@@ -97,6 +99,7 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
       row.externalLinks?.length?'external':'not-listed-in-pin'
     const result={id,group,title,route,formulation,proof,strength,note,acl2,nqthm,mathlibStatus,
       declarations,externalLinks:ext,evidenceLinks:eLinks}
+    if(formulationLink)result.formulationLink=formulationLink
     if(group==='top500'){
       Object.assign(result,{rank:row.rank,problemId:row.problemId,subject:row.subject,externalStatus:row.externalStatus,
         externalOutcome:row.externalOutcome,externalVerification:row.externalVerification,reportedAt:row.reportedAt})
