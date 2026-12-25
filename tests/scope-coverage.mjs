@@ -21,7 +21,8 @@ const modeEntry=actualNormalized??{
   fresh_import_path:'Fresh.lean',fresh_import_sha256:sha(normalizedFresh),kernel:true,fresh_import:true,axioms:[],additional_premises:[],
   normalized:true,source_type_axioms:['propext'],normalized_type:'True',fresh_check_kind:'kernel_defeq_typed_let'}}
 }
-auditExactMode(modeEntry,normalizedComparison,normalizedFresh)
+const originalReport=modeEntry.paCertificate.exact_import.fresh_import_report_path?read(modeEntry.paCertificate.exact_import.fresh_import_report_path):undefined
+auditExactMode(modeEntry,normalizedComparison,normalizedFresh,originalReport)
 for(const mutation of [
  t=>delete t.normalized,
  (t,e)=>delete e.normalized,
@@ -43,10 +44,38 @@ for(const mutation of [
  (t,e)=>{delete t.normalized;delete t.mathlibTypeAxioms;delete t.normalizedType;delete e.normalized;delete e.source_type_axioms;delete e.normalized_type;delete e.fresh_check_kind},
 ]){
  const bad=structuredClone(modeEntry);mutation(bad,bad.paCertificate.exact_import)
- assert.throws(()=>auditExactMode(bad,normalizedComparison,normalizedFresh),undefined,'Tampered normalization metadata must reject')
+ assert.throws(()=>auditExactMode(bad,normalizedComparison,normalizedFresh,originalReport),undefined,'Tampered normalization metadata must reject')
 }
-assert.throws(()=>auditExactMode(modeEntry,normalizedComparison+'\n',normalizedFresh),/comparison hash mismatch/)
-assert.throws(()=>auditExactMode(modeEntry,normalizedComparison,normalizedFresh+'\n'),/fresh import hash mismatch/)
+assert.throws(()=>auditExactMode(modeEntry,normalizedComparison+'\n',normalizedFresh,originalReport),/comparison hash mismatch/)
+assert.throws(()=>auditExactMode(modeEntry,normalizedComparison,normalizedFresh+'\n',originalReport),/fresh import hash mismatch/)
+// Fresh exact audit output is optional for old normalized receipts but when
+// supplied it must be complete and agree with the normalized proof metadata.
+const reported=structuredClone(modeEntry),reportExact=reported.paCertificate.exact_import
+const validReport=JSON.stringify(reportExact.source_type_axioms)+'\n'+"'"+reportExact.theorem+"' does not depend on any axioms\n"
+reportExact.fresh_import_report_path='ExactImport.log'
+reportExact.fresh_import_report_sha256=sha(validReport)
+auditExactMode(reported,normalizedComparison,normalizedFresh,validReport)
+for(const field of ['fresh_import_report_path','fresh_import_report_sha256']){
+ const half=structuredClone(reported);delete half.paCertificate.exact_import[field]
+ assert.throws(()=>auditExactMode(half,normalizedComparison,normalizedFresh,validReport),/requires both path and hash/)
+}
+assert.throws(()=>auditExactMode(reported,normalizedComparison,normalizedFresh),/missing fresh import report/)
+assert.throws(()=>auditExactMode(reported,normalizedComparison,normalizedFresh,validReport+'\n'),/fresh import report hash mismatch/)
+for(const badReport of [
+ validReport+'extra output\n',
+ validReport.replace(JSON.stringify(reportExact.source_type_axioms),'[]'),
+ validReport.replace(reportExact.theorem,'Different.theorem'),
+ validReport.replace('does not depend on any axioms','depends on axioms: [propext]'),
+ validReport.trimEnd()
+]){
+ const bad=structuredClone(reported);bad.paCertificate.exact_import.fresh_import_report_sha256=sha(badReport)
+ assert.throws(()=>auditExactMode(bad,normalizedComparison,normalizedFresh,badReport),/does not match source dependencies and saved theorem/)
+}
+const reportRows=ledger.entries.filter(r=>r.paCertificate?.exact_import?.fresh_import_report_path)
+for(const r of reportRows){
+ const e=r.paCertificate.exact_import
+ auditExactMode(r,read(e.comparison_path),read(e.fresh_import_path),read(e.fresh_import_report_path))
+}
 const legacy=ledger.entries.find(r=>r.paCertificate?.exact_import&&!r.normalized)
 auditExactMode(legacy,read(legacy.paCertificate.exact_import.comparison_path),read(legacy.paCertificate.exact_import.fresh_import_path))
 // Promoting a source name into the canonical ledger grows the grammar count,
@@ -87,4 +116,4 @@ assert.equal(summary.globalFloorPercent,floorPercent(summary.totalVerified,summa
 assert.equal(summary.recognizedPercent,floorPercent(summary.verified,summary.recognized))
 assert.equal(summary.totalAwaitingMatch,summary.paOnly+summary.supplementalAwaitingMatch-data.supplemental.exact.filter(r=>data.translated.has(r.name)).length)
 assert.deepEqual(combinedCoverage(data.all,data.compared,data.translated,data.supplemental),{totalVerified:summary.totalVerified,totalAwaitingMatch:summary.totalAwaitingMatch,totalDirectAwaitingProof:summary.totalDirectAwaitingProof})
-console.log('Supplementary promotion deduplicates; unported PA proof earns no exact-match credit; normalized exact metadata and artifact hashes reject tampering; legacy exact records remain valid.')
+console.log('Supplementary promotion deduplicates; unported PA proof earns no exact-match credit; normalized exact metadata, artifact hashes, and fresh report contents reject tampering; legacy exact records remain valid.')

@@ -1,0 +1,53 @@
+{
+  "source": "List.sum_nat_mod",
+  "sourceKind": "theorem",
+  "encodingRoute": "finite-data-beta-fold-trace",
+  "arithmeticStatement": "Two finite arithmetic accumulator β traces beginning at the same identity element and advancing by congruent input pairs have equal remainders at each final state; bundled PA beta_append totality.",
+  "bridge": "Peanlib.ScopeListSum.exact_sum_mod",
+  "bridgeFile": "survey/finite-data/list-fold-more/scope_list_sum_mod/FiniteExact.lean",
+  "bridgeSHA256": "8611504f073a004d16e4376eec2608a2c59ba5234c7a68a87ea5877a66fcc67d",
+  "bridgeKernelChecked": true,
+  "bridgeAxioms": [],
+  "paCertificate": {
+    "evidence_path": "survey/finite-data/list-fold-more/scope_list_sum_mod/evidence.json",
+    "task_sha256": "958f6463ad827c1df6ea56dc1ea5d6cda5e3f331e1d5db4f7a397cf8f9fb847f",
+    "proof_sha256": "61203e845d45080c27622403b2531989d03cbe1c418f5b99ac429d1f439b56a4",
+    "replay_sha256": "4dd6b42733c419376384c8c25f3902a03c1a74d075dfce43b57338679af1d4a7",
+    "zero_axiom_declarations": [
+      "Replay.exportedNegative",
+      "Replay.exported",
+      "Replay.verified",
+      "Replay.paProof",
+      "Replay.paSound",
+      "Replay.paConsistent"
+    ],
+    "kernel": true,
+    "standalone": true,
+    "exact_comparison_status": "scope_exact_import_verified",
+    "exact_comparison_test_axioms": [],
+    "exact_import": {
+      "theorem": "Peanlib.ScopeListSum.exact_sum_mod",
+      "comparison_path": "survey/finite-data/list-fold-more/scope_list_sum_mod/FiniteExact.lean",
+      "comparison_sha256": "8611504f073a004d16e4376eec2608a2c59ba5234c7a68a87ea5877a66fcc67d",
+      "fresh_import_path": "survey/finite-data/list-fold-more/scope_list_sum_mod/CheckFiniteExact.lean",
+      "fresh_import_sha256": "6bf9807f59405e8199018b0ca6623f0ceb2bc7c42448f876126da4bcb3a6d46a",
+      "kernel": true,
+      "fresh_import": true,
+      "axioms": [],
+      "additional_premises": [],
+      "normalized": true,
+      "source_type_axioms": [
+        "propext"
+      ],
+      "normalized_type": "∀ (l : List Nat) (m : Nat), Peanlib.ScopeListSum.sumNat l % m = Peanlib.ScopeListSum.sumNat (l.map (· % m)) % m",
+      "fresh_check_kind": "kernel_defeq_typed_let",
+      "fresh_import_report_path": "survey/finite-data/list-fold-more/scope_list_sum_mod/ExactImport.log",
+      "fresh_import_report_sha256": "b5f68086216a021aa5059c99022b7bf32dfdf84ae49932d2e899316a52f4a90a"
+    }
+  },
+  "normalized": true,
+  "mathlibTypeAxioms": [
+    "propext"
+  ],
+  "normalizedType": "∀ (l : List Nat) (m : Nat), Peanlib.ScopeListSum.sumNat l % m = Peanlib.ScopeListSum.sumNat (l.map (· % m)) % m"
+}

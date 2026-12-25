@@ -111,3 +111,16 @@ only once. The updated private, optional replay artifact handoff preserves
 the checker and independent replay audit and avoids duplicate compilation
 before the exact host check. Audit and timing details appear in each cohort
 README and in AGENTS.md.
+The fourth parallel release adds 107 exact source types: 54 from the
+arithmetic Nat/Fin graph scanner (seven direct, 47 normalized), 32 ZMod
+full-domain residue/operation theorems (normalized), 14 signed-binary
+theorems and seven finite natural-list fold proofs (six normalized). This
+push crosses 1,000 exact source ports. A source-type dependency sweep also
+identified earlier normalized proofs whose original type-spelling axiom
+dependencies need separate display metadata; these saved proofs remain
+axiom-free and are undergoing additional typed-let and raw-dependency
+report audits, without changing the source count. The signed-binary
+receipt premise field is extracted from actual standalone source rather
+than guessed; the affected certificate and all exact/fresh imports were
+rerun on pinned local Lean. No conditional ordinary theorem is treated as
+unconditional.

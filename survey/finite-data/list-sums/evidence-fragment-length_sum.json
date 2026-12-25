@@ -1,0 +1,53 @@
+{
+  "source": "List.length_le_sum_of_one_le",
+  "sourceKind": "theorem",
+  "encodingRoute": "finite-data-beta-sum-trace",
+  "arithmeticStatement": "For arbitrary input and accumulator β tables, if the accumulator starts at 0, advances by each corresponding input, and all live inputs are at least 1, the final sum is at least the length; bundled PA beta_append totality.",
+  "bridge": "Peanlib.ScopeListSum.exact_length_sum",
+  "bridgeFile": "survey/finite-data/list-sums/scope_list_length_sum/FiniteExact.lean",
+  "bridgeSHA256": "166cbd78ec26e45fa5fcfa740d55796771a2af1f536c0c10677556f808fff7e0",
+  "bridgeKernelChecked": true,
+  "bridgeAxioms": [],
+  "paCertificate": {
+    "evidence_path": "survey/finite-data/list-sums/scope_list_length_sum/evidence.json",
+    "task_sha256": "3b27e73ebf6e325d3b0e2f1300fd89d4b36ceed24a2a4f278253e00c19c66f49",
+    "proof_sha256": "86ab10cc2647019367908055491deefd6313f512f4c7f95de37fec8bfb76de77",
+    "replay_sha256": "ebf00f2b5a3b382385f4560f1b2b24b369b168071e6b47c65e6a0ff68e133d74",
+    "zero_axiom_declarations": [
+      "Replay.exportedNegative",
+      "Replay.exported",
+      "Replay.verified",
+      "Replay.paProof",
+      "Replay.paSound",
+      "Replay.paConsistent"
+    ],
+    "kernel": true,
+    "standalone": true,
+    "exact_comparison_status": "scope_exact_import_verified",
+    "exact_comparison_test_axioms": [],
+    "exact_import": {
+      "theorem": "Peanlib.ScopeListSum.exact_length_sum",
+      "comparison_path": "survey/finite-data/list-sums/scope_list_length_sum/FiniteExact.lean",
+      "comparison_sha256": "166cbd78ec26e45fa5fcfa740d55796771a2af1f536c0c10677556f808fff7e0",
+      "fresh_import_path": "survey/finite-data/list-sums/scope_list_length_sum/CheckFiniteExact.lean",
+      "fresh_import_sha256": "a1937de47dfa1525302776ae4391c3d066139fc1a8f7453217dd9cc0d7806346",
+      "kernel": true,
+      "fresh_import": true,
+      "axioms": [],
+      "additional_premises": [],
+      "normalized": true,
+      "source_type_axioms": [
+        "propext"
+      ],
+      "normalized_type": "∀ (l : List Nat), (∀ i ∈ l, 1 ≤ i) → l.length ≤ Peanlib.ScopeListSum.sumNat l",
+      "fresh_check_kind": "kernel_defeq_typed_let",
+      "fresh_import_report_path": "survey/finite-data/list-sums/scope_list_length_sum/ExactImport.log",
+      "fresh_import_report_sha256": "a85d5970493c4e5f76944088df1895334556d067b3347f4ad1da87251d2ee95e"
+    }
+  },
+  "normalized": true,
+  "mathlibTypeAxioms": [
+    "propext"
+  ],
+  "normalizedType": "∀ (l : List Nat), (∀ i ∈ l, 1 ≤ i) → l.length ≤ Peanlib.ScopeListSum.sumNat l"
+}

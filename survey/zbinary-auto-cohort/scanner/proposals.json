@@ -1,0 +1,597 @@
+[
+  {
+    "source": "Num.zneg_toZNum",
+    "id": "zbinary_auto_316f0fb2ad6c77e6",
+    "alias": "zbinary_auto_num_zneg_toznum",
+    "theorem": "theorem zbinary_auto_num_zneg_toznum (x0:Num) : ((-(Num.toZNum x0)) = (Num.toZNumNeg x0)) := by\n  exact (zEq (-(Num.toZNum x0)) (Num.toZNumNeg x0) (rawNeg (natCode (nVal x0))) (rawNeg (natCode (nVal x0))) (zNegVal (Num.toZNum x0) (natCode (nVal x0)) (toZVal' x0 rfl)) (toZNVal' x0 rfl)).mp (Replay_zbinary_auto_316f0fb2ad6c77e6.exportedNegative (nVal x0))",
+    "ast": [
+      "type",
+      [
+        "Num"
+      ],
+      [
+        "eq",
+        "ZNum",
+        [
+          "op",
+          "ZNum",
+          "neg",
+          [
+            "op",
+            "ZNum",
+            "toZNum",
+            [
+              "var",
+              "Num",
+              0
+            ]
+          ]
+        ],
+        [
+          "op",
+          "ZNum",
+          "toZNumNeg",
+          [
+            "var",
+            "Num",
+            0
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "source": "Num.zneg_toZNumNeg",
+    "id": "zbinary_auto_0f8b5870a2722bbd",
+    "alias": "zbinary_auto_num_zneg_toznumneg",
+    "theorem": "theorem zbinary_auto_num_zneg_toznumneg (x0:Num) : ((-(Num.toZNumNeg x0)) = (Num.toZNum x0)) := by\n  exact (zEq (-(Num.toZNumNeg x0)) (Num.toZNum x0) (rawNeg (rawNeg (natCode (nVal x0)))) (natCode (nVal x0)) (zNegVal (Num.toZNumNeg x0) (rawNeg (natCode (nVal x0))) (toZNVal' x0 rfl)) (toZVal' x0 rfl)).mp (Replay_zbinary_auto_0f8b5870a2722bbd.exportedNegative (nVal x0))",
+    "ast": [
+      "type",
+      [
+        "Num"
+      ],
+      [
+        "eq",
+        "ZNum",
+        [
+          "op",
+          "ZNum",
+          "neg",
+          [
+            "op",
+            "ZNum",
+            "toZNumNeg",
+            [
+              "var",
+              "Num",
+              0
+            ]
+          ]
+        ],
+        [
+          "op",
+          "ZNum",
+          "toZNum",
+          [
+            "var",
+            "Num",
+            0
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "source": "Num.toZNum_inj",
+    "id": "zbinary_auto_8cc055f820315be7",
+    "alias": "zbinary_auto_num_toznum_inj",
+    "theorem": "theorem zbinary_auto_num_toznum_inj (x0:Num) (x1:Num) : (((Num.toZNum x0) = (Num.toZNum x1)) \u2194 (x0 = x1)) := by\n  exact (iffBridge (zEq (Num.toZNum x0) (Num.toZNum x1) (natCode (nVal x0)) (natCode (nVal x1)) (toZVal' x0 rfl) (toZVal' x1 rfl)) (eqN x0 x1 rfl rfl)).mp (Replay_zbinary_auto_8cc055f820315be7.exportedNegative (nVal x0) (nVal x1))",
+    "ast": [
+      "type",
+      [
+        "Num",
+        "Num"
+      ],
+      [
+        "iff",
+        [
+          "eq",
+          "ZNum",
+          [
+            "op",
+            "ZNum",
+            "toZNum",
+            [
+              "var",
+              "Num",
+              1
+            ]
+          ],
+          [
+            "op",
+            "ZNum",
+            "toZNum",
+            [
+              "var",
+              "Num",
+              0
+            ]
+          ]
+        ],
+        [
+          "eq",
+          "Num",
+          [
+            "var",
+            "Num",
+            1
+          ],
+          [
+            "var",
+            "Num",
+            0
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "source": "ZNum.neg_zero",
+    "id": "zbinary_auto_d57e018bdf190541",
+    "alias": "zbinary_auto_znum_neg_zero",
+    "theorem": "theorem zbinary_auto_znum_neg_zero  : ((-ZNum.zero) = ZNum.zero) := by\n  exact (zEq (-ZNum.zero) ZNum.zero (rawNeg (natCode 0)) (natCode 0) (zNegVal ZNum.zero (natCode 0) zeroZVal) zeroZVal).mp (Replay_zbinary_auto_d57e018bdf190541.exportedNegative )",
+    "ast": [
+      "type",
+      [],
+      [
+        "eq",
+        "ZNum",
+        [
+          "op",
+          "ZNum",
+          "neg",
+          [
+            "const",
+            "ZNum",
+            0
+          ]
+        ],
+        [
+          "const",
+          "ZNum",
+          0
+        ]
+      ]
+    ]
+  },
+  {
+    "source": "ZNum.zneg_pos",
+    "id": "zbinary_auto_316f0fb2ad6c77e6",
+    "alias": "zbinary_auto_znum_zneg_pos",
+    "theorem": "theorem zbinary_auto_znum_zneg_pos (x0:PosNum) : ((-(ZNum.pos x0)) = (ZNum.neg x0)) := by\n  exact (zEq (-(ZNum.pos x0)) (ZNum.neg x0) (rawNeg (natCode (pVal x0))) (rawNeg (natCode (pVal x0))) (zNegVal (ZNum.pos x0) (natCode (pVal x0)) (zpVal x0 rfl)) (znVal x0 rfl)).mp (Replay_zbinary_auto_316f0fb2ad6c77e6.exportedNegative (pVal x0))",
+    "ast": [
+      "type",
+      [
+        "PosNum"
+      ],
+      [
+        "eq",
+        "ZNum",
+        [
+          "op",
+          "ZNum",
+          "neg",
+          [
+            "op",
+            "ZNum",
+            "zpos",
+            [
+              "var",
+              "PosNum",
+              0
+            ]
+          ]
+        ],
+        [
+          "op",
+          "ZNum",
+          "zneg",
+          [
+            "var",
+            "PosNum",
+            0
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "source": "ZNum.zneg_neg",
+    "id": "zbinary_auto_0f8b5870a2722bbd",
+    "alias": "zbinary_auto_znum_zneg_neg",
+    "theorem": "theorem zbinary_auto_znum_zneg_neg (x0:PosNum) : ((-(ZNum.neg x0)) = (ZNum.pos x0)) := by\n  exact (zEq (-(ZNum.neg x0)) (ZNum.pos x0) (rawNeg (rawNeg (natCode (pVal x0)))) (natCode (pVal x0)) (zNegVal (ZNum.neg x0) (rawNeg (natCode (pVal x0))) (znVal x0 rfl)) (zpVal x0 rfl)).mp (Replay_zbinary_auto_0f8b5870a2722bbd.exportedNegative (pVal x0))",
+    "ast": [
+      "type",
+      [
+        "PosNum"
+      ],
+      [
+        "eq",
+        "ZNum",
+        [
+          "op",
+          "ZNum",
+          "neg",
+          [
+            "op",
+            "ZNum",
+            "zneg",
+            [
+              "var",
+              "PosNum",
+              0
+            ]
+          ]
+        ],
+        [
+          "op",
+          "ZNum",
+          "zpos",
+          [
+            "var",
+            "PosNum",
+            0
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "source": "ZNum.zneg_zneg",
+    "id": "zbinary_auto_8268a28458e7f532",
+    "alias": "zbinary_auto_znum_zneg_zneg",
+    "theorem": "theorem zbinary_auto_znum_zneg_zneg (x0:ZNum) : ((-(-x0)) = x0) := by\n  exact (zEq (-(-x0)) x0 (rawNeg (rawNeg (zCode x0))) (zCode x0) (zNegVal (-x0) (rawNeg (zCode x0)) (zNegVal x0 (zCode x0) rfl)) rfl).mp (Replay_zbinary_auto_8268a28458e7f532.exportedNegative (zCode x0).pos (zCode x0).neg)",
+    "ast": [
+      "type",
+      [
+        "ZNum"
+      ],
+      [
+        "eq",
+        "ZNum",
+        [
+          "op",
+          "ZNum",
+          "neg",
+          [
+            "op",
+            "ZNum",
+            "neg",
+            [
+              "var",
+              "ZNum",
+              0
+            ]
+          ]
+        ],
+        [
+          "var",
+          "ZNum",
+          0
+        ]
+      ]
+    ]
+  },
+  {
+    "source": "ZNum.zneg_bit1",
+    "id": "zbinary_auto_ca3139fbcf285318",
+    "alias": "zbinary_auto_znum_zneg_bit1",
+    "theorem": "theorem zbinary_auto_znum_zneg_bit1 (x0:ZNum) : ((-(ZNum.bit1 x0)) = (ZNum.bitm1 (-x0))) := by\n  exact (zEq (-(ZNum.bit1 x0)) (ZNum.bitm1 (-x0)) (rawNeg (rawAdd (rawAdd (zCode x0) (zCode x0)) (natCode 1))) (rawAdd (rawAdd (rawNeg (zCode x0)) (rawNeg (zCode x0))) (rawNeg (natCode 1))) (zNegVal (ZNum.bit1 x0) (rawAdd (rawAdd (zCode x0) (zCode x0)) (natCode 1)) (zBit1Val x0 (zCode x0) rfl)) (zBitm1Val (-x0) (rawNeg (zCode x0)) (zNegVal x0 (zCode x0) rfl))).mp (Replay_zbinary_auto_ca3139fbcf285318.exportedNegative (zCode x0).pos (zCode x0).neg)",
+    "ast": [
+      "type",
+      [
+        "ZNum"
+      ],
+      [
+        "eq",
+        "ZNum",
+        [
+          "op",
+          "ZNum",
+          "neg",
+          [
+            "op",
+            "ZNum",
+            "bit1",
+            [
+              "var",
+              "ZNum",
+              0
+            ]
+          ]
+        ],
+        [
+          "op",
+          "ZNum",
+          "bitm1",
+          [
+            "op",
+            "ZNum",
+            "neg",
+            [
+              "var",
+              "ZNum",
+              0
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "source": "ZNum.zneg_bitm1",
+    "id": "zbinary_auto_036744bf6374d9d7",
+    "alias": "zbinary_auto_znum_zneg_bitm1",
+    "theorem": "theorem zbinary_auto_znum_zneg_bitm1 (x0:ZNum) : ((-(ZNum.bitm1 x0)) = (ZNum.bit1 (-x0))) := by\n  exact (zEq (-(ZNum.bitm1 x0)) (ZNum.bit1 (-x0)) (rawNeg (rawAdd (rawAdd (zCode x0) (zCode x0)) (rawNeg (natCode 1)))) (rawAdd (rawAdd (rawNeg (zCode x0)) (rawNeg (zCode x0))) (natCode 1)) (zNegVal (ZNum.bitm1 x0) (rawAdd (rawAdd (zCode x0) (zCode x0)) (rawNeg (natCode 1))) (zBitm1Val x0 (zCode x0) rfl)) (zBit1Val (-x0) (rawNeg (zCode x0)) (zNegVal x0 (zCode x0) rfl))).mp (Replay_zbinary_auto_036744bf6374d9d7.exportedNegative (zCode x0).pos (zCode x0).neg)",
+    "ast": [
+      "type",
+      [
+        "ZNum"
+      ],
+      [
+        "eq",
+        "ZNum",
+        [
+          "op",
+          "ZNum",
+          "neg",
+          [
+            "op",
+            "ZNum",
+            "bitm1",
+            [
+              "var",
+              "ZNum",
+              0
+            ]
+          ]
+        ],
+        [
+          "op",
+          "ZNum",
+          "bit1",
+          [
+            "op",
+            "ZNum",
+            "neg",
+            [
+              "var",
+              "ZNum",
+              0
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "source": "ZNum.zneg_succ",
+    "id": "zbinary_auto_fcdc6df0b39efee1",
+    "alias": "zbinary_auto_znum_zneg_succ",
+    "theorem": "theorem zbinary_auto_znum_zneg_succ (x0:ZNum) : ((-(ZNum.succ x0)) = (ZNum.pred (-x0))) := by\n  exact (zEq (-(ZNum.succ x0)) (ZNum.pred (-x0)) (rawNeg (rawAdd (zCode x0) (natCode 1))) (rawAdd (rawNeg (zCode x0)) (rawNeg (natCode 1))) (zNegVal (ZNum.succ x0) (rawAdd (zCode x0) (natCode 1)) (zSuccVal x0 (zCode x0) rfl)) (zPredVal (-x0) (rawNeg (zCode x0)) (zNegVal x0 (zCode x0) rfl))).mp (Replay_zbinary_auto_fcdc6df0b39efee1.exportedNegative (zCode x0).pos (zCode x0).neg)",
+    "ast": [
+      "type",
+      [
+        "ZNum"
+      ],
+      [
+        "eq",
+        "ZNum",
+        [
+          "op",
+          "ZNum",
+          "neg",
+          [
+            "op",
+            "ZNum",
+            "succ",
+            [
+              "var",
+              "ZNum",
+              0
+            ]
+          ]
+        ],
+        [
+          "op",
+          "ZNum",
+          "pred",
+          [
+            "op",
+            "ZNum",
+            "neg",
+            [
+              "var",
+              "ZNum",
+              0
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "source": "ZNum.zneg_pred",
+    "id": "zbinary_auto_cea571b23599912b",
+    "alias": "zbinary_auto_znum_zneg_pred",
+    "theorem": "theorem zbinary_auto_znum_zneg_pred (x0:ZNum) : ((-(ZNum.pred x0)) = (ZNum.succ (-x0))) := by\n  exact (zEq (-(ZNum.pred x0)) (ZNum.succ (-x0)) (rawNeg (rawAdd (zCode x0) (rawNeg (natCode 1)))) (rawAdd (rawNeg (zCode x0)) (natCode 1)) (zNegVal (ZNum.pred x0) (rawAdd (zCode x0) (rawNeg (natCode 1))) (zPredVal x0 (zCode x0) rfl)) (zSuccVal (-x0) (rawNeg (zCode x0)) (zNegVal x0 (zCode x0) rfl))).mp (Replay_zbinary_auto_cea571b23599912b.exportedNegative (zCode x0).pos (zCode x0).neg)",
+    "ast": [
+      "type",
+      [
+        "ZNum"
+      ],
+      [
+        "eq",
+        "ZNum",
+        [
+          "op",
+          "ZNum",
+          "neg",
+          [
+            "op",
+            "ZNum",
+            "pred",
+            [
+              "var",
+              "ZNum",
+              0
+            ]
+          ]
+        ],
+        [
+          "op",
+          "ZNum",
+          "succ",
+          [
+            "op",
+            "ZNum",
+            "neg",
+            [
+              "var",
+              "ZNum",
+              0
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "source": "Num.toZNum_succ",
+    "id": "zbinary_auto_421faf6b15994a3e",
+    "alias": "zbinary_auto_num_toznum_succ",
+    "theorem": "theorem zbinary_auto_num_toznum_succ (x0:Num) : ((Num.toZNum (Num.succ x0)) = (ZNum.succ (Num.toZNum x0))) := by\n  exact (zEq (Num.toZNum (Num.succ x0)) (ZNum.succ (Num.toZNum x0)) (natCode ((nVal x0)+1)) (rawAdd (natCode (nVal x0)) (natCode 1)) (toZVal' (Num.succ x0) (nSuccVal x0 rfl)) (zSuccVal (Num.toZNum x0) (natCode (nVal x0)) (toZVal' x0 rfl))).mp (Replay_zbinary_auto_421faf6b15994a3e.exportedNegative (nVal x0))",
+    "ast": [
+      "type",
+      [
+        "Num"
+      ],
+      [
+        "eq",
+        "ZNum",
+        [
+          "op",
+          "ZNum",
+          "toZNum",
+          [
+            "op",
+            "Num",
+            "succ",
+            [
+              "var",
+              "Num",
+              0
+            ]
+          ]
+        ],
+        [
+          "op",
+          "ZNum",
+          "succ",
+          [
+            "op",
+            "ZNum",
+            "toZNum",
+            [
+              "var",
+              "Num",
+              0
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "source": "Num.toZNumNeg_succ",
+    "id": "zbinary_auto_abbe32ecd8c5808f",
+    "alias": "zbinary_auto_num_toznumneg_succ",
+    "theorem": "theorem zbinary_auto_num_toznumneg_succ (x0:Num) : ((Num.toZNumNeg (Num.succ x0)) = (ZNum.pred (Num.toZNumNeg x0))) := by\n  exact (zEq (Num.toZNumNeg (Num.succ x0)) (ZNum.pred (Num.toZNumNeg x0)) (rawNeg (natCode ((nVal x0)+1))) (rawAdd (rawNeg (natCode (nVal x0))) (rawNeg (natCode 1))) (toZNVal' (Num.succ x0) (nSuccVal x0 rfl)) (zPredVal (Num.toZNumNeg x0) (rawNeg (natCode (nVal x0))) (toZNVal' x0 rfl))).mp (Replay_zbinary_auto_abbe32ecd8c5808f.exportedNegative (nVal x0))",
+    "ast": [
+      "type",
+      [
+        "Num"
+      ],
+      [
+        "eq",
+        "ZNum",
+        [
+          "op",
+          "ZNum",
+          "toZNumNeg",
+          [
+            "op",
+            "Num",
+            "succ",
+            [
+              "var",
+              "Num",
+              0
+            ]
+          ]
+        ],
+        [
+          "op",
+          "ZNum",
+          "pred",
+          [
+            "op",
+            "ZNum",
+            "toZNumNeg",
+            [
+              "var",
+              "Num",
+              0
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "source": "Num.pred_succ",
+    "id": "zbinary_auto_955b4a25eb072634",
+    "alias": "zbinary_auto_num_pred_succ",
+    "theorem": "theorem zbinary_auto_num_pred_succ (x0:ZNum) : ((ZNum.succ (ZNum.pred x0)) = x0) := by\n  exact (zEq (ZNum.succ (ZNum.pred x0)) x0 (rawAdd (rawAdd (zCode x0) (rawNeg (natCode 1))) (natCode 1)) (zCode x0) (zSuccVal (ZNum.pred x0) (rawAdd (zCode x0) (rawNeg (natCode 1))) (zPredVal x0 (zCode x0) rfl)) rfl).mp (Replay_zbinary_auto_955b4a25eb072634.exportedNegative (zCode x0).pos (zCode x0).neg)",
+    "ast": [
+      "type",
+      [
+        "ZNum"
+      ],
+      [
+        "eq",
+        "ZNum",
+        [
+          "op",
+          "ZNum",
+          "succ",
+          [
+            "op",
+            "ZNum",
+            "pred",
+            [
+              "var",
+              "ZNum",
+              0
+            ]
+          ]
+        ],
+        [
+          "var",
+          "ZNum",
+          0
+        ]
+      ]
+    ]
+  }
+]

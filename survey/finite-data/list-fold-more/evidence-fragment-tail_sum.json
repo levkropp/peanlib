@@ -1,0 +1,53 @@
+{
+  "source": "List.tail_sum",
+  "sourceKind": "theorem",
+  "encodingRoute": "finite-data-beta-fold-trace",
+  "arithmeticStatement": "For two finite sum accumulator β traces starting at h and 0 and advancing by the same entries, the final states satisfy the encoded head/tail offset law; bundled PA beta_append totality.",
+  "bridge": "Peanlib.ScopeListSum.exact_tail_sum",
+  "bridgeFile": "survey/finite-data/list-fold-more/scope_list_tail_sum/FiniteExact.lean",
+  "bridgeSHA256": "8f420369895ea481de3332b5bdeff5189568deb9d1a56b07d64ddb82f67118dd",
+  "bridgeKernelChecked": true,
+  "bridgeAxioms": [],
+  "paCertificate": {
+    "evidence_path": "survey/finite-data/list-fold-more/scope_list_tail_sum/evidence.json",
+    "task_sha256": "954ca330d34bf2a3c49974790509b3c90bf423080e70eccedb0c79e06688f2ac",
+    "proof_sha256": "e0b93cf528158e208420d9717e6a071e9dc6cbb25410fcd43a916678af40c91f",
+    "replay_sha256": "c5dcd1f3ef145055d0ef50c339a44a658308d5efcfb17c052a74d8546ed80268",
+    "zero_axiom_declarations": [
+      "Replay.exportedNegative",
+      "Replay.exported",
+      "Replay.verified",
+      "Replay.paProof",
+      "Replay.paSound",
+      "Replay.paConsistent"
+    ],
+    "kernel": true,
+    "standalone": true,
+    "exact_comparison_status": "scope_exact_import_verified",
+    "exact_comparison_test_axioms": [],
+    "exact_import": {
+      "theorem": "Peanlib.ScopeListSum.exact_tail_sum",
+      "comparison_path": "survey/finite-data/list-fold-more/scope_list_tail_sum/FiniteExact.lean",
+      "comparison_sha256": "8f420369895ea481de3332b5bdeff5189568deb9d1a56b07d64ddb82f67118dd",
+      "fresh_import_path": "survey/finite-data/list-fold-more/scope_list_tail_sum/CheckFiniteExact.lean",
+      "fresh_import_sha256": "b9319b4d98be5c5e97dac315782a5bf6ac43ad1e822478acaaa5d0b89ae2f15f",
+      "kernel": true,
+      "fresh_import": true,
+      "axioms": [],
+      "additional_premises": [],
+      "normalized": true,
+      "source_type_axioms": [
+        "propext"
+      ],
+      "normalized_type": "∀ (l : List Nat), Peanlib.ScopeListSum.sumNat l.tail = Peanlib.ScopeListSum.sumNat l - Peanlib.ScopeListSum.headNat l",
+      "fresh_check_kind": "kernel_defeq_typed_let",
+      "fresh_import_report_path": "survey/finite-data/list-fold-more/scope_list_tail_sum/ExactImport.log",
+      "fresh_import_report_sha256": "dfc57f81dc6ca60120bf630dfc8b881f54d14a746f180179bb416fd6f16c31cf"
+    }
+  },
+  "normalized": true,
+  "mathlibTypeAxioms": [
+    "propext"
+  ],
+  "normalizedType": "∀ (l : List Nat), Peanlib.ScopeListSum.sumNat l.tail = Peanlib.ScopeListSum.sumNat l - Peanlib.ScopeListSum.headNat l"
+}

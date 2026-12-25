@@ -3,15 +3,23 @@
 import assert from 'node:assert/strict'
 import {dirname} from 'node:path'
 import {json,read,sha,pin} from './environment.mjs'
-import {reportReplay} from './records.mjs'
+import {reportReplay,expectedLog} from './records.mjs'
 const normalized=p=>p.replaceAll('\\','/')
 // Direct exact imports save a theorem at the original axiom-free type.
 // A normalized exact import saves an axiom-free definitionally equal theorem,
 // then freshly checks a typed assignment at the original type. Its original
 // type's axiom-bearing spelling must never be reported as dependency-free.
 const namesIn=xs=>Array.isArray(xs)&&xs.every(x=>typeof x==='string'&&x.trim()===x&&x.length>0)&&new Set(xs).size===xs.length
-export function auditExactMode(entry,comparison,fresh){
- const c=entry.paCertificate,e=c.exact_import,n=entry.source
+function freshReportPath(e,n){
+ const path=Object.hasOwn(e,'fresh_import_report_path'),hash=Object.hasOwn(e,'fresh_import_report_sha256')
+ assert.equal(path,hash,n+' fresh import report requires both path and hash')
+ if(!path)return null
+ assert.ok(typeof e.fresh_import_report_path==='string'&&e.fresh_import_report_path.trim()===e.fresh_import_report_path&&e.fresh_import_report_path.length>0,n+' invalid fresh import report path')
+ assert.match(e.fresh_import_report_sha256,/^[a-f0-9]{64}$/,n+' invalid fresh import report hash')
+ return e.fresh_import_report_path
+}
+export function auditExactMode(entry,comparison,fresh,freshReport){
+ const c=entry.paCertificate,e=c.exact_import,n=entry.source,reportPath=freshReportPath(e,n)
  assert.equal(e.kernel,true,n+' missing exact kernel audit')
  assert.equal(e.fresh_import,true,n+' missing fresh exact import audit')
  assert.deepEqual(e.axioms,[],n+' saved theorem axioms')
@@ -25,6 +33,7 @@ export function auditExactMode(entry,comparison,fresh){
    e.fresh_check_kind==='kernel_defeq_typed_let'||typedLet||
    (entry.mathlibTypeAxioms?.length??0)>0||(e.source_type_axioms?.length??0)>0
  if(!normalized){
+  assert.equal(reportPath,null,n+' normalized fresh import report supplied for a direct record')
   assert.ok(entry.normalized===undefined||entry.normalized===false,n+' invalid direct normalization flag')
   assert.ok(e.normalized===undefined||e.normalized===false,n+' invalid direct normalized flag')
   assert.ok(e.fresh_check_kind===undefined||e.fresh_check_kind==='raw_source_declaration',n+' unknown direct fresh check kind')
@@ -49,6 +58,15 @@ export function auditExactMode(entry,comparison,fresh){
  assert.ok(comparison.includes('theorem '+theorem+' : '+e.normalized_type+' :='),n+' normalized theorem type not in comparison artifact')
  assert.ok(typedLet&&fresh.includes('Kernel.isDefEq')&&fresh.includes('Kernel.check')&&fresh.includes('collectAxioms')&&fresh.includes('raw.type'),n+' normalized fresh artifact missing kernel typed assignment or dependency audit')
  assert.ok(fresh.includes('`'+entry.source)&&fresh.includes('`'+e.theorem),n+' normalized fresh artifact does not reference exact source and saved theorem')
+ if(reportPath){
+  assert.equal(typeof freshReport,'string',n+' missing fresh import report')
+  assert.equal(sha(freshReport),e.fresh_import_report_sha256,n+' fresh import report hash mismatch')
+  // The normalized audit prints the complete raw source dependency array,
+  // followed by the exact saved theorem's independent zero-axiom report.
+  // Match all output bytes, including the final newline: no skipped lines,
+  // unrelated theorem names, extra diagnostics, or hidden dependencies.
+  assert.equal(freshReport,JSON.stringify(e.source_type_axioms)+'\n'+expectedLog([e.theorem]),n+' fresh import report does not match source dependencies and saved theorem')
+ }else assert.equal(freshReport,undefined,n+' unexpected fresh import report without metadata')
 }
 export function supplementalCoverage(catalog,compared,translated,ledger=json('sources/scope-evidence.json')){
   assert.equal(ledger.mathlibRevision,catalog.manifest.revision)
@@ -71,7 +89,8 @@ export function supplementalCoverage(catalog,compared,translated,ledger=json('so
     const e=c.exact_import
     const row={name,...sourceNames.get(name),task:receipt.sha256.task,taskPath,proofPath,replayPath,evidencePath:c.evidence_path,exact:e??null}
     if(e){
-      auditExactMode(entry,read(e.comparison_path),read(e.fresh_import_path))
+      const reportPath=freshReportPath(e,name)
+      auditExactMode(entry,read(e.comparison_path),read(e.fresh_import_path),reportPath?read(reportPath):undefined)
       if(e.normalized)for(const dependency of entry.bridgeDependencies??[]){
         assert.deepEqual(dependency.axioms,[],name+' normalized bridge support axioms')
         assert.equal(sha(read(dependency.path)),dependency.sha256,name+' normalized bridge support hash mismatch')
