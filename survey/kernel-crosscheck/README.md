@@ -231,3 +231,16 @@ fresh-process repetitions per method/toolchain. Direct stock median
 nodes are finite compatibility results, not a proof of the slean
 implementation. Raw benchmark input, scripts, output and source-only
 archives are retained.
+
+M15 source-pinned [direct codec](refinement-m15-direct-codec/README-M15.md)
+and [ordinary iota](refinement-m15-direct-iota/README.md) research retains
+stock-checked reference invariants and exact recursor rule witnesses.
+[M16](refinement-m16-loader/README.md) integrates an immutable,
+stock-matched fixed-authority loader and registration path in the actual
+research worker. [M17](refinement-m17-verified-policy/README.md) adds
+machine-checked executable Rust policy primitives with independently
+stock-Lean checked corresponding models. These are source-level partial
+assurance results and a fixed already-stock-verified fixture recheck,
+not a formal proof of native conversion, the shipped binary, or any
+arbitrary fresh theorem. Production remains official stock Lean.
+Local temporary path prefixes in diagnostic logs are redacted.

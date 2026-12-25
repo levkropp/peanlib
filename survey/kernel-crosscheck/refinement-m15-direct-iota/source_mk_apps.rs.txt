@@ -1,0 +1,11 @@
+fn mk_apps(&mut self, f: V, args: &[V]) -> V {
+        if args.is_empty() {
+            return f;
+        }
+        let n = self.node(f);
+        let of = if n.tag == Tag::App { n.c as usize } else { 0 };
+        if of + args.len() > SPINE_PART as usize {
+            return self.mk_long_spine(f, args);
+        }
+        self.mk_short_spine(f, &n, args)
+    }

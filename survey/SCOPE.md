@@ -301,3 +301,13 @@ ranked ProofAtlas/Konsti topics (a frozen reported-status snapshot),
 separated from the 100 classic topics and the exact global Mathlib
 source coverage. External claims and candidate encodings earn no PA
 proof credit, and overlap between topic lists earns no extra source credit.
+
+The nineteenth parallel release adds 95 net new exact source theorem
+slots: ten extended-natural power statements, three final scanned
+scalar natural prime-power characterizations, eighteen signed rational
+statements, twelve natural divisor/prime-set statements, eight signed
+integer divisor statements, eleven signed Fibonacci statements, and
+thirty-three natural bit/Boolean/shift statements. The denominator is
+unchanged; each exact source identity has independent stock Lean type
+and proof evidence. Slean M15-M17 research is separate, with no
+production verifier change or coverage credit.

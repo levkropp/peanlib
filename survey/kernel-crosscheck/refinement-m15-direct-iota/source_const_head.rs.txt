@@ -1,0 +1,5 @@
+fn const_head(&self, v: V) -> Option<(NameId, LevelsId, u32)> {
+        let (h, k) = self.head(v);
+        let n = self.node(h);
+        (n.tag == Tag::Const).then_some((NameId(n.a), LevelsId(n.b), k))
+    }

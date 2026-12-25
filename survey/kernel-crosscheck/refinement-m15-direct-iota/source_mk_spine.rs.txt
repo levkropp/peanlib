@@ -1,0 +1,16 @@
+fn mk_spine(&mut self, head: V, args: &[V]) -> V {
+        stat!(self.interns);
+        let h32 = spine_hash(head, args.iter());
+        let (vals, spine) = (&self.vals, &self.spine);
+        match self.val_index.find_or_vacant(h32, |id| {
+            let n = vals[id as usize];
+            n.tag == Tag::App
+                && n.d == h32
+                && n.a == head.0
+                && n.c as usize == args.len()
+                && spine[n.b as usize..(n.b + n.c) as usize] == *args
+        }) {
+            Ok(id) => V::of_field(id),
+            Err(slot) => self.mk_spine_new(head, args, h32, slot),
+        }
+    }

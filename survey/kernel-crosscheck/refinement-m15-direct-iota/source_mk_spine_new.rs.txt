@@ -1,0 +1,18 @@
+fn mk_spine_new(&mut self, head: V, args: &[V], h32: u32, slot: usize) -> V {
+        let n = self.node(head);
+        let (mut open, mut binds) = (n.open, n.binds);
+        for &a in args {
+            let a = self.node(a);
+            open |= a.open;
+            binds |= a.binds;
+        }
+        // (Its end has a number, so its start and its length have.)
+        self.number_of(self.spine.len() + args.len());
+        let start = self.spine.len() as u32;
+        push_spine(&mut self.spine, args);
+        self.intern_new(
+            Node::new(Tag::App, open, head.0, start, args.len() as u32, h32).with_binds(binds),
+            h32,
+            slot,
+        )
+    }

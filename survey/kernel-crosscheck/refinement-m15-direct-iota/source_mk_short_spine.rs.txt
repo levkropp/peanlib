@@ -1,0 +1,41 @@
+fn mk_short_spine(&mut self, f: V, n: &Node, args: &[V]) -> V {
+        if n.tag != Tag::App {
+            return self.mk_spine(f, args);
+        }
+        // `f`'s arguments then `args`, hashed and compared where they are: the joined spine
+        // is copied only for a new value.
+        stat!(self.interns);
+        let (head, lo, m) = (V::of_field(n.a), n.b as usize, n.c as usize);
+        let len = m + args.len();
+        // `f` keeps the hash of its own spine in `d`: only `args` are hashed.
+        let h32 = spine_hash_from(n.d, args.iter());
+        let (vals, spine) = (&self.vals, &self.spine);
+        let slot = match self.val_index.find_or_vacant(h32, |id| {
+            // An application keeps its spine's hash in `d`.
+            let c = vals[id as usize];
+            c.tag == Tag::App && c.d == h32 && c.a == head.0 && c.c as usize == len && {
+                let s = &spine[c.b as usize..(c.b + c.c) as usize];
+                s[..m] == spine[lo..lo + m] && s[m..] == *args
+            }
+        }) {
+            Ok(id) => return V::of_field(id),
+            Err(slot) => slot,
+        };
+        // A new value: the joined spine is copied into the arena once.
+        let (mut open, mut binds) = (n.open, n.binds);
+        for &a in args {
+            let a = self.node(a);
+            open |= a.open;
+            binds |= a.binds;
+        }
+        // (Its end has a number, so its start and its length have.)
+        self.number_of(self.spine.len() + len);
+        let start = self.spine.len() as u32;
+        self.spine.extend_from_within(lo..lo + m);
+        push_spine(&mut self.spine, args);
+        self.intern_new(
+            Node::new(Tag::App, open, head.0, start, len as u32, h32).with_binds(binds),
+            h32,
+            slot,
+        )
+    }

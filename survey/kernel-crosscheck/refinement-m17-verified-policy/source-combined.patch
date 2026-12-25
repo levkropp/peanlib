@@ -1,0 +1,107 @@
+diff --git a/engines/slean-kernel/src/loader.rs b/engines/slean-kernel/src/loader.rs
+index 971ce84..f2f4c28 100644
+--- a/engines/slean-kernel/src/loader.rs
++++ b/engines/slean-kernel/src/loader.rs
+@@ -14,6 +14,13 @@ pub trait EnvLoader {
+     /// compile every loading path out.
+     const LOADS: bool = true;
+ 
++    /// Research-only observer: the direct built-in discovery probe for this name,
++    /// not arbitrary dependency resolution. Default does nothing.
++    fn research_optional_probe(&self, _name: Option<NameId>) {}
++
++    /// Research-only observer: a semantic declaration lookup of a missing cached name.
++    fn research_missing_lookup(&self, _name: NameId) {}
++
+     /// The constant named `name`, its terms interned into `local` (the worker's overlay,
+     /// cleared with its session): `Ok(None)` when there is no such constant, `Err` when it
+     /// cannot be loaded (the check then declines).
+@@ -163,18 +170,19 @@ impl ConstArena {
+     fn alloc(&self, c: ConstantInfo) -> &ConstantInfo {
+         let mut b = &self.head;
+         loop {
+-            let i = b.used.get();
+-            if i < b.slots.len() {
+-                b.used.set(i + 1);
+-                let slot = &b.slots[i];
+-                // A slot is filled once: `used` moved past it.
+-                return match slot.set(c) {
+-                    Ok(()) => slot.get().expect("the slot just filled"),
+-                    Err(_) => unreachable!("a used slot"),
+-                };
++            match verified_policy::arena_choice(b.used.get(), b.slots.len()) {
++                (1, i) => {
++                    b.used.set(i + 1);
++                    let slot = &b.slots[i];
++                    // A slot is filled once: `used` moved past it.
++                    return match slot.set(c) {
++                        Ok(()) => slot.get().expect("the slot just filled"),
++                        Err(_) => unreachable!("a used slot"),
++                    };
++                }
++                (2, n) => b = b.next.get_or_init(|| Box::new(Block::new(n))),
++                _ => panic!("invalid or exhausted constant arena"),
+             }
+-            let n = b.slots.len() * 2;
+-            b = b.next.get_or_init(|| Box::new(Block::new(n)));
+         }
+     }
+ 
+@@ -219,3 +227,4 @@ mod tests {
+         }
+     }
+ }
++
+diff --git a/engines/slean-kernel/src/nbe/mod.rs b/engines/slean-kernel/src/nbe/mod.rs
+index ac28440..b4a85d0 100644
+--- a/engines/slean-kernel/src/nbe/mod.rs
++++ b/engines/slean-kernel/src/nbe/mod.rs
+@@ -1820,10 +1820,11 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+     #[inline(always)]
+     #[allow(clippy::indexing_slicing)] // slots are hashes masked to the table's size
+     fn env_entry(&self, n: NameId) -> Option<(&'a ConstantInfo, u32)> {
+-        let slot = (n.0.wrapping_mul(0x9e37_79b9) >> (32 - DECL_CACHE.ilog2())) as usize;
++        const _: () = assert!(DECL_CACHE == 4096);
++        let slot = verified_policy::decl_cache_slot(n.0);
+         let c = &self.decl_cache[slot];
+         if let (name, order, Some(info)) = c.get()
+-            && name == n.0
++            && verified_policy::decl_cache_hit(n.0, name, true)
+         {
+             return Some((info, order));
+         }
+@@ -1837,8 +1838,17 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+     /// ([`Vk::ensure_const`]). A name never asked for is a lookup the loader did not answer.
+     fn loaded_decl(&self, n: NameId) -> Option<&'a ConstantInfo> {
+         match self.loaded_consts.get(&n) {
+-            Some(c) => *c,
++            Some(Some(c)) => Some(*c),
++            Some(None) => {
++                if let Some(loading) = self.loading {
++                    loading.loader().research_missing_lookup(n);
++                }
++                None
++            }
+             None => {
++                if let Some(loading) = self.loading {
++                    loading.loader().research_missing_lookup(n);
++                }
+                 self.missed.borrow_mut().push(n);
+                 None
+             }
+@@ -1905,7 +1915,14 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+         let mut found: FxHashMap<NameId, ConstantInfo> = FxHashMap::default();
+         for c in names {
+             // A constant the loader cannot bring is not a built-in.
+-            if self.ensure_const(c).is_ok()
++            if let Some(loading) = self.loading.filter(|_| L::LOADS) {
++                loading.loader().research_optional_probe(Some(c));
++            }
++            let present = self.ensure_const(c).is_ok();
++            if let Some(loading) = self.loading.filter(|_| L::LOADS) {
++                loading.loader().research_optional_probe(None);
++            }
++            if present
+                 && let Some(ci) = self.decl_any(c)
+             {
+                 found.insert(c, ci.clone());

@@ -1,0 +1,17 @@
+fn beta(&mut self, f: V, args: &[V]) -> R<V> {
+        let n = self.node(f);
+        let (sub, env) = (Sub(n.c), EnvId::of_field(n.b));
+        let mut body = ExprId(n.a);
+        let mut i = 0;
+        while i < args.len()
+            && let Shape::Lam(_, b) = self.ex(body).shape()
+        {
+            i += 1;
+            body = b;
+        }
+        let env = self.push_all(env, &args[..i])?;
+        // Beta reduction is where a runaway evaluation spends itself.
+        self.count_step()?;
+        let r = self.eval(body, env, sub)?;
+        Ok(self.mk_apps(r, &args[i..]))
+    }

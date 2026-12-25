@@ -1,0 +1,20 @@
+fn eval_app_wide(&mut self, e: ExprId, env: EnvId, sub: Sub) -> R<V> {
+        // spec 014 FR53: on the stack up to `WIDE` arguments (a vector grown from empty and one
+        // for the values cost five allocations an application).
+        let mut args: SmallVec<[ExprId; WIDE]> = SmallVec::new();
+        let mut f = e;
+        loop {
+            let fnode = self.ex(f);
+            if fnode.kind() != ExprKind::App {
+                break;
+            }
+            args.push(fnode.app_arg());
+            f = fnode.app_fn();
+        }
+        let fv = self.eval(f, env, sub)?;
+        let mut vs: SmallVec<[V; WIDE]> = SmallVec::with_capacity(args.len());
+        for &a in args.iter().rev() {
+            vs.push(self.eval(a, env, sub)?);
+        }
+        Ok(self.mk_apps(fv, &vs))
+    }

@@ -1,0 +1,140 @@
+[
+  {
+    "source": "ENat.epow_right_mono",
+    "alias": "epow_right_mono",
+    "id": "power_mono_exponent",
+    "theorem": "theorem epow_right_mono {x:ENat} (h:x\u2260ezero) : \u2200 {y z:ENat},y\u2264z\u2192epow x y\u2264epow x z :=\n  ePowRightMono ENatPowReplay_power_mono_exponent.exportedNegative h",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "ENat.one_le_epow",
+    "alias": "one_le_epow",
+    "id": "power_pos",
+    "theorem": "theorem one_le_epow {x y:ENat} (h:x\u2260ezero) : eone\u2264epow x y :=\n  ePowOneLe ENatPowReplay_power_pos.exportedNegative h",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "ENat.epow_pos",
+    "alias": "epow_pos",
+    "id": "power_pos",
+    "theorem": "theorem epow_pos {x y:ENat} (h:x\u2260ezero) : ezero<epow x y :=\n  ePowPos ENatPowReplay_power_pos.exportedNegative h",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "ENat.epow_left_mono",
+    "alias": "epow_left_mono",
+    "id": "power_mono_base",
+    "theorem": "theorem epow_left_mono {y:ENat} : \u2200 {x z:ENat},x\u2264z\u2192epow x y\u2264epow z y :=\n  ePowLeftMono ENatPowReplay_power_mono_base.exportedNegative ENatPowReplay_power_pos.exportedNegative",
+    "secondary": [
+      "power_pos"
+    ],
+    "rawDeps": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "ENat.epow_eq_zero_iff",
+    "alias": "epow_eq_zero_iff",
+    "id": "power_pos",
+    "theorem": "theorem epow_eq_zero_iff {x y:ENat} : epow x y=ezero \u2194 x=ezero \u2227 y\u2260ezero :=\n  ePowEqZero ENatPowReplay_power_pos.exportedNegative x y",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "ENat.epow_eq_one_iff",
+    "alias": "epow_eq_one_iff",
+    "id": "power_mono_exponent",
+    "theorem": "theorem epow_eq_one_iff {x y:ENat} : epow x y=eone \u2194 x=eone \u2228 y=ezero :=\n  ePowEqOne ENatPowReplay_power_mono_exponent.exportedNegative x y",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "ENat.epow_add",
+    "alias": "epow_add",
+    "id": "power_add_exponents",
+    "theorem": "theorem epow_add {x y z:ENat} : epow x (y+z)=emul (epow x y) (epow x z) :=\n  eAddPow ENatPowReplay_power_add_exponents.exportedNegative ENatPowReplay_power_pos.exportedNegative x y z",
+    "secondary": [
+      "power_pos"
+    ],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "ENat.mul_epow",
+    "alias": "mul_epow",
+    "id": "power_mul_bases",
+    "theorem": "theorem mul_epow {x y z:ENat} : epow (emul x y) z=emul (epow x z) (epow y z) :=\n  eMulPow ENatPowReplay_power_mul_bases.exportedNegative ENatPowReplay_power_pos.exportedNegative x y z",
+    "secondary": [
+      "power_pos"
+    ],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "ENat.epow_mul",
+    "alias": "epow_mul",
+    "id": "power_mul_exponents",
+    "theorem": "theorem epow_mul {x y z:ENat} : epow x (emul y z)=epow (epow x y) z :=\n  ePowMul ENatPowReplay_power_mul_exponents.exportedNegative ENatPowReplay_power_mono_exponent.exportedNegative x y z",
+    "secondary": [
+      "power_mono_exponent"
+    ],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "ENat.epow_def",
+    "alias": "epow_def",
+    "id": "power_total",
+    "theorem": "theorem epow_def {x y:ENat} : epow x y=ePowDefRhs x y :=\n  ePowDef Peanlib.ENatPowChecked.power_total.exportedNegative x y",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  }
+]

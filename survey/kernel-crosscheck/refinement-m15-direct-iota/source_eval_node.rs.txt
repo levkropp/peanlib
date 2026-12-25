@@ -1,0 +1,24 @@
+pub(super) fn eval_node(&mut self, e: ExprId, n: &ExprNode, env: EnvId, sub: Sub) -> R<V> {
+        if n.kind() == ExprKind::BVar {
+            return self.read(env, n.raw_a());
+        }
+        let env = if n.is_closed() { EnvId::EMPTY } else { env };
+        stat!(self.evals);
+        stat!(self.evals_by_kind[(n.kind() as usize).min(15)]);
+        let slot = if env == EnvId::EMPTY {
+            let slot = (e.0 as usize) & (EVAL_CLOSED - 1);
+            let c = self.eval_closed[slot];
+            if c.0 == e.0 && c.1 == sub.0 {
+                return Ok(V::of_field(c.2));
+            }
+            slot
+        } else {
+            let slot = open_slot(e, env, sub);
+            let c = self.eval_open[slot];
+            if c.0 == e.0 && c.1 == env.0 && c.2 == sub.0 {
+                return Ok(V::of_field(c.3));
+            }
+            slot
+        };
+        self.eval_slow(e, n, env, sub, slot)
+    }

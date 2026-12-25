@@ -1,0 +1,9 @@
+import Lean
+#check List.drop_append
+#check List.drop_append_length
+#check List.take_append
+#check List.drop_cons
+#check List.drop_add
+#check List.drop_drop
+#check List.take_length
+#check List.findIdx?_eq_some_iff_getElem

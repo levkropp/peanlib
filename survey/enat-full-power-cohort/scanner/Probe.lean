@@ -1,0 +1,21 @@
+import ENatPowSupport
+#print axioms Peanlib.ENatPowCompare.nPowerIff
+#print axioms Peanlib.ENatPowCompare.traceIff
+#print axioms Peanlib.ENatPowCompare.readTrace
+#print axioms Peanlib.ENatPow.powGraph
+#print axioms Peanlib.ENatPow.natPos
+#print axioms Peanlib.ENatPow.eOnePow
+#print axioms Peanlib.ENatPow.eZeroPow
+#print axioms Peanlib.ENatPow.eTopPow
+#print axioms Peanlib.ENatPow.ePowZero
+#print axioms Peanlib.ENatPow.ePowOne
+#print axioms Peanlib.ENatPow.ePowTop
+#print axioms Peanlib.ENatPow.ePowPos
+#print axioms Peanlib.ENatPow.ePosNe
+#print axioms Peanlib.ENatPow.eOneLe
+#print axioms Peanlib.ENatPow.eMulZero
+#print axioms Peanlib.ENatPow.eMulGtOne
+#print axioms Peanlib.ENatPowCompare.nTrace
+#print axioms Peanlib.ENatPowCompare.nEx
+#print axioms Peanlib.ENatPowCompare.nleIff
+#print axioms Peanlib.ENatPow.eNonzeroAdd

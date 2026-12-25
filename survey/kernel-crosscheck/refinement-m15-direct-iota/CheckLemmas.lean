@@ -1,0 +1,11 @@
+import Lean
+#check List.findIdx?
+#check List.findIdx?_eq_some_iff
+#check List.findIdx?_eq_some_iff_getElem
+#check List.findIdx?_eq_none
+#check List.getElem?_eq_some_iff
+#check List.take_append_of_le_length
+#check List.drop_append_of_le_length
+#check List.take_length
+#check List.drop_length
+#check List.length_append

@@ -1,0 +1,145 @@
+[
+  {
+    "source": "Int.fib_natCast",
+    "alias": "fib_natCast",
+    "id": "fib_total",
+    "theorem": "theorem fib_natCast (n:Nat) : iFib (n:Int)=(fibNat n:Int) :=\n  iFibOfNatCF IntFibReplay_fib_total.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.fib_zero",
+    "alias": "fib_zero",
+    "id": "fib_start_zero",
+    "theorem": "theorem fib_zero : iFib 0=0 :=\n  iFibZeroCF IntFibReplay_fib_start_zero.exportedNegative",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.fib_one",
+    "alias": "fib_one",
+    "id": "fib_start_one",
+    "theorem": "theorem fib_one : iFib 1=1 :=\n  iFibOneCF IntFibReplay_fib_start_one.exportedNegative",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.fib_two",
+    "alias": "fib_two",
+    "id": "nat_fib_two",
+    "theorem": "theorem fib_two : iFib 2=1 :=\n  iFibTwoCF IntFibReplay_nat_fib_two.exportedNegative",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.fib_neg_one",
+    "alias": "fib_neg_one",
+    "id": "fib_start_one",
+    "theorem": "theorem fib_neg_one : iFib (-1)=1 :=\n  iFibNegOneCF IntFibReplay_fib_start_one.exportedNegative",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.fib_neg_two",
+    "alias": "fib_neg_two",
+    "id": "nat_fib_two",
+    "theorem": "theorem fib_neg_two : iFib (-2)=-1 :=\n  iFibNegTwoCF IntFibReplay_nat_fib_two.exportedNegative",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.fib_of_nonneg",
+    "alias": "fib_of_nonneg",
+    "id": "fib_total",
+    "theorem": "theorem fib_of_nonneg {n:Int} (hn:0\u2264n) : iFib n=(fibNat n.toNat:Int) :=\n  iFibNonnegCF IntFibReplay_fib_total.exportedNegative hn",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.fib_of_odd",
+    "alias": "fib_of_odd",
+    "id": "fib_total",
+    "theorem": "theorem fib_of_odd {n:Int} (hn:iOdd n) : iFib n=(fibNat n.natAbs:Int) :=\n  iFibOddCF IntFibReplay_fib_total.exportedNegative hn",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.fib_two_mul_add_one_eq_natFib_natAbs",
+    "alias": "fib_two_mul_add_one_eq_natFib_natAbs",
+    "id": "fib_total",
+    "theorem": "theorem fib_two_mul_add_one_eq_natFib_natAbs {n:Int} : iFib (2*n+1)=(fibNat (2*n+1).natAbs:Int) :=\n  iFibOddCF IntFibReplay_fib_total.exportedNegative \u27e8n,rfl\u27e9",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.fib_two_mul_add_one_pos",
+    "alias": "fib_two_mul_add_one_pos",
+    "id": "fib_positive",
+    "theorem": "theorem fib_two_mul_add_one_pos {n:Int} : 0<iFib (2*n+1) :=\n  iFibOddPosCF IntFibReplay_fib_positive.exportedNegative _ \u27e8n,rfl\u27e9",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.fib_eq_zero",
+    "alias": "fib_eq_zero",
+    "id": "fib_positive",
+    "theorem": "theorem fib_eq_zero {n:Int} : iFib n=0\u2194n=0 :=\n  iFibEqZeroCF IntFibReplay_fib_positive.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  }
+]

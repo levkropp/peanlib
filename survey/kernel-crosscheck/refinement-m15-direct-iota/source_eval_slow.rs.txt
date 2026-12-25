@@ -1,0 +1,22 @@
+fn eval_slow(&mut self, e: ExprId, n: &ExprNode, env: EnvId, sub: Sub, slot: usize) -> R<V> {
+        if env == EnvId::EMPTY
+            && let Some(&v) = self.eval_memo.get(&(e.0, env.0, sub.0))
+        {
+            self.eval_closed[slot] = (e.0, sub.0, v.0);
+            self.dirty[super::D_EVAL_CLOSED].mark(slot, EVAL_CLOSED);
+            return Ok(v);
+        }
+        stat!(self.eval_misses);
+        stat!(self.misses_by_kind[(n.kind() as usize).min(15)]);
+        self.guard()?;
+        let v = self.eval_miss(e, n, env, sub)?;
+        if env == EnvId::EMPTY {
+            self.eval_memo.insert((e.0, env.0, sub.0), v);
+            self.eval_closed[slot] = (e.0, sub.0, v.0);
+            self.dirty[super::D_EVAL_CLOSED].mark(slot, EVAL_CLOSED);
+        } else {
+            self.eval_open[slot] = (e.0, env.0, sub.0, v.0);
+            self.dirty[super::D_EVAL_OPEN].mark(slot, EVAL_OPEN);
+        }
+        Ok(v)
+    }

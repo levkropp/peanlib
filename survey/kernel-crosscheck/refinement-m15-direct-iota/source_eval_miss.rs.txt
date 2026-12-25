@@ -1,0 +1,87 @@
+fn eval_miss(&mut self, e: ExprId, n: &ExprNode, env: EnvId, sub: Sub) -> R<V> {
+        Ok(match n.shape() {
+            Shape::BVar(i) => self.read(env, i)?,
+            Shape::Sort(l) => {
+                let l = self.subst_level(sub, l);
+                self.mk_sort(l)
+            }
+            Shape::Const(c, ls) => {
+                self.ensure_const(c)?;
+                let ls = self.subst_levels(sub, ls);
+                self.mk_const(c, ls)
+            }
+            Shape::App(..) => {
+                // Spines up to `SPINE` arguments in fixed arrays (no bookkeeping per push).
+                const SPINE: usize = 16;
+                let mut args = [ExprId(0); SPINE];
+                // `n` is `e`'s node: the walk reads only the nodes below it.
+                args[0] = n.app_arg();
+                let mut k = 1;
+                let mut f = n.app_fn();
+                loop {
+                    let fnode = self.ex(f);
+                    if fnode.kind() != ExprKind::App {
+                        break;
+                    }
+                    if k == SPINE {
+                        return self.eval_app_wide(e, env, sub);
+                    }
+                    args[k] = fnode.app_arg();
+                    k += 1;
+                    f = fnode.app_fn();
+                }
+                let fv = self.eval(f, env, sub)?;
+                let mut vs = [V::of_field(0); SPINE];
+                for i in 0..k {
+                    vs[i] = self.eval(args[k - 1 - i], env, sub)?;
+                }
+                // spec 014 DEC-21: every application is a value, whatever its head: beta and zeta
+                // reduction happen in weak head normal form, and a head that is no function is the
+                // check's `funExpected`, with the application's term.
+                self.mk_apps(fv, &vs[..k])
+            }
+            Shape::Lam(..) => {
+                let (env, open) = self.closure_env(env, e, n)?;
+                self.intern(Node::new(Tag::Lam, open, e.0, env.0, sub.0, 0))
+            }
+            Shape::Pi(t, _) => {
+                let d = self.eval(t, env, sub)?;
+                let (env, open) = self.closure_env(env, e, n)?;
+                self.intern(Node::new(Tag::Pi, open, e.0, env.0, sub.0, d.0))
+            }
+            Shape::Let(..) => {
+                // spec 014 DEC-21: a `let` stays one, reduced in weak head normal form.
+                let (env, open) = self.closure_env(env, e, n)?;
+                self.intern(Node::new(Tag::Let, open, e.0, env.0, sub.0, 0))
+            }
+            Shape::NatSmall(v) => self.mk_nat_small(v),
+            Shape::NatBig(id) => {
+                let v = self.st.nat(id).clone();
+                self.mk_nat(v)
+            }
+            Shape::Str(s) => {
+                // A string of a theorem value decoded into the overlay is already there.
+                let s = if s.0 & LOCAL_BIT != 0 {
+                    s
+                } else {
+                    self.st.intern_str(self.base.str(s))
+                };
+                self.mk_str(s)
+            }
+            Shape::MData(m, x) => {
+                let (m, v) = (self.metadata(m), self.eval(x, env, sub)?);
+                self.mk_mdata(m, v)
+            }
+            Shape::Proj(i, x) => {
+                let s = self.st.proj_struct(e);
+                self.ensure_const(s)?;
+                let xv = self.eval(x, env, sub)?;
+                // spec 014 DEC-21: a projection stays one, reduced in weak head normal form.
+                self.mk_proj(s, i, xv)
+            }
+            Shape::FVar(_) => return reject("unexpected free variable in a declaration"),
+            Shape::MVar(_) => {
+                return reject("kernel type checker does not support meta variables");
+            }
+        })
+    }

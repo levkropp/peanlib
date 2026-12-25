@@ -1,0 +1,9 @@
+pub(super) fn closure_env(&mut self, env: EnvId, e: ExprId, n: &ExprNode) -> R<(EnvId, bool)> {
+        let kept = self.trim_node(env, e, n)?;
+        let open = self.envs[kept.0 as usize].open;
+        // (With no more than 63 variables, what it keeps is what `e` reads.)
+        if open && kept == env && n.loose_bvar_range() > 63 {
+            return Ok((kept, self.reads_open(env, e, n)));
+        }
+        Ok((kept, open))
+    }

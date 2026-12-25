@@ -1,0 +1,26 @@
+fn frame_over_run(&mut self, env: EnvId, vals: &[V]) -> R<EnvId> {
+        let t = self.envs[env.0 as usize];
+        // Nearly always one frame takes them all: the new values, the run's and the frame's under it.
+        let (run, under) = if t.frame || t.len == 0 {
+            (&[][..], env)
+        } else {
+            (&t.run[..usize::from(t.depth) - 1], t.base)
+        };
+        let b = self.envs[under.0 as usize];
+        if !b.sparse && (t.len - b.len) as usize + vals.len() + b.own() as usize <= FRAME_PART {
+            let start = self.frame_vals.len();
+            self.frame_vals.extend(vals.iter().rev().copied());
+            if !t.frame && t.len > 0 {
+                self.frame_vals.push(t.head);
+                self.frame_vals.extend(run.iter().copied());
+            }
+            if b.len > 0 {
+                let at = b.head.0 as usize;
+                self.frame_vals
+                    .extend_from_within(at..at + b.own() as usize);
+            }
+            let h32 = frame_hash(&self.frame_vals[start..]);
+            return self.frame_at_hashed(start, h32, b.tail);
+        }
+        self.long_frame_over_run(env, vals)
+    }

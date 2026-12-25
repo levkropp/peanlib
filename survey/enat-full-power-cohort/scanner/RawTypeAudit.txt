@@ -1,0 +1,52 @@
+RAW_TYPE ENat.epow_def: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.epow_right_mono: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.one_le_epow: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.epow_pos: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.epow_left_mono: [propext, Quot.sound, Classical.choice]
+RAW_TYPE ENat.epow_eq_zero_iff: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.epow_eq_one_iff: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.epow_add: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.mul_epow: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.epow_mul: [propext, Classical.choice, Quot.sound]
+@ENat.epow_def : ∀ {x y : ENat},
+  @Eq.{1} ENat (@HPow.hPow.{0, 0, 0} ENat ENat ENat (@instHPow.{0, 0} ENat ENat ENat.instPow) x y)
+    (@ite.{1} ENat (@LT.lt.{0} ENat instLTENat y (@Top.top.{0} ENat instTopENat))
+      (@LinearOrder.toDecidableLT.{0} ENat instLinearOrderENat y (@Top.top.{0} ENat instTopENat))
+      (@HPow.hPow.{0, 0, 0} ENat Nat ENat
+        (@instHPow.{0, 0} ENat Nat
+          (@NPow.toPow.{0} ENat
+            (@Monoid.toNPow.{0} ENat
+              (@Semiring.toMonoid.{0} ENat (@CommSemiring.toSemiring.{0} ENat instCommSemiringENat)))))
+        x (ENat.toNat y))
+      (@ite.{1} ENat
+        (@Eq.{1} ENat x
+          (@OfNat.ofNat.{0} ENat (nat_lit 0)
+            (@Zero.toOfNat0.{0} ENat
+              (@MulZeroClass.toZero.{0} ENat
+                (@instMulZeroClassOfSemiring.{0} ENat (@CommSemiring.toSemiring.{0} ENat instCommSemiringENat))))))
+        (@LinearOrder.toDecidableEq.{0} ENat instLinearOrderENat x
+          (@OfNat.ofNat.{0} ENat (nat_lit 0)
+            (@Zero.toOfNat0.{0} ENat
+              (@MulZeroClass.toZero.{0} ENat
+                (@instMulZeroClassOfSemiring.{0} ENat (@CommSemiring.toSemiring.{0} ENat instCommSemiringENat))))))
+        (@OfNat.ofNat.{0} ENat (nat_lit 0)
+          (@Zero.toOfNat0.{0} ENat
+            (@MulZeroClass.toZero.{0} ENat
+              (@instMulZeroClassOfSemiring.{0} ENat (@CommSemiring.toSemiring.{0} ENat instCommSemiringENat)))))
+        (@ite.{1} ENat
+          (@Eq.{1} ENat x
+            (@OfNat.ofNat.{0} ENat (nat_lit 1)
+              (@One.toOfNat1.{0} ENat (@AddMonoidWithOne.toOne.{0} ENat instAddMonoidWithOneENat))))
+          (@LinearOrder.toDecidableEq.{0} ENat instLinearOrderENat x
+            (@OfNat.ofNat.{0} ENat (nat_lit 1)
+              (@One.toOfNat1.{0} ENat (@AddMonoidWithOne.toOne.{0} ENat instAddMonoidWithOneENat))))
+          (@OfNat.ofNat.{0} ENat (nat_lit 1)
+            (@One.toOfNat1.{0} ENat (@AddMonoidWithOne.toOne.{0} ENat instAddMonoidWithOneENat)))
+          (@Top.top.{0} ENat instTopENat))))
+'Peanlib.ENatPow.ePowEqZero' does not depend on any axioms
+'Peanlib.ENatPow.ePowEqOne' does not depend on any axioms
+'Peanlib.ENatPow.ePowLeftMono' does not depend on any axioms
+'Peanlib.ENatPow.ePowRightMono' does not depend on any axioms
+'Peanlib.ENatPow.eAddPow' does not depend on any axioms
+'Peanlib.ENatPow.eMulPow' does not depend on any axioms
+'Peanlib.ENatPow.ePowMul' does not depend on any axioms

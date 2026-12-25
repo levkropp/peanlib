@@ -1,0 +1,12 @@
+pub(super) fn rule_index(&mut self, r: &RecursorVal, ctor: NameId) -> Option<usize> {
+        if r.rules.len() <= RECURSOR_SCAN {
+            return r.rules.iter().position(|x| x.ctor == ctor);
+        }
+        if let Some(&i) = self.rec_rules.get(&(r.cval.name, ctor)) {
+            return i.map(|i| i as usize);
+        }
+        let i = r.rules.iter().position(|x| x.ctor == ctor);
+        self.rec_rules
+            .insert((r.cval.name, ctor), i.map(|i| i as u32));
+        i
+    }

@@ -1,0 +1,10 @@
+fn args(&self, v: V) -> smallvec::SmallVec<[V; 16]> {
+        let n = self.node(v);
+        if n.tag != Tag::App {
+            smallvec::SmallVec::new()
+        } else if n.c <= SPINE_PART {
+            smallvec::SmallVec::from_slice(&self.spine[n.b as usize..(n.b + n.c) as usize])
+        } else {
+            self.long_args(n)
+        }
+    }

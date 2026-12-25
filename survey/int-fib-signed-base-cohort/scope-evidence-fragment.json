@@ -1,0 +1,1307 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "Int.fib_natCast",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "signed-int-fibonacci-whole-function-defeq-parity-recursive-graph",
+      "arithmeticStatement": "[\"all\",[\"ex\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",0,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],0]]]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",1],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",1],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",2]],[\"v\",6]],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",4]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",3]]],[\"v\",4]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"+\",[\"v\",1],[\"v\",0]],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",2]]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",3]]]],[\"v\",4]]]],[\"+\",[\"v\",2],[\"v\",1]]]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]]]]]",
+      "bridge": "Peanlib.IntFibPort.fib_natCast",
+      "bridgeFile": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_natCast.lean",
+      "bridgeSHA256": "b57c98d3c7cdae043d5fd6ea3de4d179ec588648c853a48e942d1b1b3174a631",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibSupport.lean",
+          "sha256": "d9300a8a097980b279a83873ccec8da34a7b32be761859408d16a7cdba70fb48",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_total.lean",
+          "sha256": "42da909316c773071ed49ac90286c3eafbffcab75865da51ff8bdbbc70e74e96",
+          "axioms": []
+        },
+        {
+          "path": "survey/enat-full-power-cohort/host/ENatPowGraphRealize.lean",
+          "sha256": "41d3e73a2dd2ad69b42067a5e86c1bafdf5078b2f447650fe430ea9bbfa1b00b",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_total.lean",
+          "sha256": "42da909316c773071ed49ac90286c3eafbffcab75865da51ff8bdbbc70e74e96",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-completion-cohort/host/IntDivExtSupport.lean",
+          "sha256": "9549f31feefe73342005e5f287a4b4306f4a88fcd64c0115f4de78a1e667b402",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-divmod-auto-cohort/host/IntDivGraph.lean",
+          "sha256": "9f9fb3cc772816954855eb7736505befeef0b89fbbbed6605ab7982658549343",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/IntCongrBridge.lean",
+          "sha256": "66747bbfca9b3b77c58e34044e91f292802d0cf82dbe9493fcdde57c39e9ccdf",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/SignedEncoding.lean",
+          "sha256": "84559e54ba6e63cc57c8542f2d0a6d0c3798a214101f6273f6ecd430f7d73857",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/IntSemantic.lean",
+          "sha256": "4a879303b93749df6c6006328e17cd73c3003104c7a3070036d2dad5d339469c",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "evidence/fib_total.json",
+        "task_path": "tasks/fib_total.json",
+        "proof_path": "proofs/fib_total.json",
+        "replay_path": "replays/fib_total.lean",
+        "task_sha256": "c1a0a1a795349250b57db48e4c6f023066a11718632f48f067c9ac9419f83da3",
+        "proof_sha256": "4e3ff6ecbd93328c0d988448ffcef783085e8b749b5806bf73be8e0d2290bbf5",
+        "replay_sha256": "20c8612e40e952133e87b7c1792712534d745da0382310144752be1914fdf2af",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.IntFibPort.fib_natCast",
+          "comparison_path": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_natCast.lean",
+          "comparison_sha256": "b57c98d3c7cdae043d5fd6ea3de4d179ec588648c853a48e942d1b1b3174a631",
+          "fresh_import_path": "survey/int-fib-signed-base-cohort/host/IntFibFresh_fib_natCast.lean",
+          "fresh_import_sha256": "ef4cb72605b5e46f681d81acb983e2024c1e0d5683d23babf90491f5611b0f51",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "\u2200 (n:Nat), iFib (n:Int)=(fibNat n:Int)"
+        }
+      },
+      "normalizedType": "\u2200 (n:Nat), iFib (n:Int)=(fibNat n:Int)"
+    },
+    {
+      "source": "Int.fib_zero",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "signed-int-fibonacci-whole-function-defeq-parity-recursive-graph",
+      "arithmeticStatement": "[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",0,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],0]]]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",1],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",1],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",2]],0],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",4]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",3]]],[\"v\",4]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"+\",[\"v\",1],[\"v\",0]],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",2]]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",3]]]],[\"v\",4]]]],[\"+\",[\"v\",2],[\"v\",1]]]]]]]]]]]],[\"and\",[\"lt\",0,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],0]]]]]]]]]",
+      "bridge": "Peanlib.IntFibPort.fib_zero",
+      "bridgeFile": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_zero.lean",
+      "bridgeSHA256": "8e6cb275c7733ff8ca7976fc7fad42daac24120afd2332b0a519a140942f8110",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibSupport.lean",
+          "sha256": "d9300a8a097980b279a83873ccec8da34a7b32be761859408d16a7cdba70fb48",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_start_zero.lean",
+          "sha256": "5aa44130f6a88a15e92b78ce5f41f29159cdbe29e1a77cc06ac9add95b2c97c4",
+          "axioms": []
+        },
+        {
+          "path": "survey/enat-full-power-cohort/host/ENatPowGraphRealize.lean",
+          "sha256": "41d3e73a2dd2ad69b42067a5e86c1bafdf5078b2f447650fe430ea9bbfa1b00b",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_total.lean",
+          "sha256": "42da909316c773071ed49ac90286c3eafbffcab75865da51ff8bdbbc70e74e96",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-completion-cohort/host/IntDivExtSupport.lean",
+          "sha256": "9549f31feefe73342005e5f287a4b4306f4a88fcd64c0115f4de78a1e667b402",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-divmod-auto-cohort/host/IntDivGraph.lean",
+          "sha256": "9f9fb3cc772816954855eb7736505befeef0b89fbbbed6605ab7982658549343",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/IntCongrBridge.lean",
+          "sha256": "66747bbfca9b3b77c58e34044e91f292802d0cf82dbe9493fcdde57c39e9ccdf",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/SignedEncoding.lean",
+          "sha256": "84559e54ba6e63cc57c8542f2d0a6d0c3798a214101f6273f6ecd430f7d73857",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/IntSemantic.lean",
+          "sha256": "4a879303b93749df6c6006328e17cd73c3003104c7a3070036d2dad5d339469c",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "replays/fib_total.lean",
+          "sha256": "20c8612e40e952133e87b7c1792712534d745da0382310144752be1914fdf2af",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "evidence/fib_start_zero.json",
+        "task_path": "tasks/fib_start_zero.json",
+        "proof_path": "proofs/fib_start_zero.json",
+        "replay_path": "replays/fib_start_zero.lean",
+        "task_sha256": "dfc195d8ca2a6f264555af40b6c22c0329afaa41119ace6d26cb3bb11d3c2ad2",
+        "proof_sha256": "a412369d38fb58a66a06c32ef3b012391272e1aacfddbf237524b1e9794156ae",
+        "replay_sha256": "a118a411026230c7e9053c89c75d1c6b29a1f1ddbbfb24a5a6d0e7e63f875ed8",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.IntFibPort.fib_zero",
+          "comparison_path": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_zero.lean",
+          "comparison_sha256": "8e6cb275c7733ff8ca7976fc7fad42daac24120afd2332b0a519a140942f8110",
+          "fresh_import_path": "survey/int-fib-signed-base-cohort/host/IntFibFresh_fib_zero.lean",
+          "fresh_import_sha256": "eda679b48396eb637db8c1d6b379421abfa5741b90156cc94a45da1f5bbb048d",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "iFib 0=0"
+        }
+      },
+      "normalizedType": "iFib 0=0"
+    },
+    {
+      "source": "Int.fib_one",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "signed-int-fibonacci-whole-function-defeq-parity-recursive-graph",
+      "arithmeticStatement": "[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",0,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],0]]]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",1],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",1],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",2]],1],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",4]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",3]]],[\"v\",4]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"+\",[\"v\",1],[\"v\",0]],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",2]]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",3]]]],[\"v\",4]]]],[\"+\",[\"v\",2],[\"v\",1]]]]]]]]]]]],[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",1],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",1],[\"v\",1]]]],1]]]]]]]]]",
+      "bridge": "Peanlib.IntFibPort.fib_one",
+      "bridgeFile": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_one.lean",
+      "bridgeSHA256": "bad44ba0a0b8d50d6ec96e4d927bdc8e1dc54404c6dcbf85b369daa59f398fd7",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibSupport.lean",
+          "sha256": "d9300a8a097980b279a83873ccec8da34a7b32be761859408d16a7cdba70fb48",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_start_one.lean",
+          "sha256": "b892595c8b0f9519096e0450084c03a3c40ff35af43e489525fa06784ec90a0e",
+          "axioms": []
+        },
+        {
+          "path": "survey/enat-full-power-cohort/host/ENatPowGraphRealize.lean",
+          "sha256": "41d3e73a2dd2ad69b42067a5e86c1bafdf5078b2f447650fe430ea9bbfa1b00b",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_total.lean",
+          "sha256": "42da909316c773071ed49ac90286c3eafbffcab75865da51ff8bdbbc70e74e96",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-completion-cohort/host/IntDivExtSupport.lean",
+          "sha256": "9549f31feefe73342005e5f287a4b4306f4a88fcd64c0115f4de78a1e667b402",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-divmod-auto-cohort/host/IntDivGraph.lean",
+          "sha256": "9f9fb3cc772816954855eb7736505befeef0b89fbbbed6605ab7982658549343",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/IntCongrBridge.lean",
+          "sha256": "66747bbfca9b3b77c58e34044e91f292802d0cf82dbe9493fcdde57c39e9ccdf",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/SignedEncoding.lean",
+          "sha256": "84559e54ba6e63cc57c8542f2d0a6d0c3798a214101f6273f6ecd430f7d73857",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/IntSemantic.lean",
+          "sha256": "4a879303b93749df6c6006328e17cd73c3003104c7a3070036d2dad5d339469c",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "replays/fib_total.lean",
+          "sha256": "20c8612e40e952133e87b7c1792712534d745da0382310144752be1914fdf2af",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "evidence/fib_start_one.json",
+        "task_path": "tasks/fib_start_one.json",
+        "proof_path": "proofs/fib_start_one.json",
+        "replay_path": "replays/fib_start_one.lean",
+        "task_sha256": "6a78ec90706badb81fdc9c57f58f1343b64afbd5694fd34a6bd69f9b9c973c39",
+        "proof_sha256": "17048a4ec98ada1c38f4357b670373e8bdaefd82799201a0661ab3ffaf2d3679",
+        "replay_sha256": "2574b2644157b4998b3bcad2082cdc187c0b51923b0c7e8e3443187e0fbce166",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.IntFibPort.fib_one",
+          "comparison_path": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_one.lean",
+          "comparison_sha256": "bad44ba0a0b8d50d6ec96e4d927bdc8e1dc54404c6dcbf85b369daa59f398fd7",
+          "fresh_import_path": "survey/int-fib-signed-base-cohort/host/IntFibFresh_fib_one.lean",
+          "fresh_import_sha256": "0a96ca3ccfee2517f29d1bfd06efeeb81c06364b5c7c125be71af3b6243172a8",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "iFib 1=1"
+        }
+      },
+      "normalizedType": "iFib 1=1"
+    },
+    {
+      "source": "Int.fib_two",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "signed-int-fibonacci-whole-function-defeq-parity-recursive-graph",
+      "arithmeticStatement": "[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",0,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],0]]]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",1],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",1],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",2]],2],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",4]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",3]]],[\"v\",4]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"+\",[\"v\",1],[\"v\",0]],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",2]]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",3]]]],[\"v\",4]]]],[\"+\",[\"v\",2],[\"v\",1]]]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",2],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",2],[\"v\",1]]]],[\"v\",3]]]]]]]]]],[\"=\",[\"v\",0],1]]]",
+      "bridge": "Peanlib.IntFibPort.fib_two",
+      "bridgeFile": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_two.lean",
+      "bridgeSHA256": "c003dc84566713aec984c95c89f24dcf7d977829cf1b2ea5c433c96edd000bbd",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibSupport.lean",
+          "sha256": "d9300a8a097980b279a83873ccec8da34a7b32be761859408d16a7cdba70fb48",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_nat_fib_two.lean",
+          "sha256": "ddc6946abb58cd4ca17715120621c3f62f17e2dd9db3f0beb4d8688e1ccd7da3",
+          "axioms": []
+        },
+        {
+          "path": "survey/enat-full-power-cohort/host/ENatPowGraphRealize.lean",
+          "sha256": "41d3e73a2dd2ad69b42067a5e86c1bafdf5078b2f447650fe430ea9bbfa1b00b",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_total.lean",
+          "sha256": "42da909316c773071ed49ac90286c3eafbffcab75865da51ff8bdbbc70e74e96",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-completion-cohort/host/IntDivExtSupport.lean",
+          "sha256": "9549f31feefe73342005e5f287a4b4306f4a88fcd64c0115f4de78a1e667b402",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-divmod-auto-cohort/host/IntDivGraph.lean",
+          "sha256": "9f9fb3cc772816954855eb7736505befeef0b89fbbbed6605ab7982658549343",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/IntCongrBridge.lean",
+          "sha256": "66747bbfca9b3b77c58e34044e91f292802d0cf82dbe9493fcdde57c39e9ccdf",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/SignedEncoding.lean",
+          "sha256": "84559e54ba6e63cc57c8542f2d0a6d0c3798a214101f6273f6ecd430f7d73857",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/IntSemantic.lean",
+          "sha256": "4a879303b93749df6c6006328e17cd73c3003104c7a3070036d2dad5d339469c",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "replays/fib_total.lean",
+          "sha256": "20c8612e40e952133e87b7c1792712534d745da0382310144752be1914fdf2af",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "evidence/nat_fib_two.json",
+        "task_path": "tasks/nat_fib_two.json",
+        "proof_path": "proofs/nat_fib_two.json",
+        "replay_path": "replays/nat_fib_two.lean",
+        "task_sha256": "eb428e85556ddce33d667b3b639f2a3bb79abc36bf08f40f3101f83262bbc6cf",
+        "proof_sha256": "9c646140e7055751eb04a8c94a43ab4312965c747d5c61c6e33864d33728575f",
+        "replay_sha256": "9d68c53a9579e2aad54e18d0f7d62f1b55edc32043ab3b7fd0f51e0f34aed7d6",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.IntFibPort.fib_two",
+          "comparison_path": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_two.lean",
+          "comparison_sha256": "c003dc84566713aec984c95c89f24dcf7d977829cf1b2ea5c433c96edd000bbd",
+          "fresh_import_path": "survey/int-fib-signed-base-cohort/host/IntFibFresh_fib_two.lean",
+          "fresh_import_sha256": "eb93a171e23330b67f88e78a2224d6d86763c52dccb8b6a1e7cdf901795d01d1",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "iFib 2=1"
+        }
+      },
+      "normalizedType": "iFib 2=1"
+    },
+    {
+      "source": "Int.fib_neg_one",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "signed-int-fibonacci-whole-function-defeq-parity-recursive-graph",
+      "arithmeticStatement": "[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",0,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],0]]]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",1],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",1],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",2]],1],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",4]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",3]]],[\"v\",4]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"+\",[\"v\",1],[\"v\",0]],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",2]]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",3]]]],[\"v\",4]]]],[\"+\",[\"v\",2],[\"v\",1]]]]]]]]]]]],[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",1],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",1],[\"v\",1]]]],1]]]]]]]]]",
+      "bridge": "Peanlib.IntFibPort.fib_neg_one",
+      "bridgeFile": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_neg_one.lean",
+      "bridgeSHA256": "b28ed6738a80852612a34fbfdd34476ced80245f01019e2b29f575baffd52b23",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibSupport.lean",
+          "sha256": "d9300a8a097980b279a83873ccec8da34a7b32be761859408d16a7cdba70fb48",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_start_one.lean",
+          "sha256": "b892595c8b0f9519096e0450084c03a3c40ff35af43e489525fa06784ec90a0e",
+          "axioms": []
+        },
+        {
+          "path": "survey/enat-full-power-cohort/host/ENatPowGraphRealize.lean",
+          "sha256": "41d3e73a2dd2ad69b42067a5e86c1bafdf5078b2f447650fe430ea9bbfa1b00b",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_total.lean",
+          "sha256": "42da909316c773071ed49ac90286c3eafbffcab75865da51ff8bdbbc70e74e96",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-completion-cohort/host/IntDivExtSupport.lean",
+          "sha256": "9549f31feefe73342005e5f287a4b4306f4a88fcd64c0115f4de78a1e667b402",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-divmod-auto-cohort/host/IntDivGraph.lean",
+          "sha256": "9f9fb3cc772816954855eb7736505befeef0b89fbbbed6605ab7982658549343",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/IntCongrBridge.lean",
+          "sha256": "66747bbfca9b3b77c58e34044e91f292802d0cf82dbe9493fcdde57c39e9ccdf",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/SignedEncoding.lean",
+          "sha256": "84559e54ba6e63cc57c8542f2d0a6d0c3798a214101f6273f6ecd430f7d73857",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/IntSemantic.lean",
+          "sha256": "4a879303b93749df6c6006328e17cd73c3003104c7a3070036d2dad5d339469c",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "replays/fib_total.lean",
+          "sha256": "20c8612e40e952133e87b7c1792712534d745da0382310144752be1914fdf2af",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "evidence/fib_start_one.json",
+        "task_path": "tasks/fib_start_one.json",
+        "proof_path": "proofs/fib_start_one.json",
+        "replay_path": "replays/fib_start_one.lean",
+        "task_sha256": "6a78ec90706badb81fdc9c57f58f1343b64afbd5694fd34a6bd69f9b9c973c39",
+        "proof_sha256": "17048a4ec98ada1c38f4357b670373e8bdaefd82799201a0661ab3ffaf2d3679",
+        "replay_sha256": "2574b2644157b4998b3bcad2082cdc187c0b51923b0c7e8e3443187e0fbce166",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.IntFibPort.fib_neg_one",
+          "comparison_path": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_neg_one.lean",
+          "comparison_sha256": "b28ed6738a80852612a34fbfdd34476ced80245f01019e2b29f575baffd52b23",
+          "fresh_import_path": "survey/int-fib-signed-base-cohort/host/IntFibFresh_fib_neg_one.lean",
+          "fresh_import_sha256": "e4b340f3a8b07b763a66afdb31f70c38aa60d232277129563fd2ccaeea19c860",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "iFib (-1)=1"
+        }
+      },
+      "normalizedType": "iFib (-1)=1"
+    },
+    {
+      "source": "Int.fib_neg_two",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "signed-int-fibonacci-whole-function-defeq-parity-recursive-graph",
+      "arithmeticStatement": "[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",0,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],0]]]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",1],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",1],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",2]],2],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",4]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",3]]],[\"v\",4]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"+\",[\"v\",1],[\"v\",0]],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",2]]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",3]]]],[\"v\",4]]]],[\"+\",[\"v\",2],[\"v\",1]]]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",2],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",2],[\"v\",1]]]],[\"v\",3]]]]]]]]]],[\"=\",[\"v\",0],1]]]",
+      "bridge": "Peanlib.IntFibPort.fib_neg_two",
+      "bridgeFile": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_neg_two.lean",
+      "bridgeSHA256": "422a0f370d12d93d00f3225f09cf469fbebbbeda9cf3794078a6c11850ea47f3",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibSupport.lean",
+          "sha256": "d9300a8a097980b279a83873ccec8da34a7b32be761859408d16a7cdba70fb48",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_nat_fib_two.lean",
+          "sha256": "ddc6946abb58cd4ca17715120621c3f62f17e2dd9db3f0beb4d8688e1ccd7da3",
+          "axioms": []
+        },
+        {
+          "path": "survey/enat-full-power-cohort/host/ENatPowGraphRealize.lean",
+          "sha256": "41d3e73a2dd2ad69b42067a5e86c1bafdf5078b2f447650fe430ea9bbfa1b00b",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_total.lean",
+          "sha256": "42da909316c773071ed49ac90286c3eafbffcab75865da51ff8bdbbc70e74e96",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-completion-cohort/host/IntDivExtSupport.lean",
+          "sha256": "9549f31feefe73342005e5f287a4b4306f4a88fcd64c0115f4de78a1e667b402",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-divmod-auto-cohort/host/IntDivGraph.lean",
+          "sha256": "9f9fb3cc772816954855eb7736505befeef0b89fbbbed6605ab7982658549343",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/IntCongrBridge.lean",
+          "sha256": "66747bbfca9b3b77c58e34044e91f292802d0cf82dbe9493fcdde57c39e9ccdf",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/SignedEncoding.lean",
+          "sha256": "84559e54ba6e63cc57c8542f2d0a6d0c3798a214101f6273f6ecd430f7d73857",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/IntSemantic.lean",
+          "sha256": "4a879303b93749df6c6006328e17cd73c3003104c7a3070036d2dad5d339469c",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "replays/fib_total.lean",
+          "sha256": "20c8612e40e952133e87b7c1792712534d745da0382310144752be1914fdf2af",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "evidence/nat_fib_two.json",
+        "task_path": "tasks/nat_fib_two.json",
+        "proof_path": "proofs/nat_fib_two.json",
+        "replay_path": "replays/nat_fib_two.lean",
+        "task_sha256": "eb428e85556ddce33d667b3b639f2a3bb79abc36bf08f40f3101f83262bbc6cf",
+        "proof_sha256": "9c646140e7055751eb04a8c94a43ab4312965c747d5c61c6e33864d33728575f",
+        "replay_sha256": "9d68c53a9579e2aad54e18d0f7d62f1b55edc32043ab3b7fd0f51e0f34aed7d6",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.IntFibPort.fib_neg_two",
+          "comparison_path": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_neg_two.lean",
+          "comparison_sha256": "422a0f370d12d93d00f3225f09cf469fbebbbeda9cf3794078a6c11850ea47f3",
+          "fresh_import_path": "survey/int-fib-signed-base-cohort/host/IntFibFresh_fib_neg_two.lean",
+          "fresh_import_sha256": "a26a2711b5b768144e1402f82c89309bc4ee1592404a9014c2ba68005cf0d489",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "iFib (-2)=-1"
+        }
+      },
+      "normalizedType": "iFib (-2)=-1"
+    },
+    {
+      "source": "Int.fib_of_nonneg",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "signed-int-fibonacci-whole-function-defeq-parity-recursive-graph",
+      "arithmeticStatement": "[\"all\",[\"ex\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",0,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],0]]]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",1],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",1],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",2]],[\"v\",6]],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",4]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",3]]],[\"v\",4]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"+\",[\"v\",1],[\"v\",0]],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",2]]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",3]]]],[\"v\",4]]]],[\"+\",[\"v\",2],[\"v\",1]]]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]]]]]",
+      "bridge": "Peanlib.IntFibPort.fib_of_nonneg",
+      "bridgeFile": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_of_nonneg.lean",
+      "bridgeSHA256": "b1474a5f37536d279d641042e074a8bbf589e11171d480ca207fe1e2659a8b1a",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibSupport.lean",
+          "sha256": "d9300a8a097980b279a83873ccec8da34a7b32be761859408d16a7cdba70fb48",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_total.lean",
+          "sha256": "42da909316c773071ed49ac90286c3eafbffcab75865da51ff8bdbbc70e74e96",
+          "axioms": []
+        },
+        {
+          "path": "survey/enat-full-power-cohort/host/ENatPowGraphRealize.lean",
+          "sha256": "41d3e73a2dd2ad69b42067a5e86c1bafdf5078b2f447650fe430ea9bbfa1b00b",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_total.lean",
+          "sha256": "42da909316c773071ed49ac90286c3eafbffcab75865da51ff8bdbbc70e74e96",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-completion-cohort/host/IntDivExtSupport.lean",
+          "sha256": "9549f31feefe73342005e5f287a4b4306f4a88fcd64c0115f4de78a1e667b402",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-divmod-auto-cohort/host/IntDivGraph.lean",
+          "sha256": "9f9fb3cc772816954855eb7736505befeef0b89fbbbed6605ab7982658549343",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/IntCongrBridge.lean",
+          "sha256": "66747bbfca9b3b77c58e34044e91f292802d0cf82dbe9493fcdde57c39e9ccdf",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/SignedEncoding.lean",
+          "sha256": "84559e54ba6e63cc57c8542f2d0a6d0c3798a214101f6273f6ecd430f7d73857",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/IntSemantic.lean",
+          "sha256": "4a879303b93749df6c6006328e17cd73c3003104c7a3070036d2dad5d339469c",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "evidence/fib_total.json",
+        "task_path": "tasks/fib_total.json",
+        "proof_path": "proofs/fib_total.json",
+        "replay_path": "replays/fib_total.lean",
+        "task_sha256": "c1a0a1a795349250b57db48e4c6f023066a11718632f48f067c9ac9419f83da3",
+        "proof_sha256": "4e3ff6ecbd93328c0d988448ffcef783085e8b749b5806bf73be8e0d2290bbf5",
+        "replay_sha256": "20c8612e40e952133e87b7c1792712534d745da0382310144752be1914fdf2af",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.IntFibPort.fib_of_nonneg",
+          "comparison_path": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_of_nonneg.lean",
+          "comparison_sha256": "b1474a5f37536d279d641042e074a8bbf589e11171d480ca207fe1e2659a8b1a",
+          "fresh_import_path": "survey/int-fib-signed-base-cohort/host/IntFibFresh_fib_of_nonneg.lean",
+          "fresh_import_sha256": "3513368dc761ab61aaa8d12d935ea4d1649bbd8be8002834580b28509b0c1643",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "\u2200 {n:Int} (hn:0\u2264n), iFib n=(fibNat n.toNat:Int)"
+        }
+      },
+      "normalizedType": "\u2200 {n:Int} (hn:0\u2264n), iFib n=(fibNat n.toNat:Int)"
+    },
+    {
+      "source": "Int.fib_of_odd",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "signed-int-fibonacci-whole-function-defeq-parity-recursive-graph",
+      "arithmeticStatement": "[\"all\",[\"ex\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",0,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],0]]]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",1],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",1],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",2]],[\"v\",6]],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",4]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",3]]],[\"v\",4]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"+\",[\"v\",1],[\"v\",0]],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",2]]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",3]]]],[\"v\",4]]]],[\"+\",[\"v\",2],[\"v\",1]]]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]]]]]",
+      "bridge": "Peanlib.IntFibPort.fib_of_odd",
+      "bridgeFile": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_of_odd.lean",
+      "bridgeSHA256": "6f6f08b2cffebfed51c03d6798e63bc0efe077ad3cc418291bc15d4f94fd117f",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibSupport.lean",
+          "sha256": "d9300a8a097980b279a83873ccec8da34a7b32be761859408d16a7cdba70fb48",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_total.lean",
+          "sha256": "42da909316c773071ed49ac90286c3eafbffcab75865da51ff8bdbbc70e74e96",
+          "axioms": []
+        },
+        {
+          "path": "survey/enat-full-power-cohort/host/ENatPowGraphRealize.lean",
+          "sha256": "41d3e73a2dd2ad69b42067a5e86c1bafdf5078b2f447650fe430ea9bbfa1b00b",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_total.lean",
+          "sha256": "42da909316c773071ed49ac90286c3eafbffcab75865da51ff8bdbbc70e74e96",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-completion-cohort/host/IntDivExtSupport.lean",
+          "sha256": "9549f31feefe73342005e5f287a4b4306f4a88fcd64c0115f4de78a1e667b402",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-divmod-auto-cohort/host/IntDivGraph.lean",
+          "sha256": "9f9fb3cc772816954855eb7736505befeef0b89fbbbed6605ab7982658549343",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/IntCongrBridge.lean",
+          "sha256": "66747bbfca9b3b77c58e34044e91f292802d0cf82dbe9493fcdde57c39e9ccdf",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/SignedEncoding.lean",
+          "sha256": "84559e54ba6e63cc57c8542f2d0a6d0c3798a214101f6273f6ecd430f7d73857",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/IntSemantic.lean",
+          "sha256": "4a879303b93749df6c6006328e17cd73c3003104c7a3070036d2dad5d339469c",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "evidence/fib_total.json",
+        "task_path": "tasks/fib_total.json",
+        "proof_path": "proofs/fib_total.json",
+        "replay_path": "replays/fib_total.lean",
+        "task_sha256": "c1a0a1a795349250b57db48e4c6f023066a11718632f48f067c9ac9419f83da3",
+        "proof_sha256": "4e3ff6ecbd93328c0d988448ffcef783085e8b749b5806bf73be8e0d2290bbf5",
+        "replay_sha256": "20c8612e40e952133e87b7c1792712534d745da0382310144752be1914fdf2af",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.IntFibPort.fib_of_odd",
+          "comparison_path": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_of_odd.lean",
+          "comparison_sha256": "6f6f08b2cffebfed51c03d6798e63bc0efe077ad3cc418291bc15d4f94fd117f",
+          "fresh_import_path": "survey/int-fib-signed-base-cohort/host/IntFibFresh_fib_of_odd.lean",
+          "fresh_import_sha256": "131798e262dbd87be968d25dbd7709804ce0a4f04bdab0119eec008c61f79f42",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "\u2200 {n:Int} (hn:iOdd n), iFib n=(fibNat n.natAbs:Int)"
+        }
+      },
+      "normalizedType": "\u2200 {n:Int} (hn:iOdd n), iFib n=(fibNat n.natAbs:Int)"
+    },
+    {
+      "source": "Int.fib_two_mul_add_one_eq_natFib_natAbs",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "signed-int-fibonacci-whole-function-defeq-parity-recursive-graph",
+      "arithmeticStatement": "[\"all\",[\"ex\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",0,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],0]]]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",1],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",1],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",2]],[\"v\",6]],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",4]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",3]]],[\"v\",4]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"+\",[\"v\",1],[\"v\",0]],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",2]]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",3]]]],[\"v\",4]]]],[\"+\",[\"v\",2],[\"v\",1]]]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]]]]]",
+      "bridge": "Peanlib.IntFibPort.fib_two_mul_add_one_eq_natFib_natAbs",
+      "bridgeFile": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_two_mul_add_one_eq_natFib_natAbs.lean",
+      "bridgeSHA256": "1424d89b0a29cf4c4d4c01fa788dbc8253619fb701b7bbf06d83dee64b9a8e6c",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibSupport.lean",
+          "sha256": "d9300a8a097980b279a83873ccec8da34a7b32be761859408d16a7cdba70fb48",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_total.lean",
+          "sha256": "42da909316c773071ed49ac90286c3eafbffcab75865da51ff8bdbbc70e74e96",
+          "axioms": []
+        },
+        {
+          "path": "survey/enat-full-power-cohort/host/ENatPowGraphRealize.lean",
+          "sha256": "41d3e73a2dd2ad69b42067a5e86c1bafdf5078b2f447650fe430ea9bbfa1b00b",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_total.lean",
+          "sha256": "42da909316c773071ed49ac90286c3eafbffcab75865da51ff8bdbbc70e74e96",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-completion-cohort/host/IntDivExtSupport.lean",
+          "sha256": "9549f31feefe73342005e5f287a4b4306f4a88fcd64c0115f4de78a1e667b402",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-divmod-auto-cohort/host/IntDivGraph.lean",
+          "sha256": "9f9fb3cc772816954855eb7736505befeef0b89fbbbed6605ab7982658549343",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/IntCongrBridge.lean",
+          "sha256": "66747bbfca9b3b77c58e34044e91f292802d0cf82dbe9493fcdde57c39e9ccdf",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/SignedEncoding.lean",
+          "sha256": "84559e54ba6e63cc57c8542f2d0a6d0c3798a214101f6273f6ecd430f7d73857",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/IntSemantic.lean",
+          "sha256": "4a879303b93749df6c6006328e17cd73c3003104c7a3070036d2dad5d339469c",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "evidence/fib_total.json",
+        "task_path": "tasks/fib_total.json",
+        "proof_path": "proofs/fib_total.json",
+        "replay_path": "replays/fib_total.lean",
+        "task_sha256": "c1a0a1a795349250b57db48e4c6f023066a11718632f48f067c9ac9419f83da3",
+        "proof_sha256": "4e3ff6ecbd93328c0d988448ffcef783085e8b749b5806bf73be8e0d2290bbf5",
+        "replay_sha256": "20c8612e40e952133e87b7c1792712534d745da0382310144752be1914fdf2af",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.IntFibPort.fib_two_mul_add_one_eq_natFib_natAbs",
+          "comparison_path": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_two_mul_add_one_eq_natFib_natAbs.lean",
+          "comparison_sha256": "1424d89b0a29cf4c4d4c01fa788dbc8253619fb701b7bbf06d83dee64b9a8e6c",
+          "fresh_import_path": "survey/int-fib-signed-base-cohort/host/IntFibFresh_fib_two_mul_add_one_eq_natFib_natAbs.lean",
+          "fresh_import_sha256": "5ea93fb08dbb1eeb011aa1a0983beecbc9c5478f4c034cb074d5149d1e1d3947",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "\u2200 {n:Int}, iFib (2*n+1)=(fibNat (2*n+1).natAbs:Int)"
+        }
+      },
+      "normalizedType": "\u2200 {n:Int}, iFib (2*n+1)=(fibNat (2*n+1).natAbs:Int)"
+    },
+    {
+      "source": "Int.fib_two_mul_add_one_pos",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "signed-int-fibonacci-whole-function-defeq-parity-recursive-graph",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",0,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],0]]]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",1],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",1],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",2]],[\"v\",6]],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",4]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",3]]],[\"v\",4]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"+\",[\"v\",1],[\"v\",0]],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",2]]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",3]]]],[\"v\",4]]]],[\"+\",[\"v\",2],[\"v\",1]]]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]]],[\"lt\",0,[\"v\",0]]]]]]",
+      "bridge": "Peanlib.IntFibPort.fib_two_mul_add_one_pos",
+      "bridgeFile": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_two_mul_add_one_pos.lean",
+      "bridgeSHA256": "ab4f032630706795611e531d6a59e1f5fb86ecc5f6b0ed129443299200c01cc4",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibSupport.lean",
+          "sha256": "d9300a8a097980b279a83873ccec8da34a7b32be761859408d16a7cdba70fb48",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_positive.lean",
+          "sha256": "6f6b4bf6c1337726907d4ae1f8eaab2670e5fe34869aa52fdc420554cfc4248d",
+          "axioms": []
+        },
+        {
+          "path": "survey/enat-full-power-cohort/host/ENatPowGraphRealize.lean",
+          "sha256": "41d3e73a2dd2ad69b42067a5e86c1bafdf5078b2f447650fe430ea9bbfa1b00b",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_total.lean",
+          "sha256": "42da909316c773071ed49ac90286c3eafbffcab75865da51ff8bdbbc70e74e96",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-completion-cohort/host/IntDivExtSupport.lean",
+          "sha256": "9549f31feefe73342005e5f287a4b4306f4a88fcd64c0115f4de78a1e667b402",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-divmod-auto-cohort/host/IntDivGraph.lean",
+          "sha256": "9f9fb3cc772816954855eb7736505befeef0b89fbbbed6605ab7982658549343",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/IntCongrBridge.lean",
+          "sha256": "66747bbfca9b3b77c58e34044e91f292802d0cf82dbe9493fcdde57c39e9ccdf",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/SignedEncoding.lean",
+          "sha256": "84559e54ba6e63cc57c8542f2d0a6d0c3798a214101f6273f6ecd430f7d73857",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/IntSemantic.lean",
+          "sha256": "4a879303b93749df6c6006328e17cd73c3003104c7a3070036d2dad5d339469c",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "replays/fib_total.lean",
+          "sha256": "20c8612e40e952133e87b7c1792712534d745da0382310144752be1914fdf2af",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "evidence/fib_positive.json",
+        "task_path": "tasks/fib_positive.json",
+        "proof_path": "proofs/fib_positive.json",
+        "replay_path": "replays/fib_positive.lean",
+        "task_sha256": "af65838d236cca602040a17844382d750b66b7a07e66de34b37a69244e180de4",
+        "proof_sha256": "7a5027fcde898d157267ba8b73c323e154e65241c8c2b326d2961a4334339a0b",
+        "replay_sha256": "0ce773ed4348adaabe7ecc7c96cbc31647eab7c20c0040db14b9ca7e9dd275fd",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.IntFibPort.fib_two_mul_add_one_pos",
+          "comparison_path": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_two_mul_add_one_pos.lean",
+          "comparison_sha256": "ab4f032630706795611e531d6a59e1f5fb86ecc5f6b0ed129443299200c01cc4",
+          "fresh_import_path": "survey/int-fib-signed-base-cohort/host/IntFibFresh_fib_two_mul_add_one_pos.lean",
+          "fresh_import_sha256": "86cb9189c174e5a008ac047a314e1024ec016686c7618d9b7d6b0680ccb33338",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "\u2200 {n:Int}, 0<iFib (2*n+1)"
+        }
+      },
+      "normalizedType": "\u2200 {n:Int}, 0<iFib (2*n+1)"
+    },
+    {
+      "source": "Int.fib_eq_zero",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "signed-int-fibonacci-whole-function-defeq-parity-recursive-graph",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",0,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],0]]]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",1],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",1],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",2]],[\"v\",6]],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",4]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",3]]],[\"v\",4]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"+\",[\"v\",1],[\"v\",0]],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",2]]]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",3]]]],[\"v\",4]]]],[\"+\",[\"v\",2],[\"v\",1]]]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]]],[\"lt\",0,[\"v\",0]]]]]]",
+      "bridge": "Peanlib.IntFibPort.fib_eq_zero",
+      "bridgeFile": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_eq_zero.lean",
+      "bridgeSHA256": "6a75cfcf428e0f3290af154ba1976798aeb799ac5c8d00d15c64948b67bd8b9d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibSupport.lean",
+          "sha256": "d9300a8a097980b279a83873ccec8da34a7b32be761859408d16a7cdba70fb48",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_positive.lean",
+          "sha256": "6f6b4bf6c1337726907d4ae1f8eaab2670e5fe34869aa52fdc420554cfc4248d",
+          "axioms": []
+        },
+        {
+          "path": "survey/enat-full-power-cohort/host/ENatPowGraphRealize.lean",
+          "sha256": "41d3e73a2dd2ad69b42067a5e86c1bafdf5078b2f447650fe430ea9bbfa1b00b",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-fib-signed-base-cohort/host/IntFibReplay_fib_total.lean",
+          "sha256": "42da909316c773071ed49ac90286c3eafbffcab75865da51ff8bdbbc70e74e96",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-completion-cohort/host/IntDivExtSupport.lean",
+          "sha256": "9549f31feefe73342005e5f287a4b4306f4a88fcd64c0115f4de78a1e667b402",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-divmod-auto-cohort/host/IntDivGraph.lean",
+          "sha256": "9f9fb3cc772816954855eb7736505befeef0b89fbbbed6605ab7982658549343",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/IntCongrBridge.lean",
+          "sha256": "66747bbfca9b3b77c58e34044e91f292802d0cf82dbe9493fcdde57c39e9ccdf",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/SignedEncoding.lean",
+          "sha256": "84559e54ba6e63cc57c8542f2d0a6d0c3798a214101f6273f6ecd430f7d73857",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-tranche-one/host/IntSemantic.lean",
+          "sha256": "4a879303b93749df6c6006328e17cd73c3003104c7a3070036d2dad5d339469c",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "replays/fib_total.lean",
+          "sha256": "20c8612e40e952133e87b7c1792712534d745da0382310144752be1914fdf2af",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "evidence/fib_positive.json",
+        "task_path": "tasks/fib_positive.json",
+        "proof_path": "proofs/fib_positive.json",
+        "replay_path": "replays/fib_positive.lean",
+        "task_sha256": "af65838d236cca602040a17844382d750b66b7a07e66de34b37a69244e180de4",
+        "proof_sha256": "7a5027fcde898d157267ba8b73c323e154e65241c8c2b326d2961a4334339a0b",
+        "replay_sha256": "0ce773ed4348adaabe7ecc7c96cbc31647eab7c20c0040db14b9ca7e9dd275fd",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.IntFibPort.fib_eq_zero",
+          "comparison_path": "survey/int-fib-signed-base-cohort/host/IntFibPort_fib_eq_zero.lean",
+          "comparison_sha256": "6a75cfcf428e0f3290af154ba1976798aeb799ac5c8d00d15c64948b67bd8b9d",
+          "fresh_import_path": "survey/int-fib-signed-base-cohort/host/IntFibFresh_fib_eq_zero.lean",
+          "fresh_import_sha256": "be275b3cf768a544da621b303f20a27f6657839b12074c74885febe0233e0b44",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "\u2200 {n:Int}, iFib n=0\u2194n=0"
+        }
+      },
+      "normalizedType": "\u2200 {n:Int}, iFib n=0\u2194n=0"
+    }
+  ]
+}

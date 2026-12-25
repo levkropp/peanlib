@@ -1,0 +1,8 @@
+fn head(&self, v: V) -> (V, u32) {
+        let n = self.node(v);
+        if n.tag == Tag::App {
+            (V::of_field(n.a), n.c)
+        } else {
+            (v, 0)
+        }
+    }

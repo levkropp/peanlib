@@ -1,0 +1,24 @@
+pub(super) fn push_all(&mut self, env: EnvId, vals: &[V]) -> R<EnvId> {
+        let t = self.envs[env.0 as usize];
+        let depth = if t.frame || t.len == 0 {
+            0
+        } else {
+            usize::from(t.depth)
+        };
+        // `push` makes a frame at the push that would make a run of `ENV_RUN + 1` nodes.
+        let run = ENV_RUN + 1;
+        let first = run - depth;
+        let framed = if vals.len() < first {
+            0
+        } else {
+            first + run * ((vals.len() - first) / run)
+        };
+        let mut e = env;
+        if framed > 0 {
+            e = self.frame_over_run(env, &vals[..framed])?;
+        }
+        for &v in &vals[framed..] {
+            e = self.push(e, v)?;
+        }
+        Ok(e)
+    }

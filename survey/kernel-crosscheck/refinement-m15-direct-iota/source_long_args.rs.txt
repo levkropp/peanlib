@@ -1,0 +1,13 @@
+fn long_args(&self, mut n: Node) -> smallvec::SmallVec<[V; 16]> {
+        let mut args = smallvec::SmallVec::from_elem(V::NONE, n.c as usize);
+        // Its parts, the last one first.
+        loop {
+            let (end, own) = (n.c as usize, own_args(n.c) as usize);
+            let at = n.b as usize;
+            args[end - own..end].copy_from_slice(&self.spine[at..at + own]);
+            if end == own {
+                return args;
+            }
+            n = self.node(self.spine[at - 1]);
+        }
+    }
