@@ -1,0 +1,21 @@
+host exact gcdint_auto_9adacbee47cfd45d 1 5.17
+host exact gcdint_auto_9c0b040f13e1d440 2 2.71
+host exact gcdint_auto_c95630e3aae19b61 2 11.67
+host failed gcdint_auto_3df982177d5d46d1 0 1
+/workspace/scratch/ea06fa646b6d/gcd-int-next/host/GcdIntPort_3df982177d5d46d1.lean:32:8: error: Function expected at
+  stableIffBridge (signedModPairCF m n a b) (modMagnitudeCF (↑(m.lcm n)) a b)
+    (fun h => ⟨stableModEq m a b fun k => h fun p => k p.left, stableModEq n a b fun k => h fun p => k p.right⟩)
+    (stableModEq (↑(m.lcm n)) a b)
+but this term has type
+  ¬((¬(SignedModN m.natAbs a b → SignedModN n.natAbs a b → False) → SignedModN (↑(m.lcm n)).natAbs a b) →
+        (SignedModN (↑(m.lcm n)).natAbs a b → ¬(SignedModN m.natAbs a b → SignedModN n.natAbs a b → False)) → False) ↔
+    (a ≡ b [ZMOD m] ∧ a ≡ b [ZMOD n] ↔ a ≡ b [ZMOD ↑(m.lcm n)])
+
+Note: Expected a function because this term is being applied to the argument
+  H
+/workspace/scratch/ea06fa646b6d/gcd-int-next/host/GcdIntPort_3df982177d5d46d1.lean:39:0: error: Axioms in Int.modEq_and_modEq_iff_modEq_lcm: [sorryAx]
+
+
+real	0m26.664s
+user	0m23.464s
+sys	0m3.385s

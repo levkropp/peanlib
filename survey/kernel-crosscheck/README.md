@@ -58,3 +58,23 @@ This research is tracked separately from source coverage. The old stock gate
 remains mandatory until the actual implementation guarantee exists. Related
 work: [Lean4Lean](https://arxiv.org/abs/2403.14064) and the official Lean
 reference on [independent external kernels](https://lean-lang.org/doc/reference/latest/External-Kernels/).
+
+The [first refinement research milestone](refinement-m1/README.md) records
+stock-kernel-checked model soundness lemmas for the universe-level guard and
+the actual Peanis proof-term dependency inventory. Its source-execution
+assumption is explicit and not yet discharged for the shipped Rust kernel.
+Finite upstream trace tests passed but are not a universal correctness proof.
+
+The [second milestone](refinement-m2/README.md) mechanically extracts a
+pinned Rust universe-guard path and proves a checker-specific conditional
+soundness theorem plus fail-closed validation of its modeled data. The
+actual pointer/atomic arena invariant, broader type checker, extraction
+trust and binary correspondence are still open. This is not a release gate.
+
+The [third milestone](refinement-m3/README.md) contains an isolated research
+patch to the actual Rust theorem guard, a source-tied checked model and
+integrated tests. The modified prototype rejects malformed modeled rows and
+conservatively declines on fuel exhaustion; it is **not** an upstream-ready
+behavior-preserving full checker or proof of the shipped binary. Pointer and
+publication semantics, intended data binding, full inferences and the
+serialization/axiom closure acceptance path remain open.

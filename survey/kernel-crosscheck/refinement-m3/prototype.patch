@@ -1,0 +1,94 @@
+diff --git a/engines/slean-kernel/src/nbe/decl.rs b/engines/slean-kernel/src/nbe/decl.rs
+index ba1fbad..4af3425 100644
+--- a/engines/slean-kernel/src/nbe/decl.rs
++++ b/engines/slean-kernel/src/nbe/decl.rs
+@@ -339,7 +339,7 @@ impl<const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader> Vk<'_,
+             ConstantInfo::Thm(t) => {
+                 self.safety = DefinitionSafety::Safe;
+                 let l = self.check_header(&t.cval)?;
+-                if !crate::level::LevelOps::normalizes_to_zero(&self.st, l) {
++                if self.st.checked_zero_level(l, 128) != Some(true) {
+                     let detail = Detail::ThmTypeIsNotProp(t.cval.name, t.cval.ty);
+                     return reject_as(Rejection::closed(detail));
+                 }
+diff --git a/engines/slean-term/src/local.rs b/engines/slean-term/src/local.rs
+index 69e1b1c..1b37e7c 100644
+--- a/engines/slean-term/src/local.rs
++++ b/engines/slean-term/src/local.rs
+@@ -224,6 +224,41 @@ impl<'a> Local<'a> {
+         unsafe { free_entries(strs, lists, &self.nats, &self.mdatas, &self.syntaxes) };
+     }
+ 
++    /// Research prototype: validate the entire represented level before deciding zero.
++    /// Fails closed on holes, absent rows or exhaustion. The Frozen base must be immutable
++    /// and correctly published; the underlying Chunked::try_get pointer proof is still needed.
++    pub fn checked_zero_level(&self, l: LevelId, fuel: u32) -> Option<bool> {
++        if fuel == 0 {
++            return None;
++        }
++        let node = if l.0 & LOCAL_BIT != 0 {
++            self.levels.get(local_index(l.0))?
++        } else {
++            if l.0 >= self.base.data.len(crate::store::K_LEVEL) {
++                return None;
++            }
++            self.base.data.levels.try_get(l.0)?
++        };
++        match node.kind {
++            LevelKind::Hole => None,
++            LevelKind::Zero => Some(true),
++            LevelKind::Succ => {
++                self.checked_zero_level(LevelId(node.a), fuel - 1)?;
++                Some(false)
++            }
++            LevelKind::Max => {
++                let a = self.checked_zero_level(LevelId(node.a), fuel - 1)?;
++                let b = self.checked_zero_level(LevelId(node.b), fuel - 1)?;
++                Some(a && b)
++            }
++            LevelKind::IMax => {
++                self.checked_zero_level(LevelId(node.a), fuel - 1)?;
++                self.checked_zero_level(LevelId(node.b), fuel - 1)
++            }
++            LevelKind::Param | LevelKind::MVar => Some(false),
++        }
++    }
++
+     fn push<T>(v: &mut Vec<T>, x: T) -> u32 {
+         let i = v.len();
+         assert!(i < LOCAL_BIT as usize - 1, "slean-term local store is full");
+@@ -746,3 +781,34 @@ mod tests {
+         assert_eq!(l.expr_view(v), ExprView::FVar(FVarId(0)));
+     }
+ }
++
++#[cfg(test)]
++mod checked_level_research_tests {
++    use super::*;
++    use crate::Store;
++
++    #[test]
++    fn theorem_guard_validates_real_arena_rows() {
++        let frozen = Store::new().freeze();
++        let mut s = frozen.local();
++        let z = LevelId::ZERO;
++        let n = s.mk_name_from_dotted("research");
++        let p = s.mk_param(n);
++        let t = s.mk_imax(p, z);
++        let u = s.mk_succ(z);
++        assert_eq!(s.checked_zero_level(z, 1), Some(true));
++        assert_eq!(s.checked_zero_level(p, 1), Some(false));
++        assert_eq!(s.checked_zero_level(t, 2), Some(true));
++        assert_eq!(s.checked_zero_level(u, 2), Some(false));
++        assert_eq!(s.checked_zero_level(t, 1), None);
++        assert_eq!(s.checked_zero_level(LevelId::NONE, 2), None);
++        assert_eq!(s.checked_zero_level(LevelId(900_000), 2), None);
++        // Deliberately corrupt the isolated local arena: real Hole decoder would say zero.
++        let hole = LevelId(Local::push(&mut s.levels, LevelNode::default()));
++        assert_eq!(s.level_view(hole), LevelView::Zero);
++        assert_eq!(s.checked_zero_level(hole, 1), None);
++        // An iMax with a hole in its otherwise ignored left branch must also be rejected.
++        let corrupt = s.mk_imax(hole, z);
++        assert_eq!(s.checked_zero_level(corrupt, 2), None);
++    }
++}

@@ -187,3 +187,14 @@ source equivalence with a fresh PA check. A separate
 potential throughput gains but is not an implementation soundness proof.
 The official pinned Lean implementation remains mandatory for all release
 verification.
+
+The ninth parallel release adds 90 distinct exact source slots: 39 extended
+natural number sources (the full finite/infinite sentinel encoding), 15
+signed gcd/lcm sources, 10 further valuation sources, 19 scalar natural
+factorization sources, three finite-index list enumeration sources, and four
+bit-index construction sources. Separate factorization and bitwise encoding
+work establishes clean computational views; the factorization gateway has
+independent PA totality/functionality receipts and is not counted as a source
+port itself. The extended naturals include original full-domain top/finite
+laws and arithmetic/order conversions, not finite specializations of generic
+WithTop theorems. All counted proofs are checked using pinned stock Lean.

@@ -1,0 +1,79 @@
+[
+  {
+    "source": "Int.gcd_emod",
+    "id": "gcdmore_auto_d0ef47a60487611d",
+    "alias": "gcdmore_auto_int_gcd_emod",
+    "kind": "signed_gcd_equivalent_divisors",
+    "theorem": "theorem gcdmore_auto_int_gcd_emod : \u2200 (x n:Int), Int.gcd (x%n) n=Int.gcd x n := by\n  intro x n\n  exact Replay_gcdmore_auto_d0ef47a60487611d.exportedNegative x.natAbs (x%n).natAbs n.natAbs (Int.gcd (x%n) n) (Int.gcd x n)\n    ((nGcdIff _ _ _).mpr rfl) ((nGcdIff _ _ _).mpr rfl) (fun d hd=>by\n      have D:(d:Int)\u2223n := (dvdMagnitudeCF _ _).mpr ((nDvdIff _ _).mp hd)\n      have H:d\u2223(x%n).natAbs \u2194 d\u2223x.natAbs :=\n        (dvdMagnitudeCF (d:Int) (x%n)).symm.trans ((commonDvdCF (d:Int) n x D).trans (dvdMagnitudeCF (d:Int) x))\n      exact (nBiIff (nDvdIff _ _) (nDvdIff _ _)).mpr H)",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.ne_zero_of_gcd",
+    "id": "gcdmore_auto_f0960f6f91c80cc1",
+    "alias": "gcdmore_auto_int_ne_zero_of_gcd",
+    "kind": "gcd_zero_zero_unique",
+    "theorem": "theorem gcdmore_auto_int_ne_zero_of_gcd : \u2200 (x y:Int), Int.gcd x y\u22600 \u2192 x\u22600\u2228y\u22600 := by\n  intro x y h\n  by_cases hx:x=0\n  \u00b7 by_cases hy:y=0\n    \u00b7 subst x;subst y\n      exact False.elim (h (Replay_gcdmore_auto_f0960f6f91c80cc1.exportedNegative (Nat.gcd 0 0) ((nGcdIff _ _ _).mpr rfl)))\n    \u00b7 exact Or.inr hy\n  \u00b7 exact Or.inl hx",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.ModEq.cancel_right_div_gcd",
+    "id": "gcdmore_auto_3f80740b144d118e",
+    "alias": "gcdmore_auto_int_modeq_cancel_right_div_gcd",
+    "kind": "dvd_reduced_factor",
+    "theorem": "theorem gcdmore_auto_int_modeq_cancel_right_div_gcd : \u2200 (m a b c:Int), 0<m \u2192 Int.ModEq m (a*c) (b*c) \u2192 Int.ModEq (m/(Int.gcd m c:Int)) a b := by\n  intro m a b c hm h\n  let g:=Int.gcd m c\n  let q:=m.natAbs/g\n  let x:=(b-a).natAbs\n  have D := (modeq_auto_int_modeq_iff_dvd m (a*c) (b*c)).mp h\n  rw [\u2190subMulCF] at D\n  have E := (dvdMagnitudeCF _ _).mp D\n  rw [natAbsMulCF] at E\n  rw [Nat.mul_comm] at E\n  have K := Replay_gcdmore_auto_3f80740b144d118e.exportedNegative m.natAbs c.natAbs g q x ((nltIff _ _).mpr (nonzeroPositiveMagnitudeCF m hm)) \n    ((nGcdIff _ _ _).mpr rfl) ((ndivIff _ _ _).mpr rfl) ((nDvdIff _ _).mpr E)\n  have F : q \u2223 (b-a).natAbs := (nDvdIff _ _).mp K\n  apply (modeq_auto_int_modeq_iff_dvd _ _ _).mpr\n  apply (dvdMagnitudeCF _ _).mpr\n  rw [positiveDivMagnitudeCF _ _ hm]\n  exact F",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.ModEq.cancel_left_div_gcd",
+    "id": "gcdmore_auto_3f80740b144d118e",
+    "alias": "gcdmore_auto_int_modeq_cancel_left_div_gcd",
+    "kind": "dvd_reduced_factor",
+    "theorem": "theorem gcdmore_auto_int_modeq_cancel_left_div_gcd : \u2200 (m a b c:Int), 0<m \u2192 Int.ModEq m (c*a) (c*b) \u2192 Int.ModEq (m/(Int.gcd m c:Int)) a b := by\n  intro m a b c hm h\n  let g:=Int.gcd m c\n  let q:=m.natAbs/g\n  let x:=(b-a).natAbs\n  have D := (modeq_auto_int_modeq_iff_dvd m (c*a) (c*b)).mp h\n  rw [\u2190mulSubCF] at D\n  have E := (dvdMagnitudeCF _ _).mp D\n  rw [natAbsMulCF] at E\n  skip\n  have K := Replay_gcdmore_auto_3f80740b144d118e.exportedNegative m.natAbs c.natAbs g q x ((nltIff _ _).mpr (nonzeroPositiveMagnitudeCF m hm)) \n    ((nGcdIff _ _ _).mpr rfl) ((ndivIff _ _ _).mpr rfl) ((nDvdIff _ _).mpr E)\n  have F : q \u2223 (b-a).natAbs := (nDvdIff _ _).mp K\n  apply (modeq_auto_int_modeq_iff_dvd _ _ _).mpr\n  apply (dvdMagnitudeCF _ _).mpr\n  rw [positiveDivMagnitudeCF _ _ hm]\n  exact F",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.gcd_def",
+    "id": "gcdmore_upstream_gcd_unique",
+    "alias": "gcdmore_auto_int_gcd_def",
+    "kind": "definitional-graph-spelling",
+    "upstream": "gcd_unique",
+    "theorem": "theorem gcdmore_auto_int_gcd_def : \u2200 (a b:Int), Int.gcd a b=Nat.gcd a.natAbs b.natAbs := by\n  intro a b\n  exact Replay_gcdmore_upstream_gcd_unique.exportedNegative a.natAbs b.natAbs (Int.gcd a b) (Nat.gcd a.natAbs b.natAbs) ((nGcdIff _ _ _).mpr rfl) ((nGcdIff _ _ _).mpr rfl)",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.lcm_def",
+    "id": "gcdmore_upstream_lcm_unique",
+    "alias": "gcdmore_auto_int_lcm_def",
+    "kind": "definitional-graph-spelling",
+    "upstream": "lcm_unique",
+    "theorem": "theorem gcdmore_auto_int_lcm_def : \u2200 (a b:Int), Int.lcm a b=Nat.lcm a.natAbs b.natAbs := by\n  intro a b\n  exact Replay_gcdmore_upstream_lcm_unique.exportedNegative a.natAbs b.natAbs (Int.lcm a b) (Nat.lcm a.natAbs b.natAbs) ((nLcmIff _ _ _).mpr rfl) ((nLcmIff _ _ _).mpr rfl)",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.gcd_ofNat_negSucc",
+    "id": "gcdmore_upstream_gcd_unique",
+    "alias": "gcdmore_auto_int_gcd_ofnat_negsucc",
+    "kind": "definitional-graph-spelling",
+    "upstream": "gcd_unique",
+    "theorem": "theorem gcdmore_auto_int_gcd_ofnat_negsucc : \u2200 (a b:Nat), Int.gcd (a:Int) (Int.negSucc b)=Nat.gcd a (b+1) := by\n  intro a b\n  exact Replay_gcdmore_upstream_gcd_unique.exportedNegative a (b+1) (Int.gcd (a:Int) (Int.negSucc b)) (Nat.gcd a (b+1)) ((nGcdIff _ _ _).mpr rfl) ((nGcdIff _ _ _).mpr rfl)",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.gcd_negSucc_ofNat",
+    "id": "gcdmore_upstream_gcd_unique",
+    "alias": "gcdmore_auto_int_gcd_negsucc_ofnat",
+    "kind": "definitional-graph-spelling",
+    "upstream": "gcd_unique",
+    "theorem": "theorem gcdmore_auto_int_gcd_negsucc_ofnat : \u2200 (a b:Nat), Int.gcd (Int.negSucc a) (b:Int)=Nat.gcd (a+1) b := by\n  intro a b\n  exact Replay_gcdmore_upstream_gcd_unique.exportedNegative (a+1) b (Int.gcd (Int.negSucc a) (b:Int)) (Nat.gcd (a+1) b) ((nGcdIff _ _ _).mpr rfl) ((nGcdIff _ _ _).mpr rfl)",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.gcd_negSucc_negSucc",
+    "id": "gcdmore_upstream_gcd_unique",
+    "alias": "gcdmore_auto_int_gcd_negsucc_negsucc",
+    "kind": "definitional-graph-spelling",
+    "upstream": "gcd_unique",
+    "theorem": "theorem gcdmore_auto_int_gcd_negsucc_negsucc : \u2200 (a b:Nat), Int.gcd (Int.negSucc a) (Int.negSucc b)=Nat.gcd (a+1) (b+1) := by\n  intro a b\n  exact Replay_gcdmore_upstream_gcd_unique.exportedNegative (a+1) (b+1) (Int.gcd (Int.negSucc a) (Int.negSucc b)) (Nat.gcd (a+1) (b+1)) ((nGcdIff _ _ _).mpr rfl) ((nGcdIff _ _ _).mpr rfl)",
+    "normalizedType": null
+  }
+]

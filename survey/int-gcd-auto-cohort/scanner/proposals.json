@@ -1,0 +1,50 @@
+[
+  {
+    "source": "Int.gcd_right_comm",
+    "id": "gcdint_auto_9adacbee47cfd45d",
+    "alias": "gcdint_auto_int_gcd_right_comm",
+    "kind": "nat_gcd_right_comm",
+    "theorem": "theorem gcdint_auto_int_gcd_right_comm : \u2200 (a b c:Int), Int.gcd (Int.gcd a b:Int) c = Int.gcd (Int.gcd a c:Int) b := by\n  intro a b c\n  let A:=a.natAbs;let B:=b.natAbs;let C:=c.natAbs\n  let G:=Nat.gcd A B;let H:=Nat.gcd G C\n  let X:=Nat.gcd A C;let Y:=Nat.gcd X B\n  exact Replay_gcdint_auto_9adacbee47cfd45d.exportedNegative A B C G H X Y ((nGcdIff _ _ _).mpr rfl) ((nGcdIff _ _ _).mpr rfl)\n    ((nGcdIff _ _ _).mpr rfl) ((nGcdIff _ _ _).mpr rfl)",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.gcd_eq_one_of_gcd_mul_right_eq_one_left",
+    "id": "gcdint_auto_9c0b040f13e1d440",
+    "alias": "gcdint_auto_int_gcd_eq_one_of_gcd_mul_right_eq_one_left",
+    "kind": "nat_coprime_of_dvd_right",
+    "theorem": "theorem gcdint_auto_int_gcd_eq_one_of_gcd_mul_right_eq_one_left : \u2200 (a:Int) (m n:Nat), Int.gcd a ((m:Int)*(n:Int))=1 \u2192 Int.gcd a (m:Int)=1 := by\n  intro a m n h\n  have hc:Nat.Coprime a.natAbs (m*n):=h\n  have D:m\u2223m*n:=\u27e8n,rfl\u27e9\n  exact (nCoprimeIff _ _).mp (Replay_gcdint_auto_9c0b040f13e1d440.exportedNegative a.natAbs m (m*n) ((nDvdIff _ _).mpr D) ((nCoprimeIff _ _).mpr hc))",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.gcd_eq_one_of_gcd_mul_right_eq_one_right",
+    "id": "gcdint_auto_9c0b040f13e1d440",
+    "alias": "gcdint_auto_int_gcd_eq_one_of_gcd_mul_right_eq_one_right",
+    "kind": "nat_coprime_of_dvd_right",
+    "theorem": "theorem gcdint_auto_int_gcd_eq_one_of_gcd_mul_right_eq_one_right : \u2200 (a:Int) (m n:Nat), Int.gcd a ((m:Int)*(n:Int))=1 \u2192 Int.gcd a (n:Int)=1 := by\n  intro a m n h\n  have hc:Nat.Coprime a.natAbs (m*n):=h\n  have D:n\u2223m*n:=\u27e8m,Nat.mul_comm m n\u27e9\n  exact (nCoprimeIff _ _).mp (Replay_gcdint_auto_9c0b040f13e1d440.exportedNegative a.natAbs n (m*n) ((nDvdIff _ _).mpr D) ((nCoprimeIff _ _).mpr hc))",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.dvd_of_dvd_mul_left_of_gcd_one",
+    "id": "gcdint_auto_c95630e3aae19b61",
+    "alias": "gcdint_auto_int_dvd_of_dvd_mul_left_of_gcd_one",
+    "kind": "nat_coprime_dvd_mul_right",
+    "theorem": "theorem gcdint_auto_int_dvd_of_dvd_mul_left_of_gcd_one : \u2200 (a b c:Int), a\u2223b*c \u2192 Int.gcd a c=1 \u2192 a\u2223b := by\n  intro a b c hd hc\n  have D:= (dvdMagnitudeCF _ _).mp hd\n  rw [natAbsMulCF] at D\n  skip\n  have H := Replay_gcdint_auto_c95630e3aae19b61.exportedNegative b.natAbs c.natAbs a.natAbs ((nCoprimeIff _ _).mpr hc)\n  exact (dvdMagnitudeCF _ _).mpr (((nBiIff (nDvdIff _ _) (nDvdIff _ _)).mp H).mp D)",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.dvd_of_dvd_mul_right_of_gcd_one",
+    "id": "gcdint_auto_c95630e3aae19b61",
+    "alias": "gcdint_auto_int_dvd_of_dvd_mul_right_of_gcd_one",
+    "kind": "nat_coprime_dvd_mul_right",
+    "theorem": "theorem gcdint_auto_int_dvd_of_dvd_mul_right_of_gcd_one : \u2200 (a b c:Int), a\u2223b*c \u2192 Int.gcd a b=1 \u2192 a\u2223c := by\n  intro a b c hd hc\n  have D:= (dvdMagnitudeCF _ _).mp hd\n  rw [natAbsMulCF] at D\n  rw [Nat.mul_comm] at D\n  have H := Replay_gcdint_auto_c95630e3aae19b61.exportedNegative c.natAbs b.natAbs a.natAbs ((nCoprimeIff _ _).mpr hc)\n  exact (dvdMagnitudeCF _ _).mpr (((nBiIff (nDvdIff _ _) (nDvdIff _ _)).mp H).mp D)",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.modEq_and_modEq_iff_modEq_lcm",
+    "id": "gcdint_auto_3df982177d5d46d1",
+    "alias": "gcdint_auto_int_modeq_and_modeq_iff_modeq_lcm",
+    "kind": "int_mod_eq_lcm_bidir",
+    "theorem": "theorem gcdint_auto_int_modeq_and_modeq_iff_modeq_lcm : \u2200 (a b m n:Int), Int.ModEq m a b \u2227 Int.ModEq n a b \u2194 Int.ModEq (Int.lcm m n:Int) a b := by\n  intro a b m n\n  let A:=(encode a).pos+(encode b).neg\n  let B:=(encode a).neg+(encode b).pos\n  let l:=Nat.lcm m.natAbs n.natAbs\n  have H := Replay_gcdint_auto_3df982177d5d46d1.exportedNegative m.natAbs n.natAbs A B l ((nLcmIff _ _ _).mpr rfl)\n  exact (stableIffBridge (signedModPairCF m n a b)\n    (modMagnitudeCF (Int.lcm m n:Int) a b)\n    (fun h=> \u27e8stableModEq m a b (fun k=>h (fun p=>k p.1)),stableModEq n a b (fun k=>h (fun p=>k p.2))\u27e9)\n    (stableModEq (Int.lcm m n:Int) a b)).mp H",
+    "normalizedType": null
+  }
+]
