@@ -33,8 +33,9 @@ Use `tools/calculus.mjs` to register ordinary proof steps and import the generat
 
 ## Private replay artifact handoff for new batch workers
 
-A freshly verified arithmetic receipt can opt into retaining the two already
-audited stock Lean objects in memory. Call
+A freshly verified receipt can opt into retaining its already audited stock
+Lean objects in memory: Replay alone for graph-only certificates, or Replay
+and Arithmetic when a checked arithmetic sidecar exists. Call
 `worker.verify(task, draft, {retainArtifacts: true})`, then
 `saveResult(result, privateReceiptDirectory)` as usual and
 `installReplayArtifacts(result, privateReceiptDirectory)` (from
@@ -46,7 +47,7 @@ into a real private `.work` receipt directory. A resumed worker must compile
 normally. Do not publish compiled objects or change the separate exact host
 module compilation and fresh-import audit. The public CLI/MCP default is
 unchanged. Reproduce the handoff regression with
-`node tests/replay-retention.mjs`; add `--mathlib` for a pinned Mathlib exact
+`node tests/replay-retention.mjs`; add `--replay-only` for a graph-only receipt, or `--mathlib` for a pinned Mathlib exact
 type and fresh import benchmark.
 
 ## Supplementary exact source-type release gate

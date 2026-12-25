@@ -12,9 +12,13 @@ import {inventory,receipt,paths} from './records.mjs'
 import {read,here,line,json,save,cli,trialSession,pin,sha,run} from './environment.mjs'
 
 export function catalog(){
-  const ids=inventory(),uses=new Map()
+  const ids=inventory(),uses=new Map(),auditedPremises=new Map()
   for(const id of ids){
-    receipt(id)
+    const evidence=receipt(id)
+    // Ephemeral metadata from this very audit, never a saved trust/cache
+    // record. Snapshot generation need not re-read every full replay just
+    // to recover its already checked ordinary-export premise.
+    auditedPremises.set(id,evidence.ordinaryExportPremise)
     const [,,p]=json(paths(id).proof)
     const rows=p[0]==='library'?p[1]:[]
     for(const [k,F,D] of [...rows,[id,entries.get(id).formula,entries.get(id).script]]){
@@ -47,17 +51,17 @@ export function catalog(){
     }
     names.push({name:k,parameters:arguments_,depends,checkedIn:uses.get(k),sha256:sha(line(tuple))})
   }
-  return {rows,index:{theory:'pa',peanis:pin,names}}
+  return {rows,index:{theory:'pa',peanis:pin,names},auditedPremises}
 }
 export function refreshLibrary(write=false){
-  const {rows,index}=catalog()
+  const {rows,index,auditedPremises}=catalog()
   for(const [file,items] of [['pa.json',rows],['index.json',index],['formulas.json',{theory:'pa',peanis:pin,definitions}]]){
     const text=Array.isArray(items)?'[\n'+items.map(x=>JSON.stringify(x)).join(',\n')+'\n]\n':
       JSON.stringify(items,null,2)+'\n'
     if(write)save(file,text)
     assert.ok(existsSync(here(file))&&read(file)===text,'Regenerate '+file+' using node tools/library.mjs build')
   }
-  return {rows,index}
+  return {rows,index,auditedPremises}
 }
 
 import {specialize,expand} from './specialize.mjs'

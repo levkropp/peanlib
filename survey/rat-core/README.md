@@ -1,0 +1,12 @@
+# Reduced Rat and NNRat PA representation
+
+This is the first isolated exact Rat/NNRat tranche. The source Rat carrier is the pinned Lean structure containing an Int numerator and positive Nat denominator, with the actual gcd-reduced invariant. NNRat's source subtype uses a choice-bearing instance expression; the equivalent NNQ carrier uses the identical rational comparison algorithm in terms of its computational Boolean field. NNQ projections retain the actual source rational value, natural magnitude numerator, and denominator.
+
+The bridge independently defines integer/natural embeddings and total inversion (including Rat inverse zero = zero). It interprets reducedness as the PA common-divisor relation using the already verified GraphHost gcd witnesses. Signed inversion and the natural-to-NNRat embedding use constructor-case arguments instead of classical integer comparison lemmas. The canonical cross-product uniqueness certificate shows, for two reduced nonnegative fractions with positive denominator, that equality of cross-products implies equality of both coordinates. The zero denominator proof forces denominator 1 when a canonical numerator vanishes; the actual rational equality proof uses both coordinates. Other PA arithmetic receipts handle positive/nonzero denominators and inversion's total denominator graph. Unused PA receipts for zero pair arithmetic and the converse cross-product implication are retained for reuse, but award no source coverage by themselves.
+
+There are 22 exact source matches from seven used PA certificates. Each exact alias imports its actual arithmetic export; source definitionally equal type and empty proof axiom dependencies are checked in compilation and a fresh import. Original source type dependencies are separately tested: 2 direct raw types have no dependencies; 20 normalized types require proof-field normalization. The normalized artifacts use fresh kernel DefEq + typed-let assignment to the original type, and retain individual reports from the actual grouped import output. Both metadata positions explicitly list original type dependencies, including [] for direct rows.
+
+Reproduce using pinned Peanis and Mathlib workspace:
+
+    node survey/rat-core/generate.mjs
+    python survey/rat-core/exact.py

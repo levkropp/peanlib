@@ -133,16 +133,33 @@ export function lookup(data,name){
     needs:id?(needs??[]):undefined,files:id?paths(id):undefined,counterpart}
 }
 
+// The initial source inspector is a single known file. Embed just its
+// checked source row and aligned research metadata in the generated header
+// rather than downloading the entire Data catalog on every first visit.
+function initialSourceShard(catalog){
+ const file=catalog.files.get('Data/Nat/Dist')
+ if(!file)return null
+ const wrapper='globalThis.PeanlibScopeCatalog.add('
+ const src=read('docs/scope-catalog/'+file.key+'.js').trimEnd()
+ assert.ok(src.startsWith(wrapper)&&src.endsWith(');'),'Unexpected scope catalog wrapper')
+ const [key,rows]=JSON.parse('['+src.slice(wrapper.length,-2)+']')
+ assert.equal(key,file.key)
+ const matches=rows.filter(([path])=>path===file.path)
+ assert.equal(matches.length,1,'Missing or duplicate initial scope row')
+ assert.equal(matches[0][1].length,file.decls.length,'Initial scope/source row mismatch')
+ return {revision:catalog.manifest.revision,source:[file.path,file.blob,file.imports,file.decls],scope:matches[0]}
+}
 export function snapshot(){
   const data=inventory()
   const {all,summary,files,grouped,compared,translated}=data
-  const {index,rows}=refreshLibrary()
+  const {index,rows,auditedPremises}=refreshLibrary()
   const matchById=new Map([...compared].map(([n,c])=>[c.id,n]))
   const translatedById=new Map([...translated].map(([n,id])=>[id,n]))
   let explicit=0
   const names=index.names.map((row,i)=>{
     const name=matchById.get(row.name)||null
-    const {ordinaryExportPremise}=receipt(row.name)
+    assert.ok(auditedPremises.has(row.name),'Missing audited library receipt '+row.name)
+    const ordinaryExportPremise=auditedPremises.get(row.name)
     if(ordinaryExportPremise)explicit++
     return [row.name,row.parameters,row.depends,name,Boolean(ordinaryExportPremise),rows[i][1],
       translatedById.get(row.name)??null,Boolean(arithmeticFor(rows[i][1]))]
@@ -150,7 +167,7 @@ export function snapshot(){
   const goals=[...all.values()].map(x=>[x.name,x.path,x.line,x.task[1],x.requires,x.sha256,
     compared.get(x.name)?.id??null,compared.get(x.name)?.statement??null,compared.get(x.name)?.needs??[],translated.get(x.name)??null,data.typeAxioms.get(x.name),compared.get(x.name)?.exactView??null])
   const outline=files.map(x=>[x.path,x.key,x.verified,x.recognized,x.total,x.unknown,x.others,x.state,x.paOnly,x.nat,x.outside])
-  return {header:{summary,grouped,files:outline,peanis:pin,lemmas:names.length,explicit,supplemental:data.supplemental},
+  return {header:{summary,grouped,files:outline,peanis:pin,lemmas:names.length,explicit,supplemental:data.supplemental,home:initialSourceShard(data.catalog)},
     arithmetic:{goals},library:{names,definitions:json('formulas.json').definitions}}
 }
 

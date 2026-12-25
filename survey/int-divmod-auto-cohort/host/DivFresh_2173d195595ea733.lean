@@ -1,0 +1,10 @@
+import DivPort_2173d195595ea733
+
+open Lean Meta Elab Command in
+run_cmd liftTermElabM do
+  let s ← getConstInfo ``Int.div_lt_iff_of_dvd_of_pos
+  let t ← getConstInfo ``Peanlib.SignedDiv.divorder_auto_int_div_lt_iff_of_dvd_of_pos
+  unless ← isDefEq s.type t.type do throwError "Type mismatch: Int.div_lt_iff_of_dvd_of_pos"
+  let ax ← collectAxioms ``Peanlib.SignedDiv.divorder_auto_int_div_lt_iff_of_dvd_of_pos
+  unless ax.isEmpty do throwError "Axioms in Int.div_lt_iff_of_dvd_of_pos: {ax}"
+  logInfo "exact zero-axiom: Int.div_lt_iff_of_dvd_of_pos"

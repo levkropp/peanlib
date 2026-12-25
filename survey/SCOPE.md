@@ -135,3 +135,17 @@ pinned Mathlib environment against their raw type-dependency metadata:
 196 dependencies-bearing normalized types and zero metadata discrepancies.
 The new supplemental-type-dependencies release gate is mandatory for new
 cohorts and does not establish PA proof acceptance by itself.
+The sixth parallel release adds 92 exact source theorem types: 36 signed
+integer cancellation/division/parity ports, 36 rational and nonnegative
+rational representation/order ports, 12 new structural Nat power/binomial
+bounds, and eight new digit reconstruction/modular ports. An overlap on
+Nat.ofDigits_singleton was retained as independent evidence but not counted
+twice. All 577 supplementary source types were independently audited against
+their recorded raw type dependencies, with 246 normalized types and no
+metadata discrepancies. See [the fixed holdout](scope-holdout/README.md) for
+a diagnostic of remaining encoding gaps (40 targeted names, not an
+estimate of total arithmetizability and not proof credit). The proof
+pipeline now supports read-only receipt reuse and opt-in Replay-only
+handoff for graph certificates; no historical proof hash was changed by
+these improvements. The initial explorer uses a prehydrated source shard
+without loading the entire default-directory catalog.

@@ -5,6 +5,23 @@ import {json,read,sha} from '../tools/environment.mjs'
 import {floorPercent,inventory,lookup} from '../tools/progress.mjs'
 const catalog=loadCatalog(), empty=new Map(), ledger=json('sources/scope-evidence.json')
 const base=supplementalCoverage(catalog,empty,empty,ledger),first=base.exact[0]
+// Sharing an already audited physical receipt must not bypass another
+// source's own hash assertions or let it substitute an artifact path.
+const shared=Map.groupBy(ledger.entries.filter(e=>e.paCertificate?.exact_import),e=>{
+ const c=e.paCertificate;return JSON.stringify([c.evidence_path,c.task_path,c.proof_path,c.replay_path])
+})
+const pair=[...shared.values()].find(group=>group.length>1)?.slice(0,2)
+assert.ok(pair,'Expected an existing shared source receipt')
+const pairLedger={...ledger,entries:pair}
+assert.equal(supplementalCoverage(catalog,empty,empty,pairLedger).exact.length,2)
+const wrongClaim=structuredClone(pairLedger)
+wrongClaim.entries[1].paCertificate.task_sha256='0'.repeat(64)
+assert.throws(()=>supplementalCoverage(catalog,empty,empty,wrongClaim))
+const different=base.exact.find(r=>r.task!==pair[0].paCertificate.task_sha256)
+assert.ok(different)
+const wrongPath=structuredClone(pairLedger)
+wrongPath.entries[1].paCertificate.proof_path=different.proofPath
+assert.throws(()=>supplementalCoverage(catalog,empty,empty,wrongPath))
 assert.ok(first,'The evidence ledger must have a checked supplemental port')
 // Normalized evidence is a separate mode, never a claim of zero axioms in the
 // original source type. Run the same metadata mutation regression even before

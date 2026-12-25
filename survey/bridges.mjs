@@ -161,9 +161,18 @@ export function pureModule(rows){
 // Private Lean names contain a numeric component. Quoted dot notation
 // would look up a different name. Preserve the exact constructor sequence.
 export function sourceName(name){
-  assert.match(name,/^[A-Za-z_][A-Za-z0-9_.'₀-₉]*$/u)
-  if(!/\.\d+\.|[₀-₉]/u.test(name))return '``'+name
-  return name.split('.').reduce((p,s)=>/^\d+$/.test(s)?
+  // Keep every existing canonical name's emitted spelling unchanged. Lean
+  // identifiers can also end in ! or ?; for these use explicit Name string
+  // constructors just as for private/numeric components. Never interpolate
+  // punctuation-bearing identifiers directly into generated Lean syntax.
+  const plain=/^[A-Za-z_][A-Za-z0-9_.'₀-₉]*$/u.test(name)
+  const parts=name.split('.')
+  if(!plain){
+    const ident=/^[A-Za-z_][A-Za-z0-9_'₀-₉]*[!?]?$/u
+    assert.ok(/[!?]/.test(name)&&ident.test(parts[0])&&parts.slice(1).every(s=>ident.test(s)||/^\d+$/.test(s)),'Unsupported Lean source identifier '+name)
+  }
+  if(plain&&!/\.\d+\.|[₀-₉]/u.test(name))return '``'+name
+  return parts.reduce((p,s)=>/^\d+$/.test(s)?
     '(Lean.Name.mkNum '+p+' '+s+')':'(Lean.Name.mkStr '+p+' '+JSON.stringify(s)+')',
     'Lean.Name.anonymous')
 }

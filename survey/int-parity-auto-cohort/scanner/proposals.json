@@ -1,0 +1,30 @@
+[
+  {
+    "source": "Int.two_dvd_mul_add_one",
+    "id": "parity_auto_b8af3e86c00a9ca6",
+    "alias": "parity_auto_int_two_dvd_mul_add_one",
+    "code": "even_signed",
+    "theorem": "theorem parity_auto_int_two_dvd_mul_add_one (x:Int) : (2:Int) \u2223 x*(x+1) := by\n  exact (dvdBridge (natCode 2) (rawMul (encode x) (rawAdd (encode x) (natCode 1))) (natCode_correct 2)\n    (mul_correct _ _ (decode_encode x) (add_correct _ _ (decode_encode x) (natCode_correct 1)))).mp\n    (Replay_parity_auto_b8af3e86c00a9ca6.exportedNegative (encode x).pos (encode x).neg)"
+  },
+  {
+    "source": "Int.two_not_dvd_two_mul_add_one",
+    "id": "parity_auto_1d921390e94fc229",
+    "alias": "parity_auto_int_two_not_dvd_two_mul_add_one",
+    "code": "odd_signed",
+    "theorem": "theorem parity_auto_int_two_not_dvd_two_mul_add_one (x:Int) : \u00ac ((2:Int) \u2223 2*x+1) := by\n  exact (not_congr (dvdBridge (natCode 2) (rawAdd (rawMul (natCode 2) (encode x)) (natCode 1)) (natCode_correct 2)\n    (add_correct _ _ (mul_correct _ _ (natCode_correct 2) (decode_encode x)) (natCode_correct 1)))).mp\n    (Replay_parity_auto_1d921390e94fc229.exportedNegative (encode x).pos (encode x).neg)"
+  },
+  {
+    "source": "Int.emod_two_eq_zero_or_one",
+    "id": "parity_auto_b08834f2b77d044a",
+    "alias": "parity_auto_int_emod_two_eq_zero_or_one",
+    "code": "small_rem",
+    "theorem": "theorem parity_auto_int_emod_two_eq_zero_or_one (x:Int) : x%2=0 \u2228 x%2=1 := by\n  obtain \u27e8r,e,hr,_\u27e9 := remRep x 2 (Nat.succ_pos 1)\n  by_cases h:r=0\n  \u00b7 exact Or.inl (e.trans (congrArg Int.ofNat h))\n  \u00b7 exact Or.inr (e.trans (congrArg Int.ofNat (Replay_parity_auto_b08834f2b77d044a.exportedNegative r ((negLeIff r.succ 2).mpr hr) h)))"
+  },
+  {
+    "source": "Int.one_emod_two",
+    "id": "parity_auto_2cb428c759281d5d",
+    "alias": "parity_auto_int_one_emod_two",
+    "code": "one_rem",
+    "theorem": "theorem parity_auto_int_one_emod_two : (1:Int)%2=1 := by\n  exact congrArg Int.ofNat (Replay_parity_auto_2cb428c759281d5d.exportedNegative (1/2:Nat) (1%2:Nat) (Peanlib.Compare.splitNat (Nat.succ_pos 1) 1))"
+  }
+]

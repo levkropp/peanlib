@@ -14,6 +14,12 @@ for(const chunk of Object.keys(manifest.chunks)){
  run('docs/catalog/'+chunk+'.js');run('docs/scope-catalog/'+chunk+'.js');assert.equal(source[0],scope[0]);assert.equal(source[1].length,scope[1].length)
  for(let i=0;i<source[1].length;i++){
   const [path,,,decls]=source[1][i], [p,meta]=scope[1][i];assert.equal(p,path);assert.equal(meta.length,decls.length);assert.ok(S.files[path]);files++
+  if(path==='Data/Nat/Dist'){
+   const warm=ctx.Peanlib_header.home
+   assert.equal(warm.revision,manifest.revision)
+   assert.equal(JSON.stringify(warm.source),JSON.stringify(source[1][i]))
+   assert.equal(JSON.stringify(warm.scope),JSON.stringify(scope[1][i]))
+  }
   const counted=S.files[path].flat().reduce((a,[,n])=>a+n,0);assert.equal(counted,meta.length);rows+=meta.length
   for(const [lane,evidence,status]of meta){assert.ok(S.lanes[lane]&&S.evidence[evidence]&&S.statuses[status])}
  }

@@ -38,6 +38,9 @@ const quickSuite=[
   ()=>node('tests/scope-coverage.mjs'),
   ()=>node('tests/supplemental-type-dependencies.mjs'),
   ()=>node('tests/scope-ui.mjs'),
+  ()=>node('tests/source-names.mjs'),
+  ()=>node('tests/receipt-index.mjs'),
+  ()=>node('tests/scope-home.mjs'),
   ()=>node('survey/targets.mjs','--screen'),
   ()=>node('tests/linear.mjs'),
   ()=>node('tests/arithmetic.mjs'),
@@ -143,6 +146,7 @@ if(!quick){
     },
     ()=>node('tests/module.mjs'),
     ()=>node('tests/replay-retention.mjs'),
+    ()=>node('tests/replay-retention.mjs','--replay-only'),
     ()=>node('tools/tasks.mjs','check'),
     ()=>node('tools/verify.mjs','--jobs',jobs),
     ()=>nodeEnv({...process.env,PEANLIB_JOBS:String(compareJobs)},'survey/compare.mjs','--pure')

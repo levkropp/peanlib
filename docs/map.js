@@ -38,7 +38,7 @@
   for(const [i,lane] of scope.d.lanes.entries())$('scopeLane').add(new Option(scope.label(i),lane))
   $('scopeLegend').innerHTML=scope.d.lanes.map((_,i)=>'<span><i class="mark" style="background:'+scope.color(i)+'"></i>'+esc(scope.label(i))+'</span>').join('')
   const loaded=new Set(),pending=new Map(),scopeLoaded=new Set(),scopePending=new Map()
-  globalThis.PeanlibScopeCatalog={add(key,rows){if(!Object.hasOwn(grouped,key))throw Error('Unknown scope catalog');for(const [path,data] of rows){const f=byPath.get(path);if(!f||f.key!==key)throw Error('Inconsistent scope catalog');f.scopeRows=data}scopeLoaded.add(key)}}
+  globalThis.PeanlibScopeCatalog={add(key,rows){if(!Object.hasOwn(grouped,key))throw Error('Unknown scope catalog');for(const [path,data] of rows){const f=byPath.get(path);if(!f||f.key!==key)throw Error('Inconsistent scope catalog');f.scopeRows=data;delete f.scopeByDecl}scopeLoaded.add(key)}}
   function loadScope(key){if(scopeLoaded.has(key))return Promise.resolve();if(!scopePending.has(key))scopePending.set(key,new Promise((ok,fail)=>{const node=document.createElement('script');node.src='scope-catalog/'+key+'.js';const error=()=>{scopePending.delete(key);fail(Error('Could not load scope catalog '+key))};node.onload=()=>scopeLoaded.has(key)?ok():error();node.onerror=error;document.head.appendChild(node)}));return scopePending.get(key)}
   function scopeOf(f,d){if(!f.scopeRows||!f.decls)return null;if(f.scopeRows.length!==f.decls.length)throw Error('Scope and source catalogs differ for '+f.path);if(!f.scopeByDecl)f.scopeByDecl=new Map(f.decls.map((row,i)=>[row,f.scopeRows[i]]));return f.scopeByDecl.get(d)||null}
   function matchesLane(f,d){const rec=scopeOf(f,d);return !$('scopeLane').value||(rec&&scope.accepts(rec[0],$('scopeLane').value))}
@@ -49,6 +49,7 @@
       if(!f||f.key!==key)throw Error('Inconsistent catalog '+path)
       f.imports=imports
       f.decls=decls
+      delete f.scopeByDecl;delete f.terms
     }
     loaded.add(key)
   }}
@@ -68,6 +69,14 @@
   function load(key){return Promise.all([loadBase(key),loadScope(key)])}
 
   const home=byPath.get('Data/Nat/Dist')??all[0]
+  // Optional warm row: do not mark its whole directory loaded. Global
+  // searches still load their ordinary complete source and scope catalogs.
+  const warm=Peanlib_header.home
+  if(warm?.revision===s.revision&&warm.source?.[0]===home.path&&warm.scope?.[0]===home.path&&
+      Array.isArray(warm.source[2])&&Array.isArray(warm.source[3])&&Array.isArray(warm.scope[1])&&
+      warm.source[3].length===warm.scope[1].length){
+    home.imports=warm.source[2];home.decls=warm.source[3];home.scopeRows=warm.scope[1]
+  }
   let colorMode='proof'
   let active=home,focus='',shown=all,view='map',at=0,rev=0,detailRev=0,filter='',matches=new Map()
   const size=10

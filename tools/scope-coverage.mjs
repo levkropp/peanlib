@@ -111,15 +111,25 @@ export function supplementalCoverage(catalog,compared,translated,ledger=json('so
     if(sourceNames.has(name))ambiguous.add(name)
     sourceNames.set(name,{path,line})
   }
-  const seen=new Set(),exact=[],pending=[]
+  const seen=new Set(),exact=[],pending=[],auditedReceipts=new Map()
   for(const entry of ledger.entries){
     if(entry.sourceKind!=='theorem'||!entry.paCertificate)continue
     const name=entry.source,c=entry.paCertificate
     assert.ok(!seen.has(name)&&sourceNames.has(name)&&!ambiguous.has(name),'Unknown or duplicate supplementary source '+name);seen.add(name)
     const base=normalized(dirname(c.evidence_path)),taskPath=c.task_path??base+'/task.json',proofPath=c.proof_path??base+'/proof.json',replayPath=c.replay_path??base+'/Replay.lean'
-    const receipt=json(c.evidence_path),task=read(taskPath),proof=read(proofPath),replay=read(replayPath)
-    const end='\nend Replay\n',pos=replay.indexOf(end);assert.ok(pos>0,name+' missing replay terminator')
-    assert.deepEqual(reportReplay(receipt.id,task,proof,replay.slice(0,pos+end.length),replay,receipt.verification,receipt.standalone),receipt,name+' proof receipt mismatch')
+    // One exact byte-for-byte artifact reference may serve multiple source
+    // types. Audit that receipt once in this invocation, keyed by ALL four
+    // artifact paths; still verify each source's claimed hashes and its
+    // separate exact-import proof/report below. No persistent cache.
+    const key=JSON.stringify([c.evidence_path,taskPath,proofPath,replayPath])
+    let receipt=auditedReceipts.get(key)
+    if(!receipt){
+      receipt=json(c.evidence_path)
+      const task=read(taskPath),proof=read(proofPath),replay=read(replayPath)
+      const end='\nend Replay\n',pos=replay.indexOf(end);assert.ok(pos>0,name+' missing replay terminator')
+      assert.deepEqual(reportReplay(receipt.id,task,proof,replay.slice(0,pos+end.length),replay,receipt.verification,receipt.standalone),receipt,name+' proof receipt mismatch')
+      auditedReceipts.set(key,receipt)
+    }
     assert.equal(receipt.peanis,pin);assert.equal(receipt.theory,'pa');assert.equal(receipt.sha256.task,c.task_sha256);assert.equal(receipt.sha256.proof,c.proof_sha256);assert.equal(receipt.sha256.replay,c.replay_sha256)
     const e=c.exact_import
     const row={name,...sourceNames.get(name),task:receipt.sha256.task,taskPath,proofPath,replayPath,evidencePath:c.evidence_path,exact:e??null}

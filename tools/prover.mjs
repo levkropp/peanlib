@@ -14,8 +14,10 @@ const stockEnvironment=()=>({...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''})
 const sources=result=>({
   'task.json':result.taskText,'proof.json':result.proofText,
   'Replay.lean':result.src,'evidence.json':serialize(result.evidence),
-  'Arithmetic.lean':result.arithmeticSource,
-  'arithmetic.json':JSON.stringify(result.summary.arithmetic,null,2)+'\n'
+  ...(result.arithmeticSource===undefined?{}:{
+    'Arithmetic.lean':result.arithmeticSource,
+    'arithmetic.json':JSON.stringify(result.summary.arithmetic,null,2)+'\n'
+  })
 })
 const sourceHashes=result=>Object.fromEntries(Object.entries(sources(result)).map(([name,text])=>[name,sha(text)]))
 function compilerVersion(dir){
@@ -40,6 +42,11 @@ export function installReplayArtifacts(result,out){
   assert.ok(path&&path!=='..'&&!path.startsWith('..'+sep)&&!isAbsolute(path),'Retained objects are allowed only in a private .work receipt directory')
   for(const [name,digest] of Object.entries(entry.sources))
     assert.equal(sha(readFileSync(join(dir,name))),digest,'Retained replay source mismatch: '+name)
+  // A graph-only receipt has no Arithmetic interpretation. Refuse stray
+  // sidecar files in that directory rather than letting a caller mistake
+  // unrelated artifacts for a checked arithmetic export.
+  if(!Object.hasOwn(entry.sources,'Arithmetic.lean'))for(const name of ['Arithmetic.lean','arithmetic.json','Arithmetic.olean'])
+    assert.ok(!existsSync(join(dir,name)),'Unexpected arithmetic sidecar for Replay-only handoff: '+name)
   assert.equal(compilerVersion(dir),entry.compiler,'Retained replay Lean identity mismatch')
   const files=Object.entries(entry.objects),installed=[]
   for(const [name,{bytes,digest}] of files){
@@ -107,8 +114,8 @@ export function prover(rows){
       const src=standaloneSource(raw)
       writeFileSync(replay,src,{flag:'wx'})
       const sidecar=arithmeticSource(task)
-      const stock=stockEnvironment(),compiler=retainArtifacts&&sidecar?compilerVersion(dir):null
-      const args=sidecar?['--root=.','-o','Replay.olean','Replay.lean']:['Replay.lean']
+      const stock=stockEnvironment(),compiler=retainArtifacts?compilerVersion(dir):null
+      const args=sidecar||retainArtifacts?['--root=.','-o','Replay.olean','Replay.lean']:['Replay.lean']
       const log=run('lean',args,{cwd:dir,env:stock})
       const evidence=reportReplay('result',taskText,proofText,raw,src,report,log)
       if(sidecar){
@@ -122,14 +129,16 @@ export function prover(rows){
         peanis,lean,sha256,zeroAxiomDeclarations,ordinaryExportPremise,imports:trial.imports,
         arithmetic:sidecar?.report??null}
       const result={ok:true,kernel:true,summary,src,taskText,proofText,evidence,arithmeticSource:sidecar?.src}
-      if(retainArtifacts&&sidecar){
+      if(retainArtifacts){
         const digests=sourceHashes(result)
         assert.equal(digests['task.json'],sha256.task)
         assert.equal(digests['proof.json'],sha256.proof)
         assert.equal(digests['Replay.lean'],sha256.replay)
-        assert.equal(digests['Arithmetic.lean'],sidecar.report.sha256)
+        if(sidecar)assert.equal(digests['Arithmetic.lean'],sidecar.report.sha256)
+        else assert.ok(!Object.hasOwn(digests,'Arithmetic.lean')&&summary.arithmetic===null)
         assert.match(compiler,/^Lean \(version 4\.33\.1,/)
-        const objects=Object.fromEntries([['Replay.olean',compiled],['Arithmetic.olean',naturalCompiled]].map(([name,path])=>{
+        const objectPaths=[['Replay.olean',compiled],...(sidecar?[['Arithmetic.olean',naturalCompiled]]:[])]
+        const objects=Object.fromEntries(objectPaths.map(([name,path])=>{
           const bytes=readFileSync(path)
           assert.ok(bytes.length,'Missing compiled object '+name)
           return [name,{bytes,digest:sha(bytes)}]
