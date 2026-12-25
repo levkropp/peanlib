@@ -1,0 +1,62 @@
+import '../tools/proofs.mjs'
+import {entries,vars,v,s,add,mul,eq,lt,le,neg,imp,impl,and,conj,all,every,ex,gens,gen,intro,intros,mp,both,left,right,unpack,obtain,witness,gap,via,sym,rw,lemma,apply,use,have,invoke,spec,cases,absurd,induct,congr} from '../tools/calculus.mjs'
+import {refl,zero,plus,times,weaken,change,convert,ltLe,leLt,posSucc,posPred,succLe,strict,unsucc,notLt,eqLE,ne,conflict,fromEq,notLe,trans,timesLt,plusLt,cancel,prev} from '../tools/order.mjs'
+import {fib as F,sub as S} from '../tools/graphs.mjs'
+import {readFib,fibZero,fibOne,sameFib,setFib,fibSum,fibValue,fibStep} from '../tools/fibonacci.mjs'
+import {fibAt,atFib,fibMono,fibNextLt,fibPos} from '../tools/fib-order.mjs'
+import {pos,forward,reverse} from '../tools/divisibility.mjs'
+import {subEq,subZero} from '../tools/truncated.mjs'
+const [n,m,g,h,a,b,c,d,k,i,j,r,u,w,z]=vars('gfN gfM gfG gfH gfA gfB gfC gfD gfK gfI gfJ gfR gfU gfW gfZ')
+const low=(n,g)=>fibAt(g,a=>le(a,n))
+const up=(n,g)=>fibAt(s(g),b=>lt(n,b))
+export const GF=(n,g)=>and(low(n,g),up(n,g))
+const maxProp=(n,g)=>{const [j,a]=vars('gfMaxI gfMaxV');return every([j,a],impl(F(j,a),le(j,s(n)),le(a,n),le(j,g)))}
+export const GS=(n,g)=>conj(le(g,s(n)),low(n,g),maxProp(n,g))
+const gsLow=(n,g,d='hyp')=>left(maxProp(n,g),right(le(g,s(n)),d))
+const gsMax=(n,g,d='hyp')=>right(low(n,g),right(le(g,s(n)),d))
+const maxAt=(n,g,j,a,h1='hyp',h2='hyp',h3='hyp')=>{const [u,t]=vars('maxAtI maxAtV');return invoke([u,t],[F(u,t),le(u,s(n)),le(t,n)],le(u,g),[j,a],[h1,h2,h3],gsMax(n,g))}
+const gfLow=(n,g,a,d='hyp',h='hyp')=>atFib(g,t=>le(t,n),a,h,left(up(n,g),d))
+const gfUp=(n,g,b,d='hyp',h='hyp')=>atFib(s(g),t=>lt(n,t),b,h,right(low(n,g),d))
+const fibBound=(n,a)=>convert(n,s(a),n,add(a,1),invoke([u],[F(n,u)],le(n,add(u,1)),[a],['hyp'],invoke([u],[],fibAt(u,x=>le(u,add(x,1))),[n],[],use('nat_le_fib_add_one'))))
+const gsUpper=gen(b,intro(notLe(b,n,intro(mp(lt(g,g),use('lt_irrefl',g),maxAt(n,g,s(g),b,'hyp',trans(s(g),s(b),s(n),fibBound(s(g),b),succLe(b,n)),'hyp'))))))
+lemma('scope_gf_search_root',[n,g],[GS(n,g)],GF(n,g),both(gsLow(n,g),gsUpper))
+const monoProof=readFib(g,a,readFib(s(h),b,conflict(m,b,gfUp(m,h,b),trans(b,a,m,fibMono(s(h),g,b,a,'hyp','hyp','hyp'),trans(a,n,m,gfLow(n,g,a),'hyp')))))
+lemma('scope_gf_mono',[n,m,g,h],[le(n,m),GF(n,g),GF(m,h)],le(g,h),notLt(h,g,intro(monoProof)))
+const leForward=intro(readFib(g,b,trans(a,b,n,fibMono(m,g,a,b,'hyp','hyp','hyp'),gfLow(n,g,b))))
+const leBackward=intro(notLt(g,m,intro(readFib(s(g),b,conflict(n,b,gfUp(n,g,b),trans(b,a,n,fibMono(s(g),m,b,a,'hyp','hyp','hyp'),'hyp'))))))
+lemma('scope_gf_le_iff',[n,g,m,a],[GF(n,g),F(m,a)],['iff',le(m,g),le(a,n)],both(leForward,leBackward))
+const leIff=apply('scope_gf_le_iff',[n,g,m,a])
+const ltF=intro(notLe(a,n,intro(conflict(g,m,'hyp',reverse(le(m,g),le(a,n),leIff)))))
+const ltR=intro(notLe(m,g,intro(conflict(n,a,'hyp',forward(le(m,g),le(a,n),leIff)))))
+lemma('scope_gf_lt_iff',[n,g,m,a],[GF(n,g),F(m,a)],['iff',lt(g,m),lt(n,a)],both(ltF,ltR))
+lemma('scope_gf_unique',[n,g,h],[GF(n,g),GF(n,h)],eq(g,h),eqLE(g,h,apply('scope_gf_mono',[n,n,g,h],[refl(n),'hyp','hyp']),apply('scope_gf_mono',[n,n,h,g],[refl(n),'hyp','hyp'])))
+const fLow=gen(b,intro(fromEq(b,a,sameFib(n,b,a))))
+const fNext0=change(t=>lt(t,b),0,a,sym(fibZero(a,setFib(n,0,a,'hyp'))),change(t=>lt(0,t),1,b,sym(fibOne(b,setFib(s(n),1,b,congr(u,s(u),n,0)))),posSucc(0)))
+const fNextOther=fibNextLt(n,a,b,strict(1,n,pos(n),intro(mp(eq(n,1),'hyp',sym()))),'hyp','hyp')
+const fNext=gen(b,intro(cases(lt(a,b),eq(n,0),fNext0,fNextOther)))
+lemma('scope_gf_fib_root',[n,a],[neg(eq(n,1)),F(n,a)],GF(a,n),both(fLow,fNext))
+lemma('scope_gf_fib_self',[n,a,g],[neg(eq(n,1)),F(n,a),GS(a,g)],eq(g,n),apply('scope_gf_unique',[a,g,n],[apply('scope_gf_search_root',[a,g]),apply('scope_gf_fib_root',[n,a])]))
+const gfzero_fwd=intro(apply('rp_zero_equal',[n],[unsucc(n,0,gfUp(n,g,1,'hyp',setFib(1,s(g),1,congr(u,s(u),0,g,sym()),use('fib_start_one'))))]))
+const gfzero_rev=intro(['dne',intro(readFib(g,a,conflict(0,a,fibPos(g,a,pos(g),'hyp'),change(t=>le(a,t),n,0,'hyp',gfLow(n,g,a)))) )])
+lemma('scope_gf_zero_iff',[n,g],[GF(n,g)],['iff',eq(g,0),eq(n,0)],both(gfzero_fwd,gfzero_rev))
+// Scope source graph wrappers, keeping every original source binder domain.
+lemma('scope_gf_fib_le',[n,g,a],[GS(n,g),F(g,a)],le(a,n),atFib(g,t=>le(t,n),a,'hyp',gsLow(n,g)))
+lemma('scope_gf_search_mono',[n,m,g,h],[le(n,m),GS(n,g),GS(m,h)],le(g,h),apply('scope_gf_mono',[n,m,g,h],['hyp',apply('scope_gf_search_root',[n,g]),apply('scope_gf_search_root',[m,h])]))
+lemma('scope_gf_search_le',[n,g,m,a],[GS(n,g),F(m,a)],['iff',le(m,g),le(a,n)],apply('scope_gf_le_iff',[n,g,m,a],[apply('scope_gf_search_root',[n,g]),'hyp']))
+lemma('scope_gf_search_lt',[n,g,m,a],[GS(n,g),F(m,a)],['iff',lt(g,m),lt(n,a)],apply('scope_gf_lt_iff',[n,g,m,a],[apply('scope_gf_search_root',[n,g]),'hyp']))
+lemma('scope_gf_fib_next',[n,g,b],[GS(n,g),F(s(g),b)],lt(n,b),gfUp(n,g,b,apply('scope_gf_search_root',[n,g])))
+lemma('scope_gf_search_zero',[n,g],[GS(n,g)],['iff',eq(g,0),eq(n,0)],apply('scope_gf_zero_iff',[n,g],[apply('scope_gf_search_root',[n,g])]))
+const f2=change(t=>F(2,t),add(0,1),1,'ring',fibStep(0,0,1,use('fib_start_zero'),use('fib_start_one')))
+const geTwo=reverse(le(2,g),le(1,n),apply('scope_gf_le_iff',[n,g,2,1],['hyp',f2]),pos(n))
+const gEq=via(add(2,k),sym(subEq(g,2,k,geTwo,'hyp')),'ring')
+const fibNextE=fibSum(s(k),c,a,b,'hyp',setFib(g,s(s(k)),a,'hyp'),setFib(s(g),s(s(s(k))),b,congr(u,s(u),g,s(s(k)))))
+const nEq= subEq(n,a,r,gfLow(n,g,a),'hyp')
+const crConflict=conflict(n,b,gfUp(n,g,b),convert(b,n,add(c,a),add(r,a),plus(c,r,a,a,'hyp',refl(a)),fibNextE,via(add(a,r),'ring',nEq)))
+const rLessC=notLe(c,r,intro(crConflict))
+const residProof=have(le(2,g),geTwo,have(eq(g,s(s(k))),gEq,readFib(s(k),c,readFib(s(g),b,unsucc(h,k,reverse(lt(h,s(k)),lt(r,c),apply('scope_gf_lt_iff',[r,h,s(k),c]),rLessC))))))
+lemma('scope_gf_residue_bound',[n,g,a,r,h,k],[neg(eq(n,0)),GF(n,g),F(g,a),S(n,a,r),GF(r,h),S(g,2,k)],le(h,k),residProof)
+lemma('scope_gf_search_residue',[n,g,a,r,h,k],[neg(eq(n,0)),GS(n,g),F(g,a),S(n,a,r),GS(r,h),S(g,2,k)],le(h,k),apply('scope_gf_residue_bound',[n,g,a,r,h,k],['hyp',apply('scope_gf_search_root',[n,g]),'hyp','hyp',apply('scope_gf_search_root',[r,h]),'hyp']))
+lemma('scope_gf_fib_strict',[m,n,a,b],[le(2,m),lt(m,n),F(m,a),F(n,b)],lt(a,b),readFib(s(m),c,ltLe(a,c,b,fibNextLt(m,a,c,'hyp','hyp','hyp'),fibMono(s(m),n,c,b,'hyp','hyp','hyp'))))
+const shiftLt=convert(s(add(m,2)),add(n,2),add(s(m),2),add(n,2),plus(s(m),n,2,2,'hyp',refl(2)))
+lemma('scope_gf_fib_add_two_strict',[m,n,a,b],[lt(m,n),F(add(m,2),a),F(add(n,2),b)],lt(a,b),apply('scope_gf_fib_strict',[add(m,2),add(n,2),a,b],[witness(m,'ring'),shiftLt,'hyp','hyp']))
+export const helpers=[...entries].filter(([id])=>id.startsWith('scope_gf_')).map(([id,r])=>[id,r.formula,r.script])

@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import {dirname,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {read,json,line,sha,pin} from './environment.mjs'
-import {inventory,paths,reportReplay,serialize} from './records.mjs'
+import {inventory,paths,reportReplay,serialize,assertReceiptRevision} from './records.mjs'
 import {pinTask,pinDraft} from './validate.mjs'
 import {revision} from '../survey/catalog.mjs'
 
@@ -25,7 +25,7 @@ const fromSupplemental=c=>{
 }
 const orderedHashes=r=>[r.task,r.proof,r.replay]
 const verifyReceiptIdentity=(r,label)=>{
- assert.equal(r.peanis,pin,label+' Peanis revision mismatch')
+ assertReceiptRevision(r,label)
  assert.equal(r.lean,'4.33.1',label+' Lean version mismatch')
  assert.equal(r.theory,'pa',label+' expected PA evidence')
  for(const f of ['task','proof','replay','emit'])digest(r.sha256?.[f],label+' '+f)
@@ -96,6 +96,7 @@ export function createReceiptIndex({canonicalIds=inventory(),ledger=json('source
   }
   return {taskPath:ref.taskPath,proofPath:ref.proofPath,replayPath:ref.replayPath,evidencePath:ref.evidencePath,
    sha256:structuredClone(fresh.sha256),peanis:fresh.peanis,lean:fresh.lean,theory:fresh.theory,
+   ...(fresh.receiptSchema?{receiptSchema:fresh.receiptSchema}:{}),
    auditedReceipt:true,recordedKernel:true,recordedStandalone:true,newKernelCheck:false,exactSourceCredit:false,
    ordinaryExportPremise:fresh.ordinaryExportPremise,zeroAxiomDeclarations:[...fresh.zeroAxiomDeclarations],
    sources:ref.claims.map(claim=>claim.kind==='canonical'?{kind:claim.kind,id:claim.id}:{kind:claim.kind,source:claim.source,exactPreviouslyRecorded:claim.exactPreviouslyRecorded}),

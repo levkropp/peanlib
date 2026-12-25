@@ -1,0 +1,149 @@
+(* Exact structural Peanis PA certificate checker prototype, pinned Peanis eeb77c79... *)
+datatype term = Var int | Zero | Succ term | Add (term * term) | Mul (term * term)
+datatype form = Bot | Eq (term * term) | Mem (term * int) | Imp (form * form) | AllN form | AllS form
+datatype law = Refl term | Injective (term * term) | Nonzero term | AddZero term | AddSucc (term * term) | MulZero term | MulSucc (term * term)
+datatype proof = Hole | Hyp | Law law | Intro proof | App (form * proof * proof) | Dne proof | GenN proof | GenS proof | SpecN (form * term * proof) | SpecS (form * int * proof) | Subst (form * term * term * proof * proof) | Ind form | Comp form
+fun tsub sigma t =
+  case t of Var i => sigma i | Zero => Zero
+  | Succ a => Succ (tsub sigma a)
+  | Add (a,b) => Add (tsub sigma a,tsub sigma b)
+  | Mul (a,b) => Mul (tsub sigma a,tsub sigma b)
+fun tup t = tsub (fn i => Var (i+1)) t
+fun liftN sigma i = if i=0 then Var 0 else tup (sigma (i-1))
+fun liftS sigma i = if i=0 then 0 else sigma (i-1)+1
+fun fsub n s p =
+  case p of Bot => Bot | Eq (a,b) => Eq (tsub n a,tsub n b)
+  | Mem (a,i) => Mem (tsub n a,s i)
+  | Imp (a,b) => Imp (fsub n s a,fsub n s b)
+  | AllN p => AllN (fsub (liftN n) s p)
+  | AllS p => AllS (fsub n (liftS s) p)
+fun atN p t = fsub (fn i => if i=0 then t else Var (i-1)) (fn i=>i) p
+fun upN p = fsub (fn i=>Var (i+1)) (fn i=>i) p
+fun step p = fsub (fn i=>if i=0 then Succ (Var 0) else Var i) (fn i=>i) p
+fun neg p = Imp (p,Bot)
+fun first p = case p of
+    Bot => True | Eq _ => True | Mem _ => False | AllS _ => False
+  | Imp (a,b) => first a andalso first b | AllN a => first a
+fun arith p = case p of
+    Bot => True | Eq _ => True | Mem _ => True | AllS _ => False
+  | Imp (a,b) => arith a andalso arith b | AllN a => arith a
+fun tscope n t = case t of Var i=>i<n | Zero=>True | Succ a=>tscope n a
+  | Add (a,b)=>tscope n a andalso tscope n b | Mul (a,b)=>tscope n a andalso tscope n b
+fun fscope n s p = case p of Bot=>True | Eq (a,b)=>tscope n a andalso tscope n b
+  | Mem (a,i)=>tscope n a andalso i<s | Imp (a,b)=>fscope n s a andalso fscope n s b
+  | AllN p=>fscope (n+1) s p | AllS p=>fscope n (s+1) p
+fun claim l = case l of Refl a=>Eq(a,a)
+  | Injective(a,b)=>Imp(Eq(Succ a,Succ b),Eq(a,b))
+  | Nonzero a=>neg(Eq(Succ a,Zero))
+  | AddZero a=>Eq(Add(a,Zero),a)
+  | AddSucc(a,b)=>Eq(Add(a,Succ b),Succ(Add(a,b)))
+  | MulZero a=>Eq(Mul(a,Zero),Zero)
+  | MulSucc(a,b)=>Eq(Mul(a,Succ b),Add(Mul(a,b),a))
+fun inductionAx p = Imp(atN p Zero,Imp(AllN(Imp(p,step p)),AllN p))
+fun member p xs = case xs of []=>False | q::qs=>p=q orelse member p qs
+fun mapUp xs = case xs of []=>[] | q::qs=>upN q::mapUp qs
+fun check gamma goal d = case d of
+    Hole=>False
+  | Hyp=>member goal gamma
+  | Law l=>goal=claim l
+  | Intro d=> (case goal of Imp(a,b)=>first a andalso check (a::gamma) b d | _=>False)
+  | App(a,f,x)=>first a andalso check gamma (Imp(a,goal)) f andalso check gamma a x
+  | Dne d=>check gamma (neg(neg goal)) d
+  | GenN d=>(case goal of AllN p=>check (mapUp gamma) p d | _=>False)
+  | GenS _=>False
+  | SpecN(p,t,d)=>first p andalso goal=atN p t andalso check gamma (AllN p) d
+  | SpecS _=>False
+  | Subst(p,a,b,e,d)=>first p andalso goal=atN p b andalso check gamma (Eq(a,b)) e andalso check gamma (atN p a) d
+  | Ind p=>first p andalso arith p andalso goal=inductionAx p
+  | Comp _=>False
+fun accept goal d = fscope 0 0 goal andalso first goal andalso check [] goal d
+
+datatype value = VNat int | VTerm term | VForm form | VLaw law | VProof proof | Pending (int * value list)
+fun arity t =
+  if t=1 orelse t=5 orelse t=18 orelse t=19 then 0
+  else if t=0 orelse t=2 orelse t=9 orelse t=10 orelse t=11 orelse t=13 orelse t=14 orelse t=16 orelse t=20 orelse t=21 orelse t=23 orelse t=24 orelse t=25 orelse t=29 orelse t=30 then 1
+  else if t=22 orelse t=26 orelse t=27 then 3
+  else if t=28 then 5
+  else 2
+fun construct t args =
+ case (t,args) of
+    (0,[VNat n])=>Some(VTerm(Var n))
+  | (1,[])=>Some(VTerm Zero)
+  | (2,[VTerm a])=>Some(VTerm(Succ a))
+  | (3,[VTerm a,VTerm b])=>Some(VTerm(Add(a,b)))
+  | (4,[VTerm a,VTerm b])=>Some(VTerm(Mul(a,b)))
+  | (5,[])=>Some(VForm Bot)
+  | (6,[VTerm a,VTerm b])=>Some(VForm(Eq(a,b)))
+  | (7,[VTerm a,VNat i])=>Some(VForm(Mem(a,i)))
+  | (8,[VForm a,VForm b])=>Some(VForm(Imp(a,b)))
+  | (9,[VForm p])=>Some(VForm(AllN p))
+  | (10,[VForm p])=>Some(VForm(AllS p))
+  | (11,[VTerm a])=>Some(VLaw(Refl a))
+  | (12,[VTerm a,VTerm b])=>Some(VLaw(Injective(a,b)))
+  | (13,[VTerm a])=>Some(VLaw(Nonzero a))
+  | (14,[VTerm a])=>Some(VLaw(AddZero a))
+  | (15,[VTerm a,VTerm b])=>Some(VLaw(AddSucc(a,b)))
+  | (16,[VTerm a])=>Some(VLaw(MulZero a))
+  | (17,[VTerm a,VTerm b])=>Some(VLaw(MulSucc(a,b)))
+  | (18,[])=>Some(VProof Hole)
+  | (19,[])=>Some(VProof Hyp)
+  | (20,[VLaw l])=>Some(VProof(Law l))
+  | (21,[VProof d])=>Some(VProof(Intro d))
+  | (22,[VForm a,VProof f,VProof x])=>Some(VProof(App(a,f,x)))
+  | (23,[VProof d])=>Some(VProof(Dne d))
+  | (24,[VProof d])=>Some(VProof(GenN d))
+  | (25,[VProof d])=>Some(VProof(GenS d))
+  | (26,[VForm p,VTerm t,VProof d])=>Some(VProof(SpecN(p,t,d)))
+  | (27,[VForm p,VNat i,VProof d])=>Some(VProof(SpecS(p,i,d)))
+  | (28,[VForm p,VTerm a,VTerm b,VProof e,VProof d])=>Some(VProof(Subst(p,a,b,e,d)))
+  | (29,[VForm p])=>Some(VProof(Ind p))
+  | (30,[VForm p])=>Some(VProof(Comp p))
+  | _=>None
+fun mkconst t = if arity t=0 then construct t [] else Some(Pending(t,[]))
+fun length xs = case xs of []=>0 | _::ys=>1+length ys
+fun append xs ys = case xs of []=>ys | x::zs=>x::append zs ys
+fun apply f a = case (f,a) of (Some(Pending(t,args)),Some v)=>
+    let val next=append args [v] in if length next < arity t then Some(Pending(t,next)) else construct t next end
+  | _=>None
+exception Bad
+fun digits cs x = case cs of []=>x | c::rs=>
+    let val a=Char.ord c - Char.ord #"0" in
+      if a<0 orelse a>9 then raise Bad else digits rs (10*x+a)
+    end
+fun dec str = case String.explode str of
+    []=>raise Bad | [#"0"]=>0 | #"0"::_=>raise Bad | cs=>digits cs 0
+fun reverse xs ys = case xs of []=>ys | x::zs=>reverse zs (x::ys)
+fun split cs token tokens = case cs of
+    [#"\n"]=>reverse (String.implode(reverse token [])::tokens) []
+  | []=>raise Bad
+  | #" "::rest=>split rest [] (String.implode(reverse token [])::tokens)
+  | c::rest=>split rest (c::token) tokens
+val authorized_target = AllN (AllN (AllN (AllN (AllN (AllN (AllN (Imp (Imp (AllN (Imp (Eq (Add (Succ (Zero), Var (0)), Var (7)), Bot)), Bot), Imp (Imp (AllN (Imp (Eq (Add (Var (6), Var (0)), Succ (Add (Var (5), Var (4)))), Bot)), Bot), Imp (Imp (Imp (Imp (Eq (Var (6), Zero), Eq (Var (2), Zero)), Imp (Imp (Imp (AllN (Imp (Eq (Add (Succ (Zero), Var (0)), Var (7)), Bot)), Bot), Imp (AllN (Imp (Imp (Imp (Imp (AllN (Imp (Eq (Add (Succ (Var (1)), Var (0)), Var (8)), Bot)), Bot), Imp (Eq (Add (Mul (Var (7), Var (3)), Var (0)), Var (5)), Bot)), Bot), Bot)), Bot)), Bot)), Bot), Imp (Imp (Imp (Imp (Eq (Var (6), Zero), Eq (Var (1), Zero)), Imp (Imp (Imp (AllN (Imp (Eq (Add (Succ (Zero), Var (0)), Var (7)), Bot)), Bot), Imp (AllN (Imp (Imp (Imp (Imp (AllN (Imp (Eq (Add (Succ (Var (1)), Var (0)), Var (8)), Bot)), Bot), Imp (Eq (Add (Mul (Var (7), Var (2)), Var (0)), Var (4)), Bot)), Bot), Bot)), Bot)), Bot)), Bot), Imp (Imp (Imp (Imp (Eq (Var (6), Zero), Eq (Var (0), Zero)), Imp (Imp (Imp (AllN (Imp (Eq (Add (Succ (Zero), Var (0)), Var (7)), Bot)), Bot), Imp (AllN (Imp (Imp (Imp (Imp (AllN (Imp (Eq (Add (Succ (Var (1)), Var (0)), Var (8)), Bot)), Bot), Imp (Eq (Add (Mul (Var (7), Var (1)), Var (0)), Var (6)), Bot)), Bot), Bot)), Bot)), Bot)), Bot), Imp (AllN (Imp (Eq (Add (Var (1), Var (0)), Succ (Add (Var (3), Var (2)))), Bot)), Bot)))))))))))));
+val input=TextIO.openStdIn();
+fun takeLine cs acc = case cs of []=>raise Bad | #"\n"::rs=>(reverse (#"\n"::acc) [],rs) | c::rs=>takeLine rs (c::acc)
+fun line cs = let val (ls,rs)=takeLine cs [] in (split ls [] [],rs) end
+fun run cs =
+  let val (header,rs)=line cs
+      val n=(case header of ["M12-CONSTRUCTOR-1",n]=>dec n | _=>raise Bad)
+      val _=if n>2000000 then raise Bad else ()
+      val tab=Array.array n None
+      fun row i fields = case fields of
+           ["N",s]=>Some(VNat(dec s))
+         | ["C",s]=>let val t=dec s in if t>30 then raise Bad else mkconst t end
+         | ["A",x,y]=>let val f=dec x val a=dec y in if f>=i orelse a>=i then raise Bad else apply (Array.sub tab f) (Array.sub tab a) end
+         | _=>raise Bad
+      fun loop i rest = if i=n then rest else
+          let val (fields,next)=line rest in Array.update tab i (row i fields);loop(i+1) next end
+      val rest=loop 0 rs
+      val (tr,rest)=line rest
+      val (pr,rest)=line rest
+      val ti=(case tr of ["T",s]=>dec s | _=>raise Bad)
+      val pi=(case pr of ["P",s]=>dec s | _=>raise Bad)
+      val _=(case rest of []=>() | _=>raise Bad)
+      val _=if ti>=n orelse pi>=n then raise Bad else ()
+  in case (Array.sub tab ti,Array.sub tab pi) of
+       (Some(VForm p),Some(VProof d)) => p=authorized_target andalso accept p d
+     | _=>False
+  end
+val result=(run (String.explode (TextIO.inputAll input)) handle Bad=>False);
+val _=TextIO.print (if result then "ACCEPT\n" else "REJECT\n");

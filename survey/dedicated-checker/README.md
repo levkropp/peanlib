@@ -61,3 +61,19 @@ kernel definitional equality. This is not a proof that no further
 definitionally equivalent or arithmetizable theorem exists; it only
 rules out a cheap additional raw-type alias batch under this specific
 fingerprint. No credit is granted.
+
+## CakeML verified-compilation route
+
+The [HOL4/CakeML checkpoint](cakeml-hol4-checkpoint/README-research.md)
+contains all tested source theories, typed input semantics, hand-written
+CakeML prototype and benchmark scripts. At the exact official release
+HOL4 pin, the source theorem proves accepted canonical bytes select an
+exact PA derivation and a truth under all standard natural-number
+valuations; the separate authorized-target gate requires the exact
+expected formula. The [addendum](cakeml-hol4-addendum/ADDENDUM.md)
+supplies the verified persistent integer-map decoder refinement and an
+independently stock-verified exact target literal. It does not yet
+connect the hand-translated CakeML executable benchmark to the HOL4
+logical theorem via a proof-producing translator. Native acceptance
+alone remains research, not production credit. The minimal native Lean
+benchmark is a fairer comparison than a binary with irrelevant imports.

@@ -68,6 +68,7 @@ export function selectRows(selection,result,survey=inventory()){
   })
   if(result){
     assert.ok(result.ok&&result.kernel&&result.summary.standalone&&result.summary.theory==='pa')
+    assert.equal(result.evidence.receiptSchema,undefined,'Compound module assembler requires its historical replay layout; use standalone checked receipt instead')
     assert.ok(!available.has('submission'),'Reserved module name')
     assert.equal(sha(result.src),result.evidence.sha256.replay)
     selected.push({id:'submission',evidence:result.evidence,...replayParts('submission',result.src)})

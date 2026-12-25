@@ -1,0 +1,48 @@
+import '../../tools/proofs.mjs'
+import {entries,vars,v,s,add,mul,eq,lt,le,neg,imp,impl,and,conj,all,every,ex,gens,gen,intro,intros,mp,both,left,right,unpack,obtain,witness,gap,via,sym,rw,lemma,apply,use,have,invoke,spec,cases,absurd,induct,congr} from '../../tools/calculus.mjs'
+import {refl,zero,plus,times,weaken,change,convert,ltLe,leLt,posSucc,posPred,succLe,strict,unsucc,notLt,eqLE,ne,conflict,fromEq,notLe,trans,timesLt,plusLt,cancel,prev} from '../../tools/order.mjs'
+import {sub as S} from '../../tools/graphs.mjs'
+import {subEq,subZero} from '../../tools/truncated.mjs'
+import {forward,reverse} from '../../tools/divisibility.mjs'
+const [m,n,k,t,r,u,vv,a,b,c,d,e,z]=vars('optM optN optK optT optR optU optV optA optB optC optD optE optZ')
+const lo=(m,n,t,r)=>imp(le(n,m),and(eq(t,1),eq(add(n,r),m)))
+const hi=(m,n,t,r)=>imp(lt(m,n),and(eq(t,0),eq(r,0)))
+export const G=(m,n,t,r)=>and(lo(m,n,t,r),hi(m,n,t,r))
+const good=(m,n,t,r,p='hyp',h='hyp')=>mp(le(n,m),left(hi(m,n,t,r),p),h)
+const bad=(m,n,t,r,p='hyp',h='hyp')=>mp(lt(m,n),right(lo(m,n,t,r),p),h)
+const cancelE=(base,x,y,p)=>mp(eq(add(base,x),add(base,y)),use('add_left_cancel',x,y,base),p)
+const eqGood=(t,r,m,n,p='hyp')=>left(eq(add(n,r),m),p)
+const valGood=(t,r,m,n,p='hyp')=>right(eq(t,1),p)
+const eqBad=(t,r,p='hyp')=>left(eq(r,0),p)
+const valBad=(t,r,p='hyp')=>right(eq(t,0),p)
+const uniq=and(eq(t,u),eq(r,vv))
+const uniqGood=both(via(1,eqGood(t,r,m,n,good(m,n,t,r)),sym(eqGood(u,vv,m,n,good(m,n,u,vv)))),cancelE(n,r,vv,via(m,valGood(t,r,m,n,good(m,n,t,r)),sym(valGood(u,vv,m,n,good(m,n,u,vv))))))
+const uniqBad=both(via(0,eqBad(t,r,bad(m,n,t,r)),sym(eqBad(u,vv,bad(m,n,u,vv)))),via(0,valBad(t,r,bad(m,n,t,r)),sym(valBad(u,vv,bad(m,n,u,vv)))))
+lemma('scope_opt_sub_unique',[m,n,t,r,u,vv],[G(m,n,t,r),G(m,n,u,vv)],uniq,cases(uniq,le(n,m),uniqGood,have(lt(m,n),notLe(n,m),uniqBad)))
+const someCode=and(eq(t,1),eq(r,k)),sumEq=eq(add(k,n),m)
+const someForward=intro(unpack([eq(t,1),eq(r,k)],'hyp',cases(sumEq,le(n,m),via(add(n,r),rw(r,k,'hyp','ring'),valGood(t,r,m,n,good(m,n,t,r))),absurd(mp(eq(0,1),ne(0,1,posSucc(0)),via(t,sym(eqBad(t,r,bad(m,n,t,r,'hyp',notLe(n,m)))),'hyp'))))))
+const leFromEq=witness(k,via(add(k,n),'ring','hyp'))
+const someReverse=intro(have(le(n,m),leFromEq,both(eqGood(t,r,m,n,good(m,n,t,r)),cancelE(n,r,k,via(m,valGood(t,r,m,n,good(m,n,t,r)),add(k,n),sym(),'ring')))))
+lemma('scope_opt_sub_some',[m,n,t,r,k],[G(m,n,t,r)],['iff',someCode,sumEq],both(someForward,someReverse))
+const noneForward=intro(cases(lt(m,n),lt(m,n),'hyp',absurd(mp(eq(0,1),ne(0,1,posSucc(0)),via(t,sym(),eqGood(t,r,m,n,good(m,n,t,r,'hyp',notLt(m,n))))))))
+const noneReverse=intro(eqBad(t,r,bad(m,n,t,r)))
+lemma('scope_opt_sub_none',[m,n,t,r],[G(m,n,t,r)],['iff',eq(t,0),lt(m,n)],both(noneForward,noneReverse))
+const subEqual=cases(eq(r,z),le(n,m),cancelE(n,r,z,via(m,valGood(t,r,m,n,good(m,n,t,r)),sym(subEq(m,n,z)))),have(lt(m,n),notLe(n,m),via(0,valBad(t,r,bad(m,n,t,r)),sym(subZero(m,n,z,weaken(m,n))))))
+lemma('scope_opt_sub_getd',[m,n,t,r,z],[G(m,n,t,r),S(m,n,z)],eq(r,z),subEqual)
+lemma('scope_opt_sub_eq_sub',[m,n,t,r,z],[G(m,n,t,r),S(m,n,z),le(n,m)],and(eq(t,1),eq(r,z)),both(eqGood(t,r,m,n,good(m,n,t,r)),apply('scope_opt_sub_getd',[m,n,t,r,z])))
+lemma('scope_opt_sub_zero',[m,t,r],[G(m,0,t,r)],and(eq(t,1),eq(r,m)),both(eqGood(t,r,m,0,good(m,0,t,r,'hyp',zero(m))),via(add(0,r),'ring',valGood(t,r,m,0,good(m,0,t,r,'hyp',zero(m))))))
+lemma('scope_opt_pred_zero',[t,r],[G(0,1,t,r)],and(eq(t,0),eq(r,0)),bad(0,1,t,r,'hyp',posSucc(0)))
+lemma('scope_opt_pred_succ',[m,t,r],[G(s(m),1,t,r)],and(eq(t,1),eq(r,m)),reverse(and(eq(t,1),eq(r,m)),eq(add(m,1),s(m)),apply('scope_opt_sub_some',[s(m),1,t,r,m]),'ring'))
+const bind=(t,u,v,a,b)=>and(imp(eq(t,0),and(eq(a,0),eq(b,0))),imp(eq(t,1),and(eq(a,u),eq(b,v))))
+const composeHs=[G(m,n,t,r),G(r,k,u,vv),G(m,add(n,k),a,b)]
+const composeZero=intro(bad(m,add(n,k),a,b,'hyp',ltLe(m,n,add(n,k),forward(eq(t,0),lt(m,n),apply('scope_opt_sub_none',[m,n,t,r])),witness(k,'rfl'))))
+const mEq=via(add(r,n),forward(and(eq(t,1),eq(r,r)),eq(add(r,n),m),apply('scope_opt_sub_some',[m,n,t,r,r]),both('hyp','rfl')),'ring')
+// mEq has target m=n+r using the symmetric source equation.
+const mEqGood=via(add(r,n),sym(forward(and(eq(t,1),eq(r,r)),eq(add(r,n),m),apply('scope_opt_sub_some',[m,n,t,r,r]),both('hyp','rfl'))),'ring')
+const nksum=via(add(n,add(k,vv)),'ring',add(n,r),congr(z,add(n,z),add(k,vv),r,valGood(u,vv,r,k,good(r,k,u,vv))),sym())
+const leSum=witness(vv,nksum)
+const composeGood=have(le(add(n,k),m),leSum,both(via(1,eqGood(a,b,m,add(n,k),good(m,add(n,k),a,b)),sym(eqGood(u,vv,r,k,good(r,k,u,vv)))),cancelE(add(n,k),b,vv,via(m,valGood(a,b,m,add(n,k),good(m,add(n,k),a,b)),sym(nksum)))))
+const composeBad=have(lt(m,add(n,k)),change(t=>lt(t,add(n,k)),add(n,r),m,sym(),convert(s(add(n,r)),add(n,k),s(add(r,n)),add(k,n),plusLt(r,k,n,n,'hyp',refl(n)))),both(via(0,eqBad(a,b,bad(m,add(n,k),a,b)),sym(eqBad(u,vv,bad(r,k,u,vv)))),via(0,valBad(a,b,bad(m,add(n,k),a,b)),sym(valBad(u,vv,bad(r,k,u,vv))))))
+const composeOne=intro(have(eq(m,add(n,r)),mEqGood,cases(and(eq(a,u),eq(b,vv)),le(k,r),composeGood,have(lt(r,k),notLe(k,r),composeBad))))
+lemma('scope_opt_sub_compose',[m,n,k,t,r,u,vv,a,b],composeHs,bind(t,u,vv,a,b),both(composeZero,composeOne))
+export const helpers=[...entries].filter(([id])=>id.startsWith('scope_opt_')).map(([id,r])=>[id,r.formula,r.script])

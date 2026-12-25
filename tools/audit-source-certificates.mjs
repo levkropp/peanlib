@@ -56,10 +56,10 @@ function select(options,ledger){
 // proof groups; compare the actual task, linked proof and replay text.
 function addReceipt(groups,record){
  const {metadata:m,artifactText:t}=record,r=m.receipt
- const key=JSON.stringify([r.sha256.task,r.sha256.proof,r.sha256.replay,r.sha256.emit])
+ const key=JSON.stringify([r.sha256.task,r.sha256.proof,r.sha256.replay,r.sha256.emit,r.peanis])
  let group=groups.get(key)
  if(!group){
-  group={key,sha256:r.sha256,text:{task:t.task,proof:t.proof,replay:t.replay},
+  group={key,sha256:r.sha256,peanis:r.peanis,...(r.receiptSchema?{receiptSchema:r.receiptSchema}:{}),text:{task:t.task,proof:t.proof,replay:t.replay},
    zeroAxiomDeclarations:r.zeroAxiomDeclarations,ordinaryExportPremise:r.ordinaryExportPremise,sources:[],locations:[]}
   groups.set(key,group)
  }else{
@@ -79,9 +79,11 @@ function addReceipt(groups,record){
 async function freshCheck(group){
  const worker=prover([])
  try{
-  const result=await worker.verify(JSON.parse(group.text.task),JSON.parse(group.text.proof))
+  const result=await worker.verify(JSON.parse(group.text.task),JSON.parse(group.text.proof),{receiptMode:group.receiptSchema?'checked':'legacy'})
   assert.ok(result.ok&&result.kernel&&result.summary.standalone,'Independent PA verification failed')
   assert.deepEqual(result.evidence.sha256,group.sha256,'Independent PA replay lineage differed')
+  assert.equal(result.evidence.peanis,group.peanis,'Independent checker revision differed')
+  assert.equal(result.evidence.receiptSchema,group.receiptSchema,'Independent receipt schema differed')
   assert.equal(result.taskText,group.text.task,'Independent task bytes differed')
   assert.equal(result.proofText,group.text.proof,'Independent proof bytes differed')
   assert.equal(result.src,group.text.replay,'Independent standalone replay bytes differed')
@@ -129,6 +131,7 @@ export async function audit(options){
  assert.equal(sha(read('sources/scope-evidence.json')),sha(ledgerText),'Scope ledger changed during audit; rerun on a stable revision')
  const ok=sources.every(s=>s.ok)&&receipts.every(r=>r.check.ok)
  return {ok,schema:'peanlib-supplementary-certificate-audit-v1',mode:options.mode,peanis:pin,lean:'4.33.1',
+  checkerRevisions:[...new Set(receipts.map(r=>r.peanis))].sort(),
   mathlibRevision:revision,scopeLedgerSHA256:sha(ledgerText),noProgressMutation:true,newExactSourceChecks:0,
   selection:{...options,total,nextOffset},counts:{selectedSources:selected.length,recordedSourceAudits:sources.filter(s=>s.ok).length,
     uniquePAProofs:receipts.length,distinctReceiptPaths:receipts.reduce((n,r)=>n+r.locations.length,0),

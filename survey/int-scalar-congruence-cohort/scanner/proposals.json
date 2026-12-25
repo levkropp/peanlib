@@ -1,0 +1,69 @@
+[
+  {
+    "source": "Int.ofNat_dvd_natCast",
+    "alias": "ofNat_dvd_natCast",
+    "id": "modeq_auto_0c884883ada34103",
+    "theorem": "theorem ofNat_dvd_natCast {x y:Nat} : Int.ofNat x\u2223Int.ofNat y \u2194 x\u2223y :=\n  dvdMagnitudeViaPA Replay_modeq_auto_0c884883ada34103.exportedNegative (Int.ofNat x) (Int.ofNat y)",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.natCast_dvd_ofNat",
+    "alias": "natCast_dvd_ofNat",
+    "id": "modeq_auto_0c884883ada34103",
+    "theorem": "theorem natCast_dvd_ofNat {x y:Nat} : Int.ofNat x\u2223Int.ofNat y \u2194 x\u2223y :=\n  dvdMagnitudeViaPA Replay_modeq_auto_0c884883ada34103.exportedNegative (Int.ofNat x) (Int.ofNat y)",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.natCast_dvd",
+    "alias": "natCast_dvd",
+    "id": "modeq_auto_0c884883ada34103",
+    "theorem": "theorem natCast_dvd {n:Int} {m:Nat} : Int.ofNat m\u2223n\u2194m\u2223n.natAbs :=\n  dvdMagnitudeViaPA Replay_modeq_auto_0c884883ada34103.exportedNegative (Int.ofNat m) n",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.dvd_natCast",
+    "alias": "dvd_natCast",
+    "id": "modeq_auto_0c884883ada34103",
+    "theorem": "theorem dvd_natCast {m:Int} {n:Nat} : m\u2223Int.ofNat n\u2194m.natAbs\u2223n :=\n  dvdMagnitudeViaPA Replay_modeq_auto_0c884883ada34103.exportedNegative m (Int.ofNat n)",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.pow_right_injective",
+    "alias": "pow_right_injective",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "theorem": "theorem pow_right_injective {a:Int} (h:1<a.natAbs) : Function.Injective (fun n:Nat=>Int.pow a n) :=\n  powInjectiveCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative h",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.ModEq.listProd_one",
+    "alias": "ModEq_listProd_one",
+    "id": "modeq_auto_cf5130c66e05c95b",
+    "theorem": "theorem ModEq_listProd_one {n:Int} {l:List Int} (h:\u2200 x\u2208l,Int.ModEq n x 1) : Int.ModEq n (intListProd l) 1 :=\n  listProdOneCF Replay_modeq_auto_cf5130c66e05c95b.exportedNegative n l h",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.ModEq.listSum_zero",
+    "alias": "ModEq_listSum_zero",
+    "id": "modeq_auto_89db5769f79d04b3",
+    "theorem": "theorem ModEq_listSum_zero {n:Int} {l:List Int} (h:\u2200 x\u2208l,Int.ModEq n x 0) : Int.ModEq n (intListSum l) 0 :=\n  listSumZeroCF Replay_modeq_auto_89db5769f79d04b3.exportedNegative n l h",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  }
+]

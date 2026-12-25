@@ -321,3 +321,21 @@ rather than rely on a single large reduction. The original bounded
 monolithic attempt timed out; the batched supplement discharged its
 selected cases. This is verified coverage of specific native
 conversion events, not a proof of all native success paths.
+
+[Linked stock candidate](refinement-m24-linked-stock/README.md) preserves
+the exact checked proof body while reusing pinned precompiled support
+for the first official stock verification. The independent standalone
+artifact is still separately checked. A public source candidate branch
+and explicit opt-in dual-provenance route are available; the historical
+default and all existing receipt checker pins remain unchanged.
+
+[M25](refinement-m25-sub/README.md) and [M25b](refinement-m25b-batched/README.md)
+verify the selected native term substitution conversions (2,053 distinct
+pairs) using independently stock-checked rule authority and 33 bounded
+stock Lean batches. [M26](refinement-m26-eq/README.md) and
+[M26b](refinement-m26b-batched/README.md) similarly check 956 selected
+equality/Boolean conversions. [M27](refinement-m27-form/README.md) and
+[M27b](refinement-m27b-batched/README.md) check all 858 selected formula
+conversion pairs in fourteen ordinary stock batches. These are finite
+audited cases and compositional model proofs, not a full native-kernel
+correctness theorem or authorization for new Peanlib proof receipts.

@@ -81,7 +81,7 @@ try{
   assert.equal(sha(read(rel[4])),companion.sha256)
   assert.equal(report.ordinaryExportPremise,'∀ P : Prop, P ∨ ¬P')
   const env={...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''}
-  assert.equal(run('lean',['--root=.','-o','Replay.olean','Replay.lean'],{cwd:dest,env}),expectedLog(conclusions()))
+  assert.equal(run('lean',['--root=.','-o','Replay.olean','Replay.lean'],{cwd:dest,env}),json(rel[3]).standalone)
   env.LEAN_PATH=dest
   assert.equal(run('lean',['Arithmetic.lean'],{cwd:dest,env}),expectedLog(companion.zeroAxiomDeclarations))
   const tampered=read(rel[4]).replace('(.lt (.var 1)', '(.le (.var 1)')

@@ -3,8 +3,8 @@ import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
 import {mkdtempSync,mkdirSync,rmdirSync,unlinkSync} from 'node:fs'
 import {join} from 'node:path'
-import {root,peanis,exe,here,read,save,trialSession} from './environment.mjs'
-import {standaloneSource,checkerPin,leanPin,receipt,readPair,paths,inspect,names,inventory,serialize} from './records.mjs'
+import {root,peanis,exe,here,read,json,save,trialSession,fastPeanis,fastExe,assertFastPeanis,checkedPin} from './environment.mjs'
+import {standaloneSource,checkerPin,leanPin,receipt,readPair,paths,inspect,names,inventory,serialize,checkedSchema,assertReceiptRevision} from './records.mjs'
 import {request} from './proofs.mjs'
 
 const args=process.argv.slice(2)
@@ -24,6 +24,7 @@ async function call(cmd,args,cwd,env){
   return stdout.replaceAll('\r\n','\n')
 }
 const checkCLI=args=>call(exe,args,peanis,process.env)
+const checkedCLI=args=>call(fastExe,args,fastPeanis,process.env)
 const stock=path=>call('lean',[path],root,{...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''})
 async function verify(id,trial,tmp){
   const {task,proof,evidence,replay}=paths(id)
@@ -35,11 +36,15 @@ async function verify(id,trial,tmp){
   const pins=[here(proof),here(task)],original=[read(task),read(proof)]
   // The serve-stream trial is compared to the task-pinned verified report.
   // Do not duplicate the exact same decision procedure in a check subprocess.
-  const report=JSON.parse(await checkCLI(['verify',...pins]))
+  const recorded=json(evidence);assertReceiptRevision(recorded,id)
+  const checked=recorded.receiptSchema===checkedSchema
+  if(checked)assertFastPeanis()
+  const report=JSON.parse(await (checked?checkedCLI(['verify-checked',...pins]):checkCLI(['verify',...pins])))
   assert.deepEqual(report.checked,trial)
-  const raw=await checkCLI(['emit',...pins])
+  if(checked){assert.equal(report.engine,'certificate-stock');assert.equal(report.receiptSchema,checkedSchema);report.checkerRevision=checkedPin;report.preflight=trial}
+  const raw=await (checked?checkedCLI(['emit-checked',...pins]):checkCLI(['emit',...pins]))
   assert.ok(raw.endsWith('\nend Replay\n'))
-  const src=standaloneSource(raw),path=join(tmp,id+'.lean')
+  const src=checked?raw:standaloneSource(raw),path=join(tmp,id+'.lean')
   save(path,src)
   let log
   try{log=await stock(path)}finally{unlinkSync(here(path))}

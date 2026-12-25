@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import {dirname} from 'node:path'
 import {json,read,sha,pin} from './environment.mjs'
-import {reportReplay,expectedLog} from './records.mjs'
+import {reportReplay,expectedLog,assertReceiptRevision} from './records.mjs'
 const normalized=p=>p.replaceAll('\\','/')
 // Direct exact imports save a theorem at the original axiom-free type.
 // A normalized exact import saves an axiom-free definitionally equal theorem,
@@ -130,7 +130,7 @@ export function supplementalCoverage(catalog,compared,translated,ledger=json('so
       assert.deepEqual(reportReplay(receipt.id,task,proof,replay.slice(0,pos+end.length),replay,receipt.verification,receipt.standalone),receipt,name+' proof receipt mismatch')
       auditedReceipts.set(key,receipt)
     }
-    assert.equal(receipt.peanis,pin);assert.equal(receipt.theory,'pa');assert.equal(receipt.sha256.task,c.task_sha256);assert.equal(receipt.sha256.proof,c.proof_sha256);assert.equal(receipt.sha256.replay,c.replay_sha256)
+    assertReceiptRevision(receipt,name);assert.equal(receipt.theory,'pa');assert.equal(receipt.sha256.task,c.task_sha256);assert.equal(receipt.sha256.proof,c.proof_sha256);assert.equal(receipt.sha256.replay,c.replay_sha256)
     const e=c.exact_import
     const row={name,...sourceNames.get(name),task:receipt.sha256.task,taskPath,proofPath,replayPath,evidencePath:c.evidence_path,exact:e??null}
     if(e){

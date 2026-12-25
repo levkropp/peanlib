@@ -111,6 +111,6 @@ assert.equal(saved('plan.json'),read(planPath))
 assert.equal(saved('draft.json'),line(solved.draft))
 assert.equal(saved('proof.json'),line(link(rows,task,solved.draft)))
 assert.equal(run('lean',['Replay.lean'],{cwd:dir,env:{...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''}}),
-  expectedLog(report.zeroAxiomDeclarations))
+  JSON.parse(saved('evidence.json')).standalone)
 assert.equal(JSON.parse(cli(['check',join(dir,'proof.json'),here('examples/eleven.task.json')],1)).error,'task_mismatch')
 console.log('Equivalence rewrites, binders, both directions, rejection, pin and standalone PA replay passed.')

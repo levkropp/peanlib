@@ -1,0 +1,44 @@
+
+---------------------------------------------------------------------
+     HOL4 [Trindemossen 2 (stdknl, built Fri Dec 25 17:12:26 2026)]
+
+     For introductory HOL help, type: help "hol";
+     To exit type <Control>-D
+---------------------------------------------------------------------
+** Load path (see loadPath variable) now contains 202 entries
+** after consulting Holmakefiles and any holproject.toml
+
+[In non-standard heap: /workspace/scratch/ea06fa646b6d/cakeml-pa-research/cakeml-src/misc/cakeml-heap]
+> val it = (): unit
+val ths =
+   [("decode_fast_refines",
+     ⊢ ∀[0;32mnodes[0m [0;32mvals[0m [0;32mt[0m.
+         table_rel [0;32mvals[0m [0;32mt[0m ⇒
+         case decode [0;32mnodes[0m [0;32mvals[0m of
+           NONE => decode_fast [0;32mnodes[0m (LENGTH [0;32mvals[0m) [0;32mt[0m = NONE
+         | SOME [0;32mout[0m =>
+           ∃[0;32mt'[0m.
+             decode_fast [0;32mnodes[0m (LENGTH [0;32mvals[0m) [0;32mt[0m = SOME (LENGTH [0;32mout[0m,[0;32mt'[0m) ∧
+             table_rel [0;32mout[0m [0;32mt'[0m),
+    ("select_fast_exact",
+     ⊢ ∀[0;32mnodes[0m [0;32mti[0m [0;32mpi[0m. select_fast [0;32mnodes[0m [0;32mti[0m [0;32mpi[0m = select [0;32mnodes[0m [0;32mti[0m [0;32mpi[0m),
+    ("verify_fast_exact",
+     ⊢ ∀[0;32mexpected[0m [0;32mbytes[0m.
+         verify_fast_against [0;32mexpected[0m [0;32mbytes[0m ⇔ verify_against [0;32mexpected[0m [0;32mbytes[0m),
+    ("verify_fast_sound",
+     ⊢ ∀[0;32mexpected[0m [0;32mbytes[0m.
+         verify_fast_against [0;32mexpected[0m [0;32mbytes[0m ⇒
+         ∃[0;32mnodes[0m [0;32mti[0m [0;32mpi[0m [0;32md[0m.
+           parse_stream [0;32mbytes[0m = SOME ([0;32mnodes[0m,[0;32mti[0m,[0;32mpi[0m) ∧
+           select [0;32mnodes[0m [0;32mti[0m [0;32mpi[0m = SOME ([0;32mexpected[0m,[0;32md[0m) ∧ fscoped [0;32mexpected[0m 0 0 ∧
+           first [0;32mexpected[0m ∧ pa_derives [] [0;32mexpected[0m ∧ ∀[0;32mr[0m [0;32mw[0m. holds [0;32mexpected[0m [0;32mr[0m [0;32mw[0m)]:
+   (string * thm) list
+val audit = fn: string * thm -> unit
+decode_fast_refines tags=[DISK_THM] axioms=[]
+select_fast_exact tags=[DISK_THM] axioms=[]
+verify_fast_exact tags=[DISK_THM] axioms=[]
+verify_fast_sound tags=[DISK_THM] axioms=[]
+val it = (): unit
+PASS fast constructor-table refinement audit
+val it = (): unit
+> 

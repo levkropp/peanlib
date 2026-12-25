@@ -51,7 +51,7 @@ export function loadSourceCertificate(name){
  assert.ok(hit&&!hit.ambiguousProofLineage&&hit.receipts.length===1,'Exact source receipt is missing or ambiguous')
  const {artifactText,...receipt}=hit.receipts[0]
  assert.ok(artifactText,'Missing audited source certificate bytes')
- const metadata={ok:true,theory:'pa',peanis:pin,lean:'4.33.1',mathlibRevision:revision,
+ const metadata={ok:true,theory:'pa',peanis:receipt.peanis,lean:'4.33.1',mathlibRevision:revision,
   name,path:sourcePath,line:sourceLine,sourceURL:sourceLink(sourcePath,sourceLine),
   state:'verified',canonicalLibraryId:canonical?.id??null,supplemental:!canonical,
   portablePACertificate:true,canonicalLibraryMembership:Boolean(canonical),
@@ -86,9 +86,11 @@ export function exportSourceCertificate(name,out){
 // task/proof/replay hashes must stay the same. The resulting module does not
 // claim to reproduce the separately archived Mathlib host theorem.
 export async function verifySourceCertificate(name){
- const {metadata,artifactText}=loadSourceCertificate(name),worker=prover([])
+ const {metadata,artifactText}=loadSourceCertificate(name)
+ assert.equal(metadata.receipt.receiptSchema,undefined,'Compound module export currently requires a legacy receipt; use the portable standalone source certificate for a checked-stock receipt')
+ const worker=prover([])
  try{
-  const result=await worker.verify(JSON.parse(artifactText.task),JSON.parse(artifactText.proof))
+  const result=await worker.verify(JSON.parse(artifactText.task),JSON.parse(artifactText.proof),{receiptMode:'legacy'})
   assert.ok(result.ok&&result.kernel&&result.summary.standalone,'Recorded source certificate did not freshly verify')
   assert.deepEqual(result.evidence.sha256,metadata.receipt.sha256,'Rechecking source changed the pinned task/proof/replay lineage')
   return {result,sourceCertificate:{...metadata,newKernelCheck:true,exactHostIncluded:false}}

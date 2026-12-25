@@ -1,0 +1,48 @@
+
+---------------------------------------------------------------------
+     HOL4 [Trindemossen 2 (stdknl, built Fri Dec 25 17:12:26 2026)]
+
+     For introductory HOL help, type: help "hol";
+     To exit type <Control>-D
+---------------------------------------------------------------------
+> val it = (): unit
+val ths =
+   [("check_sound", ⊢ ∀[0;32md[0m [0;32mg[0m [0;32mgoal[0m. check [0;32md[0m [0;32mg[0m [0;32mgoal[0m ⇒ pa_derives [0;32mg[0m [0;32mgoal[0m),
+    ("accept_sound",
+     ⊢ ∀[0;32mgoal[0m [0;32md[0m.
+         accept [0;32mgoal[0m [0;32md[0m ⇒ fscoped [0;32mgoal[0m 0 0 ∧ first [0;32mgoal[0m ∧ pa_derives [] [0;32mgoal[0m),
+    ("verify_sound",
+     ⊢ ∀[0;32mnodes[0m [0;32mti[0m [0;32mpi[0m.
+         verify [0;32mnodes[0m [0;32mti[0m [0;32mpi[0m ⇒
+         ∃[0;32mp[0m [0;32md[0m.
+           select [0;32mnodes[0m [0;32mti[0m [0;32mpi[0m = SOME ([0;32mp[0m,[0;32md[0m) ∧ fscoped [0;32mp[0m 0 0 ∧ first [0;32mp[0m ∧
+           pa_derives [] [0;32mp[0m),
+    ("bytes_sound",
+     ⊢ ∀[0;32mbytes[0m.
+         verify_bytes [0;32mbytes[0m ⇒
+         ∃[0;32mnodes[0m [0;32mti[0m [0;32mpi[0m [0;32mp[0m [0;32md[0m.
+           parse_stream [0;32mbytes[0m = SOME ([0;32mnodes[0m,[0;32mti[0m,[0;32mpi[0m) ∧
+           select [0;32mnodes[0m [0;32mti[0m [0;32mpi[0m = SOME ([0;32mp[0m,[0;32md[0m) ∧ fscoped [0;32mp[0m 0 0 ∧ first [0;32mp[0m ∧
+           pa_derives [] [0;32mp[0m),
+    ("derives_valid",
+     ⊢ ∀[0;32mg[0m [0;32mp[0m. pa_derives [0;32mg[0m [0;32mp[0m ⇒ ∀[0;32mr[0m [0;32mw[0m. EVERY (λ[0;32mq[0m. holds [0;32mq[0m [0;32mr[0m [0;32mw[0m) [0;32mg[0m ⇒ holds [0;32mp[0m [0;32mr[0m [0;32mw[0m),
+    ("accepted_nat_valid", ⊢ ∀[0;32mp[0m [0;32md[0m. accept [0;32mp[0m [0;32md[0m ⇒ ∀[0;32mr[0m [0;32mw[0m. holds [0;32mp[0m [0;32mr[0m [0;32mw[0m),
+    ("bytes_nat_valid",
+     ⊢ ∀[0;32mbytes[0m.
+         verify_bytes [0;32mbytes[0m ⇒
+         ∃[0;32mnodes[0m [0;32mti[0m [0;32mpi[0m [0;32mp[0m [0;32md[0m.
+           parse_stream [0;32mbytes[0m = SOME ([0;32mnodes[0m,[0;32mti[0m,[0;32mpi[0m) ∧
+           select [0;32mnodes[0m [0;32mti[0m [0;32mpi[0m = SOME ([0;32mp[0m,[0;32md[0m) ∧ fscoped [0;32mp[0m 0 0 ∧ first [0;32mp[0m ∧
+           pa_derives [] [0;32mp[0m ∧ ∀[0;32mr[0m [0;32mw[0m. holds [0;32mp[0m [0;32mr[0m [0;32mw[0m)]: (string * thm) list
+val audit = fn: string * thm -> unit
+check_sound tags=[DISK_THM] axioms=[]
+accept_sound tags=[DISK_THM] axioms=[]
+verify_sound tags=[DISK_THM] axioms=[]
+bytes_sound tags=[DISK_THM] axioms=[]
+derives_valid tags=[DISK_THM] axioms=[]
+accepted_nat_valid tags=[DISK_THM] axioms=[]
+bytes_nat_valid tags=[DISK_THM] axioms=[]
+val it = (): unit
+PASS seven official HOL4 theorem tags; only normal DISK_THM markers, no external or cheat oracle, no explicit axioms
+val it = (): unit
+> 

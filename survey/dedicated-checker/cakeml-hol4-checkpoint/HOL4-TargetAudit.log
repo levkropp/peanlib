@@ -1,0 +1,34 @@
+
+---------------------------------------------------------------------
+     HOL4 [Trindemossen 2 (stdknl, built Fri Dec 25 17:12:26 2026)]
+
+     For introductory HOL help, type: help "hol";
+     To exit type <Control>-D
+---------------------------------------------------------------------
+> val it = (): unit
+val ths =
+   [("against_sound",
+     ⊢ ∀[0;32mexpected[0m [0;32mbytes[0m.
+         verify_against [0;32mexpected[0m [0;32mbytes[0m ⇒
+         ∃[0;32mnodes[0m [0;32mti[0m [0;32mpi[0m [0;32md[0m.
+           parse_stream [0;32mbytes[0m = SOME ([0;32mnodes[0m,[0;32mti[0m,[0;32mpi[0m) ∧
+           select [0;32mnodes[0m [0;32mti[0m [0;32mpi[0m = SOME ([0;32mexpected[0m,[0;32md[0m) ∧ fscoped [0;32mexpected[0m 0 0 ∧
+           first [0;32mexpected[0m ∧ pa_derives [] [0;32mexpected[0m ∧ ∀[0;32mr[0m [0;32mw[0m. holds [0;32mexpected[0m [0;32mr[0m [0;32mw[0m),
+    ("wrong_target_rejected",
+     ⊢ ∀[0;32mexpected[0m [0;32mbytes[0m [0;32mnodes[0m [0;32mti[0m [0;32mpi[0m [0;32mp[0m [0;32md[0m.
+         parse_stream [0;32mbytes[0m = SOME ([0;32mnodes[0m,[0;32mti[0m,[0;32mpi[0m) ∧
+         select [0;32mnodes[0m [0;32mti[0m [0;32mpi[0m = SOME ([0;32mp[0m,[0;32md[0m) ∧ [0;32mp[0m ≠ [0;32mexpected[0m ⇒
+         ¬verify_against [0;32mexpected[0m [0;32mbytes[0m),
+    ("exact_authorized_rows",
+     ⊢ (case decode authorized_rows [] of
+          NONE => NONE
+        | SOME [0;32mvals[0m => fetch [0;32mvals[0m 167) =
+       SOME (VForm authorized_formula))]: (string * thm) list
+val audit = fn: string * thm -> unit
+against_sound tags=[DISK_THM] axioms=[]
+wrong_target_rejected tags=[DISK_THM] axioms=[]
+exact_authorized_rows tags=[DISK_THM] axioms=[]
+val it = (): unit
+PASS target authority theorem audit
+val it = (): unit
+> 

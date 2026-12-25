@@ -71,13 +71,13 @@ export function client(){
     return {ok:true,theory:'pa',total:hits.length,offset,limit,
       results:hits.slice(offset,offset+limit).map(({r})=>r)}
   }
-  async function linear(task){
+  async function linear(task,verificationOptions){
     pinTask(task)
     const candidate=linearScript(task[1])
     if(!candidate.proof)return {ok:false,kernel:false,theory:'pa',...candidate}
     const draft=structuredClone(task)
     draft[2]=candidate.proof
-    const output=await engine().verify(task,draft)
+    const output=await engine().verify(task,draft,verificationOptions)
     if(!output.ok)return {...output,status:'rejected',theory:'pa'}
     return {...output,draft}
   }
@@ -148,7 +148,9 @@ export function client(){
         assert.ok(!args.linearTask||!task,'Supply either linearTask or a task and draft pair')
         assert.ok(!args.sourceName||(!task&&!args.linearTask&&!args.mathlib),'Source-certificate modules are PA-only; do not combine with draft, linearTask or mathlib view')
         const selected=args.sourceName?await verifySourceCertificate(args.sourceName):undefined
-        const result=selected?.result??(args.linearTask?await linear(args.linearTask):task?await engine().verify(task,draft):undefined)
+        // Compound modules inline the historical literal replay prelude.
+        // Keep that separate assembler on its exact supported schema.
+        const result=selected?.result??(args.linearTask?await linear(args.linearTask,{receiptMode:'legacy'}):task?await engine().verify(task,draft,{receiptMode:'legacy'}):undefined)
         if(result&&!result.ok)return result
         return compileModule(args.names??[],{result,survey:progress(),mathlib:args.mathlib,sourceCertificate:selected?.sourceCertificate})
       }

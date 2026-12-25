@@ -1,0 +1,27 @@
+import IntervalRatRatIntDivGraph
+import IntervalRatNNRatDivisionSupport
+namespace Peanlib.RatIntQuotSupport
+open Peanlib.RatCoreBridge Peanlib.RatSignedNormalizeBridge Peanlib.RatProductBridge Peanlib.RatDivisionBridge Peanlib.IntervalRatSignedDiv
+
+theorem castDivExact (cert : ProductCert) (a b : Int) (h : b∣a) :
+    rint (Int.ediv a b)=rdiv cert (rint a) (rint b) := by
+  by_cases hb : b=0
+  · have hd : Int.ediv a b=0 := (congrArg (Int.ediv a) hb).trans (Peanlib.IntervalRatSignedDiv.divZero a)
+    exact (congrArg rint hd).trans ((rdivInt cert a b).trans ((congrArg (divSigned a) hb).trans (Peanlib.RatSignedNormalizeBridge.divZero a))).symm
+  · have hd := (divDenOneIff a b hb).mpr h
+    obtain ⟨c,hn,hden⟩ := divScale a b hb
+    have he : b=c := hden.trans ((congrArg (Int.mul c) (congrArg Int.ofNat hd)).trans (intMulOne c))
+    have hn' : a=Int.mul b (divSigned a b).num :=
+      hn.trans (congrArg (fun z : Int => Int.mul z (divSigned a b).num) he.symm)
+    have hq : Int.ediv a b=(divSigned a b).num := quotientUniqueExact hb hn'
+    exact (show rint (Int.ediv a b)=divSigned a b from ratFields hq hd.symm).trans (rdivInt cert a b).symm
+
+theorem castNatDivExact (cert : ProductCert) (a b : Nat) (h : b∣a) :
+    rnat (a/b)=rdiv cert (rnat a) (rnat b) := by
+  have e : (Int.ofNat b)∣(Int.ofNat a) := by
+    obtain ⟨k,hk⟩ := h
+    exact ⟨Int.ofNat k, congrArg Int.ofNat hk⟩
+  exact castDivExact cert (Int.ofNat a) (Int.ofNat b) e
+end Peanlib.RatIntQuotSupport
+#print axioms Peanlib.RatIntQuotSupport.castDivExact
+#print axioms Peanlib.RatIntQuotSupport.castNatDivExact

@@ -1,0 +1,3 @@
+# Arbitrary natural bit masks, parity iff, and append-width PA theorems
+
+The full characteristic digit theorem for powers of two covers equal, lower, and higher arbitrary indices. The AND mask proofs compare all output digits and establish equality of complete natural values by PA injectivity. The append-width proof uses the PA logarithm/highest digit to rule out any set bit beyond the permitted bound. The even-XOR iff follows from independently checked XOR remainder parity and addition parity. All source theorem slots are independently replayed against stock Lean with original raw type dependencies. The pending folder is noncredit only.
