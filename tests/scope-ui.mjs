@@ -5,7 +5,7 @@ const src=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8')
 const manifest=JSON.parse(src('sources/mathlib.json'))
 const ctx=vm.createContext({URLSearchParams})
 const run=p=>vm.runInContext(src(p),ctx)
-run('docs/scope-map.js');run('docs/scope-explorer.js');run('docs/scope-data.js');run('docs/header.js')
+run('docs/scope-map.js');run('docs/scope-explorer.js');run('docs/scope-data.js');run('docs/header.js');run('docs/arithmetic.js')
 const S=ctx.PeanlibScopeMap,UI=ctx.PeanlibScopeUI,D=ctx.PeanlibScope
 assert.equal(S.revision,manifest.revision);assert.equal(S.footprints_matched,257446)
 let rows=0,files=0,source,scope
@@ -21,6 +21,27 @@ for(const chunk of Object.keys(manifest.chunks)){
 assert.equal(files,8311);assert.equal(rows,257452)
 const pCount=Object.entries(D.summary.all_declarations_by_research_lane).filter(([k])=>UI.priority.has(k)).reduce((a,[,x])=>a+(x.t||0),0)
 assert.equal(pCount,Object.entries(D.summary.all_declarations_by_research_lane).filter(([k])=>UI.priority.has(k)).reduce((a,[,x])=>a+(x.t||0),0));assert.equal(ctx.Peanlib_header.summary.totalVerified,ctx.Peanlib_header.summary.verified+ctx.Peanlib_header.summary.supplementalExact);assert.ok(UI.counts('Data/Nat/Bits').length);assert.ok(UI.accepts(S.lanes.indexOf('nat_grammar_extension'),'priority'))
+// Regression: proof-state overlay aggregates the exact source ledger without
+// changing research lanes or grammar classes; promotes canonical pending forms.
+const live=UI.proofOverlay(ctx.Peanlib_header,ctx.Peanlib_arithmetic.goals)
+assert.equal(live.files.reduce((n,f)=>n+f.displayVerified,0),ctx.Peanlib_header.summary.totalVerified)
+assert.equal(live.files.reduce((n,f)=>n+f.displayAwaitingMatch,0),ctx.Peanlib_header.summary.totalAwaitingMatch)
+assert.equal(live.files.reduce((n,f)=>n+f.displayOpen,0),ctx.Peanlib_header.summary.totalDirectAwaitingProof)
+for(const r of ctx.Peanlib_header.supplemental.exact){
+ const f=live.byPath.get(r.path);assert.ok(f.displayVerified>f.verified);assert.ok(['matched','partial'].includes(f.proofState));assert.equal(live.exact.get(r.name),r)
+}
+const synthetic=UI.proofOverlay({
+ files:[['A','Root',0,2,2,0,0,'counterpart',1,0,0],['B','Root',0,0,1,0,0,'outside',0,0,1]],
+ supplemental:{exact:[{name:'x',path:'A'},{name:'x',path:'A'}],pending:[{name:'x',path:'A'},{name:'y',path:'A'},{name:'z',path:'B'}]}
+},[['x','A',0,0,0,0,null,null,null,'oldPa'],['y','A',0,0,0,0,null]])
+const a=synthetic.byPath.get('A'),b=synthetic.byPath.get('B')
+assert.equal(a.displayVerified,1);assert.equal(a.displayAwaitingMatch,1);assert.equal(a.displayOpen,0);assert.equal(a.proofState,'partial');assert.equal(a.recognized,2)
+assert.equal(b.displayVerified,0);assert.equal(b.displayAwaitingMatch,1);assert.equal(b.proofState,'counterpart');assert.equal(b.outside,1)
+assert.equal(synthetic.exact.size,1);assert.equal(synthetic.pending.size,2)
+assert.ok(UI.proofFileAccept(a,'verified')&&UI.proofFileAccept(a,'counterpart')&&!UI.proofFileAccept(a,'unproved'))
+assert.ok(UI.proofFileAccept(b,'counterpart')&&UI.proofFileAccept(b,'outside')&&!UI.proofFileAccept(b,'verified'))
+assert.equal(live.files.filter(f=>UI.proofFileAccept(f,'verified')).length,new Set([...ctx.Peanlib_header.files.filter(row=>row[2]>0).map(row=>row[0]),...ctx.Peanlib_header.supplemental.exact.map(r=>r.path)]).size)
+assert.match(src('docs/map.js'),/Original grammar inventory:/);assert.match(src('docs/map.js'),/scope\.proofFileAccept/);assert.ok(src('docs/map.js').includes("fmt(f.displayVerified)+' / '+fmt(f.total)"))
 // Regression: milestone uses combined exact counts and the full indexed denominator, not the direct grammar.
 const summary=ctx.Peanlib_header.summary,goal=UI.coverageGoal(summary)
 assert.equal(goal.target,Math.ceil(summary.total/20));assert.equal(goal.verified,summary.totalVerified);assert.equal(goal.remaining,Math.max(0,goal.target-summary.totalVerified))

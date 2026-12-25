@@ -33,3 +33,13 @@ export function supplementalCoverage(catalog,compared,translated,ledger=json('so
   }
   return {exact,pending}
 }
+
+// These are source-name sets, not counts of certificates. A supplemental exact
+// proof can close a comparison whose older canonical translation stays on record.
+export function combinedCoverage(targets,compared,translated,supplemental){
+ const exact=new Set([...compared.keys(),...supplemental.exact.map(r=>r.name)])
+ const pending=new Set([...translated.keys(),...supplemental.pending.map(r=>r.name)])
+ for(const name of exact)pending.delete(name)
+ const directOpen=[...targets.keys()].filter(name=>!exact.has(name)&&!pending.has(name))
+ return {totalVerified:exact.size,totalAwaitingMatch:pending.size,totalDirectAwaitingProof:directOpen.length}
+}

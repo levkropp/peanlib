@@ -1,17 +1,13 @@
 'use strict'
 ;(()=>{
   const {$,esc,fmt,file,link,pre,source,badge,buttons,norm,page}=PeanlibUI
-  const {summary:s,files,grouped,lemmas}=Peanlib_header
+  const {summary:s,grouped,lemmas}=Peanlib_header
   const scope=PeanlibScopeUI; if(scope.d.revision!==s.revision)throw Error("Scope revision does not match Mathlib")
-  const all=files.map(([path,key,verified,recognized,total,unknown,others,state,paOnly,nat,outside])=>({
-    path,key,verified,recognized,total,unknown,others,state,paOnly,nat,outside,search:norm(path+'.lean')}))
-  const byPath=new Map(all.map(x=>[x.path,x]))
-  const supplementary=new Map((Peanlib_header.supplemental?.exact||[]).map(r=>[r.name,r]))
-  for(const f of all){f.supplemental=0;f.displayVerified=f.verified;f.proofState=f.state}
-  for(const r of supplementary.values()){const f=byPath.get(r.path);if(f){f.supplemental++;f.displayVerified++;f.proofState=f.displayVerified===f.total?'matched':'partial'}}
+  const {files:all,byPath,exact:supplementary,pending:supplementaryPending}=scope.proofOverlay(Peanlib_header,Peanlib_arithmetic.goals)
+  for(const f of all)f.search=norm(f.path+'.lean')
   const priorityCount=Object.values(scope.d.files).reduce((sum,r)=>sum+r[0].reduce((n,[id,count])=>n+(scope.accepts(id,'priority')?count:0),0),0)
   const goals=new Map(Peanlib_arithmetic.goals.map(([n,p,l,f,req,hash,id,statement,needs,counterpart,typeAxioms,view])=>[n,{n,p,l,f,req,hash,id,statement,needs,counterpart,typeAxioms,view}]))
-  const statusOf=([name,,kind,ast,cls])=>kind==='?'?'unknown':kind==='d'?'definition':supplementary.has(name)?'scopeExact':
+  const statusOf=([name,,kind,ast,cls])=>kind==='?'?'unknown':kind==='d'?'definition':supplementary.has(name)?'scopeExact':supplementaryPending.has(name)?'scopePending':
     (cls==='arithmetic'||ast)?(goals.get(name)?.id?'verified':goals.get(name)?.counterpart?'counterpart':'open'):
     cls==='nat'?'nat':'outside'
   const set=(id,v)=>{$(id).textContent=v}
@@ -20,7 +16,7 @@
   set('basis',fmt(s.totalVerified??s.verified)+' verified source types / '+fmt(s.total)+' theorem slots · '+fmt(s.verified)+' canonical + '+fmt(s.supplementalExact??0)+' supplementary')
   set('verified',fmt(s.totalVerified??s.verified))
   set('paOnly',fmt(s.totalAwaitingMatch??s.paOnly))
-  set('open',fmt(s.awaitingProof))
+  set('open',fmt(s.totalDirectAwaitingProof??s.awaitingProof))
   set('outside',fmt(priorityCount))
   set('scopePriorityTotal',fmt(priorityCount))
   set('scopeOverview',fmt(s.total+s.otherDeclarations)+' declaration slots indexed; '+fmt(s.supplementalExact??0)+' supplementary exact source types are included in the global total. Research leads are not a claim of PA expressibility.')
@@ -116,8 +112,9 @@
     let html='<div class="crumbs">'+local(f,'','← '+f.path+'.lean')+badge(state)+'</div><h3><code>'+esc(name)+'</code></h3>'+
       '<div class="links">'+link(source(f.path,line),'Mathlib line '+line+' ↗')+'</div>'
     const rec=scopeOf(f,d)
-    if(rec){const [lane,ev,st]=rec,review=scope.d.reviews[f.path+'\0'+name];html+='<div class="scope-inspector"><h4>Research scope</h4><p><i class="mark" style="background:'+scope.color(lane)+'"></i> '+esc(scope.label(lane))+'</p><p class="small">'+esc(scope.evidenceText(scope.d.evidence[ev]))+' · '+esc(state==='verified'?'Canonical exact PA port verified':state==='scopeExact'?'Supplementary exact PA port and fresh import verified (zero axioms)':scope.statusText(scope.d.statuses[st]))+'</p><p class="small">This is an encoding review route, not PA proof credit.</p>'+ (review?'<p class="small"><b>Proposed encoding:</b> '+esc(review.encoding)+'</p><p class="small"><b>Review note:</b> '+esc(state==='verified'||state==='scopeExact'?'Exact source type verified. The research lane is kept for indexing.':review.obligation)+'</p>':'')+(review?.scope_pa_replay&&state!=='scopeExact'?'<div class="links">'+file(review.scope_pa_replay.evidence_path,'PA replay evidence')+file(review.scope_pa_replay.task_path??review.scope_pa_replay.evidence_path.replace(/evidence\.json$/,'task.json'),'Pinned task')+file(review.scope_pa_replay.replay_path??review.scope_pa_replay.evidence_path.replace(/evidence\.json$/,'Replay.lean'),'Standalone Lean replay')+(review.scope_pa_replay.exact_import?file(review.scope_pa_replay.exact_import.comparison_path,'Exact type proof')+file(review.scope_pa_replay.exact_import.fresh_import_path,'Fresh import check'):'')+'</div>':'')+'</div>'}
+    if(rec){const [lane,ev,st]=rec,review=scope.d.reviews[f.path+'\0'+name];html+='<div class="scope-inspector"><h4>Research scope</h4><p><i class="mark" style="background:'+scope.color(lane)+'"></i> '+esc(scope.label(lane))+'</p><p class="small">'+esc(scope.evidenceText(scope.d.evidence[ev]))+' · '+esc(state==='verified'?'Canonical exact PA port verified':state==='scopeExact'?'Supplementary exact PA port and fresh import verified (zero axioms)':state==='scopePending'?'Supplementary PA certificate and replay verified; exact source type open':scope.statusText(scope.d.statuses[st]))+'</p><p class="small">This is an encoding review route, not PA proof credit.</p>'+ (review?'<p class="small"><b>Proposed encoding:</b> '+esc(review.encoding)+'</p><p class="small"><b>Review note:</b> '+esc(state==='verified'||state==='scopeExact'?'Exact source type verified. The research lane is kept for indexing.':state==='scopePending'?'PA certificate and replay verified; exact source type comparison remains open.':review.obligation)+'</p>':'')+(review?.scope_pa_replay&&state!=='scopeExact'?'<div class="links">'+file(review.scope_pa_replay.evidence_path,'PA replay evidence')+file(review.scope_pa_replay.task_path??review.scope_pa_replay.evidence_path.replace(/evidence\.json$/,'task.json'),'Pinned task')+file(review.scope_pa_replay.replay_path??review.scope_pa_replay.evidence_path.replace(/evidence\.json$/,'Replay.lean'),'Standalone Lean replay')+(review.scope_pa_replay.exact_import?file(review.scope_pa_replay.exact_import.comparison_path,'Exact type proof')+file(review.scope_pa_replay.exact_import.fresh_import_path,'Fresh import check'):'')+'</div>':'')+'</div>'}
     if(state==='scopeExact'){const r=supplementary.get(name);html+='<p class="small">Independently verified supplemental PA certificate, standalone replay and axiom-free exact source import. Counted in global verified coverage.</p><div class="links">'+file(r.taskPath,'Task')+file(r.proofPath,'Proof')+file(r.replayPath,'Lean replay')+file(r.evidencePath,'Evidence')+file(r.exact.comparison_path,'Exact source proof')+file(r.exact.fresh_import_path,'Fresh import')+'</div>'}
+    else if(state==='scopePending'){const r=supplementaryPending.get(name);html+='<p class="small">Independently verified supplemental PA certificate and standalone replay. An exact Mathlib type comparison is still open, so this source receives no exact coverage credit.</p><div class="links">'+file(r.taskPath,'Task')+file(r.proofPath,'Proof')+file(r.replayPath,'Lean replay')+file(r.evidencePath,'Evidence')+'</div>'}
     else if(state==='verified'){
       html+='<div class="statement">'+esc(target.statement)+'</div><p class="small">PA certificate · standalone Lean proof · exact Mathlib type. This comparison uses the unconditional negative export and has zero axiom dependencies.</p>'+
         buttons(target.id)+'<div class="links">'+link('library.html#'+target.id,'Use '+target.id+' →')+file('sources/comparisons.json','Comparison')+'</div>'
@@ -163,12 +160,12 @@
     const parts=f.path.split('/'),name=parts.pop()
     const match=matches.get(f.path)
     const sourceNames=(match?.length?match:f.decls).filter(row=>matchesLane(f,row))
-    const order={verified:0,scopeExact:0,counterpart:1,open:2,nat:3,outside:4,unknown:5,definition:6}
+    const order={verified:0,scopeExact:0,counterpart:1,scopePending:1,open:2,nat:3,outside:4,unknown:5,definition:6}
     const ordered=[...sourceNames].sort((a,b)=>order[statusOf(a)]-order[statusOf(b)]||a[1]-b[1])
-    const counts=fmt(f.displayVerified)+' verified ('+fmt(f.verified)+' canonical + '+fmt(f.supplemental)+' supplementary) · '+fmt(f.paOnly)+' awaiting comparison · '+fmt(f.recognized-f.verified-f.paOnly)+' awaiting proof · '+
-      fmt(f.nat)+' Nat outside grammar · '+fmt(f.outside)+' outside Nat fragment'+(f.unknown?' · '+fmt(f.unknown)+' unresolved':'')
+    const counts=fmt(f.displayVerified)+' / '+fmt(f.total)+' exact source types ('+fmt(f.verified)+' canonical + '+fmt(f.supplemental)+' supplementary) · '+fmt(f.displayAwaitingMatch)+' awaiting exact comparison · '+fmt(f.displayOpen)+' direct targets awaiting proof'
+    const grammar=fmt(f.recognized)+' direct grammar · '+fmt(f.nat)+' Nat outside grammar · '+fmt(f.outside)+' outside Nat fragment'+(f.unknown?' · '+fmt(f.unknown)+' unresolved':'')
     aside.innerHTML='<div class="crumbs"><span>'+esc(['Mathlib',...parts].join(' / '))+'</span>'+badge(f.proofState)+'</div>'+
-      '<h3>'+esc(name)+'.lean</h3><p class="small">'+counts+'</p><div class="scope-inspector"><h4>Research lanes in this file</h4><p class="small">'+scope.counts(f.path,true).map(([i,n])=>esc(scope.label(i))+' · '+fmt(n)).join('  |  ')+'</p></div><div class="links">'+link(source(f.path),'View source ↗')+
+      '<h3>'+esc(name)+'.lean</h3><p class="small">'+counts+'</p><p class="small"><b>Original grammar inventory:</b> '+grammar+' (includes ports verified through additional encodings).</p><div class="scope-inspector"><h4>Research lanes in this file</h4><p class="small">'+scope.counts(f.path,true).map(([i,n])=>esc(scope.label(i))+' · '+fmt(n)).join('  |  ')+'</p></div><div class="links">'+link(source(f.path),'View source ↗')+
       '<a href="'+esc(pathLink(f))+'">Permalink</a></div>'+
       '<details><summary>'+fmt(f.imports.length)+' direct Mathlib imports</summary><div class="stack">'+
       f.imports.map(p=>local(byPath.get(p),'',p+'.lean')).join('')+'</div></details>'+
@@ -230,7 +227,7 @@
     const i=shown.indexOf(f),x=pad+(i%cols)*step,y=pad+Math.floor(i/cols)*step,side=step-(step>=11?2:1)
     hoverCell.style.left=x+'px';hoverCell.style.top=y+'px';hoverCell.style.width=side+'px';hoverCell.style.height=side+'px'
     const lane=scope.dominant(f.path,$('scopeLane').value)
-    tooltip.innerHTML='<b>'+esc(f.path)+'.lean</b><span>'+fmt(f.displayVerified)+' exact ports · '+fmt(f.recognized)+' current arithmetic · '+fmt(f.total)+' theorem slots</span>'+(lane===undefined?'':'<span class="tooltip-lane">'+esc(scope.label(lane))+' · review lane</span>')
+    tooltip.innerHTML='<b>'+esc(f.path)+'.lean</b><span>'+fmt(f.displayVerified)+' / '+fmt(f.total)+' exact ports · '+fmt(f.displayAwaitingMatch)+' awaiting match</span>'+(lane===undefined?'':'<span class="tooltip-lane">'+esc(scope.label(lane))+' · review lane</span>')
     const r=box.getBoundingClientRect();const pos=scope.tooltipPosition(r.width,r.height,tooltip.offsetWidth,tooltip.offsetHeight,x,y,side,side)
     tooltip.style.left=pos.left+'px';tooltip.style.top=pos.top+'px'
   }
@@ -275,19 +272,9 @@
     rev++
     $('query').value='';$('area').value='';$('state').value='';$('scopeLane').value=''
   }
-  function accept(f,kind){
-    if(!kind)return true
-    if(kind==='verified')return f.displayVerified>0
-    if(kind==='arithmetic')return f.recognized>0
-    if(kind==='counterpart')return f.paOnly>0
-    if(kind==='unproved')return f.recognized>f.verified+f.paOnly
-    if(kind==='nat')return f.nat>0
-    if(kind==='outside')return f.outside>0
-    return f.proofState===kind
-  }
   async function search(){
     const token=++rev,q=norm($('query').value).replace(/^mathlib /,''),area=$('area').value,state=$('state').value
-    const lane=$('scopeLane').value;const pool=all.filter(f=>(!area||f.key===area)&&accept(f,state)&&(!lane||scope.counts(f.path,true).some(([id])=>scope.accepts(id,lane))))
+    const lane=$('scopeLane').value;const pool=all.filter(f=>(!area||f.key===area)&&scope.proofFileAccept(f,state)&&(!lane||scope.counts(f.path,true).some(([id])=>scope.accepts(id,lane))))
     if(q){
       set('resultCount','Searching…')
       const groups=[...new Set(pool.map(f=>f.key))]

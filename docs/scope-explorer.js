@@ -24,4 +24,41 @@ const statusText=s=>({exact_pa_port_recorded:"Canonical exact PA port recorded",
 const evidenceText=e=>({source_path_and_name:"Source path/name triage",source_header_lexical:"Pinned source header",elaborated_footprint:"Elaborated Lean type footprint",manual_source_review:"Manual source review + recorded evidence"})[e]||e;
 // Use the exact combined source-type count, never the recognized grammar or library helper count.
 const coverageGoal=s=>{const verified=s.totalVerified??s.verified,target=Math.ceil(s.total/20);return {verified,target,progress:Math.min(verified,target),remaining:Math.max(0,target-verified)}};
-globalThis.PeanlibScopeUI={coverageGoal,d,labels,colors,priority,label,color,accepts,counts,dominant,tooltipPosition,statusText,evidenceText};})();
+// Overlay proof evidence on the immutable source-grammar inventory. Count by
+// exact source name, not by PA certificate or translation. This leaves the
+// research lanes and grammar classes untouched, even when proofs are added.
+function proofOverlay(header,goalRows){
+ const files=header.files.map(([path,key,verified,recognized,total,unknown,others,state,paOnly,nat,outside])=>({
+  path,key,verified,recognized,total,unknown,others,state,paOnly,nat,outside,supplemental:0,supplementalPending:0,
+  displayVerified:verified,displayAwaitingMatch:paOnly,displayOpen:recognized-verified-paOnly,proofState:state}));
+ const byPath=new Map(files.map(f=>[f.path,f])),goals=new Map(goalRows.map(row=>[row[0],{path:row[1],id:row[6],counterpart:row[9]}]));
+ const exact=new Map(),pending=new Map();
+ for(const r of header.supplemental?.exact||[]){
+  const f=byPath.get(r.path),g=goals.get(r.name);
+  if(!f||g?.id||exact.has(r.name))continue;
+  exact.set(r.name,r);f.supplemental++;f.displayVerified++;
+  if(g?.path===f.path){if(g.counterpart)f.displayAwaitingMatch--;else f.displayOpen--}
+ }
+ for(const r of header.supplemental?.pending||[]){
+  const f=byPath.get(r.path),g=goals.get(r.name);
+  if(!f||g?.id||g?.counterpart||exact.has(r.name)||pending.has(r.name))continue;
+  pending.set(r.name,r);f.supplementalPending++;f.displayAwaitingMatch++;
+  if(g?.path===f.path)f.displayOpen--;
+ }
+ for(const f of files){
+  f.proofState=f.displayVerified>0?(f.displayVerified===f.total?'matched':'partial'):
+   f.displayAwaitingMatch>0?'counterpart':f.displayOpen>0?'ready':f.nat>0?'nat':f.total?'outside':'other';
+ }
+ return {files,byPath,exact,pending};
+}
+function proofFileAccept(f,kind){
+ if(!kind)return true;
+ if(kind==='verified')return f.displayVerified>0;
+ if(kind==='arithmetic')return f.recognized>0;
+ if(kind==='counterpart')return f.displayAwaitingMatch>0;
+ if(kind==='unproved')return f.displayOpen>0;
+ if(kind==='nat')return f.nat>0;
+ if(kind==='outside')return f.outside>0;
+ return f.proofState===kind;
+}
+globalThis.PeanlibScopeUI={proofOverlay,proofFileAccept,coverageGoal,d,labels,colors,priority,label,color,accepts,counts,dominant,tooltipPosition,statusText,evidenceText};})();

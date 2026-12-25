@@ -94,3 +94,8 @@ each distinct original theorem slot only once. See the reproduction notes in
 These are supplementary exact ports, not additional registered reusable
 library lemmas. The global inventory is regenerated from the combined
 evidence ledger; no candidate or specialization receives exact credit.
+The second parallel tranche added another 97 verified source types: 46
+Fin logical/order types, 29 PNat gcd/lcm and coprime types, 11 finite sequence
+transformations, and 11 Int magnitude/order types. Reproduction details:
+[Fin logical](fin-logical/README.md), [PNat gcd](pnat-gcd/README.md),
+[finite data](finite-data/README.md), [Int magnitude](int-tranche-two/README.md).
