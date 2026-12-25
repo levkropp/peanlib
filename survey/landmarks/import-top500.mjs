@@ -14,6 +14,9 @@ assert.equal(new Set(source.records.map(r=>r.problem_id)).size,500)
 const url='https://top500.konsti.xyz/'
 const dataUrl='https://top500.konsti.xyz/proofatlas_top500_status.data.json'
 const sourceLinks=u=>typeof u==='string'&&u.startsWith('https://')
+const annotations=JSON.parse(readFileSync(new URL('./top500-annotations.json',import.meta.url),'utf8'))
+assert.equal(annotations.schemaVersion,1)
+const curated=new Map(annotations.rows.map(r=>[r.rank,r]))
 const arithmetic=new Map([
  [1,'Complexity classes may be stated using quantified codes for deterministic/nondeterministic machines and polynomial time bounds. Exact formalization remains to do.'],
  [9,'For positive rational epsilon, integer powers and finite coded prime radical give a natural arithmetic formulation. Exact equivalence, including real parameters, is not checked here.'],
@@ -46,11 +49,10 @@ const rows=source.records.map(r=>{
  let names=[],route=arithmetic.has(r.rank)?'Natural arithmetic / coded computation':r.subject
  let note=arithmetic.get(r.rank)??'PA formulation and exact pinned Mathlib declaration correspondence have not yet been assessed. The subject is from the external list.'
  let relatedLandmark=null
- if(r.rank===2){
-   assert.equal(r.problem_id,'problem.riemann-hypothesis')
-   names=['RiemannHypothesis'];formulation='verified';route='Analytic arithmetic reformulation'
-   relatedLandmark='RH'
-   note='Same mathematical landmark as the dedicated RH entry; the audited Mertens growth formulation has an external Lean equivalence. Conventional Lean proof verification is external, not PA proof credit. See the linked RH record for details.'
+ const annotation=curated.get(r.rank)
+ if(annotation){
+   assert.equal(r.problem_id,annotation.problemId)
+   ;({names,formulation,route,note}=annotation)
  }
  if(r.rank===370)note='Related to the geometry and triples landmarks, but its Ramsey-style coloring quantifier is a different statement; a finite compactness reformulation needs an explicit checked bridge.'
  if(r.rank===250)relatedLandmark='70'
@@ -62,12 +64,13 @@ const rows=source.records.map(r=>{
  const src=primary.length?primary:(Array.isArray(r.sources)?r.sources:[])
  for(const u of src.filter(sourceLinks).filter(u=>!u.includes('/data/open-problems/')).slice(0,2))
    if(!externalLinks.some(x=>x.url===u))externalLinks.push({label:'External reference',url:u})
+ for(const e of annotation?.externalLinks??[])if(!externalLinks.some(x=>x.url===e.url))externalLinks.push(e)
  return {id:'top500-'+r.rank,group:'top500',rank:r.rank,problemId:r.problem_id,title:r.title,subject:r.subject,
    route,formulation,proof:'not-verified',strength:'not-established',acl2,nqthm,names,note,relatedLandmark,
    externalStatus:r.status==='full_claim'?'full-claim':r.outcome==='partial_claim'?'partial-claim':'unmarked',
    externalOutcome:outcomeLabels[r.outcome],
    externalVerification:independent?'reported-independent-check':'not-established',
-   reportedAt:r.change_date??null,externalLinks}
+   reportedAt:r.change_date??null,externalLinks, ...(annotation?{evidenceLinks:annotation.evidenceLinks,legacyIds:annotation.legacyIds}:{})}
 })
 const full=rows.filter(r=>r.externalStatus==='full-claim').length
 const partial=rows.filter(r=>r.externalStatus==='partial-claim').length

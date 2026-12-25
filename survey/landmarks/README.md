@@ -2,7 +2,7 @@
 
 The landmark tracker is separate from the strict global Mathlib source
 coverage denominator. It contains all 100 numbered items in the pinned
-Mathlib docs/100.yaml registry, plus selected PA questions and explicitly
+Mathlib docs/100.yaml registry, the Top 500 ranked problems, and explicitly
 documented examples of PA nonprovability. The pinned registry SHA-256 and
 revision, names, external links, and curated classification are recorded
 in sources/landmarks.json. The supplied Wiedijk list excerpt records
@@ -74,9 +74,13 @@ reports are cited by the source. These are external status metadata, not
 our own mathematical or PA verification.
 
 The new Top 500 group starts with each PA formulation unreviewed or an
-explicitly proposed mathematical arithmetic formulation. The exact
-Riemann hypothesis entry links to the already checked RH bridge; related
-problem titles do not inherit proofs from the earlier 100 list.
+explicitly proposed mathematical arithmetic formulation. The sole Riemann hypothesis landmark is now rank 2, with its original
+checked RH bridge and external research links maintained by
+`survey/landmarks/top500-annotations.json`. The historical RH permalink
+resolves to that same card. Related problem titles do not inherit proofs
+from the earlier 100 list. Graham’s gcd conjecture is no longer a separate
+landmark; its candidate finite-list encoding and squarefree special case
+remain research leads for [the pinned source declaration](https://levkropp.github.io/peanlib/index.html#file=NumberTheory%2FMaricaSchoenheim&name=Nat.GrahamConjecture).
 The 500 entries and the 100 entries may refer to the same mathematical
 topic but remain separate ranked collection records; no double-counting
 in source-slot coverage. ACL2/Nqthm is unknown for these new rows unless

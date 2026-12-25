@@ -7,7 +7,7 @@ import {sourceLink} from '../survey/catalog.mjs'
 const firstOrderEvidence=new Set(['exact','defined'])
 const validFormulation=new Set(['verified','external-formalized','partial','candidate','mathematically-expressible','foundation-schema','unreviewed'])
 const validStrength=new Set(['verified-pa','not-established','known-unprovable','not-applicable'])
-const validGroups=new Set(['hundred','top500','open','limits'])
+const validGroups=new Set(['hundred','top500','limits'])
 const safeLink=s=>typeof s==='string'&&s.startsWith('https://')
 const links=items=>(items??[]).map(x=>{
   assert.ok(typeof x.label==='string'&&safeLink(x.url),'Unsafe landmark link')
@@ -103,6 +103,10 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
     if(group==='top500'){
       Object.assign(result,{rank:row.rank,problemId:row.problemId,subject:row.subject,externalStatus:row.externalStatus,
         externalOutcome:row.externalOutcome,externalVerification:row.externalVerification,reportedAt:row.reportedAt})
+      if(row.legacyIds){
+        assert.ok(Array.isArray(row.legacyIds)&&row.legacyIds.every(s=>typeof s==='string'&&!allRows.some(r=>r.id===s)))
+        result.legacyIds=row.legacyIds
+      }
       if(row.relatedLandmark){
         assert.ok(registry.rows.some(r=>r.id===row.relatedLandmark),'Unknown related landmark '+id)
         result.relatedLandmark=row.relatedLandmark
@@ -116,7 +120,7 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
     top500SourceUrl:top500.sourceUrl,top500Updated:top500.updated,top500RankingEdition:top500.rankingEdition,
     top500SourceSHA256:top500.sourceSHA256,top500ExternalCounts:top500.counts,
     acl2Source:registry.acl2Source,acl2LogicUrl:registry.acl2LogicUrl,rows,
-    summary:{total:rows.length,hundred:hundredRows.length,top500:count('group','top500'),open:count('group','open'),limits:count('group','limits'),
+    summary:{total:rows.length,hundred:hundredRows.length,top500:count('group','top500'),limits:count('group','limits'),
       indexed:count('mathlibStatus','indexed',hundredRows),partialIndex:count('mathlibStatus','partial-index',hundredRows),
       verified:count('proof','verified',hundredRows),partial:count('proof','partial',hundredRows),
       formulated:count('formulation','verified',hundredRows),knownUnprovable:count('strength','known-unprovable'),

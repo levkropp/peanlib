@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const GROUP={hundred:"100 famous theorems",top500:"Top 500 problems",open:"Selected PA questions",limits:"Limits and foundations"};
+const GROUP={hundred:"100 famous theorems",top500:"Top 500 problems",limits:"Limits and foundations"};
 const LABELS={
  group:GROUP,
  formulation:{verified:"Verified formulation","external-formalized":"First-order formulation (external Lean)",partial:"Partial formulation / bridge",candidate:"Candidate formulation","mathematically-expressible":"Mathematically expressible (not machine-verified)","foundation-schema":"Foundational schema",unreviewed:"Not yet reviewed"},
@@ -183,6 +183,8 @@ $("landmarkPrev").addEventListener("click",()=>{if(page>0){page--;render();$("la
 $("landmarkNext").addEventListener("click",()=>{if(page+1<pageCount){page++;render();$("landmarkCount").scrollIntoView({block:"start"});}});
 if(location.hash){
  let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{}
+ const alias=rows.find(row=>(row.legacyIds??[]).some(legacy=>"landmark-"+legacy===id));
+ if(alias)id="landmark-"+alias.id;
  const i=rows.findIndex(row=>"landmark-"+String(row.id)===id);if(i>=0)page=Math.floor(i/PAGE_SIZE);
  render();
  const target=id&&$(id);if(target?.classList.contains("landmark-card")){target.querySelector("details").open=true;target.scrollIntoView({block:"start"});}

@@ -5,7 +5,7 @@ const src=p=>fs.readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const code=src("docs/landmarks-view.js");
 const html=src("docs/landmarks.html");
 const sample=[
- {id:"rh",group:"open",title:"Riemann Hypothesis",route:"Mertens growth",formulation:"verified",proof:"not-verified",strength:"not-established",acl2:false,nqthm:false,note:"Analytic equivalence is not a PA proof",mathlibStatus:"indexed",declarations:[{name:"RiemannHypothesis",path:"NumberTheory/LSeries/RiemannZeta",line:100,kind:"def",status:"defined",explorer:"#file=NumberTheory%2FLSeries%2FRiemannZeta&name=RiemannHypothesis",url:"https://example.test/source"}],evidenceLinks:[{label:"Formal bridge",url:"../survey/bridge.lean"}],externalLinks:[]},
+ {id:"rh",group:"top500",title:"Riemann Hypothesis",route:"Mertens growth",formulation:"verified",proof:"not-verified",strength:"not-established",acl2:false,nqthm:false,note:"Analytic equivalence is not a PA proof",mathlibStatus:"indexed",declarations:[{name:"RiemannHypothesis",path:"NumberTheory/LSeries/RiemannZeta",line:100,kind:"def",status:"defined",explorer:"#file=NumberTheory%2FLSeries%2FRiemannZeta&name=RiemannHypothesis",url:"https://example.test/source"}],evidenceLinks:[{label:"Formal bridge",url:"../survey/bridge.lean"}],externalLinks:[]},
  {id:"thm",group:"hundred",title:"Sample prime",route:"Natural numbers",formulation:"candidate",proof:"partial",strength:"not-established",acl2:true,nqthm:false,mathlibStatus:"partial-index",declarations:[{name:"Nat.prime_theorem",path:"Data/Nat/Prime",kind:"theorem",status:"exact"}],evidenceLinks:[],externalLinks:[{label:"external proof",url:"https://example.test/proof"}]},
  {id:"limit",group:"limits",title:"Sample independence",formulation:"mathematically-expressible",proof:"not-verified",strength:"known-unprovable",acl2:false,nqthm:true,mathlibStatus:"not-in-pin",declarations:[],evidenceLinks:[],externalLinks:[{label:"unsafe",url:"javascript:alert(1)"}]}
 ];
@@ -61,7 +61,7 @@ assert.equal($("landmarkTotal").textContent,"3");
 assert.equal($("landmarkRows").children.length,3);
 assert.ok($("landmarkRows").querySelectorAll("span").some(e=>e.textContent==="Unprovable in PA"&&e.className.includes("limit")));
 assert.equal($("landmarkCount").textContent,"3 of 3 landmark entries");
-assert.equal($("landmarkGroups").children.length,4);
+assert.equal($("landmarkGroups").children.length,3);
 assert.ok($("landmarkRows").querySelectorAll("a").some(e=>e.href==="index.html#file=NumberTheory%2FLSeries%2FRiemannZeta&name=RiemannHypothesis"));
 assert.ok($("landmarkRows").querySelectorAll("a").every(e=>!e.href.startsWith("javascript:")));
 $("landmarkFormulation").value="verified";$("landmarkFormulation").fire("change");
@@ -91,7 +91,7 @@ assert.equal(get("landmarkRows").children[0].id,"landmark-top-48");
 get("landmarkPrev").fire("click");
 assert.equal(get("landmarkPage").textContent,"Page 1 of 11");
 get("landmarkGroup").value="top500";get("landmarkGroup").fire("change");
-assert.match(get("landmarkCount").textContent,/500 of 503/);
+assert.match(get("landmarkCount").textContent,/501 of 503/);
 get("landmarkExternalStatus").value="full-claim";get("landmarkExternalStatus").fire("change");
 assert.match(get("landmarkCount").textContent,/250 of 503/);
 assert.ok(get("landmarkRows").querySelectorAll("span").some(x=>x.textContent==="Independent check reported (external)"));
@@ -110,12 +110,14 @@ if(fs.existsSync(file)){
  const data=ctx.Peanlib_landmarks;
  assert.equal(data.rows.filter(r=>r.group==="hundred").length,100);
  const actual=mount(data);
+ const oldRH=mount(data,"#landmark-RH");
+ assert.ok(oldRH.get("landmarkRows").children.some(c=>c.id==="landmark-top500-2"&&c.querySelector("details").open));
  const limits=mount(data,"#landmark-ConPA");
  assert.ok(limits.get("landmarkRows").querySelectorAll("a").some(a=>a.href===data.rows.find(r=>r.id==="ConPA").formulationLink.url));
  assert.equal(actual.get("landmarkRows").children.length,Math.min(50,data.rows.length));
  assert.equal(actual.get("landmarkTotal").textContent,data.rows.length.toLocaleString());
  const search=actual.get("landmarkSearch");search.value="RiemannHypothesis";search.fire("input");
- assert.ok(actual.get("landmarkRows").children.some(x=>x.id==="landmark-RH"));
+ assert.ok(actual.get("landmarkRows").children.some(x=>x.id==="landmark-top500-2"));
  if(data.rows.some(r=>r.group==="top500")){
   assert.equal(data.rows.filter(r=>r.group==="top500").length,500);
   actual.get("landmarkReset").fire("click");
