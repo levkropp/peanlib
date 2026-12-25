@@ -79,3 +79,18 @@ its analytic bridge uses propext, Classical.choice and Quot.sound, and the
 pinned Mertens goal remains open in PA. See `sources/scope-evidence.json` for
 concrete reviewed entries.
 The source-only audit queued 42,334 theorem slots; ingesting Lean footprints from all 257,446 resolved source declarations expands the prioritized review queue to 54,087 theorem slots. Both are heuristics, not an eligible denominator.
+
+## Parallel encoding tranches
+
+The first parallel milestone batch added 97 distinct exact source types: 29
+Nat/Fin definitional and guarded arithmetic ports (18 PA pins), 34 positive
+natural ports (21 PA pins), 14 finite interval-list and filter ports (14 PA
+pins), and 20 signed integer ports (19 PA pins). Each exact port is backed by
+a PA checker receipt, standalone Lean replay, and independent exact-type and
+fresh-import audits with no axioms or extra premises. Shared pins still count
+each distinct original theorem slot only once. See the reproduction notes in
+[Fin/Nat](fin-linear/README.md), [PNat](pnat/README.md),
+[finite data](finite-data/README.md), and [Int](int-tranche-one/README.md).
+These are supplementary exact ports, not additional registered reusable
+library lemmas. The global inventory is regenerated from the combined
+evidence ledger; no candidate or specialization receives exact credit.
