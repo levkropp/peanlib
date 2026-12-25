@@ -1,0 +1,254 @@
+diff --git a/engines/slean-kernel/src/loader.rs b/engines/slean-kernel/src/loader.rs
+index 971ce84..1cccee7 100644
+--- a/engines/slean-kernel/src/loader.rs
++++ b/engines/slean-kernel/src/loader.rs
+@@ -14,6 +14,16 @@ pub trait EnvLoader {
+     /// compile every loading path out.
+     const LOADS: bool = true;
+ 
++    /// Research-only observer: the direct built-in discovery probe for this name,
++    /// not arbitrary dependency resolution. Default does nothing.
++    fn research_optional_probe(&self, _name: Option<NameId>) {}
++
++    /// Research-only observer: a semantic declaration lookup of a missing cached name.
++    fn research_missing_lookup(&self, _name: NameId) {}
++
++    /// Restrict all memo keys to exact current-session value IDs.
++    fn research_exact_value_keys(&self) -> bool { false }
++
+     /// The constant named `name`, its terms interned into `local` (the worker's overlay,
+     /// cleared with its session): `Ok(None)` when there is no such constant, `Err` when it
+     /// cannot be loaded (the check then declines).
+@@ -163,18 +173,19 @@ impl ConstArena {
+     fn alloc(&self, c: ConstantInfo) -> &ConstantInfo {
+         let mut b = &self.head;
+         loop {
+-            let i = b.used.get();
+-            if i < b.slots.len() {
+-                b.used.set(i + 1);
+-                let slot = &b.slots[i];
+-                // A slot is filled once: `used` moved past it.
+-                return match slot.set(c) {
+-                    Ok(()) => slot.get().expect("the slot just filled"),
+-                    Err(_) => unreachable!("a used slot"),
+-                };
++            match verified_policy::arena_choice(b.used.get(), b.slots.len()) {
++                (1, i) => {
++                    b.used.set(i + 1);
++                    let slot = &b.slots[i];
++                    // A slot is filled once: `used` moved past it.
++                    return match slot.set(c) {
++                        Ok(()) => slot.get().expect("the slot just filled"),
++                        Err(_) => unreachable!("a used slot"),
++                    };
++                }
++                (2, n) => b = b.next.get_or_init(|| Box::new(Block::new(n))),
++                _ => panic!("invalid or exhausted constant arena"),
+             }
+-            let n = b.slots.len() * 2;
+-            b = b.next.get_or_init(|| Box::new(Block::new(n)));
+         }
+     }
+ 
+@@ -219,3 +230,4 @@ mod tests {
+         }
+     }
+ }
++
+diff --git a/engines/slean-kernel/src/nbe/conv.rs b/engines/slean-kernel/src/nbe/conv.rs
+index 3f1efb9..9617283 100644
+--- a/engines/slean-kernel/src/nbe/conv.rs
++++ b/engines/slean-kernel/src/nbe/conv.rs
+@@ -41,7 +41,7 @@ fn compare_hints(h1: ReducibilityHints, h2: ReducibilityHints) -> i32 {
+ 
+ #[inline]
+ fn pair(a: V, b: V) -> (u32, u32) {
+-    if a.0 <= b.0 { (a.0, b.0) } else { (b.0, a.0) }
++    verified_policy::deq_pair(a.0,b.0)
+ }
+ 
+ /// What [`Vk::delta_info`] says of the two sides of a lazy delta run (spec 014 FR73), each kept
+diff --git a/engines/slean-kernel/src/nbe/eval.rs b/engines/slean-kernel/src/nbe/eval.rs
+index f6a5681..9a3c516 100644
+--- a/engines/slean-kernel/src/nbe/eval.rs
++++ b/engines/slean-kernel/src/nbe/eval.rs
+@@ -75,14 +75,14 @@ impl<const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader> Vk<'_,
+         let slot = if env == EnvId::EMPTY {
+             let slot = (e.0 as usize) & (EVAL_CLOSED - 1);
+             let c = self.eval_closed[slot];
+-            if c.0 == e.0 && c.1 == sub.0 {
++            if verified_policy::eval_closed_hit(e.0,sub.0,c.0,c.1) {
+                 return Ok(V::of_field(c.2));
+             }
+             slot
+         } else {
+             let slot = open_slot(e, env, sub);
+             let c = self.eval_open[slot];
+-            if c.0 == e.0 && c.1 == env.0 && c.2 == sub.0 {
++            if verified_policy::eval_open_hit(e.0,env.0,sub.0,c.0,c.1,c.2) {
+                 return Ok(V::of_field(c.3));
+             }
+             slot
+@@ -239,7 +239,7 @@ impl<const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader> Vk<'_,
+         stat!(self.insts);
+         let slot = (mix2(u64::from(clo.0), u64::from(x.0)) as usize) & (INST_CACHE - 1);
+         let c = self.inst_cache[slot];
+-        if c.0 == clo.0 && c.1 == x.0 {
++        if verified_policy::inst_hit(clo.0,x.0,c.0,c.1) {
+             stat!(self.inst_hits);
+             return Ok(V::of_field(c.2));
+         }
+diff --git a/engines/slean-kernel/src/nbe/mod.rs b/engines/slean-kernel/src/nbe/mod.rs
+index ac28440..b2ae4f0 100644
+--- a/engines/slean-kernel/src/nbe/mod.rs
++++ b/engines/slean-kernel/src/nbe/mod.rs
+@@ -801,6 +801,22 @@ impl Dirty {
+     }
+ }
+ 
++#[cfg(test)]
++#[test]
++fn research_dirty_reset_no_stale_value_ids() {
++    for writes in [&[1usize,1,3][..], &[1usize,1,3,7,9][..]] {
++        let mut table=[u32::MAX;16];
++        let mut d=Dirty::default();
++        for &slot in writes {
++            table[slot]=slot as u32;
++            d.mark(slot,table.len());
++        }
++        d.clear(&mut table,|x|*x=u32::MAX);
++        assert!(table.iter().all(|x|*x==u32::MAX));
++        assert!(d.slots.is_empty() && !d.full);
++    }
++}
++
+ /// The entries an array a check only adds to may hold ([`Vk::most`]): their numbers are 32 bits,
+ /// and the last of those are no entry's ([`V::NONE`], [`NO_UNFOLD`], an empty cache slot's).
+ const MOST: u32 = u32::MAX - 2;
+@@ -1820,10 +1836,11 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+     #[inline(always)]
+     #[allow(clippy::indexing_slicing)] // slots are hashes masked to the table's size
+     fn env_entry(&self, n: NameId) -> Option<(&'a ConstantInfo, u32)> {
+-        let slot = (n.0.wrapping_mul(0x9e37_79b9) >> (32 - DECL_CACHE.ilog2())) as usize;
++        const _: () = assert!(DECL_CACHE == 4096);
++        let slot = verified_policy::decl_cache_slot(n.0);
+         let c = &self.decl_cache[slot];
+         if let (name, order, Some(info)) = c.get()
+-            && name == n.0
++            && verified_policy::decl_cache_hit(n.0, name, true)
+         {
+             return Some((info, order));
+         }
+@@ -1837,8 +1854,17 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+     /// ([`Vk::ensure_const`]). A name never asked for is a lookup the loader did not answer.
+     fn loaded_decl(&self, n: NameId) -> Option<&'a ConstantInfo> {
+         match self.loaded_consts.get(&n) {
+-            Some(c) => *c,
++            Some(Some(c)) => Some(*c),
++            Some(None) => {
++                if let Some(loading) = self.loading {
++                    loading.loader().research_missing_lookup(n);
++                }
++                None
++            }
+             None => {
++                if let Some(loading) = self.loading {
++                    loading.loader().research_missing_lookup(n);
++                }
+                 self.missed.borrow_mut().push(n);
+                 None
+             }
+@@ -1905,7 +1931,14 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+         let mut found: FxHashMap<NameId, ConstantInfo> = FxHashMap::default();
+         for c in names {
+             // A constant the loader cannot bring is not a built-in.
+-            if self.ensure_const(c).is_ok()
++            if let Some(loading) = self.loading.filter(|_| L::LOADS) {
++                loading.loader().research_optional_probe(Some(c));
++            }
++            let present = self.ensure_const(c).is_ok();
++            if let Some(loading) = self.loading.filter(|_| L::LOADS) {
++                loading.loader().research_optional_probe(None);
++            }
++            if present
+                 && let Some(ci) = self.decl_any(c)
+             {
+                 found.insert(c, ci.clone());
+diff --git a/engines/slean-kernel/src/nbe/same.rs b/engines/slean-kernel/src/nbe/same.rs
+index ffa8782..ab746cf 100644
+--- a/engines/slean-kernel/src/nbe/same.rs
++++ b/engines/slean-kernel/src/nbe/same.rs
+@@ -115,6 +115,8 @@ impl<const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader> Vk<'_,
+     /// value without a binder or a `let` in it is the only one of its term.
+     #[inline(always)]
+     pub(super) fn key(&mut self, v: V) -> R<V> {
++        // M18 research: retain exact value identity only; no closure-derived aliases.
++        if self.loading.is_some_and(|l| l.loader().research_exact_value_keys()) { return Ok(v); }
+         if !self.node(v).binds {
+             return Ok(v);
+         }
+@@ -1945,3 +1947,4 @@ mod tests {
+         }
+     }
+ }
++
+diff --git a/engines/slean-kernel/src/nbe/whnf.rs b/engines/slean-kernel/src/nbe/whnf.rs
+index f3e51de..8f7bddc 100644
+--- a/engines/slean-kernel/src/nbe/whnf.rs
++++ b/engines/slean-kernel/src/nbe/whnf.rs
+@@ -565,11 +565,14 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+             self.debug_ctx.pop();
+         }
+         major = mw?;
++        let major_before_eta = major;
+         if !matches!(self.tag(major), Tag::Nat | Tag::NatBig | Tag::Str)
+             && let Some(induct) = self.major_induct(r)
+         {
+             major = self.ctor_when_structure(r, induct, major)?;
+         }
++        let eta_changed = major != major_before_eta;
++        let was_string = self.tag(major) == Tag::Str;
+         // A `Nat` literal's constructor and field are read off the literal, without making the
+         // value `Nat.succ n` (`nat_to_ctor`): one value less a step of a recursion on a literal.
+         let mut lit: Option<Option<V>> = None;
+@@ -625,6 +628,40 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+             }
+         }
+         all.extend_from_slice(&args[major_idx + 1..]);
++        // M18 research observation only: reconstruct exact argument vector and
++        // report concrete ordinary-iota branch metadata, never change verdict.
++        static IOTA_TRACE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++        if *IOTA_TRACE.get_or_init(|| std::env::var_os("SLEAN_RESEARCH_IOTA_TRACE").is_some()) {
++            let ctor_arity = match self.decl_any(ctor) {
++                Some(ConstantInfo::Ctor(c)) => Some(c.num_params + c.num_fields),
++                _ => None,
++            };
++            let ctor_fields = match self.decl_any(ctor) {
++                Some(ConstantInfo::Ctor(c)) => Some(c.num_fields),
++                _ => None,
++            };
++            let first = r.first_index_idx();
++            let mut expected: Vec<V> = args[..first].iter().copied().collect();
++            let literal = match lit {
++                Some(None) => "zero",
++                Some(Some(p)) => { if rule.nfields == 1 { expected.push(p); } "succ" },
++                None => {
++                    let margs=self.args(major);
++                    expected.extend(margs.iter().skip(margs.len()-rule.nfields as usize).copied());
++                    "none"
++                }
++            };
++            expected.extend(args.iter().skip(major_idx+1).copied());
++            let agrees=expected.as_slice()==&all[..];
++            let raw=self.ex(rule.rhs);
++            eprintln!("IOTA	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}",
++                self.st.name_to_string(r.cval.name),self.st.name_to_string(ctor),
++                r.k,eta_changed,literal,was_string,first,major_idx,nargs,args.len(),rule.nfields,k,
++                ctor_arity.map_or(-1,|n|n as i64),ctor_fields.map_or(-1,|n|n as i64),
++                self.st.levels(ls).len(),r.cval.level_params.len(),raw.is_closed(),
++                raw.kind()==ExprKind::Lam,all.len());
++            eprintln!("IOTAARGS	{agrees}");
++        }
+         Ok(Some(self.mk_apps(rhs, &all)))
+     }
+ 

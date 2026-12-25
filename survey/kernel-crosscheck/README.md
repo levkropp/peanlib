@@ -244,3 +244,30 @@ assurance results and a fixed already-stock-verified fixture recheck,
 not a formal proof of native conversion, the shipped binary, or any
 arbitrary fresh theorem. Production remains official stock Lean.
 Local temporary path prefixes in diagnostic logs are redacted.
+
+[M18](refinement-m18-cache/README.md) restricts actual cache keys to
+exact value identity and audits every stored support mask of the fixed
+direct-witness closure, with machine-checked source models and verified
+policy primitives. Its ordinary iota diagnostic recorded 41,984 events.
+[M19](refinement-m19-projection/README.md) binds the ordinary primitive
+projection branches and dependent projection-type telescope selection
+to stock-checked source-model lemmas and eight actual zero-axiom stock
+projection expressions. Native dynamic arena, WHNF, conversion and
+compiler refinement remain separate obligations; these are not a
+production guarantee.
+
+[M20](refinement-m20-conversion/README.md) source-ties eight conversion
+functions and proves typed dependent application congruence, finite
+paired-argument comparisons, Nat offset readback and typed proof
+irrelevance/eta lemmas in stock Lean. The proofs deliberately do not
+rely on admitted Lean4Lean uniqueness/injectivity lemmas; recursive
+typed equality transport and full native conversion remain explicit
+unproved contracts.
+
+[M20 overlay](refinement-m20-overlay/README.md) adds actual checked
+arena access, bounded exact interner probes and conservative environment
+and closure readback guards. It reproduced the fixed stock-verified
+fixture with over 5.18 million independent environment reads, and
+stock Lean proved 25 supporting source-model statements. This does
+not verify every native evaluator path, dependency ABI/unsafe code,
+or the compiled binary and is not fresh-proof authorization.

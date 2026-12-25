@@ -1,0 +1,69 @@
+[
+  {
+    "source": "Int.sqrt_eq",
+    "alias": "sqrt_eq",
+    "id": "nat_sqrt_eq",
+    "theorem": "theorem sqrt_eq (n:Int) : iRoot (n*n)=Int.ofNat n.natAbs :=\n  iRootSquareCF IntSqrtReplay_nat_sqrt_eq.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.exists_mul_self",
+    "alias": "exists_mul_self",
+    "id": "nat_sqrt_eq",
+    "theorem": "theorem exists_mul_self (x:Int) : (\u2203 n:Int,n*n=x)\u2194iRoot x*iRoot x=x :=\n  iRootExistsSquareCF IntSqrtReplay_nat_sqrt_eq.exportedNegative x",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.sqrt_nonneg",
+    "alias": "sqrt_nonneg",
+    "id": "sqrt_total",
+    "theorem": "theorem sqrt_nonneg (n:Int) : 0\u2264iRoot n :=\n  iRootNonnegCF IntSqrtReplay_sqrt_total.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.sqrt_natCast",
+    "alias": "sqrt_natCast",
+    "id": "sqrt_total",
+    "theorem": "theorem sqrt_natCast (n:Nat) : iRoot (n:Int)=(n.sqrt:Int) :=\n  iRootNatCF IntSqrtReplay_sqrt_total.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.sqrt_ofNat",
+    "alias": "sqrt_ofNat",
+    "id": "sqrt_total",
+    "theorem": "theorem sqrt_ofNat (n:Nat) : iRoot (Int.ofNat n)=Int.ofNat n.sqrt :=\n  iRootNatCF IntSqrtReplay_sqrt_total.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.abs_le_sqrt",
+    "alias": "abs_le_sqrt",
+    "id": "nat_le_sqrt",
+    "theorem": "theorem abs_le_sqrt {a b:Int} (h:0\u2264b) : iAbs a\u2264iRoot b\u2194a*a\u2264b :=\n  iAbsRootCF IntSqrtReplay_nat_le_sqrt.exportedNegative h",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.abs_le_sqrt_iff_sq_le",
+    "alias": "abs_le_sqrt_iff_sq_le",
+    "id": "nat_le_sqrt",
+    "theorem": "theorem abs_le_sqrt_iff_sq_le {a b:Int} (h:0\u2264b) : iAbs a\u2264iRoot b\u2194Int.pow a 2\u2264b :=\n  iAbsRootPowCF IntSqrtReplay_nat_le_sqrt.exportedNegative h",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  }
+]

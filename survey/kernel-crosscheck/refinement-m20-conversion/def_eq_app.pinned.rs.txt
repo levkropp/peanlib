@@ -1,0 +1,17 @@
+fn def_eq_app(&mut self, t: V, s: V) -> R<bool> {
+        let (nt, ns) = (self.node(t), self.node(s));
+        if nt.tag != Tag::App || ns.tag != Tag::App {
+            return Ok(false);
+        }
+        // The heads before the numbers of arguments: what comparing them finds stays.
+        if !self.def_eq(V::of_field(nt.a), V::of_field(ns.a))? || nt.c != ns.c {
+            return Ok(false);
+        }
+        let (ta, sa) = (self.args(t), self.args(s));
+        for (&a, &b) in ta.iter().zip(&sa) {
+            if !self.def_eq(a, b)? {
+                return Ok(false);
+            }
+        }
+        Ok(true)
+    }

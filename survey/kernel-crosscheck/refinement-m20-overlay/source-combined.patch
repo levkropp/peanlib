@@ -1,0 +1,867 @@
+diff --git a/engines/slean-kernel/src/lib.rs b/engines/slean-kernel/src/lib.rs
+index c2324df..e46e080 100644
+--- a/engines/slean-kernel/src/lib.rs
++++ b/engines/slean-kernel/src/lib.rs
+@@ -19,6 +19,7 @@
+ 
+ #![warn(missing_docs)]
+ #![deny(unsafe_op_in_unsafe_fn)]
++#![forbid(unsafe_code)] // M20 research: checked arena reads only
+ 
+ pub mod alloc;
+ pub mod builtins;
+diff --git a/engines/slean-kernel/src/loader.rs b/engines/slean-kernel/src/loader.rs
+index 971ce84..1cccee7 100644
+--- a/engines/slean-kernel/src/loader.rs
++++ b/engines/slean-kernel/src/loader.rs
+@@ -14,6 +14,16 @@ pub trait EnvLoader {
+     /// compile every loading path out.
+     const LOADS: bool = true;
+ 
++    /// Research-only observer: the direct built-in discovery probe for this name,
++    /// not arbitrary dependency resolution. Default does nothing.
++    fn research_optional_probe(&self, _name: Option<NameId>) {}
++
++    /// Research-only observer: a semantic declaration lookup of a missing cached name.
++    fn research_missing_lookup(&self, _name: NameId) {}
++
++    /// Restrict all memo keys to exact current-session value IDs.
++    fn research_exact_value_keys(&self) -> bool { false }
++
+     /// The constant named `name`, its terms interned into `local` (the worker's overlay,
+     /// cleared with its session): `Ok(None)` when there is no such constant, `Err` when it
+     /// cannot be loaded (the check then declines).
+@@ -163,18 +173,19 @@ impl ConstArena {
+     fn alloc(&self, c: ConstantInfo) -> &ConstantInfo {
+         let mut b = &self.head;
+         loop {
+-            let i = b.used.get();
+-            if i < b.slots.len() {
+-                b.used.set(i + 1);
+-                let slot = &b.slots[i];
+-                // A slot is filled once: `used` moved past it.
+-                return match slot.set(c) {
+-                    Ok(()) => slot.get().expect("the slot just filled"),
+-                    Err(_) => unreachable!("a used slot"),
+-                };
++            match verified_policy::arena_choice(b.used.get(), b.slots.len()) {
++                (1, i) => {
++                    b.used.set(i + 1);
++                    let slot = &b.slots[i];
++                    // A slot is filled once: `used` moved past it.
++                    return match slot.set(c) {
++                        Ok(()) => slot.get().expect("the slot just filled"),
++                        Err(_) => unreachable!("a used slot"),
++                    };
++                }
++                (2, n) => b = b.next.get_or_init(|| Box::new(Block::new(n))),
++                _ => panic!("invalid or exhausted constant arena"),
+             }
+-            let n = b.slots.len() * 2;
+-            b = b.next.get_or_init(|| Box::new(Block::new(n)));
+         }
+     }
+ 
+@@ -219,3 +230,4 @@ mod tests {
+         }
+     }
+ }
++
+diff --git a/engines/slean-kernel/src/nbe/arena.rs b/engines/slean-kernel/src/nbe/arena.rs
+index 620c55e..a34651a 100644
+--- a/engines/slean-kernel/src/nbe/arena.rs
++++ b/engines/slean-kernel/src/nbe/arena.rs
+@@ -194,12 +194,12 @@ impl Values {
+         V(id, SEALED)
+     }
+ 
+-    /// Value `v`'s node.
++    /// Value `v`'s node (M20 checked read).
+     #[inline(always)]
+     pub fn node(&self, v: V) -> Node {
+         debug_assert!((v.0 as usize) < self.0.len());
+         // SAFETY: tier 1 (SAFETY.md): the module's invariant: `v` names one of the values.
+-        unsafe { *self.0.get_unchecked(v.0 as usize) }
++        self.0[v.0 as usize]
+     }
+ }
+ 
+@@ -215,7 +215,7 @@ impl Memos {
+     pub fn memo(&self, v: V) -> &Memo {
+         debug_assert!((v.0 as usize) < self.0.len());
+         // SAFETY: as in [`Values::node`]: the memos are pushed with the values, one each.
+-        unsafe { self.0.get_unchecked(v.0 as usize) }
++        &self.0[v.0 as usize]
+     }
+ 
+     /// Value `v`'s memo, to update.
+@@ -223,7 +223,7 @@ impl Memos {
+     pub fn memo_mut(&mut self, v: V) -> &mut Memo {
+         debug_assert!((v.0 as usize) < self.0.len());
+         // SAFETY: as in [`Memos::memo`].
+-        unsafe { self.0.get_unchecked_mut(v.0 as usize) }
++        &mut self.0[v.0 as usize]
+     }
+ }
+ 
+@@ -261,7 +261,7 @@ impl<'a> EnvsView<'a> {
+     pub fn older(self, e: EnvId) -> &'a EnvNode {
+         debug_assert!((e.0 as usize) < self.0.len());
+         // SAFETY: tier 1 (SAFETY.md): the module's invariant: `e` names one of the environments.
+-        unsafe { self.0.get_unchecked(e.0 as usize) }
++        &self.0[e.0 as usize]
+     }
+ }
+ 
+@@ -288,6 +288,6 @@ impl FrameVals {
+     pub fn at(&self, at: usize) -> V {
+         debug_assert!(at < self.0.len());
+         // SAFETY: tier 1 (SAFETY.md): the module's invariant: `at` is inside a frame of the arena.
+-        unsafe { *self.0.get_unchecked(at) }
++        self.0[at]
+     }
+ }
+diff --git a/engines/slean-kernel/src/nbe/conv.rs b/engines/slean-kernel/src/nbe/conv.rs
+index 3f1efb9..9617283 100644
+--- a/engines/slean-kernel/src/nbe/conv.rs
++++ b/engines/slean-kernel/src/nbe/conv.rs
+@@ -41,7 +41,7 @@ fn compare_hints(h1: ReducibilityHints, h2: ReducibilityHints) -> i32 {
+ 
+ #[inline]
+ fn pair(a: V, b: V) -> (u32, u32) {
+-    if a.0 <= b.0 { (a.0, b.0) } else { (b.0, a.0) }
++    verified_policy::deq_pair(a.0,b.0)
+ }
+ 
+ /// What [`Vk::delta_info`] says of the two sides of a lazy delta run (spec 014 FR73), each kept
+diff --git a/engines/slean-kernel/src/nbe/eval.rs b/engines/slean-kernel/src/nbe/eval.rs
+index f6a5681..1ae91ca 100644
+--- a/engines/slean-kernel/src/nbe/eval.rs
++++ b/engines/slean-kernel/src/nbe/eval.rs
+@@ -75,14 +75,14 @@ impl<const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader> Vk<'_,
+         let slot = if env == EnvId::EMPTY {
+             let slot = (e.0 as usize) & (EVAL_CLOSED - 1);
+             let c = self.eval_closed[slot];
+-            if c.0 == e.0 && c.1 == sub.0 {
++            if verified_policy::eval_closed_hit(e.0,sub.0,c.0,c.1) {
+                 return Ok(V::of_field(c.2));
+             }
+             slot
+         } else {
+             let slot = open_slot(e, env, sub);
+             let c = self.eval_open[slot];
+-            if c.0 == e.0 && c.1 == env.0 && c.2 == sub.0 {
++            if verified_policy::eval_open_hit(e.0,env.0,sub.0,c.0,c.1,c.2) {
+                 return Ok(V::of_field(c.3));
+             }
+             slot
+@@ -239,7 +239,7 @@ impl<const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader> Vk<'_,
+         stat!(self.insts);
+         let slot = (mix2(u64::from(clo.0), u64::from(x.0)) as usize) & (INST_CACHE - 1);
+         let c = self.inst_cache[slot];
+-        if c.0 == clo.0 && c.1 == x.0 {
++        if verified_policy::inst_hit(clo.0,x.0,c.0,c.1) {
+             stat!(self.inst_hits);
+             return Ok(V::of_field(c.2));
+         }
+@@ -362,6 +362,7 @@ impl<const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader> Vk<'_,
+ 
+     /// Field `i` of `x` if `x` is an application of a constructor of `s`.
+     pub(super) fn proj_field(&self, s: NameId, i: u32, x: V) -> Option<V> {
++        let checked=(||{
+         if let Some((c, _, k)) = self.const_head(x)
+             && let Some(ConstantInfo::Ctor(cv)) = self.decl(c)
+             && cv.induct == s
+@@ -374,5 +375,19 @@ impl<const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader> Vk<'_,
+                 .copied();
+         }
+         None
++    })();
++        static TRACE:std::sync::OnceLock<bool>=std::sync::OnceLock::new();
++        if *TRACE.get_or_init(||std::env::var_os("SLEAN_RESEARCH_PROJ_TRACE").is_some()) {
++            let mut ctext=String::new();let (mut k,mut p,mut fields,mut match_ind)=(0u32,-1i64,-1i64,false);
++            if let Some((c,_,a))=self.const_head(x) {
++                ctext=self.st.name_to_string(c);k=a;
++                if let Some(ConstantInfo::Ctor(cv))=self.decl_any(c) {
++                    p=cv.num_params as i64;fields=cv.num_fields as i64;match_ind=cv.induct==s;
++                }
++            }
++            eprintln!("PROJ_FIELD	{}	{}	{}	{}	{}	{}	{}	{}",
++               self.st.name_to_string(s),i,ctext,k,p,fields,match_ind,checked.is_some());
++        }
++        checked
+     }
+ }
+diff --git a/engines/slean-kernel/src/nbe/infer.rs b/engines/slean-kernel/src/nbe/infer.rs
+index b19de12..f690781 100644
+--- a/engines/slean-kernel/src/nbe/infer.rs
++++ b/engines/slean-kernel/src/nbe/infer.rs
+@@ -235,6 +235,12 @@ impl<const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader> Vk<'_,
+     /// The type of the projection `v`, whose structure has type `xt` (Lean's `infer_proj`).
+     #[allow(clippy::indexing_slicing)] // one constructor, checked above
+     pub(super) fn proj_type(&mut self, v: V, xt: V) -> R<V> {
++        let audit_n=self.node(v);
++        let (mut audit_params,mut audit_indices,mut audit_ctors,mut audit_nargs)=(-1i64,-1i64,-1i64,-1i64);
++        let (mut audit_used,mut audit_prop_checks)=(0u32,0u32);
++        let mut audit_prop=false;
++        let checked=(||{
++
+         let n = self.node(v);
+         let (s, idx, x) = (NameId(n.a), n.b, V::of_field(n.c));
+         let ty = self.whnf(xt)?;
+@@ -253,6 +259,7 @@ impl<const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader> Vk<'_,
+             return self.invalid_proj(v);
+         }
+         let nparams = i_val.num_params as usize;
++        audit_params=nparams as i64;audit_indices=i_val.num_indices as i64;audit_ctors=i_val.ctors.len() as i64;audit_nargs=nargs as i64;
+         let ctor = i_val.ctors[0];
+         let args = self.args(ty);
+         let mut r = self.const_type(ctor, i_levels)?;
+@@ -263,17 +270,18 @@ impl<const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader> Vk<'_,
+             }
+             r = self.inst(r, a)?;
+         }
+-        let is_prop_type = self.is_prop(ty)?;
++        let is_prop_type = self.is_prop(ty)?;audit_prop=is_prop_type;
+         for k in 0..idx {
+             r = self.whnf(r)?;
+             if !matches!(self.tag(r), Tag::Pi | Tag::PiTyped) {
+                 return self.invalid_proj(v);
+             }
+             if self.uses_arg(r) {
++                audit_used+=1;
+                 let d = V::of_field(self.node(r).d);
+-                if is_prop_type && !self.is_prop(d)? {
++                if is_prop_type { audit_prop_checks+=1; if !self.is_prop(d)? {
+                     return self.invalid_proj(v);
+-                }
++                }}
+                 // As it is written, not the field it may reduce to: Lean's `mk_proj`.
+                 let p = self.mk_proj(i_name, k, x);
+                 r = self.inst(r, p)?;
+@@ -286,10 +294,19 @@ impl<const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader> Vk<'_,
+             return self.invalid_proj(v);
+         }
+         let d = V::of_field(self.node(r).d);
+-        if is_prop_type && !self.is_prop(d)? {
++        if is_prop_type { audit_prop_checks+=1; if !self.is_prop(d)? {
+             return self.invalid_proj(v);
+-        }
++        }}
+         Ok(d)
++    
++        })();
++        static TRACE:std::sync::OnceLock<bool>=std::sync::OnceLock::new();
++        if *TRACE.get_or_init(||std::env::var_os("SLEAN_RESEARCH_PROJ_TRACE").is_some()) {
++            eprintln!("PROJ_TYPE	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}",
++               self.st.name_to_string(NameId(audit_n.a)),audit_n.b,audit_params,audit_indices,audit_ctors,audit_nargs,
++               audit_used,audit_prop,audit_prop_checks,checked.is_ok());
++        }
++        checked
+     }
+ 
+     /// The type of the local `v`: Lean's `infer_fvar`, and its refusal of a metavariable (spec 014
+diff --git a/engines/slean-kernel/src/nbe/mod.rs b/engines/slean-kernel/src/nbe/mod.rs
+index ac28440..48d459b 100644
+--- a/engines/slean-kernel/src/nbe/mod.rs
++++ b/engines/slean-kernel/src/nbe/mod.rs
+@@ -801,9 +801,36 @@ impl Dirty {
+     }
+ }
+ 
++#[cfg(test)]
++#[test]
++fn research_dirty_reset_no_stale_value_ids() {
++    for writes in [&[1usize,1,3][..], &[1usize,1,3,7,9][..]] {
++        let mut table=[u32::MAX;16];
++        let mut d=Dirty::default();
++        for &slot in writes {
++            table[slot]=slot as u32;
++            d.mark(slot,table.len());
++        }
++        d.clear(&mut table,|x|*x=u32::MAX);
++        assert!(table.iter().all(|x|*x==u32::MAX));
++        assert!(d.slots.is_empty() && !d.full);
++    }
++}
++
+ /// The entries an array a check only adds to may hold ([`Vk::most`]): their numbers are 32 bits,
+ /// and the last of those are no entry's ([`V::NONE`], [`NO_UNFOLD`], an empty cache slot's).
+ const MOST: u32 = u32::MAX - 2;
++// M20 exact source readback counters, only in isolated research build.
++static RESEARCH_READBACK: [std::sync::atomic::AtomicUsize;7] =
++    [const {std::sync::atomic::AtomicUsize::new(0)};7];
++/// M20: node, spine, push, push_all successful identity checks.
++pub fn research_readback_counts() -> [usize;7] {
++    std::array::from_fn(|i|RESEARCH_READBACK[i].load(std::sync::atomic::Ordering::Relaxed))
++}
++fn research_readback(k:usize) {
++    RESEARCH_READBACK[k].fetch_add(1,std::sync::atomic::Ordering::Relaxed);
++}
++
+ 
+ /// [`Limit::Numbers`], out of the way of the code that makes a number.
+ #[cold]
+@@ -1820,10 +1847,11 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+     #[inline(always)]
+     #[allow(clippy::indexing_slicing)] // slots are hashes masked to the table's size
+     fn env_entry(&self, n: NameId) -> Option<(&'a ConstantInfo, u32)> {
+-        let slot = (n.0.wrapping_mul(0x9e37_79b9) >> (32 - DECL_CACHE.ilog2())) as usize;
++        const _: () = assert!(DECL_CACHE == 4096);
++        let slot = verified_policy::decl_cache_slot(n.0);
+         let c = &self.decl_cache[slot];
+         if let (name, order, Some(info)) = c.get()
+-            && name == n.0
++            && verified_policy::decl_cache_hit(n.0, name, true)
+         {
+             return Some((info, order));
+         }
+@@ -1837,8 +1865,17 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+     /// ([`Vk::ensure_const`]). A name never asked for is a lookup the loader did not answer.
+     fn loaded_decl(&self, n: NameId) -> Option<&'a ConstantInfo> {
+         match self.loaded_consts.get(&n) {
+-            Some(c) => *c,
++            Some(Some(c)) => Some(*c),
++            Some(None) => {
++                if let Some(loading) = self.loading {
++                    loading.loader().research_missing_lookup(n);
++                }
++                None
++            }
+             None => {
++                if let Some(loading) = self.loading {
++                    loading.loader().research_missing_lookup(n);
++                }
+                 self.missed.borrow_mut().push(n);
+                 None
+             }
+@@ -1905,7 +1942,14 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+         let mut found: FxHashMap<NameId, ConstantInfo> = FxHashMap::default();
+         for c in names {
+             // A constant the loader cannot bring is not a built-in.
+-            if self.ensure_const(c).is_ok()
++            if let Some(loading) = self.loading.filter(|_| L::LOADS) {
++                loading.loader().research_optional_probe(Some(c));
++            }
++            let present = self.ensure_const(c).is_ok();
++            if let Some(loading) = self.loading.filter(|_| L::LOADS) {
++                loading.loader().research_optional_probe(None);
++            }
++            if present
+                 && let Some(ci) = self.decl_any(c)
+             {
+                 found.insert(c, ci.clone());
+@@ -2055,6 +2099,8 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+     #[inline(always)]
+     #[allow(clippy::indexing_slicing)] // ids this checker minted index its own arenas
+     fn intern(&mut self, n: Node) -> V {
++
++        let checked=(|| {
+         stat!(self.interns);
+         let h32 = n.hash32();
+         let vals = &self.vals;
+@@ -2065,6 +2111,9 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+             Ok(id) => V::of_field(id),
+             Err(slot) => self.intern_new(n, h32, slot),
+         }
++    })();
++        assert_eq!(self.node(checked),n,"exact value intern readback");research_readback(0);
++        checked
+     }
+ 
+     #[inline(never)]
+@@ -2077,6 +2126,8 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+         self.memo.push(Memo::EMPTY);
+         debug_assert_eq!(val_hash32(&n), h32);
+         self.val_index.insert_at(slot, h32, v.0);
++        assert_eq!(self.node(v),n,"exact new value descriptor");
++        assert_eq!(self.vals.len(),self.memo.len());
+         v
+     }
+ 
+@@ -2180,6 +2231,10 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+     /// spine (an application of an application extends the spine), up to [`SPINE_PART`] of them.
+     #[inline]
+     fn mk_apps(&mut self, f: V, args: &[V]) -> V {
++        let (expected_head,_) = self.head(f);
++        let mut expected:Vec<V>=self.args(f).iter().copied().collect();
++        expected.extend_from_slice(args);
++        let checked=(|| {
+         if args.is_empty() {
+             return f;
+         }
+@@ -2189,6 +2244,11 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+             return self.mk_long_spine(f, args);
+         }
+         self.mk_short_spine(f, &n, args)
++    })();
++        assert_eq!(self.head(checked).0,expected_head,"application head identity");
++        assert_eq!(&self.args(checked)[..],&expected[..],"application argument identity");
++        research_readback(1);
++        checked
+     }
+ 
+     /// [`Vk::mk_apps`] of `f` (`n`) to `args`, some, where the application has at most [`SPINE_PART`]
+@@ -2435,6 +2495,8 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+     #[inline(always)]
+     #[allow(clippy::indexing_slicing)] // ids this checker minted index its own arenas
+     fn push(&mut self, env: EnvId, v: V) -> R<EnvId> {
++        let old_len=self.envs[env.0 as usize].len;
++        let checked=(|| {
+         stat!(self.pushes);
+         let h32 = (mix2(u64::from(v.0), u64::from(env.0)) >> 32) as u32;
+         let envs = &self.envs;
+@@ -2445,6 +2507,14 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+             Ok(id) => Ok(EnvId::of_field(id)),
+             Err(slot) => self.push_new(env, v, h32, slot),
+         }
++    })();
++        if let Ok(e)=checked {
++            assert_eq!(self.envs[e.0 as usize].len,old_len+1);
++            assert_eq!(self.env_get(e,0)?,v);
++            for i in 0..old_len {assert_eq!(self.env_get(e,i+1)?,self.env_get(env,i)?,"environment push identity");}
++            research_readback(2);
++        }
++        checked
+     }
+ 
+     /// `env` with `vals` pushed in order, the last one in slot 0: the environment [`Vk::push`]
+@@ -2456,6 +2526,8 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+     /// pushed onto it as `push` pushed them.
+     #[allow(clippy::indexing_slicing)] // ids this checker minted index its own arenas
+     pub(super) fn push_all(&mut self, env: EnvId, vals: &[V]) -> R<EnvId> {
++        let old_len=self.envs[env.0 as usize].len;
++        let checked=(|| {
+         let t = self.envs[env.0 as usize];
+         let depth = if t.frame || t.len == 0 {
+             0
+@@ -2478,6 +2550,14 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+             e = self.push(e, v)?;
+         }
+         Ok(e)
++    })();
++        if let Ok(e)=checked {
++            assert_eq!(self.envs[e.0 as usize].len as usize,old_len as usize+vals.len());
++            for (i,v) in vals.iter().rev().enumerate(){assert_eq!(self.env_get(e,i as u32)?,*v,"framed argument identity");}
++            for i in 0..old_len {assert_eq!(self.env_get(e,i+vals.len() as u32)?,self.env_get(env,i)?,"framed tail identity");}
++            research_readback(3);
++        }
++        checked
+     }
+ 
+     /// The frame that `env`'s run and `vals`, pushed onto it, become, where they end one: each
+@@ -2778,7 +2858,32 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+     /// The value of bound variable `i`.
+     #[inline(always)]
+     #[allow(clippy::indexing_slicing)] // a run's slots below its depth, of an environment this checker minted
++    // M20 independent exact environment readback, no run/base/skip links.
++    fn research_env_get_slow(&self, mut env:EnvId, mut i:u32)->Option<V>{
++        loop {
++            let n=self.envs.get(env.0 as usize)?;
++            if i>=n.len{return None}
++            if !n.frame {
++                if i==0{return Some(n.head)}
++                i-=1;
++            } else if n.sparse {
++                let words=self.wide_sets.get(n.base.0 as usize)?;
++                let bit=n.len-1-i;
++                let test=|j:u32| words.get((j/64) as usize).is_some_and(|w|(*w>>(j%64))&1==1);
++                if !test(bit){return Some(self.w.unread)}
++                let rank=(0..bit).filter(|j|test(*j)).count();
++                return self.frame_vals.get(n.head.0 as usize+rank).copied()
++            } else {
++                let own=n.own();
++                if i<own {return self.frame_vals.get(n.head.0 as usize+i as usize).copied()}
++                i-=own;
++            }
++            assert!(n.tail.0<env.0,"environment reference is not older");
++            env=n.tail;
++        }
++    }
+     fn env_get(&self, env: EnvId, i: u32) -> R<V> {
++        let checked=(||{
+         let envs = self.envs.view();
+         let n = envs.get(env);
+         // Every environment refers only to older ones (`push_new` and `frame_at_hashed` make a
+@@ -2833,6 +2938,16 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+             k -= 1;
+             e = n.tail;
+         }
++    
++        })();
++        let expected=self.research_env_get_slow(env,i);
++        match (&checked,expected) {
++            (Ok(actual),Some(expected)) => assert_eq!(*actual,expected,"fast environment readback mismatch"),
++            (Err(_),None) => (),
++            _=>panic!("fast environment readback status mismatch"),
++        }
++        research_readback(4);
++        checked
+     }
+ 
+     /// The loose bound variables `e` reads, as a bit mask; `None` when one of them is past 62, which a mask doesn't
+@@ -2919,6 +3034,7 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+     #[inline]
+     #[allow(clippy::indexing_slicing)] // environments are ids this checker minted
+     pub(super) fn closure_env(&mut self, env: EnvId, e: ExprId, n: &ExprNode) -> R<(EnvId, bool)> {
++        let checked=(||{
+         let kept = self.trim_node(env, e, n)?;
+         let open = self.envs[kept.0 as usize].open;
+         // (With no more than 63 variables, what it keeps is what `e` reads.)
+@@ -2926,6 +3042,34 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+             return Ok((kept, self.reads_open(env, e, n)));
+         }
+         Ok((kept, open))
++    
++        })();
++        // M20 fixed direct lane: semantic support theorem + independent
++        // frozen metadata audit authorize use of the exact base mask. Any
++        // dynamically constructed closure or wide mask is outside this narrow
++        // source proof boundary and fails closed instead of being assumed.
++        if self.loading.is_some_and(|l|l.loader().research_exact_value_keys()) {
++            if let Ok((kept,open))=checked {
++                assert!(e.0 & LOCAL_BIT == 0,"dynamic closure term outside fixed authority");
++                let mask=n.support_mask().expect("exact frozen closure mask required");
++                let range=n.loose_bvar_range();
++                assert!(range<32,"wide closure outside fixed authority");
++                let mut actual_open=false;
++                for i in 0..range {
++                    if (mask>>i)&1!=0 {
++                        let before=self.research_env_get_slow(env,i);
++                        let after=self.research_env_get_slow(kept,i);
++                        assert_eq!(before,after,"closure trimmed a read variable");
++                        if let Some(v)=before { actual_open |= self.open(v); }
++                        else { actual_open=true; }
++                        research_readback(6);
++                    }
++                }
++                assert_eq!(open,actual_open,"closure free-variable flag mismatch");
++                research_readback(5);
++            }
++        }
++        checked
+     }
+ 
+     /// Whether `e` (whose node `n` the caller has read) reads a slot of `env` whose value has a free variable, or none
+diff --git a/engines/slean-kernel/src/nbe/same.rs b/engines/slean-kernel/src/nbe/same.rs
+index ffa8782..ab746cf 100644
+--- a/engines/slean-kernel/src/nbe/same.rs
++++ b/engines/slean-kernel/src/nbe/same.rs
+@@ -115,6 +115,8 @@ impl<const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader> Vk<'_,
+     /// value without a binder or a `let` in it is the only one of its term.
+     #[inline(always)]
+     pub(super) fn key(&mut self, v: V) -> R<V> {
++        // M18 research: retain exact value identity only; no closure-derived aliases.
++        if self.loading.is_some_and(|l| l.loader().research_exact_value_keys()) { return Ok(v); }
+         if !self.node(v).binds {
+             return Ok(v);
+         }
+@@ -1945,3 +1947,4 @@ mod tests {
+         }
+     }
+ }
++
+diff --git a/engines/slean-kernel/src/nbe/whnf.rs b/engines/slean-kernel/src/nbe/whnf.rs
+index f3e51de..f73c299 100644
+--- a/engines/slean-kernel/src/nbe/whnf.rs
++++ b/engines/slean-kernel/src/nbe/whnf.rs
+@@ -197,6 +197,8 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+     /// The field of a structure value in weak head normal form (Lean's
+     /// `reduce_proj_core`).
+     pub(super) fn reduce_proj_core(&mut self, s: NameId, i: u32, mut x: V) -> R<Option<V>> {
++        let initial_string=self.tag(x)==Tag::Str;
++        let checked=(||{
+         if self.tag(x) == Tag::Str {
+             let c = self.str_to_ctor(x)?;
+             x = self.whnf(c)?;
+@@ -205,6 +207,13 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+             self.get(c)?;
+         }
+         Ok(self.proj_field(s, i, x))
++    
++        })();
++        static TRACE:std::sync::OnceLock<bool>=std::sync::OnceLock::new();
++        if *TRACE.get_or_init(||std::env::var_os("SLEAN_RESEARCH_PROJ_TRACE").is_some()) {
++            eprintln!("PROJ_REDUCE	{}	{}	{}	{}",self.st.name_to_string(s),i,initial_string,checked.as_ref().is_ok_and(|x|x.is_some()));
++        }
++        checked
+     }
+ 
+     /// Lean's `env().get`: the constant `c`, or its `unknownConstant`. A checked term holds none; a
+@@ -565,11 +574,14 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+             self.debug_ctx.pop();
+         }
+         major = mw?;
++        let major_before_eta = major;
+         if !matches!(self.tag(major), Tag::Nat | Tag::NatBig | Tag::Str)
+             && let Some(induct) = self.major_induct(r)
+         {
+             major = self.ctor_when_structure(r, induct, major)?;
+         }
++        let eta_changed = major != major_before_eta;
++        let was_string = self.tag(major) == Tag::Str;
+         // A `Nat` literal's constructor and field are read off the literal, without making the
+         // value `Nat.succ n` (`nat_to_ctor`): one value less a step of a recursion on a literal.
+         let mut lit: Option<Option<V>> = None;
+@@ -625,6 +637,40 @@ impl<'a, const OVERLAY: bool, const FLAT: bool, L: crate::loader::EnvLoader>
+             }
+         }
+         all.extend_from_slice(&args[major_idx + 1..]);
++        // M18 research observation only: reconstruct exact argument vector and
++        // report concrete ordinary-iota branch metadata, never change verdict.
++        static IOTA_TRACE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++        if *IOTA_TRACE.get_or_init(|| std::env::var_os("SLEAN_RESEARCH_IOTA_TRACE").is_some()) {
++            let ctor_arity = match self.decl_any(ctor) {
++                Some(ConstantInfo::Ctor(c)) => Some(c.num_params + c.num_fields),
++                _ => None,
++            };
++            let ctor_fields = match self.decl_any(ctor) {
++                Some(ConstantInfo::Ctor(c)) => Some(c.num_fields),
++                _ => None,
++            };
++            let first = r.first_index_idx();
++            let mut expected: Vec<V> = args[..first].iter().copied().collect();
++            let literal = match lit {
++                Some(None) => "zero",
++                Some(Some(p)) => { if rule.nfields == 1 { expected.push(p); } "succ" },
++                None => {
++                    let margs=self.args(major);
++                    expected.extend(margs.iter().skip(margs.len()-rule.nfields as usize).copied());
++                    "none"
++                }
++            };
++            expected.extend(args.iter().skip(major_idx+1).copied());
++            let agrees=expected.as_slice()==&all[..];
++            let raw=self.ex(rule.rhs);
++            eprintln!("IOTA	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}	{}",
++                self.st.name_to_string(r.cval.name),self.st.name_to_string(ctor),
++                r.k,eta_changed,literal,was_string,first,major_idx,nargs,args.len(),rule.nfields,k,
++                ctor_arity.map_or(-1,|n|n as i64),ctor_fields.map_or(-1,|n|n as i64),
++                self.st.levels(ls).len(),r.cval.level_params.len(),raw.is_closed(),
++                raw.kind()==ExprKind::Lam,all.len());
++            eprintln!("IOTAARGS	{agrees}");
++        }
+         Ok(Some(self.mk_apps(rhs, &all)))
+     }
+ 
+diff --git a/engines/slean-term/src/idtable.rs b/engines/slean-term/src/idtable.rs
+index b638c7b..cffeebc 100644
+--- a/engines/slean-term/src/idtable.rs
++++ b/engines/slean-term/src/idtable.rs
+@@ -91,9 +91,10 @@ impl IdTable {
+     #[inline(always)]
+     pub fn find_or_vacant(&self, h32: u32, mut eq: impl FnMut(u32) -> bool) -> Result<u32, usize> {
+         let slots = &self.slots[..];
++        assert!(!slots.is_empty() && slots.len().is_power_of_two());
+         let mask = slots.len() - 1;
+         let mut i = Self::home(mask, h32);
+-        loop {
++        for _ in 0..slots.len() {
+             let [id1, h] = slots[i];
+             if id1 == 0 {
+                 return Err(i);
+@@ -103,6 +104,7 @@ impl IdTable {
+             }
+             i = (i + 1) & mask;
+         }
++        panic!("hash-cons probe exhausted: no vacant slot or exact descriptor");
+     }
+ 
+     /// Adds `id`, which the table does not hold, under `h32` at `slot`: the empty slot
+@@ -114,8 +116,8 @@ impl IdTable {
+             self.insert(h32, id);
+             return;
+         }
+-        debug_assert_eq!(self.slots[slot][0], 0);
+-        self.write(slot, [id + 1, h32]);
++        assert_eq!(self.slots[slot][0], 0);
++        self.write(slot, [id.checked_add(1).expect("id sentinel overflow"), h32]);
+         self.len += 1;
+     }
+ 
+@@ -125,12 +127,15 @@ impl IdTable {
+         if (self.len + 1) * 4 > self.slots.len() * 3 {
+             self.grow();
+         }
++        assert!(!self.slots.is_empty() && self.slots.len().is_power_of_two());
+         let mask = self.slots.len() - 1;
+         let mut i = Self::home(mask, h32);
+-        while self.slots[i][0] != 0 {
++        for _ in 0..self.slots.len() {
++            if self.slots[i][0] == 0 {break}
+             i = (i + 1) & mask;
+         }
+-        self.write(i, [id + 1, h32]);
++        assert_eq!(self.slots[i][0],0,"hash-cons insertion exhausted");
++        self.write(i, [id.checked_add(1).expect("id sentinel overflow"), h32]);
+         self.len += 1;
+     }
+ 
+@@ -145,9 +150,11 @@ impl IdTable {
+         for s in old {
+             if s[0] != 0 {
+                 let mut i = Self::home(mask, s[1]);
+-                while slots[i][0] != 0 {
++                for _ in 0..slots.len() {
++                    if slots[i][0]==0 {break}
+                     i = (i + 1) & mask;
+                 }
++                assert_eq!(slots[i][0],0,"hash-cons grow exhausted");
+                 slots[i] = s;
+             }
+         }
+diff --git a/engines/slean-term/src/local.rs b/engines/slean-term/src/local.rs
+index 69e1b1c..e8c2c92 100644
+--- a/engines/slean-term/src/local.rs
++++ b/engines/slean-term/src/local.rs
+@@ -17,6 +17,13 @@ use slean_base::number::Natural;
+ // empties only the slots written since the last one while they are few.
+ 
+ /// The 32 hash bits an entry keeps of a 64-bit hash.
++// M20 research-only exact identity counters: (base,local) for each kind.
++static RESEARCH_IDENTITY: [std::sync::atomic::AtomicUsize;16] =
++    [const { std::sync::atomic::AtomicUsize::new(0) };16];
++fn research_hit(kind:usize,id:u32) {
++    let i=kind*2+usize::from(id & LOCAL_BIT != 0);
++    RESEARCH_IDENTITY[i].fetch_add(1,std::sync::atomic::Ordering::Relaxed);
++}
+ #[inline(always)]
+ fn idx_fold(h: u64) -> u32 {
+     (h ^ (h >> 32)) as u32
+@@ -94,6 +101,11 @@ impl<'a> Local<'a> {
+     }
+ 
+     /// The shared base.
++    /// M20 research counters, for base/local returns by intern kind.
++    pub fn research_identity_counts() -> [usize;16] {
++        std::array::from_fn(|i|RESEARCH_IDENTITY[i].load(std::sync::atomic::Ordering::Relaxed))
++    }
++
+     pub fn base(&self) -> &'a Frozen {
+         self.base
+     }
+@@ -479,6 +491,8 @@ impl TermsMut for Local<'_> {
+     }
+ 
+     fn intern_str(&mut self, s: &str) -> StrId {
++
++        let checked_id=(|| {
+         let hash = lean_string_hash(s);
+         if let Some(id) = self.base.find_str(s, hash) {
+             return id;
+@@ -495,9 +509,14 @@ impl TermsMut for Local<'_> {
+         self.str_idx
+             .insert_unique(hash, id, |&id| strs[local_index(id)].hash);
+         StrId(id)
++    })();
++        assert_eq!(self.str(checked_id),s,"overlay string readback");research_hit(0,checked_id.0);
++        checked_id
+     }
+ 
+     fn intern_name(&mut self, v: NameView) -> NameId {
++
++        let checked_id=(|| {
+         if v == NameView::Anonymous {
+             return NameId::ANONYMOUS;
+         }
+@@ -520,9 +539,14 @@ impl TermsMut for Local<'_> {
+                 NameId(id)
+             }
+         }
++    })();
++        assert_eq!(self.name_view(checked_id),v,"overlay structured name readback");research_hit(1,checked_id.0);
++        checked_id
+     }
+ 
+     fn intern_level(&mut self, v: LevelView) -> LevelId {
++
++        let checked_id=(|| {
+         let node = LevelNode::build(
+             v,
+             |l| {
+@@ -551,9 +575,14 @@ impl TermsMut for Local<'_> {
+                 LevelId(id)
+             }
+         }
++    })();
++        assert_eq!(self.level_view(checked_id),v,"overlay level readback");research_hit(2,checked_id.0);
++        checked_id
+     }
+ 
+     fn intern_levels(&mut self, ls: &[LevelId]) -> LevelsId {
++
++        let checked_id=(|| {
+         let (hash, flags) = levels_hash_flags(self, ls);
+         if ls.iter().all(|l| !l.is_local())
+             && let Some(id) = self.base.find_levels(ls, hash)
+@@ -573,10 +602,15 @@ impl TermsMut for Local<'_> {
+                 LevelsId(id)
+             }
+         }
++    })();
++        assert_eq!(self.levels(checked_id),ls,"overlay level-list readback");research_hit(3,checked_id.0);
++        checked_id
+     }
+ 
+     #[inline]
+     fn intern_expr(&mut self, v: ExprView) -> ExprId {
++
++        let checked_id=(|| {
+         let (node, cold) = ExprNode::build(v, &Env(&*self));
+         let hash = node.hash_cold(|| cold);
+         if node.children_are_base(cold)
+@@ -597,9 +631,14 @@ impl TermsMut for Local<'_> {
+                 ExprId(id)
+             }
+         }
++    })();
++        assert_eq!(self.expr_view(checked_id),v,"overlay expression readback");research_hit(4,checked_id.0);
++        checked_id
+     }
+ 
+     fn intern_big_nat(&mut self, n: Natural) -> NatId {
++        let expected=n.clone();
++        let checked_id=(|| {
+         let hash = big_nat_hash(&n);
+         if let Some(id) = self.base.find_nat(&n, hash) {
+             return id;
+@@ -616,9 +655,14 @@ impl TermsMut for Local<'_> {
+         self.nat_idx
+             .insert_unique(hash, id, |&id| nats[local_index(id)].hash);
+         NatId(id)
++    })();
++        assert_eq!(self.nat(checked_id),&expected,"overlay big-natural readback");research_hit(5,checked_id.0);
++        checked_id
+     }
+ 
+     fn intern_mdata(&mut self, m: KVMap) -> MDataId {
++        let expected=m.clone();
++        let checked_id=(|| {
+         let hash = mdata::kvmap_hash(&m, &Env(&*self));
+         if let Some(id) = self.base.find_mdata(&m, hash) {
+             return id;
+@@ -635,9 +679,14 @@ impl TermsMut for Local<'_> {
+         self.mdata_idx
+             .insert_unique(hash, id, |&id| ms[local_index(id)].hash);
+         MDataId(id)
++    })();
++        assert_eq!(self.mdata(checked_id),&expected,"overlay metadata readback");research_hit(6,checked_id.0);
++        checked_id
+     }
+ 
+     fn intern_syntax(&mut self, s: SyntaxNode) -> SyntaxId {
++        let expected=s.clone();
++        let checked_id=(|| {
+         let hash = mdata::syntax_hash(&s, &Env(&*self));
+         if let Some(id) = self.base.find_syntax(&s, hash) {
+             return id;
+@@ -654,6 +703,9 @@ impl TermsMut for Local<'_> {
+         self.syntax_idx
+             .insert_unique(hash, id, |&id| ss[local_index(id)].hash);
+         SyntaxId(id)
++    })();
++        assert!(self.syntax(checked_id)==&expected,"overlay syntax readback");research_hit(7,checked_id.0);
++        checked_id
+     }
+ }
+ 

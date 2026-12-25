@@ -1,0 +1,14 @@
+pub(super) fn proj_field(&self, s: NameId, i: u32, x: V) -> Option<V> {
+        if let Some((c, _, k)) = self.const_head(x)
+            && let Some(ConstantInfo::Ctor(cv)) = self.decl(c)
+            && cv.induct == s
+            // In `usize`: an export's projection index can be near `u32::MAX` (spec 014 FR20).
+            && (cv.num_params as usize) + (i as usize) < k as usize
+        {
+            return self
+                .args(x)
+                .get(cv.num_params as usize + i as usize)
+                .copied();
+        }
+        None
+    }

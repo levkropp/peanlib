@@ -1,0 +1,9 @@
+fn is_nat_offset(&self, v: V) -> bool {
+        let n = self.node(v);
+        match n.tag {
+            Tag::Nat => n.a != 0 || n.b != 0,
+            Tag::NatBig => true,
+            Tag::App => n.c == 1 && V::of_field(n.a) == self.w.nat_succ,
+            _ => false,
+        }
+    }

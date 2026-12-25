@@ -1,0 +1,12 @@
+pub(super) fn proof_irrel(&mut self, t: V, s: V) -> R<Option<bool>> {
+        // A query's terms are checked by none before it is asked: Lean's kernel can refuse one here.
+        if !self.query && self.statically_not_proof(t) {
+            return Ok(None);
+        }
+        let tt = super::dbg_scope!(self, "proof-irrel", self.type_of(t))?;
+        if !self.is_prop(tt)? {
+            return Ok(None);
+        }
+        let st = self.type_of(s)?;
+        Ok(Some(self.def_eq(tt, st)?))
+    }

@@ -1,0 +1,337 @@
+[
+  {
+    "source": "Nat.exists_most_significant_bit",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-bool-testbit-arithmetic-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} (_x1 : (¬ (_x0 = (0:Nat)))), (∃ (_u1 : Nat), (((Peanlib.BitView.cleanTestBit _x0 _u1) = Bool.true) ∧ (∀ (_u2 : Nat), ((_u1 < _u2) → ((Peanlib.BitView.cleanTestBit _x0 _u2) = Bool.false)))))",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"num\",\"0\"]]],[\"imp\",[\"=\",[\"log2\",[\"v\",1]],[\"v\",0]],[\"and\",[\"beq\",[\"testBit\",[\"v\",1],[\"v\",0]],[\"boolLit\",\"1\"]],[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"beq\",[\"testBit\",[\"v\",2],[\"v\",0]],[\"boolLit\",\"0\"]]]]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-rootlane-testbit/evidence/struct_50433a151bd95ea3/ExtraExactNormalized.lean",
+    "bridgeSHA256": "3503f4a9c47cab98de9ce84db0ef44f4a83181849fea5c8de733a7c4dd6973ca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-testbit/evidence/struct_50433a151bd95ea3/GraphBridge.lean",
+        "sha256": "488cd2f9458b5411ffbd3322e53a681023c6b2fbb24e1da9f27479949918b7fe",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-testbit/evidence/struct_50433a151bd95ea3/evidence.json",
+      "task_sha256": "50433a151bd95ea3a83810a7d22a38699cc5616cdd5b22226809129e333d4c3d",
+      "proof_sha256": "c9abcac3c21118a25d89bdd058848ac91b2b065f8c82b63bb490a6c4aa6efa1d",
+      "replay_sha256": "09d9ffb58c5df0ee33fef4bd4f3af7abc12b021a56e33d0ca5abfc3a60a9498f",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-rootlane-testbit/evidence/struct_50433a151bd95ea3/ExtraExactNormalized.lean",
+        "comparison_sha256": "3503f4a9c47cab98de9ce84db0ef44f4a83181849fea5c8de733a7c4dd6973ca",
+        "fresh_import_path": "survey/nat-rootlane-testbit/evidence/struct_50433a151bd95ea3/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "488cc9740231777ad1809ab02f66d2fa29c9ce6e564cc7f38b2238436e70b3dc",
+        "fresh_import_report_path": "survey/nat-rootlane-testbit/evidence/struct_50433a151bd95ea3/ExtraExactImport.log",
+        "fresh_import_report_sha256": "64ceca42581d2af4a647a7983f2e26b611bc2dd501e11871189f971c49b148c8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} (_x1 : (¬ (_x0 = (0:Nat)))), (∃ (_u1 : Nat), (((Peanlib.BitView.cleanTestBit _x0 _u1) = Bool.true) ∧ (∀ (_u2 : Nat), ((_u1 < _u2) → ((Peanlib.BitView.cleanTestBit _x0 _u2) = Bool.false)))))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.lt_of_testBit",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-bool-testbit-arithmetic-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} {_x1 : Nat} (_x2 : Nat) (_x3 : ((Peanlib.BitView.cleanTestBit _x0 _x2) = Bool.false)) (_x4 : ((Peanlib.BitView.cleanTestBit _x1 _x2) = Bool.true)) (_x5 : (∀ (_u3 : Nat), ((_x2 < _u3) → ((Peanlib.BitView.cleanTestBit _x0 _u3) = (Peanlib.BitView.cleanTestBit _x1 _u3))))), (_x0 < _x1)",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"beq\",[\"testBit\",[\"v\",2],[\"v\",0]],[\"boolLit\",\"0\"]],[\"imp\",[\"beq\",[\"testBit\",[\"v\",1],[\"v\",0]],[\"boolLit\",\"1\"]],[\"imp\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"beq\",[\"testBit\",[\"v\",3],[\"v\",0]],[\"testBit\",[\"v\",2],[\"v\",0]]]]],[\"lt\",[\"v\",2],[\"v\",1]]]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-rootlane-testbit/evidence/struct_0789131bf910d463/ExtraExactNormalized.lean",
+    "bridgeSHA256": "a1ddb06d41ffec86280dea0b46706082806050e8afb6c23f8bde9dda5c2d705e",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-testbit/evidence/struct_0789131bf910d463/GraphBridge.lean",
+        "sha256": "c55e46c5b29f014785f99f06d0150148e12da879c2290ec352bc13a41934ee35",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-testbit/evidence/struct_0789131bf910d463/evidence.json",
+      "task_sha256": "0789131bf910d463780641607d5abaec394521e356efafc0f0cadf924c75fac4",
+      "proof_sha256": "3cf59442b22c2b22aa4280eabb16d6b01b460d107e5e48e51355d2900a11bac0",
+      "replay_sha256": "8e2a851d4e303573a545e311bdacbe53e77a651e1fb59aab636d42ed77185038",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-rootlane-testbit/evidence/struct_0789131bf910d463/ExtraExactNormalized.lean",
+        "comparison_sha256": "a1ddb06d41ffec86280dea0b46706082806050e8afb6c23f8bde9dda5c2d705e",
+        "fresh_import_path": "survey/nat-rootlane-testbit/evidence/struct_0789131bf910d463/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "14046e1e5b9148c150cf16b6df85145093b630ff18e0e29403b0116b94020a5c",
+        "fresh_import_report_path": "survey/nat-rootlane-testbit/evidence/struct_0789131bf910d463/ExtraExactImport.log",
+        "fresh_import_report_sha256": "64ceca42581d2af4a647a7983f2e26b611bc2dd501e11871189f971c49b148c8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} {_x1 : Nat} (_x2 : Nat) (_x3 : ((Peanlib.BitView.cleanTestBit _x0 _x2) = Bool.false)) (_x4 : ((Peanlib.BitView.cleanTestBit _x1 _x2) = Bool.true)) (_x5 : (∀ (_u3 : Nat), ((_x2 < _u3) → ((Peanlib.BitView.cleanTestBit _x0 _u3) = (Peanlib.BitView.cleanTestBit _x1 _u3))))), (_x0 < _x1)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.testBit_bit_succ",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-bool-testbit-arithmetic-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ (_x0 : Nat) (_x1 : Bool) (_x2 : Nat), ((Peanlib.BitView.cleanTestBit (Nat.bit _x1 _x2) (Nat.succ _x0)) = (Peanlib.BitView.cleanTestBit _x2 _x0))",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"boolNat\",[\"v\",1]],[\"num\",\"1\"]],[\"beq\",[\"testBit\",[\"bit\",[\"v\",1],[\"v\",0]],[\"s\",[\"v\",2]]],[\"testBit\",[\"v\",0],[\"v\",2]]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-rootlane-testbit/evidence/struct_ab6eb8297790ee41/ExtraExactNormalized.lean",
+    "bridgeSHA256": "d0ad2de85a209fa7400142b90ec342cb413edc6d3a2dd8fe0ef585e241305d59",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-testbit/evidence/struct_ab6eb8297790ee41/GraphBridge.lean",
+        "sha256": "610ac42eeeb3e447f9fbdf98cae009a813625baf35d1fa108625a49010290590",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-testbit/evidence/struct_ab6eb8297790ee41/evidence.json",
+      "task_sha256": "ab6eb8297790ee41d9b4d25ecba8267677f6053298dc1712f6fea64d4980dc88",
+      "proof_sha256": "5258523518fb39374f891cbaf83478b34a526fecfd801745a554ad9ad8b89343",
+      "replay_sha256": "fc36310e9146837b1a816dddee5cd0e4ad8a621e19d4a248ec76ee93b0320a84",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-rootlane-testbit/evidence/struct_ab6eb8297790ee41/ExtraExactNormalized.lean",
+        "comparison_sha256": "d0ad2de85a209fa7400142b90ec342cb413edc6d3a2dd8fe0ef585e241305d59",
+        "fresh_import_path": "survey/nat-rootlane-testbit/evidence/struct_ab6eb8297790ee41/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "6684e264a4259dab3b7d130a5522280fb5563f42ec0aa35011ac797eb1e50ee2",
+        "fresh_import_report_path": "survey/nat-rootlane-testbit/evidence/struct_ab6eb8297790ee41/ExtraExactImport.log",
+        "fresh_import_report_sha256": "64ceca42581d2af4a647a7983f2e26b611bc2dd501e11871189f971c49b148c8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ (_x0 : Nat) (_x1 : Bool) (_x2 : Nat), ((Peanlib.BitView.cleanTestBit (Nat.bit _x1 _x2) (Nat.succ _x0)) = (Peanlib.BitView.cleanTestBit _x2 _x0))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.testBit_eq_false_of_lt",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-bool-testbit-arithmetic-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} {_x1 : Nat} (_x2 : (_x0 < (Nat.pow (2:Nat) _x1))), ((Peanlib.BitView.cleanTestBit _x0 _x1) = Bool.false)",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"pow\",[\"num\",\"2\"],[\"v\",0]]],[\"beq\",[\"testBit\",[\"v\",1],[\"v\",0]],[\"boolLit\",\"0\"]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-rootlane-testbit/evidence/struct_d17d24c48a2c9c26/ExtraExactNormalized.lean",
+    "bridgeSHA256": "5307e127a4055cfc161d25a2f4c0d9120043e4e00c6461a10eb40b4a28b8db2c",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-testbit/evidence/struct_d17d24c48a2c9c26/GraphBridge.lean",
+        "sha256": "55665e8facacdb35fa164f707d39e56b6d36f6fac018fe7cf6132f0073743b69",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-testbit/evidence/struct_d17d24c48a2c9c26/evidence.json",
+      "task_sha256": "d17d24c48a2c9c26c012f09bc33400e7fcd31c5b630db3e86baaad03742109ec",
+      "proof_sha256": "90d4a4fbe1aea8da590ae0606234e547691ddc707a293c9920287b57698b7ad7",
+      "replay_sha256": "bc0b92d0c1ac7bff37701daa9e735abac3f4759f6e05217368bf74ababe85932",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-rootlane-testbit/evidence/struct_d17d24c48a2c9c26/ExtraExactNormalized.lean",
+        "comparison_sha256": "5307e127a4055cfc161d25a2f4c0d9120043e4e00c6461a10eb40b4a28b8db2c",
+        "fresh_import_path": "survey/nat-rootlane-testbit/evidence/struct_d17d24c48a2c9c26/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "962ca6de3dd97b16df06a6c581abc545099a8f07a5d4040c40870e81080db875",
+        "fresh_import_report_path": "survey/nat-rootlane-testbit/evidence/struct_d17d24c48a2c9c26/ExtraExactImport.log",
+        "fresh_import_report_sha256": "64ceca42581d2af4a647a7983f2e26b611bc2dd501e11871189f971c49b148c8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} {_x1 : Nat} (_x2 : (_x0 < (Nat.pow (2:Nat) _x1))), ((Peanlib.BitView.cleanTestBit _x0 _x1) = Bool.false)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.zero_of_testBit_eq_false",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-bool-testbit-arithmetic-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} (_x1 : (∀ (_u1 : Nat), ((Peanlib.BitView.cleanTestBit _x0 _u1) = Bool.false))), (_x0 = (0:Nat))",
+    "arithmeticStatement": "[\"all\",[\"imp\",[\"all\",[\"beq\",[\"testBit\",[\"v\",1],[\"v\",0]],[\"boolLit\",\"0\"]]],[\"=\",[\"v\",0],[\"num\",\"0\"]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-rootlane-testbit/evidence/struct_2f7ef16bc1202618/ExtraExactNormalized.lean",
+    "bridgeSHA256": "09d44343a0555e8ceaffbff02c9a0fd1c0fa09f48c2bc6a12d0b8d944b3c45ed",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-testbit/evidence/struct_2f7ef16bc1202618/GraphBridge.lean",
+        "sha256": "7eed9dfd26b1dc9732197a7b221d17990d31054613e4a6459f251aaa5bcf7d13",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-testbit/evidence/struct_2f7ef16bc1202618/evidence.json",
+      "task_sha256": "2f7ef16bc1202618d971c3b277b994d7ceb999e048087b8a595b2e8189b1cdde",
+      "proof_sha256": "044e90a54fe6b80a73d1f11d910454c583922538f70b7fc0f0f28758584f47af",
+      "replay_sha256": "d863a8256b217858522172d6ab76dded83b80e18939d9c6c0ab58de37cff493b",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-rootlane-testbit/evidence/struct_2f7ef16bc1202618/ExtraExactNormalized.lean",
+        "comparison_sha256": "09d44343a0555e8ceaffbff02c9a0fd1c0fa09f48c2bc6a12d0b8d944b3c45ed",
+        "fresh_import_path": "survey/nat-rootlane-testbit/evidence/struct_2f7ef16bc1202618/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "041042b9cca0c3cf31eb3e9f3ce821631c09aae3781328ef0653ccb3da58d748",
+        "fresh_import_report_path": "survey/nat-rootlane-testbit/evidence/struct_2f7ef16bc1202618/ExtraExactImport.log",
+        "fresh_import_report_sha256": "64ceca42581d2af4a647a7983f2e26b611bc2dd501e11871189f971c49b148c8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} (_x1 : (∀ (_u1 : Nat), ((Peanlib.BitView.cleanTestBit _x0 _u1) = Bool.false))), (_x0 = (0:Nat))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  }
+]

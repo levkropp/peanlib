@@ -1,0 +1,57 @@
+pub(super) fn proj_type(&mut self, v: V, xt: V) -> R<V> {
+        let n = self.node(v);
+        let (s, idx, x) = (NameId(n.a), n.b, V::of_field(n.c));
+        let ty = self.whnf(xt)?;
+        let Some((i_name, i_levels, nargs)) = self.const_head(ty) else {
+            return self.invalid_proj(v);
+        };
+        if i_name != s {
+            return self.invalid_proj(v);
+        }
+        let ConstantInfo::Induct(i_val) = self.get(i_name)? else {
+            return self.invalid_proj(v);
+        };
+        if i_val.ctors.len() != 1
+            || nargs as usize != i_val.num_params as usize + i_val.num_indices as usize
+        {
+            return self.invalid_proj(v);
+        }
+        let nparams = i_val.num_params as usize;
+        let ctor = i_val.ctors[0];
+        let args = self.args(ty);
+        let mut r = self.const_type(ctor, i_levels)?;
+        for &a in args.iter().take(nparams) {
+            r = self.whnf(r)?;
+            if !matches!(self.tag(r), Tag::Pi | Tag::PiTyped) {
+                return self.invalid_proj(v);
+            }
+            r = self.inst(r, a)?;
+        }
+        let is_prop_type = self.is_prop(ty)?;
+        for k in 0..idx {
+            r = self.whnf(r)?;
+            if !matches!(self.tag(r), Tag::Pi | Tag::PiTyped) {
+                return self.invalid_proj(v);
+            }
+            if self.uses_arg(r) {
+                let d = V::of_field(self.node(r).d);
+                if is_prop_type && !self.is_prop(d)? {
+                    return self.invalid_proj(v);
+                }
+                // As it is written, not the field it may reduce to: Lean's `mk_proj`.
+                let p = self.mk_proj(i_name, k, x);
+                r = self.inst(r, p)?;
+            } else {
+                r = self.inst(r, self.w.unread)?;
+            }
+        }
+        r = self.whnf(r)?;
+        if !matches!(self.tag(r), Tag::Pi | Tag::PiTyped) {
+            return self.invalid_proj(v);
+        }
+        let d = V::of_field(self.node(r).d);
+        if is_prop_type && !self.is_prop(d)? {
+            return self.invalid_proj(v);
+        }
+        Ok(d)
+    }

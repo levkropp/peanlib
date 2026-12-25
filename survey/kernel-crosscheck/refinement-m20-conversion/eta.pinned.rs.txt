@@ -1,0 +1,19 @@
+fn eta(&mut self, t: V, s: V) -> R<bool> {
+        if self.tag(t) != Tag::Lam || self.tag(s) == Tag::Lam {
+            return Ok(false);
+        }
+        let st = self.type_of(s)?;
+        let s_type = self.whnf(st)?;
+        if !matches!(self.tag(s_type), Tag::Pi | Tag::PiTyped) {
+            return Ok(false);
+        }
+        let binder = self.node(s_type);
+        let d = V::of_field(binder.d);
+        // The expansion's own variable, in no context.
+        let x = self.open_local(d, V::NONE);
+        self.close(x);
+        let body = self.mk_apps(s, &[x]);
+        let open = self.open(s) || self.open(d);
+        let expanded = self.intern(Node::new(Tag::Expansion, open, binder.a, x.0, body.0, d.0));
+        self.def_eq(t, expanded)
+    }

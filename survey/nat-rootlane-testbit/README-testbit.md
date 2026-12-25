@@ -1,0 +1,3 @@
+# Nat binary digit PA proof certificates
+
+Full natural and Boolean target theorems use standalone PA certificates for division composition, digit uniqueness, highest-set-bit, and lexicographic ordering. The leading-bit existential is constructed explicitly using the native log2 witness extracted from the stronger PA statement rather than attempting to prove an unbounded existential by classical double-negation elimination in Lean. Source theorem types are checked against the original pinned Mathlib expressions; raw source type dependencies are recorded and the saved proof and graph export remain axiom-free. Run the matching planner and then plan-highest.mjs to regenerate the final plan.

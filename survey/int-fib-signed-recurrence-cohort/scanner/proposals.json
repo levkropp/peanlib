@@ -1,0 +1,93 @@
+[
+  {
+    "source": "Int.fib_neg",
+    "alias": "fib_neg",
+    "id": "fib_total",
+    "theorem": "theorem fib_neg (n:Int) : iFib (-n)=negCFIte n :=\n  signedNegCF IntFibReplay_fib_total.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.fib_neg_natCast",
+    "alias": "fib_neg_natCast",
+    "id": "fib_total",
+    "theorem": "theorem fib_neg_natCast (n:Nat) : iFib (-(n:Int))=Int.pow (-1) (n+1)*(fibNat n:Int) :=\n  fibNegNatPowCF IntFibReplay_fib_total.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.fib_add_two",
+    "alias": "fib_add_two",
+    "id": "fib_at_step",
+    "theorem": "theorem fib_add_two (n:Int) : iFib (n+2)=iFib n+iFib (n+1) :=\n  fibStepSignedCF IntFibReplay_fib_at_step.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.fib_eq_fib_add_two_sub_fib_add_one",
+    "alias": "fib_eq_fib_add_two_sub_fib_add_one",
+    "id": "fib_at_step",
+    "theorem": "theorem fib_eq_fib_add_two_sub_fib_add_one (n:Int) : iFib n=iFib (n+2)-iFib (n+1) :=\n  fibStepSubRightCF IntFibReplay_fib_at_step.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.fib_add_one",
+    "alias": "fib_add_one",
+    "id": "fib_at_step",
+    "theorem": "theorem fib_add_one (n:Int) : iFib (n+1)=iFib (n+2)-iFib n :=\n  fibStepSubLeftCF IntFibReplay_fib_at_step.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.gcd_fib",
+    "alias": "gcd_fib",
+    "id": "nat_fib_gcd",
+    "theorem": "theorem gcd_fib (m n:Int) : Int.gcd (iFib m) (iFib n)=fibNat (Int.gcd m n) :=\n  fibGcdSignedCF IntFibReplay_nat_fib_gcd.exportedNegative m n",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.fib_dvd",
+    "alias": "fib_dvd",
+    "id": "nat_fib_gcd",
+    "theorem": "theorem fib_dvd (m n:Int) (h:m\u2223n) : iFib m\u2223iFib n :=\n  fibDvdSignedCF IntFibReplay_nat_fib_gcd.exportedNegative m n h",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  }
+]

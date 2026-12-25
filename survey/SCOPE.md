@@ -311,3 +311,14 @@ thirty-three natural bit/Boolean/shift statements. The denominator is
 unchanged; each exact source identity has independent stock Lean type
 and proof evidence. Slean M15-M17 research is separate, with no
 production verifier change or coverage credit.
+
+The twentieth parallel release adds 92 net new exact source theorem
+slots: seven signed Fibonacci, seven signed square-root/order, thirty-six
+signed rational, ten finite binomial/Fibonacci/combinatorial sum,
+seven signed extended-gcd/Bézout and twenty-five natural bit-size/fill/
+testBit statements. The extra exact Int.ne_zero_of_gcd result duplicates
+an earlier source slot and earns no new coverage. Descriptions on 73
+finite-data entries are corrected without altering any proof, source
+identity or artifact hash. All distinct new ports use official stock
+Lean; separately archived restricted-kernel research does not affect
+proof credit. The landmark tracker has 603 entries after consolidation.

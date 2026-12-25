@@ -1,0 +1,15 @@
+fn nat_pred(&mut self, v: V) -> Option<V> {
+        let n = self.node(v);
+        match n.tag {
+            Tag::Nat => {
+                let x = u64::from(n.a) | (u64::from(n.b) << 32);
+                (x > 0).then(|| self.mk_nat_small(x - 1))
+            }
+            Tag::NatBig => {
+                let x = self.big(n.a) - Natural::ONE;
+                Some(self.mk_nat(x))
+            }
+            Tag::App if n.c == 1 && V::of_field(n.a) == self.w.nat_succ => Some(self.arg(v, 0)),
+            _ => None,
+        }
+    }

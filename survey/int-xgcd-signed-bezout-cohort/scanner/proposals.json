@@ -1,0 +1,76 @@
+[
+  {
+    "source": "Nat.xgcdAux_fst",
+    "alias": "xgcdAux_fst",
+    "id": "gcd_remainder_step",
+    "theorem": "theorem xgcdAux_fst (x y:Nat) : \u2200 s t u v:Int,(Nat.xgcdAux x s t y u v).1=Nat.gcd x y :=\n  xgcdFirstCF IntXgcdReplay_gcd_remainder_step.exportedNegative IntXgcdReplay_gcd_zero_left.exportedNegative x y",
+    "secondary": [
+      "gcd_zero_left"
+    ],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.gcd_eq_gcd_ab",
+    "alias": "gcd_eq_gcd_ab",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "theorem": "theorem gcd_eq_gcd_ab (x y:Int) : Int.ofNat (Int.gcd x y)=x*Int.gcdA x y+y*Int.gcdB x y :=\n  signedBezoutCF Replay_zxgcd_auto_458331cfd9516096.exportedNegative x y",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.gcd_greatest",
+    "alias": "gcd_greatest",
+    "id": "nat_gcd_greatest",
+    "theorem": "theorem gcd_greatest {a b d:Int} (hp:0\u2264d) (ha:d\u2223a) (hb:d\u2223b) (hd:\u2200 e:Int,e\u2223a\u2192e\u2223b\u2192e\u2223d) : d=Int.ofNat (Int.gcd a b) :=\n  gcdGreatestSignedCF IntXgcdReplay_nat_gcd_greatest.exportedNegative hp ha hb hd",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.gcd_dvd_iff",
+    "alias": "gcd_dvd_iff",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "theorem": "theorem gcd_dvd_iff {a b:Int} {n:Nat} : Int.gcd a b\u2223n\u2194\u2203 x y:Int,Int.ofNat n=a*x+b*y :=\n  gcdDvdLinearCF Replay_zxgcd_auto_458331cfd9516096.exportedNegative",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.exists_gcd_one",
+    "alias": "exists_gcd_one",
+    "id": "gcd_scale",
+    "theorem": "theorem exists_gcd_one {m n:Int} (H:0<Int.gcd m n) : \u2203 a b:Int,Int.gcd a b=1 \u2227 m=a*Int.ofNat (Int.gcd m n) \u2227 n=b*Int.ofNat (Int.gcd m n) :=\n  existsGcdOneCF IntXgcdReplay_gcd_scale.exportedNegative H",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.exists_gcd_one'",
+    "alias": "exists_gcd_one_prime",
+    "id": "gcd_scale",
+    "theorem": "theorem exists_gcd_one_prime {m n:Int} (H:0<Int.gcd m n) : \u2203 (g:Nat) (a b:Int),0<g \u2227 Int.gcd a b=1 \u2227 m=a*(g:Int) \u2227 n=b*(g:Int) :=\n  existsGcdOnePrimeCF IntXgcdReplay_gcd_scale.exportedNegative H",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.ne_zero_of_gcd",
+    "alias": "ne_zero_of_gcd",
+    "id": "gcd_zero_left",
+    "theorem": "theorem ne_zero_of_gcd {x y:Int} (hc:Int.gcd x y\u22600) : x\u22600\u2228y\u22600 :=\n  gcdNonzeroCF IntXgcdReplay_gcd_zero_left.exportedNegative hc",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.gcd_least_linear",
+    "alias": "gcd_least_linear",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "theorem": "theorem gcd_least_linear {a b:Int} (ha:a\u22600) : linearPos a b (Int.gcd a b) \u2227 \u2200 n:Nat,linearPos a b n\u2192Int.gcd a b\u2264n :=\n  gcdLeastLinearCF Replay_zxgcd_auto_458331cfd9516096.exportedNegative ha",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  }
+]

@@ -1,0 +1,16 @@
+fn def_eq_args(&mut self, t: V, s: V) -> R<bool> {
+        let (ta, sa) = (self.args(t), self.args(s));
+        for (&a, &b) in ta.iter().rev().zip(sa.iter().rev()) {
+            if !self.def_eq(a, b)? {
+                if crate::trace_delta() {
+                    slean_base::eprintln!(
+                        "args: one differs: {} =?= {}",
+                        self.pp(a, 3),
+                        self.pp(b, 3)
+                    );
+                }
+                return Ok(false);
+            }
+        }
+        Ok(ta.len() == sa.len())
+    }

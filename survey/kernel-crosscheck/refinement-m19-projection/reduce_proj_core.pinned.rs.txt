@@ -1,0 +1,10 @@
+pub(super) fn reduce_proj_core(&mut self, s: NameId, i: u32, mut x: V) -> R<Option<V>> {
+        if self.tag(x) == Tag::Str {
+            let c = self.str_to_ctor(x)?;
+            x = self.whnf(c)?;
+        }
+        if let Some((c, _, _)) = self.const_head(x) {
+            self.get(c)?;
+        }
+        Ok(self.proj_field(s, i, x))
+    }
