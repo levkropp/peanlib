@@ -77,3 +77,20 @@ connect the hand-translated CakeML executable benchmark to the HOL4
 logical theorem via a proof-producing translator. Native acceptance
 alone remains research, not production credit. The minimal native Lean
 benchmark is a fairer comparison than a binary with irrelevant imports.
+
+# Actual checked-stock source pilot
+
+The first independently verified new source declaration is
+Nat.isStrongDvdSequence_fib, with the original full raw source type and
+no source-type axioms. Its PA replay uses the explicit checked-stock
+receipt and a separately compiled, namespaced historical-stock Fibonacci
+totality auxiliary. It does not join incompatible standalone preludes.
+The independent re-replay audit in this directory regenerated the exact
+original task, proof and standalone replay bytes under the candidate pin
+and passed the six ordinary Lean zero-axiom declarations.
+
+A single run on the same immutable task/proof recorded 75.462 s for
+the checked route and 82.294 s for the legacy route (8.3% wall-time
+reduction). The legacy replay is 427107 bytes; the checked replay 440295
+bytes. This is a real paired input comparison, not a repeated benchmark
+or a claim about all proofs. Both use official Lean 4.33.1.

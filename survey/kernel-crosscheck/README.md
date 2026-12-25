@@ -339,3 +339,10 @@ equality/Boolean conversions. [M27](refinement-m27-form/README.md) and
 conversion pairs in fourteen ordinary stock batches. These are finite
 audited cases and compositional model proofs, not a full native-kernel
 correctness theorem or authorization for new Peanlib proof receipts.
+
+[M28](refinement-m28-derives/README.md): 732 selected native Derives/Prop
+conversion pairs were checked by the typed ordered-context model and exact
+raw DAG readback; the initial prefix of 14 ordinary stock checks passed.
+This proves selected equality evidence, not truth of arbitrary
+propositions or soundness of every native acceptance path. The broader
+bounded ordinary-stock batches are being checked separately.

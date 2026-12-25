@@ -31,12 +31,12 @@ Peanis also accepts ACA₀ derivations. Peanlib rejects ACA₀ tasks and submiss
 
 ## Explore the library
 
-### Optional faster stock verifier (v0.0.2 candidate)
+### Optional faster stock verifier (v0.0.2)
 
 Existing receipts stay pinned to Peanis v0.0.1. An independently tested stock-only
-[Peanis v0.0.2 candidate](https://github.com/levkropp/peanis/tree/v0.0.2-stock-candidate)
+[Peanis v0.0.2](https://github.com/levkropp/peanis/releases/tag/v0.0.2)
 provides a faster certificate-specific proof producer, preserving all six legacy
-theorem types. Build that separate exact 5ec2bb3e7d589dc418d246a1c425bdadf5f21fb0
+theorem types. Build that separate exact release 5ec2bb3e7d589dc418d246a1c425bdadf5f21fb0
 checkout with official Lean 4.33.1, and set PEANIS_FAST_ROOT to it to opt in
 for larger new PA submissions. Keep PEANIS_ROOT (or the normal sibling checkout)
 at the existing v0.0.1 pin for historical evidence and the trial service. Default
@@ -49,11 +49,11 @@ native CakeML or slean result is authorized by
 this setting.
 
 <!-- progress:start -->
-**1104 standalone PA library lemmas** · 58 predicate templates · **2892 verified Mathlib source types** (626 canonical + 2266 supplementary exact ports).
+**1104 standalone PA library lemmas** · 58 predicate templates · **2953 verified Mathlib source types** (626 canonical + 2327 supplementary exact ports).
 
-Across the entire pinned tree, 2892 / 202064 possible theorem slots gives a conservative floor of **1.43122%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
+Across the entire pinned tree, 2953 / 202064 possible theorem slots gives a conservative floor of **1.46141%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
 
-**1689** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 1550 supplementary). 5 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
+**1706** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 1567 supplementary). 5 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
 <!-- progress:end -->
 
 ### Evidence-aware research scope

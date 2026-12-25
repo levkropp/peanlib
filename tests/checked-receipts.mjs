@@ -4,6 +4,7 @@ import {reportReplay,assertReceiptRevision,checkedSchema} from '../tools/records
 import {loadCatalog} from '../survey/catalog.mjs'
 import {supplementalCoverage} from '../tools/scope-coverage.mjs'
 import {createReceiptIndex} from '../tools/receipt-index.mjs'
+import {loadSourceCertificate} from '../tools/source-certificate.mjs'
 const oldDir='survey/nat-rootlane-bits/evidence/struct_ea79627a2fa88d0f/'
 const research='survey/kernel-crosscheck/refinement-m23-certificate-stock/'
 const versioned='survey/dedicated-checker/v002-stock-receipt/'
@@ -40,4 +41,18 @@ assert.deepEqual(new Set(both.receipts.map(e=>e.peanis)),new Set([pin,checkedPin
 assert.equal(both.ambiguousProofLineage,true)
 assert.ok(both.receipts.every(e=>e.exactSourceCredit===false))
 assert.deepEqual(ledger.entries.filter(e=>names.includes(e.source)),originals)
-console.log('Dual stock receipt schemas bind exact approved checker revisions, preserve historic proof lineages and reject tampering; no added source credit.')
+const newSource='Nat.isStrongDvdSequence_fib'
+const fresh=loadSourceCertificate(newSource),m=fresh.metadata
+assert.equal(m.peanis,checkedPin)
+assert.equal(m.receipt.receiptSchema,checkedSchema)
+assert.equal(m.state,'verified')
+assert.equal(m.recordedExactSourceMatch,true)
+assert.equal(m.sourceMatch.normalized,false)
+assert.deepEqual(m.sourceMatch.sourceTypeAxioms,[])
+assert.deepEqual(m.sourceMatch.savedTheoremAxioms,[])
+assert.deepEqual(m.sourceMatch.additionalPremises,[])
+assert.ok(m.sourceMatch.bridgeDependencies.some(d=>d.path.endsWith('/FibTotalLegacy.lean')))
+assert.equal(m.receipt.sha256.task,sha(fresh.artifactText.task))
+assert.equal(m.receipt.sha256.proof,sha(fresh.artifactText.proof))
+assert.equal(m.receipt.sha256.replay,sha(fresh.artifactText.replay))
+console.log('Dual stock receipt schemas bind exact approved checker revisions, preserve historic proof lineages and reject tampering; actual new checked source certificate remains exportable.')

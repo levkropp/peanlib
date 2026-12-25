@@ -1,0 +1,58 @@
+[
+  {
+    "source": "Nat.Ioc_filter_modEq_card",
+    "alias": "Ioc_filter_modEq_card",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "theorem": "theorem Ioc_filter_modEq_card (a b:Nat) {r:Nat} (hr:0<r) (v:Nat) : Int.ofNat (natIocCount a b r v)=max (Rat.floor (rdiv IntervalRatFloorReplay.arithmetic.1 (iRatSub (Int.ofNat b) (Int.ofNat v)) (rnat r))-Rat.floor (rdiv IntervalRatFloorReplay.arithmetic.1 (iRatSub (Int.ofNat a) (Int.ofNat v)) (rnat r))) 0 :=\n  natIocRatCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_modeq_auto_0c884883ada34103.exportedNegative IntervalRatFloorReplay.arithmetic.1 IntervalRatFloorReplay.arithmetic.2.1 IntervalRatFloorReplay.arithmetic.2.2.1 a b hr v",
+    "secondary": [
+      "modeq_auto_0c884883ada34103"
+    ],
+    "rawDeps": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Nat.Ico_filter_modEq_card",
+    "alias": "Ico_filter_modEq_card",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "theorem": "theorem Ico_filter_modEq_card (a b:Nat) {r:Nat} (hr:0<r) (v:Nat) : Int.ofNat (natIcoCount a b r v)=max (rceil (rdiv IntervalRatFloorReplay.arithmetic.1 (iRatSub (Int.ofNat b) (Int.ofNat v)) (rnat r))-rceil (rdiv IntervalRatFloorReplay.arithmetic.1 (iRatSub (Int.ofNat a) (Int.ofNat v)) (rnat r))) 0 :=\n  natIcoRatCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_modeq_auto_0c884883ada34103.exportedNegative IntervalRatFloorReplay.arithmetic.1 IntervalRatFloorReplay.arithmetic.2.1 IntervalRatFloorReplay.arithmetic.2.2.1 a b hr v",
+    "secondary": [
+      "modeq_auto_0c884883ada34103"
+    ],
+    "rawDeps": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Nat.count_modEq_card_eq_ceil",
+    "alias": "count_modEq_card_eq_ceil",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "theorem": "theorem count_modEq_card_eq_ceil (b:Nat) {r:Nat} (hr:0<r) (v:Nat) : Int.ofNat (natRangeCount b r v)=rceil (rdiv IntervalRatFloorReplay.arithmetic.1 (iRatSub (Int.ofNat b) (Int.ofNat (v%r))) (rnat r)) :=\n  natRangeRatCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_modeq_auto_0c884883ada34103.exportedNegative IntervalRatFloorReplay.arithmetic.1 IntervalRatFloorReplay.arithmetic.2.1 IntervalRatFloorReplay.arithmetic.2.2.1 b hr v",
+    "secondary": [
+      "modeq_auto_0c884883ada34103"
+    ],
+    "rawDeps": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Nat.count_modEq_card",
+    "alias": "count_modEq_card",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "theorem": "theorem count_modEq_card (b:Nat) {r:Nat} (hr:0<r) (v:Nat) : natRangeCount b r v=b/r+if v%r<b%r then 1 else 0 :=\n  natRangeClosedCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_modeq_auto_0c884883ada34103.exportedNegative b r v hr",
+    "secondary": [
+      "modeq_auto_0c884883ada34103"
+    ],
+    "rawDeps": [],
+    "normalizedType": false
+  }
+]

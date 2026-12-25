@@ -1,0 +1,64 @@
+[
+  {
+    "source": "Int.mem_range_iff",
+    "alias": "mem_range_iff",
+    "id": "scope_list_sum_const",
+    "theorem": "theorem mem_range_iff {m n r:Int} : r\u2208intervalList m (n-m).toNat\u2194m\u2264r\u2227r<n :=\n  memRangeSignedCF IntIntervalReplay_scope_list_sum_const.exportedNegative",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.natCast_covBy",
+    "alias": "natCast_covBy",
+    "id": "scope_list_sum_const",
+    "theorem": "theorem natCast_covBy {a b:Nat} : (Int.ofNat a<Int.ofNat b\u2227\u2200 c:Int,Int.ofNat a<c\u2192\u00acc<Int.ofNat b)\u2194(a<b\u2227\u2200 c:Nat,a<c\u2192\u00acc<b) :=\n  castCovByCF IntIntervalReplay_scope_list_sum_const.exportedNegative",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.strictMonoOn_natAbs",
+    "alias": "strictMonoOn_natAbs",
+    "id": "scope_list_sum_const",
+    "theorem": "theorem strictMonoOn_natAbs : \u2200 {a:Int},0\u2264a\u2192\u2200 {b:Int},0\u2264b\u2192a<b\u2192a.natAbs<b.natAbs :=\n  fun {a} ha {b} hb hab=>absStrictMonoCF IntIntervalReplay_scope_list_sum_const.exportedNegative ha hb hab",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.strictAntiOn_natAbs",
+    "alias": "strictAntiOn_natAbs",
+    "id": "scope_list_sum_const",
+    "theorem": "theorem strictAntiOn_natAbs : \u2200 {a:Int},a\u22640\u2192\u2200 {b:Int},b\u22640\u2192a<b\u2192b.natAbs<a.natAbs :=\n  fun {a} ha {b} hb hab=>absStrictAntiCF IntIntervalReplay_scope_list_sum_const.exportedNegative ha hb hab",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.injOn_natAbs_Ici",
+    "alias": "injOn_natAbs_Ici",
+    "id": "scope_list_sum_const",
+    "theorem": "theorem injOn_natAbs_Ici : \u2200 {a:Int},0\u2264a\u2192\u2200 {b:Int},0\u2264b\u2192a.natAbs=b.natAbs\u2192a=b :=\n  fun {a} ha {b} hb h=>absInjNonnegCF IntIntervalReplay_scope_list_sum_const.exportedNegative ha hb h",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.injOn_natAbs_Iic",
+    "alias": "injOn_natAbs_Iic",
+    "id": "scope_list_sum_const",
+    "theorem": "theorem injOn_natAbs_Iic : \u2200 {a:Int},a\u22640\u2192\u2200 {b:Int},b\u22640\u2192a.natAbs=b.natAbs\u2192a=b :=\n  fun {a} ha {b} hb h=>absInjNonposCF IntIntervalReplay_scope_list_sum_const.exportedNegative ha hb h",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  }
+]
