@@ -1,0 +1,392 @@
+[
+  {
+    "source": "ENat.natCast_lift",
+    "id": "enatl_liftcode_c6c376f433b4",
+    "alias": "enatl_auto_enat_natcast_lift",
+    "normalizedType": "\u2200 (a:ENat) (h:a<etop), ((elift a h:Nat):ENat)=a",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_natcast_lift : \u2200 (a:ENat) (h:a<etop), ((elift a h:Nat):ENat)=a := by\n  exact eliftCastCF Replay_enatl_liftcode_c6c376f433b4.exportedNegative"
+  },
+  {
+    "source": "ENat.lift_lt_iff",
+    "id": "enatl_liftcode_c6c376f433b4",
+    "alias": "enatl_auto_enat_lift_lt_iff",
+    "normalizedType": "\u2200 (a:ENat) (h:a<etop) (n:Nat), elift a h<n\u2194a<(n:ENat)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_lift_lt_iff : \u2200 (a:ENat) (h:a<etop) (n:Nat), elift a h<n\u2194a<(n:ENat) := by\n  exact eliftLtCF Replay_enatl_liftcode_c6c376f433b4.exportedNegative"
+  },
+  {
+    "source": "ENat.lift_le_iff",
+    "id": "enatl_liftcode_c6c376f433b4",
+    "alias": "enatl_auto_enat_lift_le_iff",
+    "normalizedType": "\u2200 (a:ENat) (h:a<etop) (n:Nat), elift a h\u2264n\u2194a\u2264(n:ENat)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_lift_le_iff : \u2200 (a:ENat) (h:a<etop) (n:Nat), elift a h\u2264n\u2194a\u2264(n:ENat) := by\n  exact eliftLeCF Replay_enatl_liftcode_c6c376f433b4.exportedNegative"
+  },
+  {
+    "source": "ENat.lt_lift_iff",
+    "id": "enatl_liftcode_c6c376f433b4",
+    "alias": "enatl_auto_enat_lt_lift_iff",
+    "normalizedType": "\u2200 (n:Nat) (a:ENat) (h:a<etop), n<elift a h\u2194(n:ENat)<a",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_lt_lift_iff : \u2200 (n:Nat) (a:ENat) (h:a<etop), n<elift a h\u2194(n:ENat)<a := by\n  exact ltEliftCF Replay_enatl_liftcode_c6c376f433b4.exportedNegative"
+  },
+  {
+    "source": "ENat.le_lift_iff",
+    "id": "enatl_liftcode_c6c376f433b4",
+    "alias": "enatl_auto_enat_le_lift_iff",
+    "normalizedType": "\u2200 (n:Nat) (a:ENat) (h:a<etop), n\u2264elift a h\u2194(n:ENat)\u2264a",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_le_lift_iff : \u2200 (n:Nat) (a:ENat) (h:a<etop), n\u2264elift a h\u2194(n:ENat)\u2264a := by\n  exact leEliftCF Replay_enatl_liftcode_c6c376f433b4.exportedNegative"
+  },
+  {
+    "source": "ENat.lift_zero",
+    "id": "enatl_liftcode_c6c376f433b4",
+    "alias": "enatl_auto_enat_lift_zero",
+    "normalizedType": "elift ezero (eNatLtTop 0)=0",
+    "rawDeps": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "theorem": "theorem enatl_auto_enat_lift_zero : elift ezero (eNatLtTop 0)=0 := by\n  exact eliftNatCF Replay_enatl_liftcode_c6c376f433b4.exportedNegative 0"
+  },
+  {
+    "source": "ENat.lift_one",
+    "id": "enatl_liftcode_c6c376f433b4",
+    "alias": "enatl_auto_enat_lift_one",
+    "normalizedType": "elift eone (eNatLtTop 1)=1",
+    "rawDeps": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "theorem": "theorem enatl_auto_enat_lift_one : elift eone (eNatLtTop 1)=1 := by\n  exact eliftNatCF Replay_enatl_liftcode_c6c376f433b4.exportedNegative 1"
+  },
+  {
+    "source": "ENat.lift_ofNat",
+    "id": "enatl_liftcode_c6c376f433b4",
+    "alias": "enatl_auto_enat_lift_ofnat",
+    "normalizedType": "\u2200 (n:Nat) [h:n.AtLeastTwo], elift (n:ENat) (eNatLtTop n)=n",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_lift_ofnat : \u2200 (n:Nat) [h:n.AtLeastTwo], elift (n:ENat) (eNatLtTop n)=n := by\n  intro n h\n  exact eliftNatCF Replay_enatl_liftcode_c6c376f433b4.exportedNegative n"
+  },
+  {
+    "source": "ENat.lift_add",
+    "id": "enatl_liftcode_c6c376f433b4",
+    "alias": "enatl_auto_enat_lift_add",
+    "normalizedType": "\u2200 (a b:ENat) (h:a+b<etop), elift (a+b) h=elift a (eAddLtLeft a b h)+elift b (eAddLtRight a b h)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_lift_add : \u2200 (a b:ENat) (h:a+b<etop), elift (a+b) h=elift a (eAddLtLeft a b h)+elift b (eAddLtRight a b h) := by\n  exact eliftAddCF Replay_enatl_liftcode_c6c376f433b4.exportedNegative"
+  },
+  {
+    "source": "ENat.lift_eq_toNat_of_lt_top",
+    "id": "enatl_liftcode_c6c376f433b4",
+    "alias": "enatl_auto_enat_lift_eq_tonat_of_lt_top",
+    "normalizedType": "\u2200 (a:ENat) (h:a<etop), elift a h=ENat.toNat a",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_lift_eq_tonat_of_lt_top : \u2200 (a:ENat) (h:a<etop), elift a h=ENat.toNat a := by\n  exact eliftToNatCF Replay_enatl_liftcode_c6c376f433b4.exportedNegative"
+  },
+  {
+    "source": "ENat.toNat_eq_iff_eq_natCast",
+    "id": "enatl_liftcode_c6c376f433b4",
+    "alias": "enatl_auto_enat_tonat_eq_iff_eq_natcast",
+    "normalizedType": "\u2200 (a:ENat) (n:Nat) [h:@NeZero Nat \u27e80\u27e9 n], ENat.toNat a=n\u2194a=(n:ENat)",
+    "rawDeps": [
+      "propext"
+    ],
+    "theorem": "theorem enatl_auto_enat_tonat_eq_iff_eq_natcast : \u2200 (a:ENat) (n:Nat) [h:@NeZero Nat \u27e80\u27e9 n], ENat.toNat a=n\u2194a=(n:ENat) := by\n  intro a n h\n  exact eToNatEqCF Replay_enatl_liftcode_c6c376f433b4.exportedNegative a n (@NeZero.ne Nat \u27e80\u27e9 n h)"
+  },
+  {
+    "source": "ENat.toNat_ofNat",
+    "id": "enatl_liftcode_c6c376f433b4",
+    "alias": "enatl_auto_enat_tonat_ofnat",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem enatl_auto_enat_tonat_ofnat : \u2200 (n:Nat) [h:n.AtLeastTwo], ENat.toNat (n:ENat)=n := by\n  intro n h\n  exact (eliftToNatCF Replay_enatl_liftcode_c6c376f433b4.exportedNegative _ (eNatLtTop n)).symm.trans (eliftNatCF Replay_enatl_liftcode_c6c376f433b4.exportedNegative n)"
+  },
+  {
+    "source": "ENat.succ_natCast",
+    "id": "enatl_succpos_c8bb78801581",
+    "alias": "enatl_auto_enat_succ_natcast",
+    "normalizedType": "\u2200 (n:Nat), esucc (n:ENat)=(n.succ:ENat)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_succ_natcast : \u2200 (n:Nat), esucc (n:ENat)=(n.succ:ENat) := by\n  exact esuccNatCF Replay_enatl_succpos_c8bb78801581.exportedNegative"
+  },
+  {
+    "source": "ENat.succ_top",
+    "id": "enatl_succpos_c8bb78801581",
+    "alias": "enatl_auto_enat_succ_top",
+    "normalizedType": "esucc etop=etop",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_succ_top : esucc etop=etop := by\n  exact esuccTopCF Replay_enatl_succpos_c8bb78801581.exportedNegative"
+  },
+  {
+    "source": "ENat.succ_def",
+    "id": "enatl_succpos_c8bb78801581",
+    "alias": "enatl_auto_enat_succ_def",
+    "normalizedType": "\u2200 (a:ENat), esucc a=a+eone",
+    "rawDeps": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "theorem": "theorem enatl_auto_enat_succ_def : \u2200 (a:ENat), esucc a=a+eone := by\n  exact esuccAddCF Replay_enatl_succpos_c8bb78801581.exportedNegative"
+  },
+  {
+    "source": "ENat.WithBot.eq_top_iff_forall_ge",
+    "id": "enatl_succpos_c8bb78801581",
+    "alias": "enatl_auto_enat_withbot_eq_top_iff_forall_ge",
+    "normalizedType": "\u2200 (a:WithBot ENat), a=btop\u2194\u2200 n:Nat,ble (bcast n) a",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_withbot_eq_top_iff_forall_ge : \u2200 (a:WithBot ENat), a=btop\u2194\u2200 n:Nat,ble (bcast n) a := by\n  exact bEqTopForallCF Replay_enatl_succpos_c8bb78801581.exportedNegative"
+  },
+  {
+    "source": "ENat.WithBot.lt_add_one_iff",
+    "id": "enatl_succshift_fd06771f2459",
+    "alias": "enatl_auto_enat_withbot_lt_add_one_iff",
+    "normalizedType": "\u2200 (n:WithBot ENat) (m:Nat), blt n (badd (bcast m) (bcast 1))\u2194ble n (bcast m)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "theorem": "theorem enatl_auto_enat_withbot_lt_add_one_iff : \u2200 (n:WithBot ENat) (m:Nat), blt n (badd (bcast m) (bcast 1))\u2194ble n (bcast m) := by\n  exact bLtAddOneIffCF Replay_enatl_succshift_fd06771f2459.exportedNegative"
+  },
+  {
+    "source": "ENat.WithBot.add_one_le_iff",
+    "id": "enatl_succshift_fd06771f2459",
+    "alias": "enatl_auto_enat_withbot_add_one_le_iff",
+    "normalizedType": "\u2200 (n:Nat) (m:WithBot ENat), ble (badd (bcast n) (bcast 1)) m\u2194blt (bcast n) m",
+    "rawDeps": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "theorem": "theorem enatl_auto_enat_withbot_add_one_le_iff : \u2200 (n:Nat) (m:WithBot ENat), ble (badd (bcast n) (bcast 1)) m\u2194blt (bcast n) m := by\n  exact bAddOneLeIffCF Replay_enatl_succshift_fd06771f2459.exportedNegative"
+  },
+  {
+    "source": "ENat.WithBot.add_one_le_natCast_iff",
+    "id": "enatl_succshift_fd06771f2459",
+    "alias": "enatl_auto_enat_withbot_add_one_le_natcast_iff",
+    "normalizedType": "\u2200 (n:WithBot ENat) (m:Nat), ble (badd n (bcast 1)) (bcast m)\u2194blt n (bcast m)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "theorem": "theorem enatl_auto_enat_withbot_add_one_le_natcast_iff : \u2200 (n:WithBot ENat) (m:Nat), ble (badd n (bcast 1)) (bcast m)\u2194blt n (bcast m) := by\n  exact bAddOneLeNatIffCF Replay_enatl_succshift_fd06771f2459.exportedNegative"
+  },
+  {
+    "source": "ENat.WithBot.add_one_le_zero_iff",
+    "id": "enatl_succshift_fd06771f2459",
+    "alias": "enatl_auto_enat_withbot_add_one_le_zero_iff",
+    "normalizedType": "\u2200 (n:WithBot ENat), ble (badd n (bcast 1)) (bcast 0)\u2194n=bbot",
+    "rawDeps": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "theorem": "theorem enatl_auto_enat_withbot_add_one_le_zero_iff : \u2200 (n:WithBot ENat), ble (badd n (bcast 1)) (bcast 0)\u2194n=bbot := by\n  exact bAddOneLeZeroIffCF Replay_enatl_succshift_fd06771f2459.exportedNegative"
+  },
+  {
+    "source": "ENat.WithBot.add_natCast_cancel",
+    "id": "enatc_addcancel_549933d5d46d",
+    "alias": "enatl_auto_enat_withbot_add_natcast_cancel",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem enatl_auto_enat_withbot_add_natcast_cancel : \u2200 (a b:WithBot ENat) (c:Nat), badd a (bcast c)=badd b (bcast c)\u2194a=b := by\n  exact bAddCancelCF Replay_enatc_addcancel_549933d5d46d.exportedNegative"
+  },
+  {
+    "source": "ENat.WithBot.add_one_cancel",
+    "id": "enatc_addcancel_549933d5d46d",
+    "alias": "enatl_auto_enat_withbot_add_one_cancel",
+    "normalizedType": "\u2200 (a b:WithBot ENat), badd a (bcast 1)=badd b (bcast 1)\u2194a=b",
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_withbot_add_one_cancel : \u2200 (a b:WithBot ENat), badd a (bcast 1)=badd b (bcast 1)\u2194a=b := by\n  intro a b\n  exact bAddCancelCF Replay_enatc_addcancel_549933d5d46d.exportedNegative a b 1"
+  },
+  {
+    "source": "ENat.WithBot.add_ofNat_cancel",
+    "id": "enatc_addcancel_549933d5d46d",
+    "alias": "enatl_auto_enat_withbot_add_ofnat_cancel",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem enatl_auto_enat_withbot_add_ofnat_cancel : \u2200 (a b:WithBot ENat) (c:Nat) [h:c.AtLeastTwo], badd a (bcast c)=badd b (bcast c)\u2194a=b := by\n  intro a b c h\n  exact bAddCancelCF Replay_enatc_addcancel_549933d5d46d.exportedNegative a b c"
+  },
+  {
+    "source": "ENat.WithBot.natCast_add_cancel",
+    "id": "enatc_addcancel_549933d5d46d",
+    "alias": "enatl_auto_enat_withbot_natcast_add_cancel",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem enatl_auto_enat_withbot_natcast_add_cancel : \u2200 (a b:WithBot ENat) (c:Nat), badd (bcast c) a=badd (bcast c) b\u2194a=b := by\n  exact bAddCancelLeftCF Replay_enatc_addcancel_549933d5d46d.exportedNegative"
+  },
+  {
+    "source": "ENat.WithBot.one_add_cancel",
+    "id": "enatc_addcancel_549933d5d46d",
+    "alias": "enatl_auto_enat_withbot_one_add_cancel",
+    "normalizedType": "\u2200 (a b:WithBot ENat), badd (bcast 1) a=badd (bcast 1) b\u2194a=b",
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_withbot_one_add_cancel : \u2200 (a b:WithBot ENat), badd (bcast 1) a=badd (bcast 1) b\u2194a=b := by\n  intro a b\n  exact bAddCancelLeftCF Replay_enatc_addcancel_549933d5d46d.exportedNegative a b 1"
+  },
+  {
+    "source": "ENat.WithBot.ofNat_add_cancel",
+    "id": "enatc_addcancel_549933d5d46d",
+    "alias": "enatl_auto_enat_withbot_ofnat_add_cancel",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem enatl_auto_enat_withbot_ofnat_add_cancel : \u2200 (a b:WithBot ENat) (c:Nat) [h:c.AtLeastTwo], badd (bcast c) a=badd (bcast c) b\u2194a=b := by\n  intro a b c h\n  exact bAddCancelLeftCF Replay_enatc_addcancel_549933d5d46d.exportedNegative a b c"
+  },
+  {
+    "source": "ENat.WithBot.add_le_add_natCast_right_iff",
+    "id": "enatc_subbound_9adc2e349c03",
+    "alias": "enatl_auto_enat_withbot_add_le_add_natcast_right_iff",
+    "normalizedType": "\u2200 (a b:WithBot ENat) (c:Nat), ble (badd a (bcast c)) (badd b (bcast c))\u2194ble a b",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_withbot_add_le_add_natcast_right_iff : \u2200 (a b:WithBot ENat) (c:Nat), ble (badd a (bcast c)) (badd b (bcast c))\u2194ble a b := by\n  exact bAddLeCancelRightCF Replay_enatc_subbound_9adc2e349c03.exportedNegative"
+  },
+  {
+    "source": "ENat.WithBot.add_le_add_one_right_iff",
+    "id": "enatc_subbound_9adc2e349c03",
+    "alias": "enatl_auto_enat_withbot_add_le_add_one_right_iff",
+    "normalizedType": "\u2200 (a b:WithBot ENat), ble (badd a (bcast 1)) (badd b (bcast 1))\u2194ble a b",
+    "rawDeps": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "theorem": "theorem enatl_auto_enat_withbot_add_le_add_one_right_iff : \u2200 (a b:WithBot ENat), ble (badd a (bcast 1)) (badd b (bcast 1))\u2194ble a b := by\n  intro a b\n  exact bAddLeCancelRightCF Replay_enatc_subbound_9adc2e349c03.exportedNegative a b 1"
+  },
+  {
+    "source": "ENat.WithBot.add_le_add_natCast_left_iff",
+    "id": "enatc_subbound_9adc2e349c03",
+    "alias": "enatl_auto_enat_withbot_add_le_add_natcast_left_iff",
+    "normalizedType": "\u2200 (a b:WithBot ENat) (c:Nat), ble (badd (bcast c) a) (badd (bcast c) b)\u2194ble a b",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_withbot_add_le_add_natcast_left_iff : \u2200 (a b:WithBot ENat) (c:Nat), ble (badd (bcast c) a) (badd (bcast c) b)\u2194ble a b := by\n  exact bAddLeCancelCF Replay_enatc_subbound_9adc2e349c03.exportedNegative"
+  },
+  {
+    "source": "ENat.WithBot.add_le_add_one_left_iff",
+    "id": "enatc_subbound_9adc2e349c03",
+    "alias": "enatl_auto_enat_withbot_add_le_add_one_left_iff",
+    "normalizedType": "\u2200 (a b:WithBot ENat), ble (badd (bcast 1) a) (badd (bcast 1) b)\u2194ble a b",
+    "rawDeps": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "theorem": "theorem enatl_auto_enat_withbot_add_le_add_one_left_iff : \u2200 (a b:WithBot ENat), ble (badd (bcast 1) a) (badd (bcast 1) b)\u2194ble a b := by\n  intro a b\n  exact bAddLeCancelCF Replay_enatc_subbound_9adc2e349c03.exportedNegative a b 1"
+  },
+  {
+    "source": "ENat.add_one_natCast_le_withTop_of_lt",
+    "id": "enatl_succshift_fd06771f2459",
+    "alias": "enatl_auto_enat_add_one_natcast_le_withtop_of_lt",
+    "normalizedType": "\u2200 (m:Nat) (n:WithTop ENat), tlt (tcast m) n\u2192tle (tcast m.succ) n",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_add_one_natcast_le_withtop_of_lt : \u2200 (m:Nat) (n:WithTop ENat), tlt (tcast m) n\u2192tle (tcast m.succ) n := by\n  exact tAddOneNatCF Replay_enatl_succshift_fd06771f2459.exportedNegative"
+  },
+  {
+    "source": "ENat.add_one_eq_coe_top_iff",
+    "id": "enatl_succpos_c8bb78801581",
+    "alias": "enatl_auto_enat_add_one_eq_coe_top_iff",
+    "normalizedType": "\u2200 (n:WithTop ENat), tadd n (tcast 1)=tinner\u2194n=tinner",
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_add_one_eq_coe_top_iff : \u2200 (n:WithTop ENat), tadd n (tcast 1)=tinner\u2194n=tinner := by\n  exact tAddOneEqInnerCF Replay_enatl_succpos_c8bb78801581.exportedNegative"
+  },
+  {
+    "source": "ENat.natCast_ne_coe_top",
+    "id": "enatl_succpos_c8bb78801581",
+    "alias": "enatl_auto_enat_natcast_ne_coe_top",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem enatl_auto_enat_natcast_ne_coe_top : \u2200 (n:Nat), tcast n\u2260tinner := by\n  exact tNatNeInnerCF Replay_enatl_succpos_c8bb78801581.exportedNegative"
+  },
+  {
+    "source": "ENat.one_le_iff_ne_zero_withTop",
+    "id": "enatl_succshift_fd06771f2459",
+    "alias": "enatl_auto_enat_one_le_iff_ne_zero_withtop",
+    "normalizedType": "\u2200 (n:WithTop ENat), tle (tcast 1) n\u2194n\u2260tcast 0",
+    "rawDeps": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "theorem": "theorem enatl_auto_enat_one_le_iff_ne_zero_withtop : \u2200 (n:WithTop ENat), tle (tcast 1) n\u2194n\u2260tcast 0 := by\n  exact tOneLeNonzeroCF Replay_enatl_succshift_fd06771f2459.exportedNegative"
+  },
+  {
+    "source": "ENat.natCast_le_of_coe_top_le_withTop",
+    "id": "enatl_succpos_c8bb78801581",
+    "alias": "enatl_auto_enat_natcast_le_of_coe_top_le_withtop",
+    "normalizedType": "\u2200 (N:WithTop ENat), tle tinner N\u2192\u2200 (n:Nat), tle (tcast n) N",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_natcast_le_of_coe_top_le_withtop : \u2200 (N:WithTop ENat), tle tinner N\u2192\u2200 (n:Nat), tle (tcast n) N := by\n  exact tNatLeOfInnerCF Replay_enatl_succpos_c8bb78801581.exportedNegative"
+  },
+  {
+    "source": "ENat.natCast_lt_of_coe_top_le_withTop",
+    "id": "enatl_succpos_c8bb78801581",
+    "alias": "enatl_auto_enat_natcast_lt_of_coe_top_le_withtop",
+    "normalizedType": "\u2200 (N:WithTop ENat), tle tinner N\u2192\u2200 (n:Nat), tlt (tcast n) N",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatl_auto_enat_natcast_lt_of_coe_top_le_withtop : \u2200 (N:WithTop ENat), tle tinner N\u2192\u2200 (n:Nat), tlt (tcast n) N := by\n  exact tNatLtOfInnerCF Replay_enatl_succpos_c8bb78801581.exportedNegative"
+  }
+]

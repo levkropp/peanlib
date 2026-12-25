@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const GROUP={hundred:"100 famous theorems",open:"Selected PA questions",limits:"Limits and foundations"};
+const GROUP={hundred:"100 famous theorems",top500:"Top 500 problems",open:"Selected PA questions",limits:"Limits and foundations"};
 const LABELS={
  group:GROUP,
  formulation:{verified:"Verified formulation",partial:"Partial formulation / bridge",candidate:"Candidate formulation","mathematically-expressible":"Mathematically expressible (not machine-verified)","foundation-schema":"Foundational schema",unreviewed:"Not yet reviewed"},
@@ -8,12 +8,14 @@ const LABELS={
  strength:{"verified-pa":"Verified in PA","not-established":"Not established","known-unprovable":"Known PA unprovability (documented)","not-applicable":"Not applicable"},
  acl2:{"yes":"Listed ACL2 mechanization","no":"Not listed in ACL2"},
  nqthm:{"yes":"Listed NQTHM mechanization","no":"Not listed in NQTHM"},
+ externalStatus:{"full-claim":"External full-result claim","partial-claim":"External partial-result claim",unmarked:"Unmarked by external source","not-reported":"Not reported"},
+ externalVerification:{"reported-independent-check":"Independent check reported (external)","not-established":"Independent check not established"},
  mathlibStatus:{indexed:"Source declaration indexed","partial-index":"Partial source index",external:"External reference","not-listed-in-pin":"Not listed in pin",core:"Lean core","not-in-pin":"Not in pinned Mathlib"},
  declaration:{exact:"Verified exact source type","pa-only":"PA certificate awaiting exact match",defined:"Checked arithmetic definition bridge","grammar-target":"Recognized grammar target",unreviewed:"Not reviewed"}
 };
-const axes=["group","formulation","proof","strength","acl2","nqthm"];
-const ids={group:"landmarkGroup",formulation:"landmarkFormulation",proof:"landmarkProof",strength:"landmarkStrength",acl2:"landmarkAcl2",nqthm:"landmarkNqthm"};
-const value=(row,k)=>typeof row[k]==="boolean"?(row[k]?"yes":"no"):(row[k]??"unknown");
+const axes=["group","formulation","proof","strength","acl2","nqthm","externalStatus"];
+const ids={group:"landmarkGroup",formulation:"landmarkFormulation",proof:"landmarkProof",strength:"landmarkStrength",acl2:"landmarkAcl2",nqthm:"landmarkNqthm",externalStatus:"landmarkExternalStatus"};
+const value=(row,k)=>typeof row[k]==="boolean"?(row[k]?"yes":"no"):(row[k]??(k==="externalStatus"?"not-reported":"unknown"));
 const textLabel=(k,v)=>LABELS[k]?.[v]??(v==="unknown"?"Not reported":String(v).replace(/[-_]/g," "));
 const category=(k,v)=>{
  if((k==="proof"||k==="formulation")&&v==="verified"||k==="strength"&&v==="verified-pa"||k==="declaration"&&v==="exact")return "verified";
@@ -27,7 +29,7 @@ const options=(rows,k)=>{
  return [...Object.keys(LABELS[k]??{}).filter(v=>values.delete(v)),...Array.from(values).sort()];
 };
 const normalized=v=>String(v??"").toLocaleLowerCase();
-const searchable=r=>[r.id,r.title,r.route,r.note,...(r.declarations??[]).flatMap(d=>[d.name,d.path])].map(normalized).join(" ");
+const searchable=r=>[r.id,r.title,r.route,r.note,r.subject,r.rank,r.externalOutcome,...(r.declarations??[]).flatMap(d=>[d.name,d.path])].map(normalized).join(" ");
 function matches(r,filters={},query=""){
  if(!axes.every(k=>!filters[k]||value(r,k)===filters[k]))return false;
  const q=normalized(query).trim().split(/\s+/).filter(Boolean);
@@ -53,7 +55,9 @@ function explorer(d){
  const path=String(d.path).replace(/^Mathlib\//,"").replace(/\.lean$/,"");
  return "index.html#file="+encodeURIComponent(path)+"&name="+encodeURIComponent(d.name);
 }
-globalThis.PeanlibLandmarksUI={axes,value,textLabel,category,options,matches,summarise,safeHref,explorer};
+const PAGE_SIZE=50;
+function pageRows(rows,page){return rows.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE);}
+globalThis.PeanlibLandmarksUI={PAGE_SIZE,pageRows,axes,value,textLabel,category,options,matches,summarise,safeHref,explorer};
 if(typeof document==="undefined")return;
 const $=id=>document.getElementById(id);
 const mk=(tag,cl,content)=>{const e=document.createElement(tag);if(cl)e.className=cl;if(content!==undefined)e.textContent=String(content);return e;};
@@ -71,6 +75,7 @@ if(!data||!Array.isArray(data.rows)){
 const rows=data.rows;
 const summary=summarise(rows);
 $("landmarkTotal").textContent=summary.total.toLocaleString();
+if(data.top500ExternalCounts){const x=data.top500ExternalCounts;const el=$("landmarkBasis");if(el)el.textContent="Top 500 snapshot "+data.top500Updated+": "+x.full+" reported full claims; "+x.partial+" partial claims; "+x.independentlyReported+" independent checks reported. Not PA proof credit."; }
 for(const g of Object.keys(GROUP)){
  const box=mk("div");box.append(mk("span",null,GROUP[g]),mk("b",null,(summary.groups[g]??0).toLocaleString()));$("landmarkGroups").append(box);
 }
@@ -82,6 +87,8 @@ for(const k of axes){
  for(const v of options(rows,k)){const op=mk("option",null,textLabel(k,v));op.value=v;sel.append(op);}
 }
 let expanded=false;
+let page=0;
+let pageCount=0;
 function pill(k,v){
  return mk("span",["landmark-pill",category(k,v)].filter(Boolean).join(" "),textLabel(k,v));
 }
@@ -102,7 +109,9 @@ function card(row){
  article.id="landmark-"+String(row.id);
  const heading=mk("div","landmark-cardhead");
  const titlebox=mk("div");titlebox.append(mk("div","landmark-group",textLabel("group",value(row,"group"))));
- titlebox.append(mk("h3",null,row.title));heading.append(titlebox);
+ titlebox.append(mk("h3",null,row.title));
+ if(row.subject||row.rank!=null)titlebox.append(mk("p","landmark-subject",[row.rank!=null?"Rank "+row.rank:null,row.subject].filter(Boolean).join(" · ")));
+ heading.append(titlebox);
  const permalink=link("#"+row.id,"#"+encodeURIComponent(article.id));
  if(permalink){permalink.className="landmark-pin";permalink.setAttribute("aria-label","Link to "+row.title);heading.append(permalink);}
  article.append(heading);
@@ -111,7 +120,16 @@ function card(row){
   const block=mk("div");const dd=mk("dd");dd.append(pill(k,value(row,k)));block.append(mk("dt",null,caption),dd);grid.append(block);
  }
  article.append(grid);
+ if(row.group==="top500"||row.externalStatus){
+  const box=mk("section","landmark-external");
+  box.append(mk("h4",null,"Reported result (external)"),pill("externalStatus",value(row,"externalStatus")));
+  box.append(pill("externalVerification",row.externalVerification??"not-established"));
+  if(row.externalOutcome)box.append(mk("p",null,row.externalOutcome));
+  article.append(box);
+ }
+
  if(row.note)article.append(mk("p","landmark-cardnote",row.note));
+ if(row.relatedLandmark){const target=rows.find(r=>r.id===row.relatedLandmark);const a=target&&link('Related landmark: '+target.title,'landmarks.html?focus='+encodeURIComponent(target.id)+'#landmark-'+encodeURIComponent(target.id));if(a){const p=mk('p','landmark-cardnote');p.append(a);article.append(p);}}
  const detail=mk("details","landmark-detail");detail.open=expanded;
  detail.append(mk("summary",null,"Inspect route, Mathlib declarations and evidence"));
  if(row.route){const b=detailBlock(detail,"Arithmetic route");b.append(mk("p","landmark-route",row.route));}
@@ -141,22 +159,29 @@ function card(row){
 function render(){
  const filters={};for(const k of axes)filters[k]=$(ids[k]).value;
  const shown=rows.filter(r=>matches(r,filters,$("landmarkSearch").value));
- const root=$("landmarkRows");root.replaceChildren(...shown.map(card));
- $("landmarkCount").textContent=shown.length.toLocaleString()+" of "+rows.length.toLocaleString()+" landmark entries";
+ pageCount=Math.ceil(shown.length/PAGE_SIZE);page=Math.max(0,Math.min(page,Math.max(0,pageCount-1)));
+ const root=$("landmarkRows");root.replaceChildren(...pageRows(shown,page).map(card));
+ $("landmarkCount").textContent=shown.length.toLocaleString()+" of "+rows.length.toLocaleString()+" landmark entries"+(pageCount>1?" · showing "+(page*PAGE_SIZE+1)+"–"+Math.min((page+1)*PAGE_SIZE,shown.length):"");
+ $("landmarkPagination").hidden=pageCount<=1;
+ $("landmarkPage").textContent=pageCount?"Page "+(page+1)+" of "+pageCount:"";
+ $("landmarkPrev").disabled=page===0;$("landmarkNext").disabled=page+1>=pageCount;
  $("landmarkEmpty").hidden=shown.length!==0;
  $("landmarkExpand").disabled=shown.length===0;
- $("landmarkExpand").textContent=expanded?"Collapse all details":"Expand all details";
+ $("landmarkExpand").textContent=expanded?"Collapse page details":"Expand page details";
  $("landmarkExpand").setAttribute("aria-expanded",String(expanded));
 }
-$("landmarkSearch").addEventListener("input",render);
-for(const k of axes)$(ids[k]).addEventListener("change",render);
-$("landmarkReset").addEventListener("click",()=>{$("landmarkSearch").value="";for(const k of axes)$(ids[k]).value="";render();});
-$("landmarkExpand").addEventListener("click",()=>{expanded=!expanded;for(const d of $("landmarkRows").querySelectorAll("details"))d.open=expanded;$("landmarkExpand").textContent=expanded?"Collapse all details":"Expand all details";$("landmarkExpand").setAttribute("aria-expanded",String(expanded));});
-render();
+$("landmarkSearch").addEventListener("input",()=>{page=0;render();});
+for(const k of axes)$(ids[k]).addEventListener("change",()=>{page=0;render();});
+$("landmarkReset").addEventListener("click",()=>{$("landmarkSearch").value="";for(const k of axes)$(ids[k]).value="";page=0;render();});
+$("landmarkExpand").addEventListener("click",()=>{expanded=!expanded;for(const d of $("landmarkRows").querySelectorAll("details"))d.open=expanded;$("landmarkExpand").textContent=expanded?"Collapse page details":"Expand page details";$("landmarkExpand").setAttribute("aria-expanded",String(expanded));});
+$("landmarkPrev").addEventListener("click",()=>{if(page>0){page--;render();$("landmarkCount").scrollIntoView({block:"start"});}});
+$("landmarkNext").addEventListener("click",()=>{if(page+1<pageCount){page++;render();$("landmarkCount").scrollIntoView({block:"start"});}});
 if(location.hash){
  let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{}
+ const i=rows.findIndex(row=>"landmark-"+String(row.id)===id);if(i>=0)page=Math.floor(i/PAGE_SIZE);
+ render();
  const target=id&&$(id);if(target?.classList.contains("landmark-card")){target.querySelector("details").open=true;target.scrollIntoView({block:"start"});}
-}
+}else render();
 })();
 
 

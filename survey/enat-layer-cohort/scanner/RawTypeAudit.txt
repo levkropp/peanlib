@@ -1,0 +1,45 @@
+RAW_TYPE ENat.natCast_lift: [propext, Quot.sound]
+RAW_TYPE ENat.lift_lt_iff: [propext, Quot.sound]
+RAW_TYPE ENat.lift_le_iff: [propext, Quot.sound]
+RAW_TYPE ENat.lt_lift_iff: [propext, Quot.sound]
+RAW_TYPE ENat.le_lift_iff: [propext, Quot.sound]
+RAW_TYPE ENat.lift_zero: [propext, Quot.sound, Classical.choice]
+RAW_TYPE ENat.lift_one: [propext, Quot.sound, Classical.choice]
+RAW_TYPE ENat.lift_ofNat: [propext, Quot.sound]
+RAW_TYPE ENat.lift_add: [propext, Quot.sound]
+RAW_TYPE ENat.lift_eq_toNat_of_lt_top: [propext, Quot.sound]
+RAW_TYPE ENat.toNat_eq_iff_eq_natCast: [propext]
+RAW_TYPE ENat.toNat_ofNat: []
+RAW_TYPE ENat.succ_natCast: [propext, Quot.sound]
+RAW_TYPE ENat.succ_top: [propext, Quot.sound]
+RAW_TYPE ENat.succ_def: [propext, Quot.sound, Classical.choice]
+RAW_TYPE ENat.WithBot.eq_top_iff_forall_ge: [propext, Quot.sound]
+RAW_TYPE ENat.WithBot.lt_add_one_iff: [propext, Quot.sound, Classical.choice]
+RAW_TYPE ENat.WithBot.add_one_le_iff: [propext, Quot.sound, Classical.choice]
+RAW_TYPE ENat.WithBot.add_one_le_natCast_iff: [propext, Quot.sound, Classical.choice]
+RAW_TYPE ENat.WithBot.add_one_le_zero_iff: [propext, Quot.sound, Classical.choice]
+RAW_TYPE ENat.WithBot.add_natCast_cancel: []
+RAW_TYPE ENat.WithBot.add_one_cancel: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.WithBot.add_ofNat_cancel: []
+RAW_TYPE ENat.WithBot.natCast_add_cancel: []
+RAW_TYPE ENat.WithBot.one_add_cancel: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.WithBot.ofNat_add_cancel: []
+RAW_TYPE ENat.WithBot.add_le_add_natCast_right_iff: [propext, Quot.sound]
+RAW_TYPE ENat.WithBot.add_le_add_one_right_iff: [propext, Quot.sound, Classical.choice]
+RAW_TYPE ENat.WithBot.add_le_add_natCast_left_iff: [propext, Quot.sound]
+RAW_TYPE ENat.WithBot.add_le_add_one_left_iff: [propext, Quot.sound, Classical.choice]
+RAW_TYPE ENat.add_one_natCast_le_withTop_of_lt: [propext, Quot.sound]
+RAW_TYPE ENat.add_one_eq_coe_top_iff: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.natCast_ne_coe_top: []
+RAW_TYPE ENat.one_le_iff_ne_zero_withTop: [propext, Quot.sound, Classical.choice]
+RAW_TYPE ENat.natCast_le_of_coe_top_le_withTop: [propext, Quot.sound]
+RAW_TYPE ENat.natCast_lt_of_coe_top_le_withTop: [propext, Quot.sound]
+@ENat.lift_lt_iff : ∀ {x : ℕ∞} {h : x < ⊤} {n : ℕ}, x.lift h < n ↔ x < ↑n
+@ENat.lift_le_iff : ∀ {x : ℕ∞} {h : x < ⊤} {n : ℕ}, x.lift h ≤ n ↔ x ≤ ↑n
+@ENat.lt_lift_iff : ∀ {x : ℕ} {n : ℕ∞} {h : n < ⊤}, x < n.lift h ↔ ↑x < n
+@ENat.le_lift_iff : ∀ {x : ℕ} {n : ℕ∞} {h : n < ⊤}, x ≤ n.lift h ↔ ↑x ≤ n
+@ENat.WithBot.lt_add_one_iff : ∀ {n : WithBot ℕ∞} {m : ℕ}, n < ↑m + 1 ↔ n ≤ ↑m
+@ENat.WithBot.add_one_le_iff : ∀ {n : ℕ} {m : WithBot ℕ∞}, ↑n + 1 ≤ m ↔ ↑n < m
+@ENat.WithBot.add_one_le_natCast_iff : ∀ {n : WithBot ℕ∞} {m : ℕ}, n + 1 ≤ ↑m ↔ n < ↑m
+@ENat.add_one_natCast_le_withTop_of_lt : ∀ {m : ℕ} {n : WithTop ℕ∞}, ↑m < n → ↑(m + 1) ≤ n
+@ENat.natCast_le_of_coe_top_le_withTop : ∀ {N : WithTop ℕ∞}, ↑⊤ ≤ N → ∀ (n : ℕ), ↑n ≤ N

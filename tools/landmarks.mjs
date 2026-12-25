@@ -7,14 +7,14 @@ import {sourceLink} from '../survey/catalog.mjs'
 const firstOrderEvidence=new Set(['exact','defined'])
 const validFormulation=new Set(['verified','partial','candidate','mathematically-expressible','foundation-schema','unreviewed'])
 const validStrength=new Set(['verified-pa','not-established','known-unprovable','not-applicable'])
-const validGroups=new Set(['hundred','open','limits'])
+const validGroups=new Set(['hundred','top500','open','limits'])
 const safeLink=s=>typeof s==='string'&&s.startsWith('https://')
 const links=items=>(items??[]).map(x=>{
   assert.ok(typeof x.label==='string'&&safeLink(x.url),'Unsafe landmark link')
   return {label:x.label,url:x.url}
 })
 
-export function buildLandmarks(inventory,registry=json('sources/landmarks.json'),ledger=json('sources/scope-evidence.json')){
+export function buildLandmarks(inventory,registry=json('sources/landmarks.json'),ledger=json('sources/scope-evidence.json'),top500=json('sources/top500.json')){
   const {catalog,all,compared,translated,supplemental}=inventory
   assert.equal(registry.schemaVersion,1)
   assert.equal(registry.mathlibRevision,catalog.manifest.revision)
@@ -23,6 +23,20 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
   assert.ok(safeLink(registry.sourceUrl))
   const hundred=registry.rows.filter(r=>r.group==='hundred')
   assert.deepEqual(hundred.map(r=>r.id),Array.from({length:100},(_,i)=>String(i+1)))
+  assert.equal(top500.schemaVersion,1)
+  assert.ok(safeLink(top500.sourceUrl)&&safeLink(top500.dataUrl))
+  assert.match(top500.sourceSHA256,/^[a-f0-9]{64}$/)
+  assert.deepEqual(top500.rows.map(r=>[r.rank,r.id]),Array.from({length:500},(_,i)=>[i+1,'top500-'+(i+1)]))
+  assert.equal(new Set(top500.rows.map(r=>r.problemId)).size,500)
+  for(const r of top500.rows){
+    assert.equal(r.group,'top500')
+    assert.ok(['full-claim','partial-claim','unmarked'].includes(r.externalStatus))
+    assert.ok(['reported-independent-check','not-established'].includes(r.externalVerification))
+    assert.equal(r.strength,'not-established')
+    assert.equal(r.proof,'not-verified')
+  }
+  assert.equal(top500.rows.filter(r=>r.externalStatus==='full-claim').length,top500.counts.full)
+  assert.equal(top500.rows.filter(r=>r.externalVerification==='reported-independent-check').length,top500.counts.independentlyReported)
   const exact=new Set([...compared.keys(),...supplemental.exact.map(r=>r.name)])
   const pending=new Set([...translated.keys(),...supplemental.pending.map(r=>r.name)])
   const indexed=new Map()
@@ -31,12 +45,13 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
   const recordedDefinitions=new Map(ledger.entries.filter(e=>e.sourceKind==='proposition-definition'&&
     e.bridgeKernelChecked===true&&typeof e.arithmeticStatement==='string'&&e.bridge&&e.bridgeSHA256&&e.paTargetSHA256).map(e=>[e.source,e]))
   const ids=new Set()
-  const rows=registry.rows.map(row=>{
+  const allRows=[...registry.rows,...top500.rows]
+  const rows=allRows.map(row=>{
     const {id,group,title,route,note,acl2,nqthm,names}=row
     assert.ok(typeof id==='string'&&!ids.has(id)&&validGroups.has(group),'Invalid landmark id/group')
     ids.add(id)
     assert.ok([title,route,note].every(x=>typeof x==='string'&&x.length>0))
-    assert.ok(typeof acl2==='boolean'&&typeof nqthm==='boolean')
+    assert.ok(typeof acl2==='boolean'&&typeof nqthm==='boolean'||group==='top500'&&acl2===null&&nqthm===null)
     assert.ok(Array.isArray(names)&&names.every(n=>typeof n==='string'))
     assert.equal(new Set(names).size,names.length)
     assert.ok(validFormulation.has(row.formulation))
@@ -80,14 +95,25 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
     let mathlibStatus=mapped.length?(mapped.length===declarations.length?'indexed':'partial-index'):
       declarations.some(d=>d.kind==='core')?'core':group==='limits'?'not-in-pin':
       row.externalLinks?.length?'external':'not-listed-in-pin'
-    return {id,group,title,route,formulation,proof,strength,note,acl2,nqthm,mathlibStatus,
+    const result={id,group,title,route,formulation,proof,strength,note,acl2,nqthm,mathlibStatus,
       declarations,externalLinks:ext,evidenceLinks:eLinks}
+    if(group==='top500'){
+      Object.assign(result,{rank:row.rank,problemId:row.problemId,subject:row.subject,externalStatus:row.externalStatus,
+        externalOutcome:row.externalOutcome,externalVerification:row.externalVerification,reportedAt:row.reportedAt})
+      if(row.relatedLandmark){
+        assert.ok(registry.rows.some(r=>r.id===row.relatedLandmark),'Unknown related landmark '+id)
+        result.relatedLandmark=row.relatedLandmark
+      }
+    }
+    return result
   })
   const count=(key,val,rs=rows)=>rs.filter(r=>r[key]===val).length
   const hundredRows=rows.filter(r=>r.group==='hundred')
   return {revision:registry.mathlibRevision,sourceUrl:registry.sourceUrl,listUrl:registry.listUrl,leanStatusUrl:registry.leanStatusUrl,
+    top500SourceUrl:top500.sourceUrl,top500Updated:top500.updated,top500RankingEdition:top500.rankingEdition,
+    top500SourceSHA256:top500.sourceSHA256,top500ExternalCounts:top500.counts,
     acl2Source:registry.acl2Source,acl2LogicUrl:registry.acl2LogicUrl,rows,
-    summary:{total:rows.length,hundred:hundredRows.length,open:count('group','open'),limits:count('group','limits'),
+    summary:{total:rows.length,hundred:hundredRows.length,top500:count('group','top500'),open:count('group','open'),limits:count('group','limits'),
       indexed:count('mathlibStatus','indexed',hundredRows),partialIndex:count('mathlibStatus','partial-index',hundredRows),
       verified:count('proof','verified',hundredRows),partial:count('proof','partial',hundredRows),
       formulated:count('formulation','verified',hundredRows),knownUnprovable:count('strength','known-unprovable'),

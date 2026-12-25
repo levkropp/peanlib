@@ -290,3 +290,14 @@ have canonical exact credit (dvd_mul, not_dvd_mul, coprime_iff_not_dvd,
 dvd_mul_of_dvd_ne), so add no net credit. The new landmark tracker
 has its own topical inventory and uses the existing audited source
 ledger; external mechanization or a proposed encoding adds no coverage.
+
+The eighteenth parallel release adds 96 net new exact theorem slots:
+36 extended-natural lift and nested sentinel results; 26 divisor-sum,
+perfect-number and prime-factor-set source statements; six scalar
+prime-power characterization statements; and 28 nonnegative and signed
+rational arithmetic sources. All independently audited in official stock
+Lean. The landmark tracker now additionally contains the original 500
+ranked ProofAtlas/Konsti topics (a frozen reported-status snapshot),
+separated from the 100 classic topics and the exact global Mathlib
+source coverage. External claims and candidate encodings earn no PA
+proof credit, and overlap between topic lists earns no extra source credit.

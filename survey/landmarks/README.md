@@ -49,3 +49,33 @@ tests/landmarks-source.mjs and tests/landmarks-ui.mjs for status invariants
 and UI regression tests. As the ledger grows, source-backed landmark
 proof badges update without modifying the curated registry. Do not edit
 the generated file manually.
+
+## Top 500 ranked problems
+
+The Top 500 collection is a separate source snapshot of the original
+October 6, 2026 ranking, using the public [Konsti ProofAtlas explorer](https://top500.konsti.xyz/)
+[JSON export](https://top500.konsti.xyz/proofatlas_top500_status.data.json)
+updated December 21, 2026. The compact local sources/top500.json records
+the source SHA-256, all 500 unique ranks and problem IDs, factual
+titles/subjects, and reported claim/independent-check labels. The
+original explorer distinguishes full claims, partial results, and
+reports of independent checks; it has not itself replayed all proofs.
+Our tracker also does not replay them, and no such report counts as an
+exact PA proof or as independence from PA. The original unmarked
+category includes partial results; here those four are shown separately.
+As of this source snapshot, 165 full claims and 32 independently checked
+reports are cited by the source. These are external status metadata, not
+our own mathematical or PA verification.
+
+The new Top 500 group starts with each PA formulation unreviewed or an
+explicitly proposed mathematical arithmetic formulation. The exact
+Riemann hypothesis entry links to the already checked RH bridge; related
+problem titles do not inherit proofs from the earlier 100 list.
+The 500 entries and the 100 entries may refer to the same mathematical
+topic but remain separate ranked collection records; no double-counting
+in source-slot coverage. ACL2/Nqthm is unknown for these new rows unless
+specifically reviewed. The external rank/status snapshot can be refreshed
+by downloading the same data URL into a work directory and running
+survey/landmarks/import-top500.mjs with that JSON path; the import verifies
+all 500 ranks and source counts. Then review actual target identity and
+PA annotations before regenerating the dashboard.
