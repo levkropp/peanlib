@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {checkAuditedSourceType,selectedSupplementalTypes} from '../survey/supplemental-type-dependencies.mjs'
+import {checkAuditedSourceType,selectedSupplementalTypes,sourceTypeBatches} from '../survey/supplemental-type-dependencies.mjs'
 const direct={source:'Example.direct',sourceKind:'theorem',paCertificate:{exact_import:{}}}
 assert.deepEqual(checkAuditedSourceType(direct,[]),[])
 assert.throws(()=>checkAuditedSourceType(direct,[],{requireExplicit:true}),/missing explicit/)
@@ -22,4 +22,10 @@ assert.equal(selectedSupplementalTypes(catalog,ledger,['Example.direct']).all.si
 assert.throws(()=>selectedSupplementalTypes(catalog,ledger,['Example.other']),/Unknown/)
 assert.throws(()=>selectedSupplementalTypes(catalog,ledger,['Example.direct','Example.direct']),/Repeated/)
 assert.throws(()=>selectedSupplementalTypes(catalog,{...ledger,mathlibRevision:'wrong'},[]),/not pinned/)
+const large=new Map(Array.from({length:1201},(_,i)=>['Example.t'+i,{name:'Example.t'+i,path:'A'}]))
+const parts=sourceTypeBatches(large)
+assert.deepEqual(parts.map(p=>p.size),[600,600,1])
+assert.deepEqual(parts.flatMap(p=>[...p.keys()]),[...large.keys()])
+assert.throws(()=>sourceTypeBatches(large,0),/Invalid/)
+assert.throws(()=>sourceTypeBatches(new Map()),/Empty/)
 console.log('Supplemental source-type release gate verifies actual metadata agreement, legacy clean types, explicit rollout flags, normalized mode, and pinned unique names.')

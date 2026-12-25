@@ -1,0 +1,97 @@
+[
+  {
+    "source": "ZMod.cast_descFactorial",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zfactor_auto_zmod_cast_descfactorial",
+    "normalizedType": "\u2200 (n p:Nat), n\u2264p\u2192zcast p (Nat.descFactorial (p-1) n)=zmul p (zpow p n (zneg p (zone p))) (zcast p (Nat.factorial n))",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zfactor_auto_zmod_cast_descfactorial : \u2200 (n p:Nat), n\u2264p\u2192zcast p (Nat.descFactorial (p-1) n)=zmul p (zpow p n (zneg p (zone p))) (zcast p (Nat.factorial n)) := by\n  intro n p h\n  exact zmodDescFactCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative p n h"
+  },
+  {
+    "source": "ZMod.isUnit_natCast_iff_not_dvd_pow",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zfactor_auto_zmod_isunit_natcast_iff_not_dvd_pow",
+    "normalizedType": "\u2200 (p d a:Nat), znatPrime p\u21920<d\u2192(zunit (Nat.pow p d) (zcast (Nat.pow p d) a)\u2194\u00acp\u2223a)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zfactor_auto_zmod_isunit_natcast_iff_not_dvd_pow : \u2200 (p d a:Nat), znatPrime p\u21920<d\u2192(zunit (Nat.pow p d) (zcast (Nat.pow p d) a)\u2194\u00acp\u2223a) := by\n  exact zunitPrimePowerCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.val_unit'",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zfactor_auto_zmod_val_unit_prime",
+    "normalizedType": "\u2200 (a:ZMod 0), zunit 0 a\u2194a.val=1",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zfactor_auto_zmod_val_unit_prime : \u2200 (a:ZMod 0), zunit 0 a\u2194a.val=1 := by\n  exact zvalUnitZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.eq_one_of_isUnit_natCast",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zfactor_auto_zmod_eq_one_of_isunit_natcast",
+    "normalizedType": "\u2200 (a:Nat), zunit 0 (zcast 0 a)\u2192a=1",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zfactor_auto_zmod_eq_one_of_isunit_natcast : \u2200 (a:Nat), zunit 0 (zcast 0 a)\u2192a=1 := by\n  exact zunitNatZeroCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "ZMod.val_ofNat",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zfactor_auto_zmod_val_ofnat",
+    "normalizedType": "\u2200 (n a:Nat) [h:a.AtLeastTwo], (zcast n a).val=a%n",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zfactor_auto_zmod_val_ofnat : \u2200 (n a:Nat) [h:a.AtLeastTwo], (zcast n a).val=a%n := by\n  intro n a h\n  exact zcastValPACF Replay_divext_auto_8023228f2c6e6f69.exportedNegative n a"
+  },
+  {
+    "source": "Nat.Prime.dvd_mul",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zfactor_auto_nat_prime_dvd_mul",
+    "normalizedType": "\u2200 (p a b:Nat), znatPrime p\u2192(p\u2223a*b\u2194p\u2223a\u2228p\u2223b)",
+    "rawDeps": [
+      "propext"
+    ],
+    "theorem": "theorem zfactor_auto_nat_prime_dvd_mul : \u2200 (p a b:Nat), znatPrime p\u2192(p\u2223a*b\u2194p\u2223a\u2228p\u2223b) := by\n  exact primeDvdMulIffXCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "Nat.Prime.not_dvd_mul",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zfactor_auto_nat_prime_not_dvd_mul",
+    "normalizedType": "\u2200 (p a b:Nat), znatPrime p\u2192(\u00acp\u2223a)\u2192(\u00acp\u2223b)\u2192\u00acp\u2223a*b",
+    "rawDeps": [
+      "propext"
+    ],
+    "theorem": "theorem zfactor_auto_nat_prime_not_dvd_mul : \u2200 (p a b:Nat), znatPrime p\u2192(\u00acp\u2223a)\u2192(\u00acp\u2223b)\u2192\u00acp\u2223a*b := by\n  intro p a b hp ha hb h\n  cases primeDvdMulXCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative p a b hp h with\n  | inl e => exact ha e\n  | inr e => exact hb e"
+  },
+  {
+    "source": "Nat.Prime.coprime_iff_not_dvd",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zfactor_auto_nat_prime_coprime_iff_not_dvd",
+    "normalizedType": "\u2200 (p n:Nat), znatPrime p\u2192(Nat.gcd p n=1\u2194\u00acp\u2223n)",
+    "rawDeps": [
+      "propext"
+    ],
+    "theorem": "theorem zfactor_auto_nat_prime_coprime_iff_not_dvd : \u2200 (p n:Nat), znatPrime p\u2192(Nat.gcd p n=1\u2194\u00acp\u2223n) := by\n  exact primeCoprimeIffXCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  },
+  {
+    "source": "Nat.Prime.dvd_mul_of_dvd_ne",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zfactor_auto_nat_prime_dvd_mul_of_dvd_ne",
+    "normalizedType": "\u2200 (p q n:Nat), p\u2260q\u2192znatPrime p\u2192znatPrime q\u2192p\u2223n\u2192q\u2223n\u2192p*q\u2223n",
+    "rawDeps": [
+      "propext"
+    ],
+    "theorem": "theorem zfactor_auto_nat_prime_dvd_mul_of_dvd_ne : \u2200 (p q n:Nat), p\u2260q\u2192znatPrime p\u2192znatPrime q\u2192p\u2223n\u2192q\u2223n\u2192p*q\u2223n := by\n  exact primeDvdMulDistinctXCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  }
+]

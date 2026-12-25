@@ -1,0 +1,198 @@
+[
+  {
+    "source": "ENat.add_lt_add",
+    "id": "enatc_addstrict_d30e173b4cdd",
+    "alias": "enatc_auto_enat_add_lt_add",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem enatc_auto_enat_add_lt_add : \u2200 (a b c d:ENat), a<c\u2192b<d\u2192a+b<c+d := by\n  intro a b c d hac hbd\n  exact eAddStrictBothCF Replay_enatc_addstrict_d30e173b4cdd.exportedNegative a c b d hac hbd"
+  },
+  {
+    "source": "ENat.add_lt_add_of_le_of_lt",
+    "id": "enatc_addstrict_d30e173b4cdd",
+    "alias": "enatc_auto_enat_add_lt_add_of_le_of_lt",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem enatc_auto_enat_add_lt_add_of_le_of_lt : \u2200 (a b c d:ENat), a\u2260etop\u2192a\u2264b\u2192c<d\u2192a+c<b+d := by\n  exact eAddStrictMixedCF Replay_enatc_addstrict_d30e173b4cdd.exportedNegative"
+  },
+  {
+    "source": "ENat.add_lt_add_of_lt_of_le",
+    "id": "enatc_addstrict_d30e173b4cdd",
+    "alias": "enatc_auto_enat_add_lt_add_of_lt_of_le",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem enatc_auto_enat_add_lt_add_of_lt_of_le : \u2200 (a b c d:ENat), c\u2260etop\u2192a<b\u2192c\u2264d\u2192a+c<b+d := by\n  exact eAddStrictOtherCF Replay_enatc_addstrict_d30e173b4cdd.exportedNegative"
+  },
+  {
+    "source": "ENat.addLECancellable_of_ne_top",
+    "id": "enatc_subbound_9adc2e349c03",
+    "alias": "enatc_auto_enat_addlecancellable_of_ne_top",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem enatc_auto_enat_addlecancellable_of_ne_top : \u2200 (a:ENat), a\u2260etop\u2192AddLECancellable a := by\n  exact eCancelClassCF Replay_enatc_subbound_9adc2e349c03.exportedNegative"
+  },
+  {
+    "source": "ENat.addLECancellable_of_lt_top",
+    "id": "enatc_subbound_9adc2e349c03",
+    "alias": "enatc_auto_enat_addlecancellable_of_lt_top",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem enatc_auto_enat_addlecancellable_of_lt_top : \u2200 (a:ENat), a<etop\u2192AddLECancellable a := by\n  exact eCancelClassLtCF Replay_enatc_subbound_9adc2e349c03.exportedNegative"
+  },
+  {
+    "source": "ENat.addLECancellable_natCast",
+    "id": "enatc_subbound_9adc2e349c03",
+    "alias": "enatc_auto_enat_addlecancellable_natcast",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem enatc_auto_enat_addlecancellable_natcast : \u2200 (a:Nat), AddLECancellable (a:ENat) := by\n  exact eCancelClassNatCF Replay_enatc_subbound_9adc2e349c03.exportedNegative"
+  },
+  {
+    "source": "ENat.le_sub_of_add_le_left",
+    "id": "enatc_subbound_9adc2e349c03",
+    "alias": "enatc_auto_enat_le_sub_of_add_le_left",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem enatc_auto_enat_le_sub_of_add_le_left : \u2200 (a b c:ENat), a\u2260etop\u2192a+b\u2264c\u2192b\u2264c-a := by\n  exact eSubBoundCF Replay_enatc_subbound_9adc2e349c03.exportedNegative"
+  },
+  {
+    "source": "ENat.le_sub_of_add_le_right",
+    "id": "enatc_subbound_9adc2e349c03",
+    "alias": "enatc_auto_enat_le_sub_of_add_le_right",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem enatc_auto_enat_le_sub_of_add_le_right : \u2200 (a b c:ENat), b\u2260etop\u2192a+b\u2264c\u2192a\u2264c-b := by\n  exact eSubBoundRightCF Replay_enatc_subbound_9adc2e349c03.exportedNegative"
+  },
+  {
+    "source": "ENat.le_sub_one_of_lt",
+    "id": "enatc_subbound_9adc2e349c03",
+    "alias": "enatc_auto_enat_le_sub_one_of_lt",
+    "normalizedType": "\u2200 (a b:ENat), a<b\u2192a\u2264b-eone",
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatc_auto_enat_le_sub_one_of_lt : \u2200 (a b:ENat), a<b\u2192a\u2264b-eone := by\n  exact eLeSubOneCF Replay_enatc_subbound_9adc2e349c03.exportedNegative"
+  },
+  {
+    "source": "ENat.lt_add_left",
+    "id": "enatc_addstrict_d30e173b4cdd",
+    "alias": "enatc_auto_enat_lt_add_left",
+    "normalizedType": "\u2200 (n k:ENat), n\u2260etop\u2192ezero<k\u2192n<k+n",
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatc_auto_enat_lt_add_left : \u2200 (n k:ENat), n\u2260etop\u2192ezero<k\u2192n<k+n := by\n  exact eLtAddLeftCF Replay_enatc_addstrict_d30e173b4cdd.exportedNegative"
+  },
+  {
+    "source": "ENat.sub_sub_cancel",
+    "id": "enatc_subcancel_616bc3a76af5",
+    "alias": "enatc_auto_enat_sub_sub_cancel",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem enatc_auto_enat_sub_sub_cancel : \u2200 (a b:ENat), a\u2260etop\u2192b\u2264a\u2192a-(a-b)=b := by\n  exact eSubCancelCF Replay_enatc_subcancel_616bc3a76af5.exportedNegative"
+  },
+  {
+    "source": "ENat.add_left_injective_of_ne_top",
+    "id": "enatc_addcancel_549933d5d46d",
+    "alias": "enatc_auto_enat_add_left_injective_of_ne_top",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem enatc_auto_enat_add_left_injective_of_ne_top : \u2200 (n:ENat), n\u2260etop\u2192\u2200 (a b:ENat), a+n=b+n\u2192a=b := by\n  intro n h a b e\n  exact eAddInjectRightCF Replay_enatc_addcancel_549933d5d46d.exportedNegative n a b h e"
+  },
+  {
+    "source": "ENat.add_right_injective_of_ne_top",
+    "id": "enatc_addcancel_549933d5d46d",
+    "alias": "enatc_auto_enat_add_right_injective_of_ne_top",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem enatc_auto_enat_add_right_injective_of_ne_top : \u2200 (n:ENat), n\u2260etop\u2192\u2200 (a b:ENat), n+a=n+b\u2192a=b := by\n  intro n h a b e\n  exact eAddInjectCF Replay_enatc_addcancel_549933d5d46d.exportedNegative n a b h e"
+  },
+  {
+    "source": "ENat.mul_right_strictMono",
+    "id": "enatc_mulstrict_3ea288923871",
+    "alias": "enatc_auto_enat_mul_right_strictmono",
+    "normalizedType": "\u2200 (a:ENat), a\u2260ezero\u2192a\u2260etop\u2192\u2200 (x y:ENat), x<y\u2192emul a x<emul a y",
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatc_auto_enat_mul_right_strictmono : \u2200 (a:ENat), a\u2260ezero\u2192a\u2260etop\u2192\u2200 (x y:ENat), x<y\u2192emul a x<emul a y := by\n  intro a h0 ht x y h\n  exact eMulStrictCF Replay_enatc_mulstrict_3ea288923871.exportedNegative a x y h0 ht h"
+  },
+  {
+    "source": "ENat.mul_left_strictMono",
+    "id": "enatc_mulstrict_3ea288923871",
+    "alias": "enatc_auto_enat_mul_left_strictmono",
+    "normalizedType": "\u2200 (a:ENat), a\u2260ezero\u2192a\u2260etop\u2192\u2200 (x y:ENat), x<y\u2192emul x a<emul y a",
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatc_auto_enat_mul_left_strictmono : \u2200 (a:ENat), a\u2260ezero\u2192a\u2260etop\u2192\u2200 (x y:ENat), x<y\u2192emul x a<emul y a := by\n  intro a h0 ht x y h\n  exact eMulStrictRightCF Replay_enatc_mulstrict_3ea288923871.exportedNegative a x y h0 ht h"
+  },
+  {
+    "source": "ENat.mul_le_mul_left_iff",
+    "id": "enatc_mulle_58858b870b07",
+    "alias": "enatc_auto_enat_mul_le_mul_left_iff",
+    "normalizedType": "\u2200 (a x y:ENat), a\u2260ezero\u2192a\u2260etop\u2192(emul a x\u2264emul a y\u2194x\u2264y)",
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatc_auto_enat_mul_le_mul_left_iff : \u2200 (a x y:ENat), a\u2260ezero\u2192a\u2260etop\u2192(emul a x\u2264emul a y\u2194x\u2264y) := by\n  exact eMulLeCF Replay_enatc_mulle_58858b870b07.exportedNegative"
+  },
+  {
+    "source": "ENat.mul_le_mul_right_iff",
+    "id": "enatc_mulle_58858b870b07",
+    "alias": "enatc_auto_enat_mul_le_mul_right_iff",
+    "normalizedType": "\u2200 (a x y:ENat), a\u2260ezero\u2192a\u2260etop\u2192(emul x a\u2264emul y a\u2194x\u2264y)",
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatc_auto_enat_mul_le_mul_right_iff : \u2200 (a x y:ENat), a\u2260ezero\u2192a\u2260etop\u2192(emul x a\u2264emul y a\u2194x\u2264y) := by\n  exact eMulLeRightCF Replay_enatc_mulle_58858b870b07.exportedNegative"
+  },
+  {
+    "source": "ENat.mul_le_mul_of_le_right",
+    "id": "enatc_mulle_58858b870b07",
+    "alias": "enatc_auto_enat_mul_le_mul_of_le_right",
+    "normalizedType": "\u2200 (a x y:ENat), x\u2264y\u2192a\u2260ezero\u2192a\u2260etop\u2192emul x a\u2264emul y a",
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatc_auto_enat_mul_le_mul_of_le_right : \u2200 (a x y:ENat), x\u2264y\u2192a\u2260ezero\u2192a\u2260etop\u2192emul x a\u2264emul y a := by\n  exact eMulLeMonoRightCF Replay_enatc_mulle_58858b870b07.exportedNegative"
+  },
+  {
+    "source": "ENat.self_le_mul_right",
+    "id": "enatc_selfmul_225bda567cee",
+    "alias": "enatc_auto_enat_self_le_mul_right",
+    "normalizedType": "\u2200 (c a:ENat), c\u2260ezero\u2192a\u2264emul a c",
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatc_auto_enat_self_le_mul_right : \u2200 (c a:ENat), c\u2260ezero\u2192a\u2264emul a c := by\n  intro c a hc\n  exact eSelfMulCF Replay_enatc_selfmul_225bda567cee.exportedNegative a c hc"
+  },
+  {
+    "source": "ENat.self_le_mul_left",
+    "id": "enatc_selfmul_225bda567cee",
+    "alias": "enatc_auto_enat_self_le_mul_left",
+    "normalizedType": "\u2200 (c a:ENat), c\u2260ezero\u2192a\u2264emul c a",
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorem": "theorem enatc_auto_enat_self_le_mul_left : \u2200 (c a:ENat), c\u2260ezero\u2192a\u2264emul c a := by\n  intro c a hc\n  exact eSelfMulLeftCF Replay_enatc_selfmul_225bda567cee.exportedNegative a c hc"
+  }
+]

@@ -1,0 +1,12 @@
+RAW_TYPE ZMod.cast_descFactorial: [propext, Quot.sound]
+RAW_TYPE ZMod.isUnit_natCast_iff_not_dvd_pow: [propext, Quot.sound]
+RAW_TYPE ZMod.val_unit': [propext, Quot.sound]
+RAW_TYPE ZMod.eq_one_of_isUnit_natCast: [propext, Quot.sound]
+RAW_TYPE ZMod.val_ofNat: [propext, Quot.sound]
+RAW_TYPE Nat.Prime.dvd_mul: [propext]
+RAW_TYPE Nat.Prime.not_dvd_mul: [propext]
+RAW_TYPE Nat.Prime.coprime_iff_not_dvd: [propext]
+RAW_TYPE Nat.Prime.dvd_mul_of_dvd_ne: [propext]
+RAW_TYPE Nat.eq_prime_pow_of_dvd_least_prime_pow: [propext]
+ZMod.val_ofNat : ∀ (n a : ℕ) [inst : a.AtLeastTwo], (OfNat.ofNat a).val = OfNat.ofNat a % n
+@ZMod.eq_one_of_isUnit_natCast : ∀ {n : ℕ}, IsUnit ↑n → n = 1

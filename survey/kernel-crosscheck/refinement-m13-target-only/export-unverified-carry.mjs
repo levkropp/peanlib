@@ -1,0 +1,3 @@
+import {helpers} from './choose-carries-helpers.mjs';import {json,here,line} from '../../tools/environment.mjs';import {link} from '../../tools/library.mjs';import {writeFileSync,mkdirSync} from 'node:fs';
+const [id,f,d]=helpers.find(x=>x[0]==='scope_choose_quotient_carry_upper'),task=['pa',f,'?'];
+const candidate=link([...json('pa.json'),...helpers],task,['pa',f,d]); const out=here('.work/nat-roots13/unverified-carry');mkdirSync(out,{recursive:true});writeFileSync(out+'/task.json',line(task));writeFileSync(out+'/draft.json',line(['pa',f,d]));writeFileSync(out+'/proof.json',line(candidate));console.log(id,Object.keys(candidate),JSON.stringify(candidate).slice(0,150));

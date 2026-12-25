@@ -64,6 +64,17 @@ export function selectedSupplementalTypes(catalog,ledger,names=[]){
  }
  return {all,exact}
 }
+// A single giant Lean expression array eventually hits the compiler's recursion
+// limit. Partition the same ordered, deduplicated source inventory; every
+// partition is independently audited against the pinned Mathlib environment.
+export function sourceTypeBatches(all,limit=600){
+ assert.ok(Number.isSafeInteger(limit)&&limit>0,'Invalid source audit batch size')
+ assert.ok(all instanceof Map&&all.size>0,'Empty source audit')
+ const rows=[...all],batches=[]
+ for(let start=0;start<rows.length;start+=limit)batches.push(new Map(rows.slice(start,start+limit)))
+ assert.deepEqual(batches.flatMap(batch=>[...batch.keys()]),[...all.keys()])
+ return batches
+}
 function options(args){
  const flags={ledger:'sources/scope-evidence.json',requireExplicit:false,inherit:false,names:[]}
  for(let i=0;i<args.length;i++){
@@ -89,10 +100,21 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const text=readFileSync(resolve(ledgerPath),'utf8').replaceAll('\r\n','\n'),ledger=JSON.parse(text)
  const {all,exact}=selectedSupplementalTypes(loadCatalog(),ledger,names)
  leanPin()
- const env=environment(checkout(),inherit),code=codeForTypes(all),digest=sha(code)
+ const env=environment(checkout(),inherit),batches=sourceTypeBatches(all),
+  codes=batches.map(codeForTypes),digest=sha(codes.join('\n-- next independent source type audit --\n'))
  const base='.work/SupplementalTypeDependencies-'+digest.slice(0,16)
- save(base+'.lean',code)
- const log=run('lean',[base+'.lean'],{env})
+ const logs=[],auditBatches=[]
+ for(let i=0;i<codes.length;i++){
+  const stem=base+(codes.length===1?'':('-batch-'+(i+1))),code=codes[i],part=batches[i]
+  save(stem+'.lean',code)
+  const log=run('lean',[stem+'.lean'],{env})
+  save(stem+'.log',log)
+  const chunk=log.trimEnd().split('\n').map(JSON.parse)
+  assert.deepEqual(chunk.map(r=>r[0]),[...part.keys()],'Missing or reordered source-type audit batch')
+  logs.push(log.trimEnd()+'\n')
+  auditBatches.push({sourceSHA256:sha(code),file:stem+'.lean',total:part.size})
+ }
+ const log=logs.join('')
  save(base+'.log',log)
  const output=log.trimEnd().split('\n').map(JSON.parse),ordered=[...all.keys()]
  assert.equal(output.length,ordered.length,'Missing original type dependency audit')
@@ -105,7 +127,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   catch(e){failures.push({source:name,actual,reported:entry.mathlibTypeAxioms??null,reportedExact:entry.paCertificate.exact_import.source_type_axioms??null,normalized:entry.normalized??false,error:e.message})}
   rows.push([name,actual])
  }
- const report={mathlibRevision:ledger.mathlibRevision,leanVersion:ledger.leanVersion,ledgerSHA256:sha(text),auditSHA256:digest,
+ const report={mathlibRevision:ledger.mathlibRevision,leanVersion:ledger.leanVersion,ledgerSHA256:sha(text),auditSHA256:digest,auditBatches,
   requireExplicit,total:rows.length,withSourceDependencies:rows.filter(([,deps])=>deps.length).length,records:rows,failures}
  save(base+'.json',pretty(report))
  console.log('Independent source type dependency audit:',rows.length,'supplementary exact sources,',report.withSourceDependencies,'with source-type dependencies,',failures.length,'metadata failures.')

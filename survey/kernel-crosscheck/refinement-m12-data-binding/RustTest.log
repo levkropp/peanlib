@@ -1,0 +1,28 @@
+warning: variable does not need to be mutable
+   --> engines\slean-base\src\replace.rs:101:13
+    |
+101 |         let mut how = File::options();
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `slean-base` (lib) generated 1 warning (run `cargo fix --lib -p slean-base` to apply 1 suggestion)
+warning: unused import: `super::*`
+   --> engines\slean-olean\src\archive.rs:561:9
+    |
+561 |     use super::*;
+    |         ^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `slean-olean` (lib test) generated 1 warning (run `cargo fix --lib -p slean-olean --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized] target(s) in 0.12s
+     Running unittests src\lib.rs (target\debug\deps\slean_olean-db313baf5a262c5a.exe)
+
+running 1 test
+test ndjson::alpha_research::baseline_research::data_binding::tests::actual_bound_roots_and_statement_guards ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 96 filtered out; finished in 2.01s
+

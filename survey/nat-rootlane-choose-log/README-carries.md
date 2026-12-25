@@ -1,0 +1,4 @@
+# Binomial factorization via PA carry induction
+
+Three exact source slots follow from the generalized natural quotient carry bound
+(n le k+l+1 Rightarrow lfloor n/pfloor le lfloor k/pfloor+lfloor l/pfloor+1) for (p>0). The PA factorial-valuation recurrence gives strong induction on (n), with the logarithm recurrence following its actual quotient graph. A full binomial factorial identity transfers the difference to the valuation of the binomial coefficient. Nonprime factors and out-of-range binomial coefficients are explicitly covered; the power and prime-square bounds are independent PA corollaries. Exact stock Lean imports use the clean factorization view, record the actual source-type dependencies, and have zero saved proof axioms. The full linked proof and standalone Lean replay for each slot are stored in evidence. Auxiliary graph lemmas have no exact source credit.

@@ -1,0 +1,15 @@
+candidate=new-valid.stream
+target-only authorized result=true, rows=21366, input+expected=130ms, parse=38ms, data+accept=276ms, total=444ms
+exit=0
+candidate=new-hole.stream
+target-only authorized result=false, rows=333, input+expected=134ms, parse=5ms, data+accept=3ms, total=142ms
+exit=1
+candidate=wrong-target-valid-proof.stream
+target-only authorized result=false, rows=8, input+expected=136ms, parse=4ms, data+accept=1ms, total=141ms
+exit=1
+candidate=malformed-forward.stream
+uncaught exception: not prior row IDs
+exit=1
+candidate=wrong-proof-type.stream
+target-only authorized result=false, rows=332, input+expected=135ms, parse=5ms, data+accept=1ms, total=141ms
+exit=1

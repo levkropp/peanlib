@@ -1,0 +1,7 @@
+# Nine full exact ZMod factorial and prime-power/prime divisor theorem slots
+
+Complete Mathlib.Data.ZMod.Factorial 1/1 source slot (cast_descFactorial), prime-power unit equivalence, zero-modulus unit facts and val_ofNat, plus four Nat.Prime divisibility/coprimality slots coordinated with Nat lane. All nine normalized full original kernel-defeq typed let checks, actual raw dependencies recorded, clean saved proofs [] with no premises. No duplicate source names found in published main e86fbfc5; explicitly excluded Nat.dvd_prime_pow and Nat.eq_prime_pow_of_dvd_least_prime_pow (already exact).
+
+Stock Lean 4.33.1, pinned Mathlib 0df444a360eaa60ab8c11dca51a86af692955474; Peanis eeb77c79c5cb80abfa709301af9cc02f0c346081. Primary reused PA pins: existing divext_auto_8023228f2c6e6f69 (two slots; factorial cast and val_ofNat), new prior zxgcd_auto_458331cfd9516096 (seven slots; Bézout-driven prime unit/divisibility). Prime-power proof is direct constructive induction using modular inverse cancellation and prime divisor classification. No new certificate counted. Host compare 5.069s; independent fresh import 17.821s; stock actual receipts and exact audit passed.
+
+Compile prior ZModXgcdSupport, ZModPowerCoprimeSupport and PA replay dependencies, then ZModFactorSupport, two ZModFactorPort modules and nine separate fresh checks. Source audit and support audit included. No global ledger edited.

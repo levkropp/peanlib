@@ -1,0 +1,10 @@
+RAW_TYPE ZMod.castHom_surjective: [propext, Quot.sound]
+RAW_TYPE ZMod.unitsMap_val: [propext, Quot.sound]
+RAW_TYPE ZMod.isUnit_cast_of_dvd: [propext, Quot.sound]
+RAW_TYPE ZMod.unitsMap_surjective: [propext, Quot.sound]
+RAW_TYPE ZMod.eq_unit_mul_divisor: [propext, Quot.sound]
+@ZMod.castHom_surjective : ∀ {n m : ℕ} (h : m ∣ n), Function.Surjective ⇑(ZMod.castHom h (ZMod m))
+@ZMod.unitsMap_val : ∀ {n m : ℕ} (h : n ∣ m) (a : (ZMod m)ˣ), ↑((ZMod.unitsMap h) a) = (↑a).cast
+@ZMod.isUnit_cast_of_dvd : ∀ {n m : ℕ}, n ∣ m → ∀ (a : (ZMod m)ˣ), IsUnit (↑a).cast
+@ZMod.unitsMap_surjective : ∀ {n m : ℕ} [hm : NeZero m] (h : n ∣ m), Function.Surjective ⇑(ZMod.unitsMap h)
+@ZMod.eq_unit_mul_divisor : ∀ {N : ℕ} (a : ZMod N), ∃ d, d ∣ N ∧ ∃ u, IsUnit u ∧ a = u * ↑d

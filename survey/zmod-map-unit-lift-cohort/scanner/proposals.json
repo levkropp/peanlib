@@ -1,0 +1,57 @@
+[
+  {
+    "source": "ZMod.castHom_surjective",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zmap_auto_zmod_casthom_surjective",
+    "normalizedType": "\u2200 (n m:Nat), m\u2223n\u2192\u2200 b:ZMod m,\u2203 a:ZMod n,zcastZ n m a=b",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmap_auto_zmod_casthom_surjective : \u2200 (n m:Nat), m\u2223n\u2192\u2200 b:ZMod m,\u2203 a:ZMod n,zcastZ n m a=b := by\n  exact zcastSurjectiveCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "ZMod.unitsMap_val",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zmap_auto_zmod_unitsmap_val",
+    "normalizedType": "\u2200 (n m:Nat) (h:n\u2223m) (a:zunits m), (zunitsMap Replay_divext_auto_8023228f2c6e6f69.exportedNegative m n h a).val=zcastZ m n a.val",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmap_auto_zmod_unitsmap_val : \u2200 (n m:Nat) (h:n\u2223m) (a:zunits m), (zunitsMap Replay_divext_auto_8023228f2c6e6f69.exportedNegative m n h a).val=zcastZ m n a.val := by\n  intro n m h a\n  exact zunitsMapValCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative m n h a"
+  },
+  {
+    "source": "ZMod.isUnit_cast_of_dvd",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zmap_auto_zmod_isunit_cast_of_dvd",
+    "normalizedType": "\u2200 (n m:Nat), n\u2223m\u2192\u2200 (a:zunits m), zunit n (zcastZ m n a.val)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmap_auto_zmod_isunit_cast_of_dvd : \u2200 (n m:Nat), n\u2223m\u2192\u2200 (a:zunits m), zunit n (zcastZ m n a.val) := by\n  intro n m h a\n  exact zunitCastDvdCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative m n h a"
+  },
+  {
+    "source": "ZMod.unitsMap_surjective",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zmap_auto_zmod_unitsmap_surjective",
+    "normalizedType": "\u2200 (n m:Nat) [h : @NeZero Nat \u27e80\u27e9 m] (hdiv:n\u2223m) (u:zunits n),\u2203 v:zunits m,zunitsMap Replay_divext_auto_8023228f2c6e6f69.exportedNegative m n hdiv v=u",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmap_auto_zmod_unitsmap_surjective : \u2200 (n m:Nat) [h : @NeZero Nat \u27e80\u27e9 m] (hdiv:n\u2223m) (u:zunits n),\u2203 v:zunits m,zunitsMap Replay_divext_auto_8023228f2c6e6f69.exportedNegative m n hdiv v=u := by\n  intro n m h hdiv u\n  exact zunitsMapSurjectiveCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative m n (@NeZero.ne Nat \u27e80\u27e9 m h) hdiv u"
+  },
+  {
+    "source": "ZMod.eq_unit_mul_divisor",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "alias": "zmap_auto_zmod_eq_unit_mul_divisor",
+    "normalizedType": "\u2200 (n:Nat) (a:ZMod n),\u2203 d:Nat,d\u2223n\u2227\u2203 u:ZMod n,zunit n u\u2227a=zmul n u (zcast n d)",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zmap_auto_zmod_eq_unit_mul_divisor : \u2200 (n:Nat) (a:ZMod n),\u2203 d:Nat,d\u2223n\u2227\u2203 u:ZMod n,zunit n u\u2227a=zmul n u (zcast n d) := by\n  exact zmodUnitMulDivisorCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative"
+  }
+]

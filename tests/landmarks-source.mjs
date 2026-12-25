@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict'
+import vm from 'node:vm'
+import {read,json} from '../tools/environment.mjs'
+import {loadCatalog} from '../survey/catalog.mjs'
+import {buildLandmarks} from '../tools/landmarks.mjs'
+
+const context=vm.createContext({})
+vm.runInContext(read('docs/landmarks.js'),context)
+const live=context.Peanlib_landmarks
+assert.equal(live.rows.filter(r=>r.group==='hundred').length,100)
+assert.equal(live.summary.acl2,44)
+assert.equal(live.summary.nqthm,4)
+assert.equal(live.rows.filter(r=>r.group==='hundred'&&r.strength==='known-unprovable').length,0)
+assert.equal(live.rows.filter(r=>r.strength==='known-unprovable').length,3)
+const get=(d,id)=>d.rows.find(r=>r.id===id)
+assert.equal(get(live,'RH').formulation,'verified')
+assert.equal(get(live,'RH').proof,'not-verified')
+assert.equal(get(live,'RH').strength,'not-established')
+assert.equal(get(live,'RH').declarations[0].kind,'definition')
+assert.equal(get(live,'60').proof,'verified')
+assert.equal(get(live,'80').proof,'partial')
+assert.equal(get(live,'74').proof,'foundation-rule')
+assert.equal(get(live,'33').proof,'not-verified')
+assert.ok(get(live,'5').declarations.length===0)
+assert.ok(get(live,'5').externalLinks.length>0)
+const base={catalog:loadCatalog(),all:new Map(),compared:new Map(),translated:new Map(),supplemental:{exact:[],pending:[]}}
+const fromEmpty=buildLandmarks(base)
+assert.equal(get(fromEmpty,'60').proof,'not-verified')
+base.supplemental.pending=[{name:'Nat.gcd_eq_gcd_ab'}]
+assert.equal(get(buildLandmarks(base),'60').proof,'certificate-awaiting-match')
+base.supplemental.pending=[]
+base.supplemental.exact=[{name:'Nat.gcd_eq_gcd_ab'}]
+assert.equal(get(buildLandmarks(base),'60').proof,'verified')
+const bad=json('sources/landmarks.json')
+bad.rows.find(r=>r.id==='1').strength='known-unprovable'
+assert.throws(()=>buildLandmarks(base,bad),/Nonprovability/)
+assert.ok(read('docs/index.html').includes('landmarks.html'))
+assert.ok(read('docs/scope.html').includes('landmarks.html'))
+console.log('Pinned 100 landmarks, audited live status, automatic transitions, separated PA limits and external ACL2 leads all verified.')
+

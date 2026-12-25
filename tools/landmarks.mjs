@@ -1,0 +1,96 @@
+// A landmark is about a mathematical claim, not the global source-slot denominator.
+// Current exact status is derived from the same audited inventory as coverage.
+import assert from 'node:assert/strict'
+import {json} from './environment.mjs'
+import {sourceLink} from '../survey/catalog.mjs'
+
+const firstOrderEvidence=new Set(['exact','defined'])
+const validFormulation=new Set(['verified','partial','candidate','mathematically-expressible','foundation-schema','unreviewed'])
+const validStrength=new Set(['verified-pa','not-established','known-unprovable','not-applicable'])
+const validGroups=new Set(['hundred','open','limits'])
+const safeLink=s=>typeof s==='string'&&s.startsWith('https://')
+const links=items=>(items??[]).map(x=>{
+  assert.ok(typeof x.label==='string'&&safeLink(x.url),'Unsafe landmark link')
+  return {label:x.label,url:x.url}
+})
+
+export function buildLandmarks(inventory,registry=json('sources/landmarks.json'),ledger=json('sources/scope-evidence.json')){
+  const {catalog,all,compared,translated,supplemental}=inventory
+  assert.equal(registry.schemaVersion,1)
+  assert.equal(registry.mathlibRevision,catalog.manifest.revision)
+  assert.equal(ledger.mathlibRevision,catalog.manifest.revision)
+  assert.match(registry.registrySHA256,/^[a-f0-9]{64}$/)
+  assert.ok(safeLink(registry.sourceUrl))
+  const hundred=registry.rows.filter(r=>r.group==='hundred')
+  assert.deepEqual(hundred.map(r=>r.id),Array.from({length:100},(_,i)=>String(i+1)))
+  const exact=new Set([...compared.keys(),...supplemental.exact.map(r=>r.name)])
+  const pending=new Set([...translated.keys(),...supplemental.pending.map(r=>r.name)])
+  const indexed=new Map()
+  for(const {path,decls} of catalog.files.values()) for(const [name,line,k] of decls)
+    if(!indexed.has(name)) indexed.set(name,{name,path,line,kind:k==='t'?'theorem':k==='d'?'definition':'unresolved'})
+  const recordedDefinitions=new Map(ledger.entries.filter(e=>e.sourceKind==='proposition-definition'&&
+    e.bridgeKernelChecked===true&&typeof e.arithmeticStatement==='string'&&e.bridge&&e.bridgeSHA256&&e.paTargetSHA256).map(e=>[e.source,e]))
+  const ids=new Set()
+  const rows=registry.rows.map(row=>{
+    const {id,group,title,route,note,acl2,nqthm,names}=row
+    assert.ok(typeof id==='string'&&!ids.has(id)&&validGroups.has(group),'Invalid landmark id/group')
+    ids.add(id)
+    assert.ok([title,route,note].every(x=>typeof x==='string'&&x.length>0))
+    assert.ok(typeof acl2==='boolean'&&typeof nqthm==='boolean')
+    assert.ok(Array.isArray(names)&&names.every(n=>typeof n==='string'))
+    assert.equal(new Set(names).size,names.length)
+    assert.ok(validFormulation.has(row.formulation))
+    assert.ok(row.proof===undefined||['foundation-rule','not-verified'].includes(row.proof),'Only audited data can grant proof')
+    assert.ok(row.strength===undefined||['not-established','known-unprovable','not-applicable'].includes(row.strength),'Only audited data can grant PA strength')
+    const ext=links(row.externalLinks), eLinks=links(row.evidenceLinks)
+    if(group==='hundred')ext.push({label:'Current Lean 100-theorem entry',url:registry.leanStatusUrl+'#'+id})
+    const declarations=names.map(name=>{
+      const match=indexed.get(name)
+      if(!match)return {name,kind:id==='74'&&name==='Nat'?'core':'not-indexed',status:'unreviewed'}
+      let status='unreviewed'
+      if(match.kind==='theorem'){
+        if(exact.has(name))status='exact'
+        else if(pending.has(name))status='pa-only'
+        else if(all.has(name))status='grammar-target'
+      }else if(recordedDefinitions.has(name))status='defined'
+      return {...match,status,url:sourceLink(match.path,match.line),
+        explorer:'index.html#file='+encodeURIComponent(match.path)+'&name='+encodeURIComponent(name)}
+    })
+    const mapped=declarations.filter(d=>d.path)
+    const numExact=declarations.filter(d=>d.status==='exact').length
+    const numPending=declarations.filter(d=>d.status==='pa-only').length
+    const numDefined=declarations.filter(d=>firstOrderEvidence.has(d.status)).length
+    const fullyExact=declarations.length>0&&numExact===declarations.length
+    let formulation=row.formulation,proof=row.proof??'not-verified',strength=row.strength??'not-established'
+    if(fullyExact){
+      formulation='verified';proof='verified';strength='verified-pa'
+    }else if(numExact>0){formulation='partial';proof='partial'}
+    else if(numPending>0){formulation='partial';proof='certificate-awaiting-match'}
+    else if(numDefined>0)formulation=numDefined===declarations.length?'verified':'partial'
+    // A metadata assertion of a verified formulation needs reviewed ledger evidence.
+    if(formulation==='verified')assert.ok(fullyExact||numDefined===declarations.length&&numDefined>0,
+      'Missing checked formulation evidence '+id)
+    if(strength==='known-unprovable'){
+      assert.ok(group==='limits'&&eLinks.length&&numExact===0&&numPending===0,
+        'Nonprovability requires a separate explicit metatheoretic reference '+id)
+      assert.ok(formulation!=='verified'||numDefined>0)
+    }
+    if(proof==='foundation-rule'){assert.equal(id,'74');strength='not-applicable'}
+    assert.ok(validStrength.has(strength))
+    let mathlibStatus=mapped.length?(mapped.length===declarations.length?'indexed':'partial-index'):
+      declarations.some(d=>d.kind==='core')?'core':group==='limits'?'not-in-pin':
+      row.externalLinks?.length?'external':'not-listed-in-pin'
+    return {id,group,title,route,formulation,proof,strength,note,acl2,nqthm,mathlibStatus,
+      declarations,externalLinks:ext,evidenceLinks:eLinks}
+  })
+  const count=(key,val,rs=rows)=>rs.filter(r=>r[key]===val).length
+  const hundredRows=rows.filter(r=>r.group==='hundred')
+  return {revision:registry.mathlibRevision,sourceUrl:registry.sourceUrl,listUrl:registry.listUrl,leanStatusUrl:registry.leanStatusUrl,
+    acl2Source:registry.acl2Source,acl2LogicUrl:registry.acl2LogicUrl,rows,
+    summary:{total:rows.length,hundred:hundredRows.length,open:count('group','open'),limits:count('group','limits'),
+      indexed:count('mathlibStatus','indexed',hundredRows),partialIndex:count('mathlibStatus','partial-index',hundredRows),
+      verified:count('proof','verified',hundredRows),partial:count('proof','partial',hundredRows),
+      formulated:count('formulation','verified',hundredRows),knownUnprovable:count('strength','known-unprovable'),
+      acl2:hundredRows.filter(r=>r.acl2).length,nqthm:hundredRows.filter(r=>r.nqthm).length}}
+}
+

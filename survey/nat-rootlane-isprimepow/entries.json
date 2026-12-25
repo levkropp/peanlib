@@ -1,0 +1,618 @@
+[
+  {
+    "source": "isPrimePow_nat_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-prime-power-bounded-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ (_x0 : Nat), ((Peanlib.MathlibView.cleanPrimePow _x0) ↔ (∃ (_u1 : Nat), (∃ (_u2 : Nat), ((Peanlib.MathlibView.prime _u1) ∧ (((0:Nat) < _u2) ∧ ((Nat.pow _u1 _u2) = _x0))))))",
+    "arithmeticStatement": "[\"all\",[\"iff\",[\"primePow\",[\"v\",0]],[\"ex\",[\"ex\",[\"and\",[\"prime\",[\"v\",1]],[\"and\",[\"lt\",[\"num\",\"0\"],[\"v\",0]],[\"=\",[\"pow\",[\"v\",1],[\"v\",0]],[\"v\",2]]]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-rootlane-isprimepow/evidence/struct_53bec8f800db20a3/ExtraExactNormalized.lean",
+    "bridgeSHA256": "2fa995d5e6deda75174c8ebe24bb97bc5c5e972844560d4714d8deac4d506153",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-isprimepow/evidence/struct_53bec8f800db20a3/GraphBridge.lean",
+        "sha256": "6c819ff37de5ce3870610394c3d4c7addd410d8707a21b92e4174e9e30b3f155",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "nat_mul_le_pow",
+        "task": "1876374f9fa40187d7a0fd8d4e8f3d1d19c549ad725d6fa6214d4f7c016f2c76",
+        "replay": "cee138ee802ecf8d9b89c48efc97addb0d59b6a0642a05a37d6d792838c35829"
+      },
+      {
+        "id": "nat_prime_dvd_mul",
+        "task": "009c3c421dc25bfc94c5afbc6b65f68e214e661da902eafca9abc7d6ce36593b",
+        "replay": "cc238acb7cd0265f39a6d7a7c87dd40993206983508d4df2eb04a2e62eb2b406"
+      },
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-isprimepow/evidence/struct_53bec8f800db20a3/evidence.json",
+      "task_sha256": "53bec8f800db20a3feeafd9d7f62a017dca0a01241a8f21d1382a9fafce87321",
+      "proof_sha256": "04d2cb5a8357b9f603eb87e517b7d0eb268227e115bd8320c187caa5a6fba5e3",
+      "replay_sha256": "f714ebf06155be1ae88838039bac832f0bef876b1267871159abe31e2c4cf22a",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-rootlane-isprimepow/evidence/struct_53bec8f800db20a3/ExtraExactNormalized.lean",
+        "comparison_sha256": "2fa995d5e6deda75174c8ebe24bb97bc5c5e972844560d4714d8deac4d506153",
+        "fresh_import_path": "survey/nat-rootlane-isprimepow/evidence/struct_53bec8f800db20a3/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "a7934a65dbe0a92c4de65b212dc6c5c848ab3f0328e62bb8e7a887145bbb0392",
+        "fresh_import_report_path": "survey/nat-rootlane-isprimepow/evidence/struct_53bec8f800db20a3/ExtraExactImport.log",
+        "fresh_import_report_sha256": "64ceca42581d2af4a647a7983f2e26b611bc2dd501e11871189f971c49b148c8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ (_x0 : Nat), ((Peanlib.MathlibView.cleanPrimePow _x0) ↔ (∃ (_u1 : Nat), (∃ (_u2 : Nat), ((Peanlib.MathlibView.prime _u1) ∧ (((0:Nat) < _u2) ∧ ((Nat.pow _u1 _u2) = _x0))))))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "isPrimePow_nat_iff_bounded",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-prime-power-bounded-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ (_x0 : Nat), ((Peanlib.MathlibView.cleanPrimePow _x0) ↔ (∃ (_u1 : Nat), ((_u1 ≤ _x0) ∧ (∃ (_u2 : Nat), ((_u2 ≤ _x0) ∧ ((Peanlib.MathlibView.prime _u1) ∧ (((0:Nat) < _u2) ∧ ((Nat.pow _u1 _u2) = _x0))))))))",
+    "arithmeticStatement": "[\"all\",[\"iff\",[\"primePow\",[\"v\",0]],[\"ex\",[\"and\",[\"le\",[\"v\",0],[\"v\",1]],[\"ex\",[\"and\",[\"le\",[\"v\",0],[\"v\",2]],[\"and\",[\"prime\",[\"v\",1]],[\"and\",[\"lt\",[\"num\",\"0\"],[\"v\",0]],[\"=\",[\"pow\",[\"v\",1],[\"v\",0]],[\"v\",2]]]]]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-rootlane-isprimepow/evidence/struct_9323b856f9a5cc15/ExtraExactNormalized.lean",
+    "bridgeSHA256": "75158c5fd054dafeb2a19b6f67d4b9fa4fca611c3f506842e8fc93be4419bfde",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-isprimepow/evidence/struct_9323b856f9a5cc15/GraphBridge.lean",
+        "sha256": "f87124c97d7e3aa3f40100cb5224bc6c03f9578405ff5c29a8ef2030e56266de",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "nat_mul_le_pow",
+        "task": "1876374f9fa40187d7a0fd8d4e8f3d1d19c549ad725d6fa6214d4f7c016f2c76",
+        "replay": "cee138ee802ecf8d9b89c48efc97addb0d59b6a0642a05a37d6d792838c35829"
+      },
+      {
+        "id": "nat_prime_dvd_mul",
+        "task": "009c3c421dc25bfc94c5afbc6b65f68e214e661da902eafca9abc7d6ce36593b",
+        "replay": "cc238acb7cd0265f39a6d7a7c87dd40993206983508d4df2eb04a2e62eb2b406"
+      },
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-isprimepow/evidence/struct_9323b856f9a5cc15/evidence.json",
+      "task_sha256": "9323b856f9a5cc152b7b84bf302e3a2e10d1e15e711cc14b5bc2002827918b2a",
+      "proof_sha256": "437a69eb3724d04e2f041a8b86cb96645c28d527e23eb6b2c14122ee8cf2165e",
+      "replay_sha256": "13ee52b9e0fa147d625b5fc44a1989597702e01c30d7e0a93a673f6d6ad0d81e",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-rootlane-isprimepow/evidence/struct_9323b856f9a5cc15/ExtraExactNormalized.lean",
+        "comparison_sha256": "75158c5fd054dafeb2a19b6f67d4b9fa4fca611c3f506842e8fc93be4419bfde",
+        "fresh_import_path": "survey/nat-rootlane-isprimepow/evidence/struct_9323b856f9a5cc15/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "b5518771cc8a200d03f39c0d5e87ebdbce1ba9b994f55537ed09104d863ed777",
+        "fresh_import_report_path": "survey/nat-rootlane-isprimepow/evidence/struct_9323b856f9a5cc15/ExtraExactImport.log",
+        "fresh_import_report_sha256": "64ceca42581d2af4a647a7983f2e26b611bc2dd501e11871189f971c49b148c8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ (_x0 : Nat), ((Peanlib.MathlibView.cleanPrimePow _x0) ↔ (∃ (_u1 : Nat), ((_u1 ≤ _x0) ∧ (∃ (_u2 : Nat), ((_u2 ≤ _x0) ∧ ((Peanlib.MathlibView.prime _u1) ∧ (((0:Nat) < _u2) ∧ ((Nat.pow _u1 _u2) = _x0))))))))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "isPrimePow_nat_iff_bounded_log",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-prime-power-bounded-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ (_x0 : Nat), ((Peanlib.MathlibView.cleanPrimePow _x0) ↔ (∃ (_u1 : Nat), ((_u1 ≤ (Peanlib.Compare.floorLog (2:Nat) _x0)) ∧ (((0:Nat) < _u1) ∧ (∃ (_u2 : Nat), ((_u2 ≤ _x0) ∧ ((_x0 = (Nat.pow _u2 _u1)) ∧ (Peanlib.MathlibView.prime _u2))))))))",
+    "arithmeticStatement": "[\"all\",[\"iff\",[\"primePow\",[\"v\",0]],[\"ex\",[\"and\",[\"le\",[\"v\",0],[\"log\",[\"num\",\"2\"],[\"v\",1]]],[\"and\",[\"lt\",[\"num\",\"0\"],[\"v\",0]],[\"ex\",[\"and\",[\"le\",[\"v\",0],[\"v\",2]],[\"and\",[\"=\",[\"v\",2],[\"pow\",[\"v\",0],[\"v\",1]]],[\"prime\",[\"v\",0]]]]]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-rootlane-isprimepow/evidence/struct_4ca669ff3ee22381/ExtraExactNormalized.lean",
+    "bridgeSHA256": "9187485ac9066f1a1eea75ed164ef00420afc5f99bd36e1cdf94482b2cf64fbf",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-isprimepow/evidence/struct_4ca669ff3ee22381/GraphBridge.lean",
+        "sha256": "3d48386500520cdd095226aeeaabae2871a001b21c8187ccda32fbf9d1733861",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "nat_mul_le_pow",
+        "task": "1876374f9fa40187d7a0fd8d4e8f3d1d19c549ad725d6fa6214d4f7c016f2c76",
+        "replay": "cee138ee802ecf8d9b89c48efc97addb0d59b6a0642a05a37d6d792838c35829"
+      },
+      {
+        "id": "nat_prime_dvd_mul",
+        "task": "009c3c421dc25bfc94c5afbc6b65f68e214e661da902eafca9abc7d6ce36593b",
+        "replay": "cc238acb7cd0265f39a6d7a7c87dd40993206983508d4df2eb04a2e62eb2b406"
+      },
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-isprimepow/evidence/struct_4ca669ff3ee22381/evidence.json",
+      "task_sha256": "4ca669ff3ee2238115a227f968e364e18b7152363c06c10fb73a87efc0a05fa2",
+      "proof_sha256": "52c30f459d51a1c2a38f51103198da53dda7770bed6401586df5a3d14f245293",
+      "replay_sha256": "98c5a936ae826888526678501ebcf33223e9ec907c05444f4ad6d7cb0584f90e",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-rootlane-isprimepow/evidence/struct_4ca669ff3ee22381/ExtraExactNormalized.lean",
+        "comparison_sha256": "9187485ac9066f1a1eea75ed164ef00420afc5f99bd36e1cdf94482b2cf64fbf",
+        "fresh_import_path": "survey/nat-rootlane-isprimepow/evidence/struct_4ca669ff3ee22381/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "9d342cd7c264643866830f3122a694b71e84216e271331b5dfb962d7394183c8",
+        "fresh_import_report_path": "survey/nat-rootlane-isprimepow/evidence/struct_4ca669ff3ee22381/ExtraExactImport.log",
+        "fresh_import_report_sha256": "64ceca42581d2af4a647a7983f2e26b611bc2dd501e11871189f971c49b148c8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ (_x0 : Nat), ((Peanlib.MathlibView.cleanPrimePow _x0) ↔ (∃ (_u1 : Nat), ((_u1 ≤ (Peanlib.Compare.floorLog (2:Nat) _x0)) ∧ (((0:Nat) < _u1) ∧ (∃ (_u2 : Nat), ((_u2 ≤ _x0) ∧ ((_x0 = (Nat.pow _u2 _u1)) ∧ (Peanlib.MathlibView.prime _u2))))))))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "IsPrimePow.dvd",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-prime-power-bounded-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} {_x1 : Nat} (_x2 : (Peanlib.MathlibView.cleanPrimePow _x0)) (_x3 : (_x1 ∣ _x0)) (_x4 : (¬ (_x1 = (1:Nat)))), (Peanlib.MathlibView.cleanPrimePow _x1)",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"primePow\",[\"v\",1]],[\"imp\",[\"dvd\",[\"v\",0],[\"v\",1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],[\"num\",\"1\"]]],[\"primePow\",[\"v\",0]]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-rootlane-isprimepow/evidence/struct_9d524ad855af53ad/ExtraExactNormalized.lean",
+    "bridgeSHA256": "0aee0cdce8229f9cd71aa8f392202c610439016c77dd429e250671160e27b33b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-isprimepow/evidence/struct_9d524ad855af53ad/GraphBridge.lean",
+        "sha256": "269cd678982364b6f8cac220c94e70c7f0c10f22b588fb4ded0ad9c081d5d25d",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "nat_mul_le_pow",
+        "task": "1876374f9fa40187d7a0fd8d4e8f3d1d19c549ad725d6fa6214d4f7c016f2c76",
+        "replay": "cee138ee802ecf8d9b89c48efc97addb0d59b6a0642a05a37d6d792838c35829"
+      },
+      {
+        "id": "nat_prime_dvd_mul",
+        "task": "009c3c421dc25bfc94c5afbc6b65f68e214e661da902eafca9abc7d6ce36593b",
+        "replay": "cc238acb7cd0265f39a6d7a7c87dd40993206983508d4df2eb04a2e62eb2b406"
+      },
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-isprimepow/evidence/struct_9d524ad855af53ad/evidence.json",
+      "task_sha256": "9d524ad855af53ad5c9f5e6490ec9bf0a1f25946418ae70974eee431a4b42789",
+      "proof_sha256": "fc2d8d5b88a98bafd8945d458c516b50c32f7699ff97fbcf7f6b73b01f877970",
+      "replay_sha256": "6c7c5b50c477f48bffe80f865a94cb88d9bf3543e1a844c767b7297fa107d595",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-rootlane-isprimepow/evidence/struct_9d524ad855af53ad/ExtraExactNormalized.lean",
+        "comparison_sha256": "0aee0cdce8229f9cd71aa8f392202c610439016c77dd429e250671160e27b33b",
+        "fresh_import_path": "survey/nat-rootlane-isprimepow/evidence/struct_9d524ad855af53ad/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "67ac800f92c0239d6fabc49922fd68cc77ddfaa6d10ed2a213aba1f6f6a76d22",
+        "fresh_import_report_path": "survey/nat-rootlane-isprimepow/evidence/struct_9d524ad855af53ad/ExtraExactImport.log",
+        "fresh_import_report_sha256": "64ceca42581d2af4a647a7983f2e26b611bc2dd501e11871189f971c49b148c8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} {_x1 : Nat} (_x2 : (Peanlib.MathlibView.cleanPrimePow _x0)) (_x3 : (_x1 ∣ _x0)) (_x4 : (¬ (_x1 = (1:Nat)))), (Peanlib.MathlibView.cleanPrimePow _x1)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "IsPrimePow.one_lt",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-prime-power-bounded-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} (_x1 : (Peanlib.MathlibView.cleanPrimePow _x0)), ((1:Nat) < _x0)",
+    "arithmeticStatement": "[\"all\",[\"imp\",[\"primePow\",[\"v\",0]],[\"lt\",[\"num\",\"1\"],[\"v\",0]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-rootlane-isprimepow/evidence/struct_304671422f285e31/ExtraExactNormalized.lean",
+    "bridgeSHA256": "632817431038ad1fef7bc488847af6009bb5f12494d9a93c92ca34cb09ed7ed7",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-isprimepow/evidence/struct_304671422f285e31/GraphBridge.lean",
+        "sha256": "2e4ae69e472135e4b291ab42ba7c2dcff47218be8f28fdce7ae3837b022b85e5",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "nat_mul_le_pow",
+        "task": "1876374f9fa40187d7a0fd8d4e8f3d1d19c549ad725d6fa6214d4f7c016f2c76",
+        "replay": "cee138ee802ecf8d9b89c48efc97addb0d59b6a0642a05a37d6d792838c35829"
+      },
+      {
+        "id": "nat_prime_dvd_mul",
+        "task": "009c3c421dc25bfc94c5afbc6b65f68e214e661da902eafca9abc7d6ce36593b",
+        "replay": "cc238acb7cd0265f39a6d7a7c87dd40993206983508d4df2eb04a2e62eb2b406"
+      },
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-isprimepow/evidence/struct_304671422f285e31/evidence.json",
+      "task_sha256": "304671422f285e31318b245e91627dc0b15bff0c311b098bc4fea657b0d4ae72",
+      "proof_sha256": "9872c94d61d25e8b6a03af58b1699fe4be23c6f47489e17a68c3d6e65bc1b549",
+      "replay_sha256": "c8192c5e12fce7adffad73999f6901fe10fd1513c84a2bd399236e49f22eded8",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-rootlane-isprimepow/evidence/struct_304671422f285e31/ExtraExactNormalized.lean",
+        "comparison_sha256": "632817431038ad1fef7bc488847af6009bb5f12494d9a93c92ca34cb09ed7ed7",
+        "fresh_import_path": "survey/nat-rootlane-isprimepow/evidence/struct_304671422f285e31/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "a7033052b281c4fb0a19c5a8d8d78fc53f55e1b75d342c3c1ee8ff3a8f201757",
+        "fresh_import_report_path": "survey/nat-rootlane-isprimepow/evidence/struct_304671422f285e31/ExtraExactImport.log",
+        "fresh_import_report_sha256": "64ceca42581d2af4a647a7983f2e26b611bc2dd501e11871189f971c49b148c8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} (_x1 : (Peanlib.MathlibView.cleanPrimePow _x0)), ((1:Nat) < _x0)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "IsPrimePow.pos",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-prime-power-bounded-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} (_x1 : (Peanlib.MathlibView.cleanPrimePow _x0)), ((0:Nat) < _x0)",
+    "arithmeticStatement": "[\"all\",[\"imp\",[\"primePow\",[\"v\",0]],[\"lt\",[\"num\",\"0\"],[\"v\",0]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-rootlane-isprimepow/evidence/struct_b7f8d7f500832144/ExtraExactNormalized.lean",
+    "bridgeSHA256": "613c961f159ddac03b5b108163e1deea034f0cdb5edb79c4afb28436d4549379",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-isprimepow/evidence/struct_b7f8d7f500832144/GraphBridge.lean",
+        "sha256": "bb56f3d6f76e7f2477190e9cd339d29970007aad8d5a6bbd209e5bea8eed6068",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "nat_mul_le_pow",
+        "task": "1876374f9fa40187d7a0fd8d4e8f3d1d19c549ad725d6fa6214d4f7c016f2c76",
+        "replay": "cee138ee802ecf8d9b89c48efc97addb0d59b6a0642a05a37d6d792838c35829"
+      },
+      {
+        "id": "nat_prime_dvd_mul",
+        "task": "009c3c421dc25bfc94c5afbc6b65f68e214e661da902eafca9abc7d6ce36593b",
+        "replay": "cc238acb7cd0265f39a6d7a7c87dd40993206983508d4df2eb04a2e62eb2b406"
+      },
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-isprimepow/evidence/struct_b7f8d7f500832144/evidence.json",
+      "task_sha256": "b7f8d7f5008321442f6039b0016650445e14bbdbd08985dd2295525587d14f48",
+      "proof_sha256": "c97b1784ac5570ae9d74cc2d8979a2e744d0c6d700b0b116025a0bd37a07606c",
+      "replay_sha256": "d18a57a45bbe7eb5781113c31db29cf1de658b38c2e8f62d2bc0e5502399e6c3",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-rootlane-isprimepow/evidence/struct_b7f8d7f500832144/ExtraExactNormalized.lean",
+        "comparison_sha256": "613c961f159ddac03b5b108163e1deea034f0cdb5edb79c4afb28436d4549379",
+        "fresh_import_path": "survey/nat-rootlane-isprimepow/evidence/struct_b7f8d7f500832144/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "c6fefd9ba5af1ad06132b90af7a8b79908d1046cbdf41c72164ea1451671cbbb",
+        "fresh_import_report_path": "survey/nat-rootlane-isprimepow/evidence/struct_b7f8d7f500832144/ExtraExactImport.log",
+        "fresh_import_report_sha256": "64ceca42581d2af4a647a7983f2e26b611bc2dd501e11871189f971c49b148c8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} (_x1 : (Peanlib.MathlibView.cleanPrimePow _x0)), ((0:Nat) < _x0)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "IsPrimePow.two_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-prime-power-bounded-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} (_x1 : (Peanlib.MathlibView.cleanPrimePow _x0)), ((2:Nat) ≤ _x0)",
+    "arithmeticStatement": "[\"all\",[\"imp\",[\"primePow\",[\"v\",0]],[\"le\",[\"num\",\"2\"],[\"v\",0]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-rootlane-isprimepow/evidence/struct_ccbe7380bea77e54/ExtraExactNormalized.lean",
+    "bridgeSHA256": "fc609f7697bd1d911e16469fafc0dc8ab6d0a5762f26600125191e64aa226f8b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-isprimepow/evidence/struct_ccbe7380bea77e54/GraphBridge.lean",
+        "sha256": "1d2a4994d8b2a8c549be7cf4ccc4dd0a2a650b2ed3b134d12f342044afd5bf67",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "nat_mul_le_pow",
+        "task": "1876374f9fa40187d7a0fd8d4e8f3d1d19c549ad725d6fa6214d4f7c016f2c76",
+        "replay": "cee138ee802ecf8d9b89c48efc97addb0d59b6a0642a05a37d6d792838c35829"
+      },
+      {
+        "id": "nat_prime_dvd_mul",
+        "task": "009c3c421dc25bfc94c5afbc6b65f68e214e661da902eafca9abc7d6ce36593b",
+        "replay": "cc238acb7cd0265f39a6d7a7c87dd40993206983508d4df2eb04a2e62eb2b406"
+      },
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-isprimepow/evidence/struct_ccbe7380bea77e54/evidence.json",
+      "task_sha256": "ccbe7380bea77e5464a204f35b169f1ba3d5e9942d21bd861ba7cb7e4b0a0def",
+      "proof_sha256": "b704a68936a48a001395958b3f1253f164d216858229bacc344ac4ddfa1cec3c",
+      "replay_sha256": "1991d024c1586bfd1da618c4e3ffd1b4815c6090a4678669f664afcfb0daa677",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-rootlane-isprimepow/evidence/struct_ccbe7380bea77e54/ExtraExactNormalized.lean",
+        "comparison_sha256": "fc609f7697bd1d911e16469fafc0dc8ab6d0a5762f26600125191e64aa226f8b",
+        "fresh_import_path": "survey/nat-rootlane-isprimepow/evidence/struct_ccbe7380bea77e54/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "8a04bb372010b1d9c760a1fc3cd4901cf60f8f868f2ed280681bc40cdbf5a41a",
+        "fresh_import_report_path": "survey/nat-rootlane-isprimepow/evidence/struct_ccbe7380bea77e54/ExtraExactImport.log",
+        "fresh_import_report_sha256": "64ceca42581d2af4a647a7983f2e26b611bc2dd501e11871189f971c49b148c8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} (_x1 : (Peanlib.MathlibView.cleanPrimePow _x0)), ((2:Nat) ≤ _x0)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.Prime.isPrimePow",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-prime-power-bounded-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} (_x1 : (Peanlib.MathlibView.prime _x0)), (Peanlib.MathlibView.cleanPrimePow _x0)",
+    "arithmeticStatement": "[\"all\",[\"imp\",[\"prime\",[\"v\",0]],[\"primePow\",[\"v\",0]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-rootlane-isprimepow/evidence/struct_11289ae12520267b/ExtraExactNormalized.lean",
+    "bridgeSHA256": "038f8361dda0945f0f73ddadddc836b28a9b010d59d6eee0244abe41d284ef65",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-isprimepow/evidence/struct_11289ae12520267b/GraphBridge.lean",
+        "sha256": "ca12e5f026d632dbd9bae1b6cc5a9ee88b4a346ce9c05323d55b96e1ae4d66e4",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "nat_mul_le_pow",
+        "task": "1876374f9fa40187d7a0fd8d4e8f3d1d19c549ad725d6fa6214d4f7c016f2c76",
+        "replay": "cee138ee802ecf8d9b89c48efc97addb0d59b6a0642a05a37d6d792838c35829"
+      },
+      {
+        "id": "nat_prime_dvd_mul",
+        "task": "009c3c421dc25bfc94c5afbc6b65f68e214e661da902eafca9abc7d6ce36593b",
+        "replay": "cc238acb7cd0265f39a6d7a7c87dd40993206983508d4df2eb04a2e62eb2b406"
+      },
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-isprimepow/evidence/struct_11289ae12520267b/evidence.json",
+      "task_sha256": "11289ae12520267b5efa6641db0900f43408eff9cc64fc3a1a859725c9e4dfc9",
+      "proof_sha256": "8f375965e13c31835f2a70b2369ea123ef16c68a5765198e6802201bf9628e33",
+      "replay_sha256": "5f6c300a18ce9b7a6933c02e8b838ee41ab6ce282a7612096cdf3c9bab139ca0",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-rootlane-isprimepow/evidence/struct_11289ae12520267b/ExtraExactNormalized.lean",
+        "comparison_sha256": "038f8361dda0945f0f73ddadddc836b28a9b010d59d6eee0244abe41d284ef65",
+        "fresh_import_path": "survey/nat-rootlane-isprimepow/evidence/struct_11289ae12520267b/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "4694e748058190e0be20cb131cdba1f749bdc94fba086ae38985d434dc299247",
+        "fresh_import_report_path": "survey/nat-rootlane-isprimepow/evidence/struct_11289ae12520267b/ExtraExactImport.log",
+        "fresh_import_report_sha256": "64ceca42581d2af4a647a7983f2e26b611bc2dd501e11871189f971c49b148c8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} (_x1 : (Peanlib.MathlibView.prime _x0)), (Peanlib.MathlibView.cleanPrimePow _x0)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  }
+]

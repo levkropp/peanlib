@@ -193,3 +193,41 @@ candidate-new inductive groups disappear; all 34/35 new declarations
 remain untrusted. Optimized binding-only tests take under 0.09 seconds
 per warmed receipt, not including full proof checking. No proof release
 trust is changed.
+
+The [M12 constructor-data binding](refinement-m12-data-binding/README.md)
+and [M13 genuine target-only authority](refinement-m13-target-only/README.md)
+with [independent verifier proofs](refinement-m13-verifier/README.md) study
+an alternative specialized PA certificate path rather than full slean
+kernel correctness. A new certificate was accepted in 0.163–0.255 seconds
+without prior stock compilation of the candidate proof; independently
+stock-proved exact task authorization is fixed, while certificate bytes
+are untrusted. Hole, unrelated valid theorem and target-substitution
+cases reject. The compiled executable's decoder/runtime/compiler
+faithfulness is still a trust assumption. The separate direct stock
+Derives witness experiment preserves stock kernel authority and is not
+yet a release method. No source coverage or production trust changes
+follow from this research.
+
+The [M14 direct stock witness milestone](refinement-m14-direct-stock/README.md)
+constructs an actual shared PA derivation expression, independently
+checked by ordinary official stock Lean, with no trust in the untrusted
+term producer. Four exact original semantic theorem types and the
+actual witness value were independently checked with zero axioms.
+Same-candidate wall timings were about 1.58x faster than conventional
+replay using the same precompiled stable baseline, and 2.14x versus
+standalone compilation, with the explicit limitation that the old
+Boolean verified theorem was not separately produced. Larger receipt
+tests also succeed under a 4 GiB cap. Future Peanis integration and
+same-proof stock-vs-slean benchmarking remain separate research;
+current Peanlib release gates and v0.0.1 pins are unchanged.
+
+The [controlled M14 cloud benchmark](refinement-m14-cloud-benchmark/README-results.md)
+compares identical direct proof input under unmodified official pinned
+stock and slean releases, with separate stable-support builds and four
+fresh-process repetitions per method/toolchain. Direct stock median
+3.495s versus slean 2.884s (1.21x wall speedup); active addDecl
+1111ms versus 455ms (2.44x). Legacy stock versus direct slean was
+2.40x overall. The identical axiom output and 22,970 expression
+nodes are finite compatibility results, not a proof of the slean
+implementation. Raw benchmark input, scripts, output and source-only
+archives are retained.

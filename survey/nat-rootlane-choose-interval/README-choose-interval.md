@@ -1,0 +1,3 @@
+# Binomial valuation on a bounded prime interval
+
+These two exact source slots follow from the Legendre factorial valuation quotient recurrence. For a prime p>2 with p≤k, p≤n-k and n<3p, the factorial quotients are exactly 1,1,2, whose factorial valuations vanish since they are less than p. Consequently the binomial has valuation zero. The PA proof covers out-of-range arguments and nonprime cases separately; the central binomial statement follows from its actual graph. All source-type dependencies are recorded; exact stock Lean normalized assignments use the actual pinned raw theorem type, with no axioms in the saved proof. See each standalone receipt and independent fresh import.

@@ -32,14 +32,17 @@ Peanis also accepts ACA₀ derivations. Peanlib rejects ACA₀ tasks and submiss
 ## Explore the library
 
 <!-- progress:start -->
-**1104 standalone PA library lemmas** · 58 predicate templates · **2126 verified Mathlib source types** (626 canonical + 1500 supplementary exact ports).
+**1104 standalone PA library lemmas** · 58 predicate templates · **2231 verified Mathlib source types** (626 canonical + 1605 supplementary exact ports).
 
-Across the entire pinned tree, 2126 / 202064 possible theorem slots gives a conservative floor of **1.05214%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
+Across the entire pinned tree, 2231 / 202064 possible theorem slots gives a conservative floor of **1.10410%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
 
-**1091** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 952 supplementary). 5 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
+**1177** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 1038 supplementary). 5 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
 <!-- progress:end -->
 
 ### Evidence-aware research scope
+
+The [landmark tracker](https://levkropp.github.io/peanlib/landmarks.html) separates arithmetic formulation, exact PA proof and documented logical strength for all 100 classic theorems and selected PA questions. See [methodology](survey/landmarks/README.md).
+
 
 See the [research scope explorer](docs/scope.html) and [scope methodology](survey/SCOPE.md). The first source audit reconciled 257,452 declaration slots (202,064 theorem slots and 55,388 other declarations), with a **42,334-theorem source-only research queue**. The elaborated Lean type audit matched all 257,446 resolved declarations, expanding the current review queue to **54,087 theorem slots**. The queue is not a proven PA-eligible denominator. Supplementary exact ports are independently replayed and fresh-imported without axioms; see [scope proofs](survey/scope-proofs/README.md) and [signed/rational proofs](survey/signed-rational/README.md). The generated global coverage above automatically includes supplementary source matches without double-counting canonical ports. `node tools/library.mjs build` refreshes the generated README and website after a successful proof audit; `node tools/progress.mjs --write` refreshes the same output after an independent comparison-ledger change. GitHub Pages publishes the updated docs on each push. The existing exact proof coverage above remains independent of candidate encodings, external equivalences, and local PA certificate checks.
 

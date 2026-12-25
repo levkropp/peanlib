@@ -1,0 +1,7 @@
+# Twenty full-domain concrete ENat arithmetic/order exact source theorem slots
+
+New independent finite Nat arithmetic PA certificates for strict mixed sum, subtraction bound, double subtraction cancel, positive multiplication strict and weak order, self-times-positive and additive equality cancellation. All seven generated and checked with pinned Peanis kernel, six zero-axiom standalone declarations and stock reportReplay. Saved exact full-domain ENat adapters use sentinel code 0 for top and n+1 for finite n, including every top branch and finite-zero edge case; no finite-only specialization or generic WithTop source specialization.
+
+20 actual pinned Mathlib ENat source theorem slots, 11 raw exact fresh declarations and 9 normalized full raw typed-let assignments; source raw type dependency arrays checked in actual closure order, saved proofs [] with no additional premises. New 7 PA pins. Independent exact source types and fresh import files linked. Existing public SentinelBridge, SentinelExtendedBridge, PowerBridge and GraphHost dependencies explicitly recorded. Stock Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474; Peanis eeb77c79c5cb80abfa709301af9cc02f0c346081. Reference check 7/7 in 6.129s; strict replay/standalone/evidence individual 5.34–12.13s; host build 20.942s, independent fresh 32.576s. No global ledger edited.
+
+Build SentinelBridge, SentinelExtendedBridge, PowerBridge, GraphHost, common IntMoreReplays, then ENatConcreteSupport, all namespaced ENatConcreteReplay/Port and independent fresh check files.

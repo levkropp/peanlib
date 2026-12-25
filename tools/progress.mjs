@@ -12,6 +12,7 @@ import {checkComparisons} from '../survey/compare.mjs'
 import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {supplementalCoverage,combinedCoverage} from './scope-coverage.mjs'
+import {buildLandmarks} from './landmarks.mjs'
 
 // Always round the lower bound down. A displayed lower bound must not
 // exceed the exact fraction even when it is very small.
@@ -198,7 +199,7 @@ export function snapshot(){
   const outline=files.map(x=>[x.path,x.key,x.verified,x.recognized,x.total,x.unknown,x.others,x.state,x.paOnly,x.nat,x.outside])
   const supplemental=supplementalBrowserData(data.catalog,data.supplemental)
   return {header:{summary,grouped,files:outline,peanis:pin,lemmas:names.length,explicit,supplemental:supplemental.overlay,home:initialSourceShard(data.catalog)},
-    arithmetic:{goals},library:{names,definitions:json('formulas.json').definitions},supplementalDetails:supplemental.details}
+    arithmetic:{goals},library:{names,definitions:json('formulas.json').definitions},landmarks:buildLandmarks(data),supplementalDetails:supplemental.details}
 }
 
 export function pages(write=false){

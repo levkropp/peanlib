@@ -1,0 +1,7 @@
+# Five full cross-modulus CRT unit lifting and divisor decomposition slots
+
+Exact original types ZMod.castHom_surjective, unitsMap_val, isUnit_cast_of_dvd, unitsMap_surjective, eq_unit_mul_divisor. Full variable moduli and appropriate nonzero hypotheses only. The clean unitsMap application is separately whole-function kernel-defeq to raw source, with clean [] deps (raw Units.map has propext in proof fields). Clean constructive unit lifting chooses product of selected prime divisors via bounded decidable prime scan; Euclid prime product, gcd inverse and modular cast graphs are previous certified PA infrastructure. Gcd divisor decomposition uses scaled modulus equality and the constructive unit lifting. No funext, classical choice, unproven axioms, additional premise or source theorem proof.
+
+Stock Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474; Peanis eeb77c79c5cb80abfa709301af9cc02f0c346081. Shared split primary divext_auto_8023228f2c6e6f69 for 3 cast/units-map basic slots, shared weighted extended-GCD primary zxgcd_auto_458331cfd9516096 for 2 lifting/decomposition slots. All 5 normalized full raw typed-let exact checks (raw [propext,Quot.sound], saved []), source comparison 4.514s; fresh imports 10.340s. No new certificates counted.
+
+Build prior ZModFactorSupport and dependencies, then ZModMapSupport, ZModMapPort modules, DefEqProbe and five exact fresh files. Source dependency and support axiom audit included. No global ledger edited.

@@ -1,0 +1,698 @@
+{
+  "provenance": {
+    "stock": {
+      "path": "/workspace/scratch/ea06fa646b6d/toolchains/lean-4.33.1-linux/bin/lean",
+      "sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "version": {
+        "exit": 0,
+        "out": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+      },
+      "slean_version": {
+        "exit": 1,
+        "out": "/workspace/scratch/ea06fa646b6d/toolchains/lean-4.33.1-linux/bin/lean: unrecognized option '--slean-version'\nUnknown command line option\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\nMiscellaneous\n  -h, --help             display this message\n      --features         display features compiler provides (eg. LLVM support)\n  -v, --version          display version information\n  -V, --short-version    display short version number\n  -g, --githash          display the git commit hash number used to build this binary\n      --run <file>       call the 'main' definition in the given file with the remaining arguments\n  -o, --o=oname          create olean file\n  -i, --i=iname          create ilean file\n  -c, --c=fname          name of the C output file\n  -b, --bc=fname         name of the LLVM bitcode file\n      --stdin            take input from stdin\n  -R, --root=dir         set package root directory from which the module name\n\n                         of the input file is calculated\n\n                         (default: current working directory)\n\n  -t, --trust=num        trust level (default: max) 0 means do not trust any macro,\n\n                         and type check all imported modules\n\n  -q, --quiet            do not print verbose messages\n  -M, --memory=num       maximum amount of memory that should be used by Lean\n                         (in megabytes)\n  -T, --timeout=num      maximum number of memory allocations per task\n                         this is a deterministic way of interrupting long running tasks\n  -j, --threads=num      number of threads used to process lean files\n  -s, --tstack=num       thread stack size in Kb\n      --server           start lean in server mode\n      --worker           start lean in server-worker mode\n      --plugin=file[=fn] load and initialize Lean shared library for registering linters etc.\n      --load-dynlib=file load shared library to make its symbols available to the interpreter\n      --setup=file       JSON file with module setup data (supersedes the file's header)\n      --json             report Lean output (e.g., messages) as JSON (one per line)\n  -E, --error=kind       report Lean messages of kind as errors\n      --deps             just print dependencies of a Lean input\n      --src-deps         just print dependency sources of a Lean input\n      --print-prefix     print the installation prefix for Lean and exit\n      --print-libdir     print the installation directory for Lean's built-in libraries and exit\n      --profile          display elaboration/type checking time for each definition/theorem\n      --stats            display environment statistics\n      --incr-save=file   EXPERIMENTAL: save a full incremental snapshot of post-elaboration state at end of run\n      --incr-load=file   EXPERIMENTAL: reuse a snapshot saved by `--incr-(header-)save` at start of run\n      --incr-header-save=file\n                         EXPERIMENTAL: like `--incr-save`, but save only the header (state after importing)\n      -D name=value      set a configuration option (see set_option command)"
+      },
+      "prefix": {
+        "exit": 0,
+        "out": "/workspace/scratch/ea06fa646b6d/toolchains/lean-4.33.1-linux"
+      }
+    },
+    "slean": {
+      "path": "/workspace/scratch/ea06fa646b6d/m14-slean-bench/toolchain/slean-4.33.1-slean.1.16.0-linux/bin/lean",
+      "sha256": "dfb05cdb07435ad14c90c1a7d12299f236deadb6c0e59abd1097ce45e9d8298c",
+      "version": {
+        "exit": 0,
+        "out": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+      },
+      "slean_version": {
+        "exit": 0,
+        "out": "slean 1.16.0"
+      },
+      "prefix": {
+        "exit": 0,
+        "out": "/workspace/scratch/ea06fa646b6d/m14-slean-bench/toolchain/slean-4.33.1-slean.1.16.0-linux"
+      }
+    }
+  },
+  "source_hashes": {
+    "AuthorizedCarryTarget.lean": "c55be795563a4577495fc7bda7692569cdc80fa19beb9e22f8c94679eee52413",
+    "BoundStream.lean": "81287e9beea930997db64602ec19418fbbc9608a7a41f4a41b47293b68f0a399",
+    "Data.lean": "621271feda5c00c0932f38a3f9d1051e3e1404e0984c46f1777f786ff98fc26f",
+    "DirectEmitter.lean": "bfaf1f44f2a69e1a62e4cafdf033aecf84d814c911d9ae37cab1ee96a62a6fc3",
+    "OldCarryReceipt.lean": "3fda48441a75dea7d3e4f1e87c72f060cd7e74aeb3ae50d4fcde95d96f34a3c0",
+    "Quote.lean": "f406b9043644b42c44f798bfcf066528e938eac345372c41703ba769d9bb9348",
+    "Replay.lean": "515a1eaf23d830c3068c330903da576d8e0df7ec1a00f46a533b558d19373e19",
+    "SharedEmitter.lean": "e75f3c22850dd36b7ac0492b22e5e4f9c2d4a8e1a6941757db1f0fbe64b4c8b2",
+    "SharedFreshStandalone.lean": "adc9a72ed70e98b3b16015646a2c9c4109f13583517149e64a4ea2e65d072e84",
+    "Topological.lean": "2d3436771ea1ec2d91f836cd63c05b91db767a6190437933a89e08ec7ada60de",
+    "VerifierCore.lean": "cd09c96ac890861c2dbaa9847c732790237018cbec498de6040ff2b96f28f21e",
+    "candidate.stream": "ec88482b27e9de2b981d477109c965565d8c83dec986c5a0ff38cda2cb86e516"
+  },
+  "affinity": "0-4",
+  "memory_mib": 4096,
+  "heartbeats": 10000000,
+  "cdn": "disabled",
+  "setup": [
+    {
+      "toolchain": "stock",
+      "module": "Replay",
+      "tag": "setup-Replay",
+      "exit": 0,
+      "wall_seconds": 2.5049395209998693,
+      "time": "wall=2.504940 rss_kb=872940 user=3.5125 sys=0.4736 exit=0",
+      "axiom_audit": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "stock",
+      "module": "Data",
+      "tag": "setup-Data",
+      "exit": 0,
+      "wall_seconds": 4.320231285000773,
+      "time": "wall=4.320231 rss_kb=1642668 user=2.3514 sys=0.8793 exit=0",
+      "axiom_audit": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "stock",
+      "module": "Quote",
+      "tag": "setup-Quote",
+      "exit": 0,
+      "wall_seconds": 9.044246544000089,
+      "time": "wall=9.044247 rss_kb=1819192 user=11.7828 sys=0.6067 exit=0",
+      "axiom_audit": [
+        "'PAData.construct_quote' depends on axioms: [propext, Quot.sound]",
+        "'PAData.const_quote' depends on axioms: [propext, Quot.sound]",
+        "'PAData.apply_quote' depends on axioms: [propext, Quot.sound]"
+      ],
+      "stdout_sha256": "718e20c8a34a94a588f0f6034de2e433085c9bb8a6c867c88f983e769bb82616",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "stock",
+      "module": "Topological",
+      "tag": "setup-Topological",
+      "exit": 0,
+      "wall_seconds": 1.8826402109998526,
+      "time": "wall=1.882640 rss_kb=1635184 user=1.7232 sys=0.2963 exit=0",
+      "axiom_audit": [
+        "'PAData.step_sound' depends on axioms: [propext, Quot.sound]",
+        "'PAData.push_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PAData.decode_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PAData.roots_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stdout_sha256": "a338223b4c766d6a16766e40fb35e6108bbb26c6449be83803d67e14914f0cb6",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "stock",
+      "module": "VerifierCore",
+      "tag": "setup-VerifierCore",
+      "exit": 0,
+      "wall_seconds": 1.2059264619992973,
+      "time": "wall=1.205926 rss_kb=1617228 user=0.9564 sys=0.2569 exit=0",
+      "axiom_audit": [
+        "'PACompute.verify' does not depend on any axioms",
+        "'PACompute.verified_sound' does not depend on any axioms",
+        "'PACompute.verify_iff' depends on axioms: [propext]"
+      ],
+      "stdout_sha256": "7ed5fe1f79ba21235d5c452ca233242fd68ce45a2426258d469a7356f470a2b0",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "stock",
+      "module": "BoundStream",
+      "tag": "setup-BoundStream",
+      "exit": 0,
+      "wall_seconds": 1.5291280539995569,
+      "time": "wall=1.529128 rss_kb=1624928 user=1.3017 sys=0.2683 exit=0",
+      "axiom_audit": [
+        "'PAData.parseStream' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PAData.checkBound' depends on axioms: [propext]",
+        "'PAData.acceptance_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stdout_sha256": "f1fb32b63642bf90bb9c2a8c9f7088ccf3f0d960be0f25fde9bf457441c1d2cb",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "stock",
+      "module": "AuthorizedCarryTarget",
+      "tag": "setup-AuthorizedCarryTarget",
+      "exit": 0,
+      "wall_seconds": 8.56052945600004,
+      "time": "wall=8.560529 rss_kb=2218628 user=8.3466 sys=0.4744 exit=0",
+      "axiom_audit": [
+        "'AuthorizedCarryTarget.exact_target' depends on axioms: [propext]"
+      ],
+      "stdout_sha256": "686db89db872963bede108bf16d587b0f76a1a5566a3563ac77c774f4e46e61b",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "stock",
+      "module": "DirectEmitter",
+      "tag": "setup-DirectEmitter",
+      "exit": 0,
+      "wall_seconds": 1.3622296769999593,
+      "time": "wall=1.362230 rss_kb=1626324 user=1.0947 sys=0.3200 exit=0",
+      "axiom_audit": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "stock",
+      "module": "SharedEmitter",
+      "tag": "setup-SharedEmitter",
+      "exit": 0,
+      "wall_seconds": 1.3899998980004966,
+      "time": "wall=1.390000 rss_kb=1633428 user=1.2349 sys=0.2901 exit=0",
+      "axiom_audit": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "slean",
+      "module": "Replay",
+      "tag": "setup-Replay",
+      "exit": 0,
+      "wall_seconds": 5.673242412999571,
+      "time": "wall=5.673242 rss_kb=1998028 user=10.5111 sys=2.7942 exit=0",
+      "axiom_audit": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "slean",
+      "module": "Data",
+      "tag": "setup-Data",
+      "exit": 0,
+      "wall_seconds": 2.1524768130002485,
+      "time": "wall=2.152477 rss_kb=1983712 user=4.1968 sys=0.9647 exit=0",
+      "axiom_audit": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "slean",
+      "module": "Quote",
+      "tag": "setup-Quote",
+      "exit": 0,
+      "wall_seconds": 7.826886325000487,
+      "time": "wall=7.826886 rss_kb=2152564 user=11.6854 sys=1.1488 exit=0",
+      "axiom_audit": [
+        "'PAData.construct_quote' depends on axioms: [propext, Quot.sound]",
+        "'PAData.const_quote' depends on axioms: [propext, Quot.sound]",
+        "'PAData.apply_quote' depends on axioms: [propext, Quot.sound]"
+      ],
+      "stdout_sha256": "718e20c8a34a94a588f0f6034de2e433085c9bb8a6c867c88f983e769bb82616",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "slean",
+      "module": "Topological",
+      "tag": "setup-Topological",
+      "exit": 0,
+      "wall_seconds": 1.9542815289996724,
+      "time": "wall=1.954282 rss_kb=1965364 user=4.5552 sys=0.6541 exit=0",
+      "axiom_audit": [
+        "'PAData.step_sound' depends on axioms: [propext, Quot.sound]",
+        "'PAData.push_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PAData.decode_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PAData.roots_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stdout_sha256": "a338223b4c766d6a16766e40fb35e6108bbb26c6449be83803d67e14914f0cb6",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "slean",
+      "module": "VerifierCore",
+      "tag": "setup-VerifierCore",
+      "exit": 0,
+      "wall_seconds": 1.2163182180001968,
+      "time": "wall=1.216318 rss_kb=1956404 user=2.9617 sys=0.4360 exit=0",
+      "axiom_audit": [
+        "'PACompute.verify' does not depend on any axioms",
+        "'PACompute.verified_sound' does not depend on any axioms",
+        "'PACompute.verify_iff' depends on axioms: [propext]"
+      ],
+      "stdout_sha256": "7ed5fe1f79ba21235d5c452ca233242fd68ce45a2426258d469a7356f470a2b0",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "slean",
+      "module": "BoundStream",
+      "tag": "setup-BoundStream",
+      "exit": 0,
+      "wall_seconds": 1.4527787560000434,
+      "time": "wall=1.452779 rss_kb=1957556 user=3.2785 sys=0.5352 exit=0",
+      "axiom_audit": [
+        "'PAData.parseStream' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PAData.checkBound' depends on axioms: [propext]",
+        "'PAData.acceptance_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stdout_sha256": "f1fb32b63642bf90bb9c2a8c9f7088ccf3f0d960be0f25fde9bf457441c1d2cb",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "slean",
+      "module": "AuthorizedCarryTarget",
+      "tag": "setup-AuthorizedCarryTarget",
+      "exit": 0,
+      "wall_seconds": 5.080591163999998,
+      "time": "wall=5.080591 rss_kb=2196468 user=5.6235 sys=1.4452 exit=0",
+      "axiom_audit": [
+        "'AuthorizedCarryTarget.exact_target' depends on axioms: [propext]"
+      ],
+      "stdout_sha256": "686db89db872963bede108bf16d587b0f76a1a5566a3563ac77c774f4e46e61b",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "slean",
+      "module": "DirectEmitter",
+      "tag": "setup-DirectEmitter",
+      "exit": 0,
+      "wall_seconds": 1.3740148030001365,
+      "time": "wall=1.374015 rss_kb=1954860 user=2.8523 sys=0.5719 exit=0",
+      "axiom_audit": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "slean",
+      "module": "SharedEmitter",
+      "tag": "setup-SharedEmitter",
+      "exit": 0,
+      "wall_seconds": 1.633208050999201,
+      "time": "wall=1.633208 rss_kb=1956616 user=3.4278 sys=0.4207 exit=0",
+      "axiom_audit": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "",
+      "stages_ms": null
+    }
+  ],
+  "runs": [
+    {
+      "toolchain": "stock",
+      "module": "OldCarryReceipt",
+      "tag": "old-01",
+      "exit": 0,
+      "wall_seconds": 7.159022708000521,
+      "time": "wall=7.159023 rss_kb=1020972 user=6.6924 sys=0.4328 exit=0",
+      "axiom_audit": [
+        "'Replay.exportedNegative' does not depend on any axioms",
+        "'Replay.exported' does not depend on any axioms",
+        "'Replay.verified' does not depend on any axioms",
+        "'Replay.paProof' does not depend on any axioms",
+        "'Replay.paSound' does not depend on any axioms"
+      ],
+      "stdout_sha256": "d6e24495f6719de539bea2e2174e23d5c52e4dd2901f4792b6d448ed0b15c952",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "slean",
+      "module": "OldCarryReceipt",
+      "tag": "old-02",
+      "exit": 0,
+      "wall_seconds": 3.9472282460001225,
+      "time": "wall=3.947228 rss_kb=1553460 user=4.2909 sys=0.8360 exit=0",
+      "axiom_audit": [
+        "'Replay.exportedNegative' does not depend on any axioms",
+        "'Replay.exported' does not depend on any axioms",
+        "'Replay.verified' does not depend on any axioms",
+        "'Replay.paProof' does not depend on any axioms",
+        "'Replay.paSound' does not depend on any axioms"
+      ],
+      "stdout_sha256": "d6e24495f6719de539bea2e2174e23d5c52e4dd2901f4792b6d448ed0b15c952",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "slean",
+      "module": "OldCarryReceipt",
+      "tag": "old-03",
+      "exit": 0,
+      "wall_seconds": 3.5235067600006005,
+      "time": "wall=3.523507 rss_kb=1560164 user=4.1228 sys=0.5155 exit=0",
+      "axiom_audit": [
+        "'Replay.exportedNegative' does not depend on any axioms",
+        "'Replay.exported' does not depend on any axioms",
+        "'Replay.verified' does not depend on any axioms",
+        "'Replay.paProof' does not depend on any axioms",
+        "'Replay.paSound' does not depend on any axioms"
+      ],
+      "stdout_sha256": "d6e24495f6719de539bea2e2174e23d5c52e4dd2901f4792b6d448ed0b15c952",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "stock",
+      "module": "OldCarryReceipt",
+      "tag": "old-04",
+      "exit": 0,
+      "wall_seconds": 6.772041086000172,
+      "time": "wall=6.772041 rss_kb=1023200 user=6.4556 sys=0.2704 exit=0",
+      "axiom_audit": [
+        "'Replay.exportedNegative' does not depend on any axioms",
+        "'Replay.exported' does not depend on any axioms",
+        "'Replay.verified' does not depend on any axioms",
+        "'Replay.paProof' does not depend on any axioms",
+        "'Replay.paSound' does not depend on any axioms"
+      ],
+      "stdout_sha256": "d6e24495f6719de539bea2e2174e23d5c52e4dd2901f4792b6d448ed0b15c952",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "slean",
+      "module": "OldCarryReceipt",
+      "tag": "old-05",
+      "exit": 0,
+      "wall_seconds": 3.8621901910000815,
+      "time": "wall=3.862190 rss_kb=1560400 user=4.2184 sys=0.8215 exit=0",
+      "axiom_audit": [
+        "'Replay.exportedNegative' does not depend on any axioms",
+        "'Replay.exported' does not depend on any axioms",
+        "'Replay.verified' does not depend on any axioms",
+        "'Replay.paProof' does not depend on any axioms",
+        "'Replay.paSound' does not depend on any axioms"
+      ],
+      "stdout_sha256": "d6e24495f6719de539bea2e2174e23d5c52e4dd2901f4792b6d448ed0b15c952",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "stock",
+      "module": "OldCarryReceipt",
+      "tag": "old-06",
+      "exit": 0,
+      "wall_seconds": 6.606768068999372,
+      "time": "wall=6.606768 rss_kb=1023176 user=6.1490 sys=0.3824 exit=0",
+      "axiom_audit": [
+        "'Replay.exportedNegative' does not depend on any axioms",
+        "'Replay.exported' does not depend on any axioms",
+        "'Replay.verified' does not depend on any axioms",
+        "'Replay.paProof' does not depend on any axioms",
+        "'Replay.paSound' does not depend on any axioms"
+      ],
+      "stdout_sha256": "d6e24495f6719de539bea2e2174e23d5c52e4dd2901f4792b6d448ed0b15c952",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "stock",
+      "module": "OldCarryReceipt",
+      "tag": "old-07",
+      "exit": 0,
+      "wall_seconds": 7.068413531999795,
+      "time": "wall=7.068414 rss_kb=1043192 user=6.7049 sys=0.3200 exit=0",
+      "axiom_audit": [
+        "'Replay.exportedNegative' does not depend on any axioms",
+        "'Replay.exported' does not depend on any axioms",
+        "'Replay.verified' does not depend on any axioms",
+        "'Replay.paProof' does not depend on any axioms",
+        "'Replay.paSound' does not depend on any axioms"
+      ],
+      "stdout_sha256": "d6e24495f6719de539bea2e2174e23d5c52e4dd2901f4792b6d448ed0b15c952",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "slean",
+      "module": "OldCarryReceipt",
+      "tag": "old-08",
+      "exit": 0,
+      "wall_seconds": 4.305346071999338,
+      "time": "wall=4.305346 rss_kb=1580536 user=4.5914 sys=1.0740 exit=0",
+      "axiom_audit": [
+        "'Replay.exportedNegative' does not depend on any axioms",
+        "'Replay.exported' does not depend on any axioms",
+        "'Replay.verified' does not depend on any axioms",
+        "'Replay.paProof' does not depend on any axioms",
+        "'Replay.paSound' does not depend on any axioms"
+      ],
+      "stdout_sha256": "d6e24495f6719de539bea2e2174e23d5c52e4dd2901f4792b6d448ed0b15c952",
+      "stderr": "",
+      "stages_ms": null
+    },
+    {
+      "toolchain": "stock",
+      "module": "SharedFreshStandalone",
+      "tag": "direct-01",
+      "exit": 0,
+      "wall_seconds": 3.4821287390004727,
+      "time": "wall=3.482129 rss_kb=1652796 user=2.9646 sys=0.4721 exit=0",
+      "axiom_audit": [
+        "'PAFresh.directProof' does not depend on any axioms",
+        "'PAFresh.exported' does not depend on any axioms",
+        "'PAFresh.sourceExact' does not depend on any axioms",
+        "'PAFresh.paProof' does not depend on any axioms",
+        "'PAFresh.paSound' does not depend on any axioms",
+        "'PAFresh.exportedNegative' does not depend on any axioms"
+      ],
+      "stdout_sha256": "1a337ee44cda4fb63a5d7bd7a6836f0e4555ff169623ad6049b77476807f6802",
+      "stderr": "",
+      "stages_ms": {
+        "decode": 51,
+        "emit": 575,
+        "nodes": 22970,
+        "addDecl": 1061,
+        "total": 1687
+      }
+    },
+    {
+      "toolchain": "slean",
+      "module": "SharedFreshStandalone",
+      "tag": "direct-02",
+      "exit": 0,
+      "wall_seconds": 2.569827676999921,
+      "time": "wall=2.569828 rss_kb=1957800 user=4.0236 sys=0.6623 exit=0",
+      "axiom_audit": [
+        "'PAFresh.directProof' does not depend on any axioms",
+        "'PAFresh.exported' does not depend on any axioms",
+        "'PAFresh.sourceExact' does not depend on any axioms",
+        "'PAFresh.paProof' does not depend on any axioms",
+        "'PAFresh.paSound' does not depend on any axioms",
+        "'PAFresh.exportedNegative' does not depend on any axioms"
+      ],
+      "stdout_sha256": "82ce493e0550d2a16f781e43364fcada844c4442db9dfd180c1098c9824de6ad",
+      "stderr": "",
+      "stages_ms": {
+        "decode": 41,
+        "emit": 287,
+        "nodes": 22970,
+        "addDecl": 798,
+        "total": 1126
+      }
+    },
+    {
+      "toolchain": "slean",
+      "module": "SharedFreshStandalone",
+      "tag": "direct-03",
+      "exit": 0,
+      "wall_seconds": 2.925075649000064,
+      "time": "wall=2.925076 rss_kb=1957596 user=5.2048 sys=0.8095 exit=0",
+      "axiom_audit": [
+        "'PAFresh.directProof' does not depend on any axioms",
+        "'PAFresh.exported' does not depend on any axioms",
+        "'PAFresh.sourceExact' does not depend on any axioms",
+        "'PAFresh.paProof' does not depend on any axioms",
+        "'PAFresh.paSound' does not depend on any axioms",
+        "'PAFresh.exportedNegative' does not depend on any axioms"
+      ],
+      "stdout_sha256": "297f959f66dac9c03ef64013b1c28bcaf448ff71089f1d3c3199feb5e1e65768",
+      "stderr": "",
+      "stages_ms": {
+        "decode": 45,
+        "emit": 304,
+        "nodes": 22970,
+        "addDecl": 447,
+        "total": 796
+      }
+    },
+    {
+      "toolchain": "stock",
+      "module": "SharedFreshStandalone",
+      "tag": "direct-04",
+      "exit": 0,
+      "wall_seconds": 3.841515674999755,
+      "time": "wall=3.841516 rss_kb=1670608 user=3.3335 sys=0.4865 exit=0",
+      "axiom_audit": [
+        "'PAFresh.directProof' does not depend on any axioms",
+        "'PAFresh.exported' does not depend on any axioms",
+        "'PAFresh.sourceExact' does not depend on any axioms",
+        "'PAFresh.paProof' does not depend on any axioms",
+        "'PAFresh.paSound' does not depend on any axioms",
+        "'PAFresh.exportedNegative' does not depend on any axioms"
+      ],
+      "stdout_sha256": "3ce333e49e3c092e2b65b4d1d852d6d7f3a99b3de698307c28f30ecf35381ecd",
+      "stderr": "",
+      "stages_ms": {
+        "decode": 66,
+        "emit": 631,
+        "nodes": 22970,
+        "addDecl": 1116,
+        "total": 1813
+      }
+    },
+    {
+      "toolchain": "slean",
+      "module": "SharedFreshStandalone",
+      "tag": "direct-05",
+      "exit": 0,
+      "wall_seconds": 2.8424817619998066,
+      "time": "wall=2.842482 rss_kb=1956924 user=5.0696 sys=1.0025 exit=0",
+      "axiom_audit": [
+        "'PAFresh.directProof' does not depend on any axioms",
+        "'PAFresh.exported' does not depend on any axioms",
+        "'PAFresh.sourceExact' does not depend on any axioms",
+        "'PAFresh.paProof' does not depend on any axioms",
+        "'PAFresh.paSound' does not depend on any axioms",
+        "'PAFresh.exportedNegative' does not depend on any axioms"
+      ],
+      "stdout_sha256": "b9935e35287260196c4cad57dc40c01ae9477c08497a918096222d3142f6f44e",
+      "stderr": "",
+      "stages_ms": {
+        "decode": 68,
+        "emit": 375,
+        "nodes": 22970,
+        "addDecl": 388,
+        "total": 831
+      }
+    },
+    {
+      "toolchain": "stock",
+      "module": "SharedFreshStandalone",
+      "tag": "direct-06",
+      "exit": 0,
+      "wall_seconds": 3.507789882999532,
+      "time": "wall=3.507790 rss_kb=1670384 user=3.0417 sys=0.4425 exit=0",
+      "axiom_audit": [
+        "'PAFresh.directProof' does not depend on any axioms",
+        "'PAFresh.exported' does not depend on any axioms",
+        "'PAFresh.sourceExact' does not depend on any axioms",
+        "'PAFresh.paProof' does not depend on any axioms",
+        "'PAFresh.paSound' does not depend on any axioms",
+        "'PAFresh.exportedNegative' does not depend on any axioms"
+      ],
+      "stdout_sha256": "baa1f7f3323b2b6c5767f168ba634579c02bdabf3037136131782d5c649d7691",
+      "stderr": "",
+      "stages_ms": {
+        "decode": 50,
+        "emit": 500,
+        "nodes": 22970,
+        "addDecl": 1106,
+        "total": 1656
+      }
+    },
+    {
+      "toolchain": "stock",
+      "module": "SharedFreshStandalone",
+      "tag": "direct-07",
+      "exit": 0,
+      "wall_seconds": 3.468855170000097,
+      "time": "wall=3.468855 rss_kb=1658904 user=3.0762 sys=0.3844 exit=0",
+      "axiom_audit": [
+        "'PAFresh.directProof' does not depend on any axioms",
+        "'PAFresh.exported' does not depend on any axioms",
+        "'PAFresh.sourceExact' does not depend on any axioms",
+        "'PAFresh.paProof' does not depend on any axioms",
+        "'PAFresh.paSound' does not depend on any axioms",
+        "'PAFresh.exportedNegative' does not depend on any axioms"
+      ],
+      "stdout_sha256": "e6274c60ec43ac432f684fc0538177ccde0c12c12337bc381fd0d6821f2e6d21",
+      "stderr": "",
+      "stages_ms": {
+        "decode": 49,
+        "emit": 645,
+        "nodes": 22970,
+        "addDecl": 1117,
+        "total": 1811
+      }
+    },
+    {
+      "toolchain": "slean",
+      "module": "SharedFreshStandalone",
+      "tag": "direct-08",
+      "exit": 0,
+      "wall_seconds": 2.9764059059998544,
+      "time": "wall=2.976406 rss_kb=1960432 user=4.6602 sys=1.2490 exit=0",
+      "axiom_audit": [
+        "'PAFresh.directProof' does not depend on any axioms",
+        "'PAFresh.exported' does not depend on any axioms",
+        "'PAFresh.sourceExact' does not depend on any axioms",
+        "'PAFresh.paProof' does not depend on any axioms",
+        "'PAFresh.paSound' does not depend on any axioms",
+        "'PAFresh.exportedNegative' does not depend on any axioms"
+      ],
+      "stdout_sha256": "176c7508db960d2b1a18b9987b0efdfd54d6c100549db2920fd00916d39b6528",
+      "stderr": "",
+      "stages_ms": {
+        "decode": 76,
+        "emit": 347,
+        "nodes": 22970,
+        "addDecl": 463,
+        "total": 886
+      }
+    }
+  ],
+  "summary": {
+    "old": {
+      "stock": {
+        "n": 4,
+        "successes": 4,
+        "median_wall_seconds": 6.9202273089999835,
+        "medians_stages_ms": null
+      },
+      "slean": {
+        "n": 4,
+        "successes": 4,
+        "median_wall_seconds": 3.904709218500102,
+        "medians_stages_ms": null
+      }
+    },
+    "direct": {
+      "stock": {
+        "n": 4,
+        "successes": 4,
+        "median_wall_seconds": 3.4949593110000023,
+        "medians_stages_ms": {
+          "decode": 50.5,
+          "emit": 603.0,
+          "addDecl": 1111.0,
+          "total": 1749.0,
+          "nodes": 22970.0
+        }
+      },
+      "slean": {
+        "n": 4,
+        "successes": 4,
+        "median_wall_seconds": 2.8837787054999353,
+        "medians_stages_ms": {
+          "decode": 56.5,
+          "emit": 325.5,
+          "addDecl": 455.0,
+          "total": 858.5,
+          "nodes": 22970.0
+        }
+      }
+    }
+  }
+}

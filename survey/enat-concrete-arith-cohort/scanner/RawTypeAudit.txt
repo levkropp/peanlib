@@ -1,0 +1,29 @@
+RAW_TYPE ENat.add_lt_add: []
+RAW_TYPE ENat.add_lt_add_of_le_of_lt: []
+RAW_TYPE ENat.add_lt_add_of_lt_of_le: []
+RAW_TYPE ENat.addLECancellable_of_ne_top: []
+RAW_TYPE ENat.addLECancellable_of_lt_top: []
+RAW_TYPE ENat.addLECancellable_natCast: []
+RAW_TYPE ENat.le_sub_of_add_le_left: []
+RAW_TYPE ENat.le_sub_of_add_le_right: []
+RAW_TYPE ENat.le_sub_one_of_lt: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.lt_add_left: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.sub_sub_cancel: []
+RAW_TYPE ENat.add_left_injective_of_ne_top: []
+RAW_TYPE ENat.add_right_injective_of_ne_top: []
+RAW_TYPE ENat.mul_right_strictMono: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.mul_left_strictMono: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.mul_le_mul_left_iff: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.mul_le_mul_right_iff: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.mul_le_mul_of_le_right: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.self_le_mul_right: [propext, Classical.choice, Quot.sound]
+RAW_TYPE ENat.self_le_mul_left: [propext, Classical.choice, Quot.sound]
+@ENat.add_lt_add : ∀ {a b c d : ℕ∞}, a < c → b < d → a + b < c + d
+@ENat.add_lt_add_of_le_of_lt : ∀ {a b c d : ℕ∞}, a ≠ ⊤ → a ≤ b → c < d → a + c < b + d
+@ENat.add_lt_add_of_lt_of_le : ∀ {a b c d : ℕ∞}, c ≠ ⊤ → a < b → c ≤ d → a + c < b + d
+@ENat.le_sub_of_add_le_left : ∀ {a b c : ℕ∞}, a ≠ ⊤ → a + b ≤ c → b ≤ c - a
+@ENat.le_sub_of_add_le_right : ∀ {a b c : ℕ∞}, b ≠ ⊤ → a + b ≤ c → a ≤ c - b
+@ENat.mul_le_mul_left_iff : ∀ {a x y : ℕ∞}, a ≠ 0 → a ≠ ⊤ → (a * x ≤ a * y ↔ x ≤ y)
+@ENat.mul_le_mul_of_le_right : ∀ {a x y : ℕ∞}, x ≤ y → a ≠ 0 → a ≠ ⊤ → x * a ≤ y * a
+@ENat.self_le_mul_right : ∀ {c : ℕ∞} (a : ℕ∞), c ≠ 0 → a ≤ a * c
+@ENat.self_le_mul_left : ∀ {c : ℕ∞} (a : ℕ∞), c ≠ 0 → a ≤ c * a

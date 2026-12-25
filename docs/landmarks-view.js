@@ -1,0 +1,162 @@
+(() => {
+"use strict";
+const GROUP={hundred:"100 famous theorems",open:"Selected PA questions",limits:"Limits and foundations"};
+const LABELS={
+ group:GROUP,
+ formulation:{verified:"Verified formulation",partial:"Partial formulation / bridge",candidate:"Candidate formulation","mathematically-expressible":"Mathematically expressible (not machine-verified)","foundation-schema":"Foundational schema",unreviewed:"Not yet reviewed"},
+ proof:{verified:"Verified landmark PA proof",partial:"Partial proof / related evidence","certificate-awaiting-match":"PA certificate awaiting exact match","not-verified":"No verified PA proof","foundation-rule":"Foundation rule","not-applicable":"Not applicable"},
+ strength:{"verified-pa":"Verified in PA","not-established":"Not established","known-unprovable":"Known PA unprovability (documented)","not-applicable":"Not applicable"},
+ acl2:{"yes":"Listed ACL2 mechanization","no":"Not listed in ACL2"},
+ nqthm:{"yes":"Listed NQTHM mechanization","no":"Not listed in NQTHM"},
+ mathlibStatus:{indexed:"Source declaration indexed","partial-index":"Partial source index",external:"External reference","not-listed-in-pin":"Not listed in pin",core:"Lean core","not-in-pin":"Not in pinned Mathlib"},
+ declaration:{exact:"Verified exact source type","pa-only":"PA certificate awaiting exact match",defined:"Checked arithmetic definition bridge","grammar-target":"Recognized grammar target",unreviewed:"Not reviewed"}
+};
+const axes=["group","formulation","proof","strength","acl2","nqthm"];
+const ids={group:"landmarkGroup",formulation:"landmarkFormulation",proof:"landmarkProof",strength:"landmarkStrength",acl2:"landmarkAcl2",nqthm:"landmarkNqthm"};
+const value=(row,k)=>typeof row[k]==="boolean"?(row[k]?"yes":"no"):(row[k]??"unknown");
+const textLabel=(k,v)=>LABELS[k]?.[v]??(v==="unknown"?"Not reported":String(v).replace(/[-_]/g," "));
+const category=(k,v)=>{
+ if((k==="proof"||k==="formulation")&&v==="verified"||k==="strength"&&v==="verified-pa"||k==="declaration"&&v==="exact")return "verified";
+ if(k==="strength"&&v==="known-unprovable")return "limit";
+ if(v==="partial"||v==="certificate-awaiting-match"||v==="pa-only")return "partial";
+ if(["candidate","mathematically-expressible","not-established","not-verified","grammar-target"].includes(v))return "open";
+ return "";
+};
+const options=(rows,k)=>{
+ const values=new Set(rows.map(r=>value(r,k)));
+ return [...Object.keys(LABELS[k]??{}).filter(v=>values.delete(v)),...Array.from(values).sort()];
+};
+const normalized=v=>String(v??"").toLocaleLowerCase();
+const searchable=r=>[r.id,r.title,r.route,r.note,...(r.declarations??[]).flatMap(d=>[d.name,d.path])].map(normalized).join(" ");
+function matches(r,filters={},query=""){
+ if(!axes.every(k=>!filters[k]||value(r,k)===filters[k]))return false;
+ const q=normalized(query).trim().split(/\s+/).filter(Boolean);
+ return !q.length||q.every(word=>searchable(r).includes(word));
+}
+function summarise(rows){
+ const out={total:rows.length,groups:{}};
+ for(const r of rows){const g=value(r,"group");out.groups[g]=(out.groups[g]??0)+1;}
+ return out;
+}
+// Explicitly disallow active schemes and protocol-relative links. All content is
+// rendered through textContent, not innerHTML, including upstream labels.
+function safeHref(raw){
+ if(typeof raw!=="string"||!raw.trim()||/[\u0000-\u001f\u007f]/.test(raw))return null;
+ const s=raw.trim();
+ if(/^https?:\/\//i.test(s))return s;
+ if(/^[a-z][a-z0-9+.-]*:/i.test(s)||s.startsWith("//")||s.startsWith("\\")||s.startsWith("/"))return null;
+ return s;
+}
+function explorer(d){
+ if(d.explorer){const href=safeHref(d.explorer);return href?.startsWith('#file=')?'index.html'+href:href;}
+ if(!d.path||!d.name)return null;
+ const path=String(d.path).replace(/^Mathlib\//,"").replace(/\.lean$/,"");
+ return "index.html#file="+encodeURIComponent(path)+"&name="+encodeURIComponent(d.name);
+}
+globalThis.PeanlibLandmarksUI={axes,value,textLabel,category,options,matches,summarise,safeHref,explorer};
+if(typeof document==="undefined")return;
+const $=id=>document.getElementById(id);
+const mk=(tag,cl,content)=>{const e=document.createElement(tag);if(cl)e.className=cl;if(content!==undefined)e.textContent=String(content);return e;};
+const link=(label,url)=>{const href=safeHref(url);if(!href)return null;const a=mk("a",null,label);a.href=href;return a;};
+const data=globalThis.Peanlib_landmarks;
+if(!data||!Array.isArray(data.rows)){
+ $("landmarkUnavailable").hidden=false;
+ $("landmarkCount").textContent="Unavailable";
+ $("landmarkExpand").disabled=true;
+ $("landmarkReset").disabled=true;
+ for(const id of Object.values(ids))$(id).disabled=true;
+ $("landmarkSearch").disabled=true;
+ return;
+}
+const rows=data.rows;
+const summary=summarise(rows);
+$("landmarkTotal").textContent=summary.total.toLocaleString();
+for(const g of Object.keys(GROUP)){
+ const box=mk("div");box.append(mk("span",null,GROUP[g]),mk("b",null,(summary.groups[g]??0).toLocaleString()));$("landmarkGroups").append(box);
+}
+if(data.revision)$("landmarkRevision").textContent="Pinned Mathlib "+String(data.revision).slice(0,12);
+const sourceHref=safeHref(data.sourceUrl);
+if(sourceHref){$("landmarkSource").href=sourceHref;$("landmarkSource").hidden=false;}
+for(const k of axes){
+ const sel=$(ids[k]);const all=mk("option",null,"All");all.value="";sel.append(all);
+ for(const v of options(rows,k)){const op=mk("option",null,textLabel(k,v));op.value=v;sel.append(op);}
+}
+let expanded=false;
+function pill(k,v){
+ return mk("span",["landmark-pill",category(k,v)].filter(Boolean).join(" "),textLabel(k,v));
+}
+function detailBlock(parent,title){
+ const b=mk("section","landmark-detailblock");b.append(mk("h4",null,title));parent.append(b);return b;
+}
+function addLinks(parent,title,items){
+ const valid=(Array.isArray(items)?items:[]).map(x=>link(x.label??"Reference",x.url)).filter(Boolean);
+ if(!valid.length)return;
+ const b=detailBlock(parent,title);const ul=mk("ul","landmark-linklist");
+ for(const a of valid){const li=mk("li");li.append(a);ul.append(li);}
+ b.append(ul);
+}
+function card(row){
+ const article=mk("article","paper landmark-card");
+ // Stable direct links to topic IDs. Numeric IDs and spaces are permitted;
+ // URL encoding is applied only when writing links.
+ article.id="landmark-"+String(row.id);
+ const heading=mk("div","landmark-cardhead");
+ const titlebox=mk("div");titlebox.append(mk("div","landmark-group",textLabel("group",value(row,"group"))));
+ titlebox.append(mk("h3",null,row.title));heading.append(titlebox);
+ const permalink=link("#"+row.id,"#"+encodeURIComponent(article.id));
+ if(permalink){permalink.className="landmark-pin";permalink.setAttribute("aria-label","Link to "+row.title);heading.append(permalink);}
+ article.append(heading);
+ const grid=mk("dl","landmark-statusgrid");
+ for(const [k,caption] of [["formulation","Formulation"],["proof","PA proof"],["strength","Logical strength"],["acl2","ACL2"],["nqthm","NQTHM"]]){
+  const block=mk("div");const dd=mk("dd");dd.append(pill(k,value(row,k)));block.append(mk("dt",null,caption),dd);grid.append(block);
+ }
+ article.append(grid);
+ if(row.note)article.append(mk("p","landmark-cardnote",row.note));
+ const detail=mk("details","landmark-detail");detail.open=expanded;
+ detail.append(mk("summary",null,"Inspect route, Mathlib declarations and evidence"));
+ if(row.route){const b=detailBlock(detail,"Arithmetic route");b.append(mk("p","landmark-route",row.route));}
+ const source=detailBlock(detail,"Mathlib source status");
+ source.append(mk("p","landmark-route",textLabel("mathlibStatus",value(row,"mathlibStatus"))));
+ const decls=Array.isArray(row.declarations)?row.declarations:[];
+ if(decls.length){
+  const ul=mk("ul","landmark-declarations");
+  for(const d of decls){
+   const li=mk("li");li.append(mk("code",null,d.name??"Unnamed declaration"));
+   const meta=[d.kind,d.path,d.line?":"+d.line:null].filter(Boolean).join(" ");
+   if(meta)li.append(mk("span","landmark-declaration-meta",meta));
+   li.append(pill("declaration",value(d,"status")));
+   const links=mk("span","landmark-declaration-links");
+   const inspect=link("Inspect in source explorer ↗",explorer(d));
+   const original=link("Pinned source ↗",d.url);
+   if(inspect)links.append(inspect);if(original)links.append(original);
+   if(inspect||original)li.append(document.createTextNode(" "),links);
+   ul.append(li);
+  }
+  source.append(ul);
+ }else source.append(mk("p","empty-note","No pinned Mathlib declaration has been assigned to this landmark in this tracker."));
+ addLinks(detail,"PA / formulation evidence",row.evidenceLinks);
+ addLinks(detail,"External references",row.externalLinks);
+ article.append(detail);return article;
+}
+function render(){
+ const filters={};for(const k of axes)filters[k]=$(ids[k]).value;
+ const shown=rows.filter(r=>matches(r,filters,$("landmarkSearch").value));
+ const root=$("landmarkRows");root.replaceChildren(...shown.map(card));
+ $("landmarkCount").textContent=shown.length.toLocaleString()+" of "+rows.length.toLocaleString()+" landmark entries";
+ $("landmarkEmpty").hidden=shown.length!==0;
+ $("landmarkExpand").disabled=shown.length===0;
+ $("landmarkExpand").textContent=expanded?"Collapse all details":"Expand all details";
+ $("landmarkExpand").setAttribute("aria-expanded",String(expanded));
+}
+$("landmarkSearch").addEventListener("input",render);
+for(const k of axes)$(ids[k]).addEventListener("change",render);
+$("landmarkReset").addEventListener("click",()=>{$("landmarkSearch").value="";for(const k of axes)$(ids[k]).value="";render();});
+$("landmarkExpand").addEventListener("click",()=>{expanded=!expanded;for(const d of $("landmarkRows").querySelectorAll("details"))d.open=expanded;$("landmarkExpand").textContent=expanded?"Collapse all details":"Expand all details";$("landmarkExpand").setAttribute("aria-expanded",String(expanded));});
+render();
+if(location.hash){
+ let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{}
+ const target=id&&$(id);if(target?.classList.contains("landmark-card")){target.querySelector("details").open=true;target.scrollIntoView({block:"start"});}
+}
+})();
+
+

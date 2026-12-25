@@ -279,3 +279,14 @@ distinct-prime cardinality statements. Two evidence records already
 have canonical exact credit (Nat.exists_mul_mod_eq_gcd and
 ZMod.coprime_mod_iff_coprime); neither is counted twice. Official stock
 Lean remains the only release gate.
+
+The seventeenth parallel release adds 105 net new exact source slots
+from 109 independently verified supplementary evidence records:
+16 modular/prime source records, 21 nonnegative-rational arithmetic
+and order sources, 37 divisor membership and antidiagonal sources,
+15 binomial-valuation and prime-power sources, and 20 extended-natural
+arithmetic/order statements. Four Nat.Prime source records already
+have canonical exact credit (dvd_mul, not_dvd_mul, coprime_iff_not_dvd,
+dvd_mul_of_dvd_ne), so add no net credit. The new landmark tracker
+has its own topical inventory and uses the existing audited source
+ledger; external mechanization or a proposed encoding adds no coverage.
