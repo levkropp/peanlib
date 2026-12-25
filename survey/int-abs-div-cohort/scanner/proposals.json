@@ -1,0 +1,62 @@
+[
+  {
+    "source": "Int.ediv_eq_zero_of_lt_abs",
+    "id": "absdiv_auto_f6aa28332c17f1e1",
+    "alias": "absdiv_auto_int_ediv_eq_zero_of_lt_abs",
+    "normal": true,
+    "theorem": "theorem absdiv_auto_int_ediv_eq_zero_of_lt_abs : \u2200 (a n:Int), 0\u2264a \u2192 a<iabs n \u2192 a/n=0 := by\n  intro a n ha hlt\n  rw [iabsMagnitude] at hlt\n  cases a with\n  | negSucc a => cases ha\n  | ofNat a =>\n    cases n with\n    | ofNat d =>\n      cases d with\n      | zero => exact divZero _\n      | succ k =>\n        have E:=Peanlib.Compare.splitNat (Nat.succ_pos k) a\n        have H: a/(k+1)=0 := by\n          have T: (k+1)*(a/(k+1))+a%(k+1)<k+1 := E.symm \u25b8 intNatLt.mp hlt\n          apply Decidable.byContradiction\n          intro no\n          exact Replay_absdiv_auto_f6aa28332c17f1e1.exportedNegative k (a/(k+1)) (a%(k+1)) (fun _ f=>no (f ((negLeIff _ _).mpr T)))\n        exact congrArg Int.ofNat H\n    | negSucc k =>\n      have E:=Peanlib.Compare.splitNat (Nat.succ_pos k) a\n      have H: a/(k+1)=0 := by\n        have T: (k+1)*(a/(k+1))+a%(k+1)<k+1 := E.symm \u25b8 intNatLt.mp hlt\n        apply Decidable.byContradiction\n        intro no\n        exact Replay_absdiv_auto_f6aa28332c17f1e1.exportedNegative k (a/(k+1)) (a%(k+1)) (fun _ f=>no (f ((negLeIff _ _).mpr T)))\n      exact congrArg (fun x:Nat=>-(x:Int)) H",
+    "normalizedType": "\u2200 (a n:Int), 0\u2264a \u2192 a<iabs n \u2192 a/n=0"
+  },
+  {
+    "source": "Int.abs_ediv_le_abs",
+    "id": "absdiv_auto_f6aa28332c17f1e1",
+    "alias": "absdiv_auto_int_abs_ediv_le_abs",
+    "normal": true,
+    "theorem": "theorem absdiv_auto_int_abs_ediv_le_abs : \u2200 (a n:Int), iabs (a/n)\u2264iabs a := by\n  intro a n\n  rw [iabsMagnitude,iabsMagnitude]\n  have bd (a k:Nat) : a/(k+1)\u2264a := by\n    have E:=Peanlib.Compare.splitNat (Nat.succ_pos k) a\n    have H: a/(k+1)\u2264(k+1)*(a/(k+1))+a%(k+1) := by\n      apply Decidable.byContradiction\n      intro no\n      exact Replay_absdiv_auto_f6aa28332c17f1e1.exportedNegative k (a/(k+1)) (a%(k+1)) (fun f _=>no ((negLeIff _ _).mp f))\n    exact (congrArg (fun n=>a/(k+1)\u2264n) E).mp H\n  apply (castLeAbsCF _ _).mp\n  cases a with\n  | ofNat a =>\n    cases n with\n    | ofNat d =>\n      cases d with\n      | zero =>\n        change (Int.ofNat a / (0:Int)).natAbs \u2264 a\n        rw [divZero]; exact Nat.zero_le _\n      | succ k => exact bd a k\n    | negSucc k =>\n      change (-(Int.ofNat (a/(k+1)))).natAbs\u2264a\n      exact (natAbsNegOfNatCF (a/(k+1))).symm \u25b8 bd a k\n  | negSucc a =>\n    cases n with\n    | ofNat d =>\n      cases d with\n      | zero =>\n        change (Int.negSucc a / (0:Int)).natAbs \u2264 a+1\n        rw [divZero];exact Nat.zero_le _\n      | succ k => exact Nat.succ_le_succ (bd a k)\n    | negSucc k => exact Nat.succ_le_succ (bd a k)",
+    "normalizedType": "\u2200 (a n:Int), iabs (a/n)\u2264iabs a"
+  },
+  {
+    "source": "Int.emod_abs",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "absdiv_auto_int_emod_abs",
+    "normal": true,
+    "normalizedType": "\u2200 (a n:Int), a%iabs n=a%n",
+    "theorem": "theorem absdiv_auto_int_emod_abs : \u2200 (a n:Int), a%iabs n=a%n := by\n  intro a n\n  exact divisorAbsRemCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative a n",
+    "shared": true
+  },
+  {
+    "source": "Int.ediv_emod_unique''",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "absdiv_auto_int_ediv_emod_unique2",
+    "normal": true,
+    "normalizedType": "\u2200 (x n r q:Int), n\u22600 \u2192 (x/n=q \u2227 x%n=r \u2194 r+n*q=x \u2227 0\u2264r \u2227 r<iabs n)",
+    "theorem": "theorem absdiv_auto_int_ediv_emod_unique2 : \u2200 (x n r q:Int), n\u22600 \u2192 (x/n=q \u2227 x%n=r \u2194 r+n*q=x \u2227 0\u2264r \u2227 r<iabs n) := by\n  intro x n r q hn\n  rw [iabsMagnitude]\n  constructor\n  \u00b7 rintro \u27e8hq,hr\u27e9\n    subst q;subst r\n    exact \u27e8(edivDecompose x n).symm,intRemBound x n hn\u27e9\n  \u00b7 rintro \u27e8hd,hr,hu\u27e9\n    exact candidateUniqueCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative hn hd hr hu",
+    "shared": true
+  },
+  {
+    "source": "Int.sign_eq_ediv_abs'",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "absdiv_auto_int_sign_eq_ediv_abs",
+    "normal": true,
+    "normalizedType": "\u2200 (x:Int), x.sign=x/iabs x",
+    "theorem": "theorem absdiv_auto_int_sign_eq_ediv_abs : \u2200 (x:Int), x.sign=x/iabs x := by\n  intro x\n  rw [iabsMagnitude]\n  cases x with\n  | ofNat k =>\n    cases k with\n    | zero => rfl\n    | succ k =>\n      have E:(0:Int)+Int.ofNat k.succ*1=Int.ofNat k.succ := by\n        rw [zeroAddCF]\n        exact congrArg Int.ofNat (Nat.mul_one k.succ)\n      exact (candidateUniqueCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative (fun h=>Nat.noConfusion ((natAbsZeroCF _).mpr h)) E (Int.ofNat_nonneg 0) (intNatLt.mpr (Nat.succ_pos k))).1.symm\n  | negSucc k =>\n    have E:(0:Int)+Int.ofNat k.succ*(-1)=Int.negSucc k := by\n      rw [zeroAddCF]\n      change -(Int.ofNat (k.succ*1))=Int.negSucc k\n      rw [Nat.mul_one]\n      rfl\n    exact (candidateUniqueCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative (fun h=>Nat.noConfusion ((natAbsZeroCF _).mpr h)) E (Int.ofNat_nonneg 0) (intNatLt.mpr (Nat.succ_pos k))).1.symm",
+    "shared": true
+  },
+  {
+    "source": "Int.sign_eq_abs_ediv",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "absdiv_auto_int_sign_eq_abs_ediv",
+    "normal": true,
+    "normalizedType": "\u2200 (x:Int), x.sign=iabs x/x",
+    "theorem": "theorem absdiv_auto_int_sign_eq_abs_ediv : \u2200 (x:Int), x.sign=iabs x/x := by\n  intro x\n  rw [iabsMagnitude]\n  cases x with\n  | ofNat k =>\n    cases k with\n    | zero => rfl\n    | succ k =>\n      have E:(0:Int)+Int.ofNat k.succ*1=Int.ofNat k.succ := by\n        rw [zeroAddCF]\n        exact congrArg Int.ofNat (Nat.mul_one k.succ)\n      exact (candidateUniqueCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative (fun h=>Nat.noConfusion ((natAbsZeroCF _).mpr h)) E (Int.ofNat_nonneg 0) (intNatLt.mpr (Nat.succ_pos k))).1.symm\n  | negSucc k =>\n    have E:(0:Int)+Int.negSucc k*(-1)=Int.ofNat k.succ := by\n      rw [zeroAddCF]\n      exact congrArg Int.ofNat (Nat.mul_one k.succ)\n    exact (candidateUniqueCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative (fun h=>Nat.noConfusion ((natAbsZeroCF _).mpr h)) E (Int.ofNat_nonneg 0) (intNatLt.mpr (Nat.succ_pos k))).1.symm",
+    "shared": true
+  },
+  {
+    "source": "Int.emod_lt_abs",
+    "id": "absdiv_auto_fb2cc4619171bb82",
+    "alias": "absdiv_auto_int_emod_lt_abs",
+    "normal": true,
+    "normalizedType": "\u2200 (a n:Int), n\u22600 \u2192 a%n<iabs n",
+    "theorem": "theorem absdiv_auto_int_emod_lt_abs : \u2200 (a n:Int), n\u22600 \u2192 a%n<iabs n := by\n  intro a n hn\n  rw [iabsMagnitude]\n  let m:=n.natAbs\n  have hm:0<m:=nonzeroMagnitude n hn\n  cases a with\n  | ofNat a =>\n    let r:=a%m\n    let t:=m-(r+1)\n    have E:r.succ+t=m:=Peanlib.Compare.addSub (Nat.mod_lt a hm)\n    have H : r<r.succ+t := by\n      apply Decidable.byContradiction\n      intro no\n      exact Replay_absdiv_auto_fb2cc4619171bb82.exportedNegative r t (fun h _=>no ((negLeIff _ _).mp h))\n    exact intNatLt.mpr ((congrArg (fun u=>r<u) E).mp H)\n  | negSucc a =>\n    let r:=a%m\n    let t:=m-(r+1)\n    have E:r.succ+t=m := Peanlib.Compare.addSub (Nat.mod_lt a hm)\n    have H : t<r.succ+t := by\n      apply Decidable.byContradiction\n      intro no\n      exact Replay_absdiv_auto_fb2cc4619171bb82.exportedNegative r t (fun _ h=>no ((negLeIff _ _).mp h))\n    change Int.subNatNat m (r+1)<(m:Int)\n    rw [negRemAsNat a m hm]\n    exact intNatLt.mpr ((congrArg (fun u=>t<u) E).mp H)"
+  }
+]

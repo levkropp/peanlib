@@ -32,11 +32,11 @@ Peanis also accepts ACA₀ derivations. Peanlib rejects ACA₀ tasks and submiss
 ## Explore the library
 
 <!-- progress:start -->
-**1104 standalone PA library lemmas** · 58 predicate templates · **1286 verified Mathlib source types** (626 canonical + 660 supplementary exact ports).
+**1104 standalone PA library lemmas** · 58 predicate templates · **1378 verified Mathlib source types** (626 canonical + 752 supplementary exact ports).
 
-Across the entire pinned tree, 1286 / 202064 possible theorem slots gives a conservative floor of **0.63643%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
+Across the entire pinned tree, 1378 / 202064 possible theorem slots gives a conservative floor of **0.68196%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
 
-**458** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 319 supplementary). 1 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
+**540** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 401 supplementary). 1 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
 <!-- progress:end -->
 
 ### Evidence-aware research scope
@@ -314,6 +314,18 @@ node tests/mathlib.mjs
 For quick iteration use `node survey/compare.mjs --only Nat.sqrt_pos` or specify a Peanlib ID. Repeat `--only` for a group. Add `--pure` for stock Lean alone. The selected build includes the required supporting PA replays, writes into a separate directory and never changes coverage. It rejects `--write`. To check or record all ports, omit `--only`.
 
 The comparison writes its sources to `.work/comparison/`. Stock Lean first verifies `PeanlibShared.lean`, including supporting PA proofs. Up to 32 independent groups import that base. Each checks every certificate and both directions of its correspondence. A separate process imports all groups in `PeanlibPure.lean`. `AsMathlib.lean` checks the resulting constants against the pinned Mathlib types. `CheckImport.lean` re-imports and audits them. `PEANLIB_JOBS` controls concurrency without changing any source hash. For an additional single-file replay use `lean .work/comparison/Combined.lean`. Inspect or regenerate them without compilation with `node survey/compare.mjs --generate`. Only a full successful comparison can refresh the record with `--write`. See [AGENTS.md](AGENTS.md) for the contribution workflow. The static site is ready to serve from `docs/` on the owner’s chosen branch.
+
+To audit supplementary source certificates in batches without updating coverage:
+
+```sh
+node tools/audit-source-certificates.mjs --mode source-host-records --cohort scope-proofs --limit 10
+node tools/audit-source-certificates.mjs --mode pa-replay --name Nat.div2_zero --name Int.natAbs_surjective --jobs 2
+```
+
+Each result separates archived source-host evidence from freshly rechecked PA
+proofs. Identical PA byte lineages are verified once, with every distinct source
+match preserved. No report creates coverage credit. See [AGENTS.md](AGENTS.md)
+for selectors, paging, bounds and the independent replay test.
 
 ## Provenance
 

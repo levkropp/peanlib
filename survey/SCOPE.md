@@ -172,3 +172,18 @@ also found zero kernel-definitional matches. See
 footprint phase consumes the previously generated footprint inventory.
 This only tests simple reuse, not mathematical equivalence or proof
 search, and awards no exact source credit.
+
+The eighth parallel release contributes 92 distinct exact source slots:
+21 signed magnitude, divisibility and quotient/remainder sources, 29 rational
+field division and addition/subtraction sources, 28 valuation and prime-power
+sources, and 14 finite digit/range sources. A separate reusable valuation
+graph gateway proves joint/scalar totality and functionality using seven
+standalone PA receipts; it bridges the actual pinned maxPowDvdDiv,
+padicValNat and divMaxPow computations through zero-axiom clean views. It
+has no source-slot credit by itself. The source-certificate batch auditor
+now independently replays unique portable receipts without conflating host
+source equivalence with a fresh PA check. A separate
+[slean differential benchmark](kernel-crosscheck/README.md) demonstrates
+potential throughput gains but is not an implementation soundness proof.
+The official pinned Lean implementation remains mandatory for all release
+verification.

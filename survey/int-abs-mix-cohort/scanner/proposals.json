@@ -1,0 +1,23 @@
+[
+  {
+    "source": "Int.modEq_natAbs",
+    "id": "absmod_auto_486f80f881923fe8",
+    "alias": "absmod_auto_int_modeq_natabs",
+    "theorem": "theorem absmod_auto_int_modeq_natabs : \u2200 (n a b:Int), Int.ModEq (n.natAbs:Int) a b \u2194 Int.ModEq n a b := by\n  intro n a b\n  \n  cases n with\n  | ofNat m =>\n    have H := Replay_absmod_auto_486f80f881923fe8.exportedNegative m (encode a).pos (encode a).neg (encode b).pos (encode b).neg\n    let e := modEqBridge (natCode m) (encode a) (encode b) (natCode_correct m) (decode_encode a) (decode_encode b)\n    apply Decidable.byContradiction\n    intro no\n    exact H (fun p _ => no ((stableIffBridge e e (stableModEq _ _ _) (stableModEq _ _ _)).mp p))\n  | negSucc m =>\n    have H := Replay_absmod_auto_486f80f881923fe8.exportedNegative (m+1) (encode a).pos (encode a).neg (encode b).pos (encode b).neg\n    let e := modEqBridge (natCode (m+1)) (encode a) (encode b) (natCode_correct _) (decode_encode a) (decode_encode b)\n    let f := modEqBridge (rawNeg (natCode (m+1))) (encode a) (encode b) (Peanis.Analysis.Difference.neg m) (decode_encode a) (decode_encode b)\n    apply Decidable.byContradiction\n    intro no\n    exact H (fun _ p => no ((stableIffBridge e f (stableModEq _ _ _) (stableModEq _ _ _)).mp p))",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.modEq_abs",
+    "id": "absmod_auto_486f80f881923fe8",
+    "alias": "absmod_auto_int_modeq_abs",
+    "theorem": "theorem absmod_auto_int_modeq_abs : \u2200 (n a b:Int), Int.ModEq (iabs n) a b \u2194 Int.ModEq n a b := by\n  intro n a b\n  rw [iabsMagnitude]\n  cases n with\n  | ofNat m =>\n    have H := Replay_absmod_auto_486f80f881923fe8.exportedNegative m (encode a).pos (encode a).neg (encode b).pos (encode b).neg\n    let e := modEqBridge (natCode m) (encode a) (encode b) (natCode_correct m) (decode_encode a) (decode_encode b)\n    apply Decidable.byContradiction\n    intro no\n    exact H (fun p _ => no ((stableIffBridge e e (stableModEq _ _ _) (stableModEq _ _ _)).mp p))\n  | negSucc m =>\n    have H := Replay_absmod_auto_486f80f881923fe8.exportedNegative (m+1) (encode a).pos (encode a).neg (encode b).pos (encode b).neg\n    let e := modEqBridge (natCode (m+1)) (encode a) (encode b) (natCode_correct _) (decode_encode a) (decode_encode b)\n    let f := modEqBridge (rawNeg (natCode (m+1))) (encode a) (encode b) (Peanis.Analysis.Difference.neg m) (decode_encode a) (decode_encode b)\n    apply Decidable.byContradiction\n    intro no\n    exact H (fun _ p => no ((stableIffBridge e f (stableModEq _ _ _) (stableModEq _ _ _)).mp p))",
+    "normalizedType": "\u2200 (n a b:Int), Int.ModEq (iabs n) a b \u2194 Int.ModEq n a b"
+  },
+  {
+    "source": "Int.abs_modEq_two",
+    "id": "absmod_auto_bbf7e727cefcfb18",
+    "alias": "absmod_auto_int_abs_modeq_two",
+    "theorem": "theorem absmod_auto_int_abs_modeq_two : \u2200 (a:Int), Int.ModEq 2 (iabs a) a := by\n  intro a\n  rw [iabsMagnitude]\n  cases a with\n  | ofNat m =>\n    have H := Replay_absmod_auto_bbf7e727cefcfb18.exportedNegative m\n    apply Decidable.byContradiction\n    intro no\n    exact H (fun p _ => no ((modEqBridge (natCode 2) (natCode m) (natCode m) (natCode_correct 2) (natCode_correct m) (natCode_correct m)).mp p))\n  | negSucc m =>\n    have H := Replay_absmod_auto_bbf7e727cefcfb18.exportedNegative (m+1)\n    apply Decidable.byContradiction\n    intro no\n    exact H (fun _ p => no ((modEqBridge (natCode 2) (natCode (m+1)) (rawNeg (natCode (m+1))) (natCode_correct 2) (natCode_correct _) (Peanis.Analysis.Difference.neg m)).mp p))",
+    "normalizedType": "\u2200 (a:Int), Int.ModEq 2 (iabs a) a"
+  }
+]

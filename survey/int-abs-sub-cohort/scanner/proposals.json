@@ -1,0 +1,26 @@
+[
+  {
+    "source": "Int.natAbs_sub_ne_zero_iff",
+    "id": "abssub_auto_0c422c920342bfac",
+    "alias": "abssub_auto_int_natabs_sub_ne_zero_iff",
+    "kind": "ne",
+    "theorem": "theorem abssub_auto_int_natabs_sub_ne_zero_iff (a b:Int) : (a-b).natAbs\u22600 \u2194 a\u2260b := by\n  let X:=rawAdd (encode a) (rawNeg (encode b))\n  let C:=encode (a-b)\n  have hg : Eqv X C := (eqv_iff _ _).mpr ((add_correct _ _ (decode_encode a) (neg_correct _ (decode_encode b))).trans (decode_encode (a-b)).symm)\n  have hm : (a-b).natAbs=C.pos+C.neg := (congrArg Int.natAbs (decode_encode (a-b)).symm).trans (natAbs_correct C (encode_normal (a-b)))\n  have E : X.pos=X.neg \u2194 a=b := eqBridge (encode a) (encode b) (decode_encode a) (decode_encode b)\n  have right := not_congr E\n  have left : (\u00ac(C.pos+C.neg=0)) \u2194 (a-b).natAbs\u22600 := by rw [hm]\n  have H := Replay_abssub_auto_0c422c920342bfac.exportedNegative X.pos X.neg C.pos C.neg (encode_normal (a-b)) hg\n  apply Decidable.byContradiction\n  intro no\n  exact H (fun f _ => no ((stableIffBridge left right (fun h=>Decidable.byContradiction h) (fun h=>Decidable.byContradiction h)).mp f))",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.natAbs_sub_pos_iff",
+    "id": "abssub_auto_0c422c920342bfac",
+    "alias": "abssub_auto_int_natabs_sub_pos_iff",
+    "kind": "pos",
+    "theorem": "theorem abssub_auto_int_natabs_sub_pos_iff (a b:Int) : 0<(a-b).natAbs \u2194 a\u2260b := by\n  let X:=rawAdd (encode a) (rawNeg (encode b))\n  let C:=encode (a-b)\n  have hg : Eqv X C := (eqv_iff _ _).mpr ((add_correct _ _ (decode_encode a) (neg_correct _ (decode_encode b))).trans (decode_encode (a-b)).symm)\n  have hm : (a-b).natAbs=C.pos+C.neg := (congrArg Int.natAbs (decode_encode (a-b)).symm).trans (natAbs_correct C (encode_normal (a-b)))\n  have E : X.pos=X.neg \u2194 a=b := eqBridge (encode a) (encode b) (decode_encode a) (decode_encode b)\n  have right := not_congr E\n  have left : (\u00ac\u2200 w:Nat, 1+w=C.pos+C.neg \u2192 False) \u2194 0<(a-b).natAbs := by\n    refine (negLeIff 1 _).trans ?_\n    rw [hm]\n    exact Iff.rfl\n  have H := Replay_abssub_auto_0c422c920342bfac.exportedNegative X.pos X.neg C.pos C.neg (encode_normal (a-b)) hg\n  apply Decidable.byContradiction\n  intro no\n  exact H (fun _ f => no ((stableIffBridge left right (fun h=>Decidable.byContradiction h) (fun h=>Decidable.byContradiction h)).mp f))",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.toNat_lt_of_ne_zero",
+    "id": "abssub_auto_3440ec7eaeb2a811",
+    "alias": "abssub_auto_int_tonat_lt_of_ne_zero",
+    "kind": "toNat",
+    "theorem": "theorem abssub_auto_int_tonat_lt_of_ne_zero (x:Int) (m:Nat) : m\u22600 \u2192 (x.toNat<m \u2194 x<(m:Int)) := by\n  intro hm\n  cases x with\n  | ofNat a =>\n    have H := Replay_abssub_auto_3440ec7eaeb2a811.exportedNegative a m hm\n    have left := negLeIff a.succ m\n    have right := ltBridge (natCode a) (natCode m) (natCode_correct a) (natCode_correct m)\n    apply Decidable.byContradiction\n    intro no\n    exact H (fun f _ => no ((stableIffBridge left right (fun h=>Decidable.byContradiction h) (fun h=>Decidable.byContradiction h)).mp f))\n  | negSucc a =>\n    have H := Replay_abssub_auto_3440ec7eaeb2a811.exportedNegative a m hm\n    have left := negLeIff 1 m\n    have right := ltBridge (rawNeg (natCode (a+1))) (natCode m) (Peanis.Analysis.Difference.neg a) (natCode_correct m)\n    apply Decidable.byContradiction\n    intro no\n    exact H (fun _ f => no ((stableIffBridge left right (fun h=>Decidable.byContradiction h) (fun h=>Decidable.byContradiction h)).mp f))",
+    "normalizedType": null
+  }
+]

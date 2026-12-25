@@ -1,0 +1,57 @@
+{
+  "source": "Nat.digits_ofDigits",
+  "sourceKind": "theorem",
+  "encodingRoute": "finite-data-clean-digits-zero-inverse",
+  "arithmeticStatement": "PA finite Horner member-value bound and exact quotient/remainder uniqueness for reverse digit reconstruction; see the immutable task and negative PA export for the exact arithmetic formula.",
+  "bridge": "Peanlib.ScopeListSum.digits_exact_of_horner",
+  "bridgeFile": "survey/finite-data/digits-zero/scope_digits_zero_of_horner/FiniteExact.lean",
+  "bridgeSHA256": "c33b2e8892d24a4bdbaa97338e30e997cef14d71816e05427426b7773364c116",
+  "bridgeKernelChecked": true,
+  "bridgeAxioms": [],
+  "paCertificate": {
+    "evidence_path": "survey/finite-data/digits-zero/scope_digits_zero_of_horner/evidence.json",
+    "task_sha256": "6ab69eddabfefe861a6b6904553e25b7e681c4a4a5221557a44b38f85d2d1523",
+    "proof_sha256": "195409db8c7a3075c003cb226759f14d5819af6f123f298088434325d4e73821",
+    "replay_sha256": "50ba009d68d1b66859558603773cb51be691f71cee794fd32d99e3fce0ed3e0b",
+    "zero_axiom_declarations": [
+      "Replay.exportedNegative",
+      "Replay.exported",
+      "Replay.verified",
+      "Replay.paProof",
+      "Replay.paSound",
+      "Replay.paConsistent"
+    ],
+    "kernel": true,
+    "standalone": true,
+    "exact_comparison_status": "scope_exact_import_verified",
+    "exact_comparison_test_axioms": [],
+    "exact_import": {
+      "theorem": "Peanlib.ScopeListSum.digits_exact_of_horner",
+      "comparison_path": "survey/finite-data/digits-zero/scope_digits_zero_of_horner/FiniteExact.lean",
+      "comparison_sha256": "c33b2e8892d24a4bdbaa97338e30e997cef14d71816e05427426b7773364c116",
+      "fresh_import_path": "survey/finite-data/digits-zero/scope_digits_zero_of_horner/CheckFiniteExact.lean",
+      "fresh_import_sha256": "71e13b036757973865d9321f85feb02481faec4eb69e76c5ac2f58d0f5ca6450",
+      "kernel": true,
+      "fresh_import": true,
+      "axioms": [],
+      "additional_premises": [],
+      "normalized": true,
+      "source_type_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalized_type": "∀ (b : Nat), 1<b → ∀ (l : List Nat), (∀ x∈l,x<b) → (∀ h:l≠[], l.getLast h≠0) → Peanlib.ScopeListSum.cleanDigits b (Peanlib.ScopeListSum.hornerNat b l)=l",
+      "fresh_check_kind": "kernel_defeq_typed_let",
+      "fresh_import_report_path": "survey/finite-data/digits-zero/scope_digits_zero_of_horner/ExactImport.log",
+      "fresh_import_report_sha256": "df6548e063a04eb3452c32acc840bbb28a471d72b3ac1b4b0370a22959f63b7b"
+    }
+  },
+  "normalized": true,
+  "mathlibTypeAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "normalizedType": "∀ (b : Nat), 1<b → ∀ (l : List Nat), (∀ x∈l,x<b) → (∀ h:l≠[], l.getLast h≠0) → Peanlib.ScopeListSum.cleanDigits b (Peanlib.ScopeListSum.hornerNat b l)=l"
+}

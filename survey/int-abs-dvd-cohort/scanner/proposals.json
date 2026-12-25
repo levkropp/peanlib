@@ -1,0 +1,47 @@
+[
+  {
+    "source": "Int.natAbs_le_of_dvd_ne_zero",
+    "id": "absdvd_auto_e9fe5239fd0ed232",
+    "alias": "absdvd_auto_int_natabs_le_of_dvd_ne_zero",
+    "kind": "natbound",
+    "normal": false,
+    "theorem": "theorem absdvd_auto_int_natabs_le_of_dvd_ne_zero : \u2200 (a b:Int), a\u2223b \u2192 b\u22600 \u2192 a.natAbs\u2264b.natAbs := by\n  intro a b hd hn\n  obtain \u27e8q,e\u27e9 := hd\n  have hm : b.natAbs=a.natAbs*q.natAbs := (congrArg Int.natAbs e).trans (natAbsMulCF a q)\n  have nz : a.natAbs*q.natAbs\u22600 := fun z=>hn ((natAbsZeroCF b).mp (hm.trans z))\n  have H := Replay_absdvd_auto_e9fe5239fd0ed232.exportedNegative a.natAbs q.natAbs nz\n  rw [hm]\n  apply Decidable.byContradiction\n  intro no\n  exact H (fun f _=>no ((negLeIff _ _).mp f))",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.le_abs_of_dvd",
+    "id": "absdvd_auto_e9fe5239fd0ed232",
+    "alias": "absdvd_auto_int_le_abs_of_dvd",
+    "kind": "intbound",
+    "normal": true,
+    "theorem": "theorem absdvd_auto_int_le_abs_of_dvd : \u2200 (a b:Int), b\u22600 \u2192 a\u2223b \u2192 a\u2264iabs b := by\n  intro a b hn hd\n  obtain \u27e8q,e\u27e9 := hd\n  have hm : b.natAbs=a.natAbs*q.natAbs := (congrArg Int.natAbs e).trans (natAbsMulCF a q)\n  have nz : a.natAbs*q.natAbs\u22600 := fun z=>hn ((natAbsZeroCF b).mp (hm.trans z))\n  rw [iabsMagnitude,hm]\n  cases a with\n  | ofNat d =>\n    have H := Replay_absdvd_auto_e9fe5239fd0ed232.exportedNegative d q.natAbs nz\n    apply Decidable.byContradiction\n    intro no\n    exact H (fun f _=>no ((castLeAbsCF _ _).mp ((negLeIff _ _).mp f)))\n  | negSucc d =>\n    have H := Replay_absdvd_auto_e9fe5239fd0ed232.exportedNegative (d+1) q.natAbs nz\n    apply Decidable.byContradiction\n    intro no\n    exact H (fun _ f=>no ((signedLeBridge (rawNeg (natCode (d+1))) (natCode ((d+1)*q.natAbs)) (Peanis.Analysis.Difference.neg d) (natCode_correct _)).mp f))",
+    "normalizedType": "\u2200 (a b:Int), b\u22600 \u2192 a\u2223b \u2192 a\u2264iabs b"
+  },
+  {
+    "source": "Int.eq_zero_of_abs_lt_dvd",
+    "id": "absdvd_auto_60a3985c7f624beb",
+    "alias": "absdvd_auto_int_eq_zero_of_abs_lt_dvd",
+    "kind": "zero",
+    "normal": true,
+    "theorem": "theorem absdvd_auto_int_eq_zero_of_abs_lt_dvd : \u2200 (a b:Int), a\u2223b \u2192 iabs b<a \u2192 b=0 := by\n  intro a b hd hlt\n  obtain \u27e8q,e\u27e9 := hd\n  have hm : b.natAbs=a.natAbs*q.natAbs := (congrArg Int.natAbs e).trans (natAbsMulCF a q)\n  rw [iabsMagnitude,hm] at hlt\n  cases a with\n  | ofNat d =>\n    have H := Replay_absdvd_auto_60a3985c7f624beb.exportedNegative d q.natAbs\n    have h := (negLeIff _ _).mpr (intNatLt.mp hlt)\n    apply Decidable.byContradiction\n    intro no\n    exact H (fun f _=>no ((natAbsZeroCF b).mp (hm.trans (f h))))\n  | negSucc d =>\n    have H := Replay_absdvd_auto_60a3985c7f624beb.exportedNegative (d+1) q.natAbs\n    have h := (ltBridge (natCode ((d+1)*q.natAbs)) (rawNeg (natCode (d+1))) (natCode_correct _) (Peanis.Analysis.Difference.neg d)).mpr hlt\n    apply Decidable.byContradiction\n    intro no\n    exact H (fun _ f=>no ((natAbsZeroCF b).mp (hm.trans (f h))))",
+    "normalizedType": "\u2200 (a b:Int), a\u2223b \u2192 iabs b<a \u2192 b=0"
+  },
+  {
+    "source": "Int.eq_of_mod_eq_of_natAbs_sub_lt_natAbs",
+    "id": "absdvd_auto_60a3985c7f624beb",
+    "alias": "absdvd_auto_int_eq_of_mod_eq_of_natabs_sub_lt_natabs",
+    "kind": "modzero",
+    "normal": false,
+    "theorem": "theorem absdvd_auto_int_eq_of_mod_eq_of_natabs_sub_lt_natabs : \u2200 (a n r:Int), a%n=r \u2192 (a-r).natAbs<n.natAbs \u2192 a=r := by\n  intro a n r he hlt\n  have E := edivDecompose a n\n  rw [he] at E\n  have hd : a-r=n*(a/n) := (congrArg (fun x=>x-r) E).trans (addSubCancelCF r (n*(a/n)))\n  have hm : (a-r).natAbs=n.natAbs*(a/n).natAbs := (congrArg Int.natAbs hd).trans (natAbsMulCF n (a/n))\n  rw [hm] at hlt\n  have H := Replay_absdvd_auto_60a3985c7f624beb.exportedNegative n.natAbs (a/n).natAbs\n  apply Decidable.byContradiction\n  intro no\n  exact H (fun f _=>no (subZeroEqCF ((natAbsZeroCF (a-r)).mp (hm.trans (f ((negLeIff _ _).mpr hlt))))))",
+    "normalizedType": null
+  },
+  {
+    "source": "Int.abs_sub_lt_of_lt_lt",
+    "id": "absdvd_auto_87db81394b30ea2b",
+    "alias": "absdvd_auto_int_abs_sub_lt_of_lt_lt",
+    "kind": "diff",
+    "normal": true,
+    "theorem": "theorem absdvd_auto_int_abs_sub_lt_of_lt_lt : \u2200 (z a b:Nat), a<z \u2192 b<z \u2192 iabs ((b:Int)-(a:Int))<(z:Int) := by\n  intro z a b ha hb\n  let X:=(b:Int)-(a:Int)\n  let C:=encode X\n  have E : Eqv (rawAdd (natCode b) (rawNeg (natCode a))) C :=\n    (eqv_iff _ _).mpr ((add_correct _ _ (natCode_correct b) (neg_correct _ (natCode_correct a))).trans (decode_encode X).symm)\n  change (b+0)+C.neg=(0+a)+C.pos at E\n  rw [Nat.add_zero,Nat.zero_add] at E\n  have hm : X.natAbs=C.pos+C.neg := (congrArg Int.natAbs (decode_encode X).symm).trans (natAbs_correct C (encode_normal X))\n  have H := Replay_absdvd_auto_87db81394b30ea2b.exportedNegative b a z C.pos C.neg ((negLeIff _ _).mpr hb) ((negLeIff _ _).mpr ha) (encode_normal X) E\n  change iabs X < (z:Int)\n  rw [iabsMagnitude,hm]\n  exact intNatLt.mpr ((negLeIff _ _).mp H)",
+    "normalizedType": "\u2200 (z a b:Nat), a<z \u2192 b<z \u2192 iabs ((b:Int)-(a:Int))<(z:Int)"
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "source": "Nat.ofDigits_mod_pow_eq_ofDigits_take",
+  "sourceKind": "theorem",
+  "encodingRoute": "finite-data-clean-digits-take-drop",
+  "arithmeticStatement": "PA finite Horner split, power-table monotonicity, digit bounds, and quotient/remainder uniqueness; see the immutable task and negative PA export for the exact arithmetic formula.",
+  "bridge": "Peanlib.ScopeListSum.digits_exact_mod_take",
+  "bridgeFile": "survey/finite-data/digits-split/scope_digits_split_mod_take/FiniteExact.lean",
+  "bridgeSHA256": "95ca3261a674dfbc3f2e4f5b80f616ec3623f6ff804b6858d0a2ad0b523408cb",
+  "bridgeKernelChecked": true,
+  "bridgeAxioms": [],
+  "paCertificate": {
+    "evidence_path": "survey/finite-data/digits-split/scope_digits_split_mod_take/evidence.json",
+    "task_sha256": "1d54200fbb0a7bf48fdb01a9fc29618e18fbe01dee7f2a466edfdb4f20d72cd1",
+    "proof_sha256": "b27b9caba748d2c7e0f0a1ce3ec72c8a2f8d9c6887c209b25f8449f804b9d842",
+    "replay_sha256": "c624e03b380433ae2097129f8b29162cd0d95601d3fa920e50a02b27199039f2",
+    "zero_axiom_declarations": [
+      "Replay.exportedNegative",
+      "Replay.exported",
+      "Replay.verified",
+      "Replay.paProof",
+      "Replay.paSound",
+      "Replay.paConsistent"
+    ],
+    "kernel": true,
+    "standalone": true,
+    "exact_comparison_status": "scope_exact_import_verified",
+    "exact_comparison_test_axioms": [],
+    "exact_import": {
+      "theorem": "Peanlib.ScopeListSum.digits_exact_mod_take",
+      "comparison_path": "survey/finite-data/digits-split/scope_digits_split_mod_take/FiniteExact.lean",
+      "comparison_sha256": "95ca3261a674dfbc3f2e4f5b80f616ec3623f6ff804b6858d0a2ad0b523408cb",
+      "fresh_import_path": "survey/finite-data/digits-split/scope_digits_split_mod_take/CheckFiniteExact.lean",
+      "fresh_import_sha256": "462095abaaf412b48f182e185527d9c227118c9965fd1d302cb9a002a4c1ab10",
+      "kernel": true,
+      "fresh_import": true,
+      "axioms": [],
+      "additional_premises": [],
+      "normalized": true,
+      "source_type_axioms": [
+        "propext"
+      ],
+      "normalized_type": "∀ {p : Nat} (i : Nat), 0<p → ∀ l : List Nat, (∀ x∈l, x<p) → Peanlib.ScopeListSum.hornerNat p l%Nat.pow p i=Peanlib.ScopeListSum.hornerNat p (l.take i)",
+      "fresh_check_kind": "kernel_defeq_typed_let",
+      "fresh_import_report_path": "survey/finite-data/digits-split/scope_digits_split_mod_take/ExactImport.log",
+      "fresh_import_report_sha256": "32a9bab0e8f1ca7bcf56a8411efc0eac8400ee5874750c631c95d06affb4103a"
+    }
+  },
+  "normalized": true,
+  "mathlibTypeAxioms": [
+    "propext"
+  ],
+  "normalizedType": "∀ {p : Nat} (i : Nat), 0<p → ∀ l : List Nat, (∀ x∈l, x<p) → Peanlib.ScopeListSum.hornerNat p l%Nat.pow p i=Peanlib.ScopeListSum.hornerNat p (l.take i)"
+}

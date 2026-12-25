@@ -1,0 +1,853 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "Rat.div_def'",
+      "sourceKind": "theorem",
+      "encodingRoute": "rat-field-division-cross-gcd-graph",
+      "arithmeticStatement": "(∀ n0 : Nat, (∀ n1 : Nat, (∀ n2 : Nat, (∀ n3 : Nat, (∀ n4 : Nat, (∀ n5 : Nat, (∀ n6 : Nat, (∀ n7 : Nat, (∀ n8 : Nat, (∀ n9 : Nat, ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (n10 = 1)))) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (n10 = 1)))) → (((∃ n10 : Nat, ((n4 * n10) = n0)) ∧ ((∃ n10 : Nat, ((n4 * n10) = n3)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (∃ n11 : Nat, ((n10 * n11) = n4))))))) → (((∃ n10 : Nat, ((n5 * n10) = n1)) ∧ ((∃ n10 : Nat, ((n5 * n10) = n2)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (∃ n11 : Nat, ((n10 * n11) = n5))))))) → ((0 < n4) → ((0 < n5) → (((n4 * n6) = n0) → (((n5 * n7) = n1) → (((n5 * n8) = n2) → (((n4 * n9) = n3) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n6 * n7))) → ((∃ n11 : Nat, ((n10 * n11) = (n8 * n9))) → (n10 = 1)))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n0 * n1))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n2 * n3))) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n0 * n1))) → ((∃ n11 : Nat, ((n10 * n11) = (n2 * n3))) → (∃ n11 : Nat, ((n10 * n11) = (n4 * n5)))))))))))))))))))))))))))))",
+      "bridge": "Peanlib.RatDivisionScope.div_def",
+      "bridgeFile": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+      "bridgeSHA256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/rat-product/receipts/rat_product_cross_reduce/evidence.json",
+        "task_sha256": "f8dbe0e8276dba11aa8ec3ffef4c46934872e14c7d4784bd31f2e5e6388b2f8b",
+        "proof_sha256": "db3ecd211fae88aa0e8fd9287fbff134f956b67cad0b64be8f72f6b854f7f7d5",
+        "replay_sha256": "91115eaee3e05586ad5f761e918593bff833975ba50f0b05a4fa3aded48cb4bd",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.RatDivisionScope.div_def",
+          "comparison_path": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+          "comparison_sha256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+          "fresh_import_path": "survey/rat-division/receipts/rat_product_cross_reduce/CheckScopeImport.lean",
+          "fresh_import_sha256": "faa19633354c21412974f8190aa15a064b32cbdcb2fbb50a23388f671ff58aea",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized": true,
+          "normalized_type": "∀ (q r : Rat), rdiv Replay.arithmetic q r=divSigned (Int.mul q.num (Int.ofNat r.den)) (Int.mul (Int.ofNat q.den) r.num)",
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "fresh_import_report_path": "survey/rat-division/receipts/rat_product_cross_reduce/ExactImport-div_def.log",
+          "fresh_import_report_sha256": "3f9dbdfad32e5978d4b6df892c14950d46b9ff30e1a1067aaa8b51679b25752b"
+        }
+      },
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalized": true,
+      "normalizedType": "∀ (q r : Rat), rdiv Replay.arithmetic q r=divSigned (Int.mul q.num (Int.ofNat r.den)) (Int.mul (Int.ofNat q.den) r.num)",
+      "bridgeDependencies": [
+        {
+          "path": "survey/rat-division/RatDivisionBridge.lean",
+          "sha256": "7195f8cc762063c9fc0794fc5fd404b733c5e39c149ddd22aa7c83f90e22f19c",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-product/RatProductBridge.lean",
+          "sha256": "c2acc8cc4c9f73b854c5e4755ba8d51b7d60e61532a6ea6b4a84eca0219679d9",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-signed-normalize/RatSignedNormalizeBridge.lean",
+          "sha256": "5bff95d017cbee7110f631705dde1460bebbec31031fc0b31a221c06c5ae20c4",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-normalize/RatNormalizeBridge.lean",
+          "sha256": "f848e2170fa414652c4e9b0bebcc39a3218cc85432a98ffa138cf26de3101b17",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-order/RatOrderBridge.lean",
+          "sha256": "80848ba51f0abd9966609071b9f5786143a003e6d773d82690853c92d10c9ce3",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-core/RatCoreBridge.lean",
+          "sha256": "b27c22c710408c30fa65e7477d48baf58977b1035b4dca517dca86d92f07aae8",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "Rat.intCast_div_eq_divInt",
+      "sourceKind": "theorem",
+      "encodingRoute": "rat-field-division-cross-gcd-graph",
+      "arithmeticStatement": "(∀ n0 : Nat, (∀ n1 : Nat, (∀ n2 : Nat, (∀ n3 : Nat, (∀ n4 : Nat, (∀ n5 : Nat, (∀ n6 : Nat, (∀ n7 : Nat, (∀ n8 : Nat, (∀ n9 : Nat, ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (n10 = 1)))) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (n10 = 1)))) → (((∃ n10 : Nat, ((n4 * n10) = n0)) ∧ ((∃ n10 : Nat, ((n4 * n10) = n3)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (∃ n11 : Nat, ((n10 * n11) = n4))))))) → (((∃ n10 : Nat, ((n5 * n10) = n1)) ∧ ((∃ n10 : Nat, ((n5 * n10) = n2)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (∃ n11 : Nat, ((n10 * n11) = n5))))))) → ((0 < n4) → ((0 < n5) → (((n4 * n6) = n0) → (((n5 * n7) = n1) → (((n5 * n8) = n2) → (((n4 * n9) = n3) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n6 * n7))) → ((∃ n11 : Nat, ((n10 * n11) = (n8 * n9))) → (n10 = 1)))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n0 * n1))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n2 * n3))) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n0 * n1))) → ((∃ n11 : Nat, ((n10 * n11) = (n2 * n3))) → (∃ n11 : Nat, ((n10 * n11) = (n4 * n5)))))))))))))))))))))))))))))",
+      "bridge": "Peanlib.RatDivisionScope.intCast_div_eq_divInt",
+      "bridgeFile": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+      "bridgeSHA256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/rat-product/receipts/rat_product_cross_reduce/evidence.json",
+        "task_sha256": "f8dbe0e8276dba11aa8ec3ffef4c46934872e14c7d4784bd31f2e5e6388b2f8b",
+        "proof_sha256": "db3ecd211fae88aa0e8fd9287fbff134f956b67cad0b64be8f72f6b854f7f7d5",
+        "replay_sha256": "91115eaee3e05586ad5f761e918593bff833975ba50f0b05a4fa3aded48cb4bd",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.RatDivisionScope.intCast_div_eq_divInt",
+          "comparison_path": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+          "comparison_sha256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+          "fresh_import_path": "survey/rat-division/receipts/rat_product_cross_reduce/CheckScopeImport.lean",
+          "fresh_import_sha256": "faa19633354c21412974f8190aa15a064b32cbdcb2fbb50a23388f671ff58aea",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized": true,
+          "normalized_type": "∀ (n d : Int), rdiv Replay.arithmetic (rint n) (rint d)=divSigned n d",
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "fresh_import_report_path": "survey/rat-division/receipts/rat_product_cross_reduce/ExactImport-intCast_div_eq_divInt.log",
+          "fresh_import_report_sha256": "f3a79d0a13a6b315c045d3ca97f747c835e4055df40352c3e265f925b8fd758e"
+        }
+      },
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalized": true,
+      "normalizedType": "∀ (n d : Int), rdiv Replay.arithmetic (rint n) (rint d)=divSigned n d",
+      "bridgeDependencies": [
+        {
+          "path": "survey/rat-division/RatDivisionBridge.lean",
+          "sha256": "7195f8cc762063c9fc0794fc5fd404b733c5e39c149ddd22aa7c83f90e22f19c",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-product/RatProductBridge.lean",
+          "sha256": "c2acc8cc4c9f73b854c5e4755ba8d51b7d60e61532a6ea6b4a84eca0219679d9",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-signed-normalize/RatSignedNormalizeBridge.lean",
+          "sha256": "5bff95d017cbee7110f631705dde1460bebbec31031fc0b31a221c06c5ae20c4",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-normalize/RatNormalizeBridge.lean",
+          "sha256": "f848e2170fa414652c4e9b0bebcc39a3218cc85432a98ffa138cf26de3101b17",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-order/RatOrderBridge.lean",
+          "sha256": "80848ba51f0abd9966609071b9f5786143a003e6d773d82690853c92d10c9ce3",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-core/RatCoreBridge.lean",
+          "sha256": "b27c22c710408c30fa65e7477d48baf58977b1035b4dca517dca86d92f07aae8",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "Rat.natCast_div_eq_divInt",
+      "sourceKind": "theorem",
+      "encodingRoute": "rat-field-division-cross-gcd-graph",
+      "arithmeticStatement": "(∀ n0 : Nat, (∀ n1 : Nat, (∀ n2 : Nat, (∀ n3 : Nat, (∀ n4 : Nat, (∀ n5 : Nat, (∀ n6 : Nat, (∀ n7 : Nat, (∀ n8 : Nat, (∀ n9 : Nat, ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (n10 = 1)))) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (n10 = 1)))) → (((∃ n10 : Nat, ((n4 * n10) = n0)) ∧ ((∃ n10 : Nat, ((n4 * n10) = n3)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (∃ n11 : Nat, ((n10 * n11) = n4))))))) → (((∃ n10 : Nat, ((n5 * n10) = n1)) ∧ ((∃ n10 : Nat, ((n5 * n10) = n2)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (∃ n11 : Nat, ((n10 * n11) = n5))))))) → ((0 < n4) → ((0 < n5) → (((n4 * n6) = n0) → (((n5 * n7) = n1) → (((n5 * n8) = n2) → (((n4 * n9) = n3) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n6 * n7))) → ((∃ n11 : Nat, ((n10 * n11) = (n8 * n9))) → (n10 = 1)))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n0 * n1))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n2 * n3))) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n0 * n1))) → ((∃ n11 : Nat, ((n10 * n11) = (n2 * n3))) → (∃ n11 : Nat, ((n10 * n11) = (n4 * n5)))))))))))))))))))))))))))))",
+      "bridge": "Peanlib.RatDivisionScope.natCast_div_eq_divInt",
+      "bridgeFile": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+      "bridgeSHA256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/rat-product/receipts/rat_product_cross_reduce/evidence.json",
+        "task_sha256": "f8dbe0e8276dba11aa8ec3ffef4c46934872e14c7d4784bd31f2e5e6388b2f8b",
+        "proof_sha256": "db3ecd211fae88aa0e8fd9287fbff134f956b67cad0b64be8f72f6b854f7f7d5",
+        "replay_sha256": "91115eaee3e05586ad5f761e918593bff833975ba50f0b05a4fa3aded48cb4bd",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.RatDivisionScope.natCast_div_eq_divInt",
+          "comparison_path": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+          "comparison_sha256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+          "fresh_import_path": "survey/rat-division/receipts/rat_product_cross_reduce/CheckScopeImport.lean",
+          "fresh_import_sha256": "faa19633354c21412974f8190aa15a064b32cbdcb2fbb50a23388f671ff58aea",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized": true,
+          "normalized_type": "∀ (n d : Nat), rdiv Replay.arithmetic (rnat n) (rnat d)=divSigned (Int.ofNat n) (Int.ofNat d)",
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "fresh_import_report_path": "survey/rat-division/receipts/rat_product_cross_reduce/ExactImport-natCast_div_eq_divInt.log",
+          "fresh_import_report_sha256": "6a7f9af613f775d616b93bea0176bf8bd3d896b54b019a50c42fd4126fa1e06d"
+        }
+      },
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalized": true,
+      "normalizedType": "∀ (n d : Nat), rdiv Replay.arithmetic (rnat n) (rnat d)=divSigned (Int.ofNat n) (Int.ofNat d)",
+      "bridgeDependencies": [
+        {
+          "path": "survey/rat-division/RatDivisionBridge.lean",
+          "sha256": "7195f8cc762063c9fc0794fc5fd404b733c5e39c149ddd22aa7c83f90e22f19c",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-product/RatProductBridge.lean",
+          "sha256": "c2acc8cc4c9f73b854c5e4755ba8d51b7d60e61532a6ea6b4a84eca0219679d9",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-signed-normalize/RatSignedNormalizeBridge.lean",
+          "sha256": "5bff95d017cbee7110f631705dde1460bebbec31031fc0b31a221c06c5ae20c4",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-normalize/RatNormalizeBridge.lean",
+          "sha256": "f848e2170fa414652c4e9b0bebcc39a3218cc85432a98ffa138cf26de3101b17",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-order/RatOrderBridge.lean",
+          "sha256": "80848ba51f0abd9966609071b9f5786143a003e6d773d82690853c92d10c9ce3",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-core/RatCoreBridge.lean",
+          "sha256": "b27c22c710408c30fa65e7477d48baf58977b1035b4dca517dca86d92f07aae8",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "Rat.num_div_eq_of_coprime",
+      "sourceKind": "theorem",
+      "encodingRoute": "rat-field-division-cross-gcd-graph",
+      "arithmeticStatement": "(∀ n0 : Nat, (∀ n1 : Nat, (∀ n2 : Nat, (∀ n3 : Nat, (∀ n4 : Nat, (∀ n5 : Nat, (∀ n6 : Nat, (∀ n7 : Nat, (∀ n8 : Nat, (∀ n9 : Nat, ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (n10 = 1)))) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (n10 = 1)))) → (((∃ n10 : Nat, ((n4 * n10) = n0)) ∧ ((∃ n10 : Nat, ((n4 * n10) = n3)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (∃ n11 : Nat, ((n10 * n11) = n4))))))) → (((∃ n10 : Nat, ((n5 * n10) = n1)) ∧ ((∃ n10 : Nat, ((n5 * n10) = n2)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (∃ n11 : Nat, ((n10 * n11) = n5))))))) → ((0 < n4) → ((0 < n5) → (((n4 * n6) = n0) → (((n5 * n7) = n1) → (((n5 * n8) = n2) → (((n4 * n9) = n3) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n6 * n7))) → ((∃ n11 : Nat, ((n10 * n11) = (n8 * n9))) → (n10 = 1)))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n0 * n1))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n2 * n3))) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n0 * n1))) → ((∃ n11 : Nat, ((n10 * n11) = (n2 * n3))) → (∃ n11 : Nat, ((n10 * n11) = (n4 * n5)))))))))))))))))))))))))))))",
+      "bridge": "Peanlib.RatDivisionScope.num_div_eq_of_coprime",
+      "bridgeFile": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+      "bridgeSHA256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/rat-product/receipts/rat_product_cross_reduce/evidence.json",
+        "task_sha256": "f8dbe0e8276dba11aa8ec3ffef4c46934872e14c7d4784bd31f2e5e6388b2f8b",
+        "proof_sha256": "db3ecd211fae88aa0e8fd9287fbff134f956b67cad0b64be8f72f6b854f7f7d5",
+        "replay_sha256": "91115eaee3e05586ad5f761e918593bff833975ba50f0b05a4fa3aded48cb4bd",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.RatDivisionScope.num_div_eq_of_coprime",
+          "comparison_path": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+          "comparison_sha256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+          "fresh_import_path": "survey/rat-division/receipts/rat_product_cross_reduce/CheckScopeImport.lean",
+          "fresh_import_sha256": "faa19633354c21412974f8190aa15a064b32cbdcb2fbb50a23388f671ff58aea",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized": true,
+          "normalized_type": "∀ {a b : Int} (hb0 : 0<b) (h : Nat.Coprime a.natAbs b.natAbs), (rdiv Replay.arithmetic (rint a) (rint b)).num=a",
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "fresh_import_report_path": "survey/rat-division/receipts/rat_product_cross_reduce/ExactImport-num_div_eq_of_coprime.log",
+          "fresh_import_report_sha256": "7f8e176a231a357c2c0a320caa2c236068e5c85e3af13c68e5d03967df7ac6b6"
+        }
+      },
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalized": true,
+      "normalizedType": "∀ {a b : Int} (hb0 : 0<b) (h : Nat.Coprime a.natAbs b.natAbs), (rdiv Replay.arithmetic (rint a) (rint b)).num=a",
+      "bridgeDependencies": [
+        {
+          "path": "survey/rat-division/RatDivisionBridge.lean",
+          "sha256": "7195f8cc762063c9fc0794fc5fd404b733c5e39c149ddd22aa7c83f90e22f19c",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-product/RatProductBridge.lean",
+          "sha256": "c2acc8cc4c9f73b854c5e4755ba8d51b7d60e61532a6ea6b4a84eca0219679d9",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-signed-normalize/RatSignedNormalizeBridge.lean",
+          "sha256": "5bff95d017cbee7110f631705dde1460bebbec31031fc0b31a221c06c5ae20c4",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-normalize/RatNormalizeBridge.lean",
+          "sha256": "f848e2170fa414652c4e9b0bebcc39a3218cc85432a98ffa138cf26de3101b17",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-order/RatOrderBridge.lean",
+          "sha256": "80848ba51f0abd9966609071b9f5786143a003e6d773d82690853c92d10c9ce3",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-core/RatCoreBridge.lean",
+          "sha256": "b27c22c710408c30fa65e7477d48baf58977b1035b4dca517dca86d92f07aae8",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "Rat.den_div_eq_of_coprime",
+      "sourceKind": "theorem",
+      "encodingRoute": "rat-field-division-cross-gcd-graph",
+      "arithmeticStatement": "(∀ n0 : Nat, (∀ n1 : Nat, (∀ n2 : Nat, (∀ n3 : Nat, (∀ n4 : Nat, (∀ n5 : Nat, (∀ n6 : Nat, (∀ n7 : Nat, (∀ n8 : Nat, (∀ n9 : Nat, ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (n10 = 1)))) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (n10 = 1)))) → (((∃ n10 : Nat, ((n4 * n10) = n0)) ∧ ((∃ n10 : Nat, ((n4 * n10) = n3)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (∃ n11 : Nat, ((n10 * n11) = n4))))))) → (((∃ n10 : Nat, ((n5 * n10) = n1)) ∧ ((∃ n10 : Nat, ((n5 * n10) = n2)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (∃ n11 : Nat, ((n10 * n11) = n5))))))) → ((0 < n4) → ((0 < n5) → (((n4 * n6) = n0) → (((n5 * n7) = n1) → (((n5 * n8) = n2) → (((n4 * n9) = n3) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n6 * n7))) → ((∃ n11 : Nat, ((n10 * n11) = (n8 * n9))) → (n10 = 1)))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n0 * n1))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n2 * n3))) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n0 * n1))) → ((∃ n11 : Nat, ((n10 * n11) = (n2 * n3))) → (∃ n11 : Nat, ((n10 * n11) = (n4 * n5)))))))))))))))))))))))))))))",
+      "bridge": "Peanlib.RatDivisionScope.den_div_eq_of_coprime",
+      "bridgeFile": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+      "bridgeSHA256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/rat-product/receipts/rat_product_cross_reduce/evidence.json",
+        "task_sha256": "f8dbe0e8276dba11aa8ec3ffef4c46934872e14c7d4784bd31f2e5e6388b2f8b",
+        "proof_sha256": "db3ecd211fae88aa0e8fd9287fbff134f956b67cad0b64be8f72f6b854f7f7d5",
+        "replay_sha256": "91115eaee3e05586ad5f761e918593bff833975ba50f0b05a4fa3aded48cb4bd",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.RatDivisionScope.den_div_eq_of_coprime",
+          "comparison_path": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+          "comparison_sha256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+          "fresh_import_path": "survey/rat-division/receipts/rat_product_cross_reduce/CheckScopeImport.lean",
+          "fresh_import_sha256": "faa19633354c21412974f8190aa15a064b32cbdcb2fbb50a23388f671ff58aea",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized": true,
+          "normalized_type": "∀ {a b : Int} (hb0 : 0<b) (h : Nat.Coprime a.natAbs b.natAbs), Int.ofNat (rdiv Replay.arithmetic (rint a) (rint b)).den=b",
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "fresh_import_report_path": "survey/rat-division/receipts/rat_product_cross_reduce/ExactImport-den_div_eq_of_coprime.log",
+          "fresh_import_report_sha256": "035bf717b7873823ff63e8aa81f3b41ad90e2edc62e991bc109f95f76a1bdd2e"
+        }
+      },
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalized": true,
+      "normalizedType": "∀ {a b : Int} (hb0 : 0<b) (h : Nat.Coprime a.natAbs b.natAbs), Int.ofNat (rdiv Replay.arithmetic (rint a) (rint b)).den=b",
+      "bridgeDependencies": [
+        {
+          "path": "survey/rat-division/RatDivisionBridge.lean",
+          "sha256": "7195f8cc762063c9fc0794fc5fd404b733c5e39c149ddd22aa7c83f90e22f19c",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-product/RatProductBridge.lean",
+          "sha256": "c2acc8cc4c9f73b854c5e4755ba8d51b7d60e61532a6ea6b4a84eca0219679d9",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-signed-normalize/RatSignedNormalizeBridge.lean",
+          "sha256": "5bff95d017cbee7110f631705dde1460bebbec31031fc0b31a221c06c5ae20c4",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-normalize/RatNormalizeBridge.lean",
+          "sha256": "f848e2170fa414652c4e9b0bebcc39a3218cc85432a98ffa138cf26de3101b17",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-order/RatOrderBridge.lean",
+          "sha256": "80848ba51f0abd9966609071b9f5786143a003e6d773d82690853c92d10c9ce3",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-core/RatCoreBridge.lean",
+          "sha256": "b27c22c710408c30fa65e7477d48baf58977b1035b4dca517dca86d92f07aae8",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "Rat.div_int_inj",
+      "sourceKind": "theorem",
+      "encodingRoute": "rat-field-division-cross-gcd-graph",
+      "arithmeticStatement": "(∀ n0 : Nat, (∀ n1 : Nat, (∀ n2 : Nat, (∀ n3 : Nat, (∀ n4 : Nat, (∀ n5 : Nat, (∀ n6 : Nat, (∀ n7 : Nat, (∀ n8 : Nat, (∀ n9 : Nat, ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (n10 = 1)))) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (n10 = 1)))) → (((∃ n10 : Nat, ((n4 * n10) = n0)) ∧ ((∃ n10 : Nat, ((n4 * n10) = n3)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (∃ n11 : Nat, ((n10 * n11) = n4))))))) → (((∃ n10 : Nat, ((n5 * n10) = n1)) ∧ ((∃ n10 : Nat, ((n5 * n10) = n2)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (∃ n11 : Nat, ((n10 * n11) = n5))))))) → ((0 < n4) → ((0 < n5) → (((n4 * n6) = n0) → (((n5 * n7) = n1) → (((n5 * n8) = n2) → (((n4 * n9) = n3) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n6 * n7))) → ((∃ n11 : Nat, ((n10 * n11) = (n8 * n9))) → (n10 = 1)))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n0 * n1))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n2 * n3))) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n0 * n1))) → ((∃ n11 : Nat, ((n10 * n11) = (n2 * n3))) → (∃ n11 : Nat, ((n10 * n11) = (n4 * n5)))))))))))))))))))))))))))))",
+      "bridge": "Peanlib.RatDivisionScope.div_int_inj",
+      "bridgeFile": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+      "bridgeSHA256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/rat-product/receipts/rat_product_cross_reduce/evidence.json",
+        "task_sha256": "f8dbe0e8276dba11aa8ec3ffef4c46934872e14c7d4784bd31f2e5e6388b2f8b",
+        "proof_sha256": "db3ecd211fae88aa0e8fd9287fbff134f956b67cad0b64be8f72f6b854f7f7d5",
+        "replay_sha256": "91115eaee3e05586ad5f761e918593bff833975ba50f0b05a4fa3aded48cb4bd",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.RatDivisionScope.div_int_inj",
+          "comparison_path": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+          "comparison_sha256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+          "fresh_import_path": "survey/rat-division/receipts/rat_product_cross_reduce/CheckScopeImport.lean",
+          "fresh_import_sha256": "faa19633354c21412974f8190aa15a064b32cbdcb2fbb50a23388f671ff58aea",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized": true,
+          "normalized_type": "∀ {a b c d : Int} (hb0 : 0<b) (hd0 : 0<d) (h1 : Nat.Coprime a.natAbs b.natAbs) (h2 : Nat.Coprime c.natAbs d.natAbs) (h : rdiv Replay.arithmetic (rint a) (rint b)=rdiv Replay.arithmetic (rint c) (rint d)), a=c ∧ b=d",
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "fresh_import_report_path": "survey/rat-division/receipts/rat_product_cross_reduce/ExactImport-div_int_inj.log",
+          "fresh_import_report_sha256": "92eaf1614c0fe5dfb08e33e5a8d2abcbfd981fdcc31b2843c92d5e0913ea63d8"
+        }
+      },
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalized": true,
+      "normalizedType": "∀ {a b c d : Int} (hb0 : 0<b) (hd0 : 0<d) (h1 : Nat.Coprime a.natAbs b.natAbs) (h2 : Nat.Coprime c.natAbs d.natAbs) (h : rdiv Replay.arithmetic (rint a) (rint b)=rdiv Replay.arithmetic (rint c) (rint d)), a=c ∧ b=d",
+      "bridgeDependencies": [
+        {
+          "path": "survey/rat-division/RatDivisionBridge.lean",
+          "sha256": "7195f8cc762063c9fc0794fc5fd404b733c5e39c149ddd22aa7c83f90e22f19c",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-product/RatProductBridge.lean",
+          "sha256": "c2acc8cc4c9f73b854c5e4755ba8d51b7d60e61532a6ea6b4a84eca0219679d9",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-signed-normalize/RatSignedNormalizeBridge.lean",
+          "sha256": "5bff95d017cbee7110f631705dde1460bebbec31031fc0b31a221c06c5ae20c4",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-normalize/RatNormalizeBridge.lean",
+          "sha256": "f848e2170fa414652c4e9b0bebcc39a3218cc85432a98ffa138cf26de3101b17",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-order/RatOrderBridge.lean",
+          "sha256": "80848ba51f0abd9966609071b9f5786143a003e6d773d82690853c92d10c9ce3",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-core/RatCoreBridge.lean",
+          "sha256": "b27c22c710408c30fa65e7477d48baf58977b1035b4dca517dca86d92f07aae8",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "Rat.exists_eq_mul_div_num_and_eq_mul_div_den",
+      "sourceKind": "theorem",
+      "encodingRoute": "rat-field-division-cross-gcd-graph",
+      "arithmeticStatement": "(∀ n0 : Nat, (∀ n1 : Nat, (∀ n2 : Nat, (∀ n3 : Nat, (∀ n4 : Nat, (∀ n5 : Nat, (∀ n6 : Nat, (∀ n7 : Nat, (∀ n8 : Nat, (∀ n9 : Nat, ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (n10 = 1)))) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (n10 = 1)))) → (((∃ n10 : Nat, ((n4 * n10) = n0)) ∧ ((∃ n10 : Nat, ((n4 * n10) = n3)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (∃ n11 : Nat, ((n10 * n11) = n4))))))) → (((∃ n10 : Nat, ((n5 * n10) = n1)) ∧ ((∃ n10 : Nat, ((n5 * n10) = n2)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (∃ n11 : Nat, ((n10 * n11) = n5))))))) → ((0 < n4) → ((0 < n5) → (((n4 * n6) = n0) → (((n5 * n7) = n1) → (((n5 * n8) = n2) → (((n4 * n9) = n3) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n6 * n7))) → ((∃ n11 : Nat, ((n10 * n11) = (n8 * n9))) → (n10 = 1)))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n0 * n1))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n2 * n3))) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n0 * n1))) → ((∃ n11 : Nat, ((n10 * n11) = (n2 * n3))) → (∃ n11 : Nat, ((n10 * n11) = (n4 * n5)))))))))))))))))))))))))))))",
+      "bridge": "Peanlib.RatDivisionScope.exists_eq_mul_div_num_and_eq_mul_div_den",
+      "bridgeFile": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+      "bridgeSHA256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/rat-product/receipts/rat_product_cross_reduce/evidence.json",
+        "task_sha256": "f8dbe0e8276dba11aa8ec3ffef4c46934872e14c7d4784bd31f2e5e6388b2f8b",
+        "proof_sha256": "db3ecd211fae88aa0e8fd9287fbff134f956b67cad0b64be8f72f6b854f7f7d5",
+        "replay_sha256": "91115eaee3e05586ad5f761e918593bff833975ba50f0b05a4fa3aded48cb4bd",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.RatDivisionScope.exists_eq_mul_div_num_and_eq_mul_div_den",
+          "comparison_path": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+          "comparison_sha256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+          "fresh_import_path": "survey/rat-division/receipts/rat_product_cross_reduce/CheckScopeImport.lean",
+          "fresh_import_sha256": "faa19633354c21412974f8190aa15a064b32cbdcb2fbb50a23388f671ff58aea",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized": true,
+          "normalized_type": "∀ (n : Int) {d : Int} (d_ne_zero : d≠0), ∃ c : Int, n=Int.mul c (rdiv Replay.arithmetic (rint n) (rint d)).num ∧ d=Int.mul c (Int.ofNat (rdiv Replay.arithmetic (rint n) (rint d)).den)",
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "fresh_import_report_path": "survey/rat-division/receipts/rat_product_cross_reduce/ExactImport-exists_eq_mul_div_num_and_eq_mul_div_den.log",
+          "fresh_import_report_sha256": "2d6b6a6aa269d4938562dbb70e9bfb292fdb006fc24bebc5f1aaafe9f55cf23e"
+        }
+      },
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalized": true,
+      "normalizedType": "∀ (n : Int) {d : Int} (d_ne_zero : d≠0), ∃ c : Int, n=Int.mul c (rdiv Replay.arithmetic (rint n) (rint d)).num ∧ d=Int.mul c (Int.ofNat (rdiv Replay.arithmetic (rint n) (rint d)).den)",
+      "bridgeDependencies": [
+        {
+          "path": "survey/rat-division/RatDivisionBridge.lean",
+          "sha256": "7195f8cc762063c9fc0794fc5fd404b733c5e39c149ddd22aa7c83f90e22f19c",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-product/RatProductBridge.lean",
+          "sha256": "c2acc8cc4c9f73b854c5e4755ba8d51b7d60e61532a6ea6b4a84eca0219679d9",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-signed-normalize/RatSignedNormalizeBridge.lean",
+          "sha256": "5bff95d017cbee7110f631705dde1460bebbec31031fc0b31a221c06c5ae20c4",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-normalize/RatNormalizeBridge.lean",
+          "sha256": "f848e2170fa414652c4e9b0bebcc39a3218cc85432a98ffa138cf26de3101b17",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-order/RatOrderBridge.lean",
+          "sha256": "80848ba51f0abd9966609071b9f5786143a003e6d773d82690853c92d10c9ce3",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-core/RatCoreBridge.lean",
+          "sha256": "b27c22c710408c30fa65e7477d48baf58977b1035b4dca517dca86d92f07aae8",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "Rat.den_div_intCast_eq_one_iff",
+      "sourceKind": "theorem",
+      "encodingRoute": "rat-field-division-cross-gcd-graph",
+      "arithmeticStatement": "(∀ n0 : Nat, (∀ n1 : Nat, (∀ n2 : Nat, (∀ n3 : Nat, (∀ n4 : Nat, (∀ n5 : Nat, (∀ n6 : Nat, (∀ n7 : Nat, (∀ n8 : Nat, (∀ n9 : Nat, ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (n10 = 1)))) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (n10 = 1)))) → (((∃ n10 : Nat, ((n4 * n10) = n0)) ∧ ((∃ n10 : Nat, ((n4 * n10) = n3)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (∃ n11 : Nat, ((n10 * n11) = n4))))))) → (((∃ n10 : Nat, ((n5 * n10) = n1)) ∧ ((∃ n10 : Nat, ((n5 * n10) = n2)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (∃ n11 : Nat, ((n10 * n11) = n5))))))) → ((0 < n4) → ((0 < n5) → (((n4 * n6) = n0) → (((n5 * n7) = n1) → (((n5 * n8) = n2) → (((n4 * n9) = n3) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n6 * n7))) → ((∃ n11 : Nat, ((n10 * n11) = (n8 * n9))) → (n10 = 1)))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n0 * n1))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n2 * n3))) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n0 * n1))) → ((∃ n11 : Nat, ((n10 * n11) = (n2 * n3))) → (∃ n11 : Nat, ((n10 * n11) = (n4 * n5)))))))))))))))))))))))))))))",
+      "bridge": "Peanlib.RatDivisionScope.den_div_intCast_eq_one_iff",
+      "bridgeFile": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+      "bridgeSHA256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/rat-product/receipts/rat_product_cross_reduce/evidence.json",
+        "task_sha256": "f8dbe0e8276dba11aa8ec3ffef4c46934872e14c7d4784bd31f2e5e6388b2f8b",
+        "proof_sha256": "db3ecd211fae88aa0e8fd9287fbff134f956b67cad0b64be8f72f6b854f7f7d5",
+        "replay_sha256": "91115eaee3e05586ad5f761e918593bff833975ba50f0b05a4fa3aded48cb4bd",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.RatDivisionScope.den_div_intCast_eq_one_iff",
+          "comparison_path": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+          "comparison_sha256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+          "fresh_import_path": "survey/rat-division/receipts/rat_product_cross_reduce/CheckScopeImport.lean",
+          "fresh_import_sha256": "faa19633354c21412974f8190aa15a064b32cbdcb2fbb50a23388f671ff58aea",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized": true,
+          "normalized_type": "∀ (m n : Int) (hn : n≠0), (rdiv Replay.arithmetic (rint m) (rint n)).den=1 ↔ idvd n m",
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "fresh_import_report_path": "survey/rat-division/receipts/rat_product_cross_reduce/ExactImport-den_div_intCast_eq_one_iff.log",
+          "fresh_import_report_sha256": "2f686be483afb253b5c9f6c0997a5dca747f0d4cfc99fe741ebf4ffbf2e7fba6"
+        }
+      },
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalized": true,
+      "normalizedType": "∀ (m n : Int) (hn : n≠0), (rdiv Replay.arithmetic (rint m) (rint n)).den=1 ↔ idvd n m",
+      "bridgeDependencies": [
+        {
+          "path": "survey/rat-division/RatDivisionBridge.lean",
+          "sha256": "7195f8cc762063c9fc0794fc5fd404b733c5e39c149ddd22aa7c83f90e22f19c",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-product/RatProductBridge.lean",
+          "sha256": "c2acc8cc4c9f73b854c5e4755ba8d51b7d60e61532a6ea6b4a84eca0219679d9",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-signed-normalize/RatSignedNormalizeBridge.lean",
+          "sha256": "5bff95d017cbee7110f631705dde1460bebbec31031fc0b31a221c06c5ae20c4",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-normalize/RatNormalizeBridge.lean",
+          "sha256": "f848e2170fa414652c4e9b0bebcc39a3218cc85432a98ffa138cf26de3101b17",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-order/RatOrderBridge.lean",
+          "sha256": "80848ba51f0abd9966609071b9f5786143a003e6d773d82690853c92d10c9ce3",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-core/RatCoreBridge.lean",
+          "sha256": "b27c22c710408c30fa65e7477d48baf58977b1035b4dca517dca86d92f07aae8",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "Rat.den_div_natCast_eq_one_iff",
+      "sourceKind": "theorem",
+      "encodingRoute": "rat-field-division-cross-gcd-graph",
+      "arithmeticStatement": "(∀ n0 : Nat, (∀ n1 : Nat, (∀ n2 : Nat, (∀ n3 : Nat, (∀ n4 : Nat, (∀ n5 : Nat, (∀ n6 : Nat, (∀ n7 : Nat, (∀ n8 : Nat, (∀ n9 : Nat, ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (n10 = 1)))) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (n10 = 1)))) → (((∃ n10 : Nat, ((n4 * n10) = n0)) ∧ ((∃ n10 : Nat, ((n4 * n10) = n3)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n0)) → ((∃ n11 : Nat, ((n10 * n11) = n3)) → (∃ n11 : Nat, ((n10 * n11) = n4))))))) → (((∃ n10 : Nat, ((n5 * n10) = n1)) ∧ ((∃ n10 : Nat, ((n5 * n10) = n2)) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = n1)) → ((∃ n11 : Nat, ((n10 * n11) = n2)) → (∃ n11 : Nat, ((n10 * n11) = n5))))))) → ((0 < n4) → ((0 < n5) → (((n4 * n6) = n0) → (((n5 * n7) = n1) → (((n5 * n8) = n2) → (((n4 * n9) = n3) → ((∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n6 * n7))) → ((∃ n11 : Nat, ((n10 * n11) = (n8 * n9))) → (n10 = 1)))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n0 * n1))) ∧ ((∃ n10 : Nat, (((n4 * n5) * n10) = (n2 * n3))) ∧ (∀ n10 : Nat, ((∃ n11 : Nat, ((n10 * n11) = (n0 * n1))) → ((∃ n11 : Nat, ((n10 * n11) = (n2 * n3))) → (∃ n11 : Nat, ((n10 * n11) = (n4 * n5)))))))))))))))))))))))))))))",
+      "bridge": "Peanlib.RatDivisionScope.den_div_natCast_eq_one_iff",
+      "bridgeFile": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+      "bridgeSHA256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/rat-product/receipts/rat_product_cross_reduce/evidence.json",
+        "task_sha256": "f8dbe0e8276dba11aa8ec3ffef4c46934872e14c7d4784bd31f2e5e6388b2f8b",
+        "proof_sha256": "db3ecd211fae88aa0e8fd9287fbff134f956b67cad0b64be8f72f6b854f7f7d5",
+        "replay_sha256": "91115eaee3e05586ad5f761e918593bff833975ba50f0b05a4fa3aded48cb4bd",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.RatDivisionScope.den_div_natCast_eq_one_iff",
+          "comparison_path": "survey/rat-division/receipts/rat_product_cross_reduce/ScopeExact.lean",
+          "comparison_sha256": "9937a77d6346d9e7ddccae711f520b8d9dd6e5433575218459a3c1268c7acfae",
+          "fresh_import_path": "survey/rat-division/receipts/rat_product_cross_reduce/CheckScopeImport.lean",
+          "fresh_import_sha256": "faa19633354c21412974f8190aa15a064b32cbdcb2fbb50a23388f671ff58aea",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized": true,
+          "normalized_type": "∀ (m n : Nat) (hn : n≠0), (rdiv Replay.arithmetic (rnat m) (rnat n)).den=1 ↔ n∣m",
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "fresh_import_report_path": "survey/rat-division/receipts/rat_product_cross_reduce/ExactImport-den_div_natCast_eq_one_iff.log",
+          "fresh_import_report_sha256": "8ae44a0dea7c3df0d96f8cc088c07264c2f11a9a8bd72d9099f7074294f863c1"
+        }
+      },
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalized": true,
+      "normalizedType": "∀ (m n : Nat) (hn : n≠0), (rdiv Replay.arithmetic (rnat m) (rnat n)).den=1 ↔ n∣m",
+      "bridgeDependencies": [
+        {
+          "path": "survey/rat-division/RatDivisionBridge.lean",
+          "sha256": "7195f8cc762063c9fc0794fc5fd404b733c5e39c149ddd22aa7c83f90e22f19c",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-product/RatProductBridge.lean",
+          "sha256": "c2acc8cc4c9f73b854c5e4755ba8d51b7d60e61532a6ea6b4a84eca0219679d9",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-signed-normalize/RatSignedNormalizeBridge.lean",
+          "sha256": "5bff95d017cbee7110f631705dde1460bebbec31031fc0b31a221c06c5ae20c4",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-normalize/RatNormalizeBridge.lean",
+          "sha256": "f848e2170fa414652c4e9b0bebcc39a3218cc85432a98ffa138cf26de3101b17",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-order/RatOrderBridge.lean",
+          "sha256": "80848ba51f0abd9966609071b9f5786143a003e6d773d82690853c92d10c9ce3",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-core/RatCoreBridge.lean",
+          "sha256": "b27c22c710408c30fa65e7477d48baf58977b1035b4dca517dca86d92f07aae8",
+          "axioms": []
+        },
+        {
+          "path": "survey/pnat-gcd/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        }
+      ]
+    }
+  ]
+}

@@ -117,6 +117,39 @@ or linear task. Reproduce the exact host evidence using the source-match
 artifact paths and cohort instructions if you need the original Mathlib
 spelling.
 
+### Optional batch audit of supplementary exact receipts
+
+The batch command does not change the coverage ledger, register new lemmas,
+or infer a source-type proof from a matching PA task. It requires an explicit
+selection and mode:
+
+    node tools/audit-source-certificates.mjs --mode source-host-records --cohort scope-proofs --limit 10
+    node tools/audit-source-certificates.mjs --mode pa-replay --name Nat.div2_zero --name Int.natAbs_surjective --jobs 2
+
+Repeat `--name` for exact source names or `--cohort` for directories under
+`survey/` (matching recorded evidence paths). These selectors are mutually
+exclusive. `--all` requires an explicit `--limit`. Use the report's
+`selection.nextOffset` and its `scopeLedgerSHA256` to page over an unchanged
+ledger; named sources may also be rerun separately. Parallel replay workers
+default to one and are capped at eight.
+
+The `source-host-records` mode checks current pinned host artifacts, paths,
+hashes, normalization metadata, and archived PA receipt audit, but does not
+run a new Mathlib import or Lean kernel check. `pa-replay` additionally invokes
+the pinned Peanis checker/kernel and independently compiles stock Lean replay
+for each unique actual task/proof/replay lineage. Identical bytes can serve
+multiple separately audited source aliases; each archived host proof and
+artifact location remains explicit. Fresh PA checks do not freshly validate
+the source theorem's type conversion or Mathlib import. Reproduce those using
+their separate cohort host build instructions. Pending matches and unknown
+names fail, and no mode creates coverage credit.
+
+The diagnostic writes one JSON report to stdout; exit 1 means an audited source
+or PA replay failed and exit 2 means an invalid invocation or unstable ledger.
+Reports are diagnostics, not reusable trust tokens. There is no persistent
+success cache. Run `node tests/source-certificate-audit.mjs` for the record
+regression or add `--replay` for a bounded actual fresh PA replay test.
+
 ## Exact Mathlib aliases
 
 For canonical exact library matches, use `node peanlib.mjs module NEW_DIRECTORY --mathlib NAME ...` when you need Mathlib-compatible constants. Supplementary source certificates and their archived exact host proofs are handled separately as above. Set `MATHLIB_ROOT` and, for a dependency, `MATHLIB_WORKSPACE`. Use `--lean-path` only in an existing pinned environment. MCP accepts `mathlib` set to `lake` or `lean-path`. Use the returned `exact.name` from `peanlib_mathlib` in `import AsMathlib`. The separate module `Peanlib` continues to work alone.
