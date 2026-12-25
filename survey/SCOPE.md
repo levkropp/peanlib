@@ -348,3 +348,15 @@ source names with internal question/exclamation marks are now safely
 constructed as explicit Lean.Name values; unsafe strings remain
 rejected. Dedicated checker and slean conversion research are separate
 from production proof credit.
+
+## Separate verified semantic-equivalence evidence
+
+A first pilot, [Nat.ModEq.multisetSum_zero](multiset-semantic-lead/README.md),
+has a complete original source proposition and a PA-coded counterpart,
+with the actual stock Lean kernel verifying both directions of logical
+equivalence. The bridge uses exactly propext; the coded target itself and
+standalone PA replay have zero axiom dependencies. The original source
+proof is not used. The frozen packet includes fresh raw type checks,
+receipt hashes, and reproducible stock build instructions. This result
+does not count as an exact source port because the raw and coded types
+are not definitionally equal, and it grants no exact coverage credit.

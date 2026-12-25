@@ -1,0 +1,5 @@
+# Nat digit length and radix-power exact source coverage
+
+All certificates are independently replayed on pinned stock Lean. The PA digit length relation covers base 0 (empty or singleton), base 1 (unary length), and every base at least 2, including zero input. In the third branch the length is characterized by the adjacent radix powers; the graph bridge derives these bounds from the quotient recursion, not from any theorem being ported. The exact proofs use `Replay.exportedNegative`, and dependent aliases explicitly use the audited comparison theorem. Each source type is freshly checked against the stock pinned Mathlib declaration, preserving and reporting source type axiom dependencies independently from the saved theorem's zero dependencies.
+
+The scratch drivers expect their workspace at `.work/nat-digits20` under the repository root. `trial-len.mjs` runs proof planning; `verify.mjs` takes certificate ids; `graph.mjs` and `exact.mjs` take one id each and use the pinned Mathlib Lean path for exact import. Regenerate the source ledger with `package.mjs` only after fresh checks succeed.

@@ -49,11 +49,11 @@ native CakeML or slean result is authorized by
 this setting.
 
 <!-- progress:start -->
-**1104 standalone PA library lemmas** · 58 predicate templates · **2953 verified Mathlib source types** (626 canonical + 2327 supplementary exact ports).
+**1104 standalone PA library lemmas** · 58 predicate templates · **3000 verified Mathlib source types** (626 canonical + 2374 supplementary exact ports).
 
-Across the entire pinned tree, 2953 / 202064 possible theorem slots gives a conservative floor of **1.46141%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
+Across the entire pinned tree, 3000 / 202064 possible theorem slots gives a conservative floor of **1.48467%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
 
-**1706** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 1567 supplementary). 5 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
+**1732** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 1593 supplementary). 5 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
 <!-- progress:end -->
 
 ### Evidence-aware research scope
@@ -62,6 +62,14 @@ The [landmark tracker](https://levkropp.github.io/peanlib/landmarks.html) separa
 
 
 See the [research scope explorer](docs/scope.html) and [scope methodology](survey/SCOPE.md). The first source audit reconciled 257,452 declaration slots (202,064 theorem slots and 55,388 other declarations), with a **42,334-theorem source-only research queue**. The elaborated Lean type audit matched all 257,446 resolved declarations, expanding the current review queue to **54,087 theorem slots**. The queue is not a proven PA-eligible denominator. Supplementary exact ports are independently replayed and fresh-imported without axioms; see [scope proofs](survey/scope-proofs/README.md) and [signed/rational proofs](survey/signed-rational/README.md). The generated global coverage above automatically includes supplementary source matches without double-counting canonical ports. `node tools/library.mjs build` refreshes the generated README and website after a successful proof audit; `node tools/progress.mjs --write` refreshes the same output after an independent comparison-ledger change. GitHub Pages publishes the updated docs on each push. The existing exact proof coverage above remains independent of candidate encodings, external equivalences, and local PA certificate checks.
+
+**Separate verified-equivalence research:** [Nat.ModEq.multisetSum_zero](survey/multiset-semantic-lead/README.md)
+has a full first-order PA proof and a machine-checked bidirectional
+interpretation of the complete original Mathlib multiset proposition.
+The coded target and PA replay are axiom-free; the equivalence uses
+exactly propext in the stock Lean host. This is a verified semantic
+equivalence, not a definitionally exact source port, and adds zero
+to the exact-coverage numerator.
 
 
 The library includes order and arithmetic, truncated subtraction, distance, divisibility, quotient and remainder, modular congruence, parity, GCD, LCM, coprimality, Euler’s totient, natural powers, factorials, Fibonacci numbers, binomial coefficients, selections with repetition, rising and falling factorials, integer square roots, floor and ceiling logarithms, finite maps and permutations, coded arrays, sums, products and matrix indexing, signed integers and rational code arithmetic. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.

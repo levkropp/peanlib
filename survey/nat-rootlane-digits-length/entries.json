@@ -1,0 +1,570 @@
+[
+  {
+    "source": "Nat.base_pow_length_digits_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-digits-length-and-power-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ b m : Nat, 1<b → m≠0 → (Nat.pow b (cleanDigits b m).length)≤b*m",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",2,[\"v\",3]],[\"imp\",[\"not\",[\"=\",[\"v\",2],0]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"not\",[\"=\",[\"v\",2],0]],[\"=\",[\"v\",1],1]]]],[\"and\",[\"imp\",[\"=\",[\"v\",3],1],[\"=\",[\"v\",1],[\"v\",2]]],[\"imp\",[\"le\",2,[\"v\",3]],[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"and\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",6]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",8]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",9]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"lt\",[\"v\",3],[\"v\",0]]]],[\"imp\",[\"not\",[\"=\",[\"v\",2],0]],[\"and\",[\"lt\",0,[\"v\",1]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"v\",1]],[\"v\",3]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",9]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",10]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"le\",[\"v\",0],[\"v\",4]]]]]]]]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",7]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",8]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"le\",[\"v\",0],[\"*\",[\"v\",3],[\"v\",2]]]]]]]]]]]",
+    "bridge": "Peanlib.DigitLengthExact.exactPow",
+    "bridgeFile": "survey/nat-rootlane-digits-length/evidence/scope_dl_pow_bound/Exact.lean",
+    "bridgeSHA256": "d8263968d7640b2de7561a5688b130c2ad1f110f4360777de4bf807382ea1b9b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-digits-length/evidence/scope_dl_pow_bound/GraphBridge.lean",
+        "sha256": "27e778ceb74f842d7e0374d73040185f2a5942e43c35482d5c03d1c4e66ddc49",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_pow_bound/evidence.json",
+      "task_sha256": "adc1c4be549d297fd4bfa15eb0364df93c981cfbcf35879508b03c96adffc497",
+      "proof_sha256": "95f199f3a750d5b079f231f8ca65b147c75b3df5d0686d1e81471faeeeb92bc1",
+      "replay_sha256": "ed83ee2bc2ffad7e2c510fb656aa55494af1c3cc53428e069f11616c2f1cb487",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.DigitLengthExact.exactPow",
+        "comparison_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_pow_bound/Exact.lean",
+        "comparison_sha256": "d8263968d7640b2de7561a5688b130c2ad1f110f4360777de4bf807382ea1b9b",
+        "fresh_import_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_pow_bound/Check_exactPow.lean",
+        "fresh_import_sha256": "b171bb2f7db61e6d3863e68bebbb6b828b060223b9791d9a64809eccef661bfe",
+        "fresh_import_report_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_pow_bound/Check_exactPow.log",
+        "fresh_import_report_sha256": "09234896f1c6e368f4f34f9e4c63ba5806cffba2deeeb46d7be0ba2be31a61ff",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ b m : Nat, 1<b → m≠0 → (Nat.pow b (cleanDigits b m).length)≤b*m",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.base_pow_length_digits_le'",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-digits-length-and-power-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ b m : Nat, m≠0 → (Nat.pow (b+2) (cleanDigits (b+2) m).length)≤(b+2)*m",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",2,[\"v\",3]],[\"imp\",[\"not\",[\"=\",[\"v\",2],0]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"not\",[\"=\",[\"v\",2],0]],[\"=\",[\"v\",1],1]]]],[\"and\",[\"imp\",[\"=\",[\"v\",3],1],[\"=\",[\"v\",1],[\"v\",2]]],[\"imp\",[\"le\",2,[\"v\",3]],[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"and\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",6]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",8]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",9]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"lt\",[\"v\",3],[\"v\",0]]]],[\"imp\",[\"not\",[\"=\",[\"v\",2],0]],[\"and\",[\"lt\",0,[\"v\",1]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"v\",1]],[\"v\",3]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",9]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",10]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"le\",[\"v\",0],[\"v\",4]]]]]]]]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",7]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",8]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"le\",[\"v\",0],[\"*\",[\"v\",3],[\"v\",2]]]]]]]]]]]",
+    "bridge": "Peanlib.DigitLengthExact.exactPowShift",
+    "bridgeFile": "survey/nat-rootlane-digits-length/evidence/scope_dl_pow_bound/Exact.lean",
+    "bridgeSHA256": "d8263968d7640b2de7561a5688b130c2ad1f110f4360777de4bf807382ea1b9b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-digits-length/evidence/scope_dl_pow_bound/GraphBridge.lean",
+        "sha256": "27e778ceb74f842d7e0374d73040185f2a5942e43c35482d5c03d1c4e66ddc49",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_pow_bound/evidence.json",
+      "task_sha256": "adc1c4be549d297fd4bfa15eb0364df93c981cfbcf35879508b03c96adffc497",
+      "proof_sha256": "95f199f3a750d5b079f231f8ca65b147c75b3df5d0686d1e81471faeeeb92bc1",
+      "replay_sha256": "ed83ee2bc2ffad7e2c510fb656aa55494af1c3cc53428e069f11616c2f1cb487",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.DigitLengthExact.exactPowShift",
+        "comparison_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_pow_bound/Exact.lean",
+        "comparison_sha256": "d8263968d7640b2de7561a5688b130c2ad1f110f4360777de4bf807382ea1b9b",
+        "fresh_import_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_pow_bound/Check_exactPowShift.lean",
+        "fresh_import_sha256": "afe1d3993e8ab3b4547d1e22224956e66f75a106745389fd33d654bdd2a3029e",
+        "fresh_import_report_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_pow_bound/Check_exactPowShift.log",
+        "fresh_import_report_sha256": "a74fbdaf6890be96b20446518a413f59353a4a5fa25e3e4118a0017624489192",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ b m : Nat, m≠0 → (Nat.pow (b+2) (cleanDigits (b+2) m).length)≤(b+2)*m",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.digits_length_le_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-digits-length-and-power-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {b k : Nat}, 1<b → ∀ n : Nat, (cleanDigits b n).length≤k ↔ n<(Nat.pow b k)",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",2,[\"v\",4]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",4],0],[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",2],0]],[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"=\",[\"v\",2],1]]]],[\"and\",[\"imp\",[\"=\",[\"v\",4],1],[\"=\",[\"v\",2],[\"v\",3]]],[\"imp\",[\"le\",2,[\"v\",4]],[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",2],0]],[\"and\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",7]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",9]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",10]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",6]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"lt\",[\"v\",4],[\"v\",0]]]],[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"and\",[\"lt\",0,[\"v\",2]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"v\",1]],[\"v\",4]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",10]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",11]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"le\",[\"v\",0],[\"v\",5]]]]]]]]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",8]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",9]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"iff\",[\"le\",[\"v\",2],[\"v\",1]],[\"lt\",[\"v\",3],[\"v\",0]]]]]]]]]]]",
+    "bridge": "Peanlib.DigitLengthExact.exactLe",
+    "bridgeFile": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_le/Exact.lean",
+    "bridgeSHA256": "3d5a86cc41fd5a7e1a35473778076bf85206e56b7e066af8eed2f0edd1310a0d",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_le/GraphBridge.lean",
+        "sha256": "27e778ceb74f842d7e0374d73040185f2a5942e43c35482d5c03d1c4e66ddc49",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_le/evidence.json",
+      "task_sha256": "9489759b7766459c5c4491fbc20fd8be39ebd5ef1d6bbeb72ac4463c2df519f9",
+      "proof_sha256": "aef84c35b0b1b72632c03dfd25ea82ba1c3bb9cb321c58439cd303f9cba8066e",
+      "replay_sha256": "2d2557d95a2f660e9d52dd88e539ac3c9e350b23b55ae213fca6c0371ad21a0f",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.DigitLengthExact.exactLe",
+        "comparison_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_le/Exact.lean",
+        "comparison_sha256": "3d5a86cc41fd5a7e1a35473778076bf85206e56b7e066af8eed2f0edd1310a0d",
+        "fresh_import_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_le/Check_exactLe.lean",
+        "fresh_import_sha256": "90062712d7afc70cd7ee425c1efecb485139e9267f1c180a928d1a8d41b668b1",
+        "fresh_import_report_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_le/Check_exactLe.log",
+        "fresh_import_report_sha256": "763a72e253028366e5348217f98c4f6b7d4d4425ad504bf03a793f6f345d6c3b",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {b k : Nat}, 1<b → ∀ n : Nat, (cleanDigits b n).length≤k ↔ n<(Nat.pow b k)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.le_length_digits_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-digits-length-and-power-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ b n m : Nat, n≤m → (cleanDigits b n).length≤(cleanDigits b m).length",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",3],[\"v\",2]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",4],0],[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"=\",[\"v\",1],1]]]],[\"and\",[\"imp\",[\"=\",[\"v\",4],1],[\"=\",[\"v\",1],[\"v\",3]]],[\"imp\",[\"le\",2,[\"v\",4]],[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",1],0]],[\"and\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",6]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",9]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",10]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"lt\",[\"v\",4],[\"v\",0]]]],[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"and\",[\"lt\",0,[\"v\",1]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"v\",1]],[\"v\",3]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",10]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",11]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"le\",[\"v\",0],[\"v\",5]]]]]]]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",4],0],[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",2],0]],[\"=\",[\"v\",0],1]]]],[\"and\",[\"imp\",[\"=\",[\"v\",4],1],[\"=\",[\"v\",0],[\"v\",2]]],[\"imp\",[\"le\",2,[\"v\",4]],[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",0],0]],[\"and\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",9]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",10]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"lt\",[\"v\",3],[\"v\",0]]]],[\"imp\",[\"not\",[\"=\",[\"v\",2],0]],[\"and\",[\"lt\",0,[\"v\",0]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"v\",1]],[\"v\",2]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",10]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",11]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"le\",[\"v\",0],[\"v\",4]]]]]]]]]]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]",
+    "bridge": "Peanlib.DigitLengthExact.exactMono",
+    "bridgeFile": "survey/nat-rootlane-digits-length/evidence/scope_dl_mono/Exact.lean",
+    "bridgeSHA256": "3e1ad02ce5c6c9f210b328e105b06333bef4b13ab640b9be667f09dd6f52be5a",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-digits-length/evidence/scope_dl_mono/GraphBridge.lean",
+        "sha256": "27e778ceb74f842d7e0374d73040185f2a5942e43c35482d5c03d1c4e66ddc49",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_mono/evidence.json",
+      "task_sha256": "6069fb72a92527381e2d2e765a3bfac14d9105d7c3f26944e849633c62a5a778",
+      "proof_sha256": "0f6bd595679131beb1482878d3611cab082e55ab5271741aee0a7ca84f6d4cfb",
+      "replay_sha256": "6db68b16e53f664ef4bb5fcb7cb5bf88c2da9e264523a92fd2ed7f22b946c270",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.DigitLengthExact.exactMono",
+        "comparison_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_mono/Exact.lean",
+        "comparison_sha256": "3e1ad02ce5c6c9f210b328e105b06333bef4b13ab640b9be667f09dd6f52be5a",
+        "fresh_import_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_mono/Check_exactMono.lean",
+        "fresh_import_sha256": "ed0c0471e4825b85f0e62f4681a815f095d55dbe486c06177f4c6a41957a07a6",
+        "fresh_import_report_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_mono/Check_exactMono.log",
+        "fresh_import_report_sha256": "5d59d461d4060ca69d6312539360a65e6d78c2893a7d6e5acb3bbc5b85310ee9",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ b n m : Nat, n≤m → (cleanDigits b n).length≤(cleanDigits b m).length",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.length_digits",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-digits-length-and-power-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ b n : Nat, 1<b → n≠0 → (cleanDigits b n).length=floorLog b n+1",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",2,[\"v\",3]],[\"imp\",[\"not\",[\"=\",[\"v\",2],0]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"not\",[\"=\",[\"v\",2],0]],[\"=\",[\"v\",1],1]]]],[\"and\",[\"imp\",[\"=\",[\"v\",3],1],[\"=\",[\"v\",1],[\"v\",2]]],[\"imp\",[\"le\",2,[\"v\",3]],[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"and\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",6]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",8]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",9]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"lt\",[\"v\",3],[\"v\",0]]]],[\"imp\",[\"not\",[\"=\",[\"v\",2],0]],[\"and\",[\"lt\",0,[\"v\",1]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"v\",1]],[\"v\",3]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",9]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",10]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"le\",[\"v\",0],[\"v\",4]]]]]]]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"le\",[\"v\",3],1],[\"=\",[\"v\",0],0]],[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",1,[\"v\",3]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",8]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",9]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"and\",[\"le\",[\"v\",0],[\"v\",3]],[\"lt\",[\"v\",3],[\"*\",[\"v\",0],[\"v\",4]]]]]]]]]],[\"=\",[\"v\",1],[\"s\",[\"v\",0]]]]]]]]]]]",
+    "bridge": "Peanlib.DigitLengthExact.exactLog",
+    "bridgeFile": "survey/nat-rootlane-digits-length/evidence/scope_dl_log/Exact.lean",
+    "bridgeSHA256": "53716fa283a2a1f00fd4a344b00e17416299af91f18da0505728bff2384824d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-digits-length/evidence/scope_dl_log/GraphBridge.lean",
+        "sha256": "27e778ceb74f842d7e0374d73040185f2a5942e43c35482d5c03d1c4e66ddc49",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_log/evidence.json",
+      "task_sha256": "4ff1aac834a77839c0604ebe3a7639ef69cc3f7730ad44c3e267ef458dccf845",
+      "proof_sha256": "4da3cab452f6f62786ddc1d80a583797df57fefda56020580a5952e53d5552f0",
+      "replay_sha256": "b78913ced661a907ff8b1505c7ce43571d495cd6c6bb8a929e300884c86f0be4",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.DigitLengthExact.exactLog",
+        "comparison_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_log/Exact.lean",
+        "comparison_sha256": "53716fa283a2a1f00fd4a344b00e17416299af91f18da0505728bff2384824d2",
+        "fresh_import_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_log/Check_exactLog.lean",
+        "fresh_import_sha256": "0477dde6089ca95583a29cff70c665e7ddbbe7e0b32f2fb0bbbe31f86ff70c4d",
+        "fresh_import_report_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_log/Check_exactLog.log",
+        "fresh_import_report_sha256": "c4ef371f42ba0b370cace8c8f39df45bb07f741cffedc805dda886d9b0bd7f07",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ b n : Nat, 1<b → n≠0 → (cleanDigits b n).length=floorLog b n+1",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.length_digits_le_length_digits_succ",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-digits-length-and-power-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ b n : Nat, (cleanDigits b n).length≤(cleanDigits b (n+1)).length",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",3],[\"v\",2]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",4],0],[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"=\",[\"v\",1],1]]]],[\"and\",[\"imp\",[\"=\",[\"v\",4],1],[\"=\",[\"v\",1],[\"v\",3]]],[\"imp\",[\"le\",2,[\"v\",4]],[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",1],0]],[\"and\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",6]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",9]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",10]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"lt\",[\"v\",4],[\"v\",0]]]],[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"and\",[\"lt\",0,[\"v\",1]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"v\",1]],[\"v\",3]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",10]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",11]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"le\",[\"v\",0],[\"v\",5]]]]]]]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",4],0],[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",2],0]],[\"=\",[\"v\",0],1]]]],[\"and\",[\"imp\",[\"=\",[\"v\",4],1],[\"=\",[\"v\",0],[\"v\",2]]],[\"imp\",[\"le\",2,[\"v\",4]],[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",0],0]],[\"and\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",9]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",10]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"lt\",[\"v\",3],[\"v\",0]]]],[\"imp\",[\"not\",[\"=\",[\"v\",2],0]],[\"and\",[\"lt\",0,[\"v\",0]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"v\",1]],[\"v\",2]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",10]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",11]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"le\",[\"v\",0],[\"v\",4]]]]]]]]]]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]",
+    "bridge": "Peanlib.DigitLengthExact.exactSucc",
+    "bridgeFile": "survey/nat-rootlane-digits-length/evidence/scope_dl_mono/Exact.lean",
+    "bridgeSHA256": "3e1ad02ce5c6c9f210b328e105b06333bef4b13ab640b9be667f09dd6f52be5a",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-digits-length/evidence/scope_dl_mono/GraphBridge.lean",
+        "sha256": "27e778ceb74f842d7e0374d73040185f2a5942e43c35482d5c03d1c4e66ddc49",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_mono/evidence.json",
+      "task_sha256": "6069fb72a92527381e2d2e765a3bfac14d9105d7c3f26944e849633c62a5a778",
+      "proof_sha256": "0f6bd595679131beb1482878d3611cab082e55ab5271741aee0a7ca84f6d4cfb",
+      "replay_sha256": "6db68b16e53f664ef4bb5fcb7cb5bf88c2da9e264523a92fd2ed7f22b946c270",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.DigitLengthExact.exactSucc",
+        "comparison_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_mono/Exact.lean",
+        "comparison_sha256": "3e1ad02ce5c6c9f210b328e105b06333bef4b13ab640b9be667f09dd6f52be5a",
+        "fresh_import_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_mono/Check_exactSucc.lean",
+        "fresh_import_sha256": "0cebecb8510bc86f70648a69e778609442885336c48588365ad1e63336b88958",
+        "fresh_import_report_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_mono/Check_exactSucc.log",
+        "fresh_import_report_sha256": "98ee542d35a817ce9e977fd4d927e88b0a19a8cc5ab25aa998ad63a07e1e0221",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ b n : Nat, (cleanDigits b n).length≤(cleanDigits b (n+1)).length",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.length_digitsAppend",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-digits-length-and-power-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {n b : Nat}, 1<b → ∀ l : Nat, n<Nat.pow b l → ((cleanDigits b n) ++ List.replicate (l-(cleanDigits b n).length) 0).length=l",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",2,[\"v\",4]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",4],0],[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",2],0]],[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"=\",[\"v\",2],1]]]],[\"and\",[\"imp\",[\"=\",[\"v\",4],1],[\"=\",[\"v\",2],[\"v\",3]]],[\"imp\",[\"le\",2,[\"v\",4]],[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",2],0]],[\"and\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",7]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",9]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",10]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",6]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"lt\",[\"v\",4],[\"v\",0]]]],[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"and\",[\"lt\",0,[\"v\",2]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"v\",1]],[\"v\",4]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",10]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",11]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"le\",[\"v\",0],[\"v\",5]]]]]]]]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",8]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",9]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"iff\",[\"le\",[\"v\",2],[\"v\",1]],[\"lt\",[\"v\",3],[\"v\",0]]]]]]]]]]]",
+    "bridge": "Peanlib.DigitLengthExact.exactAppend",
+    "bridgeFile": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_le/Exact.lean",
+    "bridgeSHA256": "3d5a86cc41fd5a7e1a35473778076bf85206e56b7e066af8eed2f0edd1310a0d",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_le/GraphBridge.lean",
+        "sha256": "27e778ceb74f842d7e0374d73040185f2a5942e43c35482d5c03d1c4e66ddc49",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_le/evidence.json",
+      "task_sha256": "9489759b7766459c5c4491fbc20fd8be39ebd5ef1d6bbeb72ac4463c2df519f9",
+      "proof_sha256": "aef84c35b0b1b72632c03dfd25ea82ba1c3bb9cb321c58439cd303f9cba8066e",
+      "replay_sha256": "2d2557d95a2f660e9d52dd88e539ac3c9e350b23b55ae213fca6c0371ad21a0f",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.DigitLengthExact.exactAppend",
+        "comparison_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_le/Exact.lean",
+        "comparison_sha256": "3d5a86cc41fd5a7e1a35473778076bf85206e56b7e066af8eed2f0edd1310a0d",
+        "fresh_import_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_le/Check_exactAppend.lean",
+        "fresh_import_sha256": "fe479dfae588ccf8bf1c414049758e180fe3630dca2cf27fa7ea0d04f313eadb",
+        "fresh_import_report_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_le/Check_exactAppend.log",
+        "fresh_import_report_sha256": "36f1a75b563fc5db16941e816ce84605c56d04151682deef30f79d59973ff047",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {n b : Nat}, 1<b → ∀ l : Nat, n<Nat.pow b l → ((cleanDigits b n) ++ List.replicate (l-(cleanDigits b n).length) 0).length=l",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.lt_digits_length_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-digits-length-and-power-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {b k : Nat}, 1<b → ∀ n : Nat, k<(cleanDigits b n).length ↔ (Nat.pow b k)≤n",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",2,[\"v\",4]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",4],0],[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",2],0]],[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"=\",[\"v\",2],1]]]],[\"and\",[\"imp\",[\"=\",[\"v\",4],1],[\"=\",[\"v\",2],[\"v\",3]]],[\"imp\",[\"le\",2,[\"v\",4]],[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",2],0]],[\"and\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",7]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",9]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",10]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",6]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"lt\",[\"v\",4],[\"v\",0]]]],[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"and\",[\"lt\",0,[\"v\",2]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"v\",1]],[\"v\",4]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",10]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",11]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"le\",[\"v\",0],[\"v\",5]]]]]]]]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",8]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",9]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"iff\",[\"lt\",[\"v\",1],[\"v\",2]],[\"le\",[\"v\",0],[\"v\",3]]]]]]]]]]]",
+    "bridge": "Peanlib.DigitLengthExact.exactLt",
+    "bridgeFile": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_lt/Exact.lean",
+    "bridgeSHA256": "63467d9072192913532dba6cf1965c664068aa47d651fcb4adc8df19d249e38f",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_lt/GraphBridge.lean",
+        "sha256": "27e778ceb74f842d7e0374d73040185f2a5942e43c35482d5c03d1c4e66ddc49",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_lt/evidence.json",
+      "task_sha256": "14143ffc735683f8e7bd77c6219e8f902572e29321080146c907779f5c5d8c7f",
+      "proof_sha256": "0f9c1c3c84b86a36ea934ecacd7931ba06d6af613654087cd98ca939cf689e91",
+      "replay_sha256": "daae4e31fa0910dd98f533f103117d7573936001e57afe18cdc092ff0ebc368a",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.DigitLengthExact.exactLt",
+        "comparison_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_lt/Exact.lean",
+        "comparison_sha256": "63467d9072192913532dba6cf1965c664068aa47d651fcb4adc8df19d249e38f",
+        "fresh_import_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_lt/Check_exactLt.lean",
+        "fresh_import_sha256": "de2b5155620675b4c17e6b5c095652628e1026c0766c9a8fd6a64a52f4e03081",
+        "fresh_import_report_path": "survey/nat-rootlane-digits-length/evidence/scope_dl_len_lt/Check_exactLt.log",
+        "fresh_import_report_sha256": "658b9abc261c9d4a063416eb2056fad9da470f96781377e83c7804a2f292e8d5",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {b k : Nat}, 1<b → ∀ n : Nat, k<(cleanDigits b n).length ↔ (Nat.pow b k)≤n",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  }
+]

@@ -94,3 +94,15 @@ the checked route and 82.294 s for the legacy route (8.3% wall-time
 reduction). The legacy replay is 427107 bytes; the checked replay 440295
 bytes. This is a real paired input comparison, not a repeated benchmark
 or a claim about all proofs. Both use official Lean 4.33.1.
+
+The [full proof-producing translation checkpoint](cakeml-translated-checkpoint/TRANSLATED-CHECKPOINT.md)
+now contains the actual HOL-to-CakeML theorem for the entire authorized
+byte checker, including exact parsing and target binding. Its certified
+AST and official parser round trip were produced by the actual pinned
+translator. The source-only theorem is a substantial additional result;
+the compiled executable still lacks the application-level I/O and
+machine-code correctness theorem. It must not authorize any source credit.
+The exact official regression build requires substantially more RAM for
+the full backend/bootstrap theorem chain than the current cloud machine
+has. Targeted I/O and reusable host-pinned authority parsing remain
+research work; production continues to use stock Lean.
