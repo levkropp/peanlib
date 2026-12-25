@@ -1,0 +1,71 @@
+abbrev Batch := List DerivesRaw.ValueRow × List DerivesRaw.Case
+def batches : List Batch := [
+  (DerivesBatch00.nodes,DerivesBatch00.cases),
+  (DerivesBatch01.nodes,DerivesBatch01.cases),
+  (DerivesBatch02.nodes,DerivesBatch02.cases),
+  (DerivesBatch03.nodes,DerivesBatch03.cases),
+  (DerivesBatch04.nodes,DerivesBatch04.cases),
+  (DerivesBatch05.nodes,DerivesBatch05.cases),
+  (DerivesBatch06.nodes,DerivesBatch06.cases),
+  (DerivesBatch07.nodes,DerivesBatch07.cases),
+  (DerivesBatch08.nodes,DerivesBatch08.cases),
+  (DerivesBatch09.nodes,DerivesBatch09.cases),
+  (DerivesBatch10.nodes,DerivesBatch10.cases),
+  (DerivesBatch11.nodes,DerivesBatch11.cases),
+  (DerivesBatch12.nodes,DerivesBatch12.cases),
+  (DerivesBatch13.nodes,DerivesBatch13.cases),
+  (DerivesBatch14.nodes,DerivesBatch14.cases),
+  (DerivesBatch15.nodes,DerivesBatch15.cases),
+  (DerivesBatch16.nodes,DerivesBatch16.cases),
+  (DerivesBatch17.nodes,DerivesBatch17.cases),
+  (DerivesBatch18.nodes,DerivesBatch18.cases),
+  (DerivesBatch19.nodes,DerivesBatch19.cases),
+  (DerivesBatch20.nodes,DerivesBatch20.cases),
+  (DerivesBatch21.nodes,DerivesBatch21.cases),
+  (DerivesBatch22.nodes,DerivesBatch22.cases),
+  (DerivesBatch23.nodes,DerivesBatch23.cases),
+  (DerivesBatch24.nodes,DerivesBatch24.cases),
+  (DerivesBatch25.nodes,DerivesBatch25.cases),
+  (DerivesBatch26.nodes,DerivesBatch26.cases),
+  (DerivesBatch27.nodes,DerivesBatch27.cases),
+  (DerivesBatch28.nodes,DerivesBatch28.cases),
+  (DerivesBatch29.nodes,DerivesBatch29.cases),
+  (DerivesBatch30.nodes,DerivesBatch30.cases),
+  (DerivesBatch31.nodes,DerivesBatch31.cases),
+  (DerivesBatch32.nodes,DerivesBatch32.cases),
+  (DerivesBatch33.nodes,DerivesBatch33.cases),
+  (DerivesBatch34.nodes,DerivesBatch34.cases),
+  (DerivesBatch35.nodes,DerivesBatch35.cases),
+  (DerivesBatch36.nodes,DerivesBatch36.cases),
+  (DerivesBatch37.nodes,DerivesBatch37.cases),
+  (DerivesBatch38.nodes,DerivesBatch38.cases),
+  (DerivesBatch39.nodes,DerivesBatch39.cases),
+  (DerivesBatch40.nodes,DerivesBatch40.cases),
+  (DerivesBatch41.nodes,DerivesBatch41.cases),
+  (DerivesBatch42.nodes,DerivesBatch42.cases),
+  (DerivesBatch43.nodes,DerivesBatch43.cases),
+  (DerivesBatch44.nodes,DerivesBatch44.cases),
+  (DerivesBatch45.nodes,DerivesBatch45.cases)
+]
+def count : Nat := (batches.map fun b=>b.2.length).sum
+theorem count_exact : count=732 := by decide
+def globalPairs : Option (List (Nat × Nat × Nat × RExpr × RExpr)) := do
+  let rows ← decode DerivesRaw.nodes #[]
+  DerivesRaw.cases.mapM fun c => do
+    let p ← checkCase rows c
+    return (c.event,p.sourceLeft,p.sourceRight,p.left,p.right)
+def localPairs : Option (List (Nat × Nat × Nat × RExpr × RExpr)) := do
+  let all ← batches.mapM fun b => do
+    let rows ← decode b.1 #[]
+    b.2.mapM fun c => do
+      let p ← checkCase rows c
+      return (c.event,p.sourceLeft,p.sourceRight,p.left,p.right)
+  return all.flatten
+def crossCount : Option (Nat × Nat × Nat) := do
+  let g ← globalPairs
+  let l ← localPairs
+  let same := (g.zip l).filter fun (a,b)=>decide (a=b)
+  return (g.length,l.length,same.length)
+#eval crossCount
+#print axioms count_exact
+end LocalCases

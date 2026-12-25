@@ -126,11 +126,18 @@ export function lookup(data,name){
       ...(extra.exact.normalized?{normalized:true,view:extra.exact.normalized_type,freshCheckKind:extra.exact.fresh_check_kind}:{})},
     files:{task:extra.taskPath,proof:extra.proofPath,replay:extra.replayPath,evidence:extra.evidencePath,comparison:extra.exact.comparison_path,freshImport:extra.exact.fresh_import_path,
       ...(extra.exact.fresh_import_report_path?{freshImportReport:extra.exact.fresh_import_report_path}:{})}}
+  const semantic=data.semantic?.find(r=>r.name===name)
   const pending=data.supplemental?.pending.find(r=>r.name===name)
   if(pending&&!data.compared.has(name)&&!data.translated.has(name))return {name,path:pending.path,line:pending.line,source:sourceLink(pending.path,pending.line),
     task:json(pending.taskPath),sha256:pending.task,state:'open',supplemental:true,canonicalLemma:false,sourceCertificate:false,receiptState:'awaiting-match',
     counterpart:{supplemental:true,exactType:false,theory:'pa',taskSHA256:pending.task},
+    ...(semantic?{semantic,countsTowardExactCoverage:false}:{}),
     files:{task:pending.taskPath,proof:pending.proofPath,replay:pending.replayPath,evidence:pending.evidencePath}}
+  if(semantic)return {name,path:semantic.path,line:semantic.line,source:sourceLink(semantic.path,semantic.line),
+    task:json(semantic.taskPath),sha256:semantic.taskSHA256,state:'semantic-equivalent',canonicalLemma:false,sourceCertificate:false,
+    receiptState:'semantic-equivalence-only',countsTowardExactCoverage:false,mathlibTypeAxioms:semantic.rawTypeAxioms,semantic,
+    files:{task:semantic.taskPath,proof:semantic.proofPath,replay:semantic.replayPath,evidence:semantic.evidencePath,
+      semantic:semantic.recordPath,interpretation:semantic.readmePath,freshAudit:semantic.freshLogPath}}
   const t=data.all.get(name)
   if(!t)return null
   const {id,statement,needs,exactName,normalized,exactView,axioms,premises}=data.compared.get(name)||{}

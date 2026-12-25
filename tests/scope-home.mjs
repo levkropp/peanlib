@@ -75,7 +75,7 @@ const savedGzip=cold.requests.reduce((n,p)=>n+gzipSync(src(p)).length,0)-(gzipSy
 assert.ok(savedRaw>1e6&&savedGzip>100000,'Expected substantial warm initial transfer reduction')
 console.log('Warm initial explorer, legacy fallback, exact links, full directory/global search, verified/awaiting-match filters and source lane cache verified. Initial transfer saved '+savedRaw+' raw bytes and '+savedGzip+' gzip-estimated bytes.')
 const sem=harness(true)
-assert.equal(sem.nodes.get('semanticCount').textContent,String(sem.ctx.Peanlib_header.semantic.length))
+assert.equal(sem.nodes.get('semanticCount').textContent,sem.ctx.Peanlib_header.semantic.length.toLocaleString('en-US'))
 sem.nodes.get('state').value='semantic'
 sem.nodes.get('query').value='Nat.ModEq.multisetSum_zero'
 await sem.ui.search();await sem.ui.inspect()

@@ -345,3 +345,8 @@ conversion pairs were checked by the typed ordered-context model and exact
 raw DAG readback; the initial prefix of 14 ordinary stock checks passed.
 This proves selected equality evidence, not truth of arbitrary
 propositions or soundness of every native acceptance path. [M28b](refinement-m28b-dag-checked/README.md) subsequently checked all 732 distinct pairs in 46 bounded ordinary-stock Lean batches (standard metatheory dependencies only).
+
+The [independent M28b aggregate](refinement-m28b-dag-aggregate/README.md)
+combines all 46 ordinary stock proofs with exact raw adapter counts
+and typed equality evidence for the same 732 selected pairs. It
+does not prove every native acceptance path or authorize new proofs.

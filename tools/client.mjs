@@ -60,12 +60,16 @@ export function client(){
         supplemental:true,canonicalLemma:false,sourceCertificate:true,receiptState:'exact'})
       for(const r of survey.supplemental.pending)targets.set(r.name,{name:r.name,kind:'mathlib',state:'open',path:r.path,line:r.line,
         supplemental:true,canonicalLemma:false,sourceCertificate:false,receiptState:'awaiting-match'})
+      for(const r of survey.semantic??[]){
+        const existing=targets.get(r.name)
+        targets.set(r.name,{...(existing??{name:r.name,kind:'mathlib',state:'semantic-equivalent',path:r.path,line:r.line,sourceCertificate:false,canonicalLemma:false,receiptState:'semantic-equivalence-only'}),semanticEquivalence:true,countsTowardExactCoverage:false})
+      }
       searchIndex=[...lemmas,...predicates,...targets.values()].map(r=>({r,key:norm(r.name),
         text:norm([r.name,r.path,r.id,r.counterpart,...r.parameters??[],...r.depends??[]].join(' '))}))
     }
     const q=norm(query)
     const hits=searchIndex.filter(({r,text})=>(kind==='all'||kind===r.kind||kind===r.state||
-      kind==='supplementary'&&r.supplemental||kind==='counterpart'&&(r.counterpart||r.receiptState==='awaiting-match')||kind==='unproved'&&r.state==='open'&&!r.counterpart&&r.receiptState!=='awaiting-match')&&text.includes(q))
+      kind==='semantic'&&r.semanticEquivalence||kind==='supplementary'&&r.supplemental||kind==='counterpart'&&(r.counterpart||r.receiptState==='awaiting-match')||kind==='unproved'&&r.state==='open'&&!r.counterpart&&r.receiptState!=='awaiting-match')&&text.includes(q))
     const rank=x=>x.key===q?0:x.key.startsWith(q)?1:x.key.includes(q)?2:3
     hits.sort((a,b)=>rank(a)-rank(b)||a.key.localeCompare(b.key,'en'))
     return {ok:true,theory:'pa',total:hits.length,offset,limit,

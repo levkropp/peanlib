@@ -61,7 +61,7 @@ export function validateSemanticRecord(catalog,row){
  const raw=receipt.receiptSchema?src:src.slice(0,pos+end.length)
  assert.deepEqual(reportReplay(receipt.id,task,proof,raw,src,receipt.verification,receipt.standalone),receipt)
  const log=read(d+m.validationLogPath)
- assert.ok(log.includes('@'+m.source+' :'),'No separately audited original source type')
+ assert.ok(log.split('\n').some(x=>x.startsWith('@'+m.source+' :')||x.startsWith(m.source+' :')),'No separately audited original source type')
  const sourceAudit=read(d+'FreshSemantic.lean')
  assert.ok(sourceAudit.includes('Kernel.isDefEq')&&sourceAudit.includes('Kernel.check')&&sourceAudit.includes('sourceOccurs'),'Missing whole source equivalence kernel check')
  assert.ok(log.includes('fresh raw-to-coded typed assignment accepted; source theorem absent transitively'),'No audited fresh typed assignment and source-proof exclusion')

@@ -32,6 +32,12 @@ send('unknown',{},r=>assert.equal(r.error.code,-32601))
 let coverageSummary
 call('coverage',{},r=>{coverageSummary=r;assert.equal(r.exactPAProvableDenominator,null);assert.equal(r.files,8311);assert.ok(r.verified>=21)})
 call('search',{kind:'verified',limit:1},r=>assert.equal(r.total,coverageSummary.totalVerified))
+call('search',{kind:'semantic',limit:100},r=>{assert.equal(r.total,coverageSummary.semanticEquivalences);assert.ok(r.results.every(x=>x.semanticEquivalence&&!x.countsTowardExactCoverage&&!x.sourceCertificate))})
+call('mathlib',{name:'Nat.ModEq.multisetSum_zero'},r=>{
+ assert.equal(r.state,'semantic-equivalent');assert.equal(r.countsTowardExactCoverage,false);assert.equal(r.sourceCertificate,false)
+ assert.deepEqual(r.semantic.semanticEquivalenceAxioms,['propext']);assert.equal(sha(line(r.task)),r.sha256)
+})
+call('source_certificate',{name:'Nat.ModEq.multisetSum_zero'},err)
 call('search',{kind:'lemma',limit:1},r=>assert.equal(r.total,json('index.json').names.length))
 call('search',{kind:'supplementary',limit:1},r=>{
  assert.equal(r.total,coverageSummary.supplementalExact+coverageSummary.supplementalAwaitingMatch)

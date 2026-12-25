@@ -9,13 +9,13 @@ const define=(suffix,description,properties={},required=Object.keys(properties))
 })
 export const tools=[
   define('coverage','Read global coverage, the source pin, grammar scope and unknown denominator.'),
-  define('search','Find canonical PA lemmas, predicate templates, recognized Mathlib targets and supplementary source certificates. Supplementary matches never count as canonical lemmas; counterpart means a PA receipt without an exact type match. Results are paginated.',
-    {query:string,kind:{type:'string',enum:['all','lemma','predicate','mathlib','supplementary','open','verified','counterpart','unproved']},
+  define('search','Find canonical PA lemmas, predicate templates, recognized Mathlib targets, supplementary source certificates and separately verified semantic equivalents. Semantic equivalents do not count toward exact coverage; counterpart means a PA receipt without an exact type match. Results are paginated.',
+    {query:string,kind:{type:'string',enum:['all','lemma','predicate','mathlib','supplementary','semantic','open','verified','counterpart','unproved']},
       offset:{type:'integer',minimum:0},limit:{type:'integer',minimum:1,maximum:100}},[]),
   define('lemma','Inspect a pinned lemma, parameters, direct dependencies, verified evidence and any ordinary Lean premise.',{name}),
   define('specialize','Specialize a lemma at an initial segment of its number terms. Returns the resulting formula, closure flag and use step.',{name,terms:array}),
   define('predicate','Expand a predicate template at all its arguments. This supplies a formula only.',{name,terms:array}),
-  define('mathlib','Read a recognized or supplementary Mathlib declaration, immutable PA target, source line and proof status. Canonical and supplementary exact matches report their saved theorem and comparison audit separately from source-type dependencies. A counterpart awaits a type match.',{name}),
+  define('mathlib','Read a recognized or supplementary Mathlib declaration, immutable PA target, source line and proof status. Canonical and supplementary exact matches report their saved theorem and comparison audit separately from source-type dependencies. A counterpart awaits a type match. A semantic-equivalent has a separate verified full-original-proposition equivalence, with disclosed host axioms, and no exact source credit.',{name}),
   define('source_certificate','Read an audited portable PA certificate by exact verified Mathlib source name. Summary includes original artifact paths, hashes and recorded exact source match; full additionally returns exact linked submission, task, replay and evidence text. Does not perform a new kernel or source import check or register a canonical lemma.',
     {name,artifacts:{type:'string',enum:['summary','full']}},['name']),
   define('link','Insert the minimal checked library dependencies into a draft and test the result against its task. Returns a portable submission. Kernel verification is separate.',{task:request,draft:request}),

@@ -1,0 +1,5 @@
+# Signed radix digit divisibility and eleven-rule exact coverage
+
+The newly checked PA proof includes signed Horner congruence on natural coordinate pairs, arbitrary shared finite-digit four-table scans, and divisibility transfer via zero-coordinate congruence. Actual stock source proofs derive arbitrary signed-radix divisibility from the PA theorem, then specialize to decimal eleven divisibility and modular alternating sums. The alternating-sum interpretation exposes only actual Int computational Zero/Add/Neg projections (kernel-definitional), avoiding irrelevant source Semiring proof axioms. Native equality between negative-one Horner and alternating sum is an interpretation step, not separately counted as a port; modular and divisibility conclusions require the independently checked PA export.
+
+Stock-only checked candidate peanis/checked-pa/v1 revision 5ec2bb3e7d589dc418d246a1c425bdadf5f21fb0; no slean. Scratch drivers expect .work/nat-digits-signed-dvd25 and certificate id scope_signed_horner_dvd. All source type dependencies are explicitly retained; saved proofs and fresh exact checks zero axioms.
