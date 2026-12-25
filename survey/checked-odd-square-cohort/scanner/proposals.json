@@ -1,0 +1,29 @@
+[
+  {
+    "source": "Int.sq_mod_four_eq_one_of_odd",
+    "alias": "int_sq_mod_four",
+    "theorem": "theorem int_sq_mod_four {x:Int} (h:intOdd x) : Int.pow x 2%4=1 :=\n  intOddSqModCF (fun n r h=>Decidable.byContradiction (fun no=>Replay.exportedNegative (fun f _=>no (f n r h)))) h",
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.eight_dvd_sq_sub_one_of_odd",
+    "alias": "int_eight_dvd",
+    "theorem": "theorem int_eight_dvd {k:Int} (hk:intOdd k) : (8:Int)\u2223Int.pow k 2-1 :=\n  intOddSqDvdCF (fun n t h no=>Replay.exportedNegative (fun _ f=>f n t h no)) hk",
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Nat.eight_dvd_sq_sub_one_of_odd",
+    "alias": "nat_eight_dvd",
+    "theorem": "theorem nat_eight_dvd {k:Nat} (hk:natOdd k) : 8\u2223Nat.pow k 2-1 :=\n  natOddSqDvdCF (fun n t h no=>Replay.exportedNegative (fun _ f=>f n t h no)) hk",
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  }
+]

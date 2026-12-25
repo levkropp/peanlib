@@ -74,3 +74,15 @@ const savedRaw=cold.requests.reduce((n,p)=>n+Buffer.byteLength(src(p)),0)-(Buffe
 const savedGzip=cold.requests.reduce((n,p)=>n+gzipSync(src(p)).length,0)-(gzipSync(header).length-gzipSync(oldHeader).length)
 assert.ok(savedRaw>1e6&&savedGzip>100000,'Expected substantial warm initial transfer reduction')
 console.log('Warm initial explorer, legacy fallback, exact links, full directory/global search, verified/awaiting-match filters and source lane cache verified. Initial transfer saved '+savedRaw+' raw bytes and '+savedGzip+' gzip-estimated bytes.')
+const sem=harness(true)
+assert.equal(sem.nodes.get('semanticCount').textContent,String(sem.ctx.Peanlib_header.semantic.length))
+sem.nodes.get('state').value='semantic'
+sem.nodes.get('query').value='Nat.ModEq.multisetSum_zero'
+await sem.ui.search();await sem.ui.inspect()
+assert.match(sem.nodes.get('detail').innerHTML,/Verified PA equivalence/)
+assert.match(sem.nodes.get('detail').innerHTML,/Host axioms used by the equivalence/)
+assert.match(sem.nodes.get('detail').innerHTML,/propext/)
+assert.match(sem.nodes.get('detail').innerHTML,/multiset-semantic-lead\/Replay\.lean/)
+assert.match(sem.nodes.get('detail').innerHTML,/does not add exact-port credit/)
+assert.doesNotMatch(sem.nodes.get('detail').innerHTML,/This research lane is an encoding-review classification/)
+console.log('Verified-equivalence filter and full source inspector show separate PA proof evidence and disclosed host axioms.')

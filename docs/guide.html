@@ -149,6 +149,10 @@ example (n : Nat) : Nat.multichoose n 1 = n := Peanlib.AsMathlib.nat_multichoose
       <p>Run <code>node survey/type-dependencies.mjs</code> to check the source types. Run <code>node tests/mathlib.mjs</code> to check the exports and rejection tests. Proof erasure in compiled programs does not decide either audit.</p>
       <p>“Awaiting match” means the pinned arithmetic translation has a checked PA proof and its own Lean replay. Until the kernel also verifies the exact comparison, the entry receives no source credit.</p>
     </section>
+    <section class="paper" id="semantic"><h2>Verified semantic equivalents</h2>
+      <p>Some original Mathlib statements are not definitionally equal to a PA interpretation, but the complete original proposition may still be logically equivalent to a coded first-order arithmetic theorem. The separate verified-equivalence tier requires an unchanged PA task, independent standalone stock replay, a fresh kernel-checked bidirectional equivalence at the original type, and explicit disclosure of every host bridge axiom. The original source proof cannot be used. The PA-coded target is axiom-free; the host equivalence can use stronger Lean principles, which are shown separately. This tier never adds to the exact-port percentage.</p>
+      <p>Find these source statements in the <a href="index.html">Source explorer</a> by selecting “Has verified PA equivalents.” Their cards link to the PA certificate, standalone replay, equivalence evidence, and fresh stock audit.</p>
+    </section>
     <section class="paper" id="contribute"><h2>Add a proof</h2>
       <p>Register a generator in <code>tools/proofs.mjs</code> with dependencies before consumers. Use the binder helpers in <code>tools/calculus.mjs</code>. The proof may use existing Peanis tactics, which expand into certificates.</p>
       <div class="sample"><pre><code>node tools/tasks.mjs init ID

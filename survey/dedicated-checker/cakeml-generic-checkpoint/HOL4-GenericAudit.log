@@ -1,0 +1,70 @@
+
+---------------------------------------------------------------------
+     HOL4 [Trindemossen 2 (stdknl, built Fri Dec 25 17:12:26 2026)]
+
+     For introductory HOL help, type: help "hol";
+     To exit type <Control>-D
+---------------------------------------------------------------------
+** Load path (see loadPath variable) now contains 202 entries
+** after consulting Holmakefiles and any holproject.toml
+
+[In non-standard heap: /workspace/scratch/ea06fa646b6d/cakeml-pa-research/cakeml-src/misc/cakeml-heap]
+> val it = (): unit
+val ths =
+   [("take_line_append",
+     ⊢ ∀[0;32minp[0m [0;32mline[0m [0;32mtail[0m [0;32msuffix[0m.
+         take_line [0;32minp[0m = SOME ([0;32mline[0m,[0;32mtail[0m) ⇒
+         take_line ([0;32minp[0m ++ [0;32msuffix[0m) = SOME ([0;32mline[0m,[0;32mtail[0m ++ [0;32msuffix[0m)),
+    ("parse_rows_append",
+     ⊢ ∀[0;32mn[0m [0;32minp[0m [0;32mnodes[0m [0;32mtail[0m [0;32msuffix[0m.
+         parse_rows [0;32mn[0m [0;32minp[0m = SOME ([0;32mnodes[0m,[0;32mtail[0m) ⇒
+         parse_rows [0;32mn[0m ([0;32minp[0m ++ [0;32msuffix[0m) = SOME ([0;32mnodes[0m,[0;32mtail[0m ++ [0;32msuffix[0m)),
+    ("parse_root_append",
+     ⊢ ∀[0;32mch[0m [0;32minp[0m [0;32mi[0m [0;32mtail[0m [0;32msuffix[0m.
+         parse_root [0;32mch[0m [0;32minp[0m = SOME ([0;32mi[0m,[0;32mtail[0m) ⇒
+         parse_root [0;32mch[0m ([0;32minp[0m ++ [0;32msuffix[0m) = SOME ([0;32mi[0m,[0;32mtail[0m ++ [0;32msuffix[0m)),
+    ("parse_target_prefix_append",
+     ⊢ ∀[0;32minp[0m [0;32mnodes[0m [0;32mti[0m [0;32m$rem[0m [0;32msuffix[0m.
+         parse_target_prefix [0;32minp[0m = SOME ([0;32mnodes[0m,[0;32mti[0m,[0;32m$rem[0m) ⇒
+         parse_target_prefix ([0;32minp[0m ++ [0;32msuffix[0m) = SOME ([0;32mnodes[0m,[0;32mti[0m,[0;32m$rem[0m ++ [0;32msuffix[0m)),
+    ("verify_generic_exact",
+     ⊢ ∀[0;32mauth[0m [0;32mexpected[0m [0;32mproof[0m.
+         parse_target_stream [0;32mauth[0m = SOME [0;32mexpected[0m ⇒
+         (verify_generic ([0;32mauth[0m ++ [0;32mproof[0m) ⇔ verify_fast_against [0;32mexpected[0m [0;32mproof[0m)),
+    ("generic_authorized_sound",
+     ⊢ ∀[0;32mauth[0m [0;32mexpected[0m [0;32mproof[0m.
+         parse_target_stream [0;32mauth[0m = SOME [0;32mexpected[0m ∧
+         verify_generic ([0;32mauth[0m ++ [0;32mproof[0m) ⇒
+         ∃[0;32mnodes[0m [0;32mti[0m [0;32mpi[0m [0;32md[0m.
+           parse_stream [0;32mproof[0m = SOME ([0;32mnodes[0m,[0;32mti[0m,[0;32mpi[0m) ∧
+           select [0;32mnodes[0m [0;32mti[0m [0;32mpi[0m = SOME ([0;32mexpected[0m,[0;32md[0m) ∧ fscoped [0;32mexpected[0m 0 0 ∧
+           first [0;32mexpected[0m ∧ pa_derives [] [0;32mexpected[0m ∧ ∀[0;32mr[0m [0;32mw[0m. holds [0;32mexpected[0m [0;32mr[0m [0;32mw[0m),
+    ("generic_host_sound",
+     ⊢ ∀[0;32mauth[0m [0;32mexpected[0m [0;32mproof[0m [0;32msuccess[0m.
+         parse_target_stream [0;32mauth[0m = SOME [0;32mexpected[0m ∧
+         generic_host_accept [0;32mauth[0m [0;32mproof[0m [0;32msuccess[0m
+           (generic_record ([0;32mauth[0m ++ [0;32mproof[0m)) ⇒
+         ∃[0;32mnodes[0m [0;32mti[0m [0;32mpi[0m [0;32md[0m.
+           parse_stream [0;32mproof[0m = SOME ([0;32mnodes[0m,[0;32mti[0m,[0;32mpi[0m) ∧
+           select [0;32mnodes[0m [0;32mti[0m [0;32mpi[0m = SOME ([0;32mexpected[0m,[0;32md[0m) ∧ fscoped [0;32mexpected[0m 0 0 ∧
+           first [0;32mexpected[0m ∧ pa_derives [] [0;32mexpected[0m ∧ ∀[0;32mr[0m [0;32mw[0m. holds [0;32mexpected[0m [0;32mr[0m [0;32mw[0m),
+    ("verify_generic_certificate",
+     ⊢ (LIST_TYPE NUM --> BOOL) verify_generic verify_generic_v),
+    ("full_compiler_parser_input",
+     ⊢ parse (explode full_sexp) = INR (from_dec_list full_prog,"") ∧
+       to_dec_list (from_dec_list full_prog) = SOME full_prog)]:
+   (string * thm) list
+val audit = fn: string * thm -> unit
+take_line_append hypotheses=0 tags=[DISK_THM] axioms=[]
+parse_rows_append hypotheses=0 tags=[DISK_THM] axioms=[]
+parse_root_append hypotheses=0 tags=[DISK_THM] axioms=[]
+parse_target_prefix_append hypotheses=0 tags=[DISK_THM] axioms=[]
+verify_generic_exact hypotheses=0 tags=[DISK_THM] axioms=[]
+generic_authorized_sound hypotheses=0 tags=[DISK_THM] axioms=[]
+generic_host_sound hypotheses=0 tags=[DISK_THM] axioms=[]
+verify_generic_certificate hypotheses=0 tags=[DISK_THM] axioms=[]
+full_compiler_parser_input hypotheses=0 tags=[DISK_THM] axioms=[]
+val it = (): unit
+PASS generic authorization and exact compiler input audit
+val it = (): unit
+> 

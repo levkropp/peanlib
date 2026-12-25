@@ -32,7 +32,7 @@ function proofOverlay(header,goalRows){
   path,key,verified,recognized,total,unknown,others,state,paOnly,nat,outside,supplemental:0,supplementalPending:0,
   displayVerified:verified,displayAwaitingMatch:paOnly,displayOpen:recognized-verified-paOnly,proofState:state}));
  const byPath=new Map(files.map(f=>[f.path,f])),goals=new Map(goalRows.map(row=>[row[0],{path:row[1],id:row[6],counterpart:row[9]}]));
- const exact=new Map(),pending=new Map();
+ const exact=new Map(),pending=new Map(),semantic=new Map();
  for(const r of header.supplemental?.exact||[]){
   const f=byPath.get(r.path),g=goals.get(r.name);
   if(!f||g?.id||exact.has(r.name))continue;
@@ -45,15 +45,21 @@ function proofOverlay(header,goalRows){
   pending.set(r.name,r);f.supplementalPending++;f.displayAwaitingMatch++;
   if(g?.path===f.path)f.displayOpen--;
  }
+ for(const r of header.semantic||[]){
+  const f=byPath.get(r.path),g=goals.get(r.name);
+  if(!f||g?.id||exact.has(r.name)||semantic.has(r.name)||r.countsTowardExactCoverage!==false)continue;
+  semantic.set(r.name,r);f.semanticCount=(f.semanticCount||0)+1;
+ }
  for(const f of files){
   f.proofState=f.displayVerified>0?(f.displayVerified===f.total?'matched':'partial'):
    f.displayAwaitingMatch>0?'counterpart':f.displayOpen>0?'ready':f.nat>0?'nat':f.total?'outside':'other';
  }
- return {files,byPath,exact,pending};
+ return {files,byPath,exact,pending,semantic};
 }
 function proofFileAccept(f,kind){
  if(!kind)return true;
  if(kind==='verified')return f.displayVerified>0;
+ if(kind==='semantic')return (f.semanticCount||0)>0;
  if(kind==='arithmetic')return f.recognized>0;
  if(kind==='counterpart')return f.displayAwaitingMatch>0;
  if(kind==='unproved')return f.displayOpen>0;

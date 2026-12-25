@@ -344,5 +344,4 @@ correctness theorem or authorization for new Peanlib proof receipts.
 conversion pairs were checked by the typed ordered-context model and exact
 raw DAG readback; the initial prefix of 14 ordinary stock checks passed.
 This proves selected equality evidence, not truth of arbitrary
-propositions or soundness of every native acceptance path. The broader
-bounded ordinary-stock batches are being checked separately.
+propositions or soundness of every native acceptance path. [M28b](refinement-m28b-dag-checked/README.md) subsequently checked all 732 distinct pairs in 46 bounded ordinary-stock Lean batches (standard metatheory dependencies only).

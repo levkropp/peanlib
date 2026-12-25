@@ -13,6 +13,7 @@ import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {supplementalCoverage,combinedCoverage} from './scope-coverage.mjs'
 import {buildLandmarks} from './landmarks.mjs'
+import {semanticCoverage} from './semantic-evidence.mjs'
 
 // Always round the lower bound down. A displayed lower bound must not
 // exceed the exact fraction even when it is very small.
@@ -105,13 +106,15 @@ export function inventory(){
   summary.supplementalAwaitingMatch=supplemental.pending.length
   Object.assign(summary,combinedCoverage(all,compared,translated,supplemental))
   summary.globalFloorPercent=floorPercent(summary.totalVerified,total)
-  return {catalog,all,files,grouped,summary,compared,translated,typeAxioms,supplemental}
+  const semantic=semanticCoverage(catalog,new Set([...compared.keys(),...supplemental.exact.map(r=>r.name)]))
+  summary.semanticEquivalences=semantic.length
+  return {catalog,all,files,grouped,summary,compared,translated,typeAxioms,supplemental,semantic}
 }
 
 export function status({summary}){
   return {theory:'pa',peanis:pin,scope:'All source-indexed theorem declarations in pinned Mathlib plus unresolved names',
     ...summary,exactPAProvableDenominator:null,
-    note:'The global lower bound divides deduplicated canonical and supplemental exact ports by all potential theorem slots. Canonical grammar counts are retained for research. Combined pending counts exclude any source already proved at its exact Lean type; the direct-open count excludes all PA certificates. Each slot is classified syntactically as arithmetic, nat or outside; these classes describe the inventory grammar, not PA provability.'}
+    note:'The global lower bound divides deduplicated canonical and supplemental exact ports by all potential theorem slots. Canonical grammar counts are retained for research. Verified semantic equivalents are counted separately and never enter the exact lower bound. Combined pending counts exclude any source already proved at its exact Lean type; the direct-open count excludes all PA certificates. Each slot is classified syntactically as arithmetic, nat or outside; these classes describe the inventory grammar, not PA provability.'}
 }
 
 export function lookup(data,name){
@@ -198,7 +201,7 @@ export function snapshot(){
     compared.get(x.name)?.id??null,compared.get(x.name)?.statement??null,compared.get(x.name)?.needs??[],translated.get(x.name)??null,data.typeAxioms.get(x.name),compared.get(x.name)?.exactView??null])
   const outline=files.map(x=>[x.path,x.key,x.verified,x.recognized,x.total,x.unknown,x.others,x.state,x.paOnly,x.nat,x.outside])
   const supplemental=supplementalBrowserData(data.catalog,data.supplemental)
-  return {header:{summary,grouped,files:outline,peanis:pin,lemmas:names.length,explicit,supplemental:supplemental.overlay,home:initialSourceShard(data.catalog)},
+  return {header:{summary,grouped,files:outline,peanis:pin,lemmas:names.length,explicit,supplemental:supplemental.overlay,semantic:data.semantic,home:initialSourceShard(data.catalog)},
     arithmetic:{goals},library:{names,definitions:json('formulas.json').definitions},landmarks:buildLandmarks(data),supplementalDetails:supplemental.details}
 }
 
@@ -232,6 +235,8 @@ export function pages(write=false){
     'Across the entire pinned tree, '+s.totalVerified+' / '+s.total+' possible theorem slots gives a conservative floor of **'+s.globalFloorPercent+'%**. The canonical grammar has '+s.verified+' exact matches ('+s.distinctStatements+' distinct pinned formulas). The scanner recognizes '+s.recognized+' arithmetic targets. Every source-indexed theorem slot is classified: '+s.nat+' are first-order statements about Nat outside the current grammar, '+s.outside+' lie outside the Nat fragment, and '+s.unresolved+' names remain unresolved. Classification describes the current inventory grammar, not PA provability.',
     '',
     '**'+s.totalNormalized+'** verified source ports use axiom-free normalized theorems at definitionally equal original types ('+s.normalized+' canonical + '+s.supplementalNormalized+' supplementary). '+s.totalAwaitingMatch+' PA translations await exact comparison. '+s.totalDirectAwaitingProof+' recognized targets await a PA proof. Only exact matches count toward the percentage.',
+    '',
+    '**'+s.semanticEquivalences+'** separately verified PA semantic equivalents; each has a complete original proposition equivalence and zero-axiom PA target, but is excluded from the exact-port percentage.',
     '<!-- progress:end -->'
   ].join('\n')
   const updated=current.replace(/<!-- progress:start -->[\s\S]*?<!-- progress:end -->/,generated)

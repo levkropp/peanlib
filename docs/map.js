@@ -3,7 +3,7 @@
   const {$,esc,fmt,file,link,pre,source,badge,buttons,norm,page}=PeanlibUI
   const {summary:s,grouped,lemmas}=Peanlib_header
   const scope=PeanlibScopeUI; if(scope.d.revision!==s.revision)throw Error("Scope revision does not match Mathlib")
-  const {files:all,byPath,exact:supplementary,pending:supplementaryPending}=scope.proofOverlay(Peanlib_header,Peanlib_arithmetic.goals)
+  const {files:all,byPath,exact:supplementary,pending:supplementaryPending,semantic}=scope.proofOverlay(Peanlib_header,Peanlib_arithmetic.goals)
   for(const f of all)f.search=norm(f.path+'.lean')
   // New headers carry only status identity plus a version token per group.
   // Old full headers continue to work without a chunk request.
@@ -40,7 +40,7 @@
   }
   const priorityCount=Object.values(scope.d.files).reduce((sum,r)=>sum+r[0].reduce((n,[id,count])=>n+(scope.accepts(id,'priority')?count:0),0),0)
   const goals=new Map(Peanlib_arithmetic.goals.map(([n,p,l,f,req,hash,id,statement,needs,counterpart,typeAxioms,view])=>[n,{n,p,l,f,req,hash,id,statement,needs,counterpart,typeAxioms,view}]))
-  const statusOf=([name,,kind,ast,cls])=>kind==='?'?'unknown':kind==='d'?'definition':supplementary.has(name)?'scopeExact':supplementaryPending.has(name)?'scopePending':
+  const statusOf=([name,,kind,ast,cls])=>kind==='?'?'unknown':kind==='d'?'definition':supplementary.has(name)?'scopeExact':semantic.has(name)?'semantic':supplementaryPending.has(name)?'scopePending':
     (cls==='arithmetic'||ast)?(goals.get(name)?.id?'verified':goals.get(name)?.counterpart?'counterpart':'open'):
     cls==='nat'?'nat':'outside'
   const set=(id,v)=>{$(id).textContent=v}
@@ -52,6 +52,7 @@
   set('open',fmt(s.totalDirectAwaitingProof??s.awaitingProof))
   set('outside',fmt(priorityCount))
   set('scopePriorityTotal',fmt(priorityCount))
+  if($('semanticCount'))set('semanticCount',fmt(semantic.size))
   set('scopeOverview',fmt(s.total+s.otherDeclarations)+' declaration slots indexed; '+fmt(s.supplementalExact??0)+' supplementary exact source types are included in the global total. Research leads are not a claim of PA expressibility.')
   const goal=scope.coverageGoal(s)
   set('goalCount',goal.remaining?fmt(goal.remaining)+' more exact ports':'Goal reached')
@@ -155,7 +156,7 @@
     let html='<div class="crumbs">'+local(f,'','← '+f.path+'.lean')+badge(state)+'</div><h3><code>'+esc(name)+'</code></h3>'+
       '<div class="links">'+link(source(f.path,line),'Mathlib line '+line+' ↗')+'</div>'
     const rec=scopeOf(f,d)
-    if(rec){const [lane,ev,st]=rec,review=scope.d.reviews[f.path+'\0'+name];html+='<div class="scope-inspector"><h4>Research scope</h4><p><i class="mark" style="background:'+scope.color(lane)+'"></i> '+esc(scope.label(lane))+'</p><p class="small">'+(exactPort||paCounterpart?'':esc(scope.evidenceText(scope.d.evidence[ev]))+' · ')+esc(state==='verified'?'Canonical exact PA port verified':state==='scopeExact'?(normalizedExact?'Supplementary normalized exact port; axiom-free saved theorem and fresh kernel type assignment':'Supplementary exact PA port and fresh import verified (zero axioms)'):state==='scopePending'?'Supplementary PA certificate and replay verified; exact source type open':state==='counterpart'?'Canonical PA certificate and replay verified; exact source type open':scope.statusText(scope.d.statuses[st]))+'</p><p class="small">'+(exactPort?'This exact source theorem counts toward global verified coverage. The research lane is retained for indexing.':paCounterpart?'The PA derivation is verified, but this source slot earns no exact coverage credit until its original Mathlib type is checked.':'This research lane is an encoding-review classification; it does not grant PA proof credit.')+'</p>'+ (review?'<p class="small"><b>'+(exactPort?'Encoding route:':'Proposed encoding:')+'</b> '+esc(review.encoding)+'</p><p class="small"><b>Review note:</b> '+esc(exactPort?'Exact source type verified.':paCounterpart?'PA certificate and replay verified; exact source type comparison remains open.':review.obligation)+'</p>':'')+(review?.scope_pa_replay&&state!=='scopeExact'?'<div class="links">'+file(review.scope_pa_replay.evidence_path,'PA replay evidence')+file(review.scope_pa_replay.task_path??review.scope_pa_replay.evidence_path.replace(/evidence\.json$/,'task.json'),'Pinned task')+file(review.scope_pa_replay.replay_path??review.scope_pa_replay.evidence_path.replace(/evidence\.json$/,'Replay.lean'),'Standalone Lean replay')+(review.scope_pa_replay.exact_import?file(review.scope_pa_replay.exact_import.comparison_path,'Exact type proof')+file(review.scope_pa_replay.exact_import.fresh_import_path,'Fresh import check'):'')+'</div>':'')+'</div>'}
+    if(rec){const [lane,ev,st]=rec,review=scope.d.reviews[f.path+'\0'+name];html+='<div class="scope-inspector"><h4>Research scope</h4><p><i class="mark" style="background:'+scope.color(lane)+'"></i> '+esc(scope.label(lane))+'</p><p class="small">'+(exactPort||paCounterpart||state==='semantic'?'':esc(scope.evidenceText(scope.d.evidence[ev]))+' · ')+esc(state==='verified'?'Canonical exact PA port verified':state==='scopeExact'?(normalizedExact?'Supplementary normalized exact port; axiom-free saved theorem and fresh kernel type assignment':'Supplementary exact PA port and fresh import verified (zero axioms)'):state==='scopePending'?'Supplementary PA certificate and replay verified; exact source type open':state==='counterpart'?'Canonical PA certificate and replay verified; exact source type open':state==='semantic'?'Complete original proposition equivalent to a proven PA encoding':scope.statusText(scope.d.statuses[st]))+'</p><p class="small">'+(exactPort?'This exact source theorem counts toward global verified coverage. The research lane is retained for indexing.':paCounterpart?'The PA derivation is verified, but this source slot earns no exact coverage credit until its original Mathlib type is checked.':state==='semantic'?'The PA encoding and full two-way stock Lean equivalence are verified. This distinct tier does not add exact-port credit.':'This research lane is an encoding-review classification; it does not grant PA proof credit.')+'</p>'+ (review?'<p class="small"><b>'+(exactPort?'Encoding route:':'Proposed encoding:')+'</b> '+esc(review.encoding)+'</p><p class="small"><b>Review note:</b> '+esc(exactPort?'Exact source type verified.':paCounterpart?'PA certificate and replay verified; exact source type comparison remains open.':state==='semantic'?'Full semantic equivalence verified; original type is not definitionally equal to the PA-coded type.':review.obligation)+'</p>':'')+(review?.scope_pa_replay&&state!=='scopeExact'?'<div class="links">'+file(review.scope_pa_replay.evidence_path,'PA replay evidence')+file(review.scope_pa_replay.task_path??review.scope_pa_replay.evidence_path.replace(/evidence\.json$/,'task.json'),'Pinned task')+file(review.scope_pa_replay.replay_path??review.scope_pa_replay.evidence_path.replace(/evidence\.json$/,'Replay.lean'),'Standalone Lean replay')+(review.scope_pa_replay.exact_import?file(review.scope_pa_replay.exact_import.comparison_path,'Exact type proof')+file(review.scope_pa_replay.exact_import.fresh_import_path,'Fresh import check'):'')+'</div>':'')+'</div>'}
     if(state==='scopeExact'){
       const r=details.get(name),e=r.exact
       if(normalizedExact){
@@ -168,6 +169,11 @@
       html+='<div class="links">'+file(r.taskPath,'Task')+file(r.proofPath,'Proof')+file(r.replayPath,'Lean replay')+file(r.evidencePath,'Evidence')+file(e.comparison_path,normalizedExact?'Normalized exact proof':'Exact source proof')+file(e.fresh_import_path,'Fresh import')+(e.fresh_import_report_path?file(e.fresh_import_report_path,'Fresh audit report'):'')+'</div>'
     }
     else if(state==='scopePending'){const r=details.get(name);html+='<p class="small">Independently verified supplemental PA certificate and standalone replay. An exact Mathlib type comparison is still open, so this source receives no exact coverage credit.</p><div class="links">'+file(r.taskPath,'Task')+file(r.proofPath,'Proof')+file(r.replayPath,'Lean replay')+file(r.evidencePath,'Evidence')+'</div>'}
+    else if(state==='semantic'){
+      const r=semantic.get(name)
+      const deps=x=>x.length?x.map(k=>'<code>'+esc(k)+'</code>').join(' · '):'None'
+      html+='<h4>Verified PA formulation (separate tier)</h4><p class="small">Stock Lean verified the complete original source proposition in both directions against the axiom-free PA-coded theorem. No original theorem proof was used. This gives a verified representation, not a definitionally exact port.</p><h4>Dependencies of the original type</h4><p class="small">'+deps(r.rawTypeAxioms)+'</p><h4>Host axioms used by the equivalence</h4><p class="small">'+deps(r.semanticEquivalenceAxioms)+'</p><p class="small">The PA certificate and coded target themselves have zero axiom dependencies.</p><div class="links">'+file(r.readmePath,'Interpretation and reproduction')+file(r.recordPath,'Semantic evidence')+file(r.taskPath,'Pinned task')+file(r.proofPath,'PA proof')+file(r.replayPath,'Standalone Lean replay')+file(r.freshLogPath,'Fresh stock audit')+'</div>'
+    }
     else if(state==='verified'){
       html+='<div class="statement">'+esc(target.statement)+'</div><p class="small">PA certificate · standalone Lean proof · exact Mathlib type. This comparison uses the unconditional negative export and has zero axiom dependencies.</p>'+
         buttons(target.id)+'<div class="links">'+link('library.html#'+target.id,'Use '+target.id+' →')+file('sources/comparisons.json','Comparison')+'</div>'
@@ -222,9 +228,9 @@
     const parts=f.path.split('/'),name=parts.pop()
     const match=matches.get(f.path)
     const sourceNames=(match?.length?match:f.decls).filter(row=>matchesLane(f,row))
-    const order={verified:0,scopeExact:0,counterpart:1,scopePending:1,open:2,nat:3,outside:4,unknown:5,definition:6}
+    const order={verified:0,scopeExact:0,semantic:1,counterpart:1,scopePending:1,open:2,nat:3,outside:4,unknown:5,definition:6}
     const ordered=[...sourceNames].sort((a,b)=>order[statusOf(a)]-order[statusOf(b)]||a[1]-b[1])
-    const counts=fmt(f.displayVerified)+' / '+fmt(f.total)+' exact source types ('+fmt(f.verified)+' canonical + '+fmt(f.supplemental)+' supplementary) · '+fmt(f.displayAwaitingMatch)+' awaiting exact comparison · '+fmt(f.displayOpen)+' direct targets awaiting proof'
+    const counts=fmt(f.displayVerified)+' / '+fmt(f.total)+' exact source types ('+fmt(f.verified)+' canonical + '+fmt(f.supplemental)+' supplementary) · '+fmt(f.displayAwaitingMatch)+' awaiting exact comparison · '+fmt(f.displayOpen)+' direct targets awaiting proof'+(f.semanticCount?' · '+fmt(f.semanticCount)+' verified PA equivalents (separate)':'')
     const grammar=fmt(f.recognized)+' direct grammar · '+fmt(f.nat)+' Nat outside grammar · '+fmt(f.outside)+' outside Nat fragment'+(f.unknown?' · '+fmt(f.unknown)+' unresolved':'')
     aside.innerHTML='<div class="crumbs"><span>'+esc(['Mathlib',...parts].join(' / '))+'</span>'+badge(f.proofState)+'</div>'+
       '<h3>'+esc(name)+'.lean</h3><p class="small">'+counts+'</p><p class="small"><b>Original grammar inventory:</b> '+grammar+' (includes ports verified through additional encodings).</p><div class="scope-inspector"><h4>Research lanes in this file</h4><p class="small">'+scope.counts(f.path,true).map(([i,n])=>esc(scope.label(i))+' · '+fmt(n)).join('  |  ')+'</p></div><div class="links">'+link(source(f.path),'View source ↗')+
@@ -289,7 +295,7 @@
     const i=shown.indexOf(f),x=pad+(i%cols)*step,y=pad+Math.floor(i/cols)*step,side=step-(step>=11?2:1)
     hoverCell.style.left=x+'px';hoverCell.style.top=y+'px';hoverCell.style.width=side+'px';hoverCell.style.height=side+'px'
     const lane=scope.dominant(f.path,$('scopeLane').value)
-    tooltip.innerHTML='<b>'+esc(f.path)+'.lean</b><span>'+fmt(f.displayVerified)+' / '+fmt(f.total)+' exact ports · '+fmt(f.displayAwaitingMatch)+' awaiting match</span>'+(lane===undefined?'':'<span class="tooltip-lane">'+esc(scope.label(lane))+' · review lane</span>')
+    tooltip.innerHTML='<b>'+esc(f.path)+'.lean</b><span>'+fmt(f.displayVerified)+' / '+fmt(f.total)+' exact ports · '+fmt(f.displayAwaitingMatch)+' awaiting match</span>'+(f.semanticCount?'<span>'+fmt(f.semanticCount)+' verified PA equivalents (separate)</span>':'')+(lane===undefined?'':'<span class="tooltip-lane">'+esc(scope.label(lane))+' · review lane</span>')
     const r=box.getBoundingClientRect();const pos=scope.tooltipPosition(r.width,r.height,tooltip.offsetWidth,tooltip.offsetHeight,x,y,side,side)
     tooltip.style.left=pos.left+'px';tooltip.style.top=pos.top+'px'
   }
@@ -308,7 +314,7 @@
     $('results').innerHTML=subset.map((f,i)=>{
       const found=matches.get(f.path)
       return '<button class="row '+(active===f?'selected':'')+'" data-i="'+i+'"><span><strong>'+esc(f.path)+'.lean</strong><small>'+
-        (found?.length?esc(found[0][0])+(found.length>1?' +'+fmt(found.length-1)+' more':''):fmt(f.total)+' theorem slots · '+fmt(f.displayVerified)+' verified')+
+        (found?.length?esc(found[0][0])+(found.length>1?' +'+fmt(found.length-1)+' more':''):fmt(f.total)+' theorem slots · '+fmt(f.displayVerified)+' exact verified'+(f.semanticCount?' · '+fmt(f.semanticCount)+' PA equivalents':''))+
         '</small></span>'+(colorMode==='scope'?'<span class="tag"><i class="mark" style="background:'+scopeColor(f)+'"></i>'+esc(scope.label(scope.dominant(f.path,$('scopeLane').value))||'Other')+'</span>':badge(f.proofState))+'</button>'
     }).join('')
     $('results').querySelectorAll('button').forEach(b=>b.onclick=()=>{
@@ -366,6 +372,7 @@
   $('proofMode').onclick=()=>{colorMode='proof';render();inspect().catch(error)}
   $('scopeMode').onclick=()=>{colorMode='scope';render();inspect().catch(error)}
   $('reset').onclick=()=>{clearTimeout(timer);clear();filter='';matches.clear();shown=all;at=0;view='map';route(home)}
+  if($('semanticFilter'))$('semanticFilter').onclick=()=>{clear();$('state').value='semantic';view='list';search().catch(error)}
   $('tiles').onclick=()=>{view='map';render()}
   $('rows').onclick=()=>{view='list';at=0;render()}
   addEventListener('popstate',back)

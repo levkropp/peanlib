@@ -100,3 +100,7 @@ const right=UI.tooltipPosition(600,400,190,60,580,240,8,8);assert.ok(right.left+
 for(const file of ['index.html','scope.html'])for(const m of src('docs/'+file).matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g))if(!m[1].startsWith('https:'))assert.ok(fs.existsSync(new URL('../docs/'+m[1],import.meta.url)),m[1])
 assert.match(src('docs/map.js'),/scope\.tooltipPosition/);assert.match(src('docs/index.html'),/id="scopeLane"/)
 console.log('All '+rows.toLocaleString()+' declaration lanes align, '+pCount.toLocaleString()+' prioritized theorem slots, and tooltip positioning passes all 972 edge cases.')
+assert.equal(live.semantic.size,ctx.Peanlib_header.summary.semanticEquivalences)
+assert.equal(live.files.reduce((n,f)=>n+(f.semanticCount||0),0),live.semantic.size)
+for(const r of live.semantic.values())assert.ok(UI.proofFileAccept(live.byPath.get(r.path),'semantic')&&!live.exact.has(r.name))
+assert.equal(synthetic.semantic.size,0,'Old headers remain valid without a semantic overlay')

@@ -1,0 +1,59 @@
+[
+  {
+    "source": "ZMod.val_one'",
+    "alias": "val_one_zero",
+    "theorem": "theorem val_one_zero : (Int.ofNat 1).natAbs=1 :=\n  (Decidable.byContradiction (fun no=>Replay.exportedNegative (fun h _=>no h)))",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "ZMod.val_neg'",
+    "alias": "val_neg_zero",
+    "theorem": "theorem val_neg_zero {n:Int} : (-n).natAbs=n.natAbs :=\n  negMagCF (fun a b=>Decidable.byContradiction (fun no=>Replay.exportedNegative (fun _ k=>k (fun h _=>no (h a b))))) n",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "ZMod.val_mul'",
+    "alias": "val_mul_zero",
+    "theorem": "theorem val_mul_zero {m n:Int} : (m*n).natAbs=m.natAbs*n.natAbs :=\n  mulMagCF (fun a b c d=>Decidable.byContradiction (fun no=>Replay.exportedNegative (fun _ k=>k (fun _ j=>j (fun h _=>no (h a b c d)))))) m n",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.natAbs_abs",
+    "alias": "natAbs_abs",
+    "theorem": "theorem natAbs_abs (a:Int) : (absClean a).natAbs=a.natAbs :=\n  absMagCF (fun a b=>Decidable.byContradiction (fun no=>Replay.exportedNegative (fun _ k=>k (fun h _=>no (h a b))))) a",
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.natAbs_le_self_sq",
+    "alias": "natAbs_le_self_sq",
+    "theorem": "theorem natAbs_le_self_sq (a:Int) : Int.ofNat a.natAbs\u2264Int.pow a 2 :=\n  magSquareLeCF (fun n no=>Replay.exportedNegative (fun _ k=>k (fun _ j=>j (fun _ h=>h n no)))) a",
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.le_self_sq",
+    "alias": "le_self_sq",
+    "theorem": "theorem le_self_sq (b:Int) : b\u2264Int.pow b 2 :=\n  squareLeCF (fun n no=>Replay.exportedNegative (fun _ k=>k (fun _ j=>j (fun _ h=>h n no)))) b",
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  }
+]

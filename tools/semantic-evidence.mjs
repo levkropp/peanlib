@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {readFileSync} from 'node:fs'
+import {dirname} from 'node:path'
+import {here,json,read,sha} from './environment.mjs'
+import {assertReceiptRevision,reportReplay} from './records.mjs'
+import {revision} from '../survey/catalog.mjs'
+
+const schema='peanlib-semantic-evidence-v1'
+const hostAxioms=new Set(['propext','Quot.sound','Classical.choice'])
+const shaBytes=p=>createHash('sha256').update(readFileSync(here(p))).digest('hex')
+const hash=(path,expected)=>{assert.match(expected,/^[0-9a-f]{64}$/);assert.equal(shaBytes(path),expected,'Semantic artifact hash differs: '+path)}
+const safeLeaf=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(s)&&s!=='.'&&s!=='..'
+const depSet=(xs,label)=>{
+ assert.ok(Array.isArray(xs)&&new Set(xs).size===xs.length&&xs.every(x=>hostAxioms.has(x)),label+' has unknown or duplicate host axioms')
+ return [...xs].sort()
+}
+function axiomLog(log,name){
+ assert.match(name,/^[A-Za-z0-9_'.]+$/)
+ const prefix="'"+name+"' ",singles=log.split('\n').filter(x=>x.startsWith(prefix))
+ assert.ok(singles.length,'Missing axiom audit for '+name)
+ const sets=singles.map(x=>{
+  const tail=x.slice(prefix.length)
+  if(tail==='does not depend on any axioms')return []
+  const match=tail.match(/^depends on axioms: \[(.*)\]$/)
+  assert.ok(match,'Malformed axiom line '+name)
+  return depSet(match[1].trim()?match[1].split(',').map(v=>v.trim()):[],name)
+ })
+ for(const d of sets)assert.deepEqual(d,sets[0],name+' inconsistent axiom audit')
+ return sets[0]
+}
+export function validateSemanticRecord(catalog,row){
+ assert.ok(/^survey\/(?:[A-Za-z0-9_-]+\/)+semantic-evidence\.json$/.test(row.path),'Invalid semantic record path')
+ hash(row.path,row.sha256)
+ const d=dirname(row.path).replaceAll('\\','/')+'/',m=json(row.path)
+ assert.equal(m.tier,'semantic_equivalence_only')
+ assert.equal(m.countsTowardExactCoverage,false)
+ assert.equal(m.mathlibRevision,revision);assert.equal(m.leanVersion,'4.33.1')
+ assert.equal(m.rawTypeExactKernelChecked,true);assert.equal(m.freshTypedAssignmentAccepted,true)
+ assert.equal(m.sourceProofOccursTransitively,false)
+ assert.deepEqual(m.codedTargetAxioms,[])
+ const rawDeps=depSet(m.rawTypeAxioms,'Raw source type'),equivDeps=depSet(m.semanticEquivalenceAxioms,'Semantic bridge')
+ assert.ok(m.sourceModule.startsWith('Mathlib.'),'Unknown original source module')
+ const file=catalog.files.get(m.sourceModule.slice('Mathlib.'.length).replaceAll('.','/'))
+ assert.ok(file,'Unknown semantic source module')
+ const candidates=file.decls.filter(x=>x[0]===m.source&&x[2]==='t')
+ assert.equal(candidates.length,1,'Unknown or ambiguous original theorem slot')
+ assert.ok(m.file_sha256&&typeof m.file_sha256==='object'&&!Array.isArray(m.file_sha256))
+ const required=['task.json','proof.json','Replay.lean','evidence.json','README.md','FreshSemantic.lean','RawTypeAudit.lean']
+ for(const f of required)assert.ok(Object.hasOwn(m.file_sha256,f),'Missing semantic proof artifact '+f)
+ for(const [f,h] of Object.entries(m.file_sha256)){assert.ok(safeLeaf(f),'Invalid semantic artifact path');hash(d+f,h)}
+ assert.ok(safeLeaf(m.validationLogPath),'Invalid semantic validation log path')
+ hash(d+m.validationLogPath,m.validationLogSha256)
+ const task=read(d+'task.json'),proof=read(d+'proof.json'),src=read(d+'Replay.lean'),receipt=json(d+'evidence.json')
+ assertReceiptRevision(receipt,'Semantic PA receipt')
+ assert.equal(receipt.id,m.paTaskId);assert.equal(receipt.theory,'pa')
+ assert.deepEqual(JSON.parse(task),['pa',m.paWholeFormula,'?'])
+ assert.deepEqual(receipt.sha256,m.paSha256);assert.deepEqual(receipt.zeroAxiomDeclarations,m.paZeroAxiomDeclarations)
+ const end='\nend Replay\n',pos=src.indexOf(end)
+ assert.ok(pos>0,'Missing standalone Replay terminator')
+ const raw=receipt.receiptSchema?src:src.slice(0,pos+end.length)
+ assert.deepEqual(reportReplay(receipt.id,task,proof,raw,src,receipt.verification,receipt.standalone),receipt)
+ const log=read(d+m.validationLogPath)
+ assert.ok(log.includes('@'+m.source+' :'),'No separately audited original source type')
+ const sourceAudit=read(d+'FreshSemantic.lean')
+ assert.ok(sourceAudit.includes('Kernel.isDefEq')&&sourceAudit.includes('Kernel.check')&&sourceAudit.includes('sourceOccurs'),'Missing whole source equivalence kernel check')
+ assert.ok(log.includes('fresh raw-to-coded typed assignment accepted; source theorem absent transitively'),'No audited fresh typed assignment and source-proof exclusion')
+ assert.deepEqual(axiomLog(log,m.semanticEquivalence),equivDeps)
+ assert.deepEqual(axiomLog(log,m.codedTargetProjection),[])
+ const rawToCoded=axiomLog(log,m.rawToCoded),codedToRaw=axiomLog(log,m.codedToRaw)
+ assert.deepEqual([...new Set([...rawToCoded,...codedToRaw])].sort(),equivDeps)
+ const dependencyRows=log.split('\n').filter(x=>x.startsWith('[[')).map(x=>{try{return JSON.parse(x)}catch{return null}}).filter(x=>Array.isArray(x)&&x.length===2&&Array.isArray(x[0])&&Array.isArray(x[1])&&x[1].length===2)
+ assert.ok(dependencyRows.some(x=>JSON.stringify(depSet(x[0],'Fresh raw dependencies'))===JSON.stringify(rawDeps)&&JSON.stringify(depSet(x[1][0],'Fresh bridge dependencies'))===JSON.stringify(equivDeps)&&Array.isArray(x[1][1])&&x[1][1].length===0),'Fresh raw/bridge/coded dependency audit disagrees')
+ return {name:m.source,path:file.path,line:candidates[0][1],recordPath:row.path,readmePath:d+'README.md',taskPath:d+'task.json',proofPath:d+'proof.json',replayPath:d+'Replay.lean',evidencePath:d+'evidence.json',freshLogPath:d+m.validationLogPath,rawTypeAxioms:m.rawTypeAxioms,semanticEquivalenceAxioms:m.semanticEquivalenceAxioms,codedTarget:m.codedTargetProjection,equivalence:m.semanticEquivalence,checkerRevision:receipt.peanis,taskSHA256:sha(task),countsTowardExactCoverage:false}
+}
+export function semanticCoverage(catalog,exactNames=new Set(),manifest=json('sources/semantic-evidence.json')){
+ assert.equal(manifest.schema,schema);assert.equal(manifest.mathlibRevision,revision);assert.equal(manifest.leanVersion,'4.33.1')
+ assert.ok(Array.isArray(manifest.entries))
+ const records=manifest.entries.map(r=>validateSemanticRecord(catalog,r)),names=new Set(records.map(r=>r.name))
+ assert.equal(names.size,records.length,'Duplicate semantic source slot')
+ return records.filter(r=>!exactNames.has(r.name)).sort((a,b)=>a.name.localeCompare(b.name))
+}

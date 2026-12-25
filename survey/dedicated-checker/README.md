@@ -106,3 +106,17 @@ The exact official regression build requires substantially more RAM for
 the full backend/bootstrap theorem chain than the current cloud machine
 has. Targeted I/O and reusable host-pinned authority parsing remain
 research work; production continues to use stock Lean.
+
+[Reusable authorized-target translation](cakeml-generic-checkpoint/GENERIC_CHECKPOINT.md):
+the generic authority-prefix parser and complete proof-stream target gate
+are now mechanically verified, and the actual HOL-generated native
+program ran the same executable with multiple separately pinned targets.
+This establishes reusable verified source/AST logic rather than compiling
+once per source theorem. The application I/O and actual machine-code
+theorem remain unverified; stock Lean continues to authorize Peanlib
+receipts.
+
+The [concrete authority audit](cakeml-authority-addendum/HOL4-GenericFixtureAudit.log)
+then proved the exact 1,322 bytes of one real pinned target decode to
+the independently stock-audited PA formula. It is an input-binding
+theorem, not a machine-code correctness claim.

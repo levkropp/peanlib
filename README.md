@@ -49,11 +49,13 @@ native CakeML or slean result is authorized by
 this setting.
 
 <!-- progress:start -->
-**1104 standalone PA library lemmas** · 58 predicate templates · **3000 verified Mathlib source types** (626 canonical + 2374 supplementary exact ports).
+**1104 standalone PA library lemmas** · 58 predicate templates · **3025 verified Mathlib source types** (626 canonical + 2399 supplementary exact ports).
 
-Across the entire pinned tree, 3000 / 202064 possible theorem slots gives a conservative floor of **1.48467%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
+Across the entire pinned tree, 3025 / 202064 possible theorem slots gives a conservative floor of **1.49705%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
 
-**1732** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 1593 supplementary). 5 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
+**1756** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 1617 supplementary). 5 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
+
+**2** separately verified PA semantic equivalents; each has a complete original proposition equivalence and zero-axiom PA target, but is excluded from the exact-port percentage.
 <!-- progress:end -->
 
 ### Evidence-aware research scope
@@ -69,7 +71,11 @@ interpretation of the complete original Mathlib multiset proposition.
 The coded target and PA replay are axiom-free; the equivalence uses
 exactly propext in the stock Lean host. This is a verified semantic
 equivalence, not a definitionally exact source port, and adds zero
-to the exact-coverage numerator.
+to the exact-coverage numerator. A second full equivalence,
+[Fin.accumulate_injective](survey/finite-function-semantic-lead/README.md),
+uses propext, Quot.sound and Classical.choice in the host bridge while
+retaining a zero-axiom PA target. The two verified equivalents are
+displayed in a separate automatically validated source explorer tier.
 
 
 The library includes order and arithmetic, truncated subtraction, distance, divisibility, quotient and remainder, modular congruence, parity, GCD, LCM, coprimality, Euler’s totient, natural powers, factorials, Fibonacci numbers, binomial coefficients, selections with repetition, rising and falling factorials, integer square roots, floor and ceiling logarithms, finite maps and permutations, coded arrays, sums, products and matrix indexing, signed integers and rational code arithmetic. A predicate is a formula template. It carries no implicit existence or uniqueness assumption.
