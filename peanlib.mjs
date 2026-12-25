@@ -9,12 +9,13 @@ import {parse} from './tools/validate.mjs'
 import {saveResult} from './tools/prover.mjs'
 import {line,pin} from './tools/environment.mjs'
 import {tools,serverInfo} from './mcp/contract.mjs'
+import {sourceCertificate,exportSourceCertificate,verifySourceCertificate} from './tools/source-certificate.mjs'
 
 const [action='help',...args]=process.argv.slice(2)
 const input=path=>parse(readFileSync(path==='-'?0:path,'utf8'))
-const usage=['status','search QUERY [KIND]','show NAME','mathlib NAME','specialize NAME TERMS',
+const usage=['status','search QUERY [KIND]','show NAME','mathlib NAME','source-certificate NAME [--full | NEW_DIRECTORY]','specialize NAME TERMS',
   'formula NAME TERMS','linear TASK [NEW_DIRECTORY]','rewrite TASK PLAN [NEW_DIRECTORY]','link TASK DRAFT [OUTPUT]','verify TASK DRAFT [NEW_DIRECTORY]',
-  'emit TASK DRAFT','module NEW_DIRECTORY [--peanis] [--mathlib [--lean-path]] [--draft TASK DRAFT | --linear TASK] [--all | NAME ...]',
+  'emit TASK DRAFT','module NEW_DIRECTORY [--peanis] [--mathlib [--lean-path]] [--draft TASK DRAFT | --linear TASK | --source-certificate NAME] [--all | NAME ...]',
   'tools','call TOOL JSON_OR_DASH','version']
 const api=client()
 async function main(){
@@ -29,11 +30,17 @@ async function main(){
     case 'search':return api.call('peanlib_search',{query:a??'',kind:b??'all'})
     case 'show':return api.call('peanlib_lemma',{name:a})
     case 'mathlib':return api.call('peanlib_mathlib',{name:a})
+    case 'source-certificate':{
+      if(args.length<1||args.length>2)throw Error('Expected exact source NAME [--full | NEW_DIRECTORY]')
+      if(!b||b==='--full')return sourceCertificate(a,b==='--full'?'full':'summary')
+      if(b.startsWith('--'))throw Error('Unknown source-certificate option '+b)
+      return exportSourceCertificate(a,b)
+    }
     case 'specialize':return api.call('peanlib_specialize',{name:a,terms:parse(b??'[]')})
     case 'formula':return api.call('peanlib_predicate',{name:a,terms:parse(b??'[]')})
     case 'module':{
       if(!a||a.startsWith('--'))throw Error('Expected a new output directory')
-      let all=false,linked=false,mathlib=false,inherit=false,result
+      let all=false,linked=false,mathlib=false,inherit=false,result,sourceName
       const ids=[]
       for(let i=1;i<args.length;i++){
         const arg=args[i]
@@ -41,12 +48,13 @@ async function main(){
         if(arg==='--mathlib'&&!mathlib){mathlib=true;continue}
         if(arg==='--lean-path'&&!inherit){inherit=true;continue}
         if(arg==='--all'&&!all){all=true;continue}
-        if(arg==='--linear'&&!result&&i+1<args.length){
+        if(arg==='--source-certificate'&&!sourceName&&!result&&i+1<args.length&&!args[i+1].startsWith('--')){sourceName=args[++i];continue}
+        if(arg==='--linear'&&!result&&!sourceName&&i+1<args.length){
           result=await api.linear(input(args[++i]))
           if(!result.ok)return result
           continue
         }
-        if(arg==='--draft'&&!result&&i+2<args.length){
+        if(arg==='--draft'&&!result&&!sourceName&&i+2<args.length){
           result=await api.verify(input(args[++i]),input(args[++i]))
           if(!result.ok)return result
           continue
@@ -56,7 +64,10 @@ async function main(){
       }
       if(all&&ids.length)throw Error('Choose either --all or individual lemma names')
       if(inherit&&!mathlib)throw Error('--lean-path requires --mathlib')
-      return compileModule(all?names():ids,{directory:a,linked,result,mathlib:mathlib?(inherit?'lean-path':'lake'):undefined})
+      if(sourceName&&mathlib)throw Error('--source-certificate produces a PA-only module; the archived exact host evidence remains separate')
+      const selected=sourceName?await verifySourceCertificate(sourceName):undefined
+      if(selected)result=selected.result
+      return compileModule(all?names():ids,{directory:a,linked,result,mathlib:mathlib?(inherit?'lean-path':'lake'):undefined,sourceCertificate:selected?.sourceCertificate})
     }
     case 'rewrite':{
       if(args.length<2||args.length>3)throw Error('Expected TASK PLAN [NEW_DIRECTORY]')

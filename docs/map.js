@@ -5,6 +5,39 @@
   const scope=PeanlibScopeUI; if(scope.d.revision!==s.revision)throw Error("Scope revision does not match Mathlib")
   const {files:all,byPath,exact:supplementary,pending:supplementaryPending}=scope.proofOverlay(Peanlib_header,Peanlib_arithmetic.goals)
   for(const f of all)f.search=norm(f.path+'.lean')
+  // New headers carry only status identity plus a version token per group.
+  // Old full headers continue to work without a chunk request.
+  const detailTokens=Peanlib_header.supplemental?.detailChunks||{},details=new Map(),detailLoaded=new Set(),detailPending=new Map()
+  for(const r of [...supplementary.values(),...supplementaryPending.values()])if(typeof r.taskPath==='string')details.set(r.name,r)
+  globalThis.PeanlibSupplementalDetails={add(key,token,payload){
+    if(!Object.hasOwn(detailTokens,key)||detailTokens[key]!==token)throw Error('Supplementary evidence generation changed; reload the dashboard.')
+    const checked=[],seen=new Set()
+    for(const [state,index] of [['exact',supplementary],['pending',supplementaryPending]]){
+      const expected=[...index.values()].filter(r=>byPath.get(r.path)?.key===key),rows=payload?.[state]
+      if(!Array.isArray(rows)||rows.length!==expected.length)throw Error('Incomplete supplementary evidence chunk '+key)
+      for(const r of rows){
+        const x=index.get(r.name)
+        if(!x||x.path!==r.path||x.line!==r.line||byPath.get(r.path)?.key!==key||seen.has(r.name)||
+            !['taskPath','proofPath','replayPath','evidencePath'].every(k=>typeof r[k]==='string')||
+            (state==='exact'?!(r.exact&&typeof r.exact.comparison_path==='string'&&typeof r.exact.fresh_import_path==='string'):r.exact!==null))
+          throw Error('Invalid supplementary evidence record '+r.name)
+        seen.add(r.name);checked.push(r)
+      }
+    }
+    for(const r of checked)details.set(r.name,r)
+    detailLoaded.add(key)
+  }}
+  function loadSupplementalDetails(key){
+    if(detailLoaded.has(key))return Promise.resolve()
+    if(!Object.hasOwn(detailTokens,key))return Promise.reject(Error('Supplementary evidence unavailable; reload the dashboard.'))
+    if(!detailPending.has(key))detailPending.set(key,new Promise((ok,fail)=>{
+      const node=document.createElement('script')
+      node.src='supplemental-detail/'+key+'.js'+(location.protocol==='file:'?'':'?v='+detailTokens[key])
+      const error=()=>{detailPending.delete(key);fail(Error('Could not load matching supplementary evidence for '+key+'. Reload the dashboard or try again.'))}
+      node.onload=()=>detailLoaded.has(key)?ok():error();node.onerror=error;document.head.appendChild(node)
+    }))
+    return detailPending.get(key)
+  }
   const priorityCount=Object.values(scope.d.files).reduce((sum,r)=>sum+r[0].reduce((n,[id,count])=>n+(scope.accepts(id,'priority')?count:0),0),0)
   const goals=new Map(Peanlib_arithmetic.goals.map(([n,p,l,f,req,hash,id,statement,needs,counterpart,typeAxioms,view])=>[n,{n,p,l,f,req,hash,id,statement,needs,counterpart,typeAxioms,view}]))
   const statusOf=([name,,kind,ast,cls])=>kind==='?'?'unknown':kind==='d'?'definition':supplementary.has(name)?'scopeExact':supplementaryPending.has(name)?'scopePending':
@@ -117,13 +150,13 @@
     return '<a data-path="'+esc(f.path)+'" data-name="'+esc(n)+'" href="'+esc(pathLink(f,n))+'">'+esc(title)+'</a>'
   }
   function showDeclaration(f,d){
-    const [name,line]=d,target=goals.get(name),state=statusOf(d),normalizedExact=state==='scopeExact'&&supplementary.get(name).exact.normalized
+    const [name,line]=d,target=goals.get(name),state=statusOf(d),normalizedExact=state==='scopeExact'&&details.get(name).exact.normalized
     let html='<div class="crumbs">'+local(f,'','← '+f.path+'.lean')+badge(state)+'</div><h3><code>'+esc(name)+'</code></h3>'+
       '<div class="links">'+link(source(f.path,line),'Mathlib line '+line+' ↗')+'</div>'
     const rec=scopeOf(f,d)
     if(rec){const [lane,ev,st]=rec,review=scope.d.reviews[f.path+'\0'+name];html+='<div class="scope-inspector"><h4>Research scope</h4><p><i class="mark" style="background:'+scope.color(lane)+'"></i> '+esc(scope.label(lane))+'</p><p class="small">'+esc(scope.evidenceText(scope.d.evidence[ev]))+' · '+esc(state==='verified'?'Canonical exact PA port verified':state==='scopeExact'?(normalizedExact?'Supplementary normalized exact port; axiom-free saved theorem and fresh kernel type assignment':'Supplementary exact PA port and fresh import verified (zero axioms)'):state==='scopePending'?'Supplementary PA certificate and replay verified; exact source type open':scope.statusText(scope.d.statuses[st]))+'</p><p class="small">This is an encoding review route, not PA proof credit.</p>'+ (review?'<p class="small"><b>Proposed encoding:</b> '+esc(review.encoding)+'</p><p class="small"><b>Review note:</b> '+esc(state==='verified'||state==='scopeExact'?'Exact source type verified. The research lane is kept for indexing.':state==='scopePending'?'PA certificate and replay verified; exact source type comparison remains open.':review.obligation)+'</p>':'')+(review?.scope_pa_replay&&state!=='scopeExact'?'<div class="links">'+file(review.scope_pa_replay.evidence_path,'PA replay evidence')+file(review.scope_pa_replay.task_path??review.scope_pa_replay.evidence_path.replace(/evidence\.json$/,'task.json'),'Pinned task')+file(review.scope_pa_replay.replay_path??review.scope_pa_replay.evidence_path.replace(/evidence\.json$/,'Replay.lean'),'Standalone Lean replay')+(review.scope_pa_replay.exact_import?file(review.scope_pa_replay.exact_import.comparison_path,'Exact type proof')+file(review.scope_pa_replay.exact_import.fresh_import_path,'Fresh import check'):'')+'</div>':'')+'</div>'}
     if(state==='scopeExact'){
-      const r=supplementary.get(name),e=r.exact
+      const r=details.get(name),e=r.exact
       if(normalizedExact){
         html+='<p class="small">Independently verified supplemental PA certificate and standalone replay; the saved normalized theorem is axiom-free and uses no additional premises. A fresh Lean kernel conversion and typed assignment check confirms the original Mathlib type. Counted in global verified coverage.</p>'+
           '<h4>Dependencies of the original Mathlib type</h4><p class="small">'+e.source_type_axioms.map(k=>'<code>'+esc(k)+'</code>').join(' · ')+'</p>'+
@@ -131,9 +164,9 @@
           '<h4>Checked normalized type (zero axioms)</h4>'+pre(e.normalized_type)+
           '<p class="small">Fresh check: kernel definitional equality and typed assignment at the unmodified source type.</p>'
       }else html+='<p class="small">Independently verified supplemental PA certificate, standalone replay and axiom-free exact source import. Counted in global verified coverage.</p>'
-      html+='<div class="links">'+file(r.taskPath,'Task')+file(r.proofPath,'Proof')+file(r.replayPath,'Lean replay')+file(r.evidencePath,'Evidence')+file(e.comparison_path,normalizedExact?'Normalized exact proof':'Exact source proof')+file(e.fresh_import_path,'Fresh import')+'</div>'
+      html+='<div class="links">'+file(r.taskPath,'Task')+file(r.proofPath,'Proof')+file(r.replayPath,'Lean replay')+file(r.evidencePath,'Evidence')+file(e.comparison_path,normalizedExact?'Normalized exact proof':'Exact source proof')+file(e.fresh_import_path,'Fresh import')+(e.fresh_import_report_path?file(e.fresh_import_report_path,'Fresh audit report'):'')+'</div>'
     }
-    else if(state==='scopePending'){const r=supplementaryPending.get(name);html+='<p class="small">Independently verified supplemental PA certificate and standalone replay. An exact Mathlib type comparison is still open, so this source receives no exact coverage credit.</p><div class="links">'+file(r.taskPath,'Task')+file(r.proofPath,'Proof')+file(r.replayPath,'Lean replay')+file(r.evidencePath,'Evidence')+'</div>'}
+    else if(state==='scopePending'){const r=details.get(name);html+='<p class="small">Independently verified supplemental PA certificate and standalone replay. An exact Mathlib type comparison is still open, so this source receives no exact coverage credit.</p><div class="links">'+file(r.taskPath,'Task')+file(r.proofPath,'Proof')+file(r.replayPath,'Lean replay')+file(r.evidencePath,'Evidence')+'</div>'}
     else if(state==='verified'){
       html+='<div class="statement">'+esc(target.statement)+'</div><p class="small">PA certificate · standalone Lean proof · exact Mathlib type. This comparison uses the unconditional negative export and has zero axiom dependencies.</p>'+
         buttons(target.id)+'<div class="links">'+link('library.html#'+target.id,'Use '+target.id+' →')+file('sources/comparisons.json','Comparison')+'</div>'
@@ -175,7 +208,16 @@
       if(token!==detailRev)return
     }
     const d=f.decls.find(r=>r[0]===focus)
-    if(d){aside.innerHTML=showDeclaration(f,d);handles();return}
+    if(d){
+      const state=statusOf(d)
+      if((state==='scopeExact'||state==='scopePending')&&!details.has(d[0])){
+        aside.innerHTML='<h3>'+esc(d[0])+'</h3><p class="small">Reading verified source evidence.</p>'
+        try{await loadSupplementalDetails(f.key)}catch(e){if(token!==detailRev)return;throw e}
+        if(token!==detailRev)return
+        if(!details.has(d[0]))throw Error('Missing supplementary source detail '+d[0])
+      }
+      aside.innerHTML=showDeclaration(f,d);handles();return
+    }
     const parts=f.path.split('/'),name=parts.pop()
     const match=matches.get(f.path)
     const sourceNames=(match?.length?match:f.decls).filter(row=>matchesLane(f,row))

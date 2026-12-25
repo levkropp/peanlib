@@ -10,6 +10,7 @@ import {pinDraft,pinTask} from './validate.mjs'
 import {linearScript} from './linear.mjs'
 import {compileModule} from './module.mjs'
 import {prover} from './prover.mjs'
+import {sourceCertificate,verifySourceCertificate} from './source-certificate.mjs'
 
 function validateField(k,x,p){
   if(p.type==='object'){
@@ -47,17 +48,24 @@ export function client(){
       const lemmas=library().index.names.map(({name,parameters,depends})=>({name,kind:'lemma',parameters,depends}))
       const predicates=json('formulas.json').definitions.map(({name,parameters})=>({name,kind:'predicate',parameters}))
       const survey=progress()
-      const targets=[...survey.all.values()].map(({name,path,line})=>{
+      const targets=new Map([...survey.all.values()].map(({name,path,line})=>{
         const id=survey.compared.get(name)?.id
-        return {name,kind:'mathlib',state:id?'verified':'open',path,line,id,
-          counterpart:survey.translated.get(name)}
-      })
-      searchIndex=[...lemmas,...predicates,...targets].map(r=>({r,key:norm(r.name),
+        return [name,{name,kind:'mathlib',state:id?'verified':'open',path,line,id,
+          counterpart:survey.translated.get(name),sourceCertificate:Boolean(id),canonicalLemma:Boolean(id)}]
+      }))
+      // Exact supplementary records are discoverable by source name but
+      // never add a canonical reusable lemma ID. Pending receipts remain
+      // explicitly open; they are PA-backed, not exact source ports.
+      for(const r of survey.supplemental.exact)targets.set(r.name,{name:r.name,kind:'mathlib',state:'verified',path:r.path,line:r.line,
+        supplemental:true,canonicalLemma:false,sourceCertificate:true,receiptState:'exact'})
+      for(const r of survey.supplemental.pending)targets.set(r.name,{name:r.name,kind:'mathlib',state:'open',path:r.path,line:r.line,
+        supplemental:true,canonicalLemma:false,sourceCertificate:false,receiptState:'awaiting-match'})
+      searchIndex=[...lemmas,...predicates,...targets.values()].map(r=>({r,key:norm(r.name),
         text:norm([r.name,r.path,r.id,r.counterpart,...r.parameters??[],...r.depends??[]].join(' '))}))
     }
     const q=norm(query)
     const hits=searchIndex.filter(({r,text})=>(kind==='all'||kind===r.kind||kind===r.state||
-      kind==='counterpart'&&r.counterpart||kind==='unproved'&&r.state==='open'&&!r.counterpart)&&text.includes(q))
+      kind==='supplementary'&&r.supplemental||kind==='counterpart'&&(r.counterpart||r.receiptState==='awaiting-match')||kind==='unproved'&&r.state==='open'&&!r.counterpart&&r.receiptState!=='awaiting-match')&&text.includes(q))
     const rank=x=>x.key===q?0:x.key.startsWith(q)?1:x.key.includes(q)?2:3
     hits.sort((a,b)=>rank(a)-rank(b)||a.key.localeCompare(b.key,'en'))
     return {ok:true,theory:'pa',total:hits.length,offset,limit,
@@ -110,6 +118,7 @@ export function client(){
         assert.ok(result,'No arithmetic translation for this name at the pinned revision')
         return {ok:true,theory:'pa',...result}
       }
+      case 'peanlib_source_certificate':return sourceCertificate(args.name,args.artifacts)
       case 'peanlib_trials':return engine().trials(task,args.proofs)
       case 'peanlib_rewrite':{
         const {steps,proof,artifacts}=args
@@ -137,9 +146,11 @@ export function client(){
       case 'peanlib_module':{
         assert.equal(task===undefined,draft===undefined,'Supply task and draft together')
         assert.ok(!args.linearTask||!task,'Supply either linearTask or a task and draft pair')
-        const result=args.linearTask?await linear(args.linearTask):task?await engine().verify(task,draft):undefined
+        assert.ok(!args.sourceName||(!task&&!args.linearTask&&!args.mathlib),'Source-certificate modules are PA-only; do not combine with draft, linearTask or mathlib view')
+        const selected=args.sourceName?await verifySourceCertificate(args.sourceName):undefined
+        const result=selected?.result??(args.linearTask?await linear(args.linearTask):task?await engine().verify(task,draft):undefined)
         if(result&&!result.ok)return result
-        return compileModule(args.names??[],{result,survey:progress(),mathlib:args.mathlib})
+        return compileModule(args.names??[],{result,survey:progress(),mathlib:args.mathlib,sourceCertificate:selected?.sourceCertificate})
       }
       case 'peanlib_verify':
       case 'peanlib_emit':{

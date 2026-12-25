@@ -1,0 +1,14 @@
+[
+  {
+    "source": "Int.dvd_div_of_mul_dvd",
+    "id": "divfinal_auto_edf5f93c0ab7ddf8",
+    "alias": "divfinal_auto_int_dvd_div_of_mul_dvd",
+    "theorem": "theorem divfinal_auto_int_dvd_div_of_mul_dvd (a b c:Int) : a*b \u2223 c \u2192 b \u2223 c/a := by\n  intro hd\n  have hgraph : c=a*(c/a) := edivExact a c (dvdMulLeftCF hd)\n  have hz : a=0 \u2192 c/a=0 := by\n    intro h; subst a; exact divZero c\n  have g := (eqBridge (encode c) (rawMul (encode a) (encode (c/a))) (decode_encode c) (mul_correct _ _ (decode_encode a) (decode_encode (c/a)))).mpr hgraph\n  have z := (congrImp (eqBridge (encode a) (natCode 0) (decode_encode a) (natCode_correct 0)) (eqBridge (encode (c/a)) (natCode 0) (decode_encode (c/a)) (natCode_correct 0))).mpr hz\n  have h := (dvdBridge (rawMul (encode a) (encode b)) (encode c) (mul_correct _ _ (decode_encode a) (decode_encode b)) (decode_encode c)).mpr hd\n  exact (dvdBridge (encode b) (encode (c/a)) (decode_encode b) (decode_encode (c/a))).mp\n    (Replay_divfinal_auto_edf5f93c0ab7ddf8.exportedNegative (encode a).pos (encode a).neg (encode b).pos (encode b).neg (encode c).pos (encode c).neg (encode (c/a)).pos (encode (c/a)).neg g z h)"
+  },
+  {
+    "source": "Int.ediv_of_neg_of_pos",
+    "id": "divfinal_auto_8b4dc38359e8f247",
+    "alias": "divfinal_auto_int_ediv_of_neg_of_pos",
+    "theorem": "theorem divfinal_auto_int_ediv_of_neg_of_pos (a b:Int) : a<0 \u2192 0<b \u2192 a/b = -((-a-1)/b+1) := by\n  intro hn hp\n  cases a with\n  | ofNat a => exact False.elim (natCastNotNegative a hn)\n  | negSucc a =>\n    cases b with\n    | negSucc b => exact False.elim (negSuccNotPositive b hp)\n    | ofNat b =>\n      cases b with\n      | zero => exact False.elim (natCastNotNegative 0 hp)\n      | succ b =>\n        let q := a/(b+1)\n        have hz : -Int.negSucc a - (1:Int) = (a:Int) := by\n          change Int.subNatNat (a+1) 1 = Int.ofNat a\n          have e := Int.subNatNat_of_sub_eq_zero (Peanlib.Compare.subZero (Nat.succ_le_succ (Nat.zero_le a)))\n          exact e.trans (congrArg Int.ofNat (Nat.succ_sub_succ a 0))\n        rw [hz]\n        change Int.negSucc q = -((q:Int)+1)\n        exact (eqBridge (rawNeg (natCode (q+1))) (rawNeg (rawAdd (natCode q) (natCode 1)))\n          (Peanis.Analysis.Difference.neg q) (neg_correct _ (add_correct _ _ (natCode_correct q) (natCode_correct 1)))).mp\n          (Replay_divfinal_auto_8b4dc38359e8f247.exportedNegative q)"
+  }
+]

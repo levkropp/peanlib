@@ -148,4 +148,27 @@ estimate of total arithmetizability and not proof credit). The proof
 pipeline now supports read-only receipt reuse and opt-in Replay-only
 handoff for graph certificates; no historical proof hash was changed by
 these improvements. The initial explorer uses a prehydrated source shard
-without loading the entire default-directory catalog.
+without loading the entire default-directory catalog.The seventh parallel release contributes 83 distinct exact source slots:
+18 signed-integer magnitude/sign or completion sources, 37 rational and
+nonnegative rational normalization/product sources, 22 structural natural
+number prime-power/difference/monotonicity sources, and six digit inversion
+and membership-bound sources. The rational product operation now has a
+PA-checked cross-gcd cancellation proof for its reducedness fields, not an
+assumption that the original Mathlib operation is already choice-free.
+The digit inverse corollaries share a checked reconstruction certificate;
+its mathematical content is reused, not counted as additional PA pins.
+Supplementary exact proof details are now loaded on demand from versioned
+source-directory shards; the CLI/MCP source-certificate export provides the
+underlying portable proof, separately from the exact original-type host
+comparison. It does not imply that the host comparison itself is portable.
+
+An independent literal-alias diagnostic at 1,286 verified source slots
+found zero uncovered indexed theorem types alpha-equivalent to any current
+port in the full imported Mathlib environment. Checking the narrower set
+of 26 remaining source types sharing constant/domain footprints (37 pairs)
+also found zero kernel-definitional matches. See
+[the snapshot](scope-holdout/source-similarity-1286.json) and reproduce with
+`node survey/source-similarity.mjs` using pinned Mathlib; the optional
+footprint phase consumes the previously generated footprint inventory.
+This only tests simple reuse, not mathematical equivalence or proof
+search, and awards no exact source credit.

@@ -116,11 +116,17 @@ export function status({summary}){
 export function lookup(data,name){
   const extra=data.supplemental?.exact.find(r=>r.name===name)
   if(extra&&!data.compared.has(name))return {name,path:extra.path,line:extra.line,source:sourceLink(extra.path,extra.line),
-    task:json(extra.taskPath),sha256:extra.task,state:'verified',supplemental:true,
+    task:json(extra.taskPath),sha256:extra.task,state:'verified',supplemental:true,canonicalLemma:false,sourceCertificate:true,receiptState:'exact',
     ...(extra.exact.normalized?{mathlibTypeAxioms:extra.exact.source_type_axioms}:{}),
     exact:{name:extra.exact.theorem,axioms:extra.exact.axioms,premises:extra.exact.additional_premises,kernel:'defeq',freshImport:true,
       ...(extra.exact.normalized?{normalized:true,view:extra.exact.normalized_type,freshCheckKind:extra.exact.fresh_check_kind}:{})},
-    files:{task:extra.taskPath,proof:extra.proofPath,replay:extra.replayPath,evidence:extra.evidencePath,comparison:extra.exact.comparison_path,freshImport:extra.exact.fresh_import_path}}
+    files:{task:extra.taskPath,proof:extra.proofPath,replay:extra.replayPath,evidence:extra.evidencePath,comparison:extra.exact.comparison_path,freshImport:extra.exact.fresh_import_path,
+      ...(extra.exact.fresh_import_report_path?{freshImportReport:extra.exact.fresh_import_report_path}:{})}}
+  const pending=data.supplemental?.pending.find(r=>r.name===name)
+  if(pending&&!data.compared.has(name)&&!data.translated.has(name))return {name,path:pending.path,line:pending.line,source:sourceLink(pending.path,pending.line),
+    task:json(pending.taskPath),sha256:pending.task,state:'open',supplemental:true,canonicalLemma:false,sourceCertificate:false,receiptState:'awaiting-match',
+    counterpart:{supplemental:true,exactType:false,theory:'pa',taskSHA256:pending.task},
+    files:{task:pending.taskPath,proof:pending.proofPath,replay:pending.replayPath,evidence:pending.evidencePath}}
   const t=data.all.get(name)
   if(!t)return null
   const {id,statement,needs,exactName,normalized,exactView,axioms,premises}=data.compared.get(name)||{}
@@ -128,7 +134,7 @@ export function lookup(data,name){
   const counterpart=candidate?{id:candidate,files:paths(candidate),exactType:false,
     theory:'pa',taskSHA256:t.sha256}:undefined
   return {...t,source:sourceLink(t.path,t.line),mathlibTypeAxioms:data.typeAxioms.get(name),
-    state:id?'verified':'open',id,statement,
+    state:id?'verified':'open',id,statement,sourceCertificate:Boolean(id),canonicalLemma:Boolean(id),
     exact:id?{name:exactName,normalized,axioms,premises,kernel:'defeq',...(exactView?{view:exactView}:{})}:undefined,
     needs:id?(needs??[]):undefined,files:id?paths(id):undefined,counterpart}
 }
@@ -149,6 +155,29 @@ function initialSourceShard(catalog){
  assert.equal(matches[0][1].length,file.decls.length,'Initial scope/source row mismatch')
  return {revision:catalog.manifest.revision,source:[file.path,file.blob,file.imports,file.decls],scope:matches[0]}
 }
+// All exact proof validation still runs through inventory(). Only its
+// browser representation changes: the initial header needs source identity
+// and state, not task/replay/evidence hashes or normalized type text for
+// every source. Keep the full audited records in lazily loaded group chunks.
+function supplementalBrowserData(catalog,supplemental){
+ const groups=Object.fromEntries(Object.keys(catalog.manifest.chunks).map(key=>[key,{exact:[],pending:[]}]))
+ const overlay={exact:[],pending:[],detailChunks:{}}
+ for(const state of ['exact','pending'])for(const row of supplemental[state]){
+  const file=catalog.files.get(row.path)
+  assert.ok(file&&Object.hasOwn(groups,file.key),'Unknown supplemental detail group '+row.path)
+  overlay[state].push({name:row.name,path:row.path,line:row.line})
+  groups[file.key][state].push(row)
+ }
+ const details={}
+ for(const [key,payload] of Object.entries(groups)){
+  // Include a version token in the header and chunk to detect independently
+  // cached generations. All original proof artifact paths/hashes stay intact.
+  const token=sha(line(payload))
+  overlay.detailChunks[key]=token
+  details[key]={token,payload}
+ }
+ return {overlay,details}
+}
 export function snapshot(){
   const data=inventory()
   const {all,summary,files,grouped,compared,translated}=data
@@ -167,15 +196,24 @@ export function snapshot(){
   const goals=[...all.values()].map(x=>[x.name,x.path,x.line,x.task[1],x.requires,x.sha256,
     compared.get(x.name)?.id??null,compared.get(x.name)?.statement??null,compared.get(x.name)?.needs??[],translated.get(x.name)??null,data.typeAxioms.get(x.name),compared.get(x.name)?.exactView??null])
   const outline=files.map(x=>[x.path,x.key,x.verified,x.recognized,x.total,x.unknown,x.others,x.state,x.paOnly,x.nat,x.outside])
-  return {header:{summary,grouped,files:outline,peanis:pin,lemmas:names.length,explicit,supplemental:data.supplemental,home:initialSourceShard(data.catalog)},
-    arithmetic:{goals},library:{names,definitions:json('formulas.json').definitions}}
+  const supplemental=supplementalBrowserData(data.catalog,data.supplemental)
+  return {header:{summary,grouped,files:outline,peanis:pin,lemmas:names.length,explicit,supplemental:supplemental.overlay,home:initialSourceShard(data.catalog)},
+    arithmetic:{goals},library:{names,definitions:json('formulas.json').definitions},supplementalDetails:supplemental.details}
 }
 
 export function pages(write=false){
   const data=snapshot()
-  for(const [part,payload] of Object.entries(data)){
+  const {supplementalDetails,...primary}=data
+  for(const [part,payload] of Object.entries(primary)){
     const path='docs/'+part+'.js'
     const src='globalThis.Peanlib_'+part+'='+line(payload)
+    if(write)save(path,src)
+    assert.ok(read(path)===src,'Stale '+path)
+  }
+  for(const [key,{token,payload}] of Object.entries(supplementalDetails)){
+    assert.match(key,/^[a-zA-Z0-9_]+$/)
+    const path='docs/supplemental-detail/'+key+'.js'
+    const src='globalThis.PeanlibSupplementalDetails.add('+JSON.stringify(key)+','+JSON.stringify(token)+','+JSON.stringify(payload)+');\n'
     if(write)save(path,src)
     assert.ok(read(path)===src,'Stale '+path)
   }

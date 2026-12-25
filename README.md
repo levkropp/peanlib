@@ -32,11 +32,11 @@ Peanis also accepts ACA₀ derivations. Peanlib rejects ACA₀ tasks and submiss
 ## Explore the library
 
 <!-- progress:start -->
-**1104 standalone PA library lemmas** · 58 predicate templates · **1203 verified Mathlib source types** (626 canonical + 577 supplementary exact ports).
+**1104 standalone PA library lemmas** · 58 predicate templates · **1286 verified Mathlib source types** (626 canonical + 660 supplementary exact ports).
 
-Across the entire pinned tree, 1203 / 202064 possible theorem slots gives a conservative floor of **0.59535%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
+Across the entire pinned tree, 1286 / 202064 possible theorem slots gives a conservative floor of **0.63643%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
 
-**385** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 246 supplementary). 1 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
+**458** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 319 supplementary). 1 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
 <!-- progress:end -->
 
 ### Evidence-aware research scope
@@ -89,6 +89,37 @@ lean first-result/Replay.lean
 The verifier creates a **new** directory with `task.json`, `proof.json`, `evidence.json` and `Replay.lean`. Omit the output directory to get a JSON report only. `node peanlib.mjs emit TASK DRAFT` returns verified Lean source on stdout. `link TASK DRAFT [FILE]` checks the linked draft and reports `kernel:false`. Use `verify` or `emit` for kernel verification. The CLI exits 0 on success, 1 for a rejected candidate and 2 on input or execution errors.
 
 Start the local MCP server with `node mcp/server.mjs`. The [MCP reference](docs/mcp.html) covers the tools, resources and JSON-RPC examples. The same operations are available through `node peanlib.mjs call TOOL JSON_OR_DASH`. A dash reads JSON from stdin. The server exposes no file-path or shell arguments.
+
+## Reuse an exact Mathlib source certificate
+
+The canonical lemma registry and the verified Mathlib source inventory are
+distinct. Search supplementary sources separately or retrieve an already
+verified exact source's portable PA certificate by its original name:
+
+    node peanlib.mjs search Nat.div2 supplementary
+    node peanlib.mjs source-certificate Nat.div2_val
+    node peanlib.mjs source-certificate Nat.div2_val exported
+    lean exported/Replay.lean
+
+The export writes the unchanged pinned task, linked proof, standalone replay
+and recorded evidence into a new directory, with a separate source-match
+manifest. It audits the recorded PA and exact source evidence; it does not
+claim a new kernel or Mathlib import check. Pending sources remain searchable
+as awaiting match, but cannot be exported as verified exact source
+certificates. Use MCP `peanlib_source_certificate` with `artifacts: "full"`
+to retrieve the exact artifact text without writing to a file.
+
+For a newly checked reusable **PA-only** Lean module from an already exact
+source, run:
+
+    node peanlib.mjs module source-module --source-certificate Nat.div2_val
+
+or use MCP `peanlib_module` with `sourceName`. Peanlib independently rechecks
+the original linked PA receipt and preserves its proof hashes; the fresh
+module exposes `Peanlib.Checked.submission`. This does not automatically
+register a canonical library lemma or recreate the recorded supplementary
+Mathlib host alias. Use the source-match manifest's original evidence paths
+and cohort instructions for that separate exact proof.
 
 ## Rewrite a proposition
 

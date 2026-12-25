@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import vm from 'node:vm'
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
 const src=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8')
 const manifest=JSON.parse(src('sources/mathlib.json'))
 const ctx=vm.createContext({URLSearchParams})
@@ -48,9 +49,36 @@ assert.ok(UI.proofFileAccept(a,'verified')&&UI.proofFileAccept(a,'counterpart')&
 assert.ok(UI.proofFileAccept(b,'counterpart')&&UI.proofFileAccept(b,'outside')&&!UI.proofFileAccept(b,'verified'))
 assert.equal(live.files.filter(f=>UI.proofFileAccept(f,'verified')).length,new Set([...ctx.Peanlib_header.files.filter(row=>row[2]>0).map(row=>row[0]),...ctx.Peanlib_header.supplemental.exact.map(r=>r.path)]).size)
 assert.match(src('docs/map.js'),/Original grammar inventory:/);assert.match(src('docs/map.js'),/scope\.proofFileAccept/);assert.ok(src('docs/map.js').includes("fmt(f.displayVerified)+' / '+fmt(f.total)"))
-// Normalized source-type dependencies must remain visible apart from the
-// saved theorem's zero-axiom result.
-for(const r of ctx.Peanlib_header.supplemental.exact.filter(r=>r.exact.normalized)){
+// Supplemental header identity is compact; reconstruct full detail chunks
+// and independently compare every displayed proof artifact path/hash with the
+// ledger. Normalized original type dependencies remain distinct from proof
+// axioms. The generated chunk token must match the complete payload bytes.
+const compact=ctx.Peanlib_header.supplemental,detailRows={exact:new Map(),pending:new Map()}
+const ledger=new Map(JSON.parse(src('sources/scope-evidence.json')).entries.map(r=>[r.source,r]))
+assert.equal(Object.keys(compact.detailChunks).length,Object.keys(manifest.chunks).length)
+ctx.PeanlibSupplementalDetails={add:(key,token,payload)=>{
+ assert.equal(token,compact.detailChunks[key]);assert.equal(token,createHash('sha256').update(JSON.stringify(payload)+'\n').digest('hex'))
+ for(const state of ['exact','pending'])for(const r of payload[state]){
+  assert.ok(!detailRows[state].has(r.name));detailRows[state].set(r.name,r)
+  assert.equal(ctx.Peanlib_header.files.find(f=>f[0]===r.path)[1],key)
+  const c=ledger.get(r.name).paCertificate,base=c.evidence_path.split('/').slice(0,-1).join('/')
+  assert.equal(r.task,c.task_sha256);assert.equal(r.evidencePath,c.evidence_path)
+  assert.equal(r.taskPath,c.task_path??base+'/task.json')
+  assert.equal(r.proofPath,c.proof_path??base+'/proof.json')
+  assert.equal(r.replayPath,c.replay_path??base+'/Replay.lean')
+  assert.deepEqual(JSON.parse(JSON.stringify(r.exact)),c.exact_import??null)
+ }
+}}
+for(const key of Object.keys(compact.detailChunks))run('docs/supplemental-detail/'+key+'.js')
+for(const state of ['exact','pending']){
+ assert.equal(detailRows[state].size,compact[state].length)
+ for(const r of compact[state]){
+  assert.equal(Object.keys(r).sort().join(','),'line,name,path')
+  const full=detailRows[state].get(r.name)
+  assert.ok(full);assert.equal(full.path,r.path);assert.equal(full.line,r.line)
+ }
+}
+for(const r of [...detailRows.exact.values()].filter(r=>r.exact.normalized)){
  assert.ok(r.exact.source_type_axioms.length>0);assert.ok(r.exact.normalized_type)
  assert.equal(r.exact.fresh_check_kind,'kernel_defeq_typed_let')
  assert.equal(r.exact.axioms.length,0);assert.equal(r.exact.additional_premises.length,0)

@@ -163,7 +163,12 @@ function checkedView(view,put,lean,dir,linked,inline){
 // The only additional path for a linked module is the pinned release.
 // In either case a second Lean process must successfully import the
 // generated .olean and audit the theorems by their public names.
-export function compileModule(selection,{directory,linked=false,result,survey=inventory(),mathlib}={}){
+export function compileModule(selection,{directory,linked=false,result,survey=inventory(),mathlib,sourceCertificate}={}){
+  if(sourceCertificate){
+    assert.ok(result?.ok&&result.kernel&&result.summary.standalone&&sourceCertificate.newKernelCheck&&!sourceCertificate.exactHostIncluded,'Expected freshly checked source certificate')
+    assert.equal(mathlib,undefined,'Source-certificate modules cannot silently claim archived Mathlib host aliases')
+    assert.deepEqual(result.evidence.sha256,sourceCertificate.receipt.sha256,'Source module changed the recorded PA certificate')
+  }
   leanPin()
   if(linked)checkerPin()
   const rows=selectRows(selection,result,survey)
@@ -192,6 +197,7 @@ export function compileModule(selection,{directory,linked=false,result,survey=in
     const report={ok:true,kernel:true,inputTheory:'pa',theory:'pa',standalone:!linked,
       lean:'4.33.1',peanis:pin,module:'Peanlib',importChecked:true,axioms:[],
       sha256:{source:sha(source),check:sha(check)},general,components}
+    if(sourceCertificate)report.sourceCertificate=sourceCertificate
     if(view)report.mathlib=checkedView(view,put,lean,dir,linked,directory===undefined)
     put('module.json',pretty(report))
     if(result){

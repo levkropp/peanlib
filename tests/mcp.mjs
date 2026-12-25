@@ -29,7 +29,31 @@ send('tools/call',{name:'peanlib_verify',arguments:{task:['pa','bot','?'],draft:
 send('tools/call',{name:'unknown',arguments:{}},r=>assert.equal(r.error.code,-32602))
 send('unknown',{},r=>assert.equal(r.error.code,-32601))
 
-call('coverage',{},r=>{assert.equal(r.exactPAProvableDenominator,null);assert.equal(r.files,8311);assert.ok(r.verified>=21)})
+let coverageSummary
+call('coverage',{},r=>{coverageSummary=r;assert.equal(r.exactPAProvableDenominator,null);assert.equal(r.files,8311);assert.ok(r.verified>=21)})
+call('search',{kind:'verified',limit:1},r=>assert.equal(r.total,coverageSummary.totalVerified))
+call('search',{kind:'lemma',limit:1},r=>assert.equal(r.total,json('index.json').names.length))
+call('search',{kind:'supplementary',limit:1},r=>{
+ assert.equal(r.total,coverageSummary.supplementalExact+coverageSummary.supplementalAwaitingMatch)
+ assert.ok(r.results.every(x=>x.supplemental&&!x.canonicalLemma))
+})
+call('search',{query:'Nat.div2_val',kind:'verified'},r=>{
+ assert.equal(r.results[0].name,'Nat.div2_val');assert.equal(r.results[0].sourceCertificate,true)
+ assert.equal(r.results[0].canonicalLemma,false);assert.equal(r.results[0].id,undefined)
+})
+call('source_certificate',{name:'Nat.div2_val',artifacts:'full'},r=>{
+ assert.equal(r.recordedExactSourceMatch,true);assert.equal(r.canonicalLibraryMembership,false)
+ assert.equal(r.newKernelCheck,false);assert.equal(sha(r.artifactText.replay),r.receipt.sha256.replay)
+ assert.equal(sha(r.artifactText.proof),r.receipt.sha256.proof);assert.deepEqual(r.sourceMatch.savedTheoremAxioms,[])
+})
+call('source_certificate',{name:'RiemannHypothesis'},err)
+const pendingSource=json('sources/scope-evidence.json').entries.find(e=>e.sourceKind==='theorem'&&e.paCertificate&&!e.paCertificate.exact_import)
+if(pendingSource){
+ call('search',{query:pendingSource.source,kind:'counterpart'},r=>assert.ok(r.results.some(x=>x.name===pendingSource.source&&x.receiptState==='awaiting-match'&&!x.sourceCertificate)))
+ call('mathlib',{name:pendingSource.source},r=>{assert.equal(r.state,'open');assert.equal(r.counterpart.exactType,false);assert.ok(r.files.replay)})
+ call('source_certificate',{name:pendingSource.source},err)
+}
+call('module',{sourceName:'Nat.div2_val',mathlib:'lake'},err)
 call('search',{query:'Nat.dist',kind:'verified',limit:4},r=>{assert.equal(r.results.length,4);assert.ok(r.results.every(x=>x.state==='verified'))})
 call('search',{query:'minor',kind:'lemma',limit:1,offset:1},r=>{assert.equal(r.offset,1);assert.equal(r.results.length,1)})
 call('search',{query:'sub',kind:'predicate'},r=>assert.equal(r.results[0].name,'sub'))

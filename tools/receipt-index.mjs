@@ -73,7 +73,7 @@ export function createReceiptIndex({canonicalIds=inventory(),ledger=json('source
    sha256:{task:digest(c.task_sha256,entry.source),proof:digest(c.proof_sha256,entry.source),replay:digest(c.replay_sha256,entry.source)},
    zeroAxiomDeclarations:structuredClone(c.zero_axiom_declarations)})
  }
- function audit(ref,taskText){
+ function audit(ref,taskText,artifacts){
   const currentTask=read(ref.taskPath),proofText=read(ref.proofPath),replay=read(ref.replayPath),evidenceText=read(ref.evidencePath)
   assert.equal(currentTask,taskText,ref.taskPath+' exact task bytes changed')
   assert.equal(sha(evidenceText),ref.evidenceHash,ref.evidencePath+' receipt changed since candidate indexing')
@@ -98,9 +98,11 @@ export function createReceiptIndex({canonicalIds=inventory(),ledger=json('source
    sha256:structuredClone(fresh.sha256),peanis:fresh.peanis,lean:fresh.lean,theory:fresh.theory,
    auditedReceipt:true,recordedKernel:true,recordedStandalone:true,newKernelCheck:false,exactSourceCredit:false,
    ordinaryExportPremise:fresh.ordinaryExportPremise,zeroAxiomDeclarations:[...fresh.zeroAxiomDeclarations],
-   sources:ref.claims.map(claim=>claim.kind==='canonical'?{kind:claim.kind,id:claim.id}:{kind:claim.kind,source:claim.source,exactPreviouslyRecorded:claim.exactPreviouslyRecorded})}
+   sources:ref.claims.map(claim=>claim.kind==='canonical'?{kind:claim.kind,id:claim.id}:{kind:claim.kind,source:claim.source,exactPreviouslyRecorded:claim.exactPreviouslyRecorded}),
+   ...(artifacts?{artifactText:{task:currentTask,proof:proofText,replay,evidence:evidenceText}}:{})}
  }
- function lookup(task,{expectedSHA256}={}){
+ function lookup(task,{expectedSHA256,artifacts=false}={}){
+  assert.equal(typeof artifacts,'boolean','artifacts must be a boolean')
   const taskText=typeof task==='string'?task:line(task);pinTask(JSON.parse(taskText))
   const taskSHA256=sha(taskText)
   if(expectedSHA256!==undefined)assert.equal(expectedSHA256,taskSHA256,'Claimed task hash does not match exact task bytes')
@@ -110,7 +112,7 @@ export function createReceiptIndex({canonicalIds=inventory(),ledger=json('source
   // candidate receipts before returning any; fail closed on tampered/conflicting
   // evidence rather than silently selecting a different receipt.
   const matches=[...candidates].sort((a,b)=>Number(b.claims.some(c=>c.kind==='canonical'))-Number(a.claims.some(c=>c.kind==='canonical'))||a.evidencePath.localeCompare(b.evidencePath,'en'))
-  const receipts=matches.map(ref=>audit(ref,taskText))
+  const receipts=matches.map(ref=>audit(ref,taskText,artifacts))
   const proofLineageCount=new Set(receipts.map(r=>JSON.stringify([r.sha256.proof,r.sha256.replay]))).size
   // Equal task bytes do not choose among distinct validated proofs. Only
   // identical proof/replay lineages have an unambiguous preferred path.

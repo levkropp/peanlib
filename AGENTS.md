@@ -80,9 +80,46 @@ independent PA replay, zero-axiom saved proof, type conversion and fresh
 kernel assignment checks.
 
 
+## Reuse a recorded exact source certificate
+
+`peanlib_search` also discovers supplementary source matches and
+`kind: "supplementary"` lists these separately from canonical lemmas. A
+supplementary awaiting-match receipt is marked open, not exact. The ordinary
+`lemma` and `specialize` interfaces still operate on registered canonical
+Peanlib lemmas only.
+
+For either a canonical or supplementary **already verified exact** source
+name, retrieve its audited portable PA certificate with:
+
+    node peanlib.mjs source-certificate Nat.div2_val
+    node peanlib.mjs source-certificate Nat.div2_val NEW_DIRECTORY
+
+The second command writes unchanged task.json, linked proof.json,
+Replay.lean, evidence.json and a separate source-match.json manifest into a
+new directory. `peanlib_source_certificate` is the read-only MCP equivalent;
+choose `artifacts: "full"` to obtain exact artifact text bytes instead of
+just paths and hashes. A pending or unproved source is rejected. The lookup
+audits the selected immutable PA receipt and recorded source-match evidence,
+but does not run a new Lean kernel or source-import check. Source-match
+metadata keeps original type dependencies separate from saved theorem axioms.
+
+For a fresh PA-only reusable module from that receipt, use:
+
+    node peanlib.mjs module NEW_DIRECTORY --source-certificate Nat.div2_val
+
+or pass `sourceName` to `peanlib_module`. It independently rechecks the exact
+linked PA submission, requires the task/proof/replay hashes to stay unchanged,
+and checks a fresh module import. Use `Peanlib.Checked.submission` and its
+exported PA theorems. This never registers a canonical lemma automatically
+and does not include the separately archived exact Mathlib host alias; do
+not combine `sourceName` or `--source-certificate` with a Mathlib view, draft
+or linear task. Reproduce the exact host evidence using the source-match
+artifact paths and cohort instructions if you need the original Mathlib
+spelling.
+
 ## Exact Mathlib aliases
 
-Use `node peanlib.mjs module NEW_DIRECTORY --mathlib NAME ...` when you need Mathlib-compatible constants. Set `MATHLIB_ROOT` and, for a dependency, `MATHLIB_WORKSPACE`. Use `--lean-path` only in an existing pinned environment. MCP accepts `mathlib` set to `lake` or `lean-path`. Use the returned `exact.name` from `peanlib_mathlib` in `import AsMathlib`. The separate module `Peanlib` continues to work alone.
+For canonical exact library matches, use `node peanlib.mjs module NEW_DIRECTORY --mathlib NAME ...` when you need Mathlib-compatible constants. Supplementary source certificates and their archived exact host proofs are handled separately as above. Set `MATHLIB_ROOT` and, for a dependency, `MATHLIB_WORKSPACE`. Use `--lean-path` only in an existing pinned environment. MCP accepts `mathlib` set to `lake` or `lean-path`. Use the returned `exact.name` from `peanlib_mathlib` in `import AsMathlib`. The separate module `Peanlib` continues to work alone.
 
 Record `mathlibTypeAxioms` for the source spelling, `exact.axioms` for the saved theorem and `exact.premises` for any additional logical assumptions. A source type dependency can disappear by definitional reduction or by changing proof fields in an instance. Check the normalized theorem for zero axioms. The kernel must verify conversion, assignment at the unmodified type and a fresh import. Never filter names out of an axiom report. See `survey/PrimeView.lean.inc` and run `node tests/mathlib.mjs` with the pinned environment.
 
