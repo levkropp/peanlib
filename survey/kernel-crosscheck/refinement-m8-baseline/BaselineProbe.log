@@ -1,0 +1,25 @@
+warning: variable does not need to be mutable
+   --> engines\slean-base\src\replace.rs:101:13
+    |
+101 |         let mut how = File::options();
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `slean-base` (lib) generated 1 warning (run `cargo fix --lib -p slean-base` to apply 1 suggestion)
+   Compiling slean-olean v0.0.0 (<isolated-temp>\slean-verification-research\engines\slean-olean)
+   Compiling slean-pack v0.0.0 (<isolated-temp>\slean-verification-research\engines\slean-pack)
+   Compiling slean-kernel v0.0.0 (<isolated-temp>\slean-verification-research\engines\slean-kernel)
+    Finished `dev` profile [unoptimized] target(s) in 10.01s
+     Running `target\debug\examples\baseline_probe.exe <isolated-temp>\slean-peanis-refinement-m6-decoder\fixtures/Examples.zero_add.ndjson Examples.zero_add <isolated-temp>\slean-peanis-refinement-m6-decoder\fixtures/Examples.zero_add_nat.ndjson Examples.zero_add_nat <isolated-temp>\slean-peanis-refinement-m6-decoder\fixtures/Peanis.Mertens.closed.ndjson Peanis.Mertens.closed <isolated-temp>\slean-peanis-refinement-m7\replay-export/Replay.exportedNegative.ndjson Replay.exportedNegative <isolated-temp>\slean-peanis-refinement-m7\replay-export/Replay.verified.ndjson Replay.verified`
+Examples.zero_add excluding exact target: 337 baseline entries
+Examples.zero_add_nat excluding exact target: 442 baseline entries
+compare: exact canonical byte match=318; absent=105; changed=19; changed_examples=["_private.Init.Prelude.0.of_decide_eq_true.match_1_1", "Add.rec", "Nat.noConfusionType", "HAdd.mk", "Peanis.push.match_1", "Peanis.Form.below", "Eq.mp", "cond", "OfNat.rec", "Nat.add.match_1"]; absent_examples=["Mul.rec", "Peanis.Derives.genS", "Peanis.Derives.subst", "Peanis.Env.rec", "Nat.mul._f", "Peanis.Derives.specS", "Decidable.byCases", "forall_congr'", "Eq.trans", "Nat.recAux"]
+Peanis.Mertens.closed excluding exact target: 208 baseline entries
+compare: exact canonical byte match=163; absent=43; changed=2; changed_examples=["Peanis.instReprForm.repr.match_1", "Peanis.instReprTerm.repr.match_1"]; absent_examples=["_private.Peanis.Mertens.0.Peanis.Mertens.le", "_private.Peanis.Mertens.0.Peanis.Mertens.sequence", "Nat.sub._f", "_private.Peanis.Mertens.0.Peanis.Mertens.magnitude", "_private.Peanis.Mertens.0.Peanis.Mertens.eq", "Sub.rec", "_private.Peanis.Mertens.0.Peanis.Mertens.prime", "HSub.hSub", "Peanis.Mertens.T", "Peanis.Mertens.closed._proof_1_1"]
+Replay.exportedNegative excluding exact target: 513 baseline entries
+compare: exact canonical byte match=263; absent=180; changed=70; changed_examples=["Peanis.instReprTheory.repr.match_1", "Peanis.Form.scoped._f", "Peanis.Form.firstOrder.match_1", "Peanis.push.match_1", "Peanis.decHyp.match_3", "Peanis.instDecidableEqTerm.decEq", "Peanis.instDecidableEqTheory", "cast", "Peanis.decHyp.match_1", "Bool.noConfusionType"]; absent_examples=["Exists.intro", "Peanis.ReplayBlock.State.cert", "Peanis.Surface.allS", "Replay.part7", "Peanis.Surface.brecOn", "imp_congr_right", "Peanis.ReplayBlock.State", "Replay.part8", "Peanis.Law.valid.match_1_1", "Replay.verified"]
+Replay.verified excluding exact target: 400 baseline entries
+compare: exact canonical byte match=282; absent=67; changed=51; changed_examples=["Peanis.Form.sub._f", "Peanis.instReprTheory.repr.match_1", "Peanis.push", "Peanis.instReprTerm.repr.match_1", "Peanis.decHyp._f", "Peanis.Term.sub", "Peanis.Form.arith", "Peanis.Form.allS.elim", "Peanis.Law.claim", "Peanis.decHyp"]; absent_examples=["Replay.result5", "Replay.goalOk._proof_1", "Replay.result4._proof_1", "Replay.result1._proof_1", "Peanis.ReplayBlock.done", "Iff", "And.rec", "_private.Replay.0.Peanis.ReplayBlock.parts", "Replay.result5._proof_1", "Replay.part8"]

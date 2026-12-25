@@ -1,0 +1,7 @@
+# Full ZMod centered residue cohort (14 exact Mathlib slots)
+
+Stock Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, Peanis eeb77c79c5cb80abfa709301af9cc02f0c346081. Three exact raw source type declarations and eleven full kernel-defeq normalized exact typed-let fresh checks. No specialization, additional premises, upstream source theorem proofs, or axioms in saved proofs.
+
+New checked PA arithmetic certificate `zminbound_auto_f6039f2ff7e9e3b0` (explicit half-bound complement inequalities); shared upstream signed division split `divext_auto_8023228f2c6e6f69` supplies the residue decomposition. Half-bound reference check 0.945s, checker/replay/six standalone zero-axiom declarations and stock evidence 10.57s, exact host port compilation 7.73s, independent fresh audit 29.196s. The host uses unconditional exportedNegative; no classical ordinary export premise.
+
+Compile previously shipped IntDivExtSupport, IntBitSupport, ZModIntSupport and ZModIntArithSupport modules and their existing replay dependencies first. Then compile this cohort ZModMinAbsSupport, ZModMinAbsReplay_f6039f2ff7e9e3b0, two ZModMinAbsPort modules and all fresh checks. Upstream split replay supplied by int-signed-completion-cohort/host/ExtReplay_8023228f2c6e6f69. Includes raw source dependency audits and support zero-axiom audits. The five half-bound primary receipts use existing split as secondary dependency; the nine others use split as primary. No global ledger files edited.

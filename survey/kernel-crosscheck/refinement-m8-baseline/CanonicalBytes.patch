@@ -1,0 +1,36 @@
+diff --git a/engines/slean-kernel/src/fingerprint.rs b/engines/slean-kernel/src/fingerprint.rs
+index aa3e0af..66609df 100644
+--- a/engines/slean-kernel/src/fingerprint.rs
++++ b/engines/slean-kernel/src/fingerprint.rs
+@@ -74,6 +74,31 @@ impl Fingerprints {
+         (f, self.named.take().unwrap_or_default())
+     }
+ 
++    /// Research exact canonical declaration bytes, before any hashing.
++    /// The semantic encoding ignores metadata contents; callers must enforce
++    /// the admitted no-metadata export policy and validate encoding injectivity.
++    pub fn research_canonical(&mut self, t: &impl Terms, fields: Fields<'_>,
++        c: &ConstantInfo) -> (Vec<u8>, Vec<u8>, Option<Vec<u8>>) {
++        self.name(t,c.name());
++        let name = self.take_canonical();
++        self.statement(t,fields,c);
++        let statement = self.take_canonical();
++        let value = c.value().filter(|&v| v != ExprId::NONE).map(|v| {
++            self.expr(t,fields,v);
++            self.take_canonical()
++        });
++        (name,statement,value)
++    }
++
++    fn take_canonical(&mut self) -> Vec<u8> {
++        let out = std::mem::take(&mut self.out);
++        self.exprs.clear();
++        self.levels.clear();
++        self.names.clear();
++        self.fvars.clear();
++        out
++    }
++
+     /// The fingerprint of the name `n` alone ([`Fingerprint::name`]).
+     pub fn name_of(&mut self, t: &impl Terms, n: NameId) -> Digest {
+         self.name(t, n);

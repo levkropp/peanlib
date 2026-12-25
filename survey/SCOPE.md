@@ -231,3 +231,13 @@ sources with the original modulus-zero integer case preserved. The clean
 minimum-factor existence/uniqueness graph gateway is separate from credited
 source theorems. All accepted sources use pinned stock Lean, and no candidate
 or duplicate proof slot is credited.
+
+The thirteenth parallel release adds 99 distinct exact source slots: 25
+signed ZMod representative arithmetic, parity and centered least-absolute
+value theorems; 48 concrete Fin range, surjectivity, modular-residue, casting
+and ordered-bound sources; 12 scalar minimum-factor and quantified lower
+bound sources; and 14 prime-factor-list membership, unique factorization,
+multiplicative and subset sources. The actual full source type and recorded
+raw-dependency audit are retained for each; shared PA receipts are reused
+without double-counting independent arithmetic pins. Stock Lean remains the
+only release verifier.

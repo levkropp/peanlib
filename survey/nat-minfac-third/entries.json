@@ -1,0 +1,245 @@
+[
+  {
+    "source": "Nat.le_minFac",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-minimum-factor-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} {_x1 : Nat}, (((_x1 = (1:Nat)) ∨ (_x0 ≤ (Peanlib.ScopeListSum.cleanMinFac _x1))) ↔ (∀ (_u2 : Nat), ((Peanlib.MathlibView.prime _u2) → ((_u2 ∣ _x1) → (_x0 ≤ _u2)))))",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"iff\",[\"or\",[\"=\",[\"v\",0],[\"num\",\"1\"]],[\"le\",[\"v\",1],[\"minFac\",[\"v\",0]]]],[\"all\",[\"imp\",[\"prime\",[\"v\",0]],[\"imp\",[\"dvd\",[\"v\",0],[\"v\",1]],[\"le\",[\"v\",2],[\"v\",0]]]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-minfac-third/evidence/struct_95609280bc0fc2ce/ExtraExactNormalized.lean",
+    "bridgeSHA256": "defbf09852b95371ea134fe367894214449e2b04a8799dbb00787d4836602c31",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-minfac-third/evidence/struct_95609280bc0fc2ce/GraphBridge.lean",
+        "sha256": "3297742c5f9cc5829d834cb2c905df38fc8c606852539efbb5b04fc6170ac45f",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "scope_minfac_search",
+        "task": "b19eb4d1568b5ad616a135e15f8103cab1bbcdebe663ab10712dbb552436390d",
+        "replay": "e33df3f94f797e63da456e5a6657cc849fedc7c50b3216975748b677f3df11ab"
+      },
+      {
+        "id": "scope_minfac_total",
+        "task": "70cc3b2e145597ecd45960ffc772069c8d62549b6118adb377d8823712fd41de",
+        "replay": "4f2bd420b48a54d17d3ed72417358bf10c7f50156dbeb881b694641b5e5394e7"
+      },
+      {
+        "id": "scope_minfac_unique",
+        "task": "cc1e19cdadfaac1e18b7d1c4c116cbf5c6e50227c786d87ec33b42be9af2ee44",
+        "replay": "3123cccbd39fb2c80182171888ef5db7284e02797d956f811cbd524dcc8e6acd"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-minfac-third/evidence/struct_95609280bc0fc2ce/evidence.json",
+      "task_sha256": "95609280bc0fc2cee71e6439d0c3bf99070387f4b1db727209028de68d1c19fb",
+      "proof_sha256": "13fce810fdcb9a6110c4baace81ad13b89e3362c1684570a338bd11e66443a0e",
+      "replay_sha256": "58f27001645fb314407a325a1341939064262d95d7a7ca53d0df64d0578002f2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-minfac-third/evidence/struct_95609280bc0fc2ce/ExtraExactNormalized.lean",
+        "comparison_sha256": "defbf09852b95371ea134fe367894214449e2b04a8799dbb00787d4836602c31",
+        "fresh_import_path": "survey/nat-minfac-third/evidence/struct_95609280bc0fc2ce/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "0096007fcf6f2767061110ff89c493f062fdc8f1c9b7ba961562fcba5a703f01",
+        "fresh_import_report_path": "survey/nat-minfac-third/evidence/struct_95609280bc0fc2ce/ExtraExactImport.log",
+        "fresh_import_report_sha256": "f9e54d1e4e051d9f1aaef70608ffa24783ef838ba572ed3c9700f6278abdaf91",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} {_x1 : Nat}, (((_x1 = (1:Nat)) ∨ (_x0 ≤ (Peanlib.ScopeListSum.cleanMinFac _x1))) ↔ (∀ (_u2 : Nat), ((Peanlib.MathlibView.prime _u2) → ((_u2 ∣ _x1) → (_x0 ≤ _u2)))))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.le_minFac'",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-minimum-factor-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "(∀ a0 : Nat, (∀ a1 : Nat, (((a1 = 1) ∨ (a0 ≤ (Peanlib.ScopeListSum.cleanMinFac a1))) ↔ (∀ a2 : Nat, ((2 ≤ a2) → ((a2 ∣ a1) → (a0 ≤ a2)))))))",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"iff\",[\"or\",[\"=\",[\"v\",0],[\"num\",\"1\"]],[\"le\",[\"v\",1],[\"minFac\",[\"v\",0]]]],[\"all\",[\"imp\",[\"le\",[\"num\",\"2\"],[\"v\",0]],[\"imp\",[\"dvd\",[\"v\",0],[\"v\",1]],[\"le\",[\"v\",2],[\"v\",0]]]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-minfac-third/evidence/struct_3586675db2c92a80/ExtraExactNormalized.lean",
+    "bridgeSHA256": "41b37fcf7cec15b20ddb9ba580f9a0ee749235f3980f83bb4877529a68a8e60b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-minfac-third/evidence/struct_3586675db2c92a80/GraphBridge.lean",
+        "sha256": "24f03c9b27d37e8ffd5e987a30cbeff1187df1db93709022dcab925286171eb6",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "scope_minfac_search",
+        "task": "b19eb4d1568b5ad616a135e15f8103cab1bbcdebe663ab10712dbb552436390d",
+        "replay": "e33df3f94f797e63da456e5a6657cc849fedc7c50b3216975748b677f3df11ab"
+      },
+      {
+        "id": "scope_minfac_total",
+        "task": "70cc3b2e145597ecd45960ffc772069c8d62549b6118adb377d8823712fd41de",
+        "replay": "4f2bd420b48a54d17d3ed72417358bf10c7f50156dbeb881b694641b5e5394e7"
+      },
+      {
+        "id": "scope_minfac_unique",
+        "task": "cc1e19cdadfaac1e18b7d1c4c116cbf5c6e50227c786d87ec33b42be9af2ee44",
+        "replay": "3123cccbd39fb2c80182171888ef5db7284e02797d956f811cbd524dcc8e6acd"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-minfac-third/evidence/struct_3586675db2c92a80/evidence.json",
+      "task_sha256": "3586675db2c92a80b989cb2855e6169c1ce45c93a460972d3af9e0418f5c7791",
+      "proof_sha256": "f575d4ee7817c40bcf81ca0226ff7b9603fcc99cab3c48f49909e8c0f0e2ad01",
+      "replay_sha256": "f4e24a122220c074243a1fcb7edd210f9d6cbfbc3c8924f157d814407c46fc30",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-minfac-third/evidence/struct_3586675db2c92a80/ExtraExactNormalized.lean",
+        "comparison_sha256": "41b37fcf7cec15b20ddb9ba580f9a0ee749235f3980f83bb4877529a68a8e60b",
+        "fresh_import_path": "survey/nat-minfac-third/evidence/struct_3586675db2c92a80/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "e8aa0c37b1c3dd605e4ee10f685c90cf5e770c8cb09331fdbfa7eda2defcc5d3",
+        "fresh_import_report_path": "survey/nat-minfac-third/evidence/struct_3586675db2c92a80/ExtraExactImport.log",
+        "fresh_import_report_sha256": "f9e54d1e4e051d9f1aaef70608ffa24783ef838ba572ed3c9700f6278abdaf91",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "(∀ a0 : Nat, (∀ a1 : Nat, (((a1 = 1) ∨ (a0 ≤ (Peanlib.ScopeListSum.cleanMinFac a1))) ↔ (∀ a2 : Nat, ((2 ≤ a2) → ((a2 ∣ a1) → (a0 ≤ a2)))))))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.minFac_has_prop",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-minimum-factor-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "(∀ a0 : Nat, ((¬ (a0 = 1)) → ((2 ≤ (Peanlib.ScopeListSum.cleanMinFac a0)) ∧ (((Peanlib.ScopeListSum.cleanMinFac a0) ∣ a0) ∧ (∀ a1 : Nat, ((2 ≤ a1) → ((a1 ∣ a0) → ((Peanlib.ScopeListSum.cleanMinFac a0) ≤ a1))))))))",
+    "arithmeticStatement": "[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",0],[\"num\",\"1\"]]],[\"and\",[\"le\",[\"num\",\"2\"],[\"minFac\",[\"v\",0]]],[\"and\",[\"dvd\",[\"minFac\",[\"v\",0]],[\"v\",0]],[\"all\",[\"imp\",[\"le\",[\"num\",\"2\"],[\"v\",0]],[\"imp\",[\"dvd\",[\"v\",0],[\"v\",1]],[\"le\",[\"minFac\",[\"v\",1]],[\"v\",0]]]]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-minfac-third/evidence/struct_dc3d44942068350d/ExtraExactNormalized.lean",
+    "bridgeSHA256": "98e518cb3eb207a49fdf1818ba8391d80e469f91f09b3d43dcfdf227de6cea0f",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-minfac-third/evidence/struct_dc3d44942068350d/GraphBridge.lean",
+        "sha256": "bd1c4b7217342ae0884d78b3a76afff54d25d03151c0625645c903f7623e3532",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "scope_minfac_search",
+        "task": "b19eb4d1568b5ad616a135e15f8103cab1bbcdebe663ab10712dbb552436390d",
+        "replay": "e33df3f94f797e63da456e5a6657cc849fedc7c50b3216975748b677f3df11ab"
+      },
+      {
+        "id": "scope_minfac_total",
+        "task": "70cc3b2e145597ecd45960ffc772069c8d62549b6118adb377d8823712fd41de",
+        "replay": "4f2bd420b48a54d17d3ed72417358bf10c7f50156dbeb881b694641b5e5394e7"
+      },
+      {
+        "id": "scope_minfac_unique",
+        "task": "cc1e19cdadfaac1e18b7d1c4c116cbf5c6e50227c786d87ec33b42be9af2ee44",
+        "replay": "3123cccbd39fb2c80182171888ef5db7284e02797d956f811cbd524dcc8e6acd"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-minfac-third/evidence/struct_dc3d44942068350d/evidence.json",
+      "task_sha256": "dc3d44942068350da2435072e72bdd59b30029460553a06a8fb29a376c4be23c",
+      "proof_sha256": "71de5667e316b9c45a6da2f17bc652f28fa072ae193f1459ec1020b50c19475d",
+      "replay_sha256": "f4b711e0e4282b01a3de1844c0cd8b8cec55ac498f6ca0780555d1fee51ece52",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-minfac-third/evidence/struct_dc3d44942068350d/ExtraExactNormalized.lean",
+        "comparison_sha256": "98e518cb3eb207a49fdf1818ba8391d80e469f91f09b3d43dcfdf227de6cea0f",
+        "fresh_import_path": "survey/nat-minfac-third/evidence/struct_dc3d44942068350d/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "b23c225a38767630d3a1f5e19b9bf653625eb5f9a8a4277798b1040f1e2931b0",
+        "fresh_import_report_path": "survey/nat-minfac-third/evidence/struct_dc3d44942068350d/ExtraExactImport.log",
+        "fresh_import_report_sha256": "f9e54d1e4e051d9f1aaef70608ffa24783ef838ba572ed3c9700f6278abdaf91",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "(∀ a0 : Nat, ((¬ (a0 = 1)) → ((2 ≤ (Peanlib.ScopeListSum.cleanMinFac a0)) ∧ (((Peanlib.ScopeListSum.cleanMinFac a0) ∣ a0) ∧ (∀ a1 : Nat, ((2 ≤ a1) → ((a1 ∣ a0) → ((Peanlib.ScopeListSum.cleanMinFac a0) ≤ a1))))))))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  }
+]

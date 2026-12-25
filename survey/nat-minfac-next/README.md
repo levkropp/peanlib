@@ -1,0 +1,5 @@
+# Scalar minimum prime factor source ports
+
+The graph for `Nat.minFac n` is `(n=1 → m=1) ∧ (n≠1 → LeastFactor(n,m))`, with `LeastFactor(n,m) := 1<m ∧ m|n ∧ ∀d, 1<d → d<m → ¬d|n`. It covers the special convention minFac 0=2 and minFac 1=1. The reusable standalone first-order PA search invariant, totality and functionality certificates are maintained separately in `survey/minfac-graph-gateway`. The stock Lean interpretation uses the actual clean minFac algorithm whose entire function is kernel-definitional equal to pinned Mathlib `Nat.minFac`. No original source theorem proof enters the exact adapter.
+
+Each source credit requires its own PA task, standalone stock Replay and PA-based graph proof, saved zero-axiom theorem, and new pinned source-type import assignment/audit with raw type dependencies retained. Regenerating source scans and planner results expects `.work/nat-minfac12` and the previous `nat-factorization11`/`nat-valuation10` folders; the exact evidence and gateway receipts independently replay without regeneration. No compiled objects are distributed.

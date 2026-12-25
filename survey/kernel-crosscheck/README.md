@@ -127,3 +127,15 @@ serialized closure checking. The next practical target is an authenticated,
 independently stock-validated immutable baseline plus a verified checker for
 new declarations. Actual Rust runtime/refinement and reduction support remain
 open. This is not a Peanlib coverage count or a release trust change.
+
+The [M6b lexical and typed writer milestone](refinement-m6b-lexical/README.md)
+proves canonical escaping, decimal and record framing injectivity and full
+typed schema byte identity in a stock-checked source model. The Rust
+implementation-to-model, allocation/decoder and compiler assumptions remain.
+The [M8 baseline experiment](refinement-m8-baseline/README.md) compares
+exact pre-hash canonical declaration bytes across genuine exported proof
+closures and provides a checked compact Nat model. The observed binder-name
+differences are diagnostic only: alpha-canonicalization and preservation of
+bound-variable identity/sharing must be proved before using such a cache.
+Actual receipt-specific definitions must be independently verified before
+reuse. No new slean verifier has been authorized for Peanlib certification.
