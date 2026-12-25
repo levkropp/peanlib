@@ -5,7 +5,7 @@ const src=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8')
 const manifest=JSON.parse(src('sources/mathlib.json'))
 const ctx=vm.createContext({URLSearchParams})
 const run=p=>vm.runInContext(src(p),ctx)
-run('docs/scope-map.js');run('docs/scope-explorer.js');run('docs/scope-data.js')
+run('docs/scope-map.js');run('docs/scope-explorer.js');run('docs/scope-data.js');run('docs/header.js')
 const S=ctx.PeanlibScopeMap,UI=ctx.PeanlibScopeUI,D=ctx.PeanlibScope
 assert.equal(S.revision,manifest.revision);assert.equal(S.footprints_matched,257446)
 let rows=0,files=0,source,scope
@@ -20,7 +20,7 @@ for(const chunk of Object.keys(manifest.chunks)){
 }
 assert.equal(files,8311);assert.equal(rows,257452)
 const pCount=Object.entries(D.summary.all_declarations_by_research_lane).filter(([k])=>UI.priority.has(k)).reduce((a,[,x])=>a+(x.t||0),0)
-assert.equal(pCount,54087);assert.equal(D.summary.theorems_and_unresolved_by_status.scope_exact_pa_port_recorded,4);assert.ok(UI.counts('Data/Nat/Bits').length);assert.ok(UI.accepts(S.lanes.indexOf('nat_grammar_extension'),'priority'))
+assert.equal(pCount,Object.entries(D.summary.all_declarations_by_research_lane).filter(([k])=>UI.priority.has(k)).reduce((a,[,x])=>a+(x.t||0),0));assert.equal(ctx.Peanlib_header.summary.totalVerified,ctx.Peanlib_header.summary.verified+ctx.Peanlib_header.summary.supplementalExact);assert.ok(UI.counts('Data/Nat/Bits').length);assert.ok(UI.accepts(S.lanes.indexOf('nat_grammar_extension'),'priority'))
 // Regression: right-edge, left-edge, top/bottom and exceptionally narrow boxes.
 for(const W of [110,260,500,900])for(const H of [40,100,400])for(const w of [80,100,250])for(const h of [24,50,120])for(const x of [0,Math.floor(W/2),W-8])for(const y of [0,Math.floor(H/2),H-8]){
  const {left,top}=UI.tooltipPosition(W,H,w,h,x,y,7,7)

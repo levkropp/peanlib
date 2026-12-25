@@ -9,7 +9,7 @@ import {pinDraft,parse} from './validate.mjs'
 import {refs} from './calculus.mjs'
 import {definitions} from './definitions.mjs'
 import {inventory,receipt,paths} from './records.mjs'
-import {read,here,line,json,save,cli,trialSession,pin,sha} from './environment.mjs'
+import {read,here,line,json,save,cli,trialSession,pin,sha,run} from './environment.mjs'
 
 export function catalog(){
   const ids=inventory(),uses=new Map()
@@ -142,6 +142,9 @@ if(process.argv[1]?.replaceAll('\\','/').endsWith('/tools/library.mjs')){
   switch(action){
     case 'build':case 'check':
       await auditLibrary(rows)
+      // A successful canonical library build also refreshes the deduplicated
+      // coverage and public docs. The read-only check command never writes.
+      if(action==='build')run(process.execPath,['tools/progress.mjs','--write'])
       result={ok:true,checked:rows.length,theory:'pa'}
       break
     case 'predicates':

@@ -1,3 +1,4 @@
+import {signedPatterns} from './signed-codes.mjs'
 import {skip,turn} from './minor.mjs'
 import {permutation,deleted} from './permutation.mjs'
 import {lower,vars} from './calculus.mjs'
@@ -72,6 +73,7 @@ export const definitions=[
   ['divides','divisor number',divides],
   ['entry','code stride index value',entry],
   ...arithmeticPatterns,
+  ...signedPatterns,
   ...matrixPatterns,
   ...finitePatterns,
   ...productPatterns,

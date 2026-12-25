@@ -247,22 +247,24 @@ def main():
                         if mr.get('formal_equivalence')=='definitional_bridge_locally_verified':
                             assert status=='nat_surface_grammar_gap'
                             status='nat_bridge_locally_verified_PA_certificate_pending'
-                            pr=mr.get('scope_pa_replay')
-                            if pr:
-                                ep=cat/pr['evidence_path']; receipt=read_json(ep)
-                                assert receipt['theory']=='pa' and receipt['verification']['kernel'] and pr['kernel'] and pr['standalone']
-                                assert receipt['zeroAxiomDeclarations']==pr['zero_axiom_declarations'] and len(pr['zero_axiom_declarations'])==6
-                                for field,filename in [('task','task.json'),('proof','proof.json'),('replay','Replay.lean')]:
-                                    assert receipt['sha256'][field]==pr[field+'_sha256']==sha((ep.parent/filename).read_bytes().replace(b'\r\n',b'\n'))
-                                record['pa_certificate']='scope_replay_verified'
-                                status='nat_bridge_PA_replay_verified_exact_import_pending'
-                                exact_scope=pr.get('exact_import')
-                                if exact_scope:
-                                    assert exact_scope['kernel'] and exact_scope['fresh_import'] and exact_scope['axioms']==[] and exact_scope['additional_premises']==[]
-                                    for f,h in [('comparison_path','comparison_sha256'),('fresh_import_path','fresh_import_sha256')]:
-                                        assert sha((cat/exact_scope[f]).read_bytes().replace(b'\r\n',b'\n'))==exact_scope[h]
-                                    record['formal_equivalence']='scope_exact_type_import_verified'
-                                    status='scope_exact_pa_port_recorded'
+                        pr=mr.get('scope_pa_replay')
+                        if pr:
+                            assert kind=='t' and status not in {'exact_pa_port_recorded','pa_translation_proved_exact_bridge_pending'}
+                            ep=cat/pr['evidence_path']; receipt=read_json(ep)
+                            assert receipt['theory']=='pa' and receipt['verification']['kernel'] and pr['kernel'] and pr['standalone']
+                            assert receipt['zeroAxiomDeclarations']==pr['zero_axiom_declarations'] and len(pr['zero_axiom_declarations'])==6
+                            for field,filename in [('task','task.json'),('proof','proof.json'),('replay','Replay.lean')]:
+                                source_path=cat/pr[field+'_path'] if pr.get(field+'_path') else ep.parent/filename
+                                assert receipt['sha256'][field]==pr[field+'_sha256']==sha(source_path.read_bytes().replace(b'\r\n',b'\n'))
+                            record['pa_certificate']='scope_replay_verified'
+                            status='nat_bridge_PA_replay_verified_exact_import_pending' if cls=='nat' else 'scope_PA_replay_verified_exact_import_pending'
+                            exact_scope=pr.get('exact_import')
+                            if exact_scope:
+                                assert exact_scope['kernel'] and exact_scope['fresh_import'] and exact_scope['axioms']==[] and exact_scope['additional_premises']==[]
+                                for f,h in [('comparison_path','comparison_sha256'),('fresh_import_path','fresh_import_sha256')]:
+                                    assert sha((cat/exact_scope[f]).read_bytes().replace(b'\r\n',b'\n'))==exact_scope[h]
+                                record['formal_equivalence']='scope_exact_type_import_verified'
+                                status='scope_exact_pa_port_recorded'
                     if fp:
                         record['elaborated_footprint']={'type_domain_heads':fp[0][0],'type_constants':fp[0][1]}
                         if fp[1]:

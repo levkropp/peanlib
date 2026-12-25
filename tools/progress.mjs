@@ -11,6 +11,7 @@ import {typeDependencies} from '../survey/type-dependencies.mjs'
 import {checkComparisons} from '../survey/compare.mjs'
 import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {supplementalCoverage} from './scope-coverage.mjs'
 
 // Always round the lower bound down. A displayed lower bound must not
 // exceed the exact fraction even when it is very small.
@@ -96,16 +97,27 @@ export function inventory(){
     normalized:matches.filter(m=>m.normalized).length,
     started,paOnly,awaitingProof,allTheoremsMatched:reviewedFiles,
     floorPercent:floorPercent(verified,total),recognizedPercent:floorPercent(verified,recognized)}
-  return {catalog,all,files,grouped,summary,compared,translated,typeAxioms}
+  const supplemental=supplementalCoverage(catalog,compared,translated)
+  summary.supplementalExact=supplemental.exact.length
+  summary.supplementalAwaitingMatch=supplemental.pending.length
+  summary.totalVerified=verified+summary.supplementalExact
+  summary.totalAwaitingMatch=paOnly+summary.supplementalAwaitingMatch
+  summary.globalFloorPercent=floorPercent(summary.totalVerified,total)
+  return {catalog,all,files,grouped,summary,compared,translated,typeAxioms,supplemental}
 }
 
 export function status({summary}){
   return {theory:'pa',peanis:pin,scope:'All source-indexed theorem declarations in pinned Mathlib plus unresolved names',
     ...summary,exactPAProvableDenominator:null,
-    note:'The lower bound divides verified ports by all potential theorem slots. Open comparisons include verified PA translations awaiting an exact Lean type match and targets awaiting a PA proof. Each slot is classified syntactically as arithmetic, nat or outside; these classes describe the inventory grammar, not PA provability.'}
+    note:'The global lower bound divides deduplicated canonical and supplemental exact ports by all potential theorem slots. The grammar meter remains canonical. Open comparisons include verified PA translations awaiting an exact Lean type match and targets awaiting a PA proof. Each slot is classified syntactically as arithmetic, nat or outside; these classes describe the inventory grammar, not PA provability.'}
 }
 
 export function lookup(data,name){
+  const extra=data.supplemental?.exact.find(r=>r.name===name)
+  if(extra&&!data.compared.has(name))return {name,path:extra.path,line:extra.line,source:sourceLink(extra.path,extra.line),
+    task:json(extra.taskPath),sha256:extra.task,state:'verified',supplemental:true,
+    exact:{name:extra.exact.theorem,axioms:extra.exact.axioms,premises:extra.exact.additional_premises,kernel:'defeq',freshImport:true},
+    files:{task:extra.taskPath,proof:extra.proofPath,replay:extra.replayPath,evidence:extra.evidencePath,comparison:extra.exact.comparison_path,freshImport:extra.exact.fresh_import_path}}
   const t=data.all.get(name)
   if(!t)return null
   const {id,statement,needs,exactName,normalized,exactView,axioms,premises}=data.compared.get(name)||{}
@@ -135,7 +147,7 @@ export function snapshot(){
   const goals=[...all.values()].map(x=>[x.name,x.path,x.line,x.task[1],x.requires,x.sha256,
     compared.get(x.name)?.id??null,compared.get(x.name)?.statement??null,compared.get(x.name)?.needs??[],translated.get(x.name)??null,data.typeAxioms.get(x.name),compared.get(x.name)?.exactView??null])
   const outline=files.map(x=>[x.path,x.key,x.verified,x.recognized,x.total,x.unknown,x.others,x.state,x.paOnly,x.nat,x.outside])
-  return {header:{summary,grouped,files:outline,peanis:pin,lemmas:names.length,explicit},
+  return {header:{summary,grouped,files:outline,peanis:pin,lemmas:names.length,explicit,supplemental:data.supplemental},
     arithmetic:{goals},library:{names,definitions:json('formulas.json').definitions}}
 }
 
@@ -156,9 +168,9 @@ export function pages(write=false){
   const current=read('README.md')
   const generated=[
     '<!-- progress:start -->',
-    '**'+data.header.lemmas+' standalone PA lemmas** · '+data.library.definitions.length+' predicate templates · **'+s.verified+' exact Mathlib matches** ('+s.distinctStatements+' distinct pinned formulas).',
+    '**'+data.header.lemmas+' standalone PA library lemmas** · '+data.library.definitions.length+' predicate templates · **'+s.totalVerified+' verified Mathlib source types** ('+s.verified+' canonical + '+s.supplementalExact+' supplementary exact ports).',
     '',
-    'Across the entire pinned tree, '+s.verified+' / '+s.total+' possible theorem slots gives a conservative floor of **'+s.floorPercent+'%**. The scanner recognizes '+s.recognized+' arithmetic targets. Every source-indexed theorem slot is classified: '+s.nat+' are first-order statements about Nat outside the current grammar, '+s.outside+' lie outside the Nat fragment, and '+s.unresolved+' names remain unresolved. Classification describes the current inventory grammar, not PA provability.',
+    'Across the entire pinned tree, '+s.totalVerified+' / '+s.total+' possible theorem slots gives a conservative floor of **'+s.globalFloorPercent+'%**. The canonical grammar has '+s.verified+' exact matches ('+s.distinctStatements+' distinct pinned formulas). The scanner recognizes '+s.recognized+' arithmetic targets. Every source-indexed theorem slot is classified: '+s.nat+' are first-order statements about Nat outside the current grammar, '+s.outside+' lie outside the Nat fragment, and '+s.unresolved+' names remain unresolved. Classification describes the current inventory grammar, not PA provability.',
     '',
     'The kernel matched **'+s.normalized+'** of these ports through axiom-free, definitionally equal types. '+s.paOnly+' PA translations await exact comparison. '+s.awaitingProof+' recognized targets await a PA proof. Only exact matches count toward the percentage.',
     '<!-- progress:end -->'

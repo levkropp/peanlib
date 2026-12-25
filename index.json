@@ -47698,6 +47698,371 @@
         "nat_pow_sub_lt_desc_factorial_prime"
       ],
       "sha256": "439fede540606862f1ae5e21aff0b9a739b356f976e9245819710704ac777a0e"
+    },
+    {
+      "name": "rational_add_assoc_numerator",
+      "parameters": [
+        "firstPositive",
+        "secondPositive",
+        "thirdPositive",
+        "firstDen",
+        "secondDen",
+        "thirdDen"
+      ],
+      "depends": [],
+      "checkedIn": [
+        "rational_add_assoc_numerator",
+        "rational_code_add_assoc"
+      ],
+      "sha256": "cf2cd355e500e9ed8f28c3bc3362968449a3846ae38a26dda5272709bbadfa07"
+    },
+    {
+      "name": "rational_code_add_assoc",
+      "parameters": [
+        "firstPositive",
+        "firstNegative",
+        "firstDenOffset",
+        "secondPositive",
+        "secondNegative",
+        "secondDenOffset",
+        "thirdPositive",
+        "thirdNegative",
+        "thirdDenOffset"
+      ],
+      "depends": [
+        "rational_add_assoc_numerator",
+        "mul_assoc",
+        "add_comm"
+      ],
+      "checkedIn": [
+        "rational_code_add_assoc"
+      ],
+      "sha256": "a36c1f273612b2c0e00cd99ebb36a2a3b4cfe6064583aaae1fb172e07883520f"
+    },
+    {
+      "name": "rational_code_add_comm",
+      "parameters": [
+        "firstPositive",
+        "firstNegative",
+        "firstDenOffset",
+        "secondPositive",
+        "secondNegative",
+        "secondDenOffset"
+      ],
+      "depends": [],
+      "checkedIn": [
+        "rational_code_add_comm"
+      ],
+      "sha256": "587c063e0beb1e5f1416b3c503a645d60131cb4062b1f97bae239fa3cdefd992"
+    },
+    {
+      "name": "rational_code_add_neg",
+      "parameters": [
+        "positive",
+        "negative",
+        "denOffset"
+      ],
+      "depends": [],
+      "checkedIn": [
+        "rational_code_add_neg"
+      ],
+      "sha256": "b6ae14df119f975917f3ad9a199020e83a2acc3d44d4bce702ac46731b71315e"
+    },
+    {
+      "name": "rational_code_add_zero",
+      "parameters": [
+        "positive",
+        "negative",
+        "denOffset"
+      ],
+      "depends": [],
+      "checkedIn": [
+        "rational_code_add_zero"
+      ],
+      "sha256": "560d09ed2087c794f914ac4ff01956f8210d5ec14424316dcd32d741a7fc65eb"
+    },
+    {
+      "name": "rational_mul_assoc_numerator",
+      "parameters": [
+        "firstPositive",
+        "firstNegative",
+        "secondPositive",
+        "secondNegative",
+        "thirdPositive",
+        "thirdNegative"
+      ],
+      "depends": [],
+      "checkedIn": [
+        "rational_code_mul_assoc",
+        "rational_mul_assoc_numerator"
+      ],
+      "sha256": "bd32e41fdc4892f66b569eaca84e3ce1479172e8c96f399857a2599bd686abca"
+    },
+    {
+      "name": "rational_code_mul_assoc",
+      "parameters": [
+        "firstPositive",
+        "firstNegative",
+        "firstDenOffset",
+        "secondPositive",
+        "secondNegative",
+        "secondDenOffset",
+        "thirdPositive",
+        "thirdNegative",
+        "thirdDenOffset"
+      ],
+      "depends": [
+        "rational_mul_assoc_numerator",
+        "mul_assoc",
+        "add_comm"
+      ],
+      "checkedIn": [
+        "rational_code_mul_assoc"
+      ],
+      "sha256": "ef54e1b48436ffb22db104e339f57609acb01dff93a9738f18fba140492b7219"
+    },
+    {
+      "name": "rational_code_mul_comm",
+      "parameters": [
+        "firstPositive",
+        "firstNegative",
+        "firstDenOffset",
+        "secondPositive",
+        "secondNegative",
+        "secondDenOffset"
+      ],
+      "depends": [],
+      "checkedIn": [
+        "rational_code_mul_comm"
+      ],
+      "sha256": "f05faa7c7650d8b721314260c995b506b056b22c15a0b7ba3140f384722afa5b"
+    },
+    {
+      "name": "rational_code_mul_one",
+      "parameters": [
+        "positive",
+        "negative",
+        "denOffset"
+      ],
+      "depends": [],
+      "checkedIn": [
+        "rational_code_mul_one"
+      ],
+      "sha256": "8b90bf1f47958431b0f7ea09482dfdd4770964d4ee41da054bfd8bf33ae19a81"
+    },
+    {
+      "name": "rational_code_mul_zero",
+      "parameters": [
+        "positive",
+        "negative",
+        "denOffset"
+      ],
+      "depends": [],
+      "checkedIn": [
+        "rational_code_mul_zero"
+      ],
+      "sha256": "0661c3b63699af1f1ff0b5f5d61582efd8a7d720c25ee04ef690db21c046939b"
+    },
+    {
+      "name": "rational_code_scale_equiv",
+      "parameters": [
+        "positive",
+        "negative",
+        "denOffset",
+        "scaleOffset"
+      ],
+      "depends": [],
+      "checkedIn": [
+        "rational_code_scale_equiv"
+      ],
+      "sha256": "4d773009c3fc735d16f0651b961aed132eb50d5420a3fce7d23c79b58d4d8407"
+    },
+    {
+      "name": "signed_normalize_total",
+      "parameters": [
+        "rawPositive",
+        "rawNegative"
+      ],
+      "depends": [
+        "mul_zero",
+        "add_zero",
+        "le_of_not_le",
+        "zero_mul"
+      ],
+      "checkedIn": [
+        "signed_add_total",
+        "signed_mul_total",
+        "signed_neg_total",
+        "signed_normalize_total"
+      ],
+      "sha256": "9fb8e0520bd62b1c22803f05fd98aefa7c0f2c4636f84cd776aceff6b1b7a613"
+    },
+    {
+      "name": "signed_add_total",
+      "parameters": [
+        "leftPositive",
+        "leftNegative",
+        "rightPositive",
+        "rightNegative"
+      ],
+      "depends": [
+        "signed_normalize_total"
+      ],
+      "checkedIn": [
+        "signed_add_total"
+      ],
+      "sha256": "5d438fe2bade1e135c113394bf483ad8c1b9e3edc1ea0a34fc8bcdf5e4e37af8"
+    },
+    {
+      "name": "signed_cancel_offset",
+      "parameters": [
+        "positive",
+        "negative",
+        "offset"
+      ],
+      "depends": [],
+      "checkedIn": [
+        "signed_cancel_offset"
+      ],
+      "sha256": "54eb36a9825a7b138b691e4b518f42c6126b8769716a1f699fc1978cea77ed5d"
+    },
+    {
+      "name": "signed_eq_symm",
+      "parameters": [
+        "leftPositive",
+        "leftNegative",
+        "rightPositive",
+        "rightNegative"
+      ],
+      "depends": [],
+      "checkedIn": [
+        "signed_eq_symm",
+        "signed_normalize_graph_functional"
+      ],
+      "sha256": "cc5783c3749093516c650ec78530872573b539b0e7bdab699690bdf8fea09c06"
+    },
+    {
+      "name": "signed_eq_trans",
+      "parameters": [
+        "firstPositive",
+        "firstNegative",
+        "secondPositive",
+        "secondNegative",
+        "thirdPositive",
+        "thirdNegative"
+      ],
+      "depends": [
+        "add_right_cancel"
+      ],
+      "checkedIn": [
+        "signed_eq_trans",
+        "signed_normalize_graph_functional"
+      ],
+      "sha256": "a3c18a66c53daf9feeb97678eeaf548cee61b34bb87b65c0edc06cdea226983d"
+    },
+    {
+      "name": "signed_mul_total",
+      "parameters": [
+        "leftPositive",
+        "leftNegative",
+        "rightPositive",
+        "rightNegative"
+      ],
+      "depends": [
+        "signed_normalize_total"
+      ],
+      "checkedIn": [
+        "signed_mul_total"
+      ],
+      "sha256": "57cd056ebddfe9b837295067dc1b1f518622947c916a4bc55dbf24044be7f245"
+    },
+    {
+      "name": "signed_natabs_surjective",
+      "parameters": [
+        "magnitude"
+      ],
+      "depends": [
+        "mul_zero",
+        "add_zero"
+      ],
+      "checkedIn": [
+        "signed_natabs_surjective"
+      ],
+      "sha256": "b7d423661ff146dcc7fa3a84be4fd55d7acc2315613c4c64f4e48c35eb29c0d2"
+    },
+    {
+      "name": "signed_neg_total",
+      "parameters": [
+        "positive",
+        "negative"
+      ],
+      "depends": [
+        "signed_normalize_total"
+      ],
+      "checkedIn": [
+        "signed_neg_total"
+      ],
+      "sha256": "7a7c9ba7cc670fc481d58589e64fa1968967321f857c9cab2c95c4fb06d562f2"
+    },
+    {
+      "name": "signed_nonzero_negative_forces_zero_positive",
+      "parameters": [
+        "positive",
+        "negative"
+      ],
+      "depends": [
+        "pred_exists",
+        "zero_mul",
+        "mul_cancel_pos"
+      ],
+      "checkedIn": [
+        "signed_nonzero_negative_forces_zero_positive",
+        "signed_normalize_graph_functional",
+        "signed_normalize_unique"
+      ],
+      "sha256": "3fdfa2d5ceb4fe3b9b4fba8d496a19391519ae774d3618255862ffd3ff609669"
+    },
+    {
+      "name": "signed_normalize_unique",
+      "parameters": [
+        "leftPositive",
+        "leftNegative",
+        "rightPositive",
+        "rightNegative"
+      ],
+      "depends": [
+        "add_zero",
+        "zero_add",
+        "mul_comm",
+        "signed_nonzero_negative_forces_zero_positive",
+        "sum_eq_zero",
+        "add_comm"
+      ],
+      "checkedIn": [
+        "signed_normalize_graph_functional",
+        "signed_normalize_unique"
+      ],
+      "sha256": "b6df1ede82668e2d318bee0b547f4bf1c32071f91c9be6f0e453639cc1724b96"
+    },
+    {
+      "name": "signed_normalize_graph_functional",
+      "parameters": [
+        "rawPositive",
+        "rawNegative",
+        "leftPositive",
+        "leftNegative",
+        "rightPositive",
+        "rightNegative"
+      ],
+      "depends": [
+        "signed_eq_symm",
+        "signed_eq_trans",
+        "signed_normalize_unique"
+      ],
+      "checkedIn": [
+        "signed_normalize_graph_functional"
+      ],
+      "sha256": "c9bb21c8d823e31f0f28eabf1bac1fa10db6bb75a0ce135a1ab49d158bb760c4"
     }
   ]
 }

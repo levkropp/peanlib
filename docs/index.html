@@ -21,7 +21,7 @@
     <div><div class="eyebrow"><span class="signal"></span> PA proof library</div>
     <h1>Mathlib in Peano arithmetic</h1>
     <p>Trace each port to its PA certificate and standalone Lean proof.</p></div>
-    <a class="button primary" href="library.html">Browse <span id="lemmaCount"></span> lemmas <span aria-hidden="true">→</span></a>
+    <a class="button primary" href="library.html">Browse <span id="lemmaCount"></span> library lemmas <span aria-hidden="true">→</span></a>
   </section>
   <section class="score" aria-label="Global progress across all of Mathlib">
     <div class="floor">
@@ -31,19 +31,19 @@
     </div>
     <div class="counts">
       <div class="numbers">
-        <div><span><i class="mark matched"></i>Canonical exact ports</span><strong id="verified">—</strong></div>
+        <div><span><i class="mark matched"></i>Verified source types</span><strong id="verified">—</strong></div>
         <div><span><i class="mark counterpart"></i>Awaiting match</span><strong id="paOnly">—</strong></div>
-        <div><span><i class="mark ready"></i>Awaiting proof</span><strong id="open">—</strong></div>
-        <div><span><i class="mark outside"></i>Outside Nat fragment</span><strong id="outside">-</strong></div>
+        <div><span><i class="mark ready"></i>Direct targets open</span><strong id="open">—</strong></div>
+        <div><span><i class="mark outside"></i>Priority review queue</span><strong id="outside">-</strong></div>
       </div>
-      <div class="metertext"><span>Recognized arithmetic across Mathlib</span><b id="knownCount"></b></div>
+      <div class="metertext"><span>Current direct grammar progress</span><b id="knownCount"></b></div>
       <progress id="meter" aria-label="Progress among automatically recognized statements" value="0" max="1"></progress>
     </div>
   </section>
   <details class="method" id="method"><summary>How is the percentage calculated?</summary>
     <div class="prose">
       <p id="methodCount"></p>
-      <p>PA provability is undecidable in general. Abstract objects may admit several arithmetic encodings. We cannot give an exact total for “everything in Mathlib that PA can prove.” Counting every possible theorem slot gives a conservative minimum for the share ported within this named inventory. Percentages round down.</p>
+      <p>PA provability is undecidable in general. Abstract objects may admit several arithmetic encodings. We cannot give an exact total for “everything in Mathlib that PA can prove.” The global numerator combines canonical and supplementary exact verified source types, deduplicated by source name. Counting every possible theorem slot gives a conservative minimum for the share ported within this named inventory. Percentages round down.</p>
       <p>The second meter uses the arithmetic grammar across <strong>all</strong> files. It can shrink when the grammar grows. A well-formed translation earns no proof credit. Every source-indexed theorem slot is classified syntactically: arithmetic targets accepted by the current grammar, first-order Nat statements outside that grammar, statements outside the Nat fragment, or unresolved source-indexed names. A theorem classified as Nat-only may become portable when the grammar or an interpretation grows; the classification does not assert PA unprovability. We do not count declarations outside the source index, including compiler helpers, Lean core and external packages.</p>
       <p>A verified port needs an unchanged PA task, successful Peanis verification, a standalone replay, a Lean equivalence for the exported proposition and a proof accepted at the exact original Mathlib type. A file marked “All matched” has a match for every indexed theorem and no unresolved names. Definitions and infrastructure are tracked separately.</p>
       <p>Every proof in Peanlib is PA. An entry awaiting a match already has a PA certificate and a Lean replay. Only a kernel check against the original Mathlib type earns exact credit. This includes definitionally equal, axiom-free types. <a href="guide.html#counterparts">See how conversion works.</a></p>
@@ -51,7 +51,7 @@
     </div>
   </details>
 
-  <section class="paper scope-teaser" aria-label="Research scope audit"><div><div class="overline">New scope audit · pinned Mathlib</div><h3>54,087 prioritized theorem slots</h3><p>Source-only review identified 42,334 leads; elaborated Lean type footprints expand the review queue to 54,087. All 257,452 source declaration slots were indexed. Four supplementary exact Mathlib ports are independently verified (630 total source-type matches including the 626 canonical ports). The research leads are not a claim of PA expressibility.</p></div><a class="button primary" href="scope.html">Explore research scope →</a></section>
+  <section class="paper scope-teaser" aria-label="Research scope audit"><div><div class="overline">New scope audit · pinned Mathlib</div><h3><span id="scopePriorityTotal">—</span> prioritized theorem slots</h3><p id="scopeOverview">Separate arithmetic research lanes from verified PA proofs.</p></div><a class="button primary" href="scope.html">Explore research scope →</a></section>
   <section class="explore" aria-labelledby="exploreTitle">
     <div class="sectionTitle"><h2 id="exploreTitle">Source explorer</h2><a class="pin" id="pin"></a></div>
     <div class="controls">

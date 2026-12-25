@@ -29,7 +29,7 @@ Use `node peanlib.mjs module NEW_DIRECTORY NAME ...`, optionally with `--draft T
 
 ## Add to the library
 
-Use `tools/calculus.mjs` to register ordinary proof steps and import the generator in `tools/proofs.mjs`. Register dependencies before their consumers. Every exported lemma, including helpers, needs its own task, submission, replay and evidence. Initialize a new task with `node tools/tasks.mjs init ID` before proof search. Existing pins are read-only. Try `node tools/trial.mjs ID`, then `node tools/tasks.mjs build ID`, `node tools/verify.mjs --refresh ID`, `node tools/library.mjs build` and `node tools/progress.mjs --write`. Run `node tools/test.mjs` before handing off. The generator, catalog and browser do not establish acceptance.
+Use `tools/calculus.mjs` to register ordinary proof steps and import the generator in `tools/proofs.mjs`. Register dependencies before their consumers. Every exported lemma, including helpers, needs its own task, submission, replay and evidence. Initialize a new task with `node tools/tasks.mjs init ID` before proof search. Existing pins are read-only. Try `node tools/trial.mjs ID`, then `node tools/tasks.mjs build ID`, `node tools/verify.mjs --refresh ID`, `node tools/library.mjs build` (automatically regenerates the combined source coverage, README and browser data after the library audit). Run `node tools/progress.mjs --write` after a standalone comparison-ledger change. Run `node tools/test.mjs` before handing off. The generator, catalog and browser do not establish acceptance.
 
 ## Exact Mathlib aliases
 

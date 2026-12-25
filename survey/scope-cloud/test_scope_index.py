@@ -45,6 +45,8 @@ for suffix in ['val','zero','one','two']:
         assert r['manual_review']['scope_pa_replay']['kernel'] and r['manual_review']['scope_pa_replay']['standalone']
     else:
         assert r['pa_certificate']=='not_established' and r['status']=='nat_bridge_locally_verified_PA_certificate_pending'
+if ('Data/Int/Basic','Int.natAbs_surjective') in records and records['Data/Int/Basic','Int.natAbs_surjective']['manual_review'].get('scope_pa_replay'):
+    z=records['Data/Int/Basic','Int.natAbs_surjective'];assert z['status']=='scope_exact_pa_port_recorded' and z['pa_certificate']=='scope_replay_verified' and z['manual_review']['scope_pa_replay']['exact_import']['axioms']==[]
 assert records['Data/Finset/Card','Finset.card_range']['manual_review']['review_status']=='concrete_PA_encoding_candidate'
 assert records['Data/Matrix/Mul','Matrix.mul_apply']['manual_review']['review_status']=='finite_specialization_or_schema_review'
 assert records['SetTheory/Cardinal/Continuum','Cardinal.aleph0_lt_continuum']['manual_review']['review_status']=='full_generality_not_yet_mapped'
