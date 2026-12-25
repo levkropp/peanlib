@@ -1,0 +1,9 @@
+# Complete ZMod centered residue family: ten additional exact theorem slots
+
+This tranche covers the remaining ten centered-residue (valMinAbs) theorem slots in Mathlib.Data.ZMod.ValMinAbs, after the preceding 14. The unrelated prime_ne_zero lemma is not counted here. The complete 24 slots include all modulus-zero cases when present in the raw theorem type, and no fixed-modulus specialization.
+
+Stock Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, Peanis eeb77c79c5cb80abfa709301af9cc02f0c346081. One raw source exact declaration and nine kernel-defeq normalized raw typed-let fresh assignments. Zero axioms in all saved proofs and no weakening or extra premises. Full canonical representative uniqueness, signed negation away from half residue, equality of magnitudes iff equal or opposite, signed absolute value, and minimality against arbitrary representatives establish the final sum inequality.
+
+Primary replay receipts reused: zminbound_auto_f6039f2ff7e9e3b0 in immediately preceding zmod-minabs-cohort; divext_auto_8023228f2c6e6f69 in int-signed-completion-cohort. The first is the explicit half-bound complement PA theorem; the second proves residue split uniqueness. Additional secondary dependency on upstream signed modular addition modeq_auto_89db5769f79d04b3 through its exact zero-axiom Port. No new certificates counted. Both primary receipts were rechecked by stock reportReplay and all ten source modes by auditExactMode.
+
+Build previously shipped ZModMinAbsSupport, ZModMinAbsReplay_f6039f2ff7e9e3b0, ExtReplay_8023228f2c6e6f69 and ModeqPort_89db5769f79d04b3 and dependencies. Then compile ZModMinAbsExtSupport, two ZModMinAbsExtPort modules and ten fresh files. Source comparison build 4.593s, full fresh rerun 17.717s. Every support and source proof independently audited without axioms.

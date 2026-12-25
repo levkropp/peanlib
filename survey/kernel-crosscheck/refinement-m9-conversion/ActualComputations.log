@@ -1,0 +1,29 @@
+@[implicit_reducible] def Decidable.decide : (p : Prop) ΓåÆ [h : Decidable p] ΓåÆ Bool :=
+fun p [h : Decidable p] => Decidable.casesOn h (fun x => false) fun x => true
+@[instance_reducible] def instDecidableEqBool : DecidableEq Bool :=
+Bool.decEq
+def Peanis.ReplayBlock.allowed : Peanis.Theory ΓåÆ Peanis.Form ΓåÆ Bool :=
+fun m p => Peanis.Form.scoped 0 0 p && m.permits p
+@[reducible] def Peanis.ReplayBlock.Block.passed : Peanis.ReplayBlock.Block ΓåÆ Bool :=
+fun self => self.2
+def Peanis.ReplayBlock.take : Peanis.Theory ΓåÆ Peanis.ReplayBlock.State ΓåÆ Nat ΓåÆ Peanis.ReplayBlock.Block :=
+fun m s x =>
+  Nat.brecOn (motive := fun x => Peanis.ReplayBlock.State ΓåÆ Peanis.ReplayBlock.Block) x (Peanis.ReplayBlock.take._f m) s
+recursor Bool.rec.{u} : {motive : Bool ΓåÆ Sort u} ΓåÆ motive false ΓåÆ motive true ΓåÆ (t : Bool) ΓåÆ motive t
+number of parameters: 0
+number of indices: 0
+number of motives: 1
+number of minors: 2
+rules:
+for Bool.false (0 fields): fun motive false true => false
+for Bool.true (0 fields): fun motive false true => true
+recursor Decidable.rec.{u} : {p : Prop} ΓåÆ
+  {motive : Decidable p ΓåÆ Sort u} ΓåÆ
+    ((h : ┬¼p) ΓåÆ motive (isFalse h)) ΓåÆ ((h : p) ΓåÆ motive (isTrue h)) ΓåÆ (t : Decidable p) ΓåÆ motive t
+number of parameters: 1
+number of indices: 0
+number of motives: 1
+number of minors: 2
+rules:
+for Decidable.isFalse (1 fields): fun p motive isFalse isTrue h => isFalse h
+for Decidable.isTrue (1 fields): fun p motive isFalse isTrue h => isTrue h

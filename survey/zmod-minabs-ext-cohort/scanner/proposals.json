@@ -1,0 +1,107 @@
+[
+  {
+    "source": "ZMod.valMinAbs_def_pos",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zminext_auto_zmod_valminabs_def_pos",
+    "normalizedType": "\u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (x:ZMod n), zmin n x=if x.val\u2264n/2 then Int.ofNat x.val else Int.ofNat x.val-(n:Int)",
+    "rawDeps": [
+      "propext"
+    ],
+    "theorem": "theorem zminext_auto_zmod_valminabs_def_pos : \u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (x:ZMod n), zmin n x=if x.val\u2264n/2 then Int.ofNat x.val else Int.ofNat x.val-(n:Int) := by\n  intro n h x\n  exact zminPosAnyPACF Replay_divext_auto_8023228f2c6e6f69.exportedNegative n (@NeZero.ne Nat \u27e80\u27e9 n h) x"
+  },
+  {
+    "source": "ZMod.valMinAbs_mul_two_eq_iff",
+    "id": "zminbound_auto_f6039f2ff7e9e3b0",
+    "alias": "zminext_auto_zmod_valminabs_mul_two_eq_iff",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem zminext_auto_zmod_valminabs_mul_two_eq_iff : \u2200 (n:Nat) (a:ZMod n), zmin n a*2=(n:Int)\u21942*a.val=n := by\n  exact zminDoubleEqCF Replay_zminbound_auto_f6039f2ff7e9e3b0.exportedNegative"
+  },
+  {
+    "source": "ZMod.valMinAbs_spec",
+    "id": "zminbound_auto_f6039f2ff7e9e3b0",
+    "alias": "zminext_auto_zmod_valminabs_spec",
+    "normalizedType": "\u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (x:ZMod n) (y:Int), zmin n x=y\u2194x=zint n y \u2227 (-(n:Int)<y*2 \u2227 y*2\u2264(n:Int))",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zminext_auto_zmod_valminabs_spec : \u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (x:ZMod n) (y:Int), zmin n x=y\u2194x=zint n y \u2227 (-(n:Int)<y*2 \u2227 y*2\u2264(n:Int)) := by\n  intro n h x y\n  exact zminSpecCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zminbound_auto_f6039f2ff7e9e3b0.exportedNegative n (@NeZero.ne Nat \u27e80\u27e9 n h) x y"
+  },
+  {
+    "source": "ZMod.eq_neg_of_valMinAbs_eq_neg_valMinAbs",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zminext_auto_zmod_eq_neg_of_valminabs_eq_neg_valminabs",
+    "normalizedType": "\u2200 (n:Nat) (a b:ZMod n), zmin n a= -zmin n b\u2192a=zneg n b",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zminext_auto_zmod_eq_neg_of_valminabs_eq_neg_valminabs : \u2200 (n:Nat) (a b:ZMod n), zmin n a= -zmin n b\u2192a=zneg n b := by\n  exact zminEqNegCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "ZMod.val_eq_ite_valMinAbs",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "zminext_auto_zmod_val_eq_ite_valminabs",
+    "normalizedType": "\u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (a:ZMod n), Int.ofNat a.val=zmin n a+Int.ofNat (if a.val\u2264n/2 then 0 else n)",
+    "rawDeps": [
+      "propext"
+    ],
+    "theorem": "theorem zminext_auto_zmod_val_eq_ite_valminabs : \u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (a:ZMod n), Int.ofNat a.val=zmin n a+Int.ofNat (if a.val\u2264n/2 then 0 else n) := by\n  intro n h a\n  exact valEqIteMinPACF Replay_divext_auto_8023228f2c6e6f69.exportedNegative n (@NeZero.ne Nat \u27e80\u27e9 n h) a"
+  },
+  {
+    "source": "ZMod.valMinAbs_neg_of_ne_half",
+    "id": "zminbound_auto_f6039f2ff7e9e3b0",
+    "alias": "zminext_auto_zmod_valminabs_neg_of_ne_half",
+    "normalizedType": "\u2200 (n:Nat) (a:ZMod n), 2*a.val\u2260n\u2192zmin n (zneg n a)= -zmin n a",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zminext_auto_zmod_valminabs_neg_of_ne_half : \u2200 (n:Nat) (a:ZMod n), 2*a.val\u2260n\u2192zmin n (zneg n a)= -zmin n a := by\n  exact intNegNonHalfCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zminbound_auto_f6039f2ff7e9e3b0.exportedNegative"
+  },
+  {
+    "source": "ZMod.natAbs_valMinAbs_neg",
+    "id": "zminbound_auto_f6039f2ff7e9e3b0",
+    "alias": "zminext_auto_zmod_natabs_valminabs_neg",
+    "normalizedType": "\u2200 (n:Nat) (a:ZMod n), (zmin n (zneg n a)).natAbs=(zmin n a).natAbs",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zminext_auto_zmod_natabs_valminabs_neg : \u2200 (n:Nat) (a:ZMod n), (zmin n (zneg n a)).natAbs=(zmin n a).natAbs := by\n  exact zminAbsNegCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zminbound_auto_f6039f2ff7e9e3b0.exportedNegative"
+  },
+  {
+    "source": "ZMod.natAbs_valMinAbs_eq_natAbs_valMinAbs",
+    "id": "zminbound_auto_f6039f2ff7e9e3b0",
+    "alias": "zminext_auto_zmod_natabs_valminabs_eq_natabs_valminabs",
+    "normalizedType": "\u2200 (n:Nat) (a b:ZMod n), (zmin n a).natAbs=(zmin n b).natAbs\u2194a=b\u2228a=zneg n b",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zminext_auto_zmod_natabs_valminabs_eq_natabs_valminabs : \u2200 (n:Nat) (a b:ZMod n), (zmin n a).natAbs=(zmin n b).natAbs\u2194a=b\u2228a=zneg n b := by\n  exact zminAbsEqSignCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zminbound_auto_f6039f2ff7e9e3b0.exportedNegative"
+  },
+  {
+    "source": "ZMod.abs_valMinAbs_eq_abs_valMinAbs",
+    "id": "zminbound_auto_f6039f2ff7e9e3b0",
+    "alias": "zminext_auto_zmod_abs_valminabs_eq_abs_valminabs",
+    "normalizedType": "\u2200 (n:Nat) (a b:ZMod n), iabsCF (zmin n a)=iabsCF (zmin n b)\u2194a=b\u2228a=zneg n b",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zminext_auto_zmod_abs_valminabs_eq_abs_valminabs : \u2200 (n:Nat) (a b:ZMod n), iabsCF (zmin n a)=iabsCF (zmin n b)\u2194a=b\u2228a=zneg n b := by\n  exact zminAbsEqCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zminbound_auto_f6039f2ff7e9e3b0.exportedNegative"
+  },
+  {
+    "source": "ZMod.natAbs_valMinAbs_add_le",
+    "id": "zminbound_auto_f6039f2ff7e9e3b0",
+    "alias": "zminext_auto_zmod_natabs_valminabs_add_le",
+    "normalizedType": "\u2200 (n:Nat) (a b:ZMod n), (zmin n (zadd n a b)).natAbs\u2264(zmin n a+zmin n b).natAbs",
+    "rawDeps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "theorem": "theorem zminext_auto_zmod_natabs_valminabs_add_le : \u2200 (n:Nat) (a b:ZMod n), (zmin n (zadd n a b)).natAbs\u2264(zmin n a+zmin n b).natAbs := by\n  exact zminSumBoundCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zminbound_auto_f6039f2ff7e9e3b0.exportedNegative"
+  }
+]

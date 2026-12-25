@@ -1,0 +1,5 @@
+# PA prime-counting source ports
+
+`primeCounting' n` counts primes strictly below n, and `primeCounting n` counts primes at most n. The PA graph codes an exact prefix count using the previously verified sequence/recurrence mechanism specialized to the first-order primality formula. Independent totality and functionality certificates and the stock List.countP graph interpretation are in `survey/prime-count-graph-gateway`. The clean source-facing computations are entire-function kernel-defeq to the pinned Mathlib counting definitions. The bridge to stock counting is proved pointwise and by list induction with zero axioms, not with functional extensionality or library count theorem proofs.
+
+Each exact source receipt includes its own independently replayed PA proof, graph interpretation, saved stock theorem and freshly checked original Mathlib theorem type with raw dependencies preserved. The unbounded surjectivity theorems are not credited here: their fully checked PA negative exports alone do not produce a stock positive existential witness. They are handled separately by bounded Euclid witness extraction.

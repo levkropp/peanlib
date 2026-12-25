@@ -241,3 +241,15 @@ multiplicative and subset sources. The actual full source type and recorded
 raw-dependency audit are retained for each; shared PA receipts are reused
 without double-counting independent arithmetic pins. Stock Lean remains the
 only release verifier.
+
+The fourteenth parallel release adds 95 distinct exact source slots: 49
+Fin cast, composition, signed/modular arithmetic, reversal, hole
+injections and order sources; ten remaining centered least-absolute
+ZMod residue sources (24 out of 24 related theorems in ValMinAbs);
+ten concrete natural prime-counting sources, including both full
+surjectivity forms; eight scalar valuation, factorization, and logarithm
+sources; and 18 prime-factor-list and squarefree factorization sources.
+All 35 theorem names containing primeFactorsList in the pinned
+Data/Nat/Factors file are now exact, not the entire file. The separate
+prime-counting constructive bounded-witness gateway and slean experiments
+do not add source credit. All release gates still use official stock Lean.

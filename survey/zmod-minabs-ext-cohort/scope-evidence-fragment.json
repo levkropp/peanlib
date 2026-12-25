@@ -1,0 +1,875 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "ZMod.valMinAbs_def_pos",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "full-zmod-canonical-residue-uniqueness-negation-and-magnitude-graph",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",4]],[\"iff\",[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",3]],[\"v\",1]],[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]]],[\"and\",[\"=\",[\"v\",3],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.ZModInt.zminext_auto_zmod_valminabs_def_pos",
+      "bridgeFile": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_8023228f2c6e6f69.lean",
+      "bridgeSHA256": "30b8f58b929a930d80bcc4c9b7b5a85040639a92ccf8307d85f1fb2d954e4b35",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtSupport.lean",
+          "sha256": "e7d3ee51879aed1f0cc14764a9e125e3acecd9668aed3701ff7c2c3b2cbaf47c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-minabs-cohort/host/ZModMinAbsSupport.lean",
+          "sha256": "09d52267fa849cb39dd798f108c9601b6237550e5ecd36ac6626f98fcae481ce",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/ModeqPort_89db5769f79d04b3.lean",
+          "sha256": "ebb441383e1cfda6a27ad9777ff2cc2b9bc51b6c2ffae85a89520ac02e2b05ac",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-arith-cohort/host/ZModIntArithSupport.lean",
+          "sha256": "6769d77efc0239def10ceb58a4bf11045954965ee371ae58db3cf159d726083c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-cast-cohort/host/ZModIntSupport.lean",
+          "sha256": "5ed12f9645acf1bc34075aeee70ed445293b86cd6187c3f0a0a2b19bf11e8f8f",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/int-signed-completion-cohort/evidence/divext_auto_8023228f2c6e6f69.json",
+        "task_path": "survey/int-signed-completion-cohort/tasks/divext_auto_8023228f2c6e6f69.json",
+        "proof_path": "survey/int-signed-completion-cohort/proofs/divext_auto_8023228f2c6e6f69.json",
+        "replay_path": "survey/int-signed-completion-cohort/replays/divext_auto_8023228f2c6e6f69.lean",
+        "task_sha256": "51d378918903f0b3652d7b4291eb77b73a0481d52fc29c3044e455a559ab8a35",
+        "proof_sha256": "13612d8c238d841b8e0a093cb4a1b87177ab999c5e15d3f702842f984cc9263a",
+        "replay_sha256": "ff49f993921a03c890bc014d85c717cceda9f71e08c32ab380e080813570e079",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ZModInt.zminext_auto_zmod_valminabs_def_pos",
+          "comparison_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_8023228f2c6e6f69.lean",
+          "comparison_sha256": "30b8f58b929a930d80bcc4c9b7b5a85040639a92ccf8307d85f1fb2d954e4b35",
+          "fresh_import_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtNormalFresh_zminext_auto_zmod_valminabs_def_pos.lean",
+          "fresh_import_sha256": "2733b2e71ee53f660b6f73442c997fac13f96b3bce0264e0c60275dc762db502",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "\u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (x:ZMod n), zmin n x=if x.val\u2264n/2 then Int.ofNat x.val else Int.ofNat x.val-(n:Int)"
+        }
+      },
+      "normalizedType": "\u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (x:ZMod n), zmin n x=if x.val\u2264n/2 then Int.ofNat x.val else Int.ofNat x.val-(n:Int)"
+    },
+    {
+      "source": "ZMod.valMinAbs_mul_two_eq_iff",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "full-zmod-canonical-residue-uniqueness-negation-and-magnitude-graph",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",4],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"+\",[\"v\",1],[\"v\",0]],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",2],2],[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",3]],[\"and\",[\"le\",[\"v\",1],[\"v\",0]],[\"le\",[\"*\",2,[\"v\",1]],[\"v\",4]]]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",1]],[\"and\",[\"le\",[\"v\",0],[\"v\",3]],[\"lt\",[\"*\",2,[\"v\",0]],[\"v\",4]]]]]]]]]]]]]",
+      "bridge": "Peanlib.ZModInt.zminext_auto_zmod_valminabs_mul_two_eq_iff",
+      "bridgeFile": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_f6039f2ff7e9e3b0.lean",
+      "bridgeSHA256": "f8b5ae19f797a1e40025192d7c50e9b88560c95b45ac3edd8d254f0e27d9e46f",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtSupport.lean",
+          "sha256": "e7d3ee51879aed1f0cc14764a9e125e3acecd9668aed3701ff7c2c3b2cbaf47c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-minabs-cohort/host/ZModMinAbsSupport.lean",
+          "sha256": "09d52267fa849cb39dd798f108c9601b6237550e5ecd36ac6626f98fcae481ce",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/ModeqPort_89db5769f79d04b3.lean",
+          "sha256": "ebb441383e1cfda6a27ad9777ff2cc2b9bc51b6c2ffae85a89520ac02e2b05ac",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-arith-cohort/host/ZModIntArithSupport.lean",
+          "sha256": "6769d77efc0239def10ceb58a4bf11045954965ee371ae58db3cf159d726083c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-cast-cohort/host/ZModIntSupport.lean",
+          "sha256": "5ed12f9645acf1bc34075aeee70ed445293b86cd6187c3f0a0a2b19bf11e8f8f",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/zmod-minabs-cohort/evidence/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "task_path": "survey/zmod-minabs-cohort/tasks/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "proof_path": "survey/zmod-minabs-cohort/proofs/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "replay_path": "survey/zmod-minabs-cohort/replays/zminbound_auto_f6039f2ff7e9e3b0.lean",
+        "task_sha256": "20fab47f08d46cea1c3b8f0cd16d54f3d69c9d46701bf85e1f2eb870c921739d",
+        "proof_sha256": "da22646e7cad883626105b25c7c2351a1aec5cbc14ddafab247419af91df1e22",
+        "replay_sha256": "34f0aee4d45cf273cdf23669078b818d5ea4342b76910c328a8dc0cb82f438b0",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ZModInt.zminext_auto_zmod_valminabs_mul_two_eq_iff",
+          "comparison_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_f6039f2ff7e9e3b0.lean",
+          "comparison_sha256": "f8b5ae19f797a1e40025192d7c50e9b88560c95b45ac3edd8d254f0e27d9e46f",
+          "fresh_import_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtRawFresh_zminext_auto_zmod_valminabs_mul_two_eq_iff.lean",
+          "fresh_import_sha256": "d932f665901c08f255d8d963106c18fb2002161939ab7d85510e546b39bc49bd",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "fresh_check_kind": "raw_source_declaration",
+          "source_type_axioms": []
+        }
+      }
+    },
+    {
+      "source": "ZMod.valMinAbs_spec",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "full-zmod-canonical-residue-uniqueness-negation-and-magnitude-graph",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",4],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"+\",[\"v\",1],[\"v\",0]],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",2],2],[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",3]],[\"and\",[\"le\",[\"v\",1],[\"v\",0]],[\"le\",[\"*\",2,[\"v\",1]],[\"v\",4]]]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",1]],[\"and\",[\"le\",[\"v\",0],[\"v\",3]],[\"lt\",[\"*\",2,[\"v\",0]],[\"v\",4]]]]]]]]]]]]]",
+      "bridge": "Peanlib.ZModInt.zminext_auto_zmod_valminabs_spec",
+      "bridgeFile": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_f6039f2ff7e9e3b0.lean",
+      "bridgeSHA256": "f8b5ae19f797a1e40025192d7c50e9b88560c95b45ac3edd8d254f0e27d9e46f",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtSupport.lean",
+          "sha256": "e7d3ee51879aed1f0cc14764a9e125e3acecd9668aed3701ff7c2c3b2cbaf47c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-minabs-cohort/host/ZModMinAbsSupport.lean",
+          "sha256": "09d52267fa849cb39dd798f108c9601b6237550e5ecd36ac6626f98fcae481ce",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/ModeqPort_89db5769f79d04b3.lean",
+          "sha256": "ebb441383e1cfda6a27ad9777ff2cc2b9bc51b6c2ffae85a89520ac02e2b05ac",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-arith-cohort/host/ZModIntArithSupport.lean",
+          "sha256": "6769d77efc0239def10ceb58a4bf11045954965ee371ae58db3cf159d726083c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-cast-cohort/host/ZModIntSupport.lean",
+          "sha256": "5ed12f9645acf1bc34075aeee70ed445293b86cd6187c3f0a0a2b19bf11e8f8f",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/zmod-minabs-cohort/evidence/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "task_path": "survey/zmod-minabs-cohort/tasks/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "proof_path": "survey/zmod-minabs-cohort/proofs/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "replay_path": "survey/zmod-minabs-cohort/replays/zminbound_auto_f6039f2ff7e9e3b0.lean",
+        "task_sha256": "20fab47f08d46cea1c3b8f0cd16d54f3d69c9d46701bf85e1f2eb870c921739d",
+        "proof_sha256": "da22646e7cad883626105b25c7c2351a1aec5cbc14ddafab247419af91df1e22",
+        "replay_sha256": "34f0aee4d45cf273cdf23669078b818d5ea4342b76910c328a8dc0cb82f438b0",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ZModInt.zminext_auto_zmod_valminabs_spec",
+          "comparison_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_f6039f2ff7e9e3b0.lean",
+          "comparison_sha256": "f8b5ae19f797a1e40025192d7c50e9b88560c95b45ac3edd8d254f0e27d9e46f",
+          "fresh_import_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtNormalFresh_zminext_auto_zmod_valminabs_spec.lean",
+          "fresh_import_sha256": "67c4ce28e4e746e982de4d2517e2f329d3136c3ee49d3a9edc4d2e0d6f51ebdc",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "normalized_type": "\u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (x:ZMod n) (y:Int), zmin n x=y\u2194x=zint n y \u2227 (-(n:Int)<y*2 \u2227 y*2\u2264(n:Int))"
+        }
+      },
+      "normalizedType": "\u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (x:ZMod n) (y:Int), zmin n x=y\u2194x=zint n y \u2227 (-(n:Int)<y*2 \u2227 y*2\u2264(n:Int))"
+    },
+    {
+      "source": "ZMod.eq_neg_of_valMinAbs_eq_neg_valMinAbs",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "full-zmod-canonical-residue-uniqueness-negation-and-magnitude-graph",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",4]],[\"iff\",[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",3]],[\"v\",1]],[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]]],[\"and\",[\"=\",[\"v\",3],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.ZModInt.zminext_auto_zmod_eq_neg_of_valminabs_eq_neg_valminabs",
+      "bridgeFile": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_8023228f2c6e6f69.lean",
+      "bridgeSHA256": "30b8f58b929a930d80bcc4c9b7b5a85040639a92ccf8307d85f1fb2d954e4b35",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtSupport.lean",
+          "sha256": "e7d3ee51879aed1f0cc14764a9e125e3acecd9668aed3701ff7c2c3b2cbaf47c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-minabs-cohort/host/ZModMinAbsSupport.lean",
+          "sha256": "09d52267fa849cb39dd798f108c9601b6237550e5ecd36ac6626f98fcae481ce",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/ModeqPort_89db5769f79d04b3.lean",
+          "sha256": "ebb441383e1cfda6a27ad9777ff2cc2b9bc51b6c2ffae85a89520ac02e2b05ac",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-arith-cohort/host/ZModIntArithSupport.lean",
+          "sha256": "6769d77efc0239def10ceb58a4bf11045954965ee371ae58db3cf159d726083c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-cast-cohort/host/ZModIntSupport.lean",
+          "sha256": "5ed12f9645acf1bc34075aeee70ed445293b86cd6187c3f0a0a2b19bf11e8f8f",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/int-signed-completion-cohort/evidence/divext_auto_8023228f2c6e6f69.json",
+        "task_path": "survey/int-signed-completion-cohort/tasks/divext_auto_8023228f2c6e6f69.json",
+        "proof_path": "survey/int-signed-completion-cohort/proofs/divext_auto_8023228f2c6e6f69.json",
+        "replay_path": "survey/int-signed-completion-cohort/replays/divext_auto_8023228f2c6e6f69.lean",
+        "task_sha256": "51d378918903f0b3652d7b4291eb77b73a0481d52fc29c3044e455a559ab8a35",
+        "proof_sha256": "13612d8c238d841b8e0a093cb4a1b87177ab999c5e15d3f702842f984cc9263a",
+        "replay_sha256": "ff49f993921a03c890bc014d85c717cceda9f71e08c32ab380e080813570e079",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ZModInt.zminext_auto_zmod_eq_neg_of_valminabs_eq_neg_valminabs",
+          "comparison_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_8023228f2c6e6f69.lean",
+          "comparison_sha256": "30b8f58b929a930d80bcc4c9b7b5a85040639a92ccf8307d85f1fb2d954e4b35",
+          "fresh_import_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtNormalFresh_zminext_auto_zmod_eq_neg_of_valminabs_eq_neg_valminabs.lean",
+          "fresh_import_sha256": "e591de8db1323f2b5e141b1fe60256b1f001d96a91253adc8b9f79a4a54c2aac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "normalized_type": "\u2200 (n:Nat) (a b:ZMod n), zmin n a= -zmin n b\u2192a=zneg n b"
+        }
+      },
+      "normalizedType": "\u2200 (n:Nat) (a b:ZMod n), zmin n a= -zmin n b\u2192a=zneg n b"
+    },
+    {
+      "source": "ZMod.val_eq_ite_valMinAbs",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "full-zmod-canonical-residue-uniqueness-negation-and-magnitude-graph",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",4]],[\"iff\",[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",3]],[\"v\",1]],[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]]],[\"and\",[\"=\",[\"v\",3],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.ZModInt.zminext_auto_zmod_val_eq_ite_valminabs",
+      "bridgeFile": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_8023228f2c6e6f69.lean",
+      "bridgeSHA256": "30b8f58b929a930d80bcc4c9b7b5a85040639a92ccf8307d85f1fb2d954e4b35",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtSupport.lean",
+          "sha256": "e7d3ee51879aed1f0cc14764a9e125e3acecd9668aed3701ff7c2c3b2cbaf47c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-minabs-cohort/host/ZModMinAbsSupport.lean",
+          "sha256": "09d52267fa849cb39dd798f108c9601b6237550e5ecd36ac6626f98fcae481ce",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/ModeqPort_89db5769f79d04b3.lean",
+          "sha256": "ebb441383e1cfda6a27ad9777ff2cc2b9bc51b6c2ffae85a89520ac02e2b05ac",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-arith-cohort/host/ZModIntArithSupport.lean",
+          "sha256": "6769d77efc0239def10ceb58a4bf11045954965ee371ae58db3cf159d726083c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-cast-cohort/host/ZModIntSupport.lean",
+          "sha256": "5ed12f9645acf1bc34075aeee70ed445293b86cd6187c3f0a0a2b19bf11e8f8f",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/int-signed-completion-cohort/evidence/divext_auto_8023228f2c6e6f69.json",
+        "task_path": "survey/int-signed-completion-cohort/tasks/divext_auto_8023228f2c6e6f69.json",
+        "proof_path": "survey/int-signed-completion-cohort/proofs/divext_auto_8023228f2c6e6f69.json",
+        "replay_path": "survey/int-signed-completion-cohort/replays/divext_auto_8023228f2c6e6f69.lean",
+        "task_sha256": "51d378918903f0b3652d7b4291eb77b73a0481d52fc29c3044e455a559ab8a35",
+        "proof_sha256": "13612d8c238d841b8e0a093cb4a1b87177ab999c5e15d3f702842f984cc9263a",
+        "replay_sha256": "ff49f993921a03c890bc014d85c717cceda9f71e08c32ab380e080813570e079",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ZModInt.zminext_auto_zmod_val_eq_ite_valminabs",
+          "comparison_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_8023228f2c6e6f69.lean",
+          "comparison_sha256": "30b8f58b929a930d80bcc4c9b7b5a85040639a92ccf8307d85f1fb2d954e4b35",
+          "fresh_import_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtNormalFresh_zminext_auto_zmod_val_eq_ite_valminabs.lean",
+          "fresh_import_sha256": "ec64d09ed65d22ca23bc3b84c3728cd5abb7607269fab326bbf620363de6ba7f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "\u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (a:ZMod n), Int.ofNat a.val=zmin n a+Int.ofNat (if a.val\u2264n/2 then 0 else n)"
+        }
+      },
+      "normalizedType": "\u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (a:ZMod n), Int.ofNat a.val=zmin n a+Int.ofNat (if a.val\u2264n/2 then 0 else n)"
+    },
+    {
+      "source": "ZMod.valMinAbs_neg_of_ne_half",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "full-zmod-canonical-residue-uniqueness-negation-and-magnitude-graph",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",4],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"+\",[\"v\",1],[\"v\",0]],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",2],2],[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",3]],[\"and\",[\"le\",[\"v\",1],[\"v\",0]],[\"le\",[\"*\",2,[\"v\",1]],[\"v\",4]]]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",1]],[\"and\",[\"le\",[\"v\",0],[\"v\",3]],[\"lt\",[\"*\",2,[\"v\",0]],[\"v\",4]]]]]]]]]]]]]",
+      "bridge": "Peanlib.ZModInt.zminext_auto_zmod_valminabs_neg_of_ne_half",
+      "bridgeFile": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_f6039f2ff7e9e3b0.lean",
+      "bridgeSHA256": "f8b5ae19f797a1e40025192d7c50e9b88560c95b45ac3edd8d254f0e27d9e46f",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtSupport.lean",
+          "sha256": "e7d3ee51879aed1f0cc14764a9e125e3acecd9668aed3701ff7c2c3b2cbaf47c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-minabs-cohort/host/ZModMinAbsSupport.lean",
+          "sha256": "09d52267fa849cb39dd798f108c9601b6237550e5ecd36ac6626f98fcae481ce",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/ModeqPort_89db5769f79d04b3.lean",
+          "sha256": "ebb441383e1cfda6a27ad9777ff2cc2b9bc51b6c2ffae85a89520ac02e2b05ac",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-arith-cohort/host/ZModIntArithSupport.lean",
+          "sha256": "6769d77efc0239def10ceb58a4bf11045954965ee371ae58db3cf159d726083c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-cast-cohort/host/ZModIntSupport.lean",
+          "sha256": "5ed12f9645acf1bc34075aeee70ed445293b86cd6187c3f0a0a2b19bf11e8f8f",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/zmod-minabs-cohort/evidence/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "task_path": "survey/zmod-minabs-cohort/tasks/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "proof_path": "survey/zmod-minabs-cohort/proofs/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "replay_path": "survey/zmod-minabs-cohort/replays/zminbound_auto_f6039f2ff7e9e3b0.lean",
+        "task_sha256": "20fab47f08d46cea1c3b8f0cd16d54f3d69c9d46701bf85e1f2eb870c921739d",
+        "proof_sha256": "da22646e7cad883626105b25c7c2351a1aec5cbc14ddafab247419af91df1e22",
+        "replay_sha256": "34f0aee4d45cf273cdf23669078b818d5ea4342b76910c328a8dc0cb82f438b0",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ZModInt.zminext_auto_zmod_valminabs_neg_of_ne_half",
+          "comparison_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_f6039f2ff7e9e3b0.lean",
+          "comparison_sha256": "f8b5ae19f797a1e40025192d7c50e9b88560c95b45ac3edd8d254f0e27d9e46f",
+          "fresh_import_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtNormalFresh_zminext_auto_zmod_valminabs_neg_of_ne_half.lean",
+          "fresh_import_sha256": "ad6c46cd75f28fc49681a832904ac3b4874526ac72589e8b52c8d8b46fbb57af",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "normalized_type": "\u2200 (n:Nat) (a:ZMod n), 2*a.val\u2260n\u2192zmin n (zneg n a)= -zmin n a"
+        }
+      },
+      "normalizedType": "\u2200 (n:Nat) (a:ZMod n), 2*a.val\u2260n\u2192zmin n (zneg n a)= -zmin n a"
+    },
+    {
+      "source": "ZMod.natAbs_valMinAbs_neg",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "full-zmod-canonical-residue-uniqueness-negation-and-magnitude-graph",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",4],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"+\",[\"v\",1],[\"v\",0]],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",2],2],[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",3]],[\"and\",[\"le\",[\"v\",1],[\"v\",0]],[\"le\",[\"*\",2,[\"v\",1]],[\"v\",4]]]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",1]],[\"and\",[\"le\",[\"v\",0],[\"v\",3]],[\"lt\",[\"*\",2,[\"v\",0]],[\"v\",4]]]]]]]]]]]]]",
+      "bridge": "Peanlib.ZModInt.zminext_auto_zmod_natabs_valminabs_neg",
+      "bridgeFile": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_f6039f2ff7e9e3b0.lean",
+      "bridgeSHA256": "f8b5ae19f797a1e40025192d7c50e9b88560c95b45ac3edd8d254f0e27d9e46f",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtSupport.lean",
+          "sha256": "e7d3ee51879aed1f0cc14764a9e125e3acecd9668aed3701ff7c2c3b2cbaf47c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-minabs-cohort/host/ZModMinAbsSupport.lean",
+          "sha256": "09d52267fa849cb39dd798f108c9601b6237550e5ecd36ac6626f98fcae481ce",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/ModeqPort_89db5769f79d04b3.lean",
+          "sha256": "ebb441383e1cfda6a27ad9777ff2cc2b9bc51b6c2ffae85a89520ac02e2b05ac",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-arith-cohort/host/ZModIntArithSupport.lean",
+          "sha256": "6769d77efc0239def10ceb58a4bf11045954965ee371ae58db3cf159d726083c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-cast-cohort/host/ZModIntSupport.lean",
+          "sha256": "5ed12f9645acf1bc34075aeee70ed445293b86cd6187c3f0a0a2b19bf11e8f8f",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/zmod-minabs-cohort/evidence/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "task_path": "survey/zmod-minabs-cohort/tasks/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "proof_path": "survey/zmod-minabs-cohort/proofs/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "replay_path": "survey/zmod-minabs-cohort/replays/zminbound_auto_f6039f2ff7e9e3b0.lean",
+        "task_sha256": "20fab47f08d46cea1c3b8f0cd16d54f3d69c9d46701bf85e1f2eb870c921739d",
+        "proof_sha256": "da22646e7cad883626105b25c7c2351a1aec5cbc14ddafab247419af91df1e22",
+        "replay_sha256": "34f0aee4d45cf273cdf23669078b818d5ea4342b76910c328a8dc0cb82f438b0",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ZModInt.zminext_auto_zmod_natabs_valminabs_neg",
+          "comparison_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_f6039f2ff7e9e3b0.lean",
+          "comparison_sha256": "f8b5ae19f797a1e40025192d7c50e9b88560c95b45ac3edd8d254f0e27d9e46f",
+          "fresh_import_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtNormalFresh_zminext_auto_zmod_natabs_valminabs_neg.lean",
+          "fresh_import_sha256": "1e6e7ad81c10f706144f90d0a57be86e31f7671d7a7750417e296306cf696224",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "normalized_type": "\u2200 (n:Nat) (a:ZMod n), (zmin n (zneg n a)).natAbs=(zmin n a).natAbs"
+        }
+      },
+      "normalizedType": "\u2200 (n:Nat) (a:ZMod n), (zmin n (zneg n a)).natAbs=(zmin n a).natAbs"
+    },
+    {
+      "source": "ZMod.natAbs_valMinAbs_eq_natAbs_valMinAbs",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "full-zmod-canonical-residue-uniqueness-negation-and-magnitude-graph",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",4],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"+\",[\"v\",1],[\"v\",0]],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",2],2],[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",3]],[\"and\",[\"le\",[\"v\",1],[\"v\",0]],[\"le\",[\"*\",2,[\"v\",1]],[\"v\",4]]]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",1]],[\"and\",[\"le\",[\"v\",0],[\"v\",3]],[\"lt\",[\"*\",2,[\"v\",0]],[\"v\",4]]]]]]]]]]]]]",
+      "bridge": "Peanlib.ZModInt.zminext_auto_zmod_natabs_valminabs_eq_natabs_valminabs",
+      "bridgeFile": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_f6039f2ff7e9e3b0.lean",
+      "bridgeSHA256": "f8b5ae19f797a1e40025192d7c50e9b88560c95b45ac3edd8d254f0e27d9e46f",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtSupport.lean",
+          "sha256": "e7d3ee51879aed1f0cc14764a9e125e3acecd9668aed3701ff7c2c3b2cbaf47c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-minabs-cohort/host/ZModMinAbsSupport.lean",
+          "sha256": "09d52267fa849cb39dd798f108c9601b6237550e5ecd36ac6626f98fcae481ce",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/ModeqPort_89db5769f79d04b3.lean",
+          "sha256": "ebb441383e1cfda6a27ad9777ff2cc2b9bc51b6c2ffae85a89520ac02e2b05ac",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-arith-cohort/host/ZModIntArithSupport.lean",
+          "sha256": "6769d77efc0239def10ceb58a4bf11045954965ee371ae58db3cf159d726083c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-cast-cohort/host/ZModIntSupport.lean",
+          "sha256": "5ed12f9645acf1bc34075aeee70ed445293b86cd6187c3f0a0a2b19bf11e8f8f",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/zmod-minabs-cohort/evidence/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "task_path": "survey/zmod-minabs-cohort/tasks/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "proof_path": "survey/zmod-minabs-cohort/proofs/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "replay_path": "survey/zmod-minabs-cohort/replays/zminbound_auto_f6039f2ff7e9e3b0.lean",
+        "task_sha256": "20fab47f08d46cea1c3b8f0cd16d54f3d69c9d46701bf85e1f2eb870c921739d",
+        "proof_sha256": "da22646e7cad883626105b25c7c2351a1aec5cbc14ddafab247419af91df1e22",
+        "replay_sha256": "34f0aee4d45cf273cdf23669078b818d5ea4342b76910c328a8dc0cb82f438b0",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ZModInt.zminext_auto_zmod_natabs_valminabs_eq_natabs_valminabs",
+          "comparison_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_f6039f2ff7e9e3b0.lean",
+          "comparison_sha256": "f8b5ae19f797a1e40025192d7c50e9b88560c95b45ac3edd8d254f0e27d9e46f",
+          "fresh_import_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtNormalFresh_zminext_auto_zmod_natabs_valminabs_eq_natabs_valminabs.lean",
+          "fresh_import_sha256": "e76fb20159eaf14143c956b627e6bcb50e4717b2e1c0a86649743f9680923248",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "normalized_type": "\u2200 (n:Nat) (a b:ZMod n), (zmin n a).natAbs=(zmin n b).natAbs\u2194a=b\u2228a=zneg n b"
+        }
+      },
+      "normalizedType": "\u2200 (n:Nat) (a b:ZMod n), (zmin n a).natAbs=(zmin n b).natAbs\u2194a=b\u2228a=zneg n b"
+    },
+    {
+      "source": "ZMod.abs_valMinAbs_eq_abs_valMinAbs",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "full-zmod-canonical-residue-uniqueness-negation-and-magnitude-graph",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",4],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"+\",[\"v\",1],[\"v\",0]],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",2],2],[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",3]],[\"and\",[\"le\",[\"v\",1],[\"v\",0]],[\"le\",[\"*\",2,[\"v\",1]],[\"v\",4]]]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",1]],[\"and\",[\"le\",[\"v\",0],[\"v\",3]],[\"lt\",[\"*\",2,[\"v\",0]],[\"v\",4]]]]]]]]]]]]]",
+      "bridge": "Peanlib.ZModInt.zminext_auto_zmod_abs_valminabs_eq_abs_valminabs",
+      "bridgeFile": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_f6039f2ff7e9e3b0.lean",
+      "bridgeSHA256": "f8b5ae19f797a1e40025192d7c50e9b88560c95b45ac3edd8d254f0e27d9e46f",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtSupport.lean",
+          "sha256": "e7d3ee51879aed1f0cc14764a9e125e3acecd9668aed3701ff7c2c3b2cbaf47c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-minabs-cohort/host/ZModMinAbsSupport.lean",
+          "sha256": "09d52267fa849cb39dd798f108c9601b6237550e5ecd36ac6626f98fcae481ce",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/ModeqPort_89db5769f79d04b3.lean",
+          "sha256": "ebb441383e1cfda6a27ad9777ff2cc2b9bc51b6c2ffae85a89520ac02e2b05ac",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-arith-cohort/host/ZModIntArithSupport.lean",
+          "sha256": "6769d77efc0239def10ceb58a4bf11045954965ee371ae58db3cf159d726083c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-cast-cohort/host/ZModIntSupport.lean",
+          "sha256": "5ed12f9645acf1bc34075aeee70ed445293b86cd6187c3f0a0a2b19bf11e8f8f",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/zmod-minabs-cohort/evidence/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "task_path": "survey/zmod-minabs-cohort/tasks/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "proof_path": "survey/zmod-minabs-cohort/proofs/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "replay_path": "survey/zmod-minabs-cohort/replays/zminbound_auto_f6039f2ff7e9e3b0.lean",
+        "task_sha256": "20fab47f08d46cea1c3b8f0cd16d54f3d69c9d46701bf85e1f2eb870c921739d",
+        "proof_sha256": "da22646e7cad883626105b25c7c2351a1aec5cbc14ddafab247419af91df1e22",
+        "replay_sha256": "34f0aee4d45cf273cdf23669078b818d5ea4342b76910c328a8dc0cb82f438b0",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ZModInt.zminext_auto_zmod_abs_valminabs_eq_abs_valminabs",
+          "comparison_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_f6039f2ff7e9e3b0.lean",
+          "comparison_sha256": "f8b5ae19f797a1e40025192d7c50e9b88560c95b45ac3edd8d254f0e27d9e46f",
+          "fresh_import_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtNormalFresh_zminext_auto_zmod_abs_valminabs_eq_abs_valminabs.lean",
+          "fresh_import_sha256": "a287743262e508d73c584b4648fbaaa51e42ed8d947cb888f84c7306526d8199",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "normalized_type": "\u2200 (n:Nat) (a b:ZMod n), iabsCF (zmin n a)=iabsCF (zmin n b)\u2194a=b\u2228a=zneg n b"
+        }
+      },
+      "normalizedType": "\u2200 (n:Nat) (a b:ZMod n), iabsCF (zmin n a)=iabsCF (zmin n b)\u2194a=b\u2228a=zneg n b"
+    },
+    {
+      "source": "ZMod.natAbs_valMinAbs_add_le",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "full-zmod-canonical-residue-uniqueness-negation-and-magnitude-graph",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",4],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"+\",[\"v\",1],[\"v\",0]],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",2],2],[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",3]],[\"and\",[\"le\",[\"v\",1],[\"v\",0]],[\"le\",[\"*\",2,[\"v\",1]],[\"v\",4]]]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",1]],[\"and\",[\"le\",[\"v\",0],[\"v\",3]],[\"lt\",[\"*\",2,[\"v\",0]],[\"v\",4]]]]]]]]]]]]]",
+      "bridge": "Peanlib.ZModInt.zminext_auto_zmod_natabs_valminabs_add_le",
+      "bridgeFile": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_f6039f2ff7e9e3b0.lean",
+      "bridgeSHA256": "f8b5ae19f797a1e40025192d7c50e9b88560c95b45ac3edd8d254f0e27d9e46f",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtSupport.lean",
+          "sha256": "e7d3ee51879aed1f0cc14764a9e125e3acecd9668aed3701ff7c2c3b2cbaf47c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-minabs-cohort/host/ZModMinAbsSupport.lean",
+          "sha256": "09d52267fa849cb39dd798f108c9601b6237550e5ecd36ac6626f98fcae481ce",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-modeq-auto-cohort/host/ModeqPort_89db5769f79d04b3.lean",
+          "sha256": "ebb441383e1cfda6a27ad9777ff2cc2b9bc51b6c2ffae85a89520ac02e2b05ac",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-arith-cohort/host/ZModIntArithSupport.lean",
+          "sha256": "6769d77efc0239def10ceb58a4bf11045954965ee371ae58db3cf159d726083c",
+          "axioms": []
+        },
+        {
+          "path": "survey/zmod-int-cast-cohort/host/ZModIntSupport.lean",
+          "sha256": "5ed12f9645acf1bc34075aeee70ed445293b86cd6187c3f0a0a2b19bf11e8f8f",
+          "axioms": []
+        },
+        {
+          "path": "survey/int-signed-bit-cohort/host/IntBitSupport.lean",
+          "sha256": "11f4df9298d9362520561f5c0a5445c0f1b19b22c0bbfd6fe0dc38b49d633b4d",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/zmod-minabs-cohort/evidence/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "task_path": "survey/zmod-minabs-cohort/tasks/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "proof_path": "survey/zmod-minabs-cohort/proofs/zminbound_auto_f6039f2ff7e9e3b0.json",
+        "replay_path": "survey/zmod-minabs-cohort/replays/zminbound_auto_f6039f2ff7e9e3b0.lean",
+        "task_sha256": "20fab47f08d46cea1c3b8f0cd16d54f3d69c9d46701bf85e1f2eb870c921739d",
+        "proof_sha256": "da22646e7cad883626105b25c7c2351a1aec5cbc14ddafab247419af91df1e22",
+        "replay_sha256": "34f0aee4d45cf273cdf23669078b818d5ea4342b76910c328a8dc0cb82f438b0",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ZModInt.zminext_auto_zmod_natabs_valminabs_add_le",
+          "comparison_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtPort_f6039f2ff7e9e3b0.lean",
+          "comparison_sha256": "f8b5ae19f797a1e40025192d7c50e9b88560c95b45ac3edd8d254f0e27d9e46f",
+          "fresh_import_path": "survey/zmod-minabs-ext-cohort/host/ZModMinAbsExtNormalFresh_zminext_auto_zmod_natabs_valminabs_add_le.lean",
+          "fresh_import_sha256": "68b38021bacc239853324f3cd32f9f9b8435954cb4de95334863a77343a8c3f9",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "normalized_type": "\u2200 (n:Nat) (a b:ZMod n), (zmin n (zadd n a b)).natAbs\u2264(zmin n a+zmin n b).natAbs"
+        }
+      },
+      "normalizedType": "\u2200 (n:Nat) (a b:ZMod n), (zmin n (zadd n a b)).natAbs\u2264(zmin n a+zmin n b).natAbs"
+    }
+  ]
+}

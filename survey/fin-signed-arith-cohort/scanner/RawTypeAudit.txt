@@ -1,0 +1,9 @@
+RAW_TYPE Fin.coe_int_add_eq_mod: []
+RAW_TYPE Fin.coe_int_sub_eq_mod: []
+RAW_TYPE Fin.coe_int_add_eq_ite: []
+RAW_TYPE Fin.coe_int_sub_eq_ite: []
+RAW_TYPE Fin.val_intCast: [propext]
+@Fin.val_intCast : ∀ {n : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) n] (x : Int),
+  @Eq.{1} Nat (@Fin.val n (@Int.cast.{0} (Fin n) (@Fin.IntCast.instIntCast n inst) x))
+    (Int.toNat
+      (@HMod.hMod.{0, 0, 0} Int Int Int (@instHMod.{0} Int Int.instMod) x (@Nat.cast.{0} Int instNatCastInt n)))

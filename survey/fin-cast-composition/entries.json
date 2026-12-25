@@ -1,0 +1,1432 @@
+[
+  {
+    "source": "Fin.castPred_succAbove",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {n : Nat} (x : Fin n) (y : Fin (n+1)) (h : x.val<y.val) (h2 : (y.succAbove x) ≠ Fin.last n), (⟨(y.succAbove x).val,Nat.lt_of_le_of_ne (Nat.le_of_lt_succ (y.succAbove x).isLt) (fun e => h2 (Fin.eq_of_val_eq e))⟩ : Fin n) = x",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",2]],[\"=\",[\"v\",0],[\"v\",1]]],[\"imp\",[\"le\",[\"v\",2],[\"v\",1]],[\"=\",[\"v\",0],[\"s\",[\"v\",1]]]]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",2]],[\"=\",[\"v\",0],[\"v\",1]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_f13f6e7e677f",
+    "bridgeFile": "survey/fin-cast-composition/evidence/comp_3d179bbfcbb2c470/FinExactNormalized_f13f6e7e677f.lean",
+    "bridgeSHA256": "b5a6d11f3d56869783eac28695e7f070fcc8518d379c37abb6c855298775ee77",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_3d179bbfcbb2c470/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_3d179bbfcbb2c470/PredAboveSupport.lean",
+        "sha256": "1e54ced77c58611b2084507758ff6c8dfc6c43faa76c34f6cf90de957ae794be",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/comp_3d179bbfcbb2c470/evidence.json",
+      "task_sha256": "3d179bbfcbb2c4708e81aec2efbb80732e5c1e5d30b24a2733fa7342bf6410ab",
+      "proof_sha256": "f5fc551f0b891f31d5d359ccebfed10539b5df365e12a0b051b122dde3380a43",
+      "replay_sha256": "d09e0484004f4c6e09e6e2b8987395cbc68899beb965dacf8d8c569b6b111d9e",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_f13f6e7e677f",
+        "comparison_path": "survey/fin-cast-composition/evidence/comp_3d179bbfcbb2c470/FinExactNormalized_f13f6e7e677f.lean",
+        "comparison_sha256": "b5a6d11f3d56869783eac28695e7f070fcc8518d379c37abb6c855298775ee77",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/comp_3d179bbfcbb2c470/CheckFinExactNormalized_f13f6e7e677f.lean",
+        "fresh_import_sha256": "d57081d1b004e78cd39fbf538feea8e7ec35556d512d100f907aac4957d3d7cd",
+        "fresh_import_report_path": "survey/fin-cast-composition/evidence/comp_3d179bbfcbb2c470/ExactImportNormalized_f13f6e7e677f.log",
+        "fresh_import_report_sha256": "57926e668a80c18d4125b298cf33453915d1fc792b545d70ed7569be320afe29",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {n : Nat} (x : Fin n) (y : Fin (n+1)) (h : x.val<y.val) (h2 : (y.succAbove x) ≠ Fin.last n), (⟨(y.succAbove x).val,Nat.lt_of_le_of_ne (Nat.le_of_lt_succ (y.succAbove x).isLt) (fun e => h2 (Fin.eq_of_val_eq e))⟩ : Fin n) = x",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.castPred_succAbove_castPred",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {n : Nat} {a : Fin (n+2)} {b : Fin (n+1)} (ha : a ≠ Fin.last (n+1)) (hb : b ≠ Fin.last n) (hk : (a.succAbove b) ≠ Fin.last (n+1)), ((⟨a.val,Nat.lt_of_le_of_ne (Nat.le_of_lt_succ a.isLt) (fun e => ha (Fin.eq_of_val_eq e))⟩ : Fin (n+1)).succAbove (⟨b.val,Nat.lt_of_le_of_ne (Nat.le_of_lt_succ b.isLt) (fun e => hb (Fin.eq_of_val_eq e))⟩ : Fin n)) = (⟨(a.succAbove b).val,Nat.lt_of_le_of_ne (Nat.le_of_lt_succ (a.succAbove b).isLt) (fun e => hk (Fin.eq_of_val_eq e))⟩ : Fin (n+1))",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",3]],[\"=\",[\"v\",1],[\"v\",2]]],[\"imp\",[\"le\",[\"v\",3],[\"v\",2]],[\"=\",[\"v\",1],[\"s\",[\"v\",2]]]]],[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",2]]],[\"imp\",[\"le\",[\"v\",3],[\"v\",2]],[\"=\",[\"v\",0],[\"s\",[\"v\",2]]]]],[\"=\",[\"v\",0],[\"v\",1]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_81993259fe3c",
+    "bridgeFile": "survey/fin-cast-composition/evidence/comp_e6a77a31842477f1/FinExactNormalized_81993259fe3c.lean",
+    "bridgeSHA256": "28f27265a0156447489af71a7d58a361946ce639a4f0e95bc0d3184aeb692f0a",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_e6a77a31842477f1/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_e6a77a31842477f1/PredAboveSupport.lean",
+        "sha256": "1e54ced77c58611b2084507758ff6c8dfc6c43faa76c34f6cf90de957ae794be",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/comp_e6a77a31842477f1/evidence.json",
+      "task_sha256": "e6a77a31842477f163fc43d2bcd4c87844c030b1beb511c2ad73de3a5562a540",
+      "proof_sha256": "c0c7d49ba110bb552356e4de7c4acf1ccd6ca441cdf42523df55617b8e1b5e0b",
+      "replay_sha256": "795224d515d9b82d029b943f869e588cfb2010c7db6b752ce8a505388e86c984",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_81993259fe3c",
+        "comparison_path": "survey/fin-cast-composition/evidence/comp_e6a77a31842477f1/FinExactNormalized_81993259fe3c.lean",
+        "comparison_sha256": "28f27265a0156447489af71a7d58a361946ce639a4f0e95bc0d3184aeb692f0a",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/comp_e6a77a31842477f1/CheckFinExactNormalized_81993259fe3c.lean",
+        "fresh_import_sha256": "0fce54ea97d327023d7572023b9858b95178bd44f050738195b1850abf1c4cc6",
+        "fresh_import_report_path": "survey/fin-cast-composition/evidence/comp_e6a77a31842477f1/ExactImportNormalized_81993259fe3c.log",
+        "fresh_import_report_sha256": "04c0ced2b5ffaa92468cb2903a185857a927018eb38ff2f3a3c31c412f57bff7",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {n : Nat} {a : Fin (n+2)} {b : Fin (n+1)} (ha : a ≠ Fin.last (n+1)) (hb : b ≠ Fin.last n) (hk : (a.succAbove b) ≠ Fin.last (n+1)), ((⟨a.val,Nat.lt_of_le_of_ne (Nat.le_of_lt_succ a.isLt) (fun e => ha (Fin.eq_of_val_eq e))⟩ : Fin (n+1)).succAbove (⟨b.val,Nat.lt_of_le_of_ne (Nat.le_of_lt_succ b.isLt) (fun e => hb (Fin.eq_of_val_eq e))⟩ : Fin n)) = (⟨(a.succAbove b).val,Nat.lt_of_le_of_ne (Nat.le_of_lt_succ (a.succAbove b).isLt) (fun e => hk (Fin.eq_of_val_eq e))⟩ : Fin (n+1))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.castSucc_predAbove_castSucc",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {n : Nat} (a : Fin n) (b : Fin (n+1)), (Peanlib.FinAboveSupport.predAboveClean a.castSucc b.castSucc) = (Peanlib.FinAboveSupport.predAboveClean a b).castSucc",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"=\",[\"+\",[\"v\",1],1],[\"v\",2]]],[\"imp\",[\"le\",[\"v\",2],[\"v\",3]],[\"=\",[\"v\",1],[\"v\",2]]]],[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"=\",[\"+\",[\"v\",0],1],[\"v\",2]]],[\"imp\",[\"le\",[\"v\",2],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",2]]]],[\"=\",[\"v\",0],[\"v\",1]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_107874edbc58",
+    "bridgeFile": "survey/fin-cast-composition/evidence/comp_5cc4a2057b2ec90d/FinExactNormalized_107874edbc58.lean",
+    "bridgeSHA256": "cc9c18cd358082e6158dad0bca8e7562ba4a733589f1276c9ae4a3a18fac57ae",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_5cc4a2057b2ec90d/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_5cc4a2057b2ec90d/PredAboveSupport.lean",
+        "sha256": "1e54ced77c58611b2084507758ff6c8dfc6c43faa76c34f6cf90de957ae794be",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/comp_5cc4a2057b2ec90d/evidence.json",
+      "task_sha256": "5cc4a2057b2ec90dff1792351088eff18502369ce03ac8aee302719b55c38398",
+      "proof_sha256": "c3c169cfe014cb86c71315c9cd90c1337e0e78b52fba2585fc69abf3602b9ab3",
+      "replay_sha256": "1f7f976e77f095b05b7e556572cb6f4c3dd2a016379e20c3abcb9e2badb900ed",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_107874edbc58",
+        "comparison_path": "survey/fin-cast-composition/evidence/comp_5cc4a2057b2ec90d/FinExactNormalized_107874edbc58.lean",
+        "comparison_sha256": "cc9c18cd358082e6158dad0bca8e7562ba4a733589f1276c9ae4a3a18fac57ae",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/comp_5cc4a2057b2ec90d/CheckFinExactNormalized_107874edbc58.lean",
+        "fresh_import_sha256": "6184dde5b7e10e8658183daa86d1365f40c97654e492b479e2f25881425397a0",
+        "fresh_import_report_path": "survey/fin-cast-composition/evidence/comp_5cc4a2057b2ec90d/ExactImportNormalized_107874edbc58.log",
+        "fresh_import_report_sha256": "4fe343f5bdbf1b72362532dcc7dd61df966fd7470b7a4daadc1637b597946391",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {n : Nat} (a : Fin n) (b : Fin (n+1)), (Peanlib.FinAboveSupport.predAboveClean a.castSucc b.castSucc) = (Peanlib.FinAboveSupport.predAboveClean a b).castSucc",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.pred_succAbove",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {n : Nat} (x : Fin n) (y : Fin (n+1)) (h : y.val ≤ x.val) (h2 : (y.succAbove x) ≠ (⟨0%(n+1),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+1))), (Peanlib.FinAboveSupport.predClean (y.succAbove x) (Nat.pos_of_ne_zero (fun e => h2 (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm))))) = x",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",3]],[\"=\",[\"v\",1],[\"v\",2]]],[\"imp\",[\"le\",[\"v\",3],[\"v\",2]],[\"=\",[\"v\",1],[\"s\",[\"v\",2]]]]],[\"imp\",[\"le\",[\"v\",3],[\"v\",2]],[\"imp\",[\"=\",[\"+\",[\"v\",0],1],[\"v\",1]],[\"=\",[\"v\",0],[\"v\",2]]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_be4f9964e95e",
+    "bridgeFile": "survey/fin-cast-composition/evidence/comp_82f4e87ea6ac9e2d/FinExactNormalized_be4f9964e95e.lean",
+    "bridgeSHA256": "29c4acd88d361d5c2113bcaffa1554f621f22c206706469cfeb2016ed97ab115",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_82f4e87ea6ac9e2d/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_82f4e87ea6ac9e2d/PredAboveSupport.lean",
+        "sha256": "1e54ced77c58611b2084507758ff6c8dfc6c43faa76c34f6cf90de957ae794be",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/comp_82f4e87ea6ac9e2d/evidence.json",
+      "task_sha256": "82f4e87ea6ac9e2d962938198261a9cf70551a6944d18e3de7d629c696609657",
+      "proof_sha256": "ef6ab5be156eefaff44505e148d6802bd11295bd35bffc34fbab601bb0f094ee",
+      "replay_sha256": "fced9ef31e556f369951671dc76c592f086b4eb1e487ac797302aa6e75a4facd",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_be4f9964e95e",
+        "comparison_path": "survey/fin-cast-composition/evidence/comp_82f4e87ea6ac9e2d/FinExactNormalized_be4f9964e95e.lean",
+        "comparison_sha256": "29c4acd88d361d5c2113bcaffa1554f621f22c206706469cfeb2016ed97ab115",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/comp_82f4e87ea6ac9e2d/CheckFinExactNormalized_be4f9964e95e.lean",
+        "fresh_import_sha256": "ab04f77b582e0a2580eed9c22a1c1c1333ab726ca8c3f9253921bd7ca4b86c9f",
+        "fresh_import_report_path": "survey/fin-cast-composition/evidence/comp_82f4e87ea6ac9e2d/ExactImportNormalized_be4f9964e95e.log",
+        "fresh_import_report_sha256": "38d7cf4c8b86b04dc1af1fe35824e9e69654818f390badfb36333be94b6e50ac",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {n : Nat} (x : Fin n) (y : Fin (n+1)) (h : y.val ≤ x.val) (h2 : (y.succAbove x) ≠ (⟨0%(n+1),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+1))), (Peanlib.FinAboveSupport.predClean (y.succAbove x) (Nat.pos_of_ne_zero (fun e => h2 (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm))))) = x",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.pred_succAbove_pred",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {n : Nat} {a : Fin (n+2)} {b : Fin (n+1)} (ha : a ≠ (⟨0%(n+2),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+2))) (hb : b ≠ (⟨0%(n+1),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+1))) (hk : (a.succAbove b) ≠ (⟨0%(n+2),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+2))), ((Peanlib.FinAboveSupport.predClean a (Nat.pos_of_ne_zero (fun e => ha (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm))))).succAbove (Peanlib.FinAboveSupport.predClean b (Nat.pos_of_ne_zero (fun e => hb (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm)))))) = (Peanlib.FinAboveSupport.predClean (a.succAbove b) (Nat.pos_of_ne_zero (fun e => hk (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm)))))",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"v\",4]],[\"v\",6]],[\"imp\",[\"=\",[\"s\",[\"v\",3]],[\"v\",5]],[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",5],[\"v\",6]],[\"=\",[\"v\",2],[\"v\",5]]],[\"imp\",[\"le\",[\"v\",6],[\"v\",5]],[\"=\",[\"v\",2],[\"s\",[\"v\",5]]]]],[\"imp\",[\"=\",[\"s\",[\"v\",1]],[\"v\",2]],[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",4]],[\"=\",[\"v\",0],[\"v\",3]]],[\"imp\",[\"le\",[\"v\",4],[\"v\",3]],[\"=\",[\"v\",0],[\"s\",[\"v\",3]]]]],[\"=\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_bde85a3f9679",
+    "bridgeFile": "survey/fin-cast-composition/evidence/comp_38605c55e64918ba/FinExactNormalized_bde85a3f9679.lean",
+    "bridgeSHA256": "336d841c7fd8a5aded1fd1883a5239ddf176c77ce74313200ad8463c7378ca85",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_38605c55e64918ba/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_38605c55e64918ba/PredAboveSupport.lean",
+        "sha256": "1e54ced77c58611b2084507758ff6c8dfc6c43faa76c34f6cf90de957ae794be",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/comp_38605c55e64918ba/evidence.json",
+      "task_sha256": "38605c55e64918ba1bacbddf077e913b3d7c7a56a210e22e7fd641398b23a291",
+      "proof_sha256": "c84c39471387b238b601f1040aa4dae0af6501df93314d4b7d83c3328ddf2e7d",
+      "replay_sha256": "3cba1ef69c2100824f305de864b8f20a0d20f440406e2d34c2588069594f313a",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_bde85a3f9679",
+        "comparison_path": "survey/fin-cast-composition/evidence/comp_38605c55e64918ba/FinExactNormalized_bde85a3f9679.lean",
+        "comparison_sha256": "336d841c7fd8a5aded1fd1883a5239ddf176c77ce74313200ad8463c7378ca85",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/comp_38605c55e64918ba/CheckFinExactNormalized_bde85a3f9679.lean",
+        "fresh_import_sha256": "bb59710c5ac07ab1a5599ea54316b6ab642a60f18490a87f12a8f2981668790f",
+        "fresh_import_report_path": "survey/fin-cast-composition/evidence/comp_38605c55e64918ba/ExactImportNormalized_bde85a3f9679.log",
+        "fresh_import_report_sha256": "ab2a14f6878d2f7abf3e57301e6cc204cea472ba3d5700f9d6039be3cf0461ef",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {n : Nat} {a : Fin (n+2)} {b : Fin (n+1)} (ha : a ≠ (⟨0%(n+2),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+2))) (hb : b ≠ (⟨0%(n+1),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+1))) (hk : (a.succAbove b) ≠ (⟨0%(n+2),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+2))), ((Peanlib.FinAboveSupport.predClean a (Nat.pos_of_ne_zero (fun e => ha (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm))))).succAbove (Peanlib.FinAboveSupport.predClean b (Nat.pos_of_ne_zero (fun e => hb (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm)))))) = (Peanlib.FinAboveSupport.predClean (a.succAbove b) (Nat.pos_of_ne_zero (fun e => hk (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm)))))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.rev_castPred",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {n : Nat} {i : Fin (n+1)} (h : i ≠ Fin.last n) (h2 : i.rev ≠ (⟨0%(n+1),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+1))), ((⟨i.val,Nat.lt_of_le_of_ne (Nat.le_of_lt_succ i.isLt) (fun e => h (Fin.eq_of_val_eq e))⟩ : Fin n)).rev = (Peanlib.FinAboveSupport.predClean i.rev (Nat.pos_of_ne_zero (fun e => h2 (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm)))))",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"+\",[\"s\",[\"v\",3]],[\"v\",2]],[\"s\",[\"v\",4]]],[\"imp\",[\"=\",[\"+\",[\"s\",[\"v\",3]],[\"v\",1]],[\"v\",4]],[\"imp\",[\"=\",[\"s\",[\"v\",0]],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_23c963efd876",
+    "bridgeFile": "survey/fin-cast-composition/evidence/comp_cfa590b818c05398/FinExactNormalized_23c963efd876.lean",
+    "bridgeSHA256": "edb6e807b6902c4f2c2e6925ee7bd8fd6c0245a4b903b36e3726eb06b1ff87c0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_cfa590b818c05398/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_cfa590b818c05398/PredAboveSupport.lean",
+        "sha256": "1e54ced77c58611b2084507758ff6c8dfc6c43faa76c34f6cf90de957ae794be",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/comp_cfa590b818c05398/evidence.json",
+      "task_sha256": "cfa590b818c0539822e14e1de2f70c5d2b3bb0241551190b6aaa99b2a9cf7ce8",
+      "proof_sha256": "c0c75c54ab0c2f01ee9f779bb7da571b6cd03ae1091dfb75ac12b16d3f5a9a21",
+      "replay_sha256": "b937f99d1871b2fc7178fe19978d3039ce8e514c70821f254548e7b10da61947",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_23c963efd876",
+        "comparison_path": "survey/fin-cast-composition/evidence/comp_cfa590b818c05398/FinExactNormalized_23c963efd876.lean",
+        "comparison_sha256": "edb6e807b6902c4f2c2e6925ee7bd8fd6c0245a4b903b36e3726eb06b1ff87c0",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/comp_cfa590b818c05398/CheckFinExactNormalized_23c963efd876.lean",
+        "fresh_import_sha256": "2b4be355223ec20504fa6da20e0dce72c9610353f3e0fd3bc565706c201930c3",
+        "fresh_import_report_path": "survey/fin-cast-composition/evidence/comp_cfa590b818c05398/ExactImportNormalized_23c963efd876.log",
+        "fresh_import_report_sha256": "92123c153d38ab2055600440d1699015b18b0f927be504b6549cf79d9bfe617e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {n : Nat} {i : Fin (n+1)} (h : i ≠ Fin.last n) (h2 : i.rev ≠ (⟨0%(n+1),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+1))), ((⟨i.val,Nat.lt_of_le_of_ne (Nat.le_of_lt_succ i.isLt) (fun e => h (Fin.eq_of_val_eq e))⟩ : Fin n)).rev = (Peanlib.FinAboveSupport.predClean i.rev (Nat.pos_of_ne_zero (fun e => h2 (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm)))))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.rev_pred",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {n : Nat} {i : Fin (n+1)} (h : i ≠ (⟨0%(n+1),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+1))) (h2 : i.rev ≠ Fin.last n), ((Peanlib.FinAboveSupport.predClean i (Nat.pos_of_ne_zero (fun e => h (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm)))))).rev = (⟨i.rev.val,Nat.lt_of_le_of_ne (Nat.le_of_lt_succ i.rev.isLt) (fun e => h2 (Fin.eq_of_val_eq e))⟩ : Fin n)",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"+\",[\"s\",[\"v\",3]],[\"v\",2]],[\"s\",[\"v\",4]]],[\"imp\",[\"=\",[\"s\",[\"v\",1]],[\"v\",3]],[\"imp\",[\"=\",[\"+\",[\"s\",[\"v\",1]],[\"v\",0]],[\"v\",4]],[\"=\",[\"v\",0],[\"v\",2]]]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_8faece8e4312",
+    "bridgeFile": "survey/fin-cast-composition/evidence/comp_5e28588d74707330/FinExactNormalized_8faece8e4312.lean",
+    "bridgeSHA256": "3eeaff1725f6513abae327dd432945cd2c477200b4558b135f881bdf4f9f25d1",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_5e28588d74707330/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_5e28588d74707330/PredAboveSupport.lean",
+        "sha256": "1e54ced77c58611b2084507758ff6c8dfc6c43faa76c34f6cf90de957ae794be",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/comp_5e28588d74707330/evidence.json",
+      "task_sha256": "5e28588d74707330f28187b198ffe2d2e54e4904e7ec3ceecaea005031ee2fc6",
+      "proof_sha256": "e3049c47cad50e385b0fd8a5cd855a55235035091b362f8be0a332caa63e2bf6",
+      "replay_sha256": "59bad489e94525f043aa32bffd1269aaee4e07a4e9b8826988955b69d0ed2e54",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_8faece8e4312",
+        "comparison_path": "survey/fin-cast-composition/evidence/comp_5e28588d74707330/FinExactNormalized_8faece8e4312.lean",
+        "comparison_sha256": "3eeaff1725f6513abae327dd432945cd2c477200b4558b135f881bdf4f9f25d1",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/comp_5e28588d74707330/CheckFinExactNormalized_8faece8e4312.lean",
+        "fresh_import_sha256": "ea39564faed5eba7221bcdb3db31d4b2e1498a06227cf2f61a527ba0d0d825c9",
+        "fresh_import_report_path": "survey/fin-cast-composition/evidence/comp_5e28588d74707330/ExactImportNormalized_8faece8e4312.log",
+        "fresh_import_report_sha256": "7a943b0fa8d9f163f10be328c8bfdccb201c2b189436ebdcaa381bd9713706d4",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {n : Nat} {i : Fin (n+1)} (h : i ≠ (⟨0%(n+1),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+1))) (h2 : i.rev ≠ Fin.last n), ((Peanlib.FinAboveSupport.predClean i (Nat.pos_of_ne_zero (fun e => h (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm)))))).rev = (⟨i.rev.val,Nat.lt_of_le_of_ne (Nat.le_of_lt_succ i.rev.isLt) (fun e => h2 (Fin.eq_of_val_eq e))⟩ : Fin n)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.rev_predAbove",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {n : Nat} (p : Fin n) (i : Fin (n+1)), ((Peanlib.FinAboveSupport.predAboveClean p i)).rev = (Peanlib.FinAboveSupport.predAboveClean p.rev i.rev)",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"+\",[\"s\",[\"v\",6]],[\"v\",4]],[\"v\",7]],[\"imp\",[\"=\",[\"+\",[\"s\",[\"v\",5]],[\"v\",3]],[\"s\",[\"v\",7]]],[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",6],[\"v\",5]],[\"=\",[\"+\",[\"v\",2],1],[\"v\",5]]],[\"imp\",[\"le\",[\"v\",5],[\"v\",6]],[\"=\",[\"v\",2],[\"v\",5]]]],[\"imp\",[\"=\",[\"+\",[\"s\",[\"v\",2]],[\"v\",1]],[\"v\",7]],[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",4],[\"v\",3]],[\"=\",[\"+\",[\"v\",0],1],[\"v\",3]]],[\"imp\",[\"le\",[\"v\",3],[\"v\",4]],[\"=\",[\"v\",0],[\"v\",3]]]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_259fb03c4ba5",
+    "bridgeFile": "survey/fin-cast-composition/evidence/comp_066ffffb0c1d9fac/FinExactNormalized_259fb03c4ba5.lean",
+    "bridgeSHA256": "77115c103d7a78b6e00d2432bb7f285190534a41ed42891a3f83b3cd16e7f685",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_066ffffb0c1d9fac/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_066ffffb0c1d9fac/PredAboveSupport.lean",
+        "sha256": "1e54ced77c58611b2084507758ff6c8dfc6c43faa76c34f6cf90de957ae794be",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/comp_066ffffb0c1d9fac/evidence.json",
+      "task_sha256": "066ffffb0c1d9facb1728917fab649b2824e1b5cec1905e36527a2f2f60b5df5",
+      "proof_sha256": "98df03ddd1b06f8f34a12d2ec4f108fa0514d0ab8727a54d5010c9beac1712c1",
+      "replay_sha256": "3d0911e3f076b8a081196e5a73b9b00bfa64b0e62f1e7a2affff0c854b90d580",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_259fb03c4ba5",
+        "comparison_path": "survey/fin-cast-composition/evidence/comp_066ffffb0c1d9fac/FinExactNormalized_259fb03c4ba5.lean",
+        "comparison_sha256": "77115c103d7a78b6e00d2432bb7f285190534a41ed42891a3f83b3cd16e7f685",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/comp_066ffffb0c1d9fac/CheckFinExactNormalized_259fb03c4ba5.lean",
+        "fresh_import_sha256": "33626603c7e7cfe457ca07c046518dac08a5a209d2e4304e212b38b7c977544a",
+        "fresh_import_report_path": "survey/fin-cast-composition/evidence/comp_066ffffb0c1d9fac/ExactImportNormalized_259fb03c4ba5.log",
+        "fresh_import_report_sha256": "154e4009c5e3dafd47b63c5036d81a9f7bcfceb280be9b695c38c1e4020535a9",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {n : Nat} (p : Fin n) (i : Fin (n+1)), ((Peanlib.FinAboveSupport.predAboveClean p i)).rev = (Peanlib.FinAboveSupport.predAboveClean p.rev i.rev)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.sub_castAdd_eq_castAdd_sub_of_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": false,
+    "mathlibTypeAxioms": [],
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",6],[\"v\",8]],[\"imp\",[\"lt\",[\"v\",6],[\"v\",7]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",4]],[\"v\",8]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",3]],[\"v\",7]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",8],0],[\"=\",[\"v\",1],[\"+\",[\"v\",4],[\"v\",6]]]],[\"imp\",[\"lt\",0,[\"v\",8]],[\"and\",[\"lt\",[\"v\",1],[\"v\",8]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",9],[\"v\",0]],[\"v\",2]],[\"+\",[\"v\",5],[\"v\",7]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",7],0],[\"=\",[\"v\",0],[\"+\",[\"v\",3],[\"v\",6]]]],[\"imp\",[\"lt\",0,[\"v\",7]],[\"and\",[\"lt\",[\"v\",0],[\"v\",7]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",8],[\"v\",0]],[\"v\",1]],[\"+\",[\"v\",4],[\"v\",7]]]]]]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",2]],[\"v\",6]],[\"=\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_ba1852240dad",
+    "bridgeFile": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/FinExactRaw_ba1852240dad.lean",
+    "bridgeSHA256": "72760448918442cc7d60608ac08e992e6ccea34415e36ccf26fb71b3b178fdc7",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/evidence.json",
+      "task_sha256": "f82c0c5cd29879c51aa7ce7eabf0f23e5185cecff642f9dc21ed4117303455cb",
+      "proof_sha256": "416dcfc23f47071c69808e3e4b13c228790eb968a9291ec88faf0dbbbbb633e2",
+      "replay_sha256": "9680dee5fe842f6bdd581fa7c0f9ca3318d47ad17ee499a3c97cb29e40ecbf7d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_ba1852240dad",
+        "comparison_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/FinExactRaw_ba1852240dad.lean",
+        "comparison_sha256": "72760448918442cc7d60608ac08e992e6ccea34415e36ccf26fb71b3b178fdc7",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/CheckFinExactRaw_ba1852240dad.lean",
+        "fresh_import_sha256": "6f736b6b189ecc549910fc4bfd4ed3e772dcb991673efd5203420892a113a213",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  },
+  {
+    "source": "Fin.sub_castLT_eq_castLT_sub_of_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {n m : Nat} {a b : Fin m} (ha : a.val<n) (h : b.val≤a.val), (⟨(n-b.val+a.val)%n,Nat.mod_lt _ (Nat.lt_of_le_of_lt (Nat.zero_le a.val) ha)⟩ : Fin n) = (⟨(m-b.val+a.val)%m,Peanlib.FinSubCastBound.bound a.isLt b.isLt ha h⟩ : Fin n)",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",6],[\"v\",8]],[\"imp\",[\"lt\",[\"v\",6],[\"v\",7]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",4]],[\"v\",8]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",3]],[\"v\",7]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",8],0],[\"=\",[\"v\",1],[\"+\",[\"v\",4],[\"v\",6]]]],[\"imp\",[\"lt\",0,[\"v\",8]],[\"and\",[\"lt\",[\"v\",1],[\"v\",8]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",9],[\"v\",0]],[\"v\",2]],[\"+\",[\"v\",5],[\"v\",7]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",7],0],[\"=\",[\"v\",0],[\"+\",[\"v\",3],[\"v\",6]]]],[\"imp\",[\"lt\",0,[\"v\",7]],[\"and\",[\"lt\",[\"v\",0],[\"v\",7]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",8],[\"v\",0]],[\"v\",1]],[\"+\",[\"v\",4],[\"v\",7]]]]]]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",2]],[\"v\",6]],[\"=\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_d94525aadda2",
+    "bridgeFile": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/FinExactNormalized_d94525aadda2.lean",
+    "bridgeSHA256": "ab596aebb327f3eaaec292ec6991a9412b2523c0e4c2f01a998f7386d76e38d8",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/SubCastBound.lean",
+        "sha256": "68ab193b7a1668f335a876faa0524f69d43c72d97f0b01b0176320bdf56af2f3",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/evidence.json",
+      "task_sha256": "f82c0c5cd29879c51aa7ce7eabf0f23e5185cecff642f9dc21ed4117303455cb",
+      "proof_sha256": "416dcfc23f47071c69808e3e4b13c228790eb968a9291ec88faf0dbbbbb633e2",
+      "replay_sha256": "9680dee5fe842f6bdd581fa7c0f9ca3318d47ad17ee499a3c97cb29e40ecbf7d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_d94525aadda2",
+        "comparison_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/FinExactNormalized_d94525aadda2.lean",
+        "comparison_sha256": "ab596aebb327f3eaaec292ec6991a9412b2523c0e4c2f01a998f7386d76e38d8",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/CheckFinExactNormalized_d94525aadda2.lean",
+        "fresh_import_sha256": "b9aa31e116b310f15f54675e1bcac4c0cceb9b0a4d99222fbe6911395cf5a21a",
+        "fresh_import_report_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/ExactImportNormalized_d94525aadda2.log",
+        "fresh_import_report_sha256": "115f4e5fea1eb69718bd1da59b86c83dc479fec411cb5b85b7626e2d4ec46b54",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {n m : Nat} {a b : Fin m} (ha : a.val<n) (h : b.val≤a.val), (⟨(n-b.val+a.val)%n,Nat.mod_lt _ (Nat.lt_of_le_of_lt (Nat.zero_le a.val) ha)⟩ : Fin n) = (⟨(m-b.val+a.val)%m,Peanlib.FinSubCastBound.bound a.isLt b.isLt ha h⟩ : Fin n)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.sub_castPred_eq_castPred_sub_of_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {n : Nat} {a b : Fin (n+1)} (ha : a ≠ Fin.last n) (h : b.val≤a.val), (⟨(n-b.val+a.val)%n,Nat.mod_lt _ (Nat.lt_of_le_of_lt (Nat.zero_le a.val) (Nat.lt_of_le_of_ne (Nat.le_of_lt_succ a.isLt) (fun e => ha (Fin.eq_of_val_eq e))))⟩ : Fin n) = (⟨((n+1)-b.val+a.val)%(n+1),Peanlib.FinSubCastBound.bound a.isLt b.isLt (Nat.lt_of_le_of_ne (Nat.le_of_lt_succ a.isLt) (fun e => ha (Fin.eq_of_val_eq e))) h⟩ : Fin n)",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",6],[\"v\",8]],[\"imp\",[\"lt\",[\"v\",6],[\"v\",7]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",4]],[\"v\",8]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",3]],[\"v\",7]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",8],0],[\"=\",[\"v\",1],[\"+\",[\"v\",4],[\"v\",6]]]],[\"imp\",[\"lt\",0,[\"v\",8]],[\"and\",[\"lt\",[\"v\",1],[\"v\",8]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",9],[\"v\",0]],[\"v\",2]],[\"+\",[\"v\",5],[\"v\",7]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",7],0],[\"=\",[\"v\",0],[\"+\",[\"v\",3],[\"v\",6]]]],[\"imp\",[\"lt\",0,[\"v\",7]],[\"and\",[\"lt\",[\"v\",0],[\"v\",7]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",8],[\"v\",0]],[\"v\",1]],[\"+\",[\"v\",4],[\"v\",7]]]]]]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",2]],[\"v\",6]],[\"=\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_694894b1a303",
+    "bridgeFile": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/FinExactNormalized_694894b1a303.lean",
+    "bridgeSHA256": "30241f53d66ffdb08cfb92c85f99b2001889fa0fd6bf8cfd991aa86b07d009a7",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/SubCastBound.lean",
+        "sha256": "68ab193b7a1668f335a876faa0524f69d43c72d97f0b01b0176320bdf56af2f3",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/evidence.json",
+      "task_sha256": "f82c0c5cd29879c51aa7ce7eabf0f23e5185cecff642f9dc21ed4117303455cb",
+      "proof_sha256": "416dcfc23f47071c69808e3e4b13c228790eb968a9291ec88faf0dbbbbb633e2",
+      "replay_sha256": "9680dee5fe842f6bdd581fa7c0f9ca3318d47ad17ee499a3c97cb29e40ecbf7d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_694894b1a303",
+        "comparison_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/FinExactNormalized_694894b1a303.lean",
+        "comparison_sha256": "30241f53d66ffdb08cfb92c85f99b2001889fa0fd6bf8cfd991aa86b07d009a7",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/CheckFinExactNormalized_694894b1a303.lean",
+        "fresh_import_sha256": "7b9d2f8ba60937c255e71b16354b2bb6d963f73966ce40d4f214ac5a7f79cbb5",
+        "fresh_import_report_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/ExactImportNormalized_694894b1a303.log",
+        "fresh_import_report_sha256": "d1d63479b3440768af8c39642e1a3e79d95cf7b9cb6a250d8cd7c458954e19a3",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {n : Nat} {a b : Fin (n+1)} (ha : a ≠ Fin.last n) (h : b.val≤a.val), (⟨(n-b.val+a.val)%n,Nat.mod_lt _ (Nat.lt_of_le_of_lt (Nat.zero_le a.val) (Nat.lt_of_le_of_ne (Nat.le_of_lt_succ a.isLt) (fun e => ha (Fin.eq_of_val_eq e))))⟩ : Fin n) = (⟨((n+1)-b.val+a.val)%(n+1),Peanlib.FinSubCastBound.bound a.isLt b.isLt (Nat.lt_of_le_of_ne (Nat.le_of_lt_succ a.isLt) (fun e => ha (Fin.eq_of_val_eq e))) h⟩ : Fin n)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.sub_castSucc_eq_castSucc_sub_of_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": false,
+    "mathlibTypeAxioms": [],
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",6],[\"v\",8]],[\"imp\",[\"lt\",[\"v\",6],[\"v\",7]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",4]],[\"v\",8]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",3]],[\"v\",7]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",8],0],[\"=\",[\"v\",1],[\"+\",[\"v\",4],[\"v\",6]]]],[\"imp\",[\"lt\",0,[\"v\",8]],[\"and\",[\"lt\",[\"v\",1],[\"v\",8]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",9],[\"v\",0]],[\"v\",2]],[\"+\",[\"v\",5],[\"v\",7]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",7],0],[\"=\",[\"v\",0],[\"+\",[\"v\",3],[\"v\",6]]]],[\"imp\",[\"lt\",0,[\"v\",7]],[\"and\",[\"lt\",[\"v\",0],[\"v\",7]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",8],[\"v\",0]],[\"v\",1]],[\"+\",[\"v\",4],[\"v\",7]]]]]]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",2]],[\"v\",6]],[\"=\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_896ef8678656",
+    "bridgeFile": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/FinExactRaw_896ef8678656.lean",
+    "bridgeSHA256": "120a1eaf7617f9d954ded44f2ec342c3c64d047ee688b6ac9959c37c5922520e",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/evidence.json",
+      "task_sha256": "f82c0c5cd29879c51aa7ce7eabf0f23e5185cecff642f9dc21ed4117303455cb",
+      "proof_sha256": "416dcfc23f47071c69808e3e4b13c228790eb968a9291ec88faf0dbbbbb633e2",
+      "replay_sha256": "9680dee5fe842f6bdd581fa7c0f9ca3318d47ad17ee499a3c97cb29e40ecbf7d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_896ef8678656",
+        "comparison_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/FinExactRaw_896ef8678656.lean",
+        "comparison_sha256": "120a1eaf7617f9d954ded44f2ec342c3c64d047ee688b6ac9959c37c5922520e",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/CheckFinExactRaw_896ef8678656.lean",
+        "fresh_import_sha256": "9de3d75ad44a21dbe4949ce77bbb7f8b039e53e8df7e64d1279fcaeac1d39d2f",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  },
+  {
+    "source": "Fin.succ_predAbove_succ",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {n : Nat} (a : Fin n) (b : Fin (n+1)), (Peanlib.FinAboveSupport.predAboveClean a.succ b.succ) = (Peanlib.FinAboveSupport.predAboveClean a b).succ",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"=\",[\"+\",[\"v\",1],1],[\"v\",2]]],[\"imp\",[\"le\",[\"v\",2],[\"v\",3]],[\"=\",[\"v\",1],[\"v\",2]]]],[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"s\",[\"v\",3]],[\"s\",[\"v\",2]]],[\"=\",[\"+\",[\"v\",0],1],[\"s\",[\"v\",2]]]],[\"imp\",[\"le\",[\"s\",[\"v\",2]],[\"s\",[\"v\",3]]],[\"=\",[\"v\",0],[\"s\",[\"v\",2]]]]],[\"=\",[\"v\",0],[\"s\",[\"v\",1]]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_23edc9bbddb5",
+    "bridgeFile": "survey/fin-cast-composition/evidence/comp_bff5ac045f6605d5/FinExactNormalized_23edc9bbddb5.lean",
+    "bridgeSHA256": "581d40398f7b366387a9d8c4efc54e03e3fe6784c1dc13fc928ff23be90d1a24",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_bff5ac045f6605d5/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_bff5ac045f6605d5/PredAboveSupport.lean",
+        "sha256": "1e54ced77c58611b2084507758ff6c8dfc6c43faa76c34f6cf90de957ae794be",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/comp_bff5ac045f6605d5/evidence.json",
+      "task_sha256": "bff5ac045f6605d54e3d472a074427ed3923888e0f4d64aebf9ca226dd4b35c3",
+      "proof_sha256": "174ca0dd66b51e16b0977a76be26b081977eba9aa0dc4a62f0cff74bd75f85a0",
+      "replay_sha256": "1a3cb0ca9729ab58973b7c3e1bbaaf8c21cc3ab169d0be8e917ca5bf8b425653",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_23edc9bbddb5",
+        "comparison_path": "survey/fin-cast-composition/evidence/comp_bff5ac045f6605d5/FinExactNormalized_23edc9bbddb5.lean",
+        "comparison_sha256": "581d40398f7b366387a9d8c4efc54e03e3fe6784c1dc13fc928ff23be90d1a24",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/comp_bff5ac045f6605d5/CheckFinExactNormalized_23edc9bbddb5.lean",
+        "fresh_import_sha256": "66e9688761d990f791fb38c32bf2429cf864a50383b1c3773d4125dc19972106",
+        "fresh_import_report_path": "survey/fin-cast-composition/evidence/comp_bff5ac045f6605d5/ExactImportNormalized_23edc9bbddb5.log",
+        "fresh_import_report_sha256": "de03927655382cef8214419e8ceb3b1177af616e2e6497ee57296940722d282a",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {n : Nat} (a : Fin n) (b : Fin (n+1)), (Peanlib.FinAboveSupport.predAboveClean a.succ b.succ) = (Peanlib.FinAboveSupport.predAboveClean a b).succ",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.succ_predAbove_zero",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {n : Nat} [inst : NeZero n] {j : Fin (n+1)} (h : j ≠ (⟨0%(n+1),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+1))), (Peanlib.FinAboveSupport.predAboveClean (⟨0%n,Nat.mod_lt 0 (Nat.pos_of_ne_zero inst.out)⟩ : Fin n) j).succ = j",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",1]],[\"=\",[\"+\",[\"v\",0],1],[\"v\",1]]],[\"imp\",[\"le\",[\"v\",1],[\"v\",2]],[\"=\",[\"v\",0],[\"v\",1]]]],[\"imp\",[\"=\",[\"v\",2],0],[\"imp\",[\"lt\",0,[\"v\",1]],[\"=\",[\"s\",[\"v\",0]],[\"v\",1]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_bb51f9cddd59",
+    "bridgeFile": "survey/fin-cast-composition/evidence/comp_2cfdbf775e9ea7df/FinExactNormalized_bb51f9cddd59.lean",
+    "bridgeSHA256": "c40626764c4fcdec71b11fac3842d9863e5d09ad3e6cc1b7ae96d25b75436b1f",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_2cfdbf775e9ea7df/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_2cfdbf775e9ea7df/PredAboveSupport.lean",
+        "sha256": "1e54ced77c58611b2084507758ff6c8dfc6c43faa76c34f6cf90de957ae794be",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/comp_2cfdbf775e9ea7df/evidence.json",
+      "task_sha256": "2cfdbf775e9ea7df2473caedeb389a46199d4f728e7535b82f5e5b0bf54363cc",
+      "proof_sha256": "166768287efb14911cd7503f4e66abb44d9e416bc5672ecf346cd5159cb4edc2",
+      "replay_sha256": "c496a1ceaa8acf9ac3895a885c890a58f42f4d2d10b569325bc349f038584c23",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_bb51f9cddd59",
+        "comparison_path": "survey/fin-cast-composition/evidence/comp_2cfdbf775e9ea7df/FinExactNormalized_bb51f9cddd59.lean",
+        "comparison_sha256": "c40626764c4fcdec71b11fac3842d9863e5d09ad3e6cc1b7ae96d25b75436b1f",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/comp_2cfdbf775e9ea7df/CheckFinExactNormalized_bb51f9cddd59.lean",
+        "fresh_import_sha256": "39abfd8755ae8282d7b71989732f2b363f6f6b7b678e9697736a8713dc40b3c1",
+        "fresh_import_report_path": "survey/fin-cast-composition/evidence/comp_2cfdbf775e9ea7df/ExactImportNormalized_bb51f9cddd59.log",
+        "fresh_import_report_sha256": "f940e27589861a2df26578b48d06e75cf1a231a5cdf16410f69ce09aa94a60ed",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {n : Nat} [inst : NeZero n] {j : Fin (n+1)} (h : j ≠ (⟨0%(n+1),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+1))), (Peanlib.FinAboveSupport.predAboveClean (⟨0%n,Nat.mod_lt 0 (Nat.pos_of_ne_zero inst.out)⟩ : Fin n) j).succ = j",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.succAbove_castPred_of_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": false,
+    "mathlibTypeAxioms": [],
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",2]],[\"=\",[\"v\",0],[\"v\",1]]],[\"imp\",[\"le\",[\"v\",2],[\"v\",1]],[\"=\",[\"v\",0],[\"s\",[\"v\",1]]]]],[\"imp\",[\"le\",[\"v\",2],[\"v\",1]],[\"=\",[\"v\",0],[\"s\",[\"v\",1]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_63bb455bb542",
+    "bridgeFile": "survey/fin-cast-composition/evidence/comp_7c54d9c31f9c4415/FinExactRaw_63bb455bb542.lean",
+    "bridgeSHA256": "9ae8408f1f9588b045e3a67190ef208c99854ba487c47843d6035200bc6823a8",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_7c54d9c31f9c4415/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_7c54d9c31f9c4415/PredAboveSupport.lean",
+        "sha256": "1e54ced77c58611b2084507758ff6c8dfc6c43faa76c34f6cf90de957ae794be",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/comp_7c54d9c31f9c4415/evidence.json",
+      "task_sha256": "7c54d9c31f9c441523831b089430a197cce0fbeaabe93010bcd640f6bb0701b4",
+      "proof_sha256": "14b06c6490c425ffc9937dacdfa21473b1f6a130b74b686fd36aee7e9f69bcb0",
+      "replay_sha256": "f44c85cf3df4ed079d148eda3c2248e2664b75529f637f801112d08d11bbfd1d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_63bb455bb542",
+        "comparison_path": "survey/fin-cast-composition/evidence/comp_7c54d9c31f9c4415/FinExactRaw_63bb455bb542.lean",
+        "comparison_sha256": "9ae8408f1f9588b045e3a67190ef208c99854ba487c47843d6035200bc6823a8",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/comp_7c54d9c31f9c4415/CheckFinExactRaw_63bb455bb542.lean",
+        "fresh_import_sha256": "4dc94b5bffd5517bd349c36d26240be2db0b6684ce18cdeed72a7750518a45f8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  },
+  {
+    "source": "Fin.succAbove_castPred_of_lt",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": false,
+    "mathlibTypeAxioms": [],
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",2]],[\"=\",[\"v\",0],[\"v\",1]]],[\"imp\",[\"le\",[\"v\",2],[\"v\",1]],[\"=\",[\"v\",0],[\"s\",[\"v\",1]]]]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",2]],[\"=\",[\"v\",0],[\"v\",1]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_8d3af3447145",
+    "bridgeFile": "survey/fin-cast-composition/evidence/comp_3d179bbfcbb2c470/FinExactRaw_8d3af3447145.lean",
+    "bridgeSHA256": "766fe7c76928ed16721d84e1b10f6bcfa7c7c65e5242956158a0a52204ddd04f",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_3d179bbfcbb2c470/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_3d179bbfcbb2c470/PredAboveSupport.lean",
+        "sha256": "1e54ced77c58611b2084507758ff6c8dfc6c43faa76c34f6cf90de957ae794be",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/comp_3d179bbfcbb2c470/evidence.json",
+      "task_sha256": "3d179bbfcbb2c4708e81aec2efbb80732e5c1e5d30b24a2733fa7342bf6410ab",
+      "proof_sha256": "f5fc551f0b891f31d5d359ccebfed10539b5df365e12a0b051b122dde3380a43",
+      "replay_sha256": "d09e0484004f4c6e09e6e2b8987395cbc68899beb965dacf8d8c569b6b111d9e",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_8d3af3447145",
+        "comparison_path": "survey/fin-cast-composition/evidence/comp_3d179bbfcbb2c470/FinExactRaw_8d3af3447145.lean",
+        "comparison_sha256": "766fe7c76928ed16721d84e1b10f6bcfa7c7c65e5242956158a0a52204ddd04f",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/comp_3d179bbfcbb2c470/CheckFinExactRaw_8d3af3447145.lean",
+        "fresh_import_sha256": "84206e9fdbf998990760ffb97c5cb959977ca9d60c1f9692322ecb2f0709c691",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  },
+  {
+    "source": "Fin.succAbove_castPred_self",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": false,
+    "mathlibTypeAxioms": [],
+    "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",1]],[\"=\",[\"v\",0],[\"v\",1]]],[\"imp\",[\"le\",[\"v\",1],[\"v\",1]],[\"=\",[\"v\",0],[\"s\",[\"v\",1]]]]],[\"=\",[\"v\",0],[\"s\",[\"v\",1]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_efd0e2211ed2",
+    "bridgeFile": "survey/fin-cast-composition/evidence/comp_9431e5f03d6f8434/FinExactRaw_efd0e2211ed2.lean",
+    "bridgeSHA256": "7834f88e83e882d4f4d0d6cfd4cf6556ef6e7d05e4a5b3dd77978e72c258941d",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_9431e5f03d6f8434/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_9431e5f03d6f8434/PredAboveSupport.lean",
+        "sha256": "1e54ced77c58611b2084507758ff6c8dfc6c43faa76c34f6cf90de957ae794be",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/comp_9431e5f03d6f8434/evidence.json",
+      "task_sha256": "9431e5f03d6f843429adb767e1e5f081924b6da78d7abe68d87a692477a57d45",
+      "proof_sha256": "9542b636ee3dc140fba7e9dbf735cb82ce4dbfee83039ebd9ef79b7a278213b5",
+      "replay_sha256": "c66eb323faac18dc433df41400ee86f22b285361b0ebfb117d42e503947d1c06",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_efd0e2211ed2",
+        "comparison_path": "survey/fin-cast-composition/evidence/comp_9431e5f03d6f8434/FinExactRaw_efd0e2211ed2.lean",
+        "comparison_sha256": "7834f88e83e882d4f4d0d6cfd4cf6556ef6e7d05e4a5b3dd77978e72c258941d",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/comp_9431e5f03d6f8434/CheckFinExactRaw_efd0e2211ed2.lean",
+        "fresh_import_sha256": "bb4466a86fdb0508282c061893eca081c6f49cd36839c15d9e4ec838e9bae8cb",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  },
+  {
+    "source": "Fin.succAbove_pred_of_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {n : Nat} (p i : Fin (n+1)) (h : i.val ≤ p.val) (hi : i ≠ (⟨0%(n+1),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+1))), (p.succAbove (Peanlib.FinAboveSupport.predClean i (Nat.pos_of_ne_zero (fun e => hi (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm)))))) = (Peanlib.FinAboveSupport.predClean i (Nat.pos_of_ne_zero (fun e => hi (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm))))).castSucc",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"v\",1]],[\"v\",2]],[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",1]]],[\"imp\",[\"le\",[\"v\",3],[\"v\",1]],[\"=\",[\"v\",0],[\"s\",[\"v\",1]]]]],[\"imp\",[\"le\",[\"v\",2],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",1]]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_a9b514c66ed3",
+    "bridgeFile": "survey/fin-cast-composition/evidence/comp_22b498d7f440aab1/FinExactNormalized_a9b514c66ed3.lean",
+    "bridgeSHA256": "633547bc5132be080b8af879fe4ce868eb2ac03796f321c9d9ee1c46daa72daf",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_22b498d7f440aab1/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_22b498d7f440aab1/PredAboveSupport.lean",
+        "sha256": "1e54ced77c58611b2084507758ff6c8dfc6c43faa76c34f6cf90de957ae794be",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/comp_22b498d7f440aab1/evidence.json",
+      "task_sha256": "22b498d7f440aab1ec3e2a99aa7a8ebf67674f1d4c6bc6bc8f20578ef02fe1cf",
+      "proof_sha256": "7eb19038a553246e40f2061bfc6cac0c63125ae0ec132d2fb4d84135343e4ce2",
+      "replay_sha256": "20e9c772fb0a1e89528e19d1621ea6e9e4aba771885d203c894fd48f4a0d1fc7",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_a9b514c66ed3",
+        "comparison_path": "survey/fin-cast-composition/evidence/comp_22b498d7f440aab1/FinExactNormalized_a9b514c66ed3.lean",
+        "comparison_sha256": "633547bc5132be080b8af879fe4ce868eb2ac03796f321c9d9ee1c46daa72daf",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/comp_22b498d7f440aab1/CheckFinExactNormalized_a9b514c66ed3.lean",
+        "fresh_import_sha256": "12ced3d846b7534a9686abe86c061c0e3860ad5a4e10e932fe84db5f10355a10",
+        "fresh_import_report_path": "survey/fin-cast-composition/evidence/comp_22b498d7f440aab1/ExactImportNormalized_a9b514c66ed3.log",
+        "fresh_import_report_sha256": "3da88cfecd4ea601933ad97604c9157551e1d0aa4c897a0e3298f40fb748d18a",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {n : Nat} (p i : Fin (n+1)) (h : i.val ≤ p.val) (hi : i ≠ (⟨0%(n+1),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+1))), (p.succAbove (Peanlib.FinAboveSupport.predClean i (Nat.pos_of_ne_zero (fun e => hi (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm)))))) = (Peanlib.FinAboveSupport.predClean i (Nat.pos_of_ne_zero (fun e => hi (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm))))).castSucc",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.succAbove_pred_of_lt",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {n : Nat} (p i : Fin (n+1)) (h : p.val < i.val), (p.succAbove (Peanlib.FinAboveSupport.predClean i (Nat.lt_of_le_of_lt (Nat.zero_le p.val) h))) = i",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"v\",1]],[\"v\",2]],[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",1]]],[\"imp\",[\"le\",[\"v\",3],[\"v\",1]],[\"=\",[\"v\",0],[\"s\",[\"v\",1]]]]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"=\",[\"v\",0],[\"v\",2]]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_0e5f397941c6",
+    "bridgeFile": "survey/fin-cast-composition/evidence/comp_26afc68a11de9c15/FinExactNormalized_0e5f397941c6.lean",
+    "bridgeSHA256": "0d09dc8cdf3e51405108b1102bd78dc23c9b537c20d7387cbd58419e502b701d",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_26afc68a11de9c15/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_26afc68a11de9c15/PredAboveSupport.lean",
+        "sha256": "1e54ced77c58611b2084507758ff6c8dfc6c43faa76c34f6cf90de957ae794be",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/comp_26afc68a11de9c15/evidence.json",
+      "task_sha256": "26afc68a11de9c156bf939934ac6524561e8a915edca9b7fba18247b2907e558",
+      "proof_sha256": "95b34826812faceb32a868fa247bf439328550d40d8b3370966b149af634046c",
+      "replay_sha256": "62dfccb2bc3abaf85e2232135a9c651a5817918864f4ad9127828e6371951174",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_0e5f397941c6",
+        "comparison_path": "survey/fin-cast-composition/evidence/comp_26afc68a11de9c15/FinExactNormalized_0e5f397941c6.lean",
+        "comparison_sha256": "0d09dc8cdf3e51405108b1102bd78dc23c9b537c20d7387cbd58419e502b701d",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/comp_26afc68a11de9c15/CheckFinExactNormalized_0e5f397941c6.lean",
+        "fresh_import_sha256": "7cf26999b16012cb299f8bdc283d644a3fd40e34741ededafb52868f8873bdbe",
+        "fresh_import_report_path": "survey/fin-cast-composition/evidence/comp_26afc68a11de9c15/ExactImportNormalized_0e5f397941c6.log",
+        "fresh_import_report_sha256": "b2bcedd3fd13ec853ca8af829c3ed7be7f0472a1e4ec3408bc3af6e63db54016",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {n : Nat} (p i : Fin (n+1)) (h : p.val < i.val), (p.succAbove (Peanlib.FinAboveSupport.predClean i (Nat.lt_of_le_of_lt (Nat.zero_le p.val) h))) = i",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.succAbove_pred_self",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {n : Nat} (p : Fin (n+1)) (h : p ≠ (⟨0%(n+1),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+1))), (p.succAbove (Peanlib.FinAboveSupport.predClean p (Nat.pos_of_ne_zero (fun e => h (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm)))))) = (Peanlib.FinAboveSupport.predClean p (Nat.pos_of_ne_zero (fun e => h (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm))))).castSucc",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"v\",1]],[\"v\",2]],[\"imp\",[\"and\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",2]],[\"=\",[\"v\",0],[\"v\",1]]],[\"imp\",[\"le\",[\"v\",2],[\"v\",1]],[\"=\",[\"v\",0],[\"s\",[\"v\",1]]]]],[\"=\",[\"v\",0],[\"v\",1]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_397e5dc075b2",
+    "bridgeFile": "survey/fin-cast-composition/evidence/comp_b991db91217ddaed/FinExactNormalized_397e5dc075b2.lean",
+    "bridgeSHA256": "8cd666c378e6f99db043dde893389891856bdc636f3dd657704ab764666272ef",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_b991db91217ddaed/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-cast-composition/evidence/comp_b991db91217ddaed/PredAboveSupport.lean",
+        "sha256": "1e54ced77c58611b2084507758ff6c8dfc6c43faa76c34f6cf90de957ae794be",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/comp_b991db91217ddaed/evidence.json",
+      "task_sha256": "b991db91217ddaed82d0d0fbebec4d0d31e6bff49d7e5ba8141f54bf0911c9d8",
+      "proof_sha256": "f000732bc997962f6fd7fc0c42e1713b44bdddfdc951781087b7fb96fa2d744d",
+      "replay_sha256": "24f31a532ff1e54ecd1c8c8043a49092661cb746be103d44fa0eb8f8f96fb5da",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_397e5dc075b2",
+        "comparison_path": "survey/fin-cast-composition/evidence/comp_b991db91217ddaed/FinExactNormalized_397e5dc075b2.lean",
+        "comparison_sha256": "8cd666c378e6f99db043dde893389891856bdc636f3dd657704ab764666272ef",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/comp_b991db91217ddaed/CheckFinExactNormalized_397e5dc075b2.lean",
+        "fresh_import_sha256": "7e31cafbd994f1b5b0f9c1892db825167f7cc36677e476094de0b13feb26d565",
+        "fresh_import_report_path": "survey/fin-cast-composition/evidence/comp_b991db91217ddaed/ExactImportNormalized_397e5dc075b2.log",
+        "fresh_import_report_sha256": "e3602ceece8b35d3df8a15f5cc65b15bc8e2067368b6ca0a4990e937b9cdac06",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {n : Nat} (p : Fin (n+1)) (h : p ≠ (⟨0%(n+1),Nat.mod_lt 0 (Nat.zero_lt_succ _)⟩ : Fin (n+1))), (p.succAbove (Peanlib.FinAboveSupport.predClean p (Nat.pos_of_ne_zero (fun e => h (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm)))))) = (Peanlib.FinAboveSupport.predClean p (Nat.pos_of_ne_zero (fun e => h (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm))))).castSucc",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Fin.val_sub_castLT_of_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": false,
+    "mathlibTypeAxioms": [],
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",6],[\"v\",8]],[\"imp\",[\"lt\",[\"v\",6],[\"v\",7]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",4]],[\"v\",8]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",3]],[\"v\",7]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",8],0],[\"=\",[\"v\",1],[\"+\",[\"v\",4],[\"v\",6]]]],[\"imp\",[\"lt\",0,[\"v\",8]],[\"and\",[\"lt\",[\"v\",1],[\"v\",8]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",9],[\"v\",0]],[\"v\",2]],[\"+\",[\"v\",5],[\"v\",7]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",7],0],[\"=\",[\"v\",0],[\"+\",[\"v\",3],[\"v\",6]]]],[\"imp\",[\"lt\",0,[\"v\",7]],[\"and\",[\"lt\",[\"v\",0],[\"v\",7]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",8],[\"v\",0]],[\"v\",1]],[\"+\",[\"v\",4],[\"v\",7]]]]]]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",2]],[\"v\",6]],[\"=\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_f8ab4db7e934",
+    "bridgeFile": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/FinExactRaw_f8ab4db7e934.lean",
+    "bridgeSHA256": "f1f2912c63187ac88d2e13b406b9a5089616f20332e2d199672020755201aa25",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/evidence.json",
+      "task_sha256": "f82c0c5cd29879c51aa7ce7eabf0f23e5185cecff642f9dc21ed4117303455cb",
+      "proof_sha256": "416dcfc23f47071c69808e3e4b13c228790eb968a9291ec88faf0dbbbbb633e2",
+      "replay_sha256": "9680dee5fe842f6bdd581fa7c0f9ca3318d47ad17ee499a3c97cb29e40ecbf7d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_f8ab4db7e934",
+        "comparison_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/FinExactRaw_f8ab4db7e934.lean",
+        "comparison_sha256": "f1f2912c63187ac88d2e13b406b9a5089616f20332e2d199672020755201aa25",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/CheckFinExactRaw_f8ab4db7e934.lean",
+        "fresh_import_sha256": "3dbe9071e4fd7a6284163388a14bed20bf34d0c1e92d143b080e0549d1a8d177",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  },
+  {
+    "source": "Fin.val_sub_castLT_of_lt",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": false,
+    "mathlibTypeAxioms": [],
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",6],[\"v\",5]],[\"imp\",[\"lt\",[\"v\",5],[\"v\",8]],[\"imp\",[\"lt\",[\"v\",5],[\"v\",7]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",4]],[\"v\",8]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",3]],[\"v\",7]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",8],0],[\"=\",[\"v\",1],[\"+\",[\"v\",4],[\"v\",6]]]],[\"imp\",[\"lt\",0,[\"v\",8]],[\"and\",[\"lt\",[\"v\",1],[\"v\",8]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",9],[\"v\",0]],[\"v\",2]],[\"+\",[\"v\",5],[\"v\",7]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",7],0],[\"=\",[\"v\",0],[\"+\",[\"v\",3],[\"v\",6]]]],[\"imp\",[\"lt\",0,[\"v\",7]],[\"and\",[\"lt\",[\"v\",0],[\"v\",7]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",8],[\"v\",0]],[\"v\",1]],[\"+\",[\"v\",4],[\"v\",7]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"le\",[\"v\",8],[\"+\",[\"v\",1],[\"v\",7]]],[\"=\",[\"+\",[\"v\",8],[\"v\",2]],[\"+\",[\"v\",1],[\"v\",7]]]],[\"imp\",[\"le\",[\"+\",[\"v\",1],[\"v\",7]],[\"v\",8]],[\"=\",[\"v\",2],0]]],[\"=\",[\"v\",0],[\"v\",2]]]]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_8a945e95bbae",
+    "bridgeFile": "survey/fin-cast-composition/evidence/finsubcast_1b436424125d0cad/FinExactRaw_8a945e95bbae.lean",
+    "bridgeSHA256": "c2caaf7579949b782f8c9eacb4afad818f4f7414fb14d4f8a6cd4090ceed10c4",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/finsubcast_1b436424125d0cad/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/finsubcast_1b436424125d0cad/evidence.json",
+      "task_sha256": "1b436424125d0cad69d7c056e3cb3acd7a01901aaafa0fb7c0933926e59f1cb8",
+      "proof_sha256": "c1dd2aaf4b7d7a3e186cc8cb4033a98a0f240137f31e49891979f687a243bbbf",
+      "replay_sha256": "9e0161377a5fa9a3f48f67ba0469a43c6022d548a65f7e26c0b127e9ae010ebc",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_8a945e95bbae",
+        "comparison_path": "survey/fin-cast-composition/evidence/finsubcast_1b436424125d0cad/FinExactRaw_8a945e95bbae.lean",
+        "comparison_sha256": "c2caaf7579949b782f8c9eacb4afad818f4f7414fb14d4f8a6cd4090ceed10c4",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/finsubcast_1b436424125d0cad/CheckFinExactRaw_8a945e95bbae.lean",
+        "fresh_import_sha256": "05363da55ed016589510cf0f6eac907ef1243ad817f3b79a920e41e8432503a5",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  },
+  {
+    "source": "Fin.val_sub_castPred_of_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-natural-structural-normalized-arithmetic",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {n : Nat} {a b : Fin (n+1)}, a ≠ Fin.last n → b.val≤a.val → (n-b.val+a.val)%n = ((n+1)-b.val+a.val)%(n+1)",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",6],[\"v\",8]],[\"imp\",[\"lt\",[\"v\",6],[\"v\",7]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",4]],[\"v\",8]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",3]],[\"v\",7]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",8],0],[\"=\",[\"v\",1],[\"+\",[\"v\",4],[\"v\",6]]]],[\"imp\",[\"lt\",0,[\"v\",8]],[\"and\",[\"lt\",[\"v\",1],[\"v\",8]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",9],[\"v\",0]],[\"v\",2]],[\"+\",[\"v\",5],[\"v\",7]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",7],0],[\"=\",[\"v\",0],[\"+\",[\"v\",3],[\"v\",6]]]],[\"imp\",[\"lt\",0,[\"v\",7]],[\"and\",[\"lt\",[\"v\",0],[\"v\",7]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",8],[\"v\",0]],[\"v\",1]],[\"+\",[\"v\",4],[\"v\",7]]]]]]],[\"imp\",[\"=\",[\"+\",[\"v\",5],[\"v\",2]],[\"v\",6]],[\"=\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinStructural.exact_e9fe3ed6f3bf",
+    "bridgeFile": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/FinExactNormalized_e9fe3ed6f3bf.lean",
+    "bridgeSHA256": "6afc9e96b6768b06ebbea01b63c314c80abf848c0c545b7e09ff1f592ad87cb3",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/GraphSupport.lean",
+        "sha256": "00f9b988254c999a6f8e5f14dcff5bf7955a50d7e95a986e9b02c3e764c22629",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/evidence.json",
+      "task_sha256": "f82c0c5cd29879c51aa7ce7eabf0f23e5185cecff642f9dc21ed4117303455cb",
+      "proof_sha256": "416dcfc23f47071c69808e3e4b13c228790eb968a9291ec88faf0dbbbbb633e2",
+      "replay_sha256": "9680dee5fe842f6bdd581fa7c0f9ca3318d47ad17ee499a3c97cb29e40ecbf7d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinStructural.exact_e9fe3ed6f3bf",
+        "comparison_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/FinExactNormalized_e9fe3ed6f3bf.lean",
+        "comparison_sha256": "6afc9e96b6768b06ebbea01b63c314c80abf848c0c545b7e09ff1f592ad87cb3",
+        "fresh_import_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/CheckFinExactNormalized_e9fe3ed6f3bf.lean",
+        "fresh_import_sha256": "2b8ada816bf263de70410141a53ccee4c67a969e2582adaa8902a439b928538c",
+        "fresh_import_report_path": "survey/fin-cast-composition/evidence/finsubcast_f82c0c5cd29879c5/ExactImportNormalized_e9fe3ed6f3bf.log",
+        "fresh_import_report_sha256": "77493662d1028cd327e53702edb71164c105636147ec2070b3b56e59722cb29c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {n : Nat} {a b : Fin (n+1)}, a ≠ Fin.last n → b.val≤a.val → (n-b.val+a.val)%n = ((n+1)-b.val+a.val)%(n+1)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  }
+]

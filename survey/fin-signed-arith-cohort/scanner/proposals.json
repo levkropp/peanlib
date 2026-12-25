@@ -1,0 +1,44 @@
+[
+  {
+    "source": "Fin.coe_int_add_eq_mod",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "finsigned_auto_fin_coe_int_add_eq_mod",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem finsigned_auto_fin_coe_int_add_eq_mod : \u2200 (n:Nat) (a b:Fin n), Int.ofNat (a+b).val=(Int.ofNat a.val+Int.ofNat b.val)%(n:Int) := by\n  exact finAddModCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "Fin.coe_int_sub_eq_mod",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "finsigned_auto_fin_coe_int_sub_eq_mod",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem finsigned_auto_fin_coe_int_sub_eq_mod : \u2200 (n:Nat) (a b:Fin n), Int.ofNat (a-b).val=(Int.ofNat a.val-Int.ofNat b.val)%(n:Int) := by\n  exact finSubModCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "Fin.coe_int_add_eq_ite",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "finsigned_auto_fin_coe_int_add_eq_ite",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem finsigned_auto_fin_coe_int_add_eq_ite : \u2200 (n:Nat) (a b:Fin n), Int.ofNat (a+b).val=if a.val+b.val<n then Int.ofNat a.val+Int.ofNat b.val else Int.ofNat a.val+Int.ofNat b.val-(n:Int) := by\n  exact finAddIteCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "Fin.coe_int_sub_eq_ite",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "finsigned_auto_fin_coe_int_sub_eq_ite",
+    "normalizedType": null,
+    "rawDeps": [],
+    "theorem": "theorem finsigned_auto_fin_coe_int_sub_eq_ite : \u2200 (n:Nat) (a b:Fin n), Int.ofNat (a-b).val=if b\u2264a then Int.ofNat a.val-Int.ofNat b.val else Int.ofNat a.val-Int.ofNat b.val+(n:Int) := by\n  exact finSubIteCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative"
+  },
+  {
+    "source": "Fin.val_intCast",
+    "id": "divext_auto_8023228f2c6e6f69",
+    "alias": "finsigned_auto_fin_val_intcast",
+    "normalizedType": "\u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (a:Int), (fint n (@NeZero.ne Nat \u27e80\u27e9 n h) a).val=(a%(n:Int)).toNat",
+    "rawDeps": [
+      "propext"
+    ],
+    "theorem": "theorem finsigned_auto_fin_val_intcast : \u2200 (n:Nat) [h : @NeZero Nat \u27e80\u27e9 n] (a:Int), (fint n (@NeZero.ne Nat \u27e80\u27e9 n h) a).val=(a%(n:Int)).toNat := by\n  intro n h a\n  exact finIntValCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative n (@NeZero.ne Nat \u27e80\u27e9 n h) a"
+  }
+]

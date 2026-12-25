@@ -139,3 +139,21 @@ differences are diagnostic only: alpha-canonicalization and preservation of
 bound-variable identity/sharing must be proved before using such a cache.
 Actual receipt-specific definitions must be independently verified before
 reuse. No new slean verifier has been authorized for Peanlib certification.
+
+The complementary [M8b alpha-identity milestone](refinement-m8b-alpha/README.md)
+proves canonical DAG equality iff structural binder-name alpha equivalence
+in the admitted syntax, including dependency, range, lift/substitution and
+independent dependent-checker semantic invariance. A Rust diagnostic uses
+exact collision-resolving descriptor interning across authenticated exports
+and compares full remapped declaration fields, not hashes. Actual runtime
+source-to-model and complete baseline validation, new-definition typing and
+reduction, and whole-checker soundness remain separate obligations.
+
+The [M9 proof-carrying conversion milestone](refinement-m9-conversion/README.md)
+extends the independent dependent checker with typed delta/beta conversion,
+application congruence and semantic universe-sort equality. Eleven actual
+receipt-specific definitions were admitted sequentially without unchecked
+receipt-specific equations. The genuine receipt proof terms still fail at
+computational conversion of the checked Boolean result. The imported
+baseline, source-to-model binding and reduction rules must be authenticated
+and verified before any production use; timings are diagnostic only.
