@@ -1,0 +1,63 @@
+fn unfold_miss(&mut self, v: V, known: Option<&'a ConstantInfo>) -> R<Option<V>> {
+        self.tick()?;
+        let Some((c, ls, _)) = self.const_head(v) else {
+            return Ok(None);
+        };
+        let d = match known {
+            Some(d) => d,
+            None => match self.delta_info(v) {
+                Some((d, _)) => d,
+                None => return Ok(None),
+            },
+        };
+        if self.diag_unfolds.is_some() {
+            self.count_unfold(v);
+        }
+        if self.debug {
+            self.debug_unfolds += 1;
+            *self.debug_unfold_counts.entry(c).or_insert(0) += 1;
+            if self.debug_unfolds.is_multiple_of(100_000) {
+                slean_base::eprintln!(
+                    "unfold #{} {} ({} values): {}",
+                    self.debug_unfolds,
+                    self.name_str(c),
+                    self.vals.len(),
+                    self.pp(v, 4)
+                );
+                for &w in self.debug_stack.iter().take(4) {
+                    slean_base::eprintln!("  in whnf of {}", self.pp(w, 6));
+                }
+                slean_base::eprintln!("  context: {:?}", self.debug_ctx);
+                for &(a, b) in self.debug_pairs.iter().take(3) {
+                    slean_base::eprintln!(
+                        "  lazy delta: {}\n     =?= {}",
+                        self.pp(a, 5),
+                        self.pp(b, 5)
+                    );
+                }
+                if slean_base::debug("panic") {
+                    panic!("debug stop");
+                }
+            }
+        }
+        let value = match d {
+            ConstantInfo::Thm(t) => self.theorem_value(t.cval.name, t.value)?,
+            _ => {
+                let v = d.value().expect("definitions and theorems have values");
+                // Only a loader leaves a definition's value out.
+                if L::LOADS { self.def_value(c, v)? } else { v }
+            }
+        };
+        let f = match self.delta.get(&(c, ls)) {
+            Some(&f) => f,
+            None => {
+                let sub = self.mk_sub(c, &d.cval().level_params, ls)?;
+                let f = self.eval(value, EnvId::EMPTY, sub)?;
+                self.delta.insert((c, ls), f);
+                f
+            }
+        };
+        let args = self.args(v);
+        // `(fun … => …) args`: a term of its own, whose reduced form is kept (`mk_rev_app`).
+        Ok(Some(self.mk_apps(f, &args)))
+    }

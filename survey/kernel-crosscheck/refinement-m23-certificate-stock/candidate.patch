@@ -1,0 +1,1386 @@
+diff --git a/Main.lean b/Main.lean
+index 16a93d4..ac5bb34 100644
+--- a/Main.lean
++++ b/Main.lean
+@@ -12,6 +12,54 @@ def replay (src : String) (r : Request) (self : Option Json := none) : IO Bool :
+     ("stdout", result.stdout), ("stderr", result.stderr)] : List (String × Json)) ++ extra)).compress
+   return ok
+ 
++def directSupported (r : Request) : Bool :=
++  r.mode == Peanis.Theory.pa && r.estimate.isNone
++
++/-- Experimental optional mode, still official stock Lean. If direct source
++is unsupported or fails any stock theorem/audit, the old stock replay is
++attempted before success is reported. Exactly one JSON response. -/
++def replayDirect (r : Request) : IO Bool := do
++  let mut directFailure : Option Json := none
++  if directSupported r then
++    let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"]}
++      (Peanis.Export.sourceDirect r.goal r.cert)
++    let ok := Peanis.Interface.directReplayPassed result.exitCode result.stdout
++    if ok then
++      IO.println (Json.mkObj [("ok",true),("kernel",true),("engine","direct-stock"),("receiptSchema","peanis/direct-pa/v1"),("verifiedBool",false),
++        ("taskPinned",true),("normalizedGoal",formJson r.goal),("checked",r.report),("stdout",result.stdout),("stderr",result.stderr)]).compress
++      return true
++    directFailure := some (Json.mkObj [("stdout",result.stdout),("stderr",result.stderr),("exit",toJson result.exitCode.toNat)])
++  let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"]} r.source
++  let ok := Peanis.Interface.replayPassed result.exitCode result.stdout r.estimate.isSome false
++  let extra := directFailure.toList.map fun failure => ("directFailure",failure)
++  IO.println (Json.mkObj (([("ok",ok),("kernel",ok),("engine","legacy-stock-fallback"),("receiptSchema","peanis/legacy/v0"),("verifiedBool",ok),
++    ("taskPinned",true),("normalizedGoal",formJson r.goal),("checked",r.report),("stdout",result.stdout),("stderr",result.stderr)] : List (String × Json)) ++ extra)).compress
++  return ok
++
++/-- Explicit hybrid receipt path: small proofs and unsupported modes keep
++the legacy exporter; larger PA proofs use the exact certificate proof.
++A failed fast attempt falls back to an independently checked legacy
++receipt, with the correct emit command recorded for its actual schema. -/
++def replayChecked (r : Request) (force : Bool) : IO Bool := do
++  let useChecked := directSupported r && (force || Peanis.Export.preferChecked r.cert)
++  let mut checkedFailure : Option Json := none
++  if useChecked then
++    let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"]}
++      (Peanis.Export.sourceChecked r.goal r.cert)
++    let ok := Peanis.Interface.checkedReplayPassed result.exitCode result.stdout && result.stderr.isEmpty
++    if ok then
++      IO.println (Json.mkObj [("ok",true),("kernel",true),("engine","certificate-stock"),("receiptSchema","peanis/checked-pa/v1"),("verifiedBool",true),
++        ("emitCommand","emit-checked"),("taskPinned",true),("normalizedGoal",formJson r.goal),("checked",r.report),("stdout",result.stdout),("stderr",result.stderr)]).compress
++      return true
++    checkedFailure := some (Json.mkObj [("stdout",result.stdout),("stderr",result.stderr),("exit",toJson result.exitCode.toNat)])
++  let result ← IO.Process.output {cmd := "lake",args := #["env","lean","-M","4096","-T","10000000","--stdin"]} r.source
++  let ok := Peanis.Interface.replayPassed result.exitCode result.stdout r.estimate.isSome false
++  let engine := if directSupported r && !useChecked then "legacy-stock-small" else "legacy-stock-fallback"
++  let extra := checkedFailure.toList.map fun failure => ("checkedFailure",failure)
++  IO.println (Json.mkObj (([("ok",ok),("kernel",ok),("engine",engine),("receiptSchema","peanis/legacy/v0"),("verifiedBool",ok),
++    ("emitCommand","emit"),("taskPinned",true),("normalizedGoal",formJson r.goal),("checked",r.report),("stdout",result.stdout),("stderr",result.stderr)] : List (String × Json)) ++ extra)).compress
++  return ok
++
+ def runSelf (cmd : String) (r : Request) : IO Bool := do
+   let run ← IO.ofExcept (Peanis.Self.Execute.execute r.mode r.goal r.cert)
+   let agrees := r.ok == run.accepted
+@@ -50,6 +98,9 @@ def showChecker (full : Bool) : IO UInt32 := do
+   return 0
+ 
+ def respond (s : String) (cmd : String) (task : Option String := none) : IO Bool := do
++  if ["verify-direct","emit-direct","verify-fast","emit-fast","verify-checked","emit-checked"].contains cmd && task.isNone then
++    IO.println (Json.mkObj [("ok",false),("error","task_required")]).compress
++    return false
+   match parse s with
+   | .error msg =>
+     IO.println (Json.mkObj [("ok", false), ("error", msg)]).compress
+@@ -75,6 +126,14 @@ def respond (s : String) (cmd : String) (task : Option String := none) : IO Bool
+     if cmd == "expand" && r.ok then IO.println r.expanded.compress
+     else if cmd == "emit" && r.ok then IO.print r.source
+     else if cmd == "verify" && r.ok then return ← replay r.source r
++    else if cmd == "emit-direct" && r.ok then
++      IO.print (if directSupported r then Peanis.Export.sourceDirect r.goal r.cert
++        else "-- Direct stock mode unsupported; legacy fallback.\n" ++ r.source)
++    else if cmd == "verify-direct" && r.ok then return ← replayDirect r
++    else if ["verify-fast","verify-checked"].contains cmd && r.ok then return ← replayChecked r (cmd == "verify-checked")
++    else if ["emit-fast","emit-checked"].contains cmd && r.ok then
++      IO.print (if directSupported r && (cmd == "emit-checked" || Peanis.Export.preferChecked r.cert) then
++        Peanis.Export.sourceChecked r.goal r.cert else r.source)
+     else IO.println r.report.compress
+     return r.ok
+ 
+@@ -115,7 +174,7 @@ def main (args : List String) : IO UInt32 := do
+       (← IO.getStdout).flush
+     return 0
+   | [cmd, path, _] | [cmd, path] =>
+-    if ["self","self-verify","self-emit","reflect","verify","conserve","check","expand","emit"].contains cmd then
++    if ["self","self-verify","self-emit","reflect","verify","conserve","check","expand","emit","verify-direct","emit-direct","verify-fast","emit-fast","verify-checked","emit-checked"].contains cmd then
+       fileRequest cmd path args[2]?
+     else
+       IO.eprintln "unknown command"
+diff --git a/Peanis/Checked.lean b/Peanis/Checked.lean
+new file mode 100644
+index 0000000..6cb08d1
+--- /dev/null
++++ b/Peanis/Checked.lean
+@@ -0,0 +1,141 @@
++import Peanis.Direct
++open Peanis Lean
++namespace PeanisMeta.Checked
++open PeanisMeta.Direct
++set_option maxRecDepth 16384
++set_option maxHeartbeats 10000000
++
++private theorem both {a b : Bool} (ha : a = true) (hb : b = true) : (a && b) = true := by
++  cases ha
++  cases hb
++  rfl
++
++theorem hypOk (g : List Form) (p : Form) (h : p ∈ g) : check .pa g p .hyp = true := by
++  unfold check
++  exact @decide_eq_true _ (Peanis.decHyp p g) h
++
++theorem lawOk (g : List Form) (l : Law) : check .pa g l.claim (.law l) = true := by
++  unfold check
++  exact decide_eq_true rfl
++
++theorem introOk (g : List Form) (q p : Form) (d : Proof)
++    (hq : Theory.pa.permits q = true) (h : check .pa (q :: g) p d = true) :
++    check .pa g (.imp q p) (.intro d) = true := both hq h
++
++theorem appOk (g : List Form) (q p : Form) (f x : Proof)
++    (hq : Theory.pa.permits q = true) (hf : check .pa g (.imp q p) f = true)
++    (hx : check .pa g q x = true) :
++    check .pa g p (.app q f x) = true := both (both hq hf) hx
++
++theorem dneOk (g : List Form) (p : Form) (d : Proof)
++    (h : check .pa g p.neg.neg d = true) : check .pa g p (.dne d) = true := h
++
++theorem genOk (g : List Form) (p : Form) (d : Proof)
++    (h : check .pa (g.map Form.upN) p d = true) : check .pa g (.allN p) (.genN d) = true := h
++
++theorem specOk (g : List Form) (q : Form) (t : Peanis.Term) (d : Proof)
++    (hq : Theory.pa.permits q = true) (h : check .pa g (.allN q) d = true) :
++    check .pa g (q.atN t) (.specN q t d) = true := both (both hq (decide_eq_true rfl)) h
++
++theorem substOk (g : List Form) (q : Form) (x y : Peanis.Term) (e d : Proof)
++    (hq : Theory.pa.permits q = true) (he : check .pa g (.eq x y) e = true)
++    (hd : check .pa g (q.atN x) d = true) :
++    check .pa g (q.atN y) (.subst q x y e d) = true := both (both (both hq (decide_eq_true rfl)) he) hd
++
++theorem indOk (g : List Form) (p : Form)
++    (hp : Theory.pa.permits p = true) (ha : p.arith = true) :
++    check .pa g p.inductionAx (.ind p) = true := both (both hp ha) (decide_eq_true rfl)
++
++theorem acceptOk (p : Form) (d : Proof)
++    (hs : p.scoped 0 0 = true) (hp : Theory.pa.permits p = true) (h : check .pa [] p d = true) :
++    accept .pa p d = true := both (both hs hp) h
++
++end PeanisMeta.Checked
++
++namespace PeanisMeta.Checked
++open Peanis Lean Direct
++set_option maxRecDepth 16384
++set_option maxHeartbeats 10000000
++
++/-- The certificate-specific checker proof producer. Returns the exact
++constructor certificate alongside a proof of check pa g p cert = true. -/
++def emit (g : Ctx) (p : Form) (pe : Expr) : Proof → M (Expr × Expr)
++  | .hole => failure
++  | .hyp => do
++    let d ← cM ``Proof.hyp
++    let h ← aM ``hypOk #[g.expr,pe,← memberM p pe g.cells]
++    pure (d,h)
++  | .law l => do
++    if p != l.claim then failure else
++      let le ← lawM l
++      pure (← aM ``Proof.law #[le],← aM ``lawOk #[g.expr,le])
++  | .intro d => do
++    let .imp q r := p | failure
++    if !(Theory.pa.permits q) then failure else
++      let qe ← formM q
++      let re ← formM r
++      let (de,h) ← emit (← consM q qe g) r re d
++      pure (← aM ``Proof.intro #[de],← aM ``introOk #[g.expr,qe,re,de,reflTrue,h])
++  | .app q f x => do
++    if !(Theory.pa.permits q) then failure else
++      let qe ← formM q
++      let (fe,hf) ← emit g (.imp q p) (← aM ``Form.imp #[qe,pe]) f
++      let (xe,hx) ← emit g q qe x
++      pure (← aM ``Proof.app #[qe,fe,xe],← aM ``appOk #[g.expr,qe,pe,fe,xe,reflTrue,hf,hx])
++  | .dne d => do
++    let q := p.neg.neg
++    let (de,h) ← emit g q (← formM q) d
++    pure (← aM ``Proof.dne #[de],← aM ``dneOk #[g.expr,pe,de,h])
++  | .genN d => do
++    let .allN q := p | failure
++    let qe ← formM q
++    let (de,h) ← emit (← ctxM (g.forms.map Form.upN)) q qe d
++    pure (← aM ``Proof.genN #[de],← aM ``genOk #[g.expr,qe,de,h])
++  | .genS _ => failure
++  | .specN q t d => do
++    if !(Theory.pa.permits q) || p != q.atN t then failure else
++      let qe ← formM q
++      let te ← termM t
++      let (de,h) ← emit g (.allN q) (← aM ``Form.allN #[qe]) d
++      pure (← aM ``Proof.specN #[qe,te,de],← aM ``specOk #[g.expr,qe,te,de,reflTrue,h])
++  | .specS .. => failure
++  | .subst q x y e d => do
++    if !(Theory.pa.permits q) || p != q.atN y then failure else
++      let qe ← formM q
++      let xe ← termM x
++      let ye ← termM y
++      let (ee,he) ← emit g (.eq x y) (← aM ``Form.eq #[xe,ye]) e
++      let src := q.atN x
++      let (de,hd) ← emit g src (← formM src) d
++      pure (← aM ``Proof.subst #[qe,xe,ye,ee,de],← aM ``substOk #[g.expr,qe,xe,ye,ee,de,reflTrue,he,hd])
++  | .ind q => do
++    if Theory.pa.permits q && q.arith && p == q.inductionAx then
++      let qe ← formM q
++      pure (← aM ``Proof.ind #[qe],← aM ``indOk #[g.expr,qe,reflTrue,reflTrue])
++    else failure
++  | .comp _ => failure
++
++def checkedType (p d : Expr) : Expr :=
++  a ``Eq #[c ``Bool, a ``accept #[pa,p,d],c ``Bool.true] [.succ .zero]
++
++def run (p : Form) (d : Proof) : Option ((Expr × Expr × Expr) × Nat) := do
++  if !(p.scoped 0 0) || !(Theory.pa.permits p) then failure else
++    let action : M (Expr × Expr × Expr) := do
++      let pe ← formM p
++      let (de,h) ← emit (← nilM) p pe d
++      return (pe,de,← aM ``acceptOk #[pe,de,reflTrue,reflTrue,h])
++    let (res,cache) ← action.run {}
++    return (res,cache.size)
++
++def install (target cert theoremName : Name) : Elab.Command.CommandElabM Unit := do
++  let env ← getEnv
++  let .ok (rawTarget,.form p) := Direct.readDataDef env target ``Form | throwError "malformed target data"
++  let .ok (rawCert,.proof d) := Direct.readDataDef env cert ``Proof | throwError "malformed cert data"
++  let some ((te,de,value),_) := run p d | throwError "no certificate-specific proof"
++  unless te == rawTarget && de == rawCert do throwError "exact constructor-data mismatch"
++  let expected := checkedType (.const target []) (.const cert [])
++  let ty := checkedType te de
++  let .ok true := Kernel.isDefEq env {} ty expected | throwError "certificate-specific type mismatch"
++  Elab.Command.liftCoreM <| addDecl (.thmDecl {name:=theoremName,levelParams:=[],type:=expected,value:=value})
++  unless (← collectAxioms theoremName).isEmpty do throwError "unexpected proof axiom"
++end PeanisMeta.Checked
+diff --git a/Peanis/Direct.lean b/Peanis/Direct.lean
+new file mode 100644
+index 0000000..680740f
+--- /dev/null
++++ b/Peanis/Direct.lean
+@@ -0,0 +1,293 @@
++import Peanis.Kernel
++import Peanis.Correctness
++import Lean.Elab.Command
++import Lean.Util.CollectAxioms
++import Std.Data.HashMap
++
++namespace PeanisMeta.Direct
++open Peanis Lean
++set_option maxRecDepth 16384
++set_option genInjectivity false
++
++-- Only data constructors are recognized, never arbitrary computation/evaluation.
++inductive Tag where
++  | termVar | termZero | termSucc | termAdd | termMul
++  | formBot | formEq | formMem | formImp | formAllN | formAllS
++  | lawRefl | lawInjective | lawNonzero | lawAddZero | lawAddSucc | lawMulZero | lawMulSucc
++  | proofHole | proofHyp | proofLaw | proofIntro | proofApp | proofDne | proofGenN | proofGenS
++  | proofSpecN | proofSpecS | proofSubst | proofInd | proofComp
++  deriving DecidableEq, Repr
++def tagOf (n : Name) : Option Tag :=
++  [(``Term.var,.termVar),(``Term.zero,.termZero),(``Term.succ,.termSucc),(``Term.add,.termAdd),(``Term.mul,.termMul),
++    (``Form.bot,.formBot),(``Form.eq,.formEq),(``Form.mem,.formMem),(``Form.imp,.formImp),(``Form.allN,.formAllN),(``Form.allS,.formAllS),
++    (``Law.refl,.lawRefl),(``Law.injective,.lawInjective),(``Law.nonzero,.lawNonzero),(``Law.addZero,.lawAddZero),(``Law.addSucc,.lawAddSucc),(``Law.mulZero,.lawMulZero),(``Law.mulSucc,.lawMulSucc),
++    (``Proof.hole,.proofHole),(``Proof.hyp,.proofHyp),(``Proof.law,.proofLaw),(``Proof.intro,.proofIntro),(``Proof.app,.proofApp),(``Proof.dne,.proofDne),(``Proof.genN,.proofGenN),(``Proof.genS,.proofGenS),(``Proof.specN,.proofSpecN),(``Proof.specS,.proofSpecS),(``Proof.subst,.proofSubst),(``Proof.ind,.proofInd),(``Proof.comp,.proofComp)]
++    |>.findSome? fun (k,t) => if k == n then some t else none
++
++def arity : Tag → Nat
++  | .termZero | .formBot | .proofHole | .proofHyp => 0
++  | .termVar | .termSucc | .formAllN | .formAllS | .lawRefl | .lawNonzero
++  | .lawAddZero | .lawMulZero | .proofLaw | .proofIntro | .proofDne | .proofGenN
++  | .proofGenS | .proofInd | .proofComp => 1
++  | .termAdd | .termMul | .formEq | .formMem | .formImp | .lawInjective
++  | .lawAddSucc | .lawMulSucc => 2
++  | .proofApp | .proofSpecN | .proofSpecS => 3
++  | .proofSubst => 5
++
++inductive Value where
++  | nat (n : Nat)
++  | term (t : Peanis.Term)
++  | form (p : Form)
++  | law (l : Law)
++  | proof (d : Proof)
++  | pending (t : Tag) (args : List Value)
++
++def construct : Tag → List Value → Option Value
++  | .termVar,[.nat n] => some (.term (.var n))
++  | .termZero,[] => some (.term .zero)
++  | .termSucc,[.term a] => some (.term (.succ a))
++  | .termAdd,[.term a,.term b] => some (.term (.add a b))
++  | .termMul,[.term a,.term b] => some (.term (.mul a b))
++  | .formBot,[] => some (.form .bot)
++  | .formEq,[.term a,.term b] => some (.form (.eq a b))
++  | .formMem,[.term a,.nat i] => some (.form (.mem a i))
++  | .formImp,[.form a,.form b] => some (.form (.imp a b))
++  | .formAllN,[.form p] => some (.form (.allN p))
++  | .formAllS,[.form p] => some (.form (.allS p))
++  | .lawRefl,[.term a] => some (.law (.refl a))
++  | .lawInjective,[.term a,.term b] => some (.law (.injective a b))
++  | .lawNonzero,[.term a] => some (.law (.nonzero a))
++  | .lawAddZero,[.term a] => some (.law (.addZero a))
++  | .lawAddSucc,[.term a,.term b] => some (.law (.addSucc a b))
++  | .lawMulZero,[.term a] => some (.law (.mulZero a))
++  | .lawMulSucc,[.term a,.term b] => some (.law (.mulSucc a b))
++  | .proofHole,[] => some (.proof .hole)
++  | .proofHyp,[] => some (.proof .hyp)
++  | .proofLaw,[.law l] => some (.proof (.law l))
++  | .proofIntro,[.proof d] => some (.proof (.intro d))
++  | .proofApp,[.form a,.proof f,.proof x] => some (.proof (.app a f x))
++  | .proofDne,[.proof d] => some (.proof (.dne d))
++  | .proofGenN,[.proof d] => some (.proof (.genN d))
++  | .proofGenS,[.proof d] => some (.proof (.genS d))
++  | .proofSpecN,[.form p,.term t,.proof d] => some (.proof (.specN p t d))
++  | .proofSpecS,[.form p,.nat i,.proof d] => some (.proof (.specS p i d))
++  | .proofSubst,[.form p,.term a,.term b,.proof e,.proof d] => some (.proof (.subst p a b e d))
++  | .proofInd,[.form p] => some (.proof (.ind p))
++  | .proofComp,[.form p] => some (.proof (.comp p))
++  | _,_ => none
++
++def makeConst (t : Tag) : Option Value :=
++  if arity t == 0 then construct t [] else some (.pending t [])
++
++def apply : Value → Value → Option Value
++  | .pending t as,a =>
++    let args := as ++ [a]
++    if args.length < arity t then some (.pending t args)
++    else if args.length == arity t then construct t args else none
++  | _,_ => none
++
++
++abbrev DecodeM := StateM (Std.HashMap Expr (Option Value))
++
++def decodeExpr : Expr → DecodeM (Option Value)
++  | e => do
++    let cache ← get
++    if let some v := cache[e]? then return v
++    let v ← match _he : e with
++      | .const n us => pure (if us.isEmpty then (tagOf n).bind makeConst else none)
++      | .app f a =>
++        let fv ← decodeExpr f
++        let av ← decodeExpr a
++        pure (do apply (← fv) (← av))
++      | .lit (.natVal n) => pure (some (.nat n))
++      | _ => pure none
++    modify (·.insert e v)
++    return v
++termination_by e => sizeOf e
++decreasing_by
++  all_goals
++    simp_wf
++    change _ < sizeOf e
++    rw [_he]
++    simp
++    omega
++
++def decode (e : Expr) : Option Value := (decodeExpr e).run' {}
++
++def c (n : Name) (us : List Level := []) : Expr := .const n us
++def a (n : Name) (xs : Array Expr) (us : List Level := []) : Expr := mkAppN (c n us) xs
++def pa : Expr := c ``Theory.pa
++def qNil : Expr := a ``List.nil #[c ``Form] [.zero]
++def reflTrue : Expr := a ``Eq.refl #[c ``Bool,c ``Bool.true] [.succ .zero]
++def deriveType (g p : Expr) : Expr := a ``Derives #[pa,g,p]
++
++-- The emitter is an untrusted proof-term producer. Only the stock kernel
++-- declaration gate below grants theorem acceptance.
++abbrev M := StateT (Std.HashMap Expr Expr) Option
++
++def intern (e : Expr) : M Expr := do
++  let s ← get
++  match s[e]? with
++  | some old => return old
++  | none => set (s.insert e e); return e
++
++def cM (n : Name) (us : List Level := []) : M Expr := intern (.const n us)
++def aM (n : Name) (xs : Array Expr) (us : List Level := []) : M Expr := do
++  let f ← cM n us
++  xs.foldlM (fun f x => intern (.app f x)) f
++def natM (n : Nat) : M Expr := intern (.lit (.natVal n))
++
++def termM : Peanis.Term → M Expr
++  | .var n => do aM ``Peanis.Term.var #[← natM n]
++  | .zero => cM ``Peanis.Term.zero
++  | .succ x => do aM ``Peanis.Term.succ #[← termM x]
++  | .add x y => do aM ``Peanis.Term.add #[← termM x,← termM y]
++  | .mul x y => do aM ``Peanis.Term.mul #[← termM x,← termM y]
++def formM : Form → M Expr
++  | .bot => cM ``Form.bot
++  | .eq x y => do aM ``Form.eq #[← termM x,← termM y]
++  | .mem x i => do aM ``Form.mem #[← termM x,← natM i]
++  | .imp p q => do aM ``Form.imp #[← formM p,← formM q]
++  | .allN p => do aM ``Form.allN #[← formM p]
++  | .allS p => do aM ``Form.allS #[← formM p]
++def lawM : Law → M Expr
++  | .refl t => do aM ``Law.refl #[← termM t]
++  | .injective x y => do aM ``Law.injective #[← termM x,← termM y]
++  | .nonzero t => do aM ``Law.nonzero #[← termM t]
++  | .addZero t => do aM ``Law.addZero #[← termM t]
++  | .addSucc x y => do aM ``Law.addSucc #[← termM x,← termM y]
++  | .mulZero t => do aM ``Law.mulZero #[← termM t]
++  | .mulSucc x y => do aM ``Law.mulSucc #[← termM x,← termM y]
++
++/-- Reify every certificate constructor exactly, using the same shared
++expression representation as the direct emitter. -/
++def proofM : Proof → M Expr
++  | .hole => cM ``Proof.hole
++  | .hyp => cM ``Proof.hyp
++  | .law l => do aM ``Proof.law #[← lawM l]
++  | .intro d => do aM ``Proof.intro #[← proofM d]
++  | .app q f x => do aM ``Proof.app #[← formM q,← proofM f,← proofM x]
++  | .dne d => do aM ``Proof.dne #[← proofM d]
++  | .genN d => do aM ``Proof.genN #[← proofM d]
++  | .genS d => do aM ``Proof.genS #[← proofM d]
++  | .specN p t d => do aM ``Proof.specN #[← formM p,← termM t,← proofM d]
++  | .specS p i d => do aM ``Proof.specS #[← formM p,← natM i,← proofM d]
++  | .subst p a b e d => do aM ``Proof.subst #[← formM p,← termM a,← termM b,← proofM e,← proofM d]
++  | .ind p => do aM ``Proof.ind #[← formM p]
++  | .comp p => do aM ``Proof.comp #[← formM p]
++
++def reifyInputs (p : Form) (d : Proof) : Option (Expr × Expr) := do
++  let act : M (Expr × Expr) := do
++    let pe ← formM p
++    let de ← proofM d
++    return (pe,de)
++  let (pair,_) ← act.run {}
++  return pair
++/-- Keep exact contexts and all tail expressions shared. Membership traversal
++never reconstructs lists or formula quotation. -/
++structure Ctx where
++  forms : List Form
++  cells : List (Form × Expr × Expr)
++  expr : Expr
++
++def nilM : M Ctx := do
++  let e ← aM ``List.nil #[← cM ``Form] [.zero]
++  return ⟨[],[],e⟩
++def consM (p : Form) (pe : Expr) (g : Ctx) : M Ctx := do
++  let e ← aM ``List.cons #[← cM ``Form,pe,g.expr] [.zero]
++  return ⟨p::g.forms,(p,pe,g.expr)::g.cells,e⟩
++def ctxM : List Form → M Ctx
++  | [] => nilM
++  | p::ps => do consM p (← formM p) (← ctxM ps)
++
++def memberM (p : Form) (pe : Expr) : List (Form × Expr × Expr) → M Expr
++  | [] => failure
++  | (q,qe,tail)::qs => do
++    if p == q then
++      aM ``List.Mem.head #[← cM ``Form,pe,tail] [.zero]
++    else
++      aM ``List.Mem.tail #[← cM ``Form,pe,qe,tail,← memberM p pe qs] [.zero]
++
++def emitM (g : Ctx) (p : Form) (pe : Expr) :
++    Proof → M Expr
++  | .hole => failure
++  | .hyp => do aM ``Derives.hyp #[pa,g.expr,pe,← memberM p pe g.cells]
++  | .law l => do
++    if p == l.claim then aM ``Derives.law #[pa,g.expr,← lawM l] else failure
++  | .intro d => do
++    let .imp q r := p | failure
++    if !(Theory.pa.permits q) then failure else do
++      let qe ← formM q
++      let re ← formM r
++      let h ← emitM (← consM q qe g) r re d
++      aM ``Derives.intro #[pa,qe,g.expr,re,reflTrue,h]
++  | .app q f x => do
++    if !(Theory.pa.permits q) then failure else do
++      let qe ← formM q
++      let hf ← emitM g (.imp q p) (← aM ``Form.imp #[qe,pe]) f
++      let hx ← emitM g q qe x
++      aM ``Derives.app #[pa,qe,g.expr,pe,reflTrue,hf,hx]
++  | .dne d => do
++    let q := p.neg.neg
++    let h ← emitM g q (← formM q) d
++    aM ``Derives.dne #[pa,g.expr,pe,h]
++  | .genN d => do
++    let .allN q := p | failure
++    let qg := g.forms.map Form.upN
++    let qe ← formM q
++    let h ← emitM (← ctxM qg) q qe d
++    aM ``Derives.genN #[pa,qe,g.expr,h]
++  | .genS _ => failure
++  | .specN q t d => do
++    if !(Theory.pa.permits q) || p != q.atN t then failure else do
++      let qe ← formM q
++      let h ← emitM g (.allN q) (← aM ``Form.allN #[qe]) d
++      aM ``Derives.specN #[pa,qe,g.expr,← termM t,reflTrue,h]
++  | .specS .. => failure
++  | .subst q x y e d => do
++    if !(Theory.pa.permits q) || p != q.atN y then failure else do
++      let eq := Form.eq x y
++      let src := q.atN x
++      let h₁ ← emitM g eq (← aM ``Form.eq #[← termM x,← termM y]) e
++      let h₂ ← emitM g src (← formM src) d
++      aM ``Derives.subst #[pa,g.expr,← termM x,← termM y,← formM q,reflTrue,h₁,h₂]
++  | .ind q => do
++    if Theory.pa.permits q && q.arith && p == q.inductionAx then
++      aM ``Derives.ind #[pa,g.expr,← formM q,reflTrue,reflTrue]
++    else failure
++  | .comp _ => failure
++
++def run (p : Form) (d : Proof) : Option ((Expr × Expr) × Nat) := do
++  let action : M (Expr × Expr) := do
++    let pe ← formM p
++    let g ← nilM
++    let pr ← emitM g p pe d
++    return (deriveType g.expr pe,pr)
++  let (res,cache) ← action.run {}
++  return (res,cache.size)
++
++def readDataDef (env : Environment) (n ty : Name) : Except String (Expr × Value) := do
++  let some (.defnInfo d) := env.find? n | throw s!"missing data definition {n}"
++  if !d.levelParams.isEmpty || d.type != .const ty [] || d.safety != .safe then
++    throw s!"not a safe monomorphic data definition {n}"
++  let some v := decode d.value | throw s!"unsupported constructor data {n}"
++  return (d.value,v)
++
++/-- Build a closed direct PA proof for precisely the actual elaborated target
++definition. Stock Kernel.isDefEq compares emitter type to actual target,
++then official addDecl checks emitted proof value. The zero-axiom audit is
++separate. No compiled Boolean result is used as a proof. -/
++def install (target cert theoremName : Name) : Elab.Command.CommandElabM Unit := do
++  let env ← getEnv
++  let .ok (rawTarget,.form p) := readDataDef env target ``Form | throwError "direct verifier: malformed target data"
++  let .ok (rawCert,.proof d) := readDataDef env cert ``Proof | throwError "direct verifier: malformed proof data"
++  let some (targetData,certData) := reifyInputs p d | throwError "direct verifier: could not reify exact inputs"
++  unless targetData == rawTarget && certData == rawCert do
++    throwError "direct verifier: data roundtrip mismatch"
++  let some ((ty,value),_) := run p d | throwError "direct verifier: no PA derivation"
++  let expected := deriveType qNil (.const target [])
++  let .ok true := Kernel.isDefEq env {} ty expected | throwError "direct verifier: exact target type mismatch"
++  Elab.Command.liftCoreM <| addDecl (.thmDecl {name:=theoremName,levelParams:=[],type:=expected,value:=value})
++  unless (← collectAxioms theoremName).isEmpty do throwError "direct verifier: unexpected proof axiom"
++
++end PeanisMeta.Direct
+\ No newline at end of file
+diff --git a/Peanis/Export.lean b/Peanis/Export.lean
+index 9706acb..30b25cf 100644
+--- a/Peanis/Export.lean
++++ b/Peanis/Export.lean
+@@ -2,6 +2,7 @@ import Peanis.Translation
+ import Peanis.Sharing
+ import Peanis.Analysis.Semantics
+ import Peanis.Replay
++import Peanis.Direct
+ 
+ namespace Peanis.Export
+ set_option genInjectivity false
+@@ -249,4 +250,77 @@ def sourceWith (m : Theory) (p : Form) (d : Proof) (support evidence : String)
+ def source (m : Theory) (p : Form) (d : Proof) (estimate : Option Analysis.Estimate := none) : String :=
+   sourceWith m p d "" "" estimate
+ 
++
++/-- Optional direct stock PA replay prototype. The target and certificate
++are the same generated constructor tables; a direct Derives witness is
++emitted by untrusted meta code and checked as a closed official-kernel
++declaration. There is no reliance on a compiled Boolean proof. Legacy
++source remains unchanged for non-PA or estimate obligations. -/
++def sourceDirect (p : Form) (d : Proof) : String :=
++  let direct := statement 0 0 (translate p)
++  let neg := statement 0 0 (negative p)
++  let compact := neg.utf8ByteSize > 65536 || direct.utf8ByteSize > 65536
++  let unchanged := direct == neg
++  let neg := if compact then "(Peanis.negative target).denote Peanis.emptyEnv" else neg
++  let direct := if compact then
++      if unchanged then neg else "(Peanis.translate target).denote Peanis.emptyEnv"
++    else direct
++  let exportDecl := if unchanged then
++      "theorem exported :\n    " ++ direct ++ " :=\n  exportedNegative\n"
++    else
++      "theorem exported (em : ∀ P : Prop, P ∨ ¬P) :\n    " ++ direct ++
++      " :=\n  (Peanis.translation_iff em target Peanis.emptyEnv).mp (paSound Peanis.emptyEnv)\n"
++  "-- Self-contained direct stock PA certificate (experimental). Use Lean 4.33.1.\n-- Receipt schema peanis/direct-pa/v1: direct Derives proof, no Replay.verified Bool theorem.\n" ++
++  "import Lean.Elab.Command\nimport Lean.Util.CollectAxioms\nimport Std.Data.HashMap\n\n" ++
++  library ++ "\n\n" ++ inlineModule (include_str "Direct.lean") ++
++  "\n\nnamespace Replay\nset_option Elab.async false\nset_option maxRecDepth 16384\nset_option maxHeartbeats 32000000\n" ++
++  s!"def target : Peanis.Form :=\n  {shared (fm p)}\nnoncomputable def certificate : Peanis.Proof :=\n  {shared (pf d)}\n" ++
++  "run_cmd PeanisMeta.Direct.install ``target ``certificate `Replay.directProof\n" ++
++  "theorem paProof : target.scoped 0 0 ∧ target.firstOrder ∧ Peanis.Derives .pa [] target :=\n  ⟨rfl,rfl,directProof⟩\n" ++
++  "theorem paSound (ρ : Peanis.Env) : Peanis.Holds ρ target :=\n  Peanis.sound directProof ρ (fun _ mem => nomatch mem)\n" ++
++  "theorem paConsistent : ¬ Peanis.Derives .pa [] .bot := Peanis.consistent .pa\n" ++
++  "theorem exportedNegative :\n    " ++ neg ++ " :=\n  (Peanis.negative_iff target Peanis.emptyEnv).mp (paSound Peanis.emptyEnv)\n" ++
++  exportDecl ++ "\n#print axioms directProof\n#print axioms paProof\n#print axioms paSound\n#print axioms paConsistent\n#print axioms exportedNegative\n#print axioms exported\n" ++
++  "open Lean in\nrun_cmd do\n  for n in [``directProof, ``paProof, ``paSound, ``paConsistent, ``exportedNegative, ``exported] do\n" ++
++  "    let deps ← collectAxioms n\n    unless deps.isEmpty do throwError \"unexpected axioms {deps}\"\n" ++
++  "end Replay\n"
++
++/-- Conservative hybrid policy, using only the primitive certificate tree
++size. The result chooses a proof producer, never a logical theory. -/
++def preferChecked (d : Proof) : Bool := cost d >= 256
++
++/-- Stock-only certificate-specific receipt, preserving the exact Peanis
++accept theorem and all five remaining audited legacy semantic statements.
++The producer is untrusted; the exact raw target/certificate and theorem
++proof value are checked by official stock Lean. -/
++def sourceChecked (p : Form) (d : Proof) : String :=
++  let direct := statement 0 0 (translate p)
++  let neg := statement 0 0 (negative p)
++  let compact := neg.utf8ByteSize > 65536 || direct.utf8ByteSize > 65536
++  let unchanged := direct == neg
++  let neg := if compact then "(Peanis.negative target).denote Peanis.emptyEnv" else neg
++  let direct := if compact then
++      if unchanged then neg else "(Peanis.translate target).denote Peanis.emptyEnv"
++    else direct
++  let exportDecl := if unchanged then
++      "theorem exported :\n    " ++ direct ++ " :=\n  exportedNegative\n"
++    else
++      "theorem exported (em : ∀ P : Prop, P ∨ ¬P) :\n    " ++ direct ++
++      " :=\n  Peanis.export_correct verified Peanis.emptyEnv em\n"
++  "-- Self-contained certificate-specific stock PA proof. Use Lean 4.33.1.\n-- Receipt schema peanis/checked-pa/v1: exact Replay.verified and all legacy semantic outputs.\n" ++
++  "import Lean.Elab.Command\nimport Lean.Util.CollectAxioms\nimport Std.Data.HashMap\n\n" ++
++  library ++ "\n\n" ++ inlineModule (include_str "Direct.lean") ++
++  "\n\n" ++ inlineModule (include_str "Checked.lean") ++
++  "\n\nnamespace Replay\nset_option Elab.async false\nset_option maxRecDepth 16384\nset_option maxHeartbeats 32000000\n" ++
++  s!"def target : Peanis.Form :=\n  {shared (fm p)}\nnoncomputable def certificate : Peanis.Proof :=\n  {shared (pf d)}\n" ++
++  "run_cmd PeanisMeta.Checked.install ``target ``certificate `Replay.verified\n" ++
++  "theorem paProof : target.scoped 0 0 ∧ target.firstOrder ∧ Peanis.Derives .pa [] target :=\n  (Peanis.accept_iff (m := .pa) (p := target)).mp ⟨certificate,verified⟩\n" ++
++  "theorem paSound (ρ : Peanis.Env) : Peanis.Holds ρ target :=\n  Peanis.accept_sound verified ρ\n" ++
++  "theorem paConsistent : ¬ Peanis.Derives .pa [] .bot := Peanis.consistent .pa\n" ++
++  "theorem exportedNegative :\n    " ++ neg ++ " :=\n  Peanis.export_negative verified Peanis.emptyEnv\n" ++
++  exportDecl ++ "\n#print axioms verified\n#print axioms paProof\n#print axioms paSound\n#print axioms paConsistent\n#print axioms exportedNegative\n#print axioms exported\n" ++
++  "open Lean in\nrun_cmd do\n  for n in [ ``verified, ``paProof, ``paSound, ``paConsistent, ``exportedNegative, ``exported] do\n" ++
++  "    let deps ← collectAxioms n\n    unless deps.isEmpty do throwError \"unexpected axioms {deps}\"\n" ++
++  "end Replay\n"
++
+ end Peanis.Export
+diff --git a/Peanis/Interface.lean b/Peanis/Interface.lean
+index 43a2ccc..00ae185 100644
+--- a/Peanis/Interface.lean
++++ b/Peanis/Interface.lean
+@@ -16,6 +16,20 @@ def replayPassed (exitCode : UInt32) (stdout : String) (estimate self : Bool) :
+   exitCode == 0 && names.all fun n =>
+     lines.contains ("'Replay." ++ n ++ "' does not depend on any axioms")
+ 
++def directReplayPassed (exitCode : UInt32) (stdout : String) : Bool :=
++  replayPassed exitCode stdout false false &&
++  ["directProof","paProof","paSound","paConsistent"].all fun n =>
++    ((stdout.replace "\r\n" "\n").splitOn "\n").contains
++      ("'Replay." ++ n ++ "' does not depend on any axioms")
++
++
++/-- Exact six audited results are required. No incidental success line
++or a direct-derivation-only receipt is accepted. -/
++def checkedReplayPassed (exitCode : UInt32) (stdout : String) : Bool :=
++  let names := ["verified","paProof","paSound","paConsistent","exportedNegative","exported"]
++  let lines := ((stdout.replace "\r\n" "\n").splitOn "\n").filter fun l => !l.isEmpty
++  exitCode == 0 && lines == names.map (fun n => "'Replay." ++ n ++ "' does not depend on any axioms")
++
+ def metadata : Json :=
+   let j := (Json.parse reference).toOption.getD Json.null
+   Json.mkObj [("name",j.getObjValD "name"),("version",j.getObjValD "version"),
+diff --git a/README.md b/README.md
+index 72f4ddc..e6bc7ae 100644
+--- a/README.md
++++ b/README.md
+@@ -26,6 +26,13 @@ A complete Peanis submission for the same task fits on one line.
+ 
+ Run the built executable directly for machine output. It lives at `.lake/build/bin/peanis` or `.lake\build\bin\peanis.exe` on Windows. `peanis help` lists commands, `peanis reference` describes the syntax and `peanis schema` prints [JSON Schema](docs/request.schema.json). The `serve` command accepts one request per line. Node 22 or newer is only needed for MCP, regeneration, and integration tests.
+ 
++## Experimental direct PA replay (unreleased candidate)
++
++The optional `verify-direct FILE TASK` and `emit-direct FILE TASK` commands
++use a shared direct PA derivation checked by official stock Lean; legacy
++`verify` and `emit` remain unchanged. The direct receipt schema is explicitly
++different and must not be substituted into a legacy Peanlib receipt. See
++[the direct PA prototype and trust boundary](docs/direct-pa.md).
+ ## What you can prove and export
+ 
+ | Capability | Try it | Guarantee |
+diff --git a/Tests.lean b/Tests.lean
+index 7df8b66..bb7c959 100644
+--- a/Tests.lean
++++ b/Tests.lean
+@@ -1,6 +1,9 @@
+ import Peanis.Protocol
+ import Peanis.Interface
+ import Tests.Self
++import Tests.Direct
++import Tests.DirectData
++import Tests.Checked
+ 
+ open Peanis Peanis.Protocol Lean
+ 
+diff --git a/Tests/Checked.lean b/Tests/Checked.lean
+new file mode 100644
+index 0000000..9620b40
+--- /dev/null
++++ b/Tests/Checked.lean
+@@ -0,0 +1,33 @@
++import Peanis.Checked
++import Peanis.Export
++import Peanis.Interface
++open Lean Peanis
++namespace PeanisMeta.CheckedTests
++def target : Peanis.Form := .eq .zero .zero
++def certificate : Peanis.Proof := .law (.refl .zero)
++
++run_cmd PeanisMeta.Checked.install ``target ``certificate `PeanisMeta.CheckedTests.verified
++theorem exactVerified : Peanis.accept .pa target certificate = true := verified
++
++run_cmd do
++  for n in [``PeanisMeta.Checked.hypOk, ``PeanisMeta.Checked.lawOk, ``PeanisMeta.Checked.introOk,
++    ``PeanisMeta.Checked.appOk, ``PeanisMeta.Checked.dneOk, ``PeanisMeta.Checked.genOk,
++    ``PeanisMeta.Checked.specOk, ``PeanisMeta.Checked.substOk, ``PeanisMeta.Checked.indOk,
++    ``PeanisMeta.Checked.acceptOk, ``verified, ``exactVerified] do
++    unless (← collectAxioms n).isEmpty do throwError "unexpected axiom on {n}"
++
++#eval show IO Unit from do
++  unless (PeanisMeta.Checked.run .bot .hole).isNone &&
++      (PeanisMeta.Checked.run .bot certificate).isNone &&
++      (PeanisMeta.Checked.run target certificate).isSome do
++    throw (IO.userError "certificate-specific generator accepts malformed proof")
++  let names := ["verified","paProof","paSound","paConsistent","exportedNegative","exported"]
++  let lines := String.intercalate "\n" (names.map fun n => "'Replay." ++ n ++ "' does not depend on any axioms") ++ "\n"
++  unless Peanis.Interface.checkedReplayPassed 0 lines &&
++      !Peanis.Interface.checkedReplayPassed 1 lines &&
++      !Peanis.Interface.checkedReplayPassed 0 (lines ++ "unexpected") &&
++      !Peanis.Interface.checkedReplayPassed 0 (lines.replace "'Replay.verified' does not depend on any axioms\n" "") &&
++      !Peanis.Export.preferChecked certificate do
++    throw (IO.userError "incorrect exact fast receipt policy")
++
++end PeanisMeta.CheckedTests
+diff --git a/Tests/Direct.lean b/Tests/Direct.lean
+new file mode 100644
+index 0000000..7304c53
+--- /dev/null
++++ b/Tests/Direct.lean
+@@ -0,0 +1,58 @@
++import Peanis.Direct
++import Peanis.Interface
++open Peanis Lean
++namespace Tests.Direct
++def target : Form := .eq .zero .zero
++def certificate : Proof := .law (.refl .zero)
++run_cmd PeanisMeta.Direct.install ``target ``certificate `Tests.Direct.proof
++theorem exact : Derives .pa [] target := proof
++#print axioms exact
++
++def badCert : Proof := .hole
++def otherTarget : Form := .bot
++-- Declared data with a computation instead of constructor syntax is not
++-- accepted by the restricted decoder, even if its value would be valid.
++def arbitraryCert (d : Proof := certificate) := d
++def indirectCert : Proof := arbitraryCert certificate
++
++run_cmd do
++  let env ← getEnv
++  let some (.defnInfo d) := env.find? ``indirectCert | throwError "missing indirect test"
++  if (PeanisMeta.Direct.decode d.value).isSome then throwError "indirect data was accepted"
++  for (p,d) in [(``target,``badCert),(``otherTarget,``certificate),(``target,``indirectCert)] do
++    let mut rejected := false
++    try
++      PeanisMeta.Direct.install p d `Tests.Direct.invalid
++    catch _ => rejected := true
++    unless rejected do throwError "invalid or wrong-target proof was accepted"
++  let axioms ← collectAxioms ``exact
++  unless axioms.isEmpty do throwError "direct test used axioms"
++
++#eval show IO Unit from do
++  let line n := "'Replay." ++ n ++ "' does not depend on any axioms\n"
++  let original := line "exportedNegative" ++ line "exported"
++  let direct := line "directProof" ++ line "paProof" ++ line "paSound" ++ line "paConsistent" ++ original
++  unless Interface.directReplayPassed 0 direct &&
++      !Interface.directReplayPassed 1 direct &&
++      !Interface.directReplayPassed 0 original &&
++      !Interface.directReplayPassed 0 (direct.replace (line "paSound") "") do
++    throw (IO.userError "incomplete direct stock audit acceptance")
++
++-- The untrusted proof-term generator lives outside the PA calculus
++-- namespace; its generated metaprogram equations may use standard Lean
++-- metatheory. Original Audit.lean remains unchanged, and every emitted
++-- proof theorem is still required to have an empty axiom closure.
++run_cmd do
++  let env ← getEnv
++  let mut count : Nat := 0
++  for (name,d) in env.constants do
++    if Name.isPrefixOf `PeanisMeta.Direct (privateToUserName name) then
++      if let .axiomInfo _ := d then throwError "generator declared an axiom {name}"
++      if d.isTheorem then
++        let deps ← collectAxioms name
++        unless deps.all (fun n => n == ``propext || n == ``Quot.sound || n == ``Classical.choice) do
++          throwError "unexpected generator theorem axioms {name}: {deps}"
++        count := count+1
++  unless count > 0 do throwError "generator audit saw no theorem declarations"
++  logInfo m!"audited {count} untrusted metaprogram theorems; actual PA witness remains zero axioms"
++end Tests.Direct
+\ No newline at end of file
+diff --git a/Tests/DirectData.lean b/Tests/DirectData.lean
+new file mode 100644
+index 0000000..55afc6a
+--- /dev/null
++++ b/Tests/DirectData.lean
+@@ -0,0 +1,196 @@
++import Peanis.Direct
++namespace Tests.DirectData
++open Peanis PeanisMeta.Direct
++
++inductive Tree where
++  | nat (n : Nat)
++  | constant (t : Tag)
++  | app (f a : Tree)
++  deriving DecidableEq, Repr
++
++def call (t : Tag) (args : List Tree) : Tree :=
++  args.foldl Tree.app (.constant t)
++
++def quoteTerm : Term → Tree
++  | .var n => call .termVar [.nat n]
++  | .zero => call .termZero []
++  | .succ a => call .termSucc [quoteTerm a]
++  | .add a b => call .termAdd [quoteTerm a,quoteTerm b]
++  | .mul a b => call .termMul [quoteTerm a,quoteTerm b]
++def quoteForm : Form → Tree
++  | .bot => call .formBot []
++  | .eq a b => call .formEq [quoteTerm a,quoteTerm b]
++  | .mem a i => call .formMem [quoteTerm a,.nat i]
++  | .imp a b => call .formImp [quoteForm a,quoteForm b]
++  | .allN p => call .formAllN [quoteForm p]
++  | .allS p => call .formAllS [quoteForm p]
++def quoteLaw : Law → Tree
++  | .refl a => call .lawRefl [quoteTerm a]
++  | .injective a b => call .lawInjective [quoteTerm a,quoteTerm b]
++  | .nonzero a => call .lawNonzero [quoteTerm a]
++  | .addZero a => call .lawAddZero [quoteTerm a]
++  | .addSucc a b => call .lawAddSucc [quoteTerm a,quoteTerm b]
++  | .mulZero a => call .lawMulZero [quoteTerm a]
++  | .mulSucc a b => call .lawMulSucc [quoteTerm a,quoteTerm b]
++def quoteProof : Proof → Tree
++  | .hole => call .proofHole []
++  | .hyp => call .proofHyp []
++  | .law l => call .proofLaw [quoteLaw l]
++  | .intro d => call .proofIntro [quoteProof d]
++  | .app a f x => call .proofApp [quoteForm a,quoteProof f,quoteProof x]
++  | .dne d => call .proofDne [quoteProof d]
++  | .genN d => call .proofGenN [quoteProof d]
++  | .genS d => call .proofGenS [quoteProof d]
++  | .specN p t d => call .proofSpecN [quoteForm p,quoteTerm t,quoteProof d]
++  | .specS p i d => call .proofSpecS [quoteForm p,.nat i,quoteProof d]
++  | .subst p a b e d => call .proofSubst [quoteForm p,quoteTerm a,quoteTerm b,quoteProof e,quoteProof d]
++  | .ind p => call .proofInd [quoteForm p]
++  | .comp p => call .proofComp [quoteForm p]
++
++def quoteV : Value → Tree
++  | .nat n => .nat n
++  | .term t => quoteTerm t
++  | .form p => quoteForm p
++  | .law l => quoteLaw l
++  | .proof d => quoteProof d
++  | .pending t args => call t (args.map quoteV)
++
++theorem construct_quote {t : Tag} {args : List Value} {v : Value}
++    (h : construct t args = some v) :
++    quoteV v = call t (args.map quoteV) := by
++  fun_cases construct t args <;> simp_all [construct,quoteV,quoteTerm,quoteForm,quoteLaw,quoteProof] <;> subst v <;> simp [quoteV,quoteTerm,quoteForm,quoteLaw,quoteProof]
++
++theorem const_quote (h : makeConst t = some v) :
++    quoteV v = .constant t := by
++  unfold makeConst at h
++  split at h
++  · simpa [call] using construct_quote h
++  · have he : Value.pending t [] = v := Option.some.inj h
++    subst v; simp [quoteV,call]
++
++theorem call_append (t : Tag) (as : List Tree) (x : Tree) :
++    call t (as ++ [x]) = .app (call t as) x := by
++  simp [call,List.foldl_append]
++
++theorem apply_quote {f x v : Value} (h : apply f x = some v) :
++    quoteV v = .app (quoteV f) (quoteV x) := by
++  cases f <;> simp [apply] at h
++  case pending t args =>
++    split at h
++    · have hv := Option.some.inj h
++      subst v
++      simp [quoteV,List.map_append,call_append]
++    · split at h
++      · simpa [quoteV,List.map_append,call_append] using construct_quote h
++      · contradiction
++
++
++/-- Same data constructor vocabulary as the actual integrated decoder. -/
++def tagName : Tag → Lean.Name
++  | .termVar => ``Term.var | .termZero => ``Term.zero
++  | .termSucc => ``Term.succ | .termAdd => ``Term.add | .termMul => ``Term.mul
++  | .formBot => ``Form.bot | .formEq => ``Form.eq | .formMem => ``Form.mem
++  | .formImp => ``Form.imp | .formAllN => ``Form.allN | .formAllS => ``Form.allS
++  | .lawRefl => ``Law.refl | .lawInjective => ``Law.injective
++  | .lawNonzero => ``Law.nonzero | .lawAddZero => ``Law.addZero
++  | .lawAddSucc => ``Law.addSucc | .lawMulZero => ``Law.mulZero | .lawMulSucc => ``Law.mulSucc
++  | .proofHole => ``Proof.hole | .proofHyp => ``Proof.hyp
++  | .proofLaw => ``Proof.law | .proofIntro => ``Proof.intro | .proofApp => ``Proof.app
++  | .proofDne => ``Proof.dne | .proofGenN => ``Proof.genN | .proofGenS => ``Proof.genS
++  | .proofSpecN => ``Proof.specN | .proofSpecS => ``Proof.specS | .proofSubst => ``Proof.subst
++  | .proofInd => ``Proof.ind | .proofComp => ``Proof.comp
++
++theorem tagOf_tagName (t : Tag) : tagOf (tagName t) = some t := by
++  cases t <;> decide
++
++/-- Accepted names are exactly the declared primitive data constructor names;
++no aliases, other constants or names with different structure. -/
++theorem tagOf_sound {n : Lean.Name} {t : Tag} (h : tagOf n = some t) :
++    tagName t = n := by
++  simp [tagOf,List.findSome?] at h
++  repeat' split at h
++  all_goals simp_all [tagName]
++  all_goals
++    rename_i hpair
++    obtain ⟨hn,ht⟩ := hpair
++    cases ht
++    rfl
++
++def evalTree : Tree → Option Value
++  | .constant t => makeConst t
++  | .nat n => some (.nat n)
++  | .app f a => do
++    apply (← evalTree f) (← evalTree a)
++
++theorem eval_quote {t : Tree} {v : Value} (h : evalTree t = some v) :
++    quoteV v = t := by
++  induction t generalizing v with
++  | constant t => exact const_quote h
++  | nat n =>
++    have h' := Option.some.inj h
++    subst v
++    simp [quoteV]
++  | app f a ihf iha =>
++    cases hf : evalTree f with
++    | none => simp [evalTree,hf] at h
++    | some fv =>
++      cases ha : evalTree a with
++      | none => simp [evalTree,hf,ha] at h
++      | some av =>
++        simp [evalTree,hf,ha] at h
++        rw [apply_quote h,ihf hf,iha ha]
++
++def rawTree : Tree → Lean.Expr
++  | .constant t => .const (tagName t) []
++  | .nat n => .lit (.natVal n)
++  | .app f a => .app (rawTree f) (rawTree a)
++
++/-- Independent exact syntax projection of raw stock Expr constructor trees.
++No binders, calls to definitions, or extra universe arguments. -/
++def projectRaw : Lean.Expr → Option Tree
++  | .const n us => if us.isEmpty then (tagOf n).map Tree.constant else none
++  | .lit (.natVal n) => some (.nat n)
++  | .app f x => do return .app (← projectRaw f) (← projectRaw x)
++  | _ => none
++
++theorem project_sound {e : Lean.Expr} {t : Tree} (h : projectRaw e = some t) :
++    rawTree t = e := by
++  induction e generalizing t with
++  | const n ls =>
++    cases ls with
++    | cons _ _ => simp [projectRaw] at h
++    | nil =>
++      cases ht : tagOf n with
++      | none => simp [projectRaw,ht] at h
++      | some tag =>
++        simp [projectRaw,ht] at h
++        subst t
++        simp [rawTree,tagOf_sound ht]
++  | lit l =>
++    cases l <;> simp [projectRaw] at h
++    next n => subst t; rfl
++  | app f x ihf ihx =>
++    cases hf : projectRaw f with
++    | none => simp [projectRaw,hf] at h
++    | some tf =>
++      cases hx : projectRaw x with
++      | none => simp [projectRaw,hf,hx] at h
++      | some tx =>
++        simp [projectRaw,hf,hx] at h
++        subst t
++        simp [rawTree,ihf hf,ihx hx]
++  | _ => simp [projectRaw] at h
++
++theorem exact_data_model {e : Lean.Expr} {t : Tree} {v : Value}
++    (h : projectRaw e = some t) (hv : evalTree t = some v) :
++    rawTree (quoteV v) = e := by rw [eval_quote hv, project_sound h]
++
++#print axioms project_sound
++#print axioms exact_data_model
++#print axioms tagOf_sound
++#print axioms tagOf_tagName
++#print axioms eval_quote
++#print axioms construct_quote
++#print axioms const_quote
++#print axioms apply_quote
++end Tests.DirectData
+\ No newline at end of file
+diff --git a/docs/direct-pa.md b/docs/direct-pa.md
+new file mode 100644
+index 0000000..5ce1c48
+--- /dev/null
++++ b/docs/direct-pa.md
+@@ -0,0 +1,129 @@
++# Direct PA replay candidate (unreleased, not production)
++
++The default command and existing v0.0.1 receipt contract are unchanged.
++This research candidate adds optional task-pinned modes:
++
++    peanis verify-direct FILE TASK
++    peanis emit-direct FILE TASK
++
++The original immutable-task check remains exact in normalized theory and
++formula. Both files are mandatory. The candidate proof data are untrusted.
++A valid proof of a different theorem, malformed request, hole or missing
++task is rejected. Keep original task and submission bytes, SHA256 hashes
++and generated standalone source in the outer receipt ledger; the CLI
++binds their exact normalized task meaning, not a claimed cryptographic ID.
++The response includes the normalized goal, checked theory and task pin
++status. Exact Mathlib import/source bridge audits remain independent.
++
++For closed PA goals without special estimate obligations, construct the
++same shared target/certificate tables as the legacy emitter. Decode the
++actual elaborated safe monomorphic Form and Proof definitions as only
++recognized Peanis constructor applications and Nat literals. No arbitrary
++Lean code or compiled Boolean result is accepted as proof. Produce a
++shared direct Derives .pa [] target proof term via an untrusted generator;
++official stock Kernel.isDefEq checks the emitted type against actual
++Replay.target and official stock addDecl kernel-checks the actual proof
++value. Require zero axioms for directProof, scoped/first-order paProof,
++paSound, paConsistent and both semantic exports. The proof generator need
++not be trusted for soundness; stock Lean is the same trust anchor as
++legacy replay. Expression hashing/sharing is merely a performance aid.
++
++The JSON successful direct result labels:
++
++- engine: direct-stock
++- receiptSchema: peanis/direct-pa/v1
++- verifiedBool: false
++- taskPinned: true, kernel: true, ok: true
++
++The standalone source header also identifies that schema. In this schema
++Replay.verified (the certificate-specific Boolean accept theorem) is NOT
++produced. Instead the same substantive scoped, first-order, PA consistency,
++derivability, semantic soundness and exported theorem statements are
++checked directly. It is not legacy receipt compatible. Before adopting it
++in Peanlib, introduce an explicit new ledger/gate version that verifies
++these exact PA and source-bridge statements, task/proof/source identity
++and zero axioms, never silently labels it as the old receipt form.
++Existing pinned v0.0.1 receipts and production stock gate remain untouched.
++
++If direct input is unsupported (ACA0 or special estimate evidence), or its
++stock replay fails, verify-direct falls back to the ordinary stock verifier
++with explicit engine legacy-stock-fallback, receiptSchema peanis/legacy/v0,
++and verifiedBool true only if the legacy gate succeeds. ACA0 remains ACA0,
++not a PA result, and is not eligible for Peanlib PA credit. emit-direct
++emits labelled legacy source for those unsupported cases. There is no
++silent theory switch. Failed direct replay transcripts are kept with
++fallback response. Experimental subprocesses are limited to 4096 MiB.
++
++Source file changes: Peanis/Direct.lean contains the separate untrusted PeanisMeta.Direct namespace, constructor-data and
++hash-consed emitter; Peanis/Export.lean adds separate sourceDirect;
++Main.lean adds optional commands; Peanis/Interface.lean distinguishes
++complete direct stock audits; Tests/Direct.lean tests the exact proof and
++rejects holes, wrong goals, non-data expressions and incomplete audit
++transcripts. Peanis/Kernel.lean, all original PA metatheory, and Audit.lean unchanged. The untrusted metaprogram has a separate standard-metatheory-only generated-theorem audit in Tests.Direct; its actual emitted PA proof closure is always strictly zero axioms.
++
++No release, push, production pin change or slean trust claim. Stock-only
++direct checking is the intended potential Peanis v0.0.2 path. A future
++faster kernel must independently prove its relevant implementation
++acceptance soundness; performance tests alone do not change that boundary.
++## Downstream Peanlib receipt migration (proposal only)
++
++The current Peanlib tools/records.mjs audit and tools/premise.mjs are
++deliberately legacy-only: they expect Replay.verified, append PA.lean.inc,
++require the exact two legacy imports and match the legacy export proof
++syntax. Do NOT relax these checks or reuse old reportReplay for direct data.
++
++A separate version-dispatched reportDirectReplay is appropriate only after
++Peanis release/pin approval. It should require all of:
++
++- exact direct-pa/v1 schema, direct-stock engine, verifiedBool=false,
++  official Lean 4.33.1 and exact new approved checker pin;
++- successful kernel/ok, empty issues, checked theory PA, exact normalized
++  source/task/goal binding, immutable input task and proof bytes, proper
++  proof and emitted standalone SHA256 hashes;
++- no appended PA.lean.inc (direct source already defines these theorems);
++  exact pinned allowed imports Lean.Elab.Command, Lean.Util.CollectAxioms,
++  Std.Data.HashMap; retain no sorry/admit/native_decide/choice/axiom gate;
++- exact standalone and verification stdout audit lines for directProof,
++  paProof, paSound, paConsistent, exportedNegative, exported, all zero axioms
++  and no extra stdout/stderr; directProof must have exact
++  Derives .pa [] target and paProof exact scoped/firstOrder/Derives type;
++- distinct direct export premise parser: exact negative body
++  (Peanis.negative_iff target Peanis.emptyEnv).mp (paSound Peanis.emptyEnv);
++  ordinary body exportedNegative when statement equal, otherwise
++  (Peanis.translation_iff em target Peanis.emptyEnv).mp (paSound Peanis.emptyEnv)
++  with the same explicit excluded-middle premise as legacy;
++- unchanged exact Mathlib source-import/type-dependency/equivalence gate
++  and independently replay every new proof before adding coverage credit.
++
++The prototype intentionally does not modify any current Peanlib file or
++reportReplay behavior. Fallback remains old schema and ordinary receipt
++procedure, never PA credit for ACA0. The new schema is an explicit migration,
++not evidence that the certificate-specific legacy verified Bool theorem
++was proved; it is deliberately absent.
++## Certificate-specific stock path (future v0.0.2 candidate)
++
++The experimental `verify-fast FILE TASK` mode selects the original
++stock receipt for small primitive certificates (under 256 nodes) and
++the exact certificate-specific stock path on larger PA certificates
++with no additional estimate. `verify-checked FILE TASK` forces the new
++path for any supported PA certificate. Neither uses slean. The
++corresponding `emit-fast` / `emit-checked` commands are task-pinned.
++If the verification falls back, use its explicitly returned
++`emitCommand` (the original `emit` command for a legacy receipt).
++Do not silently treat a new schema as the old replay format.
++
++The new receipt schema `peanis/checked-pa/v1` returns engine
++`certificate-stock` and `verifiedBool: true`. Its unchanged constructor
++tables are decoded, hash-consed and reconstructed exactly. Each
++certificate constructor has an independently stock-checked,
++zero-axiom theorem for its original `check .pa Γ goal cert = true`
++judgment. The metaprogram builds these proofs and the exact top-level
++`accept .pa target certificate = true`; the stock kernel checks
++the ACTUAL proof value at the exact original type. The proof producer
++is untrusted. The six original receipt theorem types are independently
++matched: verified, paProof, paSound, paConsistent, exportedNegative,
++exported. Their saved theorem closures must be zero axioms and the
++standalone audit reports exactly those six lines. The normal legacy
++`verify` / `emit` commands remain unchanged until full release adoption.
++This is an isolated stock-only research candidate, not a published
++release or a production Peanlib pin update.
+diff --git a/docs/interface.json b/docs/interface.json
+index 0f4e0e2..7402b79 100644
+--- a/docs/interface.json
++++ b/docs/interface.json
+@@ -35,6 +35,14 @@
+       "emit FILE [TASK]",
+       "Write a self-contained Lean file to stdout."
+     ],
++    [
++      "verify-direct FILE TASK",
++      "UNRELEASED option: official-stock direct PA derivation, task pin required. New receipt schema; unsupported or failed direct replay uses labelled legacy stock fallback."
++    ],
++    [
++      "emit-direct FILE TASK",
++      "UNRELEASED option: standalone direct stock PA source with explicit direct receipt schema, or labelled legacy source for unsupported modes."
++    ],
+     [
+       "expand FILE [TASK]",
+       "Return the checked primitive JSON proof with every dependency included."
+@@ -86,6 +94,22 @@
+     [
+       "version",
+       "Print release and Lean versions as JSON."
++    ],
++    [
++      "verify-fast FILE TASK",
++      "Experimental hybrid stock-only proof receipt, exact certificate checked for large PA proofs; small or unsupported proofs use labelled legacy stock. Retain the actual emitCommand named in the result."
++    ],
++    [
++      "emit-fast FILE TASK",
++      "Emit the deterministic hybrid route; if verify-fast falls back, use the response's emitCommand instead."
++    ],
++    [
++      "verify-checked FILE TASK",
++      "Force experimental exact certificate-specific stock receipt for supported PA proofs, with labelled legacy fallback."
++    ],
++    [
++      "emit-checked FILE TASK",
++      "Emit standalone certificate-specific exact proof when supported; otherwise unchanged legacy source."
+     ]
+   ],
+   "notation": {
+diff --git a/scripts/checked-regression.py b/scripts/checked-regression.py
+new file mode 100644
+index 0000000..5c7d996
+--- /dev/null
++++ b/scripts/checked-regression.py
+@@ -0,0 +1,64 @@
++import json, os, pathlib, subprocess, sys, time
++root=pathlib.Path.cwd()
++out=root/"checked-fixtures"
++out.mkdir(exist_ok=True)
++binary=root/".lake"/"build"/"bin"/("peanis.exe" if os.name=="nt" else "peanis")
++medium=pathlib.Path(sys.argv[1])
++large=pathlib.Path(sys.argv[2])
++def task_for(src,label):
++ x=json.loads(src.read_text(encoding="utf-8-sig"));x[2]="?";p=out/(label+"-task.json");p.write_text(json.dumps(x,separators=(",",":")),encoding="utf-8");return p
++def fixture(name,data):
++ p=out/name;p.write_text(json.dumps(data,separators=(",",":")),encoding="utf-8");return p
++small=root/"Examples"/"induction.json";smallTask=task_for(small,"small")
++lib=root/"Examples"/"library.json";libTask=task_for(lib,"library")
++rat=root/"Examples"/"rational_error.json";ratTask=task_for(rat,"rational")
++aca=fixture("aca.json",["aca0",["=",0,0],"rfl"]);acaTask=task_for(aca,"aca")
++bad=out/"malformed.json";bad.write_text('["pa",',encoding="utf-8")
++cases=[
++ ("small-forced",["verify-checked",small,smallTask],0,"certificate-stock"),
++ ("small-hybrid",["verify-fast",small,smallTask],0,"legacy-stock-small"),
++ ("library-forced",["verify-checked",lib,libTask],0,"certificate-stock"),
++ ("medium-hybrid",["verify-fast",medium/"proof.json",medium/"task.json"],0,"certificate-stock"),
++ ("large-hybrid",["verify-fast",large/"proof.json",large/"task.json"],0,"certificate-stock"),
++ ("estimate-fallback",["verify-fast",rat,ratTask],0,"legacy-stock-fallback"),
++ ("aca-fallback",["verify-checked",aca,acaTask],0,"legacy-stock-fallback"),
++ ("hole",["verify-checked",smallTask,smallTask],1,None),
++ ("cross-target",["verify-fast",lib,smallTask],1,None),
++ ("malformed",["verify-fast",bad,smallTask],1,None),
++ ("missing-task",["verify-fast",small],1,None),
++ ("legacy-small",["verify",small,smallTask],0,None)]
++rows=[]
++names=["verified","paProof","paSound","paConsistent","exportedNegative","exported"]
++expected=[f"'Replay.{n}' does not depend on any axioms" for n in names]
++def run(args):
++ t=time.monotonic();p=subprocess.run([str(binary),*map(str,args)],cwd=root,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=150)
++ return p,round((time.monotonic()-t)*1000)
++for label,args,rc,engine in cases:
++ p,ms=run(args)
++ (out/(label+".stdout.json")).write_bytes(p.stdout);(out/(label+".stderr")).write_bytes(p.stderr)
++ try: j=json.loads(p.stdout)
++ except Exception: j={}
++ ok=p.returncode==rc and (engine is None or j.get("engine")==engine)
++ if engine:
++  ok=ok and j.get("ok") is True and j.get("kernel") is True and j.get("verifiedBool") is True and j.get("taskPinned") is True
++  if engine=="certificate-stock":
++   ok=ok and j.get("receiptSchema")=="peanis/checked-pa/v1" and j.get("emitCommand")=="emit-checked"
++   ok=ok and j.get("stdout","").splitlines()==expected and not j.get("stderr")
++  else: ok=ok and j.get("receiptSchema")=="peanis/legacy/v0" and j.get("emitCommand")=="emit"
++ row=dict(case=label,exit=p.returncode,engine=j.get("engine"),schema=j.get("receiptSchema"),verifiedBool=j.get("verifiedBool"),ms=ms,error=j.get("error"),passed=ok)
++ rows.append(row);print(row,flush=True)
++ if not ok:
++  print("FAILURE",str(j.get("checkedFailure",j))[:3500],flush=True)
++  (out/"summary.json").write_text(json.dumps(rows,indent=2),encoding="utf-8");raise SystemExit(1)
++# Existing and new small hybrid emit source remain byte-for-byte equal.
++old,_=run(["emit",small,smallTask]); hybrid,_=run(["emit-fast",small,smallTask])
++assert old.returncode==hybrid.returncode==0 and old.stdout==hybrid.stdout
++for label,src,task in [("small",small,smallTask),("medium",medium/"proof.json",medium/"task.json")]:
++ emitted,_=run(["emit-checked",src,task]);assert emitted.returncode==0 and b"peanis/checked-pa/v1" in emitted.stdout
++ source=out/(label+"-standalone.lean");source.write_bytes(emitted.stdout)
++ t=time.monotonic();p=subprocess.run(["lean","+leanprover/lean4:v4.33.1","-M","4096","-T","10000000",str(source)],cwd=out,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=150)
++ (out/(label+"-standalone.log")).write_bytes(p.stdout+p.stderr)
++ assert p.returncode==0 and p.stdout.decode().splitlines()==expected and not p.stderr,(label,p.stdout[-2000:],p.stderr[-2000:])
++ print(label,"standalone exact six outputs",round((time.monotonic()-t)*1000),"ms",flush=True)
++(out/"summary.json").write_text(json.dumps(rows,indent=2),encoding="utf-8")
++print("all hybrid/forced/exact-receipt and adversarial tests passed",flush=True)
+diff --git a/scripts/compare-direct.py b/scripts/compare-direct.py
+new file mode 100644
+index 0000000..13d4b2b
+--- /dev/null
++++ b/scripts/compare-direct.py
+@@ -0,0 +1,76 @@
++import pathlib,json,subprocess,os,hashlib,re,time
++import argparse,tempfile
++root=pathlib.Path(__file__).resolve().parents[1]
++parser=argparse.ArgumentParser(description="Stock exact old/direct theorem and constructor-table comparison")
++parser.add_argument("--case",action="append",nargs=3,default=[],metavar=("LABEL","PROOF","TASK"))
++parser.add_argument("--output",type=pathlib.Path)
++opts=parser.parse_args()
++fixtures=(opts.output or pathlib.Path(tempfile.mkdtemp(prefix="peanis-direct-exact-"))).resolve()
++fixtures.mkdir(parents=True,exist_ok=True)
++bin=root/".lake"/"build"/"bin"/("peanis.exe" if os.name=="nt" else "peanis")
++env=os.environ.copy()
++small=root/"Examples"/"induction.json"
++task=json.loads(small.read_text(encoding="utf-8-sig"));task[2]="?"
++smalltask=fixtures/"small-task.json";smalltask.write_text(json.dumps(task,separators=(",",":")),encoding="utf-8")
++cases=[("small",small,smalltask),*[(l,pathlib.Path(p).resolve(),pathlib.Path(t).resolve()) for l,p,t in opts.case]]
++pattern=re.compile(r'(def target : Peanis\.Form :=\n  peanis_table% "[^"]*"\nnoncomputable def certificate : Peanis\.Proof :=\n  peanis_table% "[^"]*")')
++def command(args,cwd,logs,env,capped=True):
++ t=time.monotonic();p=subprocess.run([str(x) for x in args],cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=120)
++ (cwd/(logs+".stdout")).write_bytes(p.stdout);(cwd/(logs+".stderr")).write_bytes(p.stderr)
++ if p.returncode:raise RuntimeError((logs,p.returncode,p.stdout[-3000:],p.stderr[-3000:]))
++ return p.stdout,round((time.monotonic()-t)*1000)
++summary=[]
++for label,proof,task in cases:
++ d=fixtures/("compare-"+label);d.mkdir(exist_ok=True)
++ legacy,_=command([bin,"emit",proof,task],root, str(d/"emit-old"),env)
++ direct,_=command([bin,"emit-direct",proof,task],root, str(d/"emit-new"),env)
++ l=legacy.decode().replace("\r\n","\n");n=direct.decode().replace("\r\n","\n")
++ (d/"LegacyStandalone.lean").write_text(l,encoding="utf-8");(d/"DirectStandalone.lean").write_text(n,encoding="utf-8")
++ lt=pattern.search(l);nt=pattern.search(n);assert lt and nt and lt.group(1)==nt.group(1)
++ pin=hashlib.sha256(lt.group(1).encode()).hexdigest()
++ assert "theorem verified :" in l and "theorem verified :" not in n and "peanis/direct-pa/v1" in n
++ def suffix(s,ns):
++  i=s.index("namespace Replay\n");q=s[i:].replace("namespace Replay\n",f"namespace {ns}\n").replace("end Replay\n",f"end {ns}\n").replace("`Replay.directProof",f"`{ns}.directProof")
++  return "import Peanis.Export\nimport Peanis.Direct\n"+q
++ legacy_add="""
++namespace ReplayOld
++open Peanis
++theorem paProof : target.scoped 0 0 ∧ target.firstOrder ∧ Derives .pa [] target :=
++  (accept_iff (m := .pa) (p := target)).mp ⟨certificate,verified⟩
++theorem paSound (ρ : Env) : Holds ρ target := accept_sound verified ρ
++theorem paConsistent : ¬ Derives .pa [] .bot := consistent .pa
++end ReplayOld
++"""
++ (d/"Legacy.lean").write_text(suffix(l,"ReplayOld")+legacy_add,encoding="utf-8")
++ (d/"Direct.lean").write_text(suffix(n,"ReplayNew"),encoding="utf-8")
++ cmp="""import Legacy
++import Direct
++open Lean
++set_option maxRecDepth 100000
++set_option maxHeartbeats 10000000
++set_option Elab.async false
++namespace Exact
++run_cmd do
++  for s in ["paProof","paSound","paConsistent","exportedNegative","exported"] do
++    let old := Name.str (Name.str .anonymous "ReplayOld") s
++    let new := Name.str (Name.str .anonymous "ReplayNew") s
++    let out := Name.str (Name.str .anonymous "Exact") s
++    let env ← getEnv
++    let some oi := env.find? old | throwError "old theorem missing {old}"
++    let v := Expr.const new []
++    let .ok ty := Kernel.check env {} v | throwError "stock check failed {new}"
++    let .ok true := Kernel.isDefEq env {} ty oi.type | throwError "stock type mismatch {s}"
++    Elab.Command.liftCoreM <| addDecl (.thmDecl {name:=out,levelParams:=[],type:=oi.type,value:=v})
++    unless (← collectAxioms out).isEmpty do throwError "nonzero axiom {s}"
++    logInfo m!"exact stock type and zero axioms {s}"
++end Exact
++"""
++ (d/"Compare.lean").write_text(cmp,encoding="utf-8")
++ e=env.copy();e["LEAN_PATH"]=os.pathsep.join([str(d),str(root/".lake"/"build"/"lib"/"lean")]);e["LEAN_SRC_PATH"]=""
++ old,oldms=command(["lean","+leanprover/lean4:v4.33.1","-M","4096","-T","10000000","-o","Legacy.olean","Legacy.lean"],d,"old",e)
++ new,newms=command(["lean","+leanprover/lean4:v4.33.1","-M","4096","-T","10000000","-o","Direct.olean","Direct.lean"],d,"new",e)
++ audit,auditms=command(["lean","+leanprover/lean4:v4.33.1","-M","4096","-T","10000000","Compare.lean"],d,"audit",e)
++ a=audit.decode();assert a.count("exact stock type and zero axioms")==5,a
++ summary.append(dict(case=label,identicalTargetCertificateSHA256=pin,old_ms=oldms,new_ms=newms,exact_audit_ms=auditms,exactOutputs=5))
++ print(summary[-1],flush=True)
++(fixtures/"exact-summary.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
+\ No newline at end of file
+diff --git a/scripts/direct-regression.py b/scripts/direct-regression.py
+new file mode 100644
+index 0000000..f88cdd4
+--- /dev/null
++++ b/scripts/direct-regression.py
+@@ -0,0 +1,55 @@
++#!/usr/bin/env python3
++"""Optional stock-direct CLI regression; no external proof packages.
++Build peanis first. Additional real PA fixtures: --case LABEL PROOF TASK.
++All subprocesses use fresh CLI processes, with direct stock caps in the CLI.
++"""
++import argparse,json,os,pathlib,subprocess,tempfile,time
++root=pathlib.Path(__file__).resolve().parents[1]
++parser=argparse.ArgumentParser(description=__doc__)
++parser.add_argument("--case",action="append",nargs=3,default=[],metavar=("LABEL","PROOF","TASK"))
++parser.add_argument("--output",type=pathlib.Path)
++opts=parser.parse_args()
++out=(opts.output or pathlib.Path(tempfile.mkdtemp(prefix="peanis-direct-regression-"))).resolve()
++out.mkdir(parents=True,exist_ok=True)
++bin=root/".lake"/"build"/"bin"/("peanis.exe" if os.name=="nt" else "peanis")
++env=os.environ.copy()
++def task_for(src,label):
++ x=json.loads(pathlib.Path(src).read_text(encoding="utf-8-sig"));x[2]="?"
++ p=out/(label+"-task.json");p.write_text(json.dumps(x,separators=(",",":")),encoding="utf-8");return p
++def fixture(name,content):
++ p=out/name;p.write_text(json.dumps(content,separators=(",",":")),encoding="utf-8");return p
++small=root/"Examples"/"induction.json";st=task_for(small,"small")
++library=root/"Examples"/"library.json";lt=task_for(library,"library")
++estimate=root/"Examples"/"rational_error.json";et=task_for(estimate,"estimate")
++aca=fixture("aca.json",["aca0",["=",0,0],"rfl"]);at=task_for(aca,"aca")
++malformed=out/"malformed.json";malformed.write_text('["pa",',encoding="utf-8")
++cases=[
++ ("small",["verify-direct",small,st],0,"direct-stock"),
++ ("library",["verify-direct",library,lt],0,"direct-stock"),
++ *[(label,["verify-direct",pathlib.Path(proof).resolve(),pathlib.Path(task).resolve()],0,"direct-stock") for label,proof,task in opts.case],
++ ("estimate",["verify-direct",estimate,et],0,"legacy-stock-fallback"),
++ ("aca",["verify-direct",aca,at],0,"legacy-stock-fallback"),
++ ("hole",["verify-direct",st,st],1,None),
++ ("cross-target",["verify-direct",library,st],1,None),
++ ("malformed",["verify-direct",malformed,st],1,None),
++ ("missing-task",["verify-direct",small],1,None),
++ ("legacy-small",["verify",small,st],0,None)]
++summary=[]
++for label,args,exit_expect,engine_expect in cases:
++ t=time.monotonic();p=subprocess.run([str(bin),*map(str,args)],cwd=root,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=120)
++ ms=round((time.monotonic()-t)*1000)
++ (out/(label+".stdout.json")).write_bytes(p.stdout); (out/(label+".stderr")).write_bytes(p.stderr)
++ try:j=json.loads(p.stdout)
++ except ValueError:j={}
++ ok=p.returncode==exit_expect and (engine_expect is None or j.get("engine")==engine_expect)
++ if engine_expect:
++  ok=ok and j.get("kernel")==True and j.get("ok")==True
++  if engine_expect=="direct-stock":
++   ok=ok and j.get("receiptSchema")=="peanis/direct-pa/v1" and j.get("verifiedBool")==False
++   ok=ok and all(f"'Replay.{n}' does not depend on any axioms" in j.get("stdout","") for n in ["directProof","paProof","paSound","paConsistent","exportedNegative","exported"])
++  else: ok=ok and j.get("receiptSchema")=="peanis/legacy/v0" and j.get("verifiedBool")==True
++ row=dict(case=label,exit=p.returncode,engine=j.get("engine"),schema=j.get("receiptSchema"),verifiedBool=j.get("verifiedBool"),ok=j.get("ok"),error=j.get("error"),ms=ms,passed=ok)
++ summary.append(row);print(json.dumps(row),flush=True)
++(out/"summary.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
++print("logs:",out)
++if not all(x["passed"] for x in summary): raise SystemExit(1)
+\ No newline at end of file

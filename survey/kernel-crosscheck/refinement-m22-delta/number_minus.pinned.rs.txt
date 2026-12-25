@@ -1,0 +1,7 @@
+fn minus(&self, b: &Natural) -> Natural {
+        match (&self.0, &b.0) {
+            (Word(a), Word(b)) => Natural(Word(a.saturating_sub(*b))),
+            _ if *self <= *b => Self::ZERO,
+            _ => Self::from_limbs(mag::sub_mag(self.limbs(), b.limbs())),
+        }
+    }

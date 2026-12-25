@@ -1,0 +1,10 @@
+pub fn div_rem(&self, b: &Natural) -> (Natural, Natural) {
+        match (&self.0, &b.0) {
+            (_, Word(0)) => (Self::ZERO, self.clone()),
+            (Word(a), Word(b)) => (Natural(Word(a / b)), Natural(Word(a % b))),
+            _ => {
+                let (q, r) = mag::divrem_mag(self.limbs(), b.limbs());
+                (Self::from_limbs(q), Self::from_limbs(r))
+            }
+        }
+    }

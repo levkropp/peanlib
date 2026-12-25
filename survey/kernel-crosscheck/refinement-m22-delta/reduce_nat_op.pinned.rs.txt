@@ -1,0 +1,65 @@
+fn reduce_nat_op(&mut self, v: V) -> R<Option<V>> {
+        let n = self.node(v);
+        if n.tag != Tag::App || n.c != 2 {
+            return Ok(None);
+        }
+        let f = V::of_field(n.a);
+        let on = self.node(f);
+        if on.tag != Tag::Const || on.b != LevelsId::EMPTY.0 {
+            return Ok(None);
+        }
+        let Some(which) = self.nat_op(NameId(on.a)) else {
+            return Ok(None);
+        };
+        // Only the built-in operation (spec 014 FR20).
+        if !self.builtins().nat_op(usize::from(which)) {
+            return Ok(None);
+        }
+        let a1 = self.whnf(self.arg(v, 0))?;
+        if !self.is_nat_lit_ext(a1) {
+            return Ok(None);
+        }
+        let a2 = self.whnf(self.arg(v, 1))?;
+        if !self.is_nat_lit_ext(a2) {
+            return Ok(None);
+        }
+        let (x, y) = (self.nat_ref(a1), self.nat_ref(a2));
+        let (x, y): (&Natural, &Natural) = (&x, &y);
+        let truth = |x: bool| {
+            if x {
+                self.w.bool_true
+            } else {
+                self.w.bool_false
+            }
+        };
+        let sized = |r: Natural| self.check_nat_size(nat_bytes(&r)).map(|()| r);
+        let r = match which {
+            0 => sized(x + y)?,
+            1 => sized(x - y)?,
+            2 => sized(x * y)?,
+            3 => {
+                let k = self.count_arg(y, "Nat.pow")? as usize;
+                if *x > Natural::ONE && k != 0 && nat_bytes(x) > nat_max_size() / k {
+                    return reject(crate::limits::POW_TOO_BIG);
+                }
+                x.pow(k)
+            }
+            4 => x.gcd(y),
+            5 => x % y,
+            6 => x / y,
+            7 => return Ok(Some(truth(x == y))),
+            8 => return Ok(Some(truth(x <= y))),
+            9 => x & y,
+            10 => x | y,
+            11 => x ^ y,
+            12 if x.is_zero() => Natural::ZERO,
+            12 => {
+                let k = self.count_arg(y, "Nat.shiftLeft")? as usize;
+                self.check_nat_size(nat_bytes(x) + k / 8 + 1)?;
+                x << k
+            }
+            13 => y.to_usize().map_or(Natural::ZERO, |k| x >> k),
+            _ => unreachable!(),
+        };
+        Ok(Some(self.mk_nat(r)))
+    }

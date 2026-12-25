@@ -1,0 +1,10 @@
+pub(super) fn add(&mut self, ty: V, val: V, most: u32) -> New {
+        let i = super::number_below(self.all.len(), most);
+        self.all.push(LocalDecl {
+            ty,
+            val,
+            name: NameId::ANONYMOUS,
+            bi: BinderInfo::Default,
+        });
+        New(i)
+    }

@@ -1,0 +1,8 @@
+fn under(&self, v: V) -> Under {
+        let n = self.node(v);
+        if matches!(n.tag, Tag::PiTyped | Tag::Expansion) {
+            Under::Type(v, Box::default())
+        } else {
+            Under::Term(ExprId(n.a), EnvId::of_field(n.b), Sub(n.c))
+        }
+    }

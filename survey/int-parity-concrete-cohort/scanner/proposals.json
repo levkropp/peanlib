@@ -1,0 +1,614 @@
+[
+  {
+    "source": "Int.even_iff",
+    "alias": "even_iff",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_iff {n:Int} : Even n\u2194n%2=0 :=\n  evenIffViaCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.not_even_iff",
+    "alias": "not_even_iff",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem not_even_iff {n:Int} : \u00acEven n\u2194n%2=1 :=\n  (oddNotEvenIffCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n).trans (oddIffViaCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n)",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.not_even_one",
+    "alias": "not_even_one",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem not_even_one : \u00acEven (1:Int) :=\n  notEvenOneCF Replay_parity_auto_b08834f2b77d044a.exportedNegative",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.even_add",
+    "alias": "even_add",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_add {m n:Int} : Even (m+n)\u2194(Even m\u2194Even n) :=\n  evenAddCF Replay_parity_auto_b08834f2b77d044a.exportedNegative m n",
+    "secondary": [
+      "modeq_auto_89db5769f79d04b3"
+    ],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.two_not_dvd_two_mul_add_one",
+    "alias": "two_not_dvd_two_mul_add_one",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem two_not_dvd_two_mul_add_one (n:Int) : \u00ac(2:Int)\u2223(2*n+1) :=\n  notDvdOddFormCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.even_sub",
+    "alias": "even_sub",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_sub {m n:Int} : Even (m-n)\u2194(Even m\u2194Even n) :=\n  evenSubCF Replay_parity_auto_b08834f2b77d044a.exportedNegative m n",
+    "secondary": [
+      "modeq_auto_89db5769f79d04b3",
+      "modeq_auto_de20b5d64ca96707"
+    ],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.even_add_one",
+    "alias": "even_add_one",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_add_one {n:Int} : Even (n+1)\u2194\u00acEven n :=\n  Peanlib.IntParity.evenNextCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [
+      "modeq_auto_89db5769f79d04b3"
+    ],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.even_sub_one",
+    "alias": "even_sub_one",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_sub_one {n:Int} : Even (n-1)\u2194\u00acEven n :=\n  evenPrevCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [
+      "modeq_auto_89db5769f79d04b3",
+      "modeq_auto_de20b5d64ca96707"
+    ],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.even_mul",
+    "alias": "even_mul",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_mul {m n:Int} : Even (m*n)\u2194Even m\u2228Even n :=\n  evenMulCF Replay_parity_auto_b08834f2b77d044a.exportedNegative m n",
+    "secondary": [
+      "modeq_auto_cf5130c66e05c95b"
+    ],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.even_pow",
+    "alias": "even_pow",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_pow {m:Int} {n:Nat} : Even (Int.pow m n)\u2194Even m\u2227n\u22600 :=\n  evenPowCF Replay_parity_auto_b08834f2b77d044a.exportedNegative Replay_divext_auto_8023228f2c6e6f69.exportedNegative m n",
+    "secondary": [
+      "divext_auto_8023228f2c6e6f69",
+      "modeq_auto_cf5130c66e05c95b"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.even_pow'",
+    "alias": "even_pow_prime",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_pow_prime {m:Int} {n:Nat} (h:n\u22600) : Even (Int.pow m n)\u2194Even m :=\n  evenPowNonzeroCF Replay_parity_auto_b08834f2b77d044a.exportedNegative Replay_divext_auto_8023228f2c6e6f69.exportedNegative m h",
+    "secondary": [
+      "divext_auto_8023228f2c6e6f69",
+      "modeq_auto_cf5130c66e05c95b"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.even_coe_nat",
+    "alias": "even_coe_nat",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_coe_nat (n:Nat) : Even (Int.ofNat n)\u2194Even n :=\n  evenCastCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.two_mul_ediv_two_of_even",
+    "alias": "two_mul_ediv_two_of_even",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem two_mul_ediv_two_of_even {n:Int} : Even n\u21922*(n/2)=n :=\n  evenQuotCF Replay_parity_auto_b08834f2b77d044a.exportedNegative",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.ediv_two_mul_two_of_even",
+    "alias": "ediv_two_mul_two_of_even",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem ediv_two_mul_two_of_even {n:Int} : Even n\u2192n/2*2=n :=\n  evenQuotRevCF Replay_parity_auto_b08834f2b77d044a.exportedNegative",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.isSquare_sign_iff",
+    "alias": "isSquare_sign_iff",
+    "id": "nat_sqrt_eq",
+    "theorem": "theorem isSquare_sign_iff {z:Int} : iSquare z.sign\u21940\u2264z :=\n  iSquareSignCF IntSqrtReplay_nat_sqrt_eq.exportedNegative z",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.odd_iff",
+    "alias": "odd_iff",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem odd_iff {n:Int} : iOdd n\u2194n%2=1 :=\n  oddIffViaCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.not_odd_iff",
+    "alias": "not_odd_iff",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem not_odd_iff {n:Int} : \u00aciOdd n\u2194n%2=0 :=\n  (evenNotOddCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n).trans (evenIffViaCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n)",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.not_odd_zero",
+    "alias": "not_odd_zero",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem not_odd_zero : \u00aciOdd (0:Int) :=\n  notOddZeroCF Replay_parity_auto_b08834f2b77d044a.exportedNegative",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.not_odd_iff_even",
+    "alias": "not_odd_iff_even",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem not_odd_iff_even {n:Int} : \u00aciOdd n\u2194Even n :=\n  evenNotOddCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.not_even_iff_odd",
+    "alias": "not_even_iff_odd",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem not_even_iff_odd {n:Int} : \u00acEven n\u2194iOdd n :=\n  oddNotEvenIffCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.even_or_odd",
+    "alias": "even_or_odd",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_or_odd (n:Int) : Even n\u2228iOdd n :=\n  evenOrOddCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.even_or_odd'",
+    "alias": "even_or_odd_prime",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_or_odd_prime (n:Int) : \u2203 k:Int,n=2*k\u2228n=2*k+1 :=\n  evenOrOddQuotCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.even_xor_odd",
+    "alias": "even_xor_odd",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_xor_odd (n:Int) : parityXor (Even n) (iOdd n) :=\n  evenXorOddCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.even_xor_odd'",
+    "alias": "even_xor_odd_prime",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_xor_odd_prime (n:Int) : \u2203 k:Int,parityXor (n=2*k) (n=2*k+1) :=\n  evenXorOddQuotCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.even_add'",
+    "alias": "even_add_prime",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_add_prime {m n:Int} : Even (m+n)\u2194(iOdd m\u2194iOdd n) :=\n  evenAddOddCF Replay_parity_auto_b08834f2b77d044a.exportedNegative m n",
+    "secondary": [
+      "modeq_auto_89db5769f79d04b3"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.not_even_two_mul_add_one",
+    "alias": "not_even_two_mul_add_one",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem not_even_two_mul_add_one (n:Int) : \u00acEven (2*n+1) :=\n  notEvenOddFormCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.even_sub'",
+    "alias": "even_sub_prime",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_sub_prime {m n:Int} : Even (m-n)\u2194(iOdd m\u2194iOdd n) :=\n  evenSubOddCF Replay_parity_auto_b08834f2b77d044a.exportedNegative m n",
+    "secondary": [
+      "modeq_auto_89db5769f79d04b3",
+      "modeq_auto_de20b5d64ca96707"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.odd_mul",
+    "alias": "odd_mul",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem odd_mul {m n:Int} : iOdd (m*n)\u2194iOdd m\u2227iOdd n :=\n  oddMulCF Replay_parity_auto_b08834f2b77d044a.exportedNegative m n",
+    "secondary": [
+      "modeq_auto_cf5130c66e05c95b"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.Odd.of_mul_left",
+    "alias": "Odd_of_mul_left",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem Odd_of_mul_left {m n:Int} (h:iOdd (m*n)) : iOdd m :=\n  ((oddMulCF Replay_parity_auto_b08834f2b77d044a.exportedNegative m n).mp h).1",
+    "secondary": [
+      "modeq_auto_cf5130c66e05c95b"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.Odd.of_mul_right",
+    "alias": "Odd_of_mul_right",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem Odd_of_mul_right {m n:Int} (h:iOdd (m*n)) : iOdd n :=\n  ((oddMulCF Replay_parity_auto_b08834f2b77d044a.exportedNegative m n).mp h).2",
+    "secondary": [
+      "modeq_auto_cf5130c66e05c95b"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.odd_pow",
+    "alias": "odd_pow",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem odd_pow {m:Int} {n:Nat} : iOdd (Int.pow m n)\u2194iOdd m\u2228n=0 :=\n  oddPowCF Replay_parity_auto_b08834f2b77d044a.exportedNegative Replay_divext_auto_8023228f2c6e6f69.exportedNegative m n",
+    "secondary": [
+      "divext_auto_8023228f2c6e6f69",
+      "modeq_auto_cf5130c66e05c95b"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.odd_pow'",
+    "alias": "odd_pow_prime",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem odd_pow_prime {m:Int} {n:Nat} (h:n\u22600) : iOdd (Int.pow m n)\u2194iOdd m :=\n  oddPowNonzeroCF Replay_parity_auto_b08834f2b77d044a.exportedNegative Replay_divext_auto_8023228f2c6e6f69.exportedNegative m h",
+    "secondary": [
+      "divext_auto_8023228f2c6e6f69",
+      "modeq_auto_cf5130c66e05c95b"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.odd_add",
+    "alias": "odd_add",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem odd_add {m n:Int} : iOdd (m+n)\u2194(iOdd m\u2194Even n) :=\n  oddAddCF Replay_parity_auto_b08834f2b77d044a.exportedNegative m n",
+    "secondary": [
+      "modeq_auto_89db5769f79d04b3"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.odd_add'",
+    "alias": "odd_add_prime",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem odd_add_prime {m n:Int} : iOdd (m+n)\u2194(iOdd n\u2194Even m) :=\n  oddAddRevCF Replay_parity_auto_b08834f2b77d044a.exportedNegative m n",
+    "secondary": [
+      "modeq_auto_89db5769f79d04b3"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.ne_of_odd_add",
+    "alias": "ne_of_odd_add",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem ne_of_odd_add {m n:Int} (h:iOdd (m+n)) : m\u2260n :=\n  oddAddNeCF Replay_parity_auto_b08834f2b77d044a.exportedNegative h",
+    "secondary": [
+      "modeq_auto_89db5769f79d04b3"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.odd_sub",
+    "alias": "odd_sub",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem odd_sub {m n:Int} : iOdd (m-n)\u2194(iOdd m\u2194Even n) :=\n  oddSubCF Replay_parity_auto_b08834f2b77d044a.exportedNegative m n",
+    "secondary": [
+      "modeq_auto_89db5769f79d04b3",
+      "modeq_auto_de20b5d64ca96707"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.odd_sub'",
+    "alias": "odd_sub_prime",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem odd_sub_prime {m n:Int} : iOdd (m-n)\u2194(iOdd n\u2194Even m) :=\n  oddSubRevCF Replay_parity_auto_b08834f2b77d044a.exportedNegative m n",
+    "secondary": [
+      "modeq_auto_89db5769f79d04b3",
+      "modeq_auto_de20b5d64ca96707"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.even_mul_succ_self",
+    "alias": "even_mul_succ_self",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_mul_succ_self (n:Int) : Even (n*(n+1)) :=\n  evenMulNextCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [
+      "modeq_auto_89db5769f79d04b3",
+      "modeq_auto_cf5130c66e05c95b"
+    ],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.even_mul_pred_self",
+    "alias": "even_mul_pred_self",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_mul_pred_self (n:Int) : Even (n*(n-1)) :=\n  evenMulPrevCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [
+      "modeq_auto_89db5769f79d04b3",
+      "modeq_auto_de20b5d64ca96707",
+      "modeq_auto_cf5130c66e05c95b"
+    ],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.odd_coe_nat",
+    "alias": "odd_coe_nat",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem odd_coe_nat (n:Nat) : iOdd (Int.ofNat n)\u2194nOdd n :=\n  oddCastCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.natAbs_even",
+    "alias": "natAbs_even",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem natAbs_even {n:Int} : Even n.natAbs\u2194Even n :=\n  evenAbsCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [
+      "modeq_auto_de20b5d64ca96707"
+    ],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.natAbs_odd",
+    "alias": "natAbs_odd",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem natAbs_odd {n:Int} : nOdd n.natAbs\u2194iOdd n :=\n  oddAbsCF Replay_parity_auto_b08834f2b77d044a.exportedNegative n",
+    "secondary": [
+      "modeq_auto_de20b5d64ca96707"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.two_dvd_mul_add_one",
+    "alias": "two_dvd_mul_add_one",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem two_dvd_mul_add_one (k:Int) : (2:Int)\u2223k*(k+1) :=\n  evenMulSuccDvdCF Replay_parity_auto_b08834f2b77d044a.exportedNegative k",
+    "secondary": [
+      "modeq_auto_89db5769f79d04b3",
+      "modeq_auto_cf5130c66e05c95b"
+    ],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.two_mul_ediv_two_add_one_of_odd",
+    "alias": "two_mul_ediv_two_add_one_of_odd",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem two_mul_ediv_two_add_one_of_odd {n:Int} : iOdd n\u21922*(n/2)+1=n :=\n  oddQuotCF Replay_parity_auto_b08834f2b77d044a.exportedNegative",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.ediv_two_mul_two_add_one_of_odd",
+    "alias": "ediv_two_mul_two_add_one_of_odd",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem ediv_two_mul_two_add_one_of_odd {n:Int} : iOdd n\u2192n/2*2+1=n :=\n  oddQuotRevCF Replay_parity_auto_b08834f2b77d044a.exportedNegative",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.add_one_ediv_two_mul_two_of_odd",
+    "alias": "add_one_ediv_two_mul_two_of_odd",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem add_one_ediv_two_mul_two_of_odd {n:Int} : iOdd n\u21921+n/2*2=n :=\n  oddQuotAddCF Replay_parity_auto_b08834f2b77d044a.exportedNegative",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.two_mul_ediv_two_of_odd",
+    "alias": "two_mul_ediv_two_of_odd",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem two_mul_ediv_two_of_odd {n:Int} (h:iOdd n) : 2*(n/2)=n-1 :=\n  oddQuotSubCF Replay_parity_auto_b08834f2b77d044a.exportedNegative h",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.even_sign_iff",
+    "alias": "even_sign_iff",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem even_sign_iff {z:Int} : Even z.sign\u2194z=0 :=\n  evenSignCF Replay_parity_auto_b08834f2b77d044a.exportedNegative z",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.odd_sign_iff",
+    "alias": "odd_sign_iff",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem odd_sign_iff {z:Int} : iOdd z.sign\u2194z\u22600 :=\n  oddSignCF Replay_parity_auto_b08834f2b77d044a.exportedNegative z",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.isSquare_natCast_iff",
+    "alias": "isSquare_natCast_iff",
+    "id": "nat_sqrt_eq",
+    "theorem": "theorem isSquare_natCast_iff {n:Nat} : iSquare (Int.ofNat n)\u2194nSquare n :=\n  iSquareCastCF IntSqrtReplay_nat_sqrt_eq.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.isSquare_ofNat_iff",
+    "alias": "isSquare_ofNat_iff",
+    "id": "nat_sqrt_eq",
+    "theorem": "theorem isSquare_ofNat_iff {n:Nat} : iSquare (Int.ofNat n)\u2194nSquare n :=\n  iSquareCastCF IntSqrtReplay_nat_sqrt_eq.exportedNegative n",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  },
+  {
+    "source": "Int.natCast_pow_pred",
+    "alias": "natCast_pow_pred",
+    "id": "power_pos",
+    "theorem": "theorem natCast_pow_pred (b p:Nat) (h:0<b) : Int.ofNat (Nat.pow b p-1)=Int.pow (Int.ofNat b) p-1 :=\n  castPowPredCF ENatPowReplay_power_pos.exportedNegative b p h",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.coe_nat_two_pow_pred",
+    "alias": "coe_nat_two_pow_pred",
+    "id": "power_pos",
+    "theorem": "theorem coe_nat_two_pow_pred (p:Nat) : Int.ofNat (Nat.pow 2 p-1)=Int.pow (2:Int) p-1 :=\n  castPowPredCF ENatPowReplay_power_pos.exportedNegative 2 p (by decide)",
+    "secondary": [],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.four_dvd_add_or_sub_of_odd",
+    "alias": "four_dvd_add_or_sub_of_odd",
+    "id": "parity_auto_b08834f2b77d044a",
+    "theorem": "theorem four_dvd_add_or_sub_of_odd {a b:Int} (ha:iOdd a) (hb:iOdd b) : (4:Int)\u2223a+b\u2228(4:Int)\u2223a-b :=\n  fourDvdAddOrSubCF Replay_parity_auto_b08834f2b77d044a.exportedNegative ha hb",
+    "secondary": [
+      "modeq_auto_89db5769f79d04b3",
+      "modeq_auto_de20b5d64ca96707"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  }
+]

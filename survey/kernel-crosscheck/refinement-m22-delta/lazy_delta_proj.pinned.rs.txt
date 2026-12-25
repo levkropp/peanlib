@@ -1,0 +1,17 @@
+fn lazy_delta_proj(&mut self, mut t_n: V, mut s_n: V, sname: NameId, idx: u32) -> R<bool> {
+        let mut sides = Sides::new();
+        loop {
+            match self.lazy_delta_step(&mut t_n, &mut s_n, &mut sides)? {
+                Status::Continue => {}
+                Status::Equal => return Ok(true),
+                Status::Unknown | Status::Diff => {
+                    if let Some(t) = self.reduce_proj_core(sname, idx, t_n)?
+                        && let Some(s) = self.reduce_proj_core(sname, idx, s_n)?
+                    {
+                        return self.def_eq_core(t, s);
+                    }
+                    return self.def_eq_core(t_n, s_n);
+                }
+            }
+        }
+    }

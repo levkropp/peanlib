@@ -1,0 +1,13 @@
+fn replace_under(&mut self, x: V, d: (V, V), v: V, b: &Bound) -> R<(V, V)> {
+        let y = self.open_local(d.0, d.1);
+        self.close(y);
+        let (i, j) = (self.node(x).a as usize, self.node(y).a as usize);
+        let old = self.lctx[i];
+        self.lctx.name(j, old.name, old.bi);
+        let mut inner = Bound {
+            done: FxHashMap::default(),
+            ..b.clone()
+        };
+        inner.bind(x, y);
+        Ok((y, self.replace(v, &mut inner)?))
+    }

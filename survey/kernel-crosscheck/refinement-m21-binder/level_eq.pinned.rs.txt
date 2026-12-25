@@ -1,0 +1,12 @@
+fn level_equiv(&mut self, a: LevelId, b: LevelId) -> bool {
+        if a == b {
+            return true;
+        }
+        let key = if a.0 <= b.0 { (a, b) } else { (b, a) };
+        if let Some(&r) = self.level_eq.get(&key) {
+            return r;
+        }
+        let r = crate::level::LevelOps::level_equiv(&mut self.st, a, b);
+        self.level_eq.insert(key, r);
+        r
+    }

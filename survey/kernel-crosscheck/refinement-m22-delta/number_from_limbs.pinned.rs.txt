@@ -1,0 +1,14 @@
+pub fn from_limbs(mut limbs: Vec<u64>) -> Natural {
+        mag::trim(&mut limbs);
+        match limbs[..] {
+            [] => Self::ZERO,
+            [n] => Natural(Word(n)),
+            _ => {
+                // (a remainder comes with the room its division took)
+                if limbs.len() < limbs.capacity() / 4 * 3 {
+                    limbs.shrink_to_fit();
+                }
+                Natural(Long(limbs))
+            }
+        }
+    }

@@ -1,0 +1,12 @@
+fn sum(r: &mut [u64], a: &[u64], b: &[u64]) -> bool {
+    let (r_low, r_high) = r.split_at_mut(b.len());
+    let (a_low, a_high) = a.split_at(b.len());
+    let mut carry = false;
+    for ((r, &a), &b) in r_low.iter_mut().zip(a_low).zip(b) {
+        (*r, carry) = a.carrying_add(b, carry);
+    }
+    for (r, &a) in r_high.iter_mut().zip(a_high) {
+        (*r, carry) = a.overflowing_add(u64::from(carry));
+    }
+    carry
+}

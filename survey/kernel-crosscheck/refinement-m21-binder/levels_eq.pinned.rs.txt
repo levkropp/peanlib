@@ -1,0 +1,8 @@
+fn levels_equiv(&mut self, a: LevelsId, b: LevelsId) -> bool {
+        if a == b {
+            return true;
+        }
+        let la: SmallVec<[LevelId; 4]> = SmallVec::from_slice(self.st.levels(a));
+        let lb: SmallVec<[LevelId; 4]> = SmallVec::from_slice(self.st.levels(b));
+        la.len() == lb.len() && la.iter().zip(&lb).all(|(&x, &y)| self.level_equiv(x, y))
+    }

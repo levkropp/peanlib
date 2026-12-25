@@ -1,0 +1,21 @@
+fn quick_shapes(&mut self, t: V, s: V) -> R<Option<bool>> {
+        // Applications go to lazy delta and to `def_eq_app`, two closures to `def_eq_binding`.
+        let (nt, ns) = (self.node(t), self.node(s));
+        let binder = |g: Tag| matches!(g, Tag::Pi | Tag::PiTyped);
+        let lit = |g: Tag| matches!(g, Tag::Nat | Tag::NatBig | Tag::Str);
+        Ok(match (nt.tag, ns.tag) {
+            (Tag::Lam, Tag::Lam | Tag::Expansion) => Some(self.def_eq_binding(t, s)?),
+            (a, b) if binder(a) && binder(b) => Some(self.def_eq_binding(t, s)?),
+            (Tag::Sort, Tag::Sort) => Some(self.level_equiv(LevelId(nt.a), LevelId(ns.a))),
+            (a, b) if lit(a) && lit(b) => Some(false),
+            (Tag::MData, Tag::MData) => Some(self.def_eq(V::of_field(nt.c), V::of_field(ns.c))?),
+            // Two metavariables: Lean's `quick_is_def_eq` has no answer.
+            (Tag::FVar, Tag::FVar)
+                if !self.strangers.is_empty()
+                    && [t, s].map(|x| self.stranger(x)) == [Some(Stranger::MetaVar); 2] =>
+            {
+                return reject("'unreachable' code was reached");
+            }
+            _ => None,
+        })
+    }

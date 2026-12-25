@@ -1,0 +1,6 @@
+fn under_value(&mut self, u: Under) -> R<V> {
+        match u {
+            Under::Term(e, env, sub) => self.eval(e, env, sub),
+            Under::Type(p, mut b) => self.replace(p, &mut b),
+        }
+    }

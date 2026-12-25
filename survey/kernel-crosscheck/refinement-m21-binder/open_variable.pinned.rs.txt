@@ -1,0 +1,8 @@
+fn open_variable(&mut self, ty: V, val: V, fvar: bool) -> V {
+        // A term read back names it by its number past `LOCAL_FVAR_BASE`, in 32 bits too.
+        let most = self.most().min(u32::MAX - terms::LOCAL_FVAR_BASE);
+        let new = self.lctx.add(ty, val, most);
+        let fv = self.mk_fvar(new, fvar);
+        self.lctx.open(fv);
+        fv
+    }

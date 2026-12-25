@@ -1,0 +1,6 @@
+fn unfold_whnf_core(&mut self, v: V, d: &'a ConstantInfo) -> R<V> {
+        match self.unfold_with(v, Some(d))? {
+            Some(u) => super::dbg_scope!(self, "lazy-unfold", self.whnf_core_cheap(u)),
+            None => reject("internal error: a delta head that does not unfold"),
+        }
+    }

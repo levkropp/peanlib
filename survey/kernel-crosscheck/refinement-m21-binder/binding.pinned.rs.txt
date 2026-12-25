@@ -1,0 +1,11 @@
+fn def_eq_binding(&mut self, t: V, s: V) -> R<bool> {
+        let mut opened: smallvec::SmallVec<[V; 8]> = smallvec::SmallVec::new();
+        let r = self.def_eq_binding_open(t, s, &mut opened);
+        // Locals close in the reverse order of their opening (the scope is a stack), on an
+        // error too: one left open made the binding around it close another, and stayed in
+        // scope (a debug build's check that locals close in order failed on the Mathlib export).
+        for x in opened.into_iter().rev() {
+            self.close(x);
+        }
+        r
+    }

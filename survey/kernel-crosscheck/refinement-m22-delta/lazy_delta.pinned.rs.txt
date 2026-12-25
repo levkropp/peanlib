@@ -1,0 +1,28 @@
+fn lazy_delta(&mut self, t_n: &mut V, s_n: &mut V) -> R<Option<bool>> {
+        let mut sides = Sides::new();
+        loop {
+            if let Some(r) = self.def_eq_offset(*t_n, *s_n)? {
+                return Ok(Some(r));
+            }
+            if self.eager || (!self.open(*t_n) && !self.open(*s_n)) {
+                if let Some(tv) = self.reduce_nat(*t_n)? {
+                    return Ok(Some(self.def_eq_core(tv, *s_n)?));
+                }
+                if let Some(sv) = self.reduce_nat(*s_n)? {
+                    return Ok(Some(self.def_eq_core(*t_n, sv)?));
+                }
+            }
+            if let Some(tv) = self.reduce_native(*t_n)? {
+                return Ok(Some(self.def_eq_core(tv, *s_n)?));
+            }
+            if let Some(sv) = self.reduce_native(*s_n)? {
+                return Ok(Some(self.def_eq_core(*t_n, sv)?));
+            }
+            match self.lazy_delta_step(t_n, s_n, &mut sides)? {
+                Status::Continue => {}
+                Status::Unknown => return Ok(None),
+                Status::Equal => return Ok(Some(true)),
+                Status::Diff => return Ok(Some(false)),
+            }
+        }
+    }

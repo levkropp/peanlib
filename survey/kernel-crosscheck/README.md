@@ -271,3 +271,43 @@ fixture with over 5.18 million independent environment reads, and
 stock Lean proved 25 supporting source-model statements. This does
 not verify every native evaluator path, dependency ABI/unsafe code,
 or the compiled binary and is not fresh-proof authorization.
+
+[M21](refinement-m21-binder/README.md) source-ties typed binder context
+direction, fresh local/eta readback and rank-aware level valuation, with
+two exact stock PProd projection witnesses. [M22 delta](refinement-m22-delta/README.md)
+binds seventeen actual stock Nat equations and proves their universal
+typed instantiation, restricted lazy unfolding and source-shaped u64
+carrying addition. [M22 fresh native](refinement-m22-fresh-native/README.md)
+authorizes only the immutable independently checked target proposition
+and baseline, then accepts two distinct new candidate proof values in
+the actual restricted native worker before stock compiles either
+candidate. Independent stock wire proof checks afterward confirm zero
+axioms; five adversarial variants are rejected. This demonstrates
+target-only operation on fresh proof bytes, not general native
+acceptance soundness or a proof of the shipped kernel.
+
+[M23 certificate-specific stock](refinement-m23-certificate-stock/README.md)
+is an isolated Peanis v0.0.2 candidate preserving the exact legacy
+certificate acceptance theorem and all five other semantic outputs,
+independently compared in stock Lean. A separate dual-provenance pilot
+rechecks both a raw exact and a normalized Mathlib theorem without
+rewriting old receipts. Experimental hybrid CLI and stock-only receipt
+schema pass the reported tests; no release or production pin change.
+
+[M23 typing trace](refinement-m23-typing-trace/README.md) captures
+actual nested checks, argument-domain child comparisons and native
+definitional-equality dependencies. The instrumented research worker
+requires the exact frame and memo dependencies before registration;
+independent full trace replay and corruption tests pass. Stock Lean
+compositional theorems are conditional on real typed semantic leaf
+evidence. This is a substantial structural acceptance-path audit,
+not full native conversion soundness.
+
+[M23 typed trace subset](refinement-m23-typed-trace-subset/README.md)
+uses independently authenticated stock signatures and a typed
+proof-producing trace model. It reconstructs the selected 3,404
+unique closed constructor/literal argument/type pairs, covering
+16,549 actual argument events of the source trace. The full subset
+is executable-model checking plus soundness metatheorem, with a
+smaller ordinary stock-checked prefix; it is not full actual native
+conversion or a stock proof of every event.

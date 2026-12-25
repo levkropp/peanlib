@@ -1,0 +1,27 @@
+fn under_reads(&mut self, u: &Under, opened: &[V]) -> R<bool> {
+        let own = match u {
+            Under::Term(e, ..) => {
+                let b = self.ex(*e).binder_body();
+                let n = self.ex(b);
+                match self.reads_binder_quickly(b, &n) {
+                    Reads::Maybe if self.holes_off => self.reads_binder(b, &n),
+                    reads => reads != Reads::No,
+                }
+            }
+            Under::Type(p, _) => !V::of_field(self.node(*p).b).is_none(),
+        };
+        // A variable of no binder is one too (`has_loose_bvars`), older than these.
+        let mut names: smallvec::SmallVec<[V; 8]> = self.loose_vars().collect();
+        names.extend_from_slice(opened);
+        if own || names.is_empty() {
+            return Ok(own);
+        }
+        if !self.holes_off {
+            return Ok(false);
+        }
+        let x = self.w.unread;
+        let mut under = u.clone();
+        self.under_next(&mut under, x, ExprKind::Lam)?;
+        let v = self.under_value(under)?;
+        self.names_any(v, &names)
+    }

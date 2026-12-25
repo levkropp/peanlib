@@ -1,0 +1,96 @@
+pub fn of<T: Terms>(
+        st: &T,
+        n: &Names,
+        get: &dyn Fn(NameId) -> Option<ConstantInfo>,
+    ) -> Builtins {
+        // Annotations (`@&`, the borrowed parameters of `Nat.add` and its kin, are `mdata` in a
+        // type Lean's environment holds) are not part of a type's shape.
+        let view = |mut t: ExprId| loop {
+            match st.expr_view(t) {
+                ExprView::MData(_, x) => t = x,
+                v => break v,
+            }
+        };
+        let is_const = |t: ExprId, c: NameId| matches!(view(t), ExprView::Const(x, ls) if x == c && st.levels(ls).is_empty());
+        // `A → B`: a `Pi` whose body does not use its variable.
+        let is_arrow = |t: ExprId, a: &dyn Fn(ExprId) -> bool, b: &dyn Fn(ExprId) -> bool| {
+            matches!(view(t), ExprView::Pi(_, d, body, _)
+                if st.expr(body).loose_bvar_range() == 0 && a(d) && b(body))
+        };
+        let is_type = |t: ExprId| {
+            matches!(view(t), ExprView::Sort(l)
+                if matches!(st.level_view(l), LevelView::Succ(z) if z == LevelId::ZERO))
+        };
+        // An inductive `T : Type` without universe parameters, parameters or indices: its
+        // constructors.
+        let plain_type = |c: NameId| match get(c) {
+            Some(ConstantInfo::Induct(v))
+                if v.cval.level_params.is_empty()
+                    && v.num_params == 0
+                    && v.num_indices == 0
+                    && is_type(v.cval.ty) =>
+            {
+                Some(v.ctors)
+            }
+            _ => None,
+        };
+        // A constructor of `induct` without universe parameters whose type satisfies `ty`.
+        let ctor = |c: NameId, induct: NameId, ty: &dyn Fn(ExprId) -> bool| {
+            matches!(get(c), Some(ConstantInfo::Ctor(v))
+                if v.induct == induct && v.cval.level_params.is_empty() && ty(v.cval.ty))
+        };
+        let nat = n.nat;
+        let is_nat = |t: ExprId| is_const(t, nat);
+        let nat_ok = plain_type(nat).is_some_and(|cs| cs == [n.nat_zero, n.nat_succ])
+            && ctor(n.nat_zero, nat, &is_nat)
+            && ctor(n.nat_succ, nat, &|t| is_arrow(t, &is_nat, &is_nat));
+        let string_ok = plain_type(n.string).is_some();
+        let string_literal = string_ok && string_shape(st, n, get);
+        let (string, ch) = (n.string, n.char_);
+        let is_list_char = |t: ExprId| {
+            matches!(view(t), ExprView::App(f, a)
+                if is_const(a, ch) && matches!(view(f), ExprView::Const(l, ls)
+                    if l == n.list && st.levels(ls) == [LevelId::ZERO]))
+        };
+        let list_ctor = |c: NameId| {
+            matches!(get(c), Some(ConstantInfo::Ctor(v))
+                if v.induct == n.list && v.cval.level_params.len() == 1)
+        };
+        let typed = |c: NameId, ty: &dyn Fn(ExprId) -> bool| {
+            get(c).is_some_and(|x| x.cval().level_params.is_empty() && ty(x.cval().ty))
+        };
+        let string_expand = string_ok
+            && nat_ok
+            && plain_type(ch).is_some()
+            && typed(n.string_of_list, &|t| {
+                is_arrow(t, &is_list_char, &|t| is_const(t, string))
+            })
+            && typed(n.char_of_nat, &|t| {
+                is_arrow(t, &is_nat, &|t| is_const(t, ch))
+            })
+            && list_ctor(n.list_nil)
+            && list_ctor(n.list_cons);
+        let bool_ok = plain_type(n.bool_).is_some_and(|cs| cs == [n.bool_false, n.bool_true]);
+        let mut ops = 0u16;
+        if nat_ok {
+            for (i, op) in nat_ops(n).into_iter().enumerate() {
+                let to_bool = op == n.nat_beq || op == n.nat_ble;
+                if to_bool && !bool_ok {
+                    continue;
+                }
+                let res = if to_bool { n.bool_ } else { nat };
+                if typed(op, &|t| {
+                    is_arrow(t, &is_nat, &|u| is_arrow(u, &is_nat, &|r| is_const(r, res)))
+                }) {
+                    ops |= 1 << i;
+                }
+            }
+        }
+        Builtins {
+            nat: nat_ok,
+            string: string_ok,
+            string_literal,
+            string_expand,
+            nat_ops: ops,
+        }
+    }

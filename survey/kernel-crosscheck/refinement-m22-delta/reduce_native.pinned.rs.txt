@@ -1,0 +1,31 @@
+pub(super) fn reduce_native(&mut self, v: V) -> R<Option<V>> {
+        let n = self.node(v);
+        if n.tag != Tag::App || n.c != 1 {
+            return Ok(None);
+        }
+        let f = self.node(V::of_field(n.a));
+        if f.tag != Tag::Const || f.b != LevelsId::EMPTY.0 {
+            return Ok(None);
+        }
+        let nat = if NameId(f.a) == self.names.lean_reduce_bool {
+            false
+        } else if NameId(f.a) == self.names.lean_reduce_nat {
+            true
+        } else {
+            return Ok(None);
+        };
+        let arg = self.node(self.arg(v, 0));
+        if arg.tag != Tag::Const {
+            return Ok(None);
+        }
+        let Some(loading) = self.loading else {
+            return decline("no compiled code to run for `Lean.reduceBool` or `Lean.reduceNat`");
+        };
+        match loading.loader().eval_native(NameId(arg.a), nat, &self.st) {
+            Ok(NativeValue::Bool(true)) => Ok(Some(self.w.bool_true)),
+            Ok(NativeValue::Bool(false)) => Ok(Some(self.w.bool_false)),
+            Ok(NativeValue::Nat(x)) => Ok(Some(self.mk_nat(x))),
+            Err(NativeError::Refused(m)) => reject(m),
+            Err(NativeError::Unavailable(m)) => decline(m),
+        }
+    }

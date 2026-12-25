@@ -1,0 +1,8 @@
+fn times(&self, b: &Natural) -> Natural {
+        if let (Word(a), Word(b)) = (&self.0, &b.0)
+            && let Some(n) = a.checked_mul(*b)
+        {
+            return Natural(Word(n));
+        }
+        Self::from_limbs(mag::mul_mag(self.limbs(), b.limbs()))
+    }

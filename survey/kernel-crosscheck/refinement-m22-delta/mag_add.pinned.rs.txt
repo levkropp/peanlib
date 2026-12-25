@@ -1,0 +1,6 @@
+pub fn add_mag(a: &[u64], b: &[u64]) -> Vec<u64> {
+    let mut r = vec![0u64; a.len().max(b.len()) + 1];
+    let n = add_mag_into(a, b, &mut r);
+    r.truncate(n);
+    r
+}

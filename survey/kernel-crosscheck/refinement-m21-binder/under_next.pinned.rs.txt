@@ -1,0 +1,23 @@
+fn under_next(&mut self, u: &mut Under, x: V, kind: ExprKind) -> R<bool> {
+        match u {
+            Under::Term(e, env, _) => {
+                *env = self.push(*env, x)?;
+                *e = self.ex(*e).binder_body();
+                Ok(self.ex(*e).kind() == kind)
+            }
+            Under::Type(p, b) => {
+                let n = self.node(*p);
+                b.bind(V::of_field(n.b), x);
+                *p = V::of_field(n.c);
+                match self.tag(*p) {
+                    Tag::PiTyped => Ok(true),
+                    Tag::Pi => {
+                        let v = self.replace(*p, b)?;
+                        *u = self.under(v);
+                        Ok(true)
+                    }
+                    _ => Ok(false),
+                }
+            }
+        }
+    }

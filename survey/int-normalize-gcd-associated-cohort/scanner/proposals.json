@@ -1,0 +1,259 @@
+[
+  {
+    "source": "Int.normUnit_eq",
+    "alias": "normUnit_eq",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "theorem": "theorem normUnit_eq (z:Int) : normI z=(if 0\u2264z then uOne else uNegOne) :=\n  normUnitCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative z",
+    "secondary": [
+      "divext_auto_8023228f2c6e6f69"
+    ],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.normalize_of_nonneg",
+    "alias": "normalize_of_nonneg",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "theorem": "theorem normalize_of_nonneg {z:Int} (h:0\u2264z) : normalizeI z=z :=\n  normNonnegCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative h",
+    "secondary": [
+      "divext_auto_8023228f2c6e6f69"
+    ],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.normalize_of_nonpos",
+    "alias": "normalize_of_nonpos",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "theorem": "theorem normalize_of_nonpos {z:Int} (h:z\u22640) : normalizeI z=-z :=\n  normNonposCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative h",
+    "secondary": [
+      "divext_auto_8023228f2c6e6f69"
+    ],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.normalize_coe_nat",
+    "alias": "normalize_coe_nat",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "theorem": "theorem normalize_coe_nat (n:Nat) : normalizeI (Int.ofNat n)=Int.ofNat n :=\n  normNatCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative n",
+    "secondary": [
+      "divext_auto_8023228f2c6e6f69"
+    ],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.abs_eq_normalize",
+    "alias": "abs_eq_normalize",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "theorem": "theorem abs_eq_normalize (z:Int) : iAbs z=normalizeI z :=\n  normAbsCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative z",
+    "secondary": [
+      "divext_auto_8023228f2c6e6f69"
+    ],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.nonneg_of_normalize_eq_self",
+    "alias": "nonneg_of_normalize_eq_self",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "theorem": "theorem nonneg_of_normalize_eq_self {z:Int} (h:normalizeI z=z) : 0\u2264z :=\n  nonnegNormCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative h",
+    "secondary": [
+      "divext_auto_8023228f2c6e6f69"
+    ],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.nonneg_iff_normalize_eq_self",
+    "alias": "nonneg_iff_normalize_eq_self",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "theorem": "theorem nonneg_iff_normalize_eq_self (z:Int) : normalizeI z=z\u21940\u2264z :=\n  normIffNonnegCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative z",
+    "secondary": [
+      "divext_auto_8023228f2c6e6f69"
+    ],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.eq_of_associated_of_nonneg",
+    "alias": "eq_of_associated_of_nonneg",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "theorem": "theorem eq_of_associated_of_nonneg {a b:Int} (h:associatedI a b) (ha:0\u2264a) (hb:0\u2264b) : a=b :=\n  assocNonnegEqCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative h ha hb",
+    "secondary": [
+      "divext_auto_8023228f2c6e6f69"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.exists_unit_of_abs",
+    "alias": "exists_unit_of_abs",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "theorem": "theorem exists_unit_of_abs (a:Int) : \u2203 (u:Int) (_h:iUnit u),Int.ofNat a.natAbs=u*a :=\n  by\n    obtain \u27e8u,hu,he\u27e9:=existsUnitAbsCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative a\n    exact \u27e8u,hu,he\u27e9",
+    "secondary": [
+      "divext_auto_8023228f2c6e6f69"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.associated_natAbs",
+    "alias": "associated_natAbs",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "theorem": "theorem associated_natAbs (k:Int) : associatedI k (Int.ofNat k.natAbs) :=\n  assocNatAbsCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative k",
+    "secondary": [
+      "divext_auto_8023228f2c6e6f69"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.associated_iff_natAbs",
+    "alias": "associated_iff_natAbs",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "theorem": "theorem associated_iff_natAbs {a b:Int} : associatedI a b\u2194a.natAbs=b.natAbs :=\n  (associatedMagEqCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative a b).symm",
+    "secondary": [
+      "divext_auto_8023228f2c6e6f69"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.associated_iff",
+    "alias": "associated_iff",
+    "id": "zxgcd_auto_458331cfd9516096",
+    "theorem": "theorem associated_iff {a b:Int} : associatedI a b\u2194a=b\u2228a=-b :=\n  assocIffSignCF Replay_divext_auto_8023228f2c6e6f69.exportedNegative Replay_zxgcd_auto_458331cfd9516096.exportedNegative a b",
+    "secondary": [
+      "divext_auto_8023228f2c6e6f69"
+    ],
+    "rawDeps": [
+      "propext"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.coe_gcd",
+    "alias": "coe_gcd",
+    "id": "gcd_total",
+    "theorem": "theorem coe_gcd (i j:Int) : Int.ofNat (Int.gcd i j)=gcdN i j :=\n  gcdCastCF IntNormalizeReplay_gcd_total.exportedNegative i j",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.coe_lcm",
+    "alias": "coe_lcm",
+    "id": "lcm_total",
+    "theorem": "theorem coe_lcm (i j:Int) : Int.ofNat (Int.lcm i j)=lcmN i j :=\n  lcmCastCF IntNormalizeReplay_lcm_total.exportedNegative i j",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.natAbs_gcd",
+    "alias": "natAbs_gcd",
+    "id": "gcd_total",
+    "theorem": "theorem natAbs_gcd (i j:Int) : (gcdN i j).natAbs=Int.gcd i j :=\n  gcdAbsCF IntNormalizeReplay_gcd_total.exportedNegative i j",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.natAbs_lcm",
+    "alias": "natAbs_lcm",
+    "id": "lcm_total",
+    "theorem": "theorem natAbs_lcm (i j:Int) : (lcmN i j).natAbs=Int.lcm i j :=\n  lcmAbsCF IntNormalizeReplay_lcm_total.exportedNegative i j",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.gcd_nonneg",
+    "alias": "gcd_nonneg",
+    "id": "gcd_total",
+    "theorem": "theorem gcd_nonneg (i j:Int) : 0\u2264gcdN i j :=\n  gcdNonnegCF IntNormalizeReplay_gcd_total.exportedNegative i j",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.lcm_nonneg",
+    "alias": "lcm_nonneg",
+    "id": "lcm_total",
+    "theorem": "theorem lcm_nonneg (i j:Int) : 0\u2264lcmN i j :=\n  lcmNonnegCF IntNormalizeReplay_lcm_total.exportedNegative i j",
+    "secondary": [],
+    "rawDeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": true
+  },
+  {
+    "source": "Int.gcd_eq_natAbs",
+    "alias": "gcd_eq_natAbs",
+    "id": "gcd_total",
+    "theorem": "theorem gcd_eq_natAbs {a b:Int} : Int.gcd a b=Nat.gcd a.natAbs b.natAbs :=\n  gcdNativeCF IntNormalizeReplay_gcd_total.exportedNegative a b",
+    "secondary": [],
+    "rawDeps": [],
+    "normalizedType": false
+  }
+]

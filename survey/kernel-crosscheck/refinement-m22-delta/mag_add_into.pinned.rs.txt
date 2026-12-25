@@ -1,0 +1,9 @@
+pub fn add_mag_into(a: &[u64], b: &[u64], out: &mut [u64]) -> usize {
+    let (a, b) = if a.len() >= b.len() { (a, b) } else { (b, a) };
+    let n = a.len();
+    if sum(&mut out[..n], a, b) {
+        out[n] = 1;
+        return n + 1;
+    }
+    n
+}

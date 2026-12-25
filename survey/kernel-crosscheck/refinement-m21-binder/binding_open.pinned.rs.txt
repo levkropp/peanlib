@@ -1,0 +1,33 @@
+fn def_eq_binding_open(
+        &mut self,
+        t: V,
+        s: V,
+        opened: &mut smallvec::SmallVec<[V; 8]>,
+    ) -> R<bool> {
+        let kind = if self.tag(t) == Tag::Lam {
+            ExprKind::Lam
+        } else {
+            ExprKind::Pi
+        };
+        let (mut t, mut s) = (self.under(t), self.under(s));
+        loop {
+            let (dt, ds) = (self.under_dom(&mut t)?, self.under_dom(&mut s)?);
+            if dt != ds && !self.def_eq(dt, ds)? {
+                return Ok(false);
+            }
+            let x = if self.under_reads(&t, opened)? || self.under_reads(&s, opened)? {
+                let x = self.open_local(ds, V::NONE);
+                self.name_after(x, &s);
+                opened.push(x);
+                x
+            } else {
+                self.w.unread
+            };
+            let more = self.under_next(&mut t, x, kind)?;
+            if !(self.under_next(&mut s, x, kind)? && more) {
+                break;
+            }
+        }
+        let (t, s) = (self.under_value(t)?, self.under_value(s)?);
+        self.def_eq(t, s)
+    }

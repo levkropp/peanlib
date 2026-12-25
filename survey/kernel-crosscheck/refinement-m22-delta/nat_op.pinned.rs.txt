@@ -1,0 +1,20 @@
+pub(super) fn nat_op(&self, c: NameId) -> Option<u8> {
+        let n = &self.names;
+        let ops = [
+            n.nat_add,
+            n.nat_sub,
+            n.nat_mul,
+            n.nat_pow,
+            n.nat_gcd,
+            n.nat_mod,
+            n.nat_div,
+            n.nat_beq,
+            n.nat_ble,
+            n.nat_land,
+            n.nat_lor,
+            n.nat_xor,
+            n.nat_shift_left,
+            n.nat_shift_right,
+        ];
+        ops.iter().position(|&x| x == c).map(|i| i as u8)
+    }

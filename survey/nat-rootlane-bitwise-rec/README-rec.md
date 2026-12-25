@@ -1,0 +1,3 @@
+# Full arbitrary Boolean bitwise recurrence PA graph
+
+Two independently stock-replayed PA certificates prove the whole bit recurrence: one under the exact f(false,false)=false hypothesis, the other under actual nonzero input hypotheses with no restriction on f00. The upper digit law aligns quotient/power graphs and compares actual truth-table outputs, and the low digit law handles the appropriate zero/nonzero premise. PA digit injectivity proves equality of the entire unbounded natural output. The four fixed operation aliases use the full exact source types. Actual Mathlib type dependencies and fresh typed-let checks are preserved.

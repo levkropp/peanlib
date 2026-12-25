@@ -1,0 +1,7 @@
+pub(super) fn reduce_nat(&mut self, v: V) -> R<Option<V>> {
+        if self.is_succ(v) {
+            let a = self.whnf(self.arg(v, 0))?;
+            return self.succ_of(a);
+        }
+        self.reduce_nat_op(v)
+    }

@@ -1,0 +1,65 @@
+fn lazy_delta_step_in(&mut self, t_n: &mut V, s_n: &mut V, sides: &mut Sides<'a>) -> R<Status> {
+        if crate::trace_delta() {
+            let h = |c: &Self, v: V| {
+                let (hd, k) = c.head(v);
+                let n = c.node(hd);
+                let name = if n.tag == Tag::Const {
+                    c.name_str(NameId(n.a))
+                } else {
+                    format!("{:?}", n.tag)
+                };
+                format!("{name} {k}")
+            };
+            let hint = |c: &Self, v: V| c.delta_info(v).map(|(_, h)| format!("{h:?}"));
+            slean_base::eprintln!(
+                "delta {} =?= {} [{:?} {:?}] #{} #{}",
+                h(self, *t_n),
+                h(self, *s_n),
+                hint(self, *t_n),
+                hint(self, *s_n),
+                t_n.0,
+                s_n.0
+            );
+            if slean_base::debug("trace-pp") {
+                slean_base::eprintln!("    {}\n    {}", self.pp(*t_n, 6), self.pp(*s_n, 6));
+            }
+        }
+        let it = self.side_delta(&mut sides.left, *t_n);
+        let is = self.side_delta(&mut sides.right, *s_n);
+        match (it, is) {
+            (None, None) => return Ok(Status::Unknown),
+            // A projection on the side that does not unfold is reduced before the other unfolds.
+            (Some((dt, _)), None) => {
+                if let Some(s2) = self.unfold_proj_app(*s_n)? {
+                    *s_n = s2;
+                } else {
+                    *t_n = self.unfold_whnf_core(*t_n, dt)?;
+                }
+            }
+            (None, Some((ds, _))) => {
+                if let Some(t2) = self.unfold_proj_app(*t_n)? {
+                    *t_n = t2;
+                } else {
+                    *s_n = self.unfold_whnf_core(*s_n, ds)?;
+                }
+            }
+            (Some((dt, ht)), Some((ds, hs))) => match compare_hints(ht, hs) {
+                ..0 => *t_n = self.unfold_whnf_core(*t_n, dt)?,
+                1.. => *s_n = self.unfold_whnf_core(*s_n, ds)?,
+                0 => {
+                    if matches!(ht, ReducibilityHints::Regular(_))
+                        && self.equal_by_arguments(*t_n, *s_n)?
+                    {
+                        return Ok(Status::Equal);
+                    }
+                    *t_n = self.unfold_whnf_core(*t_n, dt)?;
+                    *s_n = self.unfold_whnf_core(*s_n, ds)?;
+                }
+            },
+        }
+        Ok(match self.quick(*t_n, *s_n)? {
+            Some(true) => Status::Equal,
+            Some(false) => Status::Diff,
+            None => Status::Continue,
+        })
+    }

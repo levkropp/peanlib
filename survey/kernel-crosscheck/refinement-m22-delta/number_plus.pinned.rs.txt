@@ -1,0 +1,8 @@
+fn plus(&self, b: &Natural) -> Natural {
+        if let (Word(a), Word(b)) = (&self.0, &b.0)
+            && let Some(n) = a.checked_add(*b)
+        {
+            return Natural(Word(n));
+        }
+        Self::from_limbs(mag::add_mag(self.limbs(), b.limbs()))
+    }

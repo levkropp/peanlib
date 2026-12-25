@@ -1,0 +1,7 @@
+pub(super) fn bind(&mut self, x: V, a: V) {
+        if !x.is_none() {
+            self.pairs.push((x, a));
+            self.first = V::of_field(self.first.0.min(x.0));
+            self.done.clear();
+        }
+    }

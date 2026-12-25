@@ -322,3 +322,15 @@ finite-data entries are corrected without altering any proof, source
 identity or artifact hash. All distinct new ports use official stock
 Lean; separately archived restricted-kernel research does not affect
 proof credit. The landmark tracker has 603 entries after consolidation.
+
+The twenty-first parallel release adds 177 net new exact source
+theorem slots: 113 concrete signed integer unit, parity, negative-one
+power and normalization/GCD/LCM/associated statements; 37 signed and
+nonnegative rational power/floor/ceil/sqrt and arithmetic statements;
+14 natural bitwise statements including the full Boolean truth-table
+function; and 13 finite binomial, alternating, totient and Gauss sums.
+Two additional exact parity results repeat previously credited source
+names and do not increase coverage. All counted slots have independently
+audited official stock Lean evidence. M21-M23 slean and Peanis stock
+certificate-specific optimization remain research-only archives;
+the legacy public proof checker pin and source evidence remain unchanged.

@@ -1,0 +1,12 @@
+fn under_dom(&mut self, u: &mut Under) -> R<V> {
+        match u {
+            Under::Term(e, env, sub) => {
+                let d = self.ex(*e).binder_type();
+                self.eval(d, *env, *sub)
+            }
+            Under::Type(p, b) => {
+                let d = V::of_field(self.node(*p).d);
+                self.replace(d, b)
+            }
+        }
+    }

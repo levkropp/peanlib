@@ -1,0 +1,8 @@
+pub fn pow(&self, e: usize) -> Natural {
+        if let (Word(a), Ok(e)) = (&self.0, u32::try_from(e))
+            && let Some(n) = a.checked_pow(e)
+        {
+            return Natural(Word(n));
+        }
+        Self::from_limbs(mag::pow_mag(self.limbs(), e))
+    }

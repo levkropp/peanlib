@@ -1,0 +1,8 @@
+import {json,save,sha,line} from '../../tools/environment.mjs'
+import {readFileSync} from 'node:fs'
+const old=json('.work/nnrat-complete/plans-rat-power.json')[0],base='C:/Users/Med/peanlib/survey/rat-normalize/receipts/rat_norm_cross_iff/',norm=JSON.parse(readFileSync(base+'task.json')),nf=JSON.parse(readFileSync(base+'proof.json'))[2],known=new Set(json('pa.json').map(x=>x[0])),cust=nf[0]==='library'?nf[1].filter(x=>!known.has(x[0])):[],normBody=nf[0]==='library'?nf[2]:nf,full=old.proof,mul=json('pa.json').find(x=>x[0]==='power_mul_bases'),seen=new Set(full[1].map(x=>x[0])),task=['pa',['and',old.task[1],['and',mul[1],norm[1]]],'?'],proof=['library',[...full[1],...cust.filter(x=>!seen.has(x[0]))],['both',full[2],['both',['use','power_mul_bases'],normBody]]]
+const R='Peanlib.RatCoreBridge.',S='Peanlib.RatSignedNormalizeBridge.',P='Peanlib.RatPowerSupport.',C='Peanlib.RatPowerCrossSupport.',rows=[],pc='('+C+'powSide Replay.exportedNegative)'
+function add(name,b,ty,host){rows.push({...old,name:'Rat.'+name,task,proof,ast:task[1],id:'ratpowerfraction_'+sha(line(task)).slice(0,16),ratProductSupport:true,ratDivisionSupport:true,ratIntQuot:true,ratSignedFraction:true,ratPowerCross:true,binders:b,args:[],normalizedType:ty,host})}
+add('divInt_pow',['a','b','n'],'\u2200 (a : Nat) (b : Int) (n : Nat), '+P+'rpow '+pc+' ('+S+'divSigned (Int.ofNat a) b) n='+S+'divSigned (Int.pow (Int.ofNat a) n) (Int.pow b n)',C+'fractionPow certificate (Int.ofNat a) b n')
+add('mkRat_pow',['a','b','n'],'\u2200 (a b n : Nat), '+P+'rpow '+pc+' ('+S+'normSigned (Int.ofNat a) b) n='+S+'normSigned (Int.pow (Int.ofNat a) n) (Nat.pow b n)',C+'fractionPow certificate (Int.ofNat a) (Int.ofNat b) n')
+save('.work/nnrat-complete/plans-rat-power-fraction.json',JSON.stringify(rows))

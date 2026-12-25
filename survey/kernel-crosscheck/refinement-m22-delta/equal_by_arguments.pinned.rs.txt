@@ -1,0 +1,18 @@
+fn equal_by_arguments(&mut self, t: V, s: V) -> R<bool> {
+        let (Some((ct, lt, kt)), Some((cs, ls, ks))) = (self.const_head(t), self.const_head(s))
+        else {
+            return Ok(false);
+        };
+        if kt == 0 || ks == 0 || ct != cs {
+            return Ok(false);
+        }
+        let key = pair(self.key(t)?, self.key(s)?);
+        if self.deq_fail.contains_key(&key) {
+            return Ok(false);
+        }
+        if self.levels_equiv(lt, ls) && self.def_eq_args(t, s)? {
+            return Ok(true);
+        }
+        self.deq_fail.insert(key, ());
+        Ok(false)
+    }
