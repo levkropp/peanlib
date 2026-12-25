@@ -36,6 +36,7 @@ const quickSuite=[
   ()=>node('tools/contract.mjs'),
   ()=>node('tests/inventory.mjs'),
   ()=>node('tests/scope-coverage.mjs'),
+  ()=>node('tests/supplemental-type-dependencies.mjs'),
   ()=>node('tests/scope-ui.mjs'),
   ()=>node('survey/targets.mjs','--screen'),
   ()=>node('tests/linear.mjs'),

@@ -49,6 +49,36 @@ unchanged. Reproduce the handoff regression with
 `node tests/replay-retention.mjs`; add `--mathlib` for a pinned Mathlib exact
 type and fresh import benchmark.
 
+## Supplementary exact source-type release gate
+
+The actual Mathlib theorem type may depend on axiom-bearing spelling
+constants even if a separately saved, definitionally equal PA-derived
+theorem is axiom-free. Before publishing a new supplementary exact cohort,
+run the pinned Mathlib source-type audit (separate from the PA and exact
+kernel checks):
+
+    node survey/supplemental-type-dependencies.mjs --require-explicit --names-file survey/NEW_COHORT/entries.json
+
+The names file can contain source-name strings, source records, or an
+entries array. Positional theorem names select individual sources. The
+default ledger is sources/scope-evidence.json; choose another pinned ledger
+with --ledger PATH for a staged check. Without selection, the audit checks
+all supplementary exact names. Set MATHLIB_ROOT and MATHLIB_WORKSPACE as
+usual, or pass --lean-path in the pinned built environment.
+
+The explicit rollout flag requires both `mathlibTypeAxioms` (entry) and
+`exact_import.source_type_axioms` to match the actual audited dependency
+list, including explicit empty arrays for dependency-free raw types. Any
+nonempty list must use normalized typed-let fresh evidence. Legacy direct
+records without explicit arrays may be checked without the rollout flag;
+only the actual pinned audit establishes that an omitted list is clean.
+The diagnostic writes its generated Lean source, raw audit log and result
+under .work, never modifies the proof or source ledger, and fails on any
+missing or mismatched metadata. It does not confer exact credit: keep the
+independent PA replay, zero-axiom saved proof, type conversion and fresh
+kernel assignment checks.
+
+
 ## Exact Mathlib aliases
 
 Use `node peanlib.mjs module NEW_DIRECTORY --mathlib NAME ...` when you need Mathlib-compatible constants. Set `MATHLIB_ROOT` and, for a dependency, `MATHLIB_WORKSPACE`. Use `--lean-path` only in an existing pinned environment. MCP accepts `mathlib` set to `lake` or `lean-path`. Use the returned `exact.name` from `peanlib_mathlib` in `import AsMathlib`. The separate module `Peanlib` continues to work alone.

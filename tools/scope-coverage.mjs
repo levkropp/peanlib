@@ -18,6 +18,41 @@ function freshReportPath(e,n){
  assert.match(e.fresh_import_report_sha256,/^[a-f0-9]{64}$/,n+' invalid fresh import report hash')
  return e.fresh_import_report_path
 }
+// Older clean host theorems use declaration binders (e.g. theorem t
+// (n : PNat) : ... := ...), rather than spelling the full forall after
+// the colon. Recover that exact binder/type header without touching the
+// stored theorem, accepting only balanced, explicit declaration binders.
+export function normalizedTypeForDeclaration(comparison,theorem){
+ const name=theorem.split('.').at(-1)
+ const escaped=name.replace(/[.*+?^\${}()|[\]\\]/g,'\\$&')
+ const starts=[...comparison.matchAll(new RegExp('^theorem '+escaped+'(?=\\s)','gm'))]
+ assert.equal(starts.length,1,'Missing or ambiguous saved theorem declaration '+theorem)
+ const tail=comparison.slice(starts[0].index+starts[0][0].length)
+ const brackets={'(':')','{':'}','[':']','⦃':'⦄','⟨':'⟩'}
+ const close=new Set(Object.values(brackets)),stack=[]
+ let colon=-1,end=-1
+ for(let i=0;i<Math.min(tail.length,16384);i++){
+  const ch=tail[i]
+  if(Object.hasOwn(brackets,ch))stack.push(brackets[ch])
+  else if(close.has(ch))assert.equal(stack.pop(),ch,'Unbalanced normalized theorem declaration')
+  else if(!stack.length&&ch===':'){
+   if(tail[i+1]==='='){end=i;break}
+   if(colon<0)colon=i
+  }
+ }
+ assert.ok(colon>=0&&end>colon,'No explicit saved theorem type '+theorem)
+ const binders=tail.slice(0,colon).trim(),body=tail.slice(colon+1,end).trim()
+ assert.ok(body,'Empty saved theorem type')
+ if(!binders)return body
+ let nesting=[]
+ for(const ch of binders){
+  if(Object.hasOwn(brackets,ch))nesting.push(brackets[ch])
+  else if(close.has(ch))assert.equal(nesting.pop(),ch,'Unbalanced saved theorem binders')
+  else if(!nesting.length)assert.match(ch,/\s/,'Unsupported nonexplicit saved theorem binder')
+ }
+ assert.equal(nesting.length,0)
+ return '∀ '+binders+', '+body
+}
 export function auditExactMode(entry,comparison,fresh,freshReport){
  const c=entry.paCertificate,e=c.exact_import,n=entry.source,reportPath=freshReportPath(e,n)
  assert.equal(e.kernel,true,n+' missing exact kernel audit')
@@ -55,7 +90,7 @@ export function auditExactMode(entry,comparison,fresh,freshReport){
  assert.equal(entry.bridgeFile,e.comparison_path,n+' normalized bridge path disagrees')
  assert.equal(entry.bridgeSHA256,e.comparison_sha256,n+' normalized bridge hash disagrees')
  const theorem=e.theorem.split('.').at(-1)
- assert.ok(comparison.includes('theorem '+theorem+' : '+e.normalized_type+' :='),n+' normalized theorem type not in comparison artifact')
+ assert.ok(comparison.includes('theorem '+theorem+' : '+e.normalized_type+' :=')||normalizedTypeForDeclaration(comparison,e.theorem)===e.normalized_type,n+' normalized theorem type not in comparison artifact')
  assert.ok(typedLet&&fresh.includes('Kernel.isDefEq')&&fresh.includes('Kernel.check')&&fresh.includes('collectAxioms')&&fresh.includes('raw.type'),n+' normalized fresh artifact missing kernel typed assignment or dependency audit')
  assert.ok(fresh.includes('`'+entry.source)&&fresh.includes('`'+e.theorem),n+' normalized fresh artifact does not reference exact source and saved theorem')
  if(reportPath){

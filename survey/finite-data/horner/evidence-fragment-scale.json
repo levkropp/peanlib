@@ -1,0 +1,53 @@
+{
+  "source": "Nat.mul_ofDigits",
+  "sourceKind": "theorem",
+  "encodingRoute": "finite-data-beta-horner-trace",
+  "arithmeticStatement": "Finite PA Horner accumulator trace law with bundled beta_append totality; see the immutable task and negative PA export for the exact arithmetic formula.",
+  "bridge": "Peanlib.ScopeListSum.horner_exact_scale",
+  "bridgeFile": "survey/finite-data/horner/scope_horner_scale/FiniteExact.lean",
+  "bridgeSHA256": "d37c726ba24c011b8a1e8a7c663716afe44f136dcf9faf7badf3388b9cbf5e28",
+  "bridgeKernelChecked": true,
+  "bridgeAxioms": [],
+  "paCertificate": {
+    "evidence_path": "survey/finite-data/horner/scope_horner_scale/evidence.json",
+    "task_sha256": "56c3e9b04967c1fe411e52d2520eb04672ef283724e45c6b8d786c7ae16f19c8",
+    "proof_sha256": "4faf5d45c569c3361d63dea85ad65981ae7860a4c7afd44ab053390946828ae7",
+    "replay_sha256": "231fab66dea0254eafe7cc24d53ad4ccd6f0ff0dc2bc79d577126aacca9d8c84",
+    "zero_axiom_declarations": [
+      "Replay.exportedNegative",
+      "Replay.exported",
+      "Replay.verified",
+      "Replay.paProof",
+      "Replay.paSound",
+      "Replay.paConsistent"
+    ],
+    "kernel": true,
+    "standalone": true,
+    "exact_comparison_status": "scope_exact_import_verified",
+    "exact_comparison_test_axioms": [],
+    "exact_import": {
+      "theorem": "Peanlib.ScopeListSum.horner_exact_scale",
+      "comparison_path": "survey/finite-data/horner/scope_horner_scale/FiniteExact.lean",
+      "comparison_sha256": "d37c726ba24c011b8a1e8a7c663716afe44f136dcf9faf7badf3388b9cbf5e28",
+      "fresh_import_path": "survey/finite-data/horner/scope_horner_scale/CheckFiniteExact.lean",
+      "fresh_import_sha256": "4854563ef557ba825025b618f1b82acee9d8deef99e84bb6c92b4121a653f1ea",
+      "kernel": true,
+      "fresh_import": true,
+      "axioms": [],
+      "additional_premises": [],
+      "normalized": true,
+      "source_type_axioms": [
+        "propext"
+      ],
+      "normalized_type": "∀ (n : Nat) {b : Nat} {l : List Nat}, n * Peanlib.ScopeListSum.hornerNat b l = Peanlib.ScopeListSum.hornerNat b (l.map (n*·))",
+      "fresh_check_kind": "kernel_defeq_typed_let",
+      "fresh_import_report_path": "survey/finite-data/horner/scope_horner_scale/ExactImport.log",
+      "fresh_import_report_sha256": "ed0415f984cc25fb6d82ec4db4c0edf3eb26f302ed3f006c5a271b8d1ae0ba77"
+    }
+  },
+  "normalized": true,
+  "mathlibTypeAxioms": [
+    "propext"
+  ],
+  "normalizedType": "∀ (n : Nat) {b : Nat} {l : List Nat}, n * Peanlib.ScopeListSum.hornerNat b l = Peanlib.ScopeListSum.hornerNat b (l.map (n*·))"
+}

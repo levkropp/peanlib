@@ -124,3 +124,14 @@ receipt premise field is extracted from actual standalone source rather
 than guessed; the affected certificate and all exact/fresh imports were
 rerun on pinned local Lean. No conditional ordinary theorem is treated as
 unconditional.
+The fifth parallel release adds 92 exact source theorem types: 56 signed
+integer congruence/divisibility sources produced by an automatic
+polynomial-ideal witness solver (55 PA pins), 19 automatic natural/Fin
+arithmetic sources, 12 digit Horner-fold sources, and five structural Nat
+monotonicity aliases. The first 78 earlier source-spelling audit corrections
+are complete, with old PA certificates and stored proof sources unchanged.
+All 485 supplementary exact source types were independently checked in the
+pinned Mathlib environment against their raw type-dependency metadata:
+196 dependencies-bearing normalized types and zero metadata discrepancies.
+The new supplemental-type-dependencies release gate is mandatory for new
+cohorts and does not establish PA proof acceptance by itself.

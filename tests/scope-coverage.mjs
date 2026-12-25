@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {loadCatalog} from '../survey/catalog.mjs'
-import {supplementalCoverage,combinedCoverage,auditExactMode} from '../tools/scope-coverage.mjs'
+import {supplementalCoverage,combinedCoverage,auditExactMode,normalizedTypeForDeclaration} from '../tools/scope-coverage.mjs'
 import {json,read,sha} from '../tools/environment.mjs'
 import {floorPercent,inventory,lookup} from '../tools/progress.mjs'
 const catalog=loadCatalog(), empty=new Map(), ledger=json('sources/scope-evidence.json')
@@ -10,6 +10,14 @@ assert.ok(first,'The evidence ledger must have a checked supplemental port')
 // original source type. Run the same metadata mutation regression even before
 // a normalized cohort is shipped (the synthetic branch is only metadata, not
 // a PA receipt and never inserted into the coverage ledger).
+// Existing host theorem declarations with explicit binders are the same
+// saved proposition as a full forall type; bind the normalized metadata to
+// the precise reconstructed declaration header, not just a string claim.
+const binderComparison='theorem clean {n : Nat} (h : n = 0) : n = 0 := h\n'
+assert.equal(normalizedTypeForDeclaration(binderComparison,'Example.clean'),'∀ {n : Nat} (h : n = 0), n = 0')
+assert.equal(normalizedTypeForDeclaration('theorem clean : True := True.intro\n','Example.clean'),'True')
+assert.throws(()=>normalizedTypeForDeclaration('theorem clean (n : Nat : n = n := rfl\n','Example.clean'))
+assert.throws(()=>normalizedTypeForDeclaration(binderComparison+binderComparison,'Example.clean'),/ambiguous/)
 const actualNormalized=ledger.entries.find(r=>r.normalized===true)
 const normalizedComparison=actualNormalized?read(actualNormalized.paCertificate.exact_import.comparison_path):'theorem clean : True := by trivial\n'
 const normalizedFresh=actualNormalized?read(actualNormalized.paCertificate.exact_import.fresh_import_path):'let source := `Example.original\nlet proof := `Example.clean\nlet deps := collectAxioms proof\nlet same := Kernel.isDefEq env {} raw.type clean.type\nlet assignment := Expr.letE `checked raw.type (mkConst proof) (.bvar 0) false\nlet check := Kernel.check env {} assignment\n'
