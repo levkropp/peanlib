@@ -350,3 +350,11 @@ The [independent M28b aggregate](refinement-m28b-dag-aggregate/README.md)
 combines all 46 ordinary stock proofs with exact raw adapter counts
 and typed equality evidence for the same 732 selected pairs. It
 does not prove every native acceptance path or authorize new proofs.
+
+[M29](refinement-m29-eval/README.md) source-pins the restricted closed,
+nonbinding native evaluator and raw arena/spine/cache readback, with
+general checked semantic transport and 512 actual source-bound native
+events checked by the verified model and ordinary stock Lean. The
+larger raw instrumentation trace remains separate. This is not full
+binder/typechecker/native-machine soundness; it grants no Peanlib
+source proof credit.

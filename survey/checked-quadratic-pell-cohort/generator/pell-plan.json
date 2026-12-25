@@ -1,0 +1,601 @@
+{
+  "batch": "pell",
+  "rows": [
+    {
+      "source": "Pell.Solution\u2081.x_one",
+      "alias": "x_one",
+      "type": "{d:Int} : (qone d).re=1",
+      "components": [
+        [
+          [
+            "c",
+            1
+          ],
+          [
+            "c",
+            1
+          ]
+        ]
+      ],
+      "pair": false,
+      "indices": [
+        0
+      ]
+    },
+    {
+      "source": "Pell.Solution\u2081.y_one",
+      "alias": "y_one",
+      "type": "{d:Int} : (qone d).im=0",
+      "components": [
+        [
+          [
+            "c",
+            0
+          ],
+          [
+            "c",
+            0
+          ]
+        ]
+      ],
+      "pair": false,
+      "indices": [
+        1
+      ]
+    },
+    {
+      "source": "Pell.Solution\u2081.x_mul",
+      "alias": "x_mul",
+      "type": "{d:Int} (a b:Sol d) : px a b=sx a*sx b+d*(sy a*sy b)",
+      "components": [
+        [
+          [
+            "add",
+            [
+              "mul",
+              [
+                "v",
+                "sx a"
+              ],
+              [
+                "v",
+                "sx b"
+              ]
+            ],
+            [
+              "mul",
+              [
+                "mul",
+                [
+                  "v",
+                  "d"
+                ],
+                [
+                  "v",
+                  "sy a"
+                ]
+              ],
+              [
+                "v",
+                "sy b"
+              ]
+            ]
+          ],
+          [
+            "add",
+            [
+              "mul",
+              [
+                "v",
+                "sx a"
+              ],
+              [
+                "v",
+                "sx b"
+              ]
+            ],
+            [
+              "mul",
+              [
+                "v",
+                "d"
+              ],
+              [
+                "mul",
+                [
+                  "v",
+                  "sy a"
+                ],
+                [
+                  "v",
+                  "sy b"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "pair": false,
+      "indices": [
+        2
+      ]
+    },
+    {
+      "source": "Pell.Solution\u2081.y_mul",
+      "alias": "y_mul",
+      "type": "{d:Int} (a b:Sol d) : py a b=sx a*sy b+sy a*sx b",
+      "components": [
+        [
+          [
+            "add",
+            [
+              "mul",
+              [
+                "v",
+                "sx a"
+              ],
+              [
+                "v",
+                "sy b"
+              ]
+            ],
+            [
+              "mul",
+              [
+                "v",
+                "sy a"
+              ],
+              [
+                "v",
+                "sx b"
+              ]
+            ]
+          ],
+          [
+            "add",
+            [
+              "mul",
+              [
+                "v",
+                "sx a"
+              ],
+              [
+                "v",
+                "sy b"
+              ]
+            ],
+            [
+              "mul",
+              [
+                "v",
+                "sy a"
+              ],
+              [
+                "v",
+                "sx b"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "pair": false,
+      "indices": [
+        3
+      ]
+    },
+    {
+      "source": "Pell.Solution\u2081.x_inv",
+      "alias": "x_inv",
+      "type": "{d:Int} (a:Sol d) : ix a=sx a",
+      "components": [
+        [
+          [
+            "v",
+            "sx a"
+          ],
+          [
+            "v",
+            "sx a"
+          ]
+        ]
+      ],
+      "pair": false,
+      "indices": [
+        4
+      ]
+    },
+    {
+      "source": "Pell.Solution\u2081.y_inv",
+      "alias": "y_inv",
+      "type": "{d:Int} (a:Sol d) : iy a=-sy a",
+      "components": [
+        [
+          [
+            "neg",
+            [
+              "v",
+              "sy a"
+            ]
+          ],
+          [
+            "neg",
+            [
+              "v",
+              "sy a"
+            ]
+          ]
+        ]
+      ],
+      "pair": false,
+      "indices": [
+        5
+      ]
+    },
+    {
+      "source": "Pell.Solution\u2081.x_neg",
+      "alias": "x_neg",
+      "type": "{d:Int} (a:Sol d) : nx a=-sx a",
+      "components": [
+        [
+          [
+            "neg",
+            [
+              "v",
+              "sx a"
+            ]
+          ],
+          [
+            "neg",
+            [
+              "v",
+              "sx a"
+            ]
+          ]
+        ]
+      ],
+      "pair": false,
+      "indices": [
+        6
+      ]
+    },
+    {
+      "source": "Pell.Solution\u2081.y_neg",
+      "alias": "y_neg",
+      "type": "{d:Int} (a:Sol d) : ny a=-sy a",
+      "components": [
+        [
+          [
+            "neg",
+            [
+              "v",
+              "sy a"
+            ]
+          ],
+          [
+            "neg",
+            [
+              "v",
+              "sy a"
+            ]
+          ]
+        ]
+      ],
+      "pair": false,
+      "indices": [
+        7
+      ]
+    },
+    {
+      "source": "Pell.Solution\u2081.x_mk",
+      "alias": "x_mk",
+      "type": "{d:Int} (x y:Int) (prop : Int.pow x 2-d*Int.pow y 2=1) : (\u27e8x,y\u27e9:Zsqrtd d).re=x",
+      "components": [
+        [
+          [
+            "v",
+            "x"
+          ],
+          [
+            "v",
+            "x"
+          ]
+        ]
+      ],
+      "pair": false,
+      "indices": [
+        8
+      ]
+    },
+    {
+      "source": "Pell.Solution\u2081.y_mk",
+      "alias": "y_mk",
+      "type": "{d:Int} (x y:Int) (prop : Int.pow x 2-d*Int.pow y 2=1) : (\u27e8x,y\u27e9:Zsqrtd d).im=y",
+      "components": [
+        [
+          [
+            "v",
+            "y"
+          ],
+          [
+            "v",
+            "y"
+          ]
+        ]
+      ],
+      "pair": false,
+      "indices": [
+        9
+      ]
+    },
+    {
+      "source": "Pell.Solution\u2081.coe_mk",
+      "alias": "coe_mk",
+      "type": "{d:Int} (x y:Int) (prop : Int.pow x 2-d*Int.pow y 2=1) : (\u27e8x,y\u27e9:Zsqrtd d)=\u27e8x,y\u27e9",
+      "components": [
+        [
+          [
+            "v",
+            "x"
+          ],
+          [
+            "v",
+            "x"
+          ]
+        ],
+        [
+          [
+            "v",
+            "y"
+          ],
+          [
+            "v",
+            "y"
+          ]
+        ]
+      ],
+      "pair": true,
+      "indices": [
+        10,
+        11
+      ]
+    }
+  ],
+  "claims": [
+    [
+      [
+        "c",
+        1
+      ],
+      [
+        "c",
+        1
+      ]
+    ],
+    [
+      [
+        "c",
+        0
+      ],
+      [
+        "c",
+        0
+      ]
+    ],
+    [
+      [
+        "add",
+        [
+          "mul",
+          [
+            "v",
+            "sx a"
+          ],
+          [
+            "v",
+            "sx b"
+          ]
+        ],
+        [
+          "mul",
+          [
+            "mul",
+            [
+              "v",
+              "d"
+            ],
+            [
+              "v",
+              "sy a"
+            ]
+          ],
+          [
+            "v",
+            "sy b"
+          ]
+        ]
+      ],
+      [
+        "add",
+        [
+          "mul",
+          [
+            "v",
+            "sx a"
+          ],
+          [
+            "v",
+            "sx b"
+          ]
+        ],
+        [
+          "mul",
+          [
+            "v",
+            "d"
+          ],
+          [
+            "mul",
+            [
+              "v",
+              "sy a"
+            ],
+            [
+              "v",
+              "sy b"
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      [
+        "add",
+        [
+          "mul",
+          [
+            "v",
+            "sx a"
+          ],
+          [
+            "v",
+            "sy b"
+          ]
+        ],
+        [
+          "mul",
+          [
+            "v",
+            "sy a"
+          ],
+          [
+            "v",
+            "sx b"
+          ]
+        ]
+      ],
+      [
+        "add",
+        [
+          "mul",
+          [
+            "v",
+            "sx a"
+          ],
+          [
+            "v",
+            "sy b"
+          ]
+        ],
+        [
+          "mul",
+          [
+            "v",
+            "sy a"
+          ],
+          [
+            "v",
+            "sx b"
+          ]
+        ]
+      ]
+    ],
+    [
+      [
+        "v",
+        "sx a"
+      ],
+      [
+        "v",
+        "sx a"
+      ]
+    ],
+    [
+      [
+        "neg",
+        [
+          "v",
+          "sy a"
+        ]
+      ],
+      [
+        "neg",
+        [
+          "v",
+          "sy a"
+        ]
+      ]
+    ],
+    [
+      [
+        "neg",
+        [
+          "v",
+          "sx a"
+        ]
+      ],
+      [
+        "neg",
+        [
+          "v",
+          "sx a"
+        ]
+      ]
+    ],
+    [
+      [
+        "neg",
+        [
+          "v",
+          "sy a"
+        ]
+      ],
+      [
+        "neg",
+        [
+          "v",
+          "sy a"
+        ]
+      ]
+    ],
+    [
+      [
+        "v",
+        "x"
+      ],
+      [
+        "v",
+        "x"
+      ]
+    ],
+    [
+      [
+        "v",
+        "y"
+      ],
+      [
+        "v",
+        "y"
+      ]
+    ],
+    [
+      [
+        "v",
+        "x"
+      ],
+      [
+        "v",
+        "x"
+      ]
+    ],
+    [
+      [
+        "v",
+        "y"
+      ],
+      [
+        "v",
+        "y"
+      ]
+    ]
+  ]
+}

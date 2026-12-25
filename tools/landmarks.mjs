@@ -4,9 +4,9 @@ import assert from 'node:assert/strict'
 import {json} from './environment.mjs'
 import {sourceLink} from '../survey/catalog.mjs'
 
-const firstOrderEvidence=new Set(['exact','defined'])
+const firstOrderEvidence=new Set(['exact','defined','semantic-equivalent'])
 const validFormulation=new Set(['verified','external-formalized','partial','candidate','mathematically-expressible','foundation-schema','unreviewed'])
-const validStrength=new Set(['verified-pa','not-established','known-unprovable','not-applicable'])
+const validStrength=new Set(['verified-pa','verified-pa-equivalent','not-established','known-unprovable','not-applicable'])
 const validGroups=new Set(['hundred','top500','limits'])
 const safeLink=s=>typeof s==='string'&&s.startsWith('https://')
 const links=items=>(items??[]).map(x=>{
@@ -39,6 +39,7 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
   assert.equal(top500.rows.filter(r=>r.externalVerification==='reported-independent-check').length,top500.counts.independentlyReported)
   const exact=new Set([...compared.keys(),...supplemental.exact.map(r=>r.name)])
   const pending=new Set([...translated.keys(),...supplemental.pending.map(r=>r.name)])
+  const semantic=new Map((inventory.semantic??[]).map(r=>[r.name,r]))
   const indexed=new Map()
   for(const {path,decls} of catalog.files.values()) for(const [name,line,k] of decls)
     if(!indexed.has(name)) indexed.set(name,{name,path,line,kind:k==='t'?'theorem':k==='d'?'definition':'unresolved'})
@@ -67,25 +68,30 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
       let status='unreviewed'
       if(match.kind==='theorem'){
         if(exact.has(name))status='exact'
+        else if(semantic.has(name))status='semantic-equivalent'
         else if(pending.has(name))status='pa-only'
         else if(all.has(name))status='grammar-target'
       }else if(recordedDefinitions.has(name))status='defined'
       return {...match,status,url:sourceLink(match.path,match.line),
+        ...(status==='semantic-equivalent'?{semanticEquivalenceAxioms:semantic.get(name).semanticEquivalenceAxioms}:{}),
         explorer:'index.html#file='+encodeURIComponent(match.path)+'&name='+encodeURIComponent(name)}
     })
     const mapped=declarations.filter(d=>d.path)
     const numExact=declarations.filter(d=>d.status==='exact').length
     const numPending=declarations.filter(d=>d.status==='pa-only').length
+    const numSemantic=declarations.filter(d=>d.status==='semantic-equivalent').length
     const numDefined=declarations.filter(d=>firstOrderEvidence.has(d.status)).length
     const fullyExact=declarations.length>0&&numExact===declarations.length
+    const fullyEquivalent=numSemantic>0&&numExact+numSemantic===declarations.length
     let formulation=row.formulation,proof=row.proof??'not-verified',strength=row.strength??'not-established'
     if(strength==='known-unprovable'){
-      assert.ok(group==='limits'&&eLinks.length&&numExact===0&&numPending===0,
+      assert.ok(group==='limits'&&eLinks.length&&numExact===0&&numPending===0&&numSemantic===0,
         'Nonprovability requires a separate explicit metatheoretic reference and no conflicting PA evidence '+id)
       proof='unprovable'
     }else if(fullyExact){
       formulation='verified';proof='verified';strength='verified-pa'
-    }else if(numExact>0){formulation='partial';proof='partial'}
+    }else if(fullyEquivalent){formulation='verified';proof='verified-equivalence';strength='verified-pa-equivalent'}
+    else if(numExact>0||numSemantic>0){formulation='partial';proof='partial'}
     else if(numPending>0){formulation='partial';proof='certificate-awaiting-match'}
     else if(numDefined>0)formulation=numDefined===declarations.length?'verified':'partial'
     // A metadata assertion of a verified formulation needs reviewed ledger evidence.
@@ -122,7 +128,7 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
     acl2Source:registry.acl2Source,acl2LogicUrl:registry.acl2LogicUrl,rows,
     summary:{total:rows.length,hundred:hundredRows.length,top500:count('group','top500'),limits:count('group','limits'),
       indexed:count('mathlibStatus','indexed',hundredRows),partialIndex:count('mathlibStatus','partial-index',hundredRows),
-      verified:count('proof','verified',hundredRows),partial:count('proof','partial',hundredRows),
+      verified:count('proof','verified',hundredRows),semanticVerified:count('proof','verified-equivalence',hundredRows),partial:count('proof','partial',hundredRows),
       formulated:count('formulation','verified',hundredRows),knownUnprovable:count('strength','known-unprovable'),
       acl2:hundredRows.filter(r=>r.acl2).length,nqthm:hundredRows.filter(r=>r.nqthm).length}}
 }

@@ -4,14 +4,14 @@ const GROUP={hundred:"100 famous theorems",top500:"Top 500 problems",limits:"Lim
 const LABELS={
  group:GROUP,
  formulation:{verified:"Verified formulation","external-formalized":"First-order formulation (external Lean)",partial:"Partial formulation / bridge",candidate:"Candidate formulation","mathematically-expressible":"Mathematically expressible (not machine-verified)","foundation-schema":"Foundational schema",unreviewed:"Not yet reviewed"},
- proof:{verified:"Verified landmark PA proof",partial:"Partial proof / related evidence","certificate-awaiting-match":"PA certificate awaiting exact match","not-verified":"No verified PA proof",unprovable:"Unprovable in PA","foundation-rule":"Foundation rule","not-applicable":"Not applicable"},
- strength:{"verified-pa":"Verified in PA","not-established":"Not established","known-unprovable":"Known PA unprovability (documented)","not-applicable":"Not applicable"},
+ proof:{verified:"Verified landmark PA proof","verified-equivalence":"PA proof via verified equivalence",partial:"Partial proof / related evidence","certificate-awaiting-match":"PA certificate awaiting exact match","not-verified":"No verified PA proof",unprovable:"Unprovable in PA","foundation-rule":"Foundation rule","not-applicable":"Not applicable"},
+ strength:{"verified-pa":"Verified in PA","verified-pa-equivalent":"PA formulation proved (host equivalence)","not-established":"Not established","known-unprovable":"Known PA unprovability (documented)","not-applicable":"Not applicable"},
  acl2:{"yes":"Listed ACL2 mechanization","no":"Not listed in ACL2"},
  nqthm:{"yes":"Listed NQTHM mechanization","no":"Not listed in NQTHM"},
  externalStatus:{"full-claim":"External full-result claim","partial-claim":"External partial-result claim",unmarked:"Unmarked by external source","not-reported":"Not reported"},
  externalVerification:{"reported-independent-check":"Independent check reported (external)","not-established":"Independent check not established"},
  mathlibStatus:{indexed:"Source declaration indexed","partial-index":"Partial source index",external:"External reference","not-listed-in-pin":"Not listed in pin",core:"Lean core","not-in-pin":"Not in pinned Mathlib"},
- declaration:{exact:"Verified exact source type","pa-only":"PA certificate awaiting exact match",defined:"Checked arithmetic definition bridge","grammar-target":"Recognized grammar target",unreviewed:"Not reviewed"}
+ declaration:{exact:"Verified exact source type","semantic-equivalent":"Verified PA semantic equivalence","pa-only":"PA certificate awaiting exact match",defined:"Checked arithmetic definition bridge","grammar-target":"Recognized grammar target",unreviewed:"Not reviewed"}
 };
 const axes=["group","formulation","proof","strength","acl2","nqthm","externalStatus"];
 const ids={group:"landmarkGroup",formulation:"landmarkFormulation",proof:"landmarkProof",strength:"landmarkStrength",acl2:"landmarkAcl2",nqthm:"landmarkNqthm",externalStatus:"landmarkExternalStatus"};
@@ -19,6 +19,7 @@ const value=(row,k)=>k==="proof"&&row.strength==="known-unprovable"?"unprovable"
 const textLabel=(k,v)=>LABELS[k]?.[v]??(v==="unknown"?"Not reported":String(v).replace(/[-_]/g," "));
 const category=(k,v)=>{
  if((k==="proof"||k==="formulation")&&v==="verified"||k==="strength"&&v==="verified-pa"||k==="declaration"&&v==="exact")return "verified";
+ if(["verified-equivalence","verified-pa-equivalent","semantic-equivalent"].includes(v))return "semantic";
  if(k==="strength"&&v==="known-unprovable"||k==="proof"&&v==="unprovable")return "limit";
  if(k==="formulation"&&v==="external-formalized")return "external";
  if(v==="partial"||v==="certificate-awaiting-match"||v==="pa-only")return "partial";
@@ -146,6 +147,7 @@ function card(row){
    const li=mk("li");li.append(mk("code",null,d.name??"Unnamed declaration"));
    const meta=[d.kind,d.path,d.line?":"+d.line:null].filter(Boolean).join(" ");
    if(meta)li.append(mk("span","landmark-declaration-meta",meta));
+   if(d.status==="semantic-equivalent"&&Array.isArray(d.semanticEquivalenceAxioms))li.append(mk("span","landmark-declaration-meta","Host equivalence axioms: "+(d.semanticEquivalenceAxioms.join(", ")||"None")));
    li.append(pill("declaration",value(d,"status")));
    const links=mk("span","landmark-declaration-links");
    const inspect=link("Inspect in source explorer ↗",explorer(d));

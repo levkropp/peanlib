@@ -120,3 +120,14 @@ The [concrete authority audit](cakeml-authority-addendum/HOL4-GenericFixtureAudi
 then proved the exact 1,322 bytes of one real pinned target decode to
 the independently stock-audited PA formula. It is an input-binding
 theorem, not a machine-code correctness claim.
+
+[Fair reusable native benchmark](cakeml-generic-benchmark/BENCHMARK_GENERIC.md):
+two balanced runs of 24 fresh processes per language and input, both
+using the same authority, proof, exact target gate and complete output
+record. On the realistic 9,956-row proof, child CPU medians were 30.29 ms
+for CakeML and 20.04 ms for minimal native stock Lean (CakeML about 1.51x
+slower). CakeML launched faster for tiny examples, but no large-proof
+throughput gain was demonstrated. Hence the stock proof producer and
+proof reuse remain the practical acceleration priorities; the dedicated
+checker research is valuable for independent verification, not an
+assumed performance win.

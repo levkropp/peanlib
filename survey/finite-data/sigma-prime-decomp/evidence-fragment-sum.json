@@ -1,0 +1,57 @@
+{
+  "source": "Nat.sum_divisors",
+  "sourceKind": "theorem",
+  "encodingRoute": "finite-data-sigma-prime-decomp",
+  "arithmeticStatement": "PA simultaneous factorization count and natural exponent uniqueness, coprime divisor grid multiplication, prime-power divisor exponent characterization, prime-indivisibility of disjoint power products; stock finite prime product decomposition and sum/cardinal projection. See the immutable task and standalone negative PA export for the exact arithmetic formula.",
+  "bridge": "Peanlib.ScopeListSum.digits_exact_sum",
+  "bridgeFile": "survey/finite-data/sigma-prime-decomp/scope_sigma_prime_decomp_sum/FiniteExact.lean",
+  "bridgeSHA256": "d6b81fd77d3dbb3005a8da886d86d7b0902d68dfb97a4d8ae0fa90b753dec4fa",
+  "bridgeKernelChecked": true,
+  "bridgeAxioms": [],
+  "paCertificate": {
+    "evidence_path": "survey/finite-data/sigma-prime-decomp/scope_sigma_prime_decomp_sum/evidence.json",
+    "task_sha256": "68b7f3213b66193c072ae032b0c951e7299bdfc4863e38dbcd55c0831bbfb8e9",
+    "proof_sha256": "cc0a724dcf90ba2ebdf09739b0a25fb04ca2652215a3b948e6f063f84eaf63e5",
+    "replay_sha256": "4b9fbf175fef5d03af0a20379c5b34b550030ee451a488a4eec32e6ba5d0e93a",
+    "zero_axiom_declarations": [
+      "Replay.exportedNegative",
+      "Replay.exported",
+      "Replay.verified",
+      "Replay.paProof",
+      "Replay.paSound",
+      "Replay.paConsistent"
+    ],
+    "kernel": true,
+    "standalone": true,
+    "exact_comparison_status": "scope_exact_import_verified",
+    "exact_comparison_test_axioms": [],
+    "exact_import": {
+      "theorem": "Peanlib.ScopeListSum.digits_exact_sum",
+      "comparison_path": "survey/finite-data/sigma-prime-decomp/scope_sigma_prime_decomp_sum/FiniteExact.lean",
+      "comparison_sha256": "d6b81fd77d3dbb3005a8da886d86d7b0902d68dfb97a4d8ae0fa90b753dec4fa",
+      "fresh_import_path": "survey/finite-data/sigma-prime-decomp/scope_sigma_prime_decomp_sum/CheckFiniteExact.lean",
+      "fresh_import_sha256": "23993a251b6b456563f479f933a811988bbbf2fcf25a02b6c830012a70b5282d",
+      "kernel": true,
+      "fresh_import": true,
+      "axioms": [],
+      "additional_premises": [],
+      "source_type_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalized": true,
+      "normalized_type": "∀ {n:Nat},n≠0→Peanlib.ScopeListSum.divisorPlainSum n=Peanlib.ScopeListSum.prodNat ((Peanlib.ScopeListSum.cleanPrimeFactorsList n).dedup.map (fun p=>Peanlib.ScopeListSum.sumNat ((List.range (Peanlib.FactorizationView.scalarFactor n p+1)).map (Nat.pow p))))",
+      "fresh_check_kind": "kernel_defeq_typed_let",
+      "fresh_import_report_path": "survey/finite-data/sigma-prime-decomp/scope_sigma_prime_decomp_sum/ExactImport.log",
+      "fresh_import_report_sha256": "24676e0675dd1b97a5835d6581f17a770951a2c3df808ddaae4e4229e4760473"
+    }
+  },
+  "mathlibTypeAxioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "normalized": true,
+  "normalizedType": "∀ {n:Nat},n≠0→Peanlib.ScopeListSum.divisorPlainSum n=Peanlib.ScopeListSum.prodNat ((Peanlib.ScopeListSum.cleanPrimeFactorsList n).dedup.map (fun p=>Peanlib.ScopeListSum.sumNat ((List.range (Peanlib.FactorizationView.scalarFactor n p+1)).map (Nat.pow p))))"
+}

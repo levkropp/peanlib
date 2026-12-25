@@ -1,0 +1,148 @@
+{
+  "commit": "a4a914958b8daf0f66f02625f6a7455b61d6ac00",
+  "files": {
+    "eval.rs": "d41adbcb208d2424121434117dc50ebf27378fd3cb35859abf3212dc0e51b3d6",
+    "mod.rs": "3ba80f28afd503dde9cf02d12e63d77dfde29217bacb14c363e8b282793c222e",
+    "arena.rs": "c534994f4ec728070e610eddfaf0453c51e07bc808c7b4a4921c8b21887e5484",
+    "../level.rs": "ee82ecc038be7d57f0013e6087f3d9221a12dde514e0b248fab3833ed489ae86",
+    "value.rs": "d8f9a59fa4fe2d9f91a8d5e9765ac02fd6928e5984ec5c196b3b2c8ed4a81848"
+  },
+  "blocks": {
+    "eval_node": "fdfe2522c195ce7574eff4a35adfc8a92d63055d86bf067ef3bd248389f57079",
+    "eval_slow": "04fcee3d02b7085fe8875f40e4280c460d8787cf5b914a817d026f206ff32b4c",
+    "wide": "6a700044593d296630cca31bd3adc23fc31aeabb1bddc4e6dcad612aec1aef1a",
+    "eval_miss": "4c63a89b692ee33635b4b63971aeed40a34fe291ed34e4195739e9ea5222b6fc",
+    "mk_sort": "5edc637a9483cb1704618b0549b4c704193157e871ba23c323b47178b597cc23",
+    "mk_apps": "469a75fa76d494872bdea69a59142dec76e1d059e1931fac277de8ea0b4ac1ef",
+    "short": "9c4f4b1bf5f002606ee0ff99e98d3dba328c1225c3bca0eeed60169df1788982",
+    "long": "3493c5f1328cf19d9e51dbdaa5a77745120e857d794e94228d15f6e06e8faaee",
+    "part": "47544a6f222fd8bcdc63f6be44cad888f42591e36f455ee08636fd8fa62d71fc",
+    "spine": "b9ce605b0296e63cab7461a028f618e91488902853138a8a6a7c66b5089dd9c0",
+    "own": "e16917d22705b433adfdb4612d4f69059d0ce3b93115f58f289e8183b5b81a73",
+    "empty": "5d7f4c761f49c02607f1d003cbf788bc706db7ccef21b4072a3552922946c26c",
+    "subst_level": "ce6be0344bd7468a17efa1f0b07c5f45653f8dc5d534ff21d835252db56a63ac",
+    "subst_levels": "d7c4206920e7fd1cb49e2fae28521ed57291abd71718625d75ea6378135d1f69",
+    "instantiate": "f87e449091d71d5bb533ad88edeee0d6c7892abb389bf777cb2767fddbf4c048",
+    "sub_id": "b89384bdb9b8e8dbe6f5bedbffd8521395fe1925f1486290371e4d57989a633d"
+  },
+  "checks": {
+    "eval_node": [
+      "if n.is_closed() { EnvId::EMPTY } else { env }",
+      "c.0 == e.0 && c.1 == sub.0",
+      "c.0 == e.0 && c.1 == env.0 && c.2 == sub.0",
+      "self.eval_slow(e, n, env, sub, slot)"
+    ],
+    "eval_slow": [
+      "self.eval_memo.get(&(e.0, env.0, sub.0))",
+      "let v = self.eval_miss(e, n, env, sub)?;",
+      "self.eval_memo.insert((e.0, env.0, sub.0), v)",
+      "self.eval_open[slot] = (e.0, env.0, sub.0, v.0)"
+    ],
+    "wide": [
+      "args.push(fnode.app_arg());",
+      "f = fnode.app_fn();",
+      "self.eval(f, env, sub)?",
+      "args.iter().rev()",
+      "self.eval(a, env, sub)?",
+      "self.mk_apps(fv, &vs)"
+    ],
+    "eval_miss": [
+      "Shape::Sort(l)",
+      "self.subst_level(sub, l)",
+      "self.mk_sort(l)",
+      "Shape::Const(c, ls)",
+      "self.ensure_const(c)?",
+      "self.subst_levels(sub, ls)",
+      "self.mk_const(c, ls)",
+      "Shape::App(..)",
+      "if k == SPINE",
+      "return self.eval_app_wide(e, env, sub);",
+      "args[k] = fnode.app_arg()",
+      "self.eval(args[k - 1 - i], env, sub)?",
+      "self.mk_apps(fv, &vs[..k])",
+      "Shape::NatSmall(v) => self.mk_nat_small(v)",
+      "Shape::NatBig(id)",
+      "self.st.nat(id).clone()",
+      "self.mk_nat(v)"
+    ],
+    "mk_sort": [
+      "Node::new(Tag::Sort, false, l.0, 0, 0, 0)",
+      "Node::new(Tag::Const, false, c.0, ls.0, 0, 0)",
+      "Node::new(Tag::Nat, false, v as u32, (v >> 32) as u32, 0, 0)"
+    ],
+    "mk_apps": [
+      "if args.is_empty()",
+      "return f",
+      "of + args.len() > SPINE_PART as usize",
+      "self.mk_long_spine(f, args)",
+      "self.mk_short_spine(f, &n, args)"
+    ],
+    "short": [
+      "n.tag != Tag::App",
+      "return self.mk_spine(f, args)",
+      "V::of_field(n.a), n.b as usize, n.c as usize",
+      "s[..m] == spine[lo..lo + m] && s[m..] == *args",
+      "self.spine.extend_from_within(lo..lo + m)",
+      "push_spine(&mut self.spine, args)",
+      "Node::new(Tag::App, open, head.0, start, len as u32, h32)"
+    ],
+    "long": [
+      "while !args.is_empty()",
+      "SPINE_PART - of % SPINE_PART",
+      "args.split_at(args.len().min(room as usize))",
+      "if of < SPINE_PART",
+      "self.mk_short_spine(f, &n, now)",
+      "self.mk_part(f, &n, now)",
+      "args = later"
+    ],
+    "part": [
+      "n.c % SPINE_PART",
+      "let before = if m == 0 { f } else { self.spine[lo - 1] }",
+      "self.number_of(n.c as usize + args.len())",
+      "spine[c.b as usize - 1] == before",
+      "s[..m] == spine[lo..lo + m]",
+      "s[m..] == *args",
+      "self.spine.push(before)",
+      "self.spine.extend_from_within(lo..lo + m)",
+      "push_spine(&mut self.spine, args)"
+    ],
+    "spine": [
+      "n.tag == Tag::App",
+      "n.a == head.0",
+      "n.c as usize == args.len()",
+      "spine[n.b as usize..(n.b + n.c) as usize] == *args"
+    ],
+    "own": [
+      "(n - 1) % SPINE_PART + 1"
+    ],
+    "empty": [
+      "pub const EMPTY: EnvId = EnvId(0, SEALED);"
+    ],
+    "subst_level": [
+      "sub == Sub::ID",
+      "!self.st.level(l).has_param()",
+      "let (ps, vs) = &self.sub_args[sub.0 as usize]",
+      "position(|&q| q == p)",
+      "unwrap_or(l)",
+      "crate::level::LevelOps::instantiate_level(&mut self.st, l, &ps, &vs, false)"
+    ],
+    "subst_levels": [
+      "sub == Sub::ID || ls == LevelsId::EMPTY",
+      "self.sub_levels.get(&(sub.0, ls))",
+      "self.subst_level(sub, l)"
+    ],
+    "instantiate": [
+      "if !n.has_param()",
+      "ps.iter().position(|&q| q == p)",
+      "Some(i) if i < ls.len() => ls[i]",
+      "_ => l"
+    ],
+    "sub_id": [
+      "pub const ID: Sub = Sub(0);"
+    ]
+  },
+  "spinePart": 32,
+  "spineFixed": 16,
+  "spineWide": 64,
+  "emptyEnv": 0
+}

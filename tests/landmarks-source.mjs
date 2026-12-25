@@ -52,6 +52,12 @@ assert.equal(get(buildLandmarks(base),'60').proof,'certificate-awaiting-match')
 base.supplemental.pending=[]
 base.supplemental.exact=[{name:'Nat.gcd_eq_gcd_ab'}]
 assert.equal(get(buildLandmarks(base),'60').proof,'verified')
+const semBase={...base,supplemental:{exact:[],pending:[]},semantic:[{name:'Nat.gcd_eq_gcd_ab',semanticEquivalenceAxioms:['propext']}]}
+const semRow=get(buildLandmarks(semBase),'60')
+assert.equal(semRow.proof,'verified-equivalence')
+assert.equal(semRow.formulation,'verified')
+assert.equal(semRow.strength,'verified-pa-equivalent')
+assert.deepEqual(semRow.declarations[0].semanticEquivalenceAxioms,['propext'])
 const bad=json('sources/landmarks.json')
 bad.rows.find(r=>r.id==='1').strength='known-unprovable'
 assert.throws(()=>buildLandmarks(base,bad),/Nonprovability/)

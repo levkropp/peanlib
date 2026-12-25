@@ -360,3 +360,31 @@ proof is not used. The frozen packet includes fresh raw type checks,
 receipt hashes, and reproducible stock build instructions. This result
 does not count as an exact source port because the raw and coded types
 are not definitionally equal, and it grants no exact coverage credit.
+
+## Exact fragment integration
+
+For new, already fresh-verified exact theorem fragments, the append-only
+helper checks only the candidate artifact and source-mode records, rejects
+already credited source names (including canonical matches), requires both
+explicit original-type dependency lists, and compares the unchanged ledger
+snapshot before replacing it. This speeds small batches without removing
+the mandatory whole-ledger release audit.
+
+```sh
+node tools/merge-scope-evidence.mjs --write --names .work/new-source-names.json survey/cohort/entries.json
+node survey/supplemental-type-dependencies.mjs --check --require-explicit --names-file .work/new-source-names.json
+node tools/progress.mjs --write
+node tools/test.mjs --quick
+node survey/supplemental-type-dependencies.mjs --check
+```
+
+Omit --write for a dry run. The helper does not promote pending or semantic
+records, cannot modify existing evidence, and is not a substitute for
+fresh stock proof/PA replay or actual original-source compilation.
+
+The [fixed-length digit cardinality](fixed-length-digits-card-semantic/README.md)
+pilot adds another complete source-level equivalence: a noncomputably
+defined finite set in Mathlib is interpreted by a first-order PA pair of
+power/cardinality traces. Host uses the audited standard Lean axioms;
+the PA projection itself has zero axioms. This semantic result remains
+separate from exact coverage.

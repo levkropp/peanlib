@@ -1,0 +1,446 @@
+===== eval_node =====
+pub(super) fn eval_node(&mut self, e: ExprId, n: &ExprNode, env: EnvId, sub: Sub) -> R<V> {
+        if n.kind() == ExprKind::BVar {
+            return self.read(env, n.raw_a());
+        }
+        let env = if n.is_closed() { EnvId::EMPTY } else { env };
+        stat!(self.evals);
+        stat!(self.evals_by_kind[(n.kind() as usize).min(15)]);
+        let slot = if env == EnvId::EMPTY {
+            let slot = (e.0 as usize) & (EVAL_CLOSED - 1);
+            let c = self.eval_closed[slot];
+            if c.0 == e.0 && c.1 == sub.0 {
+                return Ok(V::of_field(c.2));
+            }
+            slot
+        } else {
+            let slot = open_slot(e, env, sub);
+            let c = self.eval_open[slot];
+            if c.0 == e.0 && c.1 == env.0 && c.2 == sub.0 {
+                return Ok(V::of_field(c.3));
+            }
+            slot
+        };
+        self.eval_slow(e, n, env, sub, slot)
+    }
+
+
+===== eval_slow =====
+fn eval_slow(&mut self, e: ExprId, n: &ExprNode, env: EnvId, sub: Sub, slot: usize) -> R<V> {
+        if env == EnvId::EMPTY
+            && let Some(&v) = self.eval_memo.get(&(e.0, env.0, sub.0))
+        {
+            self.eval_closed[slot] = (e.0, sub.0, v.0);
+            self.dirty[super::D_EVAL_CLOSED].mark(slot, EVAL_CLOSED);
+            return Ok(v);
+        }
+        stat!(self.eval_misses);
+        stat!(self.misses_by_kind[(n.kind() as usize).min(15)]);
+        self.guard()?;
+        let v = self.eval_miss(e, n, env, sub)?;
+        if env == EnvId::EMPTY {
+            self.eval_memo.insert((e.0, env.0, sub.0), v);
+            self.eval_closed[slot] = (e.0, sub.0, v.0);
+            self.dirty[super::D_EVAL_CLOSED].mark(slot, EVAL_CLOSED);
+        } else {
+            self.eval_open[slot] = (e.0, env.0, sub.0, v.0);
+            self.dirty[super::D_EVAL_OPEN].mark(slot, EVAL_OPEN);
+        }
+        Ok(v)
+    }
+
+
+===== wide =====
+fn eval_app_wide(&mut self, e: ExprId, env: EnvId, sub: Sub) -> R<V> {
+        // spec 014 FR53: on the stack up to `WIDE` arguments (a vector grown from empty and one
+        // for the values cost five allocations an application).
+        let mut args: SmallVec<[ExprId; WIDE]> = SmallVec::new();
+        let mut f = e;
+        loop {
+            let fnode = self.ex(f);
+            if fnode.kind() != ExprKind::App {
+                break;
+            }
+            args.push(fnode.app_arg());
+            f = fnode.app_fn();
+        }
+        let fv = self.eval(f, env, sub)?;
+        let mut vs: SmallVec<[V; WIDE]> = SmallVec::with_capacity(args.len());
+        for &a in args.iter().rev() {
+            vs.push(self.eval(a, env, sub)?);
+        }
+        Ok(self.mk_apps(fv, &vs))
+    }
+
+
+===== eval_miss =====
+fn eval_miss(&mut self, e: ExprId, n: &ExprNode, env: EnvId, sub: Sub) -> R<V> {
+        Ok(match n.shape() {
+            Shape::BVar(i) => self.read(env, i)?,
+            Shape::Sort(l) => {
+                let l = self.subst_level(sub, l);
+                self.mk_sort(l)
+            }
+            Shape::Const(c, ls) => {
+                self.ensure_const(c)?;
+                let ls = self.subst_levels(sub, ls);
+                self.mk_const(c, ls)
+            }
+            Shape::App(..) => {
+                // Spines up to `SPINE` arguments in fixed arrays (no bookkeeping per push).
+                const SPINE: usize = 16;
+                let mut args = [ExprId(0); SPINE];
+                // `n` is `e`'s node: the walk reads only the nodes below it.
+                args[0] = n.app_arg();
+                let mut k = 1;
+                let mut f = n.app_fn();
+                loop {
+                    let fnode = self.ex(f);
+                    if fnode.kind() != ExprKind::App {
+                        break;
+                    }
+                    if k == SPINE {
+                        return self.eval_app_wide(e, env, sub);
+                    }
+                    args[k] = fnode.app_arg();
+                    k += 1;
+                    f = fnode.app_fn();
+                }
+                let fv = self.eval(f, env, sub)?;
+                let mut vs = [V::of_field(0); SPINE];
+                for i in 0..k {
+                    vs[i] = self.eval(args[k - 1 - i], env, sub)?;
+                }
+                // spec 014 DEC-21: every application is a value, whatever its head: beta and zeta
+                // reduction happen in weak head normal form, and a head that is no function is the
+                // check's `funExpected`, with the application's term.
+                self.mk_apps(fv, &vs[..k])
+            }
+            Shape::Lam(..) => {
+                let (env, open) = self.closure_env(env, e, n)?;
+                self.intern(Node::new(Tag::Lam, open, e.0, env.0, sub.0, 0))
+            }
+            Shape::Pi(t, _) => {
+                let d = self.eval(t, env, sub)?;
+                let (env, open) = self.closure_env(env, e, n)?;
+                self.intern(Node::new(Tag::Pi, open, e.0, env.0, sub.0, d.0))
+            }
+            Shape::Let(..) => {
+                // spec 014 DEC-21: a `let` stays one, reduced in weak head normal form.
+                let (env, open) = self.closure_env(env, e, n)?;
+                self.intern(Node::new(Tag::Let, open, e.0, env.0, sub.0, 0))
+            }
+            Shape::NatSmall(v) => self.mk_nat_small(v),
+            Shape::NatBig(id) => {
+                let v = self.st.nat(id).clone();
+                self.mk_nat(v)
+            }
+            Shape::Str(s) => {
+                // A string of a theorem value decoded into the overlay is already there.
+                let s = if s.0 & LOCAL_BIT != 0 {
+                    s
+                } else {
+                    self.st.intern_str(self.base.str(s))
+                };
+                self.mk_str(s)
+            }
+            Shape::MData(m, x) => {
+                let (m, v) = (self.metadata(m), self.eval(x, env, sub)?);
+                self.mk_mdata(m, v)
+            }
+            Shape::Proj(i, x) => {
+                let s = self.st.proj_struct(e);
+                self.ensure_const(s)?;
+                let xv = self.eval(x, env, sub)?;
+                // spec 014 DEC-21: a projection stays one, reduced in weak head normal form.
+                self.mk_proj(s, i, xv)
+            }
+            Shape::FVar(_) => return reject("unexpected free variable in a declaration"),
+            Shape::MVar(_) => {
+                return reject("kernel type checker does not support meta variables");
+            }
+        })
+    }
+
+
+===== mk_sort =====
+fn mk_sort(&mut self, l: LevelId) -> V {
+        self.intern(Node::new(Tag::Sort, false, l.0, 0, 0, 0))
+    }
+
+    #[inline(always)]
+    fn mk_const(&mut self, c: NameId, ls: LevelsId) -> V {
+        self.intern(Node::new(Tag::Const, false, c.0, ls.0, 0, 0))
+    }
+
+    fn mk_nat_small(&mut self, v: u64) -> V {
+        self.intern(Node::new(Tag::Nat, false, v as u32, (v >> 32) as u32, 0, 0))
+    }
+
+
+===== mk_apps =====
+fn mk_apps(&mut self, f: V, args: &[V]) -> V {
+        if args.is_empty() {
+            return f;
+        }
+        let n = self.node(f);
+        let of = if n.tag == Tag::App { n.c as usize } else { 0 };
+        if of + args.len() > SPINE_PART as usize {
+            return self.mk_long_spine(f, args);
+        }
+        self.mk_short_spine(f, &n, args)
+    }
+
+
+===== short =====
+fn mk_short_spine(&mut self, f: V, n: &Node, args: &[V]) -> V {
+        if n.tag != Tag::App {
+            return self.mk_spine(f, args);
+        }
+        // `f`'s arguments then `args`, hashed and compared where they are: the joined spine
+        // is copied only for a new value.
+        stat!(self.interns);
+        let (head, lo, m) = (V::of_field(n.a), n.b as usize, n.c as usize);
+        let len = m + args.len();
+        // `f` keeps the hash of its own spine in `d`: only `args` are hashed.
+        let h32 = spine_hash_from(n.d, args.iter());
+        let (vals, spine) = (&self.vals, &self.spine);
+        let slot = match self.val_index.find_or_vacant(h32, |id| {
+            // An application keeps its spine's hash in `d`.
+            let c = vals[id as usize];
+            c.tag == Tag::App && c.d == h32 && c.a == head.0 && c.c as usize == len && {
+                let s = &spine[c.b as usize..(c.b + c.c) as usize];
+                s[..m] == spine[lo..lo + m] && s[m..] == *args
+            }
+        }) {
+            Ok(id) => return V::of_field(id),
+            Err(slot) => slot,
+        };
+        // A new value: the joined spine is copied into the arena once.
+        let (mut open, mut binds) = (n.open, n.binds);
+        for &a in args {
+            let a = self.node(a);
+            open |= a.open;
+            binds |= a.binds;
+        }
+        // (Its end has a number, so its start and its length have.)
+        self.number_of(self.spine.len() + len);
+        let start = self.spine.len() as u32;
+        self.spine.extend_from_within(lo..lo + m);
+        push_spine(&mut self.spine, args);
+        self.intern_new(
+            Node::new(Tag::App, open, head.0, start, len as u32, h32).with_binds(binds),
+            h32,
+            slot,
+        )
+    }
+
+
+===== long =====
+fn mk_long_spine(&mut self, f: V, args: &[V]) -> V {
+        self.copies(std::mem::size_of_val(args));
+        let (mut f, mut args) = (f, args);
+        while !args.is_empty() {
+            let n = self.node(f);
+            let of = if n.tag == Tag::App { n.c } else { 0 };
+            let room = SPINE_PART - of % SPINE_PART;
+            let (now, later) = args.split_at(args.len().min(room as usize));
+            f = if of < SPINE_PART {
+                self.mk_short_spine(f, &n, now)
+            } else {
+                self.mk_part(f, &n, now)
+            };
+            args = later;
+        }
+        f
+    }
+
+
+===== part =====
+fn mk_part(&mut self, f: V, n: &Node, args: &[V]) -> V {
+        stat!(self.interns);
+        // What `f`'s last part holds, unless it is full.
+        let (lo, m) = (n.b as usize, (n.c % SPINE_PART) as usize);
+        let before = if m == 0 { f } else { self.spine[lo - 1] };
+        let len = self.number_of(n.c as usize + args.len());
+        let h32 = spine_hash_from(n.d, args.iter());
+        let (vals, spine) = (&self.vals, &self.spine);
+        let slot = match self.val_index.find_or_vacant(h32, |id| {
+            let c = vals[id as usize];
+            c.tag == Tag::App && c.d == h32 && c.a == n.a && c.c == len && {
+                let s = &spine[c.b as usize..(c.b + own_args(len)) as usize];
+                spine[c.b as usize - 1] == before && s[..m] == spine[lo..lo + m] && s[m..] == *args
+            }
+        }) {
+            Ok(id) => return V::of_field(id),
+            Err(slot) => slot,
+        };
+        let (mut open, mut binds) = (n.open, n.binds);
+        for &a in args {
+            let a = self.node(a);
+            open |= a.open;
+            binds |= a.binds;
+        }
+        // (Its end has a number, so its start has.)
+        self.number_of(self.spine.len() + 1 + m + args.len());
+        self.spine.push(before);
+        let start = self.spine.len() as u32;
+        self.spine.extend_from_within(lo..lo + m);
+        push_spine(&mut self.spine, args);
+        self.intern_new(
+            Node::new(Tag::App, open, n.a, start, len, h32).with_binds(binds),
+            h32,
+            slot,
+        )
+    }
+
+
+===== spine =====
+fn mk_spine(&mut self, head: V, args: &[V]) -> V {
+        stat!(self.interns);
+        let h32 = spine_hash(head, args.iter());
+        let (vals, spine) = (&self.vals, &self.spine);
+        match self.val_index.find_or_vacant(h32, |id| {
+            let n = vals[id as usize];
+            n.tag == Tag::App
+                && n.d == h32
+                && n.a == head.0
+                && n.c as usize == args.len()
+                && spine[n.b as usize..(n.b + n.c) as usize] == *args
+        }) {
+            Ok(id) => V::of_field(id),
+            Err(slot) => self.mk_spine_new(head, args, h32, slot),
+        }
+    }
+
+
+===== own =====
+const SPINE_PART: u32 = 32;
+
+/// How many arguments an application of `n` holds itself.
+const fn own_args(n: u32) -> u32 {
+    (n - 1) % SPINE_PART + 1
+}
+
+
+===== empty =====
+impl EnvId {
+    /// The empty environment.
+    pub const EMPTY: EnvId = EnvId(0, SEALED);
+
+    /// The id stored as `x` by a field, cache or log that holds an id the arena made.
+    #[inline(always)]
+    pub const fn of_field(x: u32) -> EnvId {
+        EnvId(x, SEALED)
+    }
+}
+
+
+===== subst_level =====
+fn subst_level(&mut self, sub: Sub, l: LevelId) -> LevelId {
+        if sub == Sub::ID || !self.st.level(l).has_param() {
+            return l;
+        }
+        // A parameter (the common case): its value, without a memo.
+        if let LevelView::Param(p) = self.st.level_view(l) {
+            let (ps, vs) = &self.sub_args[sub.0 as usize];
+            debug_assert_eq!(ps.len(), vs.len());
+            return ps
+                .iter()
+                .position(|&q| q == p)
+                .and_then(|i| vs.get(i).copied())
+                .unwrap_or(l);
+        }
+        if let Some(&r) = self.sub_level.get(&(sub.0, l)) {
+            return r;
+        }
+        let (ps, vs) = self.sub_args[sub.0 as usize].clone();
+        let r = crate::level::LevelOps::instantiate_level(&mut self.st, l, &ps, &vs, false);
+        self.sub_level.insert((sub.0, l), r);
+        r
+    }
+
+
+===== subst_levels =====
+fn subst_levels(&mut self, sub: Sub, ls: LevelsId) -> LevelsId {
+        if sub == Sub::ID || ls == LevelsId::EMPTY {
+            return ls;
+        }
+        if let Some(&r) = self.sub_levels.get(&(sub.0, ls)) {
+            return r;
+        }
+        let old: SmallVec<[LevelId; 4]> = SmallVec::from_slice(self.st.levels(ls));
+        let new: SmallVec<[LevelId; 4]> = old.iter().map(|&l| self.subst_level(sub, l)).collect();
+        let r = self.st.intern_levels(&new);
+        self.sub_levels.insert((sub.0, ls), r);
+        r
+    }
+
+
+===== instantiate =====
+fn instantiate_level(
+        &mut self,
+        l: LevelId,
+        ps: &[NameId],
+        ls: &[LevelId],
+        meta: bool,
+    ) -> LevelId {
+        let n = *self.level(l);
+        if !n.has_param() {
+            return l;
+        }
+        match n.view() {
+            LevelView::Param(p) => match ps.iter().position(|&q| q == p) {
+                Some(i) if i < ls.len() => ls[i],
+                _ => l,
+            },
+            LevelView::Succ(a) => {
+                let a2 = self.instantiate_level(a, ps, ls, meta);
+                if a2 == a { l } else { self.mk_succ(a2) }
+            }
+            LevelView::Max(a, b) => {
+                let (a2, b2) = (
+                    self.instantiate_level(a, ps, ls, meta),
+                    self.instantiate_level(b, ps, ls, meta),
+                );
+                if meta {
+                    self.mk_level_max_prime(a2, b2)
+                } else if a2 == a && b2 == b && !self.names_one_of(l, ps) {
+                    l
+                } else {
+                    self.mk_max_simp(a2, b2)
+                }
+            }
+            LevelView::IMax(a, b) => {
+                let (a2, b2) = (
+                    self.instantiate_level(a, ps, ls, meta),
+                    self.instantiate_level(b, ps, ls, meta),
+                );
+                if meta {
+                    self.mk_level_imax_prime(a2, b2)
+                } else if a2 == a && b2 == b && !self.names_one_of(l, ps) {
+                    l
+                } else {
+                    self.mk_imax_simp(a2, b2)
+                }
+            }
+            LevelView::Zero | LevelView::MVar(_) => l,
+        }
+    }
+}
+
+impl<T: TermsMut> LevelOps for T {}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use slean_base::random::Random;
+
+    #[test]
+
+===== sub_id =====
+impl Sub {
+    /// The identity substitution.
+    pub const ID: Sub = Sub(0);
+}
+

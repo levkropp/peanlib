@@ -1,0 +1,13 @@
+# Semantic-only fixed-length digit set cardinality
+
+**Not an exact-source ledger entry and no exact coverage increment.** Original pinned Mathlib source: List.card_fixedLengthDigits in Mathlib.Data.Nat.Digits.Lemmas. The complete actual source proposition is:
+
+    ∀ {b : Nat} (hb : 1<b) (l : Nat), (List.fixedLengthDigits hb l).card = b^l
+
+The finite set is noncomputably defined using Fintype.ofInjective and Set.toFinset, so its source type includes host choice and quotient soundness. We do not claim kernel-definitional normalization to an axiom-free exact source proof.
+
+The first-order PA coded target states: for every naturals b,l,p,q with 2≤b, two ordinary beta-coded finite traces of length l that start at 1 and step x↦x*b, with respective endpoints p,q, necessarily have p=q. The two traces have separate interpretations: cardinality of all radix-b words of each length and ordinary radix power. Actual cardinal count satisfies the initial value 1 and one-step recurrence by disjoint union by first digit; that host representation lemma uses only the raw set's zero/successor disjoint-union and image cardinality facts, never the original closed cardinal theorem. Raw-to-coded reads the first trace via this cardinal recurrence, reads the second as ordinary power, then uses the raw source theorem assumption to identify endpoints. Coded-to-raw uses independently proved PA trace totality to realize both trace interpretations and applies the coded uniqueness assumption. The PA proof includes trace totality and the full universally quantified uniqueness conclusion, with zero axioms. There is no selected-input specialization and no assumption of the original source proof.
+
+FreshSemantic.lean checks exact whole raw source type against the pinned declaration, kernel checks the full raw↔coded equivalence typed against that actual proposition and coded target, and recursively excludes the original theorem from all proof dependencies. Raw type dependencies are propext, Quot.sound, Classical.choice. Both host interpretation directions and the closed semantic equivalence depend on propext, Classical.choice, Quot.sound. The coded target projection and all six standalone stock Lean replay declarations have zero axioms. This semantic result is separately tracked and not counted toward exact coverage.
+
+Run verify-stock.ps1 with the pinned Mathlib workspace to reproduce standalone stock Lean replay, actual source-type audit, host graph validation, and fresh source equivalence check. plan-card.mjs reproduces PA proof generation in the isolated scratch root; saved linked proof/Replay are already self-contained.

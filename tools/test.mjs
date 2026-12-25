@@ -44,6 +44,7 @@ const quickSuite=[
   ()=>node('tests/receipt-index.mjs'),
   ()=>node('tests/checked-receipts.mjs'),
   ()=>node('tests/semantic-evidence.mjs'),
+  ()=>node('tests/merge-scope-evidence.mjs'),
   ()=>node('tests/scope-home.mjs'),
   ()=>node('tests/landmarks-source.mjs'),
   ()=>node('tests/landmarks-ui.mjs'),

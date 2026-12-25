@@ -1,0 +1,54 @@
+warning: variable does not need to be mutable
+   --> engines\slean-base\src\replace.rs:101:13
+    |
+101 |         let mut how = File::options();
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `slean-base` (lib) generated 1 warning (run `cargo fix --lib -p slean-base` to apply 1 suggestion)
+warning: missing documentation for a method
+   --> engines\slean-term\src\local.rs:109:5
+    |
+109 |     pub fn base(&self) -> &'a Frozen {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: the lint level is defined here
+   --> engines\slean-term\src\lib.rs:44:9
+    |
+ 44 | #![warn(missing_docs)]
+    |         ^^^^^^^^^^^^
+
+warning: `slean-term` (lib) generated 1 warning
+   Compiling slean-kernel v0.0.0 (C:\Users\Med\AppData\Local\Temp\slean-eval-refinement-m29\engines\slean-kernel)
+warning: missing documentation for a function
+  --> engines\slean-kernel\src\nbe\trace23.rs:13:1
+   |
+13 | pub fn begin_trace(){E29.with(|e|*e.borrow_mut()=Eval29::default());CAP.with(|c|{assert!(c.borrow().is_none());*c.borrow_mut()=Some(...
+   | ^^^^^^^^^^^^^^^^^^^^
+   |
+note: the lint level is defined here
+  --> engines\slean-kernel\src\lib.rs:20:9
+   |
+20 | #![warn(missing_docs)]
+   |         ^^^^^^^^^^^^
+
+warning: missing documentation for a function
+  --> engines\slean-kernel\src\nbe\trace23.rs:14:1
+   |
+14 | pub fn finish_trace()->Result<Vec<String>,String>{if E29.with(|e|!e.borrow().stack.is_empty()){return Err("incomplete eval29 stack"....
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `slean-kernel` (lib) generated 2 warnings
+warning: unused import: `restricted::NamePart`
+ --> engines\slean-kernel\examples\m23_trace_worker.rs:5:114
+  |
+5 | use slean_olean::ndjson::{alpha_research::baseline_research::{BlockClass,FixedBaselineSession,BaselinePartition},restricted::NamePart};
+  |                                                                                                                  ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `slean-kernel` (example "m23_trace_worker") generated 1 warning (run `cargo fix --example "m23_trace_worker" -p slean-kernel` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 36.47s
