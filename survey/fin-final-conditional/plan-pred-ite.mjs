@@ -1,0 +1,22 @@
+import {json,save,sha,line} from '../../tools/environment.mjs'
+import {linearScript} from '../../tools/linear-search.mjs'
+const V=k=>['v',k],s=a=>['s',a],add=(a,b)=>['+',a,b],mul=(a,b)=>['*',a,b],eq=(a,b)=>['=',a,b],le=(a,b)=>['le',a,b],lt=(a,b)=>['lt',a,b],imp=(a,b)=>['imp',a,b],not=a=>['not',a],and=(a,b)=>['and',a,b],same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),binder=x=>Array.isArray(x)&&['all','ex'].includes(x[0])
+const linearRel=a=>Array.isArray(a)&&['=','le','lt'].includes(a[0])
+const wrap=(n,hs,g)=>{for(const h of [...hs].reverse())g=imp(h,g);for(let i=0;i<n;i++)g=['all',g];return g}
+function shift(t,d=1,depth=0){if(!Array.isArray(t))return t;if(t[0]==='v')return V(t[1]>=depth?t[1]+d:t[1]);if(binder(t))return [t[0],shift(t[1],d,depth+1)];return [t[0],...t.slice(1).map(x=>shift(x,d,depth))]}
+function instantiate(t,w,depth=0){if(!Array.isArray(t))return t;if(t[0]==='v')return t[1]===depth?shift(w,depth):V(t[1]>depth?t[1]-1:t[1]);if(binder(t))return [t[0],instantiate(t[1],w,depth+1)];return [t[0],...t.slice(1).map(x=>instantiate(x,w,depth))]}
+function lin(n,hs,g){hs=hs.filter(linearRel);if(hs.some(h=>same(h,g)))return 'hyp';let d=linearScript(wrap(n,hs,g)).proof;if(!d)throw Error('no linear proof '+JSON.stringify([hs,g]));for(let k=0;k<n+hs.length;k++)d=d[1];return d}
+const p=V(2),i=V(1),a=V(0),P=(p,i,a)=>and(imp(lt(p,i),eq(add(a,1),i)),imp(le(i,p),eq(a,i))),G=P(p,i,a),p0=eq(p,0),i0=eq(i,0),le0=le(i,p),ip=lt(p,i),zeroEq=eq(a,0),gp=eq(add(a,1),i)
+const first=['intro',['have',le0,lin(3,[p0,i0],le0),['have',eq(a,i),['mp',le0,['right',G[1],'hyp'],'hyp'],lin(3,[eq(a,i),i0],zeroEq)]]]
+const ile=le(i,0),iPos=lt(0,i),iPosP=['mp',not(ile),['use','rp_not_le',i,0],['intro',['mp',i0,'hyp',lin(3,[ile],i0)]]]
+const second=['intro',['have',iPos,iPosP,['have',ip,lin(3,[p0,iPos],ip),['mp',ip,['left',G[2],'hyp'],'hyp']]]]
+const task=['pa',wrap(3,[G,p0],and(imp(i0,zeroEq),imp(not(i0),gp))),'?'],proof=['gen',['gen',['gen',['intro',['intro',['both',first,second]]]]]],id='predite_'+sha(line(task)).slice(0,16)
+const N='Peanlib.FinAboveSupport.',AP=(p,i)=>'('+N+'predAboveClean '+p+' '+i+')',PG=(p,i)=>'('+N+'predAboveGraph '+p+' '+i+')',CP=(i,h)=>'('+N+'predClean '+i+' '+h+')',CG=(i,h)=>'('+N+'predCleanGraph '+i+' '+h+')',Z='(⟨0%n,Nat.mod_lt 0 (Nat.pos_of_ne_zero inst.out)⟩ : Fin n)',Zp='(⟨0%(n+1),Nat.mod_lt 0 (Nat.zero_lt_succ n)⟩ : Fin (n+1))',hp='(Nat.pos_of_ne_zero (fun e => h (Fin.eq_of_val_eq (e.trans (Nat.zero_mod _).symm))))',u=AP(Z,'i')
+const rows=[{name:'Fin.predAbove_zero',task,proof,ast:task[1],id,predSupport:true,binders:['n','inst','i'],args:[Z+'.val','i.val',u+'.val',PG(Z,'i'),'(Nat.zero_mod n)'],normalizedType:'∀ {n : Nat} [inst : NeZero n] {i : Fin (n+1)}, '+u+' = if h : i='+Zp+' then '+Z+' else '+CP('i',hp),host:'by\n    split\n    · rename_i h; exact Fin.eq_of_val_eq ((certificate.1 ((congrArg Fin.val h).trans (Nat.zero_mod (n+1)))).trans (Nat.zero_mod n).symm)\n    · rename_i h; exact Fin.eq_of_val_eq (Nat.succ.inj ((certificate.2 (fun e => h (Fin.eq_of_val_eq (e.trans (Nat.zero_mod (n+1)).symm)))).trans ('+CG('i',hp)+').symm))'}]
+const n=V(2),i1=V(1),a1=V(0),G1=P(n,i1,a1),bi=lt(i1,s(s(n))),ie=eq(i1,s(n)),lp=lt(n,i1),eqn=eq(a1,n),eqi=eq(a1,i1),le1=le(i1,n),nlt=lt(n,i1)
+const pFirst=['intro',['have',lp,lin(3,[ie],lp),['have',eq(add(a1,1),i1),['mp',lp,['left',G1[2],'hyp'],'hyp'],lin(3,[eq(add(a1,1),i1),ie],eqn)]]]
+const leP=['mp',not(nlt),['use','rp_not_lt',n,i1],['intro',['mp',ie,'hyp',lin(3,[bi,nlt],ie)]]]
+const pSecond=['intro',['have',le1,leP,['mp',le1,['right',G1[1],'hyp'],'hyp']]]
+const t2=['pa',wrap(3,[G1,bi],and(imp(ie,eqn),imp(not(ie),eqi))),'?'],p2=['gen',['gen',['gen',['intro',['intro',['both',pFirst,pSecond]]]]]],out=AP('(Fin.last n)','i'),c='(⟨i.val,Nat.lt_of_le_of_ne (Nat.le_of_lt_succ i.isLt) (fun e => h (Fin.eq_of_val_eq e))⟩ : Fin (n+1))'
+rows.push({name:'Fin.predAbove_last_apply',task:t2,proof:p2,ast:t2[1],id:'predite_'+sha(line(t2)).slice(0,16),predSupport:true,binders:['n','i'],args:['n','i.val',out+'.val',PG('(Fin.last n)','i'),'i.isLt'],normalizedType:'∀ {n : Nat} {i : Fin (n+2)}, '+out+' = if h : i=Fin.last (n+1) then Fin.last n else '+c,host:'by\n    split\n    · rename_i h; exact Fin.eq_of_val_eq (certificate.1 (congrArg Fin.val h))\n    · rename_i h; exact Fin.eq_of_val_eq (certificate.2 (fun e => h (Fin.eq_of_val_eq e)))'})
+save('.work/fin-gcd6/plans-pred-ite.json',JSON.stringify(rows));console.log('planned')

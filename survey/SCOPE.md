@@ -253,3 +253,17 @@ All 35 theorem names containing primeFactorsList in the pinned
 Data/Nat/Factors file are now exact, not the entire file. The separate
 prime-counting constructive bounded-witness gateway and slean experiments
 do not add source credit. All release gates still use official stock Lean.
+
+The fifteenth parallel release crosses the one-percent lower bound with
+84 net new distinct exact source slots from 85 verified supplementary evidence records: 28 ZMod representatives, modular
+powers and coprimality sources (including every theorem slot in
+Data/ZMod/ValMinAbs and Data/ZMod/Coprime); five final concrete Fin
+conditional sources; 21 positive-natural-number arithmetic sources;
+nine additional scalar factorization, prime-power and valuation
+bound sources; and 22 prime-factor-list, scalar extensionality and
+factor-count cardinality sources. The pinned Data/Nat/Factors module
+now has 38 of 38 exact source theorem slots. One of the 22 factor family
+evidence records (Nat.four_dvd_or_exists_odd_prime_and_dvd_of_two_lt)
+was already counted through the canonical route and adds no net credit. Noncredit clean gateways
+and separate slean metatheory experiments do not count as sources.
+The denominator remains fixed and release verification is stock Lean.

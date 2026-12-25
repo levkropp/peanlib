@@ -1,0 +1,7 @@
+# ZMod unit/power gateway and final ValMinAbs source slot
+
+One exact normalized source theorem: ZMod.prime_ne_zero, retaining both prime Fact hypotheses and distinctness assumption; checked full original type by stock kernel and fresh typed raw assignment. Raw type deps [propext,Quot.sound]; clean proof deps [] with no additional premises. Shared PA split divext_auto_8023228f2c6e6f69 exportedNegative explicitly used. Host compare 2.786s; independent fresh import 2.516s. No new PA pin.
+
+This also ships a noncredit reusable gateway: complete clean ZMod monoid, ZMod Nat power function, ZMod IsUnit predicate, and clean Nat.Prime predicate (same computational monoid fields as published ScopePrimeFactorsLeast.lean.inc) are each whole-function/whole-structure kernel-defeq to the raw source spelling, with zero axioms in clean definitions. Clean multiplication is realized by previous signed modular multiplication PA certificate modeq_auto_cf5130c66e05c95b and signed modular split. Int power recurrence is derived from arithmetic parity remainder split, not dirty Mathlib Int.pow_succ.
+
+Stock Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, Peanis eeb77c79c5cb80abfa709301af9cc02f0c346081. Build ZModRepresentSupport, ModeqPort_cf5130c66e05c95b, DivFinalSupport, prior signed split replay and dependencies, then ZModUnitSupport, ZModUnitPort_8023228f2c6e6f69, fresh file, DefEqProbe.lean; exact probe log included. The four gateway definitions are not theorem credits. No global ledgers edited.

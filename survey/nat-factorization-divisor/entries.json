@@ -1,0 +1,144 @@
+[
+  {
+    "source": "Nat.exists_factorization_lt_of_lt",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-factorization-prime-divisibility-bounded-witness",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} {_x1 : Nat} (_x2 : (¬ (_x0 = (0:Nat)))) (_x3 : (_x0 < _x1)), (∃ (_u2 : Nat), ((Peanlib.FactorizationView.scalarFactor _x0 _u2) < (Peanlib.FactorizationView.scalarFactor _x1 _u2)))",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"num\",\"0\"]]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"ex\",[\"and\",[\"le\",[\"v\",0],[\"v\",1]],[\"lt\",[\"factorization\",[\"v\",2],[\"v\",0]],[\"factorization\",[\"v\",1],[\"v\",0]]]]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-factorization-divisor/evidence/struct_9fef723d28196c91/ExtraExactNormalized.lean",
+    "bridgeSHA256": "0f6b45b7f0004a626184de15f75f123c4b03e1af244bf5eb272b3a56e4fbb70f",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-factorization-divisor/evidence/struct_9fef723d28196c91/GraphBridge.lean",
+        "sha256": "79f9351fe2c4b3764f06d88a045e1135a121f804c4d447552b2590652fb58c76",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-factorization-divisor/evidence/struct_9fef723d28196c91/evidence.json",
+      "task_sha256": "9fef723d28196c910c5fa1f4ebf1d675c7e44c1b3ec693a29f2720d821e7ecd8",
+      "proof_sha256": "bb89b91f31424cbcc687b8d5c13af8f6eb2c500ce55f6f36ccff7563e99d3b2c",
+      "replay_sha256": "71110e267a477cffa8dd5a6dd0b6fd795b3d3def19823c6e4ccd51d926ae569f",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-factorization-divisor/evidence/struct_9fef723d28196c91/ExtraExactNormalized.lean",
+        "comparison_sha256": "0f6b45b7f0004a626184de15f75f123c4b03e1af244bf5eb272b3a56e4fbb70f",
+        "fresh_import_path": "survey/nat-factorization-divisor/evidence/struct_9fef723d28196c91/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "3569e53300edd2772d34efc5d3a6ef501ec178ff515998cf82ee659fb024b88c",
+        "fresh_import_report_path": "survey/nat-factorization-divisor/evidence/struct_9fef723d28196c91/ExtraExactImport.log",
+        "fresh_import_report_sha256": "f9e54d1e4e051d9f1aaef70608ffa24783ef838ba572ed3c9700f6278abdaf91",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} {_x1 : Nat} (_x2 : (¬ (_x0 = (0:Nat)))) (_x3 : (_x0 < _x1)), (∃ (_u2 : Nat), ((Peanlib.FactorizationView.scalarFactor _x0 _u2) < (Peanlib.FactorizationView.scalarFactor _x1 _u2)))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.factorization_prime_le_iff_dvd",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-factorization-prime-divisibility-bounded-witness",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} {_x1 : Nat} (_x2 : (¬ (_x0 = (0:Nat)))) (_x3 : (¬ (_x1 = (0:Nat)))), ((∀ (_u2 : Nat), ((Peanlib.MathlibView.prime _u2) → ((Peanlib.FactorizationView.scalarFactor _x0 _u2) ≤ (Peanlib.FactorizationView.scalarFactor _x1 _u2)))) ↔ (_x0 ∣ _x1))",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"num\",\"0\"]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],[\"num\",\"0\"]]],[\"iff\",[\"all\",[\"imp\",[\"prime\",[\"v\",0]],[\"le\",[\"factorization\",[\"v\",2],[\"v\",0]],[\"factorization\",[\"v\",1],[\"v\",0]]]]],[\"dvd\",[\"v\",1],[\"v\",0]]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-factorization-divisor/evidence/struct_282a99eb5251c877/ExtraExactNormalized.lean",
+    "bridgeSHA256": "eb13a1e300dfe97a99ec4235e205f596d96ab2d780620386502962a61237e816",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-factorization-divisor/evidence/struct_282a99eb5251c877/GraphBridge.lean",
+        "sha256": "2ca8274788c0fd227ae034b94b48426b2b8751875589a52bf997a9f737dd39d8",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-factorization-divisor/evidence/struct_282a99eb5251c877/evidence.json",
+      "task_sha256": "282a99eb5251c877a1da81574ef4c671400049531e8d475bb7aa29f7b9a9bb4e",
+      "proof_sha256": "210e4f7dc5af671c9b9a78c2061a4c406e00eca42b2996ffc7fc1e78039cb575",
+      "replay_sha256": "c241890c7b23eff6d447008f58c3c490b8cf6399e83144578fcbb1e96ee6651a",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-factorization-divisor/evidence/struct_282a99eb5251c877/ExtraExactNormalized.lean",
+        "comparison_sha256": "eb13a1e300dfe97a99ec4235e205f596d96ab2d780620386502962a61237e816",
+        "fresh_import_path": "survey/nat-factorization-divisor/evidence/struct_282a99eb5251c877/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "70b528fee1903c4f39a0d9d6cbc5eec68e5e98e1763d35051604b0022bff4718",
+        "fresh_import_report_path": "survey/nat-factorization-divisor/evidence/struct_282a99eb5251c877/ExtraExactImport.log",
+        "fresh_import_report_sha256": "f9e54d1e4e051d9f1aaef70608ffa24783ef838ba572ed3c9700f6278abdaf91",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} {_x1 : Nat} (_x2 : (¬ (_x0 = (0:Nat)))) (_x3 : (¬ (_x1 = (0:Nat)))), ((∀ (_u2 : Nat), ((Peanlib.MathlibView.prime _u2) → ((Peanlib.FactorizationView.scalarFactor _x0 _u2) ≤ (Peanlib.FactorizationView.scalarFactor _x1 _u2)))) ↔ (_x0 ∣ _x1))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  }
+]

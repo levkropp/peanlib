@@ -1,0 +1,22 @@
+specialized argument (fun:Bool[] => Bool[])
+specialized argument Bool.false[]
+specialized argument Bool.true[]
+final lhs ((((Bool.rec[(s 0)] (fun:Bool[] => Bool[])) Bool.false[]) Bool.true[]) Bool.true[])
+final rhs Bool.true[]
+final type ((fun:Bool[] => Bool[]) Bool.true[])
+verified Bool.rec equation at type Bool[]
+Decidable specialized argument True[]
+Decidable specialized argument (fun:(Decidable[] True[]) => Bool[])
+Decidable specialized argument (fun:(Not[] True[]) => Bool.false[])
+Decidable specialized argument (fun:True[] => Bool.true[])
+Decidable specialized argument True.intro[]
+Decidable final lhs (((((Decidable.rec[(s 0)] True[]) (fun:(Decidable[] True[]) => Bool[])) (fun:(Not[] True[]) => Bool.false[])) (fun:True[] => Bool.true[])) ((Decidable.isTrue[] True[]) True.intro[]))
+Decidable final rhs ((fun:True[] => Bool.true[]) True.intro[])
+Decidable final type ((fun:(Decidable[] True[]) => Bool[]) ((Decidable.isTrue[] True[]) True.intro[]))
+verified Decidable.rec equation at type Bool: Bool.true[]
+reject wrong candidate: true
+decide reduction head: ((Decidable.decide[] True[]) ((Decidable.isTrue[] True[]) True.intro[]))
+decide reduction head: (((fun:Sort 0 => (fun:(Decidable[] @0) => (((((Decidable.casesOn[(s 0)] @1) (fun:(Decidable[] @1) => Bool[])) @0) (fun:(Not[] @1) => Bool.false[])) (fun:@1 => Bool.true[])))) True[]) ((Decidable.isTrue[] True[]) True.intro[]))
+head residual is specialized iota candidate: false
+automatically matched full Decidable.decide expression: Bool.true[]
+wrong candidate rejected: true

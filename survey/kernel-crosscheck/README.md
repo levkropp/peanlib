@@ -157,3 +157,30 @@ receipt-specific equations. The genuine receipt proof terms still fail at
 computational conversion of the checked Boolean result. The imported
 baseline, source-to-model binding and reduction rules must be authenticated
 and verified before any production use; timings are diagnostic only.
+
+The [M10 baseline-binding milestone](refinement-m10-baseline/README.md)
+independently rebuilt pinned Peanis with stock Lean and byte-for-byte
+re-exported a fixed 338-name baseline. All 338 exact structured names
+were independently stock audited with zero axioms. The formal fixed
+topology test uses ordinary stock Lean decide; actual Rust tests compare
+full declaration identity and reject changed, forward/self-dependent
+and unauthorized baseline data. New constants and inductive groups
+must be independently checked, including the target even if a stock
+name already exists. This is an authenticated reuse mechanism, not a
+proof of the candidate new checker or the shipped slean kernel.
+
+The complementary [M10 typed iota milestone](refinement-m10-iota/README.md)
+contains 44 generic stock-checked zero-axiom definitional equations and a
+proof-producing rule specialist, compact Nat normalization and compositional
+reduction. It reduces an actual receipt Block.passed computation into its
+Boolean conjunction but has not completed the real theorem, and the naive
+implementation is not faster. Rule authority, efficient checked memoization,
+whole runtime refinement and acceptance of real new proofs remain open.
+
+The [M11 cache and fixed-rule projection milestone](refinement-m11-cache/README.md)
+stock-checks proof-bearing exact arena/context/expression key lookup and
+explicit environment-extension validity. Ordinary decide establishes
+the 44 actual exported reflexivity rule projections; their authenticated
+source and runtime identity remain separate requirements. Wrong-key
+cache tests are not a full implementation soundness proof, and the
+high-performance evaluator is not yet integrated.

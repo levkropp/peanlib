@@ -1,0 +1,230 @@
+[
+  {
+    "source": "Nat.coprime_factorial_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-valuation-extra-bound-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "(∀ a0 : Nat, (∀ a1 : Nat, ((¬ (a0 = 1)) → ((Nat.Coprime a0 (facNat a1)) ↔ (a1 < (Peanlib.ScopeListSum.cleanMinFac a0))))))",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"num\",\"1\"]]],[\"iff\",[\"coprime\",[\"v\",1],[\"factorial\",[\"v\",0]]],[\"lt\",[\"v\",0],[\"minFac\",[\"v\",1]]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-scalar-extra-bound/evidence/struct_0402c101ccae647c/ExtraExactNormalized.lean",
+    "bridgeSHA256": "e8ddf43861ba410cb25c9b875f487b6748d5e12af300e53b8e61bae2ed9a4e95",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-scalar-extra-bound/evidence/struct_0402c101ccae647c/GraphBridge.lean",
+        "sha256": "5bb27f0eb12e26fcfe3da8748e8284d2031b70824ebea978c63d34cb500d082e",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "factorial_total",
+        "task": "dca00d167580e6b47f633c58ae40794a93c6c2a50b0491c314b7ffd171b407e6",
+        "replay": "a56cb711ef17c4e7f1aae51c4038b71a5eceabf78634dee971a5fdd83a7462ae"
+      },
+      {
+        "id": "scope_minfac_search",
+        "task": "b19eb4d1568b5ad616a135e15f8103cab1bbcdebe663ab10712dbb552436390d",
+        "replay": "e33df3f94f797e63da456e5a6657cc849fedc7c50b3216975748b677f3df11ab"
+      },
+      {
+        "id": "scope_minfac_total",
+        "task": "70cc3b2e145597ecd45960ffc772069c8d62549b6118adb377d8823712fd41de",
+        "replay": "4f2bd420b48a54d17d3ed72417358bf10c7f50156dbeb881b694641b5e5394e7"
+      },
+      {
+        "id": "scope_minfac_unique",
+        "task": "cc1e19cdadfaac1e18b7d1c4c116cbf5c6e50227c786d87ec33b42be9af2ee44",
+        "replay": "3123cccbd39fb2c80182171888ef5db7284e02797d956f811cbd524dcc8e6acd"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-scalar-extra-bound/evidence/struct_0402c101ccae647c/evidence.json",
+      "task_sha256": "0402c101ccae647caef1451de6d13d183de34eb338c762ace56b4e6834c97b9d",
+      "proof_sha256": "2243d4788bf28cf9da21e3cb216e1cad79d9d7e3d5b4948f8aaf6ff7431dc459",
+      "replay_sha256": "45a124f3d103bafcc33b03d8b67ec04d9d56d6b7d61f897862bf06cf49565177",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-scalar-extra-bound/evidence/struct_0402c101ccae647c/ExtraExactNormalized.lean",
+        "comparison_sha256": "e8ddf43861ba410cb25c9b875f487b6748d5e12af300e53b8e61bae2ed9a4e95",
+        "fresh_import_path": "survey/nat-scalar-extra-bound/evidence/struct_0402c101ccae647c/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "53ccdc799763b11a8bedd6a08c7055cab445e9481d6edb5b82e5532bae21567c",
+        "fresh_import_report_path": "survey/nat-scalar-extra-bound/evidence/struct_0402c101ccae647c/ExtraExactImport.log",
+        "fresh_import_report_sha256": "f9e54d1e4e051d9f1aaef70608ffa24783ef838ba572ed3c9700f6278abdaf91",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "(∀ a0 : Nat, (∀ a1 : Nat, ((¬ (a0 = 1)) → ((Nat.Coprime a0 (facNat a1)) ↔ (a1 < (Peanlib.ScopeListSum.cleanMinFac a0))))))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "padicValNat_add_le_self",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-valuation-extra-bound-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {_x0 : Nat} {_x1 : Nat} [_x2 : Fact (Peanlib.MathlibView.prime _x0)] (_x3 : (_x0 < _x1)), (((Peanlib.ValuationView.padicValNat _x0 _x1) + _x0) ≤ _x1)",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"prime\",[\"v\",1]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"le\",[\"+\",[\"valuation\",[\"v\",1],[\"v\",0]],[\"v\",1]],[\"v\",0]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-scalar-extra-bound/evidence/struct_8b9adcb2a5dc0c54/ExtraExactNormalized.lean",
+    "bridgeSHA256": "4e5cd6134b2f199c01d1330e8b426ac17bb6e682d45e0cae5745290b9744fcaa",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-scalar-extra-bound/evidence/struct_8b9adcb2a5dc0c54/GraphBridge.lean",
+        "sha256": "b22431ecad20b941deadf6390971ec64b78416eeed8758a3f526c80a353a63fa",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-scalar-extra-bound/evidence/struct_8b9adcb2a5dc0c54/evidence.json",
+      "task_sha256": "8b9adcb2a5dc0c54ffa73b406387573924619b5d830253e1f07fbaf72ffa09ee",
+      "proof_sha256": "b96c7642b497975afbc44c69a891dd35fe8e7c846659508dbdd924d021eb6e04",
+      "replay_sha256": "51e531326094fcbca8c413092ad99afd65b2568e8c46bf0e53c75ceb07de4c7d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-scalar-extra-bound/evidence/struct_8b9adcb2a5dc0c54/ExtraExactNormalized.lean",
+        "comparison_sha256": "4e5cd6134b2f199c01d1330e8b426ac17bb6e682d45e0cae5745290b9744fcaa",
+        "fresh_import_path": "survey/nat-scalar-extra-bound/evidence/struct_8b9adcb2a5dc0c54/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "ba2bbbcadf839f2bd86cce3d3ddf6c98e80b91b9f01527f8d75aba13594128cf",
+        "fresh_import_report_path": "survey/nat-scalar-extra-bound/evidence/struct_8b9adcb2a5dc0c54/ExtraExactImport.log",
+        "fresh_import_report_sha256": "f9e54d1e4e051d9f1aaef70608ffa24783ef838ba572ed3c9700f6278abdaf91",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {_x0 : Nat} {_x1 : Nat} [_x2 : Fact (Peanlib.MathlibView.prime _x0)] (_x3 : (_x0 < _x1)), (((Peanlib.ValuationView.padicValNat _x0 _x1) + _x0) ≤ _x1)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "padicValNat_eq_zero_of_mem_Ioo",
+    "sourceKind": "theorem",
+    "encodingRoute": "natural-valuation-extra-bound-canonical-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "(∀ a0 : Nat, (∀ a1 : Nat, (∀ a2 : Nat, ((((a0 * a2) < a1) ∧ (a1 < (a0 * (a2 + 1)))) → ((Peanlib.ValuationView.padicValNat a0 a1) = 0)))))",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",1]],[\"lt\",[\"v\",1],[\"*\",[\"v\",2],[\"+\",[\"v\",0],[\"num\",\"1\"]]]]],[\"=\",[\"valuation\",[\"v\",2],[\"v\",1]],[\"num\",\"0\"]]]]]]",
+    "bridge": "Peanlib.StructuralExtra.exact",
+    "bridgeFile": "survey/nat-scalar-extra-bound/evidence/struct_07f408bde1fcd238/ExtraExactNormalized.lean",
+    "bridgeSHA256": "2c2bcaa839cf3f5033727a09a10e970a390ef46c071d6eccfdd987237e2c2044",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-scalar-extra-bound/evidence/struct_07f408bde1fcd238/GraphBridge.lean",
+        "sha256": "1c031e0a47661013e414f33837876079f8f17f2f1fcaba027b33e1aa07fa3fb6",
+        "axioms": []
+      }
+    ],
+    "graphSupport": [
+      {
+        "id": "power_total",
+        "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+        "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-scalar-extra-bound/evidence/struct_07f408bde1fcd238/evidence.json",
+      "task_sha256": "07f408bde1fcd2383af0c83a4663b9d73005a7f235f5825cf3ac6ee0043a90e9",
+      "proof_sha256": "a3064faaada2fb26b5639f3ef307dac37e8a18603502f06c919b73c287214d28",
+      "replay_sha256": "87fd5d93d65e5b2f9a945251993f7ec1bef11fbd4acf63dbed64109bebe44df4",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.StructuralExtra.exact",
+        "comparison_path": "survey/nat-scalar-extra-bound/evidence/struct_07f408bde1fcd238/ExtraExactNormalized.lean",
+        "comparison_sha256": "2c2bcaa839cf3f5033727a09a10e970a390ef46c071d6eccfdd987237e2c2044",
+        "fresh_import_path": "survey/nat-scalar-extra-bound/evidence/struct_07f408bde1fcd238/ExtraCheckNormalized.lean",
+        "fresh_import_sha256": "1c46fdf66b9a911f5937b9a089191d116c3814545cb7fa523f1a8b33ffa5b07e",
+        "fresh_import_report_path": "survey/nat-scalar-extra-bound/evidence/struct_07f408bde1fcd238/ExtraExactImport.log",
+        "fresh_import_report_sha256": "f9e54d1e4e051d9f1aaef70608ffa24783ef838ba572ed3c9700f6278abdaf91",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "(∀ a0 : Nat, (∀ a1 : Nat, (∀ a2 : Nat, ((((a0 * a2) < a1) ∧ (a1 < (a0 * (a2 + 1)))) → ((Peanlib.ValuationView.padicValNat a0 a1) = 0)))))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  }
+]
