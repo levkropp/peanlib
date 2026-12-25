@@ -1,6 +1,6 @@
 'use strict'
 ;(()=>{
-  const {$,esc,fmt,percent,file,link,pre,source,badge,buttons,norm,page}=PeanlibUI
+  const {$,esc,fmt,file,link,pre,source,badge,buttons,norm,page}=PeanlibUI
   const {summary:s,files,grouped,lemmas}=Peanlib_header
   const scope=PeanlibScopeUI; if(scope.d.revision!==s.revision)throw Error("Scope revision does not match Mathlib")
   const all=files.map(([path,key,verified,recognized,total,unknown,others,state,paOnly,nat,outside])=>({
@@ -24,9 +24,11 @@
   set('outside',fmt(priorityCount))
   set('scopePriorityTotal',fmt(priorityCount))
   set('scopeOverview',fmt(s.total+s.otherDeclarations)+' declaration slots indexed; '+fmt(s.supplementalExact??0)+' supplementary exact source types are included in the global total. Research leads are not a claim of PA expressibility.')
-  set('knownCount',fmt(s.verified)+' / '+fmt(s.recognized)+' · '+percent(s.recognizedPercent))
-  $('meter').max=s.recognized
-  $('meter').value=s.verified
+  const goal=scope.coverageGoal(s)
+  set('goalCount',goal.remaining?fmt(goal.remaining)+' more exact ports':'Goal reached')
+  $('goalMeter').max=goal.target
+  $('goalMeter').value=goal.progress
+  $('goalMeter').setAttribute('aria-valuetext',fmt(goal.verified)+' verified of '+fmt(goal.target)+' for the 5% coverage goal')
   set('pin','Mathlib @ '+s.revision.slice(0,8)+' ↗')
   $('pin').href='https://github.com/leanprover-community/mathlib4/tree/'+s.revision+'/Mathlib'
   set('methodCount','We scanned all '+fmt(s.files)+' Mathlib source files in this revision. The global denominator includes '+fmt(s.theorems)+
@@ -115,7 +117,7 @@
       '<div class="links">'+link(source(f.path,line),'Mathlib line '+line+' ↗')+'</div>'
     const rec=scopeOf(f,d)
     if(rec){const [lane,ev,st]=rec,review=scope.d.reviews[f.path+'\0'+name];html+='<div class="scope-inspector"><h4>Research scope</h4><p><i class="mark" style="background:'+scope.color(lane)+'"></i> '+esc(scope.label(lane))+'</p><p class="small">'+esc(scope.evidenceText(scope.d.evidence[ev]))+' · '+esc(state==='verified'?'Canonical exact PA port verified':state==='scopeExact'?'Supplementary exact PA port and fresh import verified (zero axioms)':scope.statusText(scope.d.statuses[st]))+'</p><p class="small">This is an encoding review route, not PA proof credit.</p>'+ (review?'<p class="small"><b>Proposed encoding:</b> '+esc(review.encoding)+'</p><p class="small"><b>Review note:</b> '+esc(state==='verified'||state==='scopeExact'?'Exact source type verified. The research lane is kept for indexing.':review.obligation)+'</p>':'')+(review?.scope_pa_replay&&state!=='scopeExact'?'<div class="links">'+file(review.scope_pa_replay.evidence_path,'PA replay evidence')+file(review.scope_pa_replay.task_path??review.scope_pa_replay.evidence_path.replace(/evidence\.json$/,'task.json'),'Pinned task')+file(review.scope_pa_replay.replay_path??review.scope_pa_replay.evidence_path.replace(/evidence\.json$/,'Replay.lean'),'Standalone Lean replay')+(review.scope_pa_replay.exact_import?file(review.scope_pa_replay.exact_import.comparison_path,'Exact type proof')+file(review.scope_pa_replay.exact_import.fresh_import_path,'Fresh import check'):'')+'</div>':'')+'</div>'}
-    if(state==='scopeExact'){const r=supplementary.get(name);html+='<p class="small">Independently verified supplemental PA certificate, standalone replay and axiom-free exact source import. Counted in global coverage without changing the canonical grammar meter.</p><div class="links">'+file(r.taskPath,'Task')+file(r.proofPath,'Proof')+file(r.replayPath,'Lean replay')+file(r.evidencePath,'Evidence')+file(r.exact.comparison_path,'Exact source proof')+file(r.exact.fresh_import_path,'Fresh import')+'</div>'}
+    if(state==='scopeExact'){const r=supplementary.get(name);html+='<p class="small">Independently verified supplemental PA certificate, standalone replay and axiom-free exact source import. Counted in global verified coverage.</p><div class="links">'+file(r.taskPath,'Task')+file(r.proofPath,'Proof')+file(r.replayPath,'Lean replay')+file(r.evidencePath,'Evidence')+file(r.exact.comparison_path,'Exact source proof')+file(r.exact.fresh_import_path,'Fresh import')+'</div>'}
     else if(state==='verified'){
       html+='<div class="statement">'+esc(target.statement)+'</div><p class="small">PA certificate · standalone Lean proof · exact Mathlib type. This comparison uses the unconditional negative export and has zero axiom dependencies.</p>'+
         buttons(target.id)+'<div class="links">'+link('library.html#'+target.id,'Use '+target.id+' →')+file('sources/comparisons.json','Comparison')+'</div>'

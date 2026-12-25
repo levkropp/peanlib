@@ -21,6 +21,12 @@ for(const chunk of Object.keys(manifest.chunks)){
 assert.equal(files,8311);assert.equal(rows,257452)
 const pCount=Object.entries(D.summary.all_declarations_by_research_lane).filter(([k])=>UI.priority.has(k)).reduce((a,[,x])=>a+(x.t||0),0)
 assert.equal(pCount,Object.entries(D.summary.all_declarations_by_research_lane).filter(([k])=>UI.priority.has(k)).reduce((a,[,x])=>a+(x.t||0),0));assert.equal(ctx.Peanlib_header.summary.totalVerified,ctx.Peanlib_header.summary.verified+ctx.Peanlib_header.summary.supplementalExact);assert.ok(UI.counts('Data/Nat/Bits').length);assert.ok(UI.accepts(S.lanes.indexOf('nat_grammar_extension'),'priority'))
+// Regression: milestone uses combined exact counts and the full indexed denominator, not the direct grammar.
+const summary=ctx.Peanlib_header.summary,goal=UI.coverageGoal(summary)
+assert.equal(goal.target,Math.ceil(summary.total/20));assert.equal(goal.verified,summary.totalVerified);assert.equal(goal.remaining,Math.max(0,goal.target-summary.totalVerified))
+assert.equal(UI.coverageGoal({total:202064,verified:626,recognized:630,totalVerified:631}).remaining,9473)
+assert.equal(UI.coverageGoal({total:202064,verified:626,recognized:630,totalVerified:10105}).progress,10104)
+assert.match(src('docs/index.html'),/5% global coverage goal/);assert.doesNotMatch(src('docs/index.html'),/Current direct grammar progress|knownCount/)
 // Regression: right-edge, left-edge, top/bottom and exceptionally narrow boxes.
 for(const W of [110,260,500,900])for(const H of [40,100,400])for(const w of [80,100,250])for(const h of [24,50,120])for(const x of [0,Math.floor(W/2),W-8])for(const y of [0,Math.floor(H/2),H-8]){
  const {left,top}=UI.tooltipPosition(W,H,w,h,x,y,7,7)

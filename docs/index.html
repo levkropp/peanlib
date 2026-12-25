@@ -36,15 +36,15 @@
         <div><span><i class="mark ready"></i>Direct targets open</span><strong id="open">—</strong></div>
         <div><span><i class="mark outside"></i>Priority review queue</span><strong id="outside">-</strong></div>
       </div>
-      <div class="metertext"><span>Current direct grammar progress</span><b id="knownCount"></b></div>
-      <progress id="meter" aria-label="Progress among automatically recognized statements" value="0" max="1"></progress>
+      <div class="metertext"><span>5% global coverage goal</span><b id="goalCount"></b></div>
+      <progress id="goalMeter" aria-label="Progress toward 5% global verified coverage" value="0" max="1"></progress>
     </div>
   </section>
   <details class="method" id="method"><summary>How is the percentage calculated?</summary>
     <div class="prose">
       <p id="methodCount"></p>
       <p>PA provability is undecidable in general. Abstract objects may admit several arithmetic encodings. We cannot give an exact total for “everything in Mathlib that PA can prove.” The global numerator combines canonical and supplementary exact verified source types, deduplicated by source name. Counting every possible theorem slot gives a conservative minimum for the share ported within this named inventory. Percentages round down.</p>
-      <p>The second meter uses the arithmetic grammar across <strong>all</strong> files. It can shrink when the grammar grows. A well-formed translation earns no proof credit. Every source-indexed theorem slot is classified syntactically: arithmetic targets accepted by the current grammar, first-order Nat statements outside that grammar, statements outside the Nat fragment, or unresolved source-indexed names. A theorem classified as Nat-only may become portable when the grammar or an interpretation grows; the classification does not assert PA unprovability. We do not count declarations outside the source index, including compiler helpers, Lean core and external packages.</p>
+      <p>The milestone uses the same verified source-type numerator and targets at least 5% of all indexed theorem slots, rounded up to a whole source slot. A well-formed translation earns no proof credit. Every source-indexed theorem slot is classified syntactically: arithmetic targets accepted by the current grammar, first-order Nat statements outside that grammar, statements outside the Nat fragment, or unresolved source-indexed names. A theorem classified as Nat-only may become portable when the grammar or an interpretation grows; the classification does not assert PA unprovability. We do not count declarations outside the source index, including compiler helpers, Lean core and external packages.</p>
       <p>A verified port needs an unchanged PA task, successful Peanis verification, a standalone replay, a Lean equivalence for the exported proposition and a proof accepted at the exact original Mathlib type. A file marked “All matched” has a match for every indexed theorem and no unresolved names. Definitions and infrastructure are tracked separately.</p>
       <p>Every proof in Peanlib is PA. An entry awaiting a match already has a PA certificate and a Lean replay. Only a kernel check against the original Mathlib type earns exact credit. This includes definitionally equal, axiom-free types. <a href="guide.html#counterparts">See how conversion works.</a></p>
       <div id="scopeLinks" class="links"></div>
