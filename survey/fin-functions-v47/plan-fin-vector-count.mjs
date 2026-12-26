@@ -1,0 +1,3 @@
+import {json,save,pretty} from '../../tools/environment.mjs';
+const p=json('.work/fin-functions/plans-count.json')[0];
+save('.work/fin-functions/plans-fin-vector-count.json',pretty([{...p,name:'Fin.card_filter_univ_eq_vector_get_eq_count',binders:['α','n','inst','a','v'],normalizedType:'∀ {α:Type u} {n:Nat} [DecidableEq α] (a:α) (v:List.Vector α n), Peanlib.FinCountClean.count (fun i:Fin n=>v.get i=a)=v.toList.count a',host:'Peanlib.FinVectorCount.vectorCount certificate a v',normalizedOnly:true,polymorphic:true,finVectorSupport:true}]))

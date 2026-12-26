@@ -1,0 +1,52 @@
+[
+  [
+    "primorial_pos",
+    "primPos",
+    "∀ n:Nat, 0<cleanPrimorial n"
+  ],
+  [
+    "primorial_ne_zero",
+    "primNonzero",
+    "∀ n:Nat, cleanPrimorial n≠0"
+  ],
+  [
+    "primorial_dvd_primorial",
+    "primDvd",
+    "∀ {m n:Nat}, m≤n→cleanPrimorial m∣cleanPrimorial n"
+  ],
+  [
+    "primorial_mono",
+    "primMono",
+    "∀ {m n:Nat}, m≤n→cleanPrimorial m≤cleanPrimorial n"
+  ],
+  [
+    "primorial_monotone",
+    "primMonotone",
+    "∀ ⦃m n:Nat⦄, m≤n→cleanPrimorial m≤cleanPrimorial n"
+  ],
+  [
+    "Nat.Prime.dvd_primorial_iff",
+    "primeDvdIff",
+    "∀ {p n:Nat}, factorPrime p→(p∣cleanPrimorial n↔p≤n)"
+  ],
+  [
+    "Nat.Prime.dvd_primorial",
+    "primeDvdSelf",
+    "∀ {p:Nat}, factorPrime p→p∣cleanPrimorial p"
+  ],
+  [
+    "primorial_succ",
+    "primOddSucc",
+    "∀ {n:Nat}, n≠1→(∃ h:Nat,n=2*h+1)→cleanPrimorial (n+1)=cleanPrimorial n"
+  ],
+  [
+    "lt_primorial_self",
+    "primSelfLt",
+    "∀ {n:Nat}, 2<n→n<cleanPrimorial n"
+  ],
+  [
+    "le_primorial_self",
+    "primSelfLe",
+    "∀ {n:Nat}, n≤cleanPrimorial n"
+  ]
+]

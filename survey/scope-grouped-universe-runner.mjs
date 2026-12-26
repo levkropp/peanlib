@@ -10,9 +10,10 @@ import {supplementalCoverage} from '../tools/scope-coverage.mjs'
 // A common immutable stock PA receipt and compiled producer, with separate
 // raw and normalized fresh import groups. Every entry gets its own source
 // theorem check, actual type dependency list and zero-axiom theorem report.
-export async function groupedCohort({stage,taskId,cohort,host,cases,description}){
+export async function groupedCohort({stage,taskId,cohort,host,cases,description,sharedReceipt}){
  const root=here(),out=here('survey','finite-data',cohort),dest=join(out,'receipt'),batch=join(resolve(stage),'batch-group')
  mkdirSync(dest,{recursive:true});mkdirSync(batch,{recursive:true})
+ const paDest=sharedReceipt?here('survey','finite-data',sharedReceipt,'receipt'):dest
  const selected=cases.filter(([key])=>process.argv.length<4||process.argv.slice(3).includes(key));assert.ok(selected.length)
  const proofOf=key=>'Peanlib.ScopeListSum.scopeExact_'+key,proofs=selected.map(([key])=>proofOf(key))
  for(const f of ['task.json','proof.json','Replay.lean','evidence.json','Arithmetic.lean','arithmetic.json'])if(existsSync(join(stage,taskId,f)))copyFileSync(join(stage,taskId,f),join(batch,f))
@@ -78,13 +79,17 @@ export async function groupedCohort({stage,taskId,cohort,host,cases,description}
   const actualLines=actual.trimEnd().split('\n');assert.equal(actualLines.length,2*group.length)
   for(const [i,c] of group.entries()){const key=c[0],proof=proofOf(key),report=actualLines.slice(2*i,2*i+2).join('\n')+'\n';assert.equal(report,JSON.stringify(deps.get(key))+'\n'+expectedLog([proof]));const reportName='ExactImport-'+key+'.log';if(mode==='normalized')writeFileSync(join(dest,reportName),report);freshMeta.set(key,{mode,name,reportName,fresh,report})}
  }
- for(const f of ['task.json','proof.json','Replay.lean','evidence.json','GroupedPort.lean','Arithmetic.lean','arithmetic.json'])if(existsSync(join(batch,f)))copyFileSync(join(batch,f),join(dest,f))
- const rec=JSON.parse(readFileSync(join(dest,'evidence.json'),'utf8')),rel=f=>relative(root,join(dest,f)).replaceAll('\\','/'),catalogue=loadCatalog()
+ copyFileSync(join(batch,'GroupedPort.lean'),join(dest,'GroupedPort.lean'))
+ for(const f of ['task.json','proof.json','Replay.lean','evidence.json','Arithmetic.lean','arithmetic.json'])if(existsSync(join(batch,f))){
+  if(sharedReceipt){assert.ok(existsSync(join(paDest,f)),sharedReceipt+' immutable PA artifact missing: '+f);assert.deepEqual(readFileSync(join(paDest,f)),readFileSync(join(batch,f)),sharedReceipt+' immutable PA artifact differs: '+f)}
+  else copyFileSync(join(batch,f),join(paDest,f))
+ }
+ const rec=JSON.parse(readFileSync(join(paDest,'evidence.json'),'utf8')),rel=f=>relative(root,join(dest,f)).replaceAll('\\','/'),paRel=f=>relative(root,join(paDest,f)).replaceAll('\\','/'),catalogue=loadCatalog()
  const entries=selected.map(([key,source,type])=>{
   const proof=proofOf(key),rawDeps=deps.get(key),meta=freshMeta.get(key),normalized=meta.mode==='normalized'
   const matches=[...catalogue.files.values()].flatMap(x=>x.decls.filter(z=>z[0]===source&&z[2]==='t'));assert.equal(matches.length,1,source)
   const exactImport={theorem:proof,comparison_path:rel('GroupedPort.lean'),comparison_sha256:sha(comparison),fresh_import_path:rel(meta.name),fresh_import_sha256:sha(meta.fresh),kernel:true,fresh_import:true,axioms:[],additional_premises:[],normalized,source_type_axioms:rawDeps,fresh_check_kind:normalized?'kernel_defeq_typed_let':'raw_source_declaration'}
-  const entry={source,sourceKind:'theorem',normalized,mathlibTypeAxioms:rawDeps,encodingRoute:'finite-data-'+cohort,arithmeticStatement:description,bridge:proof,bridgeFile:rel('GroupedPort.lean'),bridgeSHA256:sha(comparison),bridgeKernelChecked:true,bridgeAxioms:[],bridgeDependencies:[{path:rel('Replay.lean'),sha256:rec.sha256.replay,axioms:[]}],paCertificate:{evidence_path:rel('evidence.json'),task_path:rel('task.json'),proof_path:rel('proof.json'),replay_path:rel('Replay.lean'),task_sha256:rec.sha256.task,proof_sha256:rec.sha256.proof,replay_sha256:rec.sha256.replay,zero_axiom_declarations:rec.zeroAxiomDeclarations,kernel:true,standalone:true,exact_comparison_status:'scope_exact_import_verified',exact_comparison_test_axioms:[],exact_import:exactImport}}
+  const entry={source,sourceKind:'theorem',normalized,mathlibTypeAxioms:rawDeps,encodingRoute:'finite-data-'+cohort,arithmeticStatement:description,bridge:proof,bridgeFile:rel('GroupedPort.lean'),bridgeSHA256:sha(comparison),bridgeKernelChecked:true,bridgeAxioms:[],bridgeDependencies:[{path:paRel('Replay.lean'),sha256:rec.sha256.replay,axioms:[]}],paCertificate:{evidence_path:paRel('evidence.json'),task_path:paRel('task.json'),proof_path:paRel('proof.json'),replay_path:paRel('Replay.lean'),task_sha256:rec.sha256.task,proof_sha256:rec.sha256.proof,replay_sha256:rec.sha256.replay,zero_axiom_declarations:rec.zeroAxiomDeclarations,kernel:true,standalone:true,exact_comparison_status:'scope_exact_import_verified',exact_comparison_test_axioms:[],exact_import:exactImport}}
   if(normalized){entry.normalizedType=type;Object.assign(exactImport,{normalized_type:type,fresh_import_report_path:rel(meta.reportName),fresh_import_report_sha256:sha(meta.report)})}
   console.log(source+' exact grouped; source dependencies '+JSON.stringify(rawDeps));return entry
  })

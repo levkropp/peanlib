@@ -1,0 +1,3 @@
+# Concrete Nat primorial core arithmetic
+
+A new standalone PA certificate proves the finite prime-filter product recurrence is positive, divides later product values, and has exactly the primes at most its index as prime divisors. It also proves the odd-successor (nontrivial even) product stability and Euclidean strict growth beyond index two from a PA prime-divisor existence theorem. The stock native product with actual map-id layer and clean bounded prime decision definitionally equals the whole pinned `primorial` function. Ten full source theorem comparisons independently fresh-check, including opaque source proof exclusion and PA export reachability.
