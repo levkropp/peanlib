@@ -22,6 +22,6 @@ lean survey/finite-data/ackermann-graph/receipt/Replay.lean
 lean survey/finite-data/ackermann-total/receipt/Replay.lean
 ```
 
-The [detailed construction and immutable file hashes](Construction.md) also document the independent PA lower-bound and monotonicity construction and the combined receipt supporting [25 further exact Ackermann source theorems](../ackermann-bounds/evidence-fragment.json).
+The [detailed construction and immutable file hashes](Construction.md) also document the independent PA lower-bound and monotonicity construction and the combined receipt supporting [25 further exact Ackermann source theorems](../ackermann-bounds/evidence-fragment.json). The [rank-three](../ackermann-rank3/evidence-fragment.json), [composition and square-growth](../ackermann-advanced/evidence-fragment.json), and [pairing growth](../ackermann-pair/evidence-fragment.json) cohorts add five more original source slots, for 33 exact arithmetic declarations in these cohorts. The separate Mathlib primitive-recursive class/proof statements are not credited here.
 
 The totality proof is a known PA result. Here it is a machine-checked arithmetic graph construction supporting exact native source ports, not a claim of new pure mathematics or of proving every computable function total in PA.

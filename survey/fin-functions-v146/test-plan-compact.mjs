@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {compactPlan,expandPlan} from './plan-compact.mjs';
+import {json,pretty,sha,line} from '../../tools/environment.mjs';
+const input=process.argv[2]??'.work/fin-functions/plans-sigma-any-exact.json';
+const legacy=json(input);
+assert(Array.isArray(legacy)&&legacy.length>1);
+assert.strictEqual(expandPlan(legacy),legacy,'legacy format is untouched');
+const compact=compactPlan(legacy),serialized=JSON.stringify(compact),expanded=expandPlan(JSON.parse(serialized));
+const legacyBytes=JSON.stringify(legacy),expandedBytes=JSON.stringify(expanded);
+assert.equal(expandedBytes,legacyBytes);
+assert.equal(compact.expandedSHA256,sha(legacyBytes));
+for(let i=0;i<legacy.length;i++){
+  for(const k of ['task','ast','proof'])assert.equal(sha(line(expanded[i][k])),sha(line(legacy[i][k])),k+' input hash changed');
+  assert.equal(expanded[i].name,legacy[i].name);
+}
+assert.notStrictEqual(expanded[0].task,expanded[1].task,'rows must retain independent JSON object identity');
+assert.notStrictEqual(expanded[0].proof,expanded[1].proof,'rows must retain independent proof object identity');
+const trial=[{name:'a',task:['x',{y:1}],proof:[1]},{name:'b',task:['x',{y:1}],proof:[1]}],tiny=compactPlan(trial);
+const mutate=f=>{const z=JSON.parse(JSON.stringify(tiny));f(z);assert.throws(()=>expandPlan(z))};
+mutate(z=>{z.shared.task[1].y=2});
+mutate(z=>{z.varying[0].name='different'});
+mutate(z=>{delete z.varying[0].name});
+mutate(z=>{z.varying[0].task=['different']});
+mutate(z=>{z.rowKeyOrder.reverse()});
+mutate(z=>{z.rowKeyOrder.push(z.rowKeyOrder[0])});
+mutate(z=>{z.count++});
+mutate(z=>{z.expandedSHA256='0'.repeat(64)});
+mutate(z=>{z.format='unknown'});
+const a=Buffer.byteLength(pretty(legacy)),b=Buffer.byteLength(pretty(compact));
+console.log('verified rows',legacy.length,'legacy bytes',a,'compact bytes',b,'reduction',(100*(1-b/a)).toFixed(2)+'%','expanded sha256',compact.expandedSHA256);
+console.log('negative tamper checks 9/9; legacy unchanged; task/ast/proof byte hashes unchanged');
