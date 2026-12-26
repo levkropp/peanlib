@@ -508,3 +508,12 @@ guard through checked sparse publication from all holes, including the
 private representation-bit projection. All 103 stock audit lines match an
 independent rebuild (34 new local results). Actual native ID/level-table
 readback, allocation/concurrency and compiler correspondence remain open.
+
+[M52 parsed level-list source and genuine closure](refinement-m52-parsed-level-lists-genuine-closure/README.md)
+parses actual LevelNode construction and level-list iterator flag operations,
+proving that checked interleaved publication from all holes establishes the
+metadata of genuine decoded universe trees and lists. The combined source
+closure theorem removes the earlier arbitrary level flag input in the logical
+model. All 145 stock audited theorem lines independently reproduced, including
+33 new local results. The concrete runtime's memory, loader and compiled
+execution correspondence, and the full typed kernel semantics remain open.
