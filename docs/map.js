@@ -136,7 +136,7 @@
     if(location.hash==='#method')return
     clear();shown=all;filter='';matches.clear()
     active=f;focus=p.get('name')||'';at=Math.floor(all.indexOf(f)/size)
-    render();inspect().catch(error)
+    render();return inspect().then(()=>true).catch(error)
   }
   function local(f,n,title){
     return '<a data-path="'+esc(f.path)+'" data-name="'+esc(n)+'" href="'+esc(pathLink(f,n))+'">'+esc(title)+'</a>'
@@ -372,6 +372,11 @@
   $('tiles').onclick=()=>{view='map';render()}
   $('rows').onclick=()=>{view='list';at=0;render()}
   addEventListener('popstate',back)
-  if(location.hash&&location.hash!=='#method')back()
-  else{render();inspect().catch(error)}
+  if(location.hash&&location.hash!=='#method'){
+    const incomingHash=location.hash,p=new URLSearchParams(incomingHash.slice(1)),incomingFile=byPath.get(p.get('file')),incomingName=p.get('name')
+    back().then(ok=>{
+      if(!ok||!incomingName||!incomingFile||location.hash!==incomingHash||active!==incomingFile||focus!==incomingName||!incomingFile.decls?.some(d=>d[0]===incomingName))return
+      const detail=$('detail');detail.focus?.({preventScroll:true});detail.scrollIntoView?.({block:'start'})
+    })
+  }else{render();inspect().catch(error)}
 })()

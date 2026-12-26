@@ -20,12 +20,12 @@ const composed=full.exact.find(r=>r.name==='Nat.exists_prime_lt_and_le_two_mul')
 assert.ok(composed?.composedProof?.componentCount===13,'Verified composed Bertrand metadata missing')
 assert.ok(!direct.composedProof,'Ordinary proof mislabeled as composition')
 const selected=[direct,normalized,composed,...(pending?[pending]:[])]
-function harness({legacy=false,stale=false,offline=false}={}){
+function harness({legacy=false,stale=false,offline=false,initialHash=''}={}){
  const requests=[],makeNode=()=>({style:{},value:'',innerHTML:'',textContent:'',clientWidth:0,hidden:false,
-  setAttribute(k,v){this[k]=v},add(){},querySelectorAll(){return []},addEventListener(){},scrollIntoView(){}})
+  setAttribute(k,v){this[k]=v},add(){},querySelectorAll(){return []},addEventListener(){},scrollIntoView(){this.jumps=(this.jumps??0)+1},focus(){this.focused=true}})
  const nodes=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],makeNode()]))
  for(const id of ['declarations','dpager'])nodes.set(id,makeNode())
- const location={protocol:offline?'file:':'https:',hash:''}
+ const location={protocol:offline?'file:':'https:',hash:initialHash}
  let ctx
  const document={getElementById:id=>{assert.ok(nodes.has(id),'Missing DOM fixture node '+id);return nodes.get(id)},
   querySelectorAll(){return []},addEventListener(){},createElement(){return makeNode()},
@@ -128,3 +128,11 @@ const oldHeader='globalThis.Peanlib_header='+JSON.stringify({...compactHeader,su
 const raw=Buffer.byteLength(oldHeader)-Buffer.byteLength(newHeader),gz=gzipSync(oldHeader).length-gzipSync(newHeader).length
 assert.ok(raw>100000&&gz>10000)
 console.log('Compact supplemental overlay: '+raw+' raw header bytes and '+gz+' gzip-estimated initial bytes saved. Verified lazy detail links, normalized and pending inspectors, default/global search, filters, legacy/offline fallback and stale-token rejection.')
+
+// An incoming theorem link must reveal the details below the full-width map, without moving ordinary or invalid links.
+const deepHash='#'+new URLSearchParams({file:composed.path,name:composed.name})
+for(const [initialHash,jump] of [[deepHash,1],['',0],['#method',0],['#exploreTitle',0],['#'+new URLSearchParams({file:composed.path,name:'NoSuchTheorem'}),0]]){
+ const h=harness({initialHash});await new Promise(r=>setTimeout(r,0));const detail=h.nodes.get('detail')
+ assert.equal(detail.jumps??0,jump,'Unexpected deep-link scroll for '+initialHash)
+ if(jump){assert.ok(detail.focused);assert.ok(detail.innerHTML.includes(composed.name))}
+}

@@ -1,0 +1,9 @@
+# Nat.Prime.emultiplicity_factorial (Legendre's theorem): full semantic equivalence
+
+No exact credit. This is the actual native noncomputable extended multiplicity original in full, on prime p, every natural n incl 0, and every cutoff b satisfying log p n<b. Every natural factorial is positive including 0!, so no infinity valuation arises in the full domain. The explicit PA formula quantifies all finite beta-table codes for repeated quotient and prefix sum. The quotient trace starts at n and ends at zero at index b; the sum trace starts at zero, accumulating the next quotient. Its step uses the exact PA quotient graph, not an opaque native sum. The standalone PA proof establishes an induction invariant: factorial valuation of the current quotient plus cumulative sum equals original factorial valuation; quotient recursion and final zero prove the full result. Power/factorial totality and beta append are checked in the same receipt.
+
+Both complete semantic directions are independently stock checked. The host proves the trace reads the actual repeated quotient and finite sum, quotient iteration equals n/p^i, the exact log bound iff final quotient zero when b>0, and final zero removes the last index to yield the original Ico 1 b sum. The reverse builds complete finite beta tables from every native input with the actual certified append witness, then uses the PA conclusion. Original source proof absent through opaque dependencies. All six standalone proofs and coded target have zero axioms; native Iff and directions disclose propext/Classical.choice/Quot.sound.
+
+The same new graph is also independently shown equivalent to the already exact source Nat.Prime.pow_dvd_factorial_iff; auxiliary Fresh_dvd and Raw_dvd audit files disclose this, but they do not create a duplicate semantic record or any coverage credit.
+
+Run verify-stock.ps1 -MathlibWorkspace <pinned Mathlib workspace> independently.

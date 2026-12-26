@@ -1,0 +1,5 @@
+# Nat.Prime.emultiplicity_factorial_le_div_pred: full semantic equivalence, no exact credit
+
+Actual pinned original statement is checked in both directions, with full prime and input domains. Every natural factorial is positive including 0!, and n+1 is positive, so the actual extended multiplicities are finite by the generic valuation correspondence. No infinity case is assumed away; none can arise on the complete original input domain. PA arithmetic graphs explicitly quantify the factorial outputs and finite valuation witnesses as well as quotient and truncated subtraction for the bound. The certified PA bundle proves factorial multiplication, successor recurrence and divisor bound. All six stock exports and the corresponding PA projections are zero axioms. The two-way native host correspondence retains the three disclosed axioms; the original named theorem is excluded through opaque dependencies. No exact credit.
+
+Run verify-stock.ps1 -MathlibWorkspace <pinned Mathlib workspace> independently.

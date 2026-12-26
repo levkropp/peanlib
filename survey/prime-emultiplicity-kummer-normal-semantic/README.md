@@ -1,0 +1,7 @@
+# Nat.Prime.emultiplicity_choose: full Kummer semantic equivalence (no exact credit)
+
+Actual original theorem in full, with prime p, every n and k in the original domain (arbitrary n,k for n+k form, k≤n for unprimed form), and full logarithmic cutoff. The native binomial coefficient is positive under these exact assumptions, including zero and boundary cases, so no infinity valuation arises. The complete PA theorem quantifies prime, actual choose and finite exponent graphs, all four arbitrary beta table codes, initial and zero terminal quotients and carry tally, exact quotient and power/remainder transitions, and both carry cases. It is the previously checked closed Kummer graph, now bundled with independently checked power/factorial totality and beta append to support the full reverse correspondence.
+
+The host reads every arbitrary valid step graph and proves actual native repeated quotients and carry tally, recovers the exact positive cutoff/log assumption from terminal zero, removes the last no-carry term, and identifies actual Finset Ico filter cardinal. Conversely the complete finite tables exist by checked beta append and actual graph law gives the native value. The unprimed version uses the full k≤n domain and n-k+k=n. Both original source proof directions excluded through opaque dependencies; all six standalone exports and coded projection zero, native equivalence/directions disclose the three actual axioms. No exact credit.
+
+Run verify-stock.ps1 -MathlibWorkspace <pinned Mathlib workspace> independently.

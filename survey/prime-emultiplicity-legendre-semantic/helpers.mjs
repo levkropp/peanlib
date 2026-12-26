@@ -1,0 +1,18 @@
+import {valuation as V} from '../../survey/nat-valuation-more/valuation-helpers-next.mjs';import {factFac as FF} from './factorization-helpers.mjs';
+import {entries,vars,v,s,add,mul,eq,lt,le,neg,imp,impl,and,conj,all,every,ex,lemma,use,apply,both,pack,left,right,intro,intros,gen,gens,mp,obtain,obtainAll,unpack,via,sym,congr,invoke,induct,spec,have,cases,witness,witnesses,absurd,rw} from '../../tools/calculus.mjs';
+import {factorial as F,quotient as Q} from '../../tools/graphs.mjs';import {prime as Pr,entry as E} from '../../tools/sequence.mjs';import {readEntry,sameEntry} from '../../tools/entry.mjs';import {refl,zero,fromEq,trans,plus,times,cancel,prev,succLe,opposite,conflict,strict,ne,ltLe,leLt,weaken,eqLE,convert,change,notLe,notLt,unsucc,plusLt,timesLt,cancelLt,cancelMulLt,posSucc,posPred,posMul} from '../../tools/order.mjs';
+const [p,n,b,e,z,a,c,d,f,i,u,vv,q,r,h,k,m,x,y,t,j1,j2,j3,j4,j5]=vars('prime input length valuation result qCode qStride sumCode sumStride index qPrev qNext sumPrev sumNext valPrev valNext aux x y t j1 j2 j3 j4 j5');
+export const step=(a,c,d,f,p,b)=>{let [i,u,v,q,r]=vars('i qPrev qNext sPrev sNext');return every([i,u,v,q,r],impl(lt(i,b),E(a,c,i,u),E(a,c,s(i),v),E(d,f,i,q),E(d,f,s(i),r),and(Q(u,p,v),eq(r,add(q,v)))))};
+const invariant=i=>{let [v,q,h]=vars('quotient sum subVal');return imp(le(i,b),every([v,q,h],impl(E(a,c,i,v),E(d,f,i,q),FF(v,p,h),eq(e,add(h,q)))))};
+const baseFF=change(t=>FF(t,p,h),vv,n,sameEntry(a,c,0,vv,n),'hyp');
+const baseEq=via(h,apply('scope_factorization_factfac_unique',[n,p,e,h],['hyp',baseFF]),add(h,0),'ring',congr(t,add(h,t),0,q,sym(sameEntry(d,f,0,q,0))));
+const base=intro(gens([vv,q,h],intros(3,baseEq)));
+const prevProof=invoke([u,r,k],[E(a,c,i,u),E(d,f,i,r),FF(u,p,k)],eq(e,add(k,r)),[x,y,m],['hyp','hyp','hyp'],mp(le(i,b),'hyp',weaken(i,b)));
+// The actual step is a premise, not an external lemma name; instantiate directly.
+const readStep=invoke([j1,j2,j3,j4,j5],[lt(j1,b),E(a,c,j1,j2),E(a,c,s(j1),j3),E(d,f,j1,j4),E(d,f,s(j1),j5)],and(Q(j2,p,j3),eq(j5,add(j4,j3))),[i,x,vv,y,q],['hyp','hyp','hyp','hyp','hyp']);
+const qRec=invoke([u,r],[FF(x,p,u),FF(vv,p,r)],eq(u,add(r,vv)),[m,h],['hyp','hyp'],apply('scope_factorization_factfac_quotient_rec',[p,x,vv],['hyp','hyp']));
+const recEq=via(add(m,y),prevProof,add(add(h,vv),y),congr(t,add(t,y),m,add(h,vv),qRec),add(h,add(y,vv)),'ring',congr(t,add(h,t),add(y,vv),q,sym()));
+const advance=intro(gens([vv,q,h],intros(3,obtain(x,E(a,c,i,x),readEntry(a,c,i),obtain(y,E(d,f,i,y),readEntry(d,f,i),unpack([Q(x,p,vv),eq(q,add(y,vv))],readStep,obtain(m,FF(x,p,m),use('scope_factorization_factfac_total',x,p),recEq)))))));
+const final=obtain(h,FF(0,p,h),use('scope_factorization_factfac_total',0,p),via(add(h,z),invoke([u,vv,q],[E(a,c,b,u),E(d,f,b,vv),FF(u,p,q)],eq(e,add(q,vv)),[0,z,h],['hyp','hyp','hyp'],mp(le(b,b),spec(i,invariant(i),b),refl(b))),add(0,z),congr(t,add(t,z),h,0,apply('scope_factorization_factfac_zero',[p,h])),'ring'));
+lemma('scope_emul_legendre_trace',[p,n,b,e,z,a,c,d,f],[Pr(p),FF(n,p,e),E(a,c,0,n),E(d,f,0,0),E(a,c,b,0),E(d,f,b,z),step(a,c,d,f,p,b)],eq(e,z),have(all(i,invariant(i)),induct(i,base,advance),final));
+const labels=['power_total','factorial_total','beta_append','scope_emul_legendre_trace'];let Fm=id=>{let r=entries.get(id);return every(r.xs,impl(...r.hs,r.goal))};lemma('scope_emul_legendre_bundle',[],[],conj(...labels.map(Fm)),pack(...labels.map(id=>use(id))));export const helpers=[...entries].map(([id,r])=>[id,r.formula,r.script]);

@@ -1,0 +1,10 @@
+import {valuation as V} from '../../survey/nat-valuation-more/valuation-helpers-next.mjs';import {factorization as Z} from './factorization-helpers.mjs';
+import {entries,vars,v,s,add,mul,eq,lt,le,neg,imp,impl,and,conj,all,every,ex,lemma,use,apply,both,pack,left,right,intro,intros,gen,gens,mp,obtain,obtainAll,unpack,via,sym,congr,invoke,induct,spec,have,cases,witness,witnesses,absurd,rw} from '../../tools/calculus.mjs';
+import {factorial as F,sub as S,quotient as Q,power as P} from '../../tools/graphs.mjs';import {prime as Pr} from '../../tools/sequence.mjs';
+const [p,n,x,y,e,f,g,z,q,t,k1,k2,k3,k4,k5]=vars('p n fac1 fac2 val1 val2 val3 value divisor bound k1 k2 k3 k4 k5');
+const valFactor=(p,n,v,h='hyp')=>both(intro(h),intro(absurd(mp(Pr(p),'hyp','hyp'))));
+const succProof=invoke([k1,k2,k3,k4,k5],[F(mul(p,add(n,1)),k1),Z(k1,p,k2),F(mul(p,n),k3),Z(k3,p,k4),Z(add(n,1),p,k5)],eq(k2,add(add(k4,k5),1)),[x,e,y,f,g],['hyp',valFactor(p,x,e),'hyp',valFactor(p,y,f),valFactor(p,add(n,1),g)],apply('scope_factorization_factorial_mul_succ',[n,p]));
+lemma('scope_emul_factorial_mul_succ',[p,n],[Pr(p)],every([x,e,y,f,g],impl(F(mul(p,add(n,1)),x),V(p,x,e),F(mul(p,n),y),V(p,y,f),V(p,add(n,1),g),eq(e,add(add(f,g),1)))),gens([x,e,y,f,g],intros(5,succProof)));
+const boundProof=invoke([k1,k2,k3,k4],[F(n,k1),Z(k1,p,k2),S(p,1,k3),Q(n,k3,k4)],le(k2,k4),[x,e,t,q],['hyp',valFactor(p,x,e),'hyp','hyp'],apply('scope_factorization_factorial_le_div_pred',[p,n]));
+lemma('scope_emul_factorial_le_div_pred',[p,n],[Pr(p)],every([x,e,t,q],impl(F(n,x),V(p,x,e),S(p,1,t),Q(n,t,q),le(e,q))),gens([x,e,t,q],intros(4,boundProof)));
+const labels=['power_total','factorial_total','scope_factorization_padicval_factorial_mul','scope_emul_factorial_mul_succ','scope_emul_factorial_le_div_pred'];let Fm=id=>{let r=entries.get(id);return every(r.xs,impl(...r.hs,r.goal))};lemma('scope_emul_factorial_bundle',[],[],conj(...labels.map(Fm)),pack(...labels.map(id=>use(id))));export const helpers=[...entries].map(([id,r])=>[id,r.formula,r.script]);

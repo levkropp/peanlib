@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "Stream'.Seq.length_map",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-seq-map",
+      "arithmeticStatement": "Native Seq.map terminating length preserved by equality of the finite least-absent-state PA search witnesses.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_seq_map_671cca83acb7aef4",
+      "bridgeFile": "survey/finite-data/seq-map/receipt/GroupedPort.lean",
+      "bridgeSHA256": "afd4a8bf7e10442141003e799d9de316dc18468401048970aabbc8560ae35dbd",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/seq-length/receipt/Replay.lean",
+          "sha256": "43ecf71de19d3ab313762b2abce1f54778878e912e1d09aaad251feab032c46c",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/seq-length/receipt/evidence.json",
+        "task_path": "survey/finite-data/seq-length/receipt/task.json",
+        "proof_path": "survey/finite-data/seq-length/receipt/proof.json",
+        "replay_path": "survey/finite-data/seq-length/receipt/Replay.lean",
+        "task_sha256": "3e9b2d69b14735b5f92d9f3d93f4e633e7a61ad26255f392debd0d3b537a5507",
+        "proof_sha256": "cbab6d0b35fb9076b421efa8e85f7f836083d1cfe90262fc0b6bd96e28f8823c",
+        "replay_sha256": "43ecf71de19d3ab313762b2abce1f54778878e912e1d09aaad251feab032c46c",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_seq_map_671cca83acb7aef4",
+          "comparison_path": "survey/finite-data/seq-map/receipt/GroupedPort.lean",
+          "comparison_sha256": "afd4a8bf7e10442141003e799d9de316dc18468401048970aabbc8560ae35dbd",
+          "fresh_import_path": "survey/finite-data/seq-map/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "89bf8f35d3616769b7850280ab40c627d36abd7f9423ad97e34b015cc47f20d2",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {s:Seq α} {f:α→β} (h:(mapCF f s).Terminates),seqLengthCF (mapCF f s) h=seqLengthCF s ((mapTerminatesCF f s).mp h)",
+          "fresh_import_report_path": "survey/finite-data/seq-map/receipt/ExactImport-seq_map_671cca83acb7aef4.log",
+          "fresh_import_report_sha256": "a588f55943792c6ce3e7904e338bc30ca6df0d15639c7f7cb04ed65095817456"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {s:Seq α} {f:α→β} (h:(mapCF f s).Terminates),seqLengthCF (mapCF f s) h=seqLengthCF s ((mapTerminatesCF f s).mp h)"
+    }
+  ]
+}
