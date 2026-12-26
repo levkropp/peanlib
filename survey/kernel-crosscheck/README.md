@@ -545,3 +545,12 @@ universe arity and safety conditions and proves universe substitution and
 full-key ID cache invariants. All 31 new stock audited theorems were independently
 rebuilt using the 218 byte-identical previously checked source facts. Full
 native readback, runtime execution and complete typed conversion remain open.
+
+[M56 typed Sort rule and portable checked memo](refinement-m56-stock-typed-sort-memo/README.md)
+checks the parsed native Sort-arm model against the independent pinned
+Lean4Lean declarative typing relation under exact universe scope. The typed
+memo contract is discharged for this real fragment; the exact u64 counter
+wrap bound remains explicit. All 36 new stock audit lines and 26 upstream
+independent theory modules reproduced, using 249 source-identical prior
+verified proof modules. This is not full native kernel correspondence or
+verification of its executable, and grants no Peanlib coverage by itself.
