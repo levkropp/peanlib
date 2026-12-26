@@ -1,0 +1,47 @@
+[
+  [
+    "Nat.WithBot.add_eq_zero_iff",
+    "small0",
+    "∀ (a b:T), cleanAdd a b=coeT 0 ↔ (a=coeT 0 ∧ b=coeT 0)"
+  ],
+  [
+    "Nat.WithBot.add_eq_one_iff",
+    "small1",
+    "∀ (a b:T), cleanAdd a b=coeT 1 ↔ ((a=coeT 0 ∧ b=coeT 1) ∨ (a=coeT 1 ∧ b=coeT 0))"
+  ],
+  [
+    "Nat.WithBot.add_eq_two_iff",
+    "small2",
+    "∀ (a b:T), cleanAdd a b=coeT 2 ↔ ((a=coeT 0 ∧ b=coeT 2) ∨ ((a=coeT 1 ∧ b=coeT 1) ∨ (a=coeT 2 ∧ b=coeT 0)))"
+  ],
+  [
+    "Nat.WithBot.add_eq_three_iff",
+    "small3",
+    "∀ (a b:T), cleanAdd a b=coeT 3 ↔ ((a=coeT 0 ∧ b=coeT 3) ∨ ((a=coeT 1 ∧ b=coeT 2) ∨ ((a=coeT 2 ∧ b=coeT 1) ∨ (a=coeT 3 ∧ b=coeT 0))))"
+  ],
+  [
+    "Nat.WithBot.coe_nonneg",
+    "nonneg",
+    "∀ n:Nat,WithBot.LE (coeT 0) (coeT n)"
+  ],
+  [
+    "Nat.WithBot.lt_zero_iff",
+    "ltZero",
+    "∀ a:T,WithBot.LT a (coeT 0) ↔ a=bottomT"
+  ],
+  [
+    "Nat.WithBot.one_le_iff_zero_lt",
+    "oneLe",
+    "∀ a:T,WithBot.LE (coeT 1) a ↔ WithBot.LT (coeT 0) a"
+  ],
+  [
+    "Nat.WithBot.lt_one_iff_le_zero",
+    "ltOne",
+    "∀ a:T,WithBot.LT a (coeT 1) ↔ WithBot.LE a (coeT 0)"
+  ],
+  [
+    "Nat.WithBot.add_one_le_of_lt",
+    "addOneLe",
+    "∀ a b:T,WithBot.LT a b→WithBot.LE (cleanAdd a (coeT 1)) b"
+  ]
+]

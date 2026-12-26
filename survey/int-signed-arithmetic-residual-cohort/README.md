@@ -1,0 +1,7 @@
+# Three concrete signed arithmetic residuals
+
+- Int.dvd_div_iff_mul_dvd: complete signed exact divisor quotient equivalence including zero divisor; actual PA standalone divfinal_auto_edf5f93c0ab7ddf8 gives the reverse, clean signed exact quotient witness and explicit multiplication associativity give the other direction.
+- Int.natAbs_sq: actual PA square-equality witness int_two_square_eq_iff supplies the general same-magnitude-square equality after sign branch interpretation; specialize to the absolute magnitude cast.
+- Int.eq_zero_or_eq_zero_of_mul_eq_zero: actual standalone PA product_nonzero witness on positive magnitudes contradicts zero signed product when both signed factors are nonzero.
+
+All original raw source types and saved proofs zero-axiom, exact independent stock 4.33.1 declaration insertion with opaque-inclusive original source exclusion and actual PA exportedNegative proof dependence. All three distinct original receipts independently rerun standalone with exact six zero-axiom declaration reports. Reproduction: each subdirectory is an independent module root; copy its previously published receipt Replay.lean and bridgeDependencies files from the SHA-pinned ledger paths, the subdirectory's source files and build.py. Use official stock Lean 4.33.1 and pinned Mathlib LEAN_PATH. Build the named host module with build.py then independently run FreshExact.lean; standalone Replay must compile in empty LEAN_PATH. No modified compiler, no additional mathematical premises.

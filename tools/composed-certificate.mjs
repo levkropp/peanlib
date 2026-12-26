@@ -1,0 +1,140 @@
+// Composed certificates retain a complete first-order PA derivation, not just
+// the terminal conditional receipt. All constituent receipts and exact formulas
+// are checked at the recorded bytes before any exact source credit is granted.
+import assert from 'node:assert/strict'
+import {basename,dirname,join,resolve,sep} from 'node:path'
+import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs'
+import {read,sha,here,runAsync} from './environment.mjs'
+import {assertReceiptRevision,reportReplay,expectedLog} from './records.mjs'
+
+const safe=p=>typeof p==='string'&&/^survey\/(?:[A-Za-z0-9_-]+\/)+[A-Za-z0-9_.-]+$/.test(p)&&p.split('/').every(x=>x!=='.'&&x!=='..')
+const isHash=h=>typeof h==='string'&&/^[a-f0-9]{64}$/.test(h)
+const id=s=>typeof s==='string'&&/^[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)+$/.test(s)
+const normalize=v=>JSON.stringify(v)
+const markerFields=['component_index_path','component_index_sha256','composedArithmeticStatement','formal_derivation_file','formal_derivation_sha256','formal_derivation','formal_negative_export','formal_derivation_report_path','formal_derivation_report_sha256','formal_support_files']
+export const isComposed=c=>Boolean(c&&markerFields.some(k=>Object.hasOwn(c,k)))
+// Compare the independent Lean core syntax table to the actual discharged
+// request formula, expanding exactly the supported first-order PA abbreviations.
+// Intern both syntax trees in one structural table (no formula-hash-only match).
+export function validateTargetRendering(source,target){
+ const found=source.match(/def expectedFullTarget : Form :=\s*peanis_table% "([\s\S]*?)"\s*theorem fullTargetExact/)
+ assert.ok(found,'Missing independent core expected target rendering')
+ const intern=new Map(),node=(op,...xs)=>{const key=JSON.stringify([op,...xs]);if(!intern.has(key))intern.set(key,intern.size);return intern.get(key)}
+ const rows=[],child=(i,type)=>{assert.match(i,/^(0|[1-9][0-9]*)$/);const n=Number(i);assert.ok(Number.isSafeInteger(n)&&n<rows.length&&rows[n].type===type,'Invalid target syntax table reference');return rows[n].id}
+ const add=(type,op,...xs)=>rows.push({type,id:node(op,...xs)})
+ for(const row of found[1].split('\n')){
+  const [op,...a]=row.split(' ')
+  if(op==='z'){assert.equal(a.length,0);add('term','z')}
+  else if(op==='v'){assert.equal(a.length,1);assert.match(a[0],/^n(?:0|[1-9][0-9]*)$/);const n=Number(a[0].slice(1));assert.ok(Number.isSafeInteger(n));add('term','v',n)}
+  else if(op==='s'){assert.equal(a.length,1);add('term','s',child(a[0],'term'))}
+  else if(op==='+'||op==='*'){assert.equal(a.length,2);add('term',op,child(a[0],'term'),child(a[1],'term'))}
+  else if(op==='='){assert.equal(a.length,2);add('form','=',child(a[0],'term'),child(a[1],'term'))}
+  else if(op==='bot'){assert.equal(a.length,0);add('form','bot')}
+  else if(op==='imp'){assert.equal(a.length,2);add('form','imp',child(a[0],'form'),child(a[1],'form'))}
+  else if(op==='all'){assert.equal(a.length,1);add('form','all',child(a[0],'form'))}
+  else assert.fail('Unsupported independent core target row '+op)
+ }
+ const tm=t=>{if(Number.isSafeInteger(t)&&t>=0&&t<=255){let n=node('z');for(let i=0;i<t;i++)n=node('s',n);return n}assert.ok(Array.isArray(t));const [op,...a]=t;if(op==='v'){assert.ok(a.length===1&&Number.isSafeInteger(a[0])&&a[0]>=0);return node('v',a[0])}if(op==='s'){assert.equal(a.length,1);return node('s',tm(a[0]))}assert.ok((op==='+'||op==='*')&&a.length===2,'Unsupported expected target term');return node(op,tm(a[0]),tm(a[1]))}
+ const shift=t=>Number.isSafeInteger(t)?t:t[0]==='v'?['v',t[1]+1]:[t[0],...t.slice(1).map(shift)]
+ const fm=f=>{if(f==='bot')return node('bot');assert.ok(Array.isArray(f),'Invalid expected target formula');const [op,...a]=f
+  if(op==='='){assert.equal(a.length,2);return node('=',tm(a[0]),tm(a[1]))}
+  if(op==='imp'){assert.equal(a.length,2);return node('imp',fm(a[0]),fm(a[1]))}
+  if(op==='all'){assert.equal(a.length,1);return node('all',fm(a[0]))}
+  if(op==='not'){assert.equal(a.length,1);return fm(['imp',a[0],'bot'])}
+  if(op==='and'){assert.equal(a.length,2);return fm(['not',['imp',a[0],['not',a[1]]]])}
+  if(op==='iff'){assert.equal(a.length,2);return fm(['and',['imp',a[0],a[1]],['imp',a[1],a[0]]])}
+  if(op==='ex'){assert.equal(a.length,1);return fm(['not',['all',['not',a[0]]]])}
+  if(op==='le'||op==='lt'){assert.equal(a.length,2);const l=shift(a[0]),r=shift(a[1]);return fm(['ex',['=',['+',op==='lt'?['s',l]:l,['v',0]],r]])}
+  assert.fail('Unsupported independent expected target formula '+op)
+ }
+ assert.ok(rows.length&&rows.at(-1).type==='form');assert.equal(rows.at(-1).id,fm(target),'Formal core target rendering does not match the discharged PA request formula')
+}
+
+export function validateComposedCertificate(c,{readText=read,cache=new Map()}={}){
+ if(!isComposed(c))return null
+ const label='Composed PA certificate',files=new Map()
+ const get=(p,h)=>{assert.ok(safe(p),label+' unsafe artifact path '+p);if(h!==undefined)assert.ok(isHash(h),label+' invalid hash '+p);let v=files.get(p);if(!v){const text=readText(p);v={path:p,sha256:sha(text),text};files.set(p,v)}if(h!==undefined)assert.equal(v.sha256,h,label+' artifact hash mismatch '+p);return v.text}
+ for(const k of markerFields.slice(0,9))assert.ok(Object.hasOwn(c,k),label+' missing '+k)
+ const target=typeof c.composedArithmeticStatement==='string'?JSON.parse(c.composedArithmeticStatement):c.composedArithmeticStatement
+ assert.ok(Array.isArray(target),label+' missing unconditional target')
+ assert.ok(id(c.formal_derivation)&&id(c.formal_negative_export),label+' invalid theorem name')
+ const key=JSON.stringify([c.component_index_path,c.component_index_sha256,c.formal_derivation_file,c.formal_derivation_sha256,c.formal_derivation,c.formal_negative_export,c.formal_derivation_report_path,c.formal_derivation_report_sha256,c.formal_support_files??[],target])
+ const primaryCheck=terminal=>{
+  for(const [k,rc] of [['task_sha256','task_sha256'],['proof_sha256','proof_sha256'],['replay_sha256','replay_sha256']])assert.equal(c[k],terminal[rc],label+' terminal receipt mismatch '+k)
+  assert.deepEqual(target,terminal.dischargedFormula,label+' unconditional formula mismatch')
+ }
+ if(cache.has(key)){const r=cache.get(key);primaryCheck(r.index.terminal);return r}
+ const index=JSON.parse(get(c.component_index_path,c.component_index_sha256))
+ assert.ok(index&&typeof index==='object'&&!Array.isArray(index)&&Object.hasOwn(index,'terminal'),label+' missing terminal')
+ const ks=Object.keys(index);assert.ok(ks.length>1&&ks.every(k=>/^[A-Za-z0-9_-]+$/.test(k)),label+' invalid component keys')
+ const anchors=ks.filter(k=>index[k].linked_path===index[k].replay_path)
+ assert.equal(anchors.length,1,label+' needs exactly one self-linked canonical Replay anchor')
+ const anchor=index[anchors[0]],anchorReplay=get(anchor.replay_path,anchor.replay_sha256),split=anchorReplay.indexOf('namespace Replay')
+ assert.ok(split>0,label+' missing shared PA prelude');const prelude=anchorReplay.slice(0,split),preludeSHA=sha(prelude)
+ const seen=new Set(),active=new Set(),modules=new Set(),ordered=[]
+ function visit(k){if(seen.has(k))return;assert.ok(Object.hasOwn(index,k)&&!active.has(k),label+' missing/cyclic dependency '+k);active.add(k);const d=index[k]
+  assert.ok(Array.isArray(d.dependencyKeys)&&new Set(d.dependencyKeys).size===d.dependencyKeys.length,label+' invalid dependency keys '+k);for(const a of d.dependencyKeys)visit(a)
+  const task=get(d.task_path,d.task_sha256),proof=get(d.proof_path,d.proof_sha256),replay=get(d.replay_path,d.replay_sha256),receipt=JSON.parse(get(d.evidence_path))
+  assertReceiptRevision(receipt,label+' component '+k);assert.equal(receipt.theory,'pa');assert.equal(receipt.receiptSchema,d.receiptSchema);assert.equal(receipt.peanis,d.checkerRevision);assert.equal(receipt.verification.producerCommand,d.producerCommand)
+  const end=replay.indexOf('\nend Replay\n');assert.ok(end>0,label+' missing Replay terminator '+k)
+  assert.deepEqual(reportReplay(receipt.id,task,proof,receipt.receiptSchema?replay:replay.slice(0,end+'\nend Replay\n'.length),replay,receipt.verification,receipt.standalone),receipt,label+' receipt reconstruction '+k)
+  assert.deepEqual(receipt.zeroAxiomDeclarations,d.zero_axiom_declarations,label+' zero axiom mismatch '+k)
+  assert.deepEqual([receipt.sha256.task,receipt.sha256.proof,receipt.sha256.replay],[d.task_sha256,d.proof_sha256,d.replay_sha256],label+' component hashes '+k)
+  const off=replay.indexOf('namespace Replay');assert.ok(off>0,label+' missing Replay block '+k);assert.equal(replay.slice(0,off),prelude,label+' changed PA prelude '+k);assert.equal(d.sharedPreludeSha256,preludeSHA,label+' PA prelude hash mismatch '+k)
+  const linked=get(d.linked_path,d.linked_sha256),module=basename(d.linked_path,'.lean');assert.match(module,/^[A-Za-z_][A-Za-z0-9_]*$/);assert.ok(!modules.has(module),label+' duplicate module '+module);modules.add(module)
+  if(d.linked_path!==d.replay_path)assert.equal(linked,'import Replay\n\n'+replay.slice(off).replace(/\bReplay\b/g,module),label+' changed linked declaration '+k)
+  else assert.equal(linked,replay)
+  let f=JSON.parse(task)[1];assert.deepEqual(f,d.conditionalFormula,label+' conditional formula mismatch '+k)
+  const n=d.leadingUniversalsBeforePremises;assert.ok(Number.isSafeInteger(n)&&n>=0&&n<=4096,label+' bad universal count '+k)
+  for(let i=0;i<n;i++){assert.equal(f[0],'all',label+' invalid leading universal '+k);f=f[1]}
+  for(const dep of d.dependencyKeys){assert.equal(f[0],'imp',label+' missing explicit PA premise '+k);assert.deepEqual(f[1],index[dep].dischargedFormula,label+' PA antecedent mismatch '+k);f=f[2]}
+  for(let i=0;i<n;i++)f=['all',f];assert.deepEqual(f,d.dischargedFormula,label+' discharged formula mismatch '+k)
+  active.delete(k);seen.add(k);ordered.push(k)
+ }
+ visit('terminal');assert.equal(seen.size,ks.length,label+' unconnected component')
+ primaryCheck(index.terminal)
+ const source=get(c.formal_derivation_file,c.formal_derivation_sha256),report=get(c.formal_derivation_report_path,c.formal_derivation_report_sha256)
+ validateTargetRendering(source,target)
+ const formalLeaf=c.formal_derivation.split('.').at(-1),negativeLeaf=c.formal_negative_export.split('.').at(-1)
+ assert.ok(source.includes('theorem '+formalLeaf+' : Derives .pa [] fullTarget')&&source.includes('theorem fullTargetExact : fullTarget = expectedFullTarget')&&source.includes('theorem fullPA :')&&source.includes('theorem '+negativeLeaf+' :'),label+' missing unconditional formal derivation and target binding')
+ for(const n of [c.formal_derivation,c.formal_negative_export,c.formal_derivation.replace(/\.[^.]+$/,'.fullPA'),c.formal_derivation.replace(/\.[^.]+$/,'.fullTargetExact')]){
+  assert.ok(source.includes('#print axioms '+n),label+' missing formal axiom command '+n)
+  assert.ok(report.split('\n').includes(expectedLog([n]).trim()),label+' missing zero-axiom formal audit '+n)
+ }
+ assert.doesNotMatch(report,/depends on axioms:/,label+' nonzero formal axiom dependency')
+ assert.doesNotMatch(source,/\b(?:sorry|admit|native_decide|sorryAx|Classical\.choice)\b|^\s*axiom\s/m,label+' forbidden formal proof shortcut')
+ const support=c.formal_support_files??[];assert.ok(Array.isArray(support),label+' invalid formal support')
+ for(const x of support){assert.ok(x.path.endsWith('.lean'),label+' invalid support module');get(x.path,x.sha256)}
+ const result={index,ordered,anchor:anchors[0],target,formalDerivation:c.formal_derivation,formalNegativeExport:c.formal_negative_export,formalDerivationPath:c.formal_derivation_file,formalAuditPath:c.formal_derivation_report_path,componentIndexPath:c.component_index_path,formalSupportFiles:support,files:[...files.values()]}
+ cache.set(key,result);return result
+}
+export function composedMetadata(r){return {kind:'formal-derivation-dag-v1',terminalReceiptIsConditional:true,unconditionalPAFormula:r.target,formalDerivation:r.formalDerivation,formalNegativeExport:r.formalNegativeExport,formalDerivationPath:r.formalDerivationPath,formalAuditPath:r.formalAuditPath,componentIndexPath:r.componentIndexPath,componentCount:r.ordered.length,anchor:r.anchor,formalSupportFiles:r.formalSupportFiles,components:r.ordered.map(k=>({key:k,...r.index[k],conditionalFormula:undefined,dischargedFormula:undefined})),files:r.files.map(({path,sha256})=>({path,sha256}))}}
+
+// Rebuild the complete composition from exact source texts, not merely the
+// conditional terminal receipt. The anchor is the one self-contained Replay;
+// all other linked blocks share its very same PA syntax and derivation types.
+export async function replayComposedProof(metadata,artifacts){
+ assert.equal(metadata.kind,'formal-derivation-dag-v1')
+ assert.match(await runAsync('lean',['--version']),/version 4\.33\.1,/)
+ const texts=new Map(artifacts.map(a=>[a.path,a.text]))
+ for(const f of metadata.files){assert.ok(texts.has(f.path),'Missing composition artifact '+f.path);assert.equal(sha(texts.get(f.path)),f.sha256,'Composition artifact changed '+f.path)}
+ const parent=resolve(here('.work'));mkdirSync(parent,{recursive:true});const work=mkdtempSync(join(parent,'composed-pa-replay-'))
+ const names=new Set(),checks=[]
+ const compile=async(path,axioms=[],isAnchor=false,expectedReport=null)=>{
+  const name=basename(path);assert.match(name,/^[A-Za-z_][A-Za-z0-9_]*\.lean$/);assert.ok(!names.has(name),'Repeated composition module '+name);names.add(name)
+  writeFileSync(join(work,name),texts.get(path),{flag:'wx'})
+  const out=await runAsync('lean',['--root=.','-o',name.replace(/\.lean$/,'.olean'),name],{cwd:work,env:{...process.env,LEAN_PATH:isAnchor?'':work,LEAN_SRC_PATH:''},timeout:1800000})
+  assert.doesNotMatch(out,/depends on axioms:/,'Nonzero dependencies in '+name)
+  for(const n of axioms)assert.ok(out.includes(expectedLog([n]).trim()),'Missing stock zero-axiom proof '+n)
+  if(expectedReport!==null){for(const ln of expectedReport.trim().split('\n'))assert.ok(out.includes(ln),'Formal audit output missing '+ln)}
+  checks.push({module:name,zeroAxiomDeclarations:axioms,ok:true})
+ }
+ try{
+  const anchor=metadata.components.find(c=>c.key===metadata.anchor);assert.ok(anchor&&anchor.linked_path===anchor.replay_path)
+  await compile(anchor.linked_path,anchor.zero_axiom_declarations,true)
+  for(const c of metadata.components){if(c.key===metadata.anchor)continue;const m=basename(c.linked_path,'.lean');await compile(c.linked_path,c.zero_axiom_declarations.map(n=>n.replace(/^Replay\./,m+'.')))}
+  for(const s of metadata.formalSupportFiles??[])await compile(s.path)
+  await compile(metadata.formalDerivationPath,[metadata.formalDerivation,metadata.formalNegativeExport],false,texts.get(metadata.formalAuditPath))
+  return {ok:true,newKernelCheck:true,newStandaloneCheck:true,composedDerivation:true,componentCount:metadata.componentCount,checks}
+ }finally{assert.ok(resolve(work).startsWith(parent+sep),'Unsafe composed replay cleanup');rmSync(work,{recursive:true,force:true})}
+}

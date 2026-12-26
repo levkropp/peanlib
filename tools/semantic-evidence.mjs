@@ -37,6 +37,7 @@ function axiomLog(log,name){
  for(const d of sets)assert.deepEqual(d,sets[0],name+' inconsistent axiom audit')
  return sets[0]
 }
+import {validateComposedCertificate} from './composed-certificate.mjs'
 export function validateSemanticRecord(catalog,row){
  assert.ok(/^survey\/(?:[A-Za-z0-9_-]+\/)+semantic-evidence\.json$/.test(row.path),'Invalid semantic record path')
  hash(row.path,row.sha256)
@@ -68,6 +69,17 @@ export function validateSemanticRecord(catalog,row){
  assert.ok(pos>0,'Missing standalone Replay terminator')
  const raw=receipt.receiptSchema?src:src.slice(0,pos+end.length)
  assert.deepEqual(reportReplay(receipt.id,task,proof,raw,src,receipt.verification,receipt.standalone),receipt)
+ // Semantic equivalences can consume a formally composed PA derivation, never
+ // just its terminal conditional receipt. Bind it to an already exact ledger
+ // record whose entire dependency DAG passes the same strict validation.
+ if(['componentIndexPath','componentIndexSha256','formalCompositionEvidencePath','formalCompositionEvidenceSha256','formalPA','composedArithmeticStatement'].some(k=>Object.hasOwn(m,k))){
+  const matches=json('sources/scope-evidence.json').entries.filter(e=>e.sourceKind==='theorem'&&e.paCertificate?.exact_import&&e.paCertificate.component_index_path===m.componentIndexPath&&e.paCertificate.component_index_sha256===m.componentIndexSha256&&e.paCertificate.formal_derivation_file===m.formalCompositionEvidencePath&&e.paCertificate.formal_derivation_sha256===m.formalCompositionEvidenceSha256&&e.paCertificate.formal_derivation===m.formalPA)
+  assert.ok(matches.length,'Missing exact linked formal PA composition for semantic source')
+  const c=matches[0].paCertificate,r=validateComposedCertificate(c)
+  assert.ok(r,'Missing unconditional semantic PA derivation')
+  assert.deepEqual(r.target,m.composedArithmeticStatement,'Semantic full composed target mismatch')
+  assert.deepEqual([receipt.sha256.task,receipt.sha256.proof,receipt.sha256.replay],[c.task_sha256,c.proof_sha256,c.replay_sha256],'Semantic terminal receipt mismatch')
+ }
  const log=read(d+m.validationLogPath)
  assert.ok(log.split('\n').some(x=>x.startsWith('@'+m.source+' :')||x.startsWith(m.source+' :')),'No separately audited original source type')
  const sourceAudit=read(d+'FreshSemantic.lean')

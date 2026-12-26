@@ -1,0 +1,3 @@
+import {prover,saveResult,installReplayArtifacts} from '../tools/prover.mjs'
+import {readFileSync} from 'node:fs'
+const key=process.argv[2],root='.work/quadratic-split-v2-inputs';const task=JSON.parse(readFileSync(`${root}/${key}.task.json`)),proof=JSON.parse(readFileSync(`${root}/${key}.proof.json`));const worker=prover([]);try{const now=Date.now(),r=await worker.verify(task,proof,{retainArtifacts:true,receiptMode:'checked',checkerRevision:'0635186e36a48abecdb8b6631ecef31db10b353a'});if(!r.ok)throw Error(JSON.stringify(r.trial));const dest=`.work/quadratic-split-${key}-checked`;saveResult(r,dest);installReplayArtifacts(r,dest);console.log('checked',key,Date.now()-now,'ms',r.evidence.verification.producerCommand,r.evidence.sha256.task)}finally{await worker.close()}

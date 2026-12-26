@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
 import {mkdirSync,writeFileSync} from 'node:fs'
-import {resolve,join} from 'node:path'
+import {resolve,join,dirname} from 'node:path'
 import {json,read,sha,pretty,pin} from './environment.mjs'
 import {loadCatalog,sourceLink,revision} from '../survey/catalog.mjs'
 import {inventory,lookup} from './progress.mjs'
 import {supplementalCoverage} from './scope-coverage.mjs'
 import {createReceiptIndex} from './receipt-index.mjs'
 import {prover} from './prover.mjs'
+import {validateComposedCertificate,composedMetadata} from './composed-certificate.mjs'
 
 // Select an exact Mathlib source name, never a formula guess or arbitrary
 // artifact path. Supplementary selection audits this actual unique source,
@@ -18,7 +19,7 @@ export function loadSourceCertificate(name){
  assert.ok(typeof name==='string'&&name.length>0,'Expected an exact Mathlib source name')
  const ledger=json('sources/scope-evidence.json')
  const canonical=json('sources/comparisons.json').declarations.find(r=>r.name===name)
- let hit,sourceMatch,idx,sourcePath,sourceLine
+ let hit,sourceMatch,idx,sourcePath,sourceLine,composition
  if(canonical){
   const current=inventory(),r=lookup(current,name)
   assert.ok(r?.state==='verified'&&r.id===canonical.id,'Canonical source comparison is not verified')
@@ -33,6 +34,7 @@ export function loadSourceCertificate(name){
   const records=ledger.entries.filter(e=>e.source===name&&e.sourceKind==='theorem'&&e.paCertificate)
   assert.equal(records.length,1,'No unique verified exact supplementary source comparison for '+name)
   const entry=records[0],c=entry.paCertificate
+  composition=validateComposedCertificate(c)
   assert.ok(c.exact_import,'Source has a PA receipt but no recorded exact Mathlib type match: '+name)
   const selected={...ledger,entries:[entry]},catalog=loadCatalog()
   const audited=supplementalCoverage(catalog,new Map(),new Map(),selected)
@@ -56,8 +58,8 @@ export function loadSourceCertificate(name){
   state:'verified',canonicalLibraryId:canonical?.id??null,supplemental:!canonical,
   portablePACertificate:true,canonicalLibraryMembership:Boolean(canonical),
   recordedExactSourceMatch:true,newKernelCheck:false,newExactImportCheck:false,sourceMatch,
-  receipt,task:JSON.parse(artifactText.task)}
- return {metadata,artifactText}
+  receipt,task:JSON.parse(artifactText.task),...(composition?{composedProof:composedMetadata(composition)}:{})}
+ return {metadata,artifactText:composition?{...artifactText,composition:composition.files}:artifactText}
 }
 
 // MCP is deliberately read-only and defaults to metadata. Full mode exposes
@@ -78,7 +80,15 @@ export function exportSourceCertificate(name,out){
  for(const [file,text] of [['task.json',artifactText.task],['proof.json',artifactText.proof],
   ['Replay.lean',artifactText.replay],['evidence.json',artifactText.evidence],['source-match.json',pretty(metadata)]])
   writeFileSync(join(directory,file),text,{flag:'wx'})
- return {...metadata,directory,exportedFiles:['task.json','proof.json','Replay.lean','evidence.json','source-match.json']}
+ const exportedFiles=['task.json','proof.json','Replay.lean','evidence.json','source-match.json']
+ // The standalone top-level receipt is conditional for a formal DAG. Keep
+ // every exact component and formally discharged Lean source in its original
+ // relative path under composition/, together with the audited manifest.
+ for(const f of artifactText.composition??[]){
+  const relative='composition/'+f.path,dest=join(directory,relative)
+  mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,f.text,{flag:'wx'});exportedFiles.push(relative)
+ }
+ return {...metadata,directory,exportedFiles}
 }
 
 // A portable PA module from one recorded exact source is optional. Recheck

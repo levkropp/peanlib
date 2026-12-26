@@ -59,13 +59,13 @@ verify-emit-checked producer command. Replaying records selects the
 historical version explicitly; an unavailable checker pin fails closed.
 
 <!-- progress:start -->
-**1104 standalone PA library lemmas** · 58 predicate templates · **4860 verified Mathlib source types** (626 canonical + 4234 supplementary exact ports).
+**1104 standalone PA library lemmas** · 58 predicate templates · **5003 verified Mathlib source types** (626 canonical + 4377 supplementary exact ports).
 
-Within the frozen pinned source inventory v2 (extended policy; v1 historical denominator 202064), 4860 / 221667 indexed possible theorem slots gives a conservative floor of **2.19247%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 648 arithmetic targets. Every source-indexed theorem slot is classified: 598 are first-order statements about Nat outside the current grammar, 220415 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
+Within the frozen pinned source inventory v2 (extended policy; v1 historical denominator 202064), 5003 / 221667 indexed possible theorem slots gives a conservative floor of **2.25698%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 648 arithmetic targets. Every source-indexed theorem slot is classified: 598 are first-order statements about Nat outside the current grammar, 220415 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
 
-**2809** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 2670 supplementary). 5 PA translations await exact comparison. 5 recognized targets await a PA proof. Only exact matches count toward the percentage.
+**2853** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 2714 supplementary). 5 PA translations await exact comparison. 5 recognized targets await a PA proof. Only exact matches count toward the percentage.
 
-**38** separately verified PA semantic equivalents; each has a complete original proposition equivalence and zero-axiom PA target, but is excluded from the exact-port percentage.
+**39** separately verified PA semantic equivalents; each has a complete original proposition equivalence and zero-axiom PA target, but is excluded from the exact-port percentage.
 <!-- progress:end -->
 
 ### Evidence-aware research scope
@@ -153,6 +153,19 @@ claim a new kernel or Mathlib import check. Pending sources remain searchable
 as awaiting match, but cannot be exported as verified exact source
 certificates. Use MCP `peanlib_source_certificate` with `artifacts: "full"`
 to retrieve the exact artifact text without writing to a file.
+
+For a **composed** certificate (such as `ZMod.euler_criterion`), the top-level
+`task.json` and `Replay.lean` are the exact *conditional terminal receipt*.
+The `composedProof` metadata identifies the unconditional PA target, every
+component's canonical task/proof/replay and explicit antecedents, and the
+axiom-free formal derivation. Full export also writes all these immutable
+sources under `composition/`. Recheck the complete PA derivation (not merely
+the terminal conditional) with:
+
+    node tools/audit-source-certificates.mjs --mode pa-replay --name ZMod.euler_criterion
+
+The auditor rebuilds the shared standalone PA prelude, every linked proof
+object and the actual unconditional `Derives .pa [] fullTarget` in stock Lean.
 
 For a newly checked reusable **PA-only** Lean module from an already exact
 source, run:

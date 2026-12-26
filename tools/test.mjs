@@ -37,6 +37,7 @@ const quickSuite=[
   ()=>node('tests/inventory.mjs'),
   ()=>node('tests/scope-coverage.mjs'),
   ()=>node('tests/source-certificate.mjs'),
+  ()=>node('tests/composed-certificate.mjs'),
   ()=>node('tests/source-certificate-audit.mjs'),
   ()=>node('tests/supplemental-type-dependencies.mjs'),
   ()=>node('tests/scope-ui.mjs'),

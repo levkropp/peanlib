@@ -5,6 +5,7 @@ import {dirname} from 'node:path'
 import {json,read,sha,pin} from './environment.mjs'
 import {reportReplay,expectedLog,assertReceiptRevision} from './records.mjs'
 import {sourceName} from '../survey/bridges.mjs'
+import {validateComposedCertificate} from './composed-certificate.mjs'
 const normalized=p=>p.replaceAll('\\','/')
 // Direct exact imports save a theorem at the original axiom-free type.
 // A normalized exact import saves an axiom-free definitionally equal theorem,
@@ -173,7 +174,7 @@ export function supplementalCoverage(catalog,compared,translated,ledger=json('so
     if(sourceNames.has(name))ambiguous.add(name)
     sourceNames.set(name,{path,line})
   }
-  const seen=new Set(),exact=[],pending=[],auditedReceipts=new Map()
+  const seen=new Set(),exact=[],pending=[],auditedReceipts=new Map(),compositions=new Map()
   for(const entry of ledger.entries){
     if(entry.sourceKind!=='theorem'||!entry.paCertificate)continue
     const name=entry.source,c=entry.paCertificate
@@ -193,8 +194,10 @@ export function supplementalCoverage(catalog,compared,translated,ledger=json('so
       auditedReceipts.set(key,receipt)
     }
     assertReceiptRevision(receipt,name);assert.equal(receipt.theory,'pa');assert.equal(receipt.sha256.task,c.task_sha256);assert.equal(receipt.sha256.proof,c.proof_sha256);assert.equal(receipt.sha256.replay,c.replay_sha256)
+    const composition=validateComposedCertificate(c,{cache:compositions})
     const e=c.exact_import
     const row={name,...sourceNames.get(name),task:receipt.sha256.task,taskPath,proofPath,replayPath,evidencePath:c.evidence_path,exact:e??null}
+    if(composition)assert.ok(e,'Composed certificate requires recorded exact source proof '+name)
     if(e){
       const reportPath=freshReportPath(e,name)
       auditExactMode(entry,read(e.comparison_path),read(e.fresh_import_path),reportPath?read(reportPath):undefined)

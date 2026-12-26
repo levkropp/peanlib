@@ -1,0 +1,3 @@
+# Nine concrete Nat WithBot arithmetic laws
+
+A single first-order PA tagged natural encoding represents bottom by 0 and each natural value by its successor. The independently checked PA receipt proves all four small sum characterizations and all five order/addition laws. Native clean Option constructors, native inductive WithBot order and a genuine tag bijection convert each PA result into its complete original source signature. All nine saved proofs are axiom-free; each actual original type is checked independently with opaque-inclusive source exclusion and all unfiltered raw type dependencies.

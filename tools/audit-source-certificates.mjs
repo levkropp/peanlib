@@ -6,6 +6,7 @@ import {json,read,sha,pin,line} from './environment.mjs'
 import {revision} from '../survey/catalog.mjs'
 import {loadSourceCertificate} from './source-certificate.mjs'
 import {prover} from './prover.mjs'
+import {replayComposedProof} from './composed-certificate.mjs'
 
 const usage='node tools/audit-source-certificates.mjs --mode source-host-records|pa-replay (--name SOURCE ... | --cohort SURVEY_SUBDIR ... | --all) [--offset N] [--limit N] [--jobs 1..8]'
 const modes=['source-host-records','pa-replay']
@@ -56,14 +57,14 @@ function select(options,ledger){
 // proof groups; compare the actual task, linked proof and replay text.
 function addReceipt(groups,record){
  const {metadata:m,artifactText:t}=record,r=m.receipt
- const key=JSON.stringify([r.sha256.task,r.sha256.proof,r.sha256.replay,r.sha256.emit,r.peanis])
+ const key=JSON.stringify([r.sha256.task,r.sha256.proof,r.sha256.replay,r.sha256.emit,r.peanis,...(m.composedProof?[m.composedProof.componentIndexPath,m.composedProof.formalDerivationPath]:[])])
  let group=groups.get(key)
  if(!group){
-  group={key,sha256:r.sha256,peanis:r.peanis,...(r.receiptSchema?{receiptSchema:r.receiptSchema}:{}),text:{task:t.task,proof:t.proof,replay:t.replay},
+  group={key,sha256:r.sha256,peanis:r.peanis,...(r.receiptSchema?{receiptSchema:r.receiptSchema}:{}),text:{task:t.task,proof:t.proof,replay:t.replay,...(t.composition?{composition:t.composition}:{})},...(m.composedProof?{composedProof:m.composedProof}:{}),
    zeroAxiomDeclarations:r.zeroAxiomDeclarations,ordinaryExportPremise:r.ordinaryExportPremise,sources:[],locations:[]}
   groups.set(key,group)
  }else{
-  assert.deepEqual(group.text,{task:t.task,proof:t.proof,replay:t.replay},'Receipt hashes matched but actual PA bytes differed')
+  assert.deepEqual(group.text,{task:t.task,proof:t.proof,replay:t.replay,...(t.composition?{composition:t.composition}:{})},'Receipt hashes matched but actual PA bytes differed');assert.deepEqual(group.composedProof,m.composedProof,'Conflicting formal composition')
   assert.deepEqual(group.zeroAxiomDeclarations,r.zeroAxiomDeclarations,'Conflicting replay audits for identical proof')
   assert.equal(group.ordinaryExportPremise,r.ordinaryExportPremise,'Conflicting export premises for identical proof')
  }
@@ -73,10 +74,11 @@ function addReceipt(groups,record){
  return {name:m.name,ok:true,receiptKey:key,location,host:{status:'recorded-evidence-audited',
   newKernelCheck:false,newFreshImportCheck:false,theorem:m.sourceMatch.theorem,normalized:m.sourceMatch.normalized,
   sourceTypeAxioms:m.sourceMatch.sourceTypeAxioms,savedTheoremAxioms:m.sourceMatch.savedTheoremAxioms,
-  additionalPremises:m.sourceMatch.additionalPremises,exactEvidence:m.sourceMatch.evidence}}
+  additionalPremises:m.sourceMatch.additionalPremises,exactEvidence:m.sourceMatch.evidence,...(m.composedProof?{composedProof:{componentCount:m.composedProof.componentCount,formalDerivation:m.composedProof.formalDerivation,terminalReceiptIsConditional:true}}:{})}}
 }
 
 async function freshCheck(group){
+ if(group.composedProof)return replayComposedProof(group.composedProof,group.text.composition)
  const worker=prover([])
  try{
   const result=await worker.verify(JSON.parse(group.text.task),JSON.parse(group.text.proof),{receiptMode:group.receiptSchema?'checked':'legacy',...(group.receiptSchema?{checkerRevision:group.peanis}:{})})
@@ -135,7 +137,7 @@ export async function audit(options){
   mathlibRevision:revision,scopeLedgerSHA256:sha(ledgerText),noProgressMutation:true,newExactSourceChecks:0,
   selection:{...options,total,nextOffset},counts:{selectedSources:selected.length,recordedSourceAudits:sources.filter(s=>s.ok).length,
     uniquePAProofs:receipts.length,distinctReceiptPaths:receipts.reduce((n,r)=>n+r.locations.length,0),
-    newPassedPAReplays:receipts.filter(r=>r.check.newStandaloneCheck).length,failedSources:sources.filter(s=>!s.ok).length,
+    composedProofGroups:receipts.filter(r=>r.composedProof).length,componentReceiptCount:receipts.reduce((n,r)=>n+(r.composedProof?.componentCount??1),0),newPassedPAReplays:receipts.filter(r=>r.check.newStandaloneCheck).length,failedSources:sources.filter(s=>!s.ok).length,
     failedPAProofs:receipts.filter(r=>!r.check.ok).length},sources,receipts}
 }
 
