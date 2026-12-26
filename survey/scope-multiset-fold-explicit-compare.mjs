@@ -1,0 +1,24 @@
+import {groupedCohort} from './scope-grouped-universe-runner.mjs'
+import {createHash} from 'node:crypto'
+import {read} from '../tools/environment.mjs'
+const includes=['ScopeListNodupIndexBase','ScopeListBasicIndexes','ScopeListBasicEndRead','ScopeListBasicReverseBase','ScopeListBasicReverse','ScopeListBasicMembership','ScopeListBasicMap','ScopeListBasicFold','ScopeListBasicFinal','ScopeListPermutationAux','ScopeListPermutationMem','ScopeListPermutationRec','ScopeListPermutationComplete','ScopeListPermutationMap','ScopeListPermutationPrime','ScopeListPermutationEquivalent','ScopeListPermBasicRel','ScopeListPermBasicOperations','ScopeListFoldDuality','ScopeMultisetFoldGraph']
+let host='import Mathlib.Data.List.Permutation\nimport Mathlib.Data.List.Fold\nimport Mathlib.Data.Multiset.MapFold\nimport Replay\n'+includes.map(f=>read('survey/'+f+'.lean.inc')).join('\n').replaceAll('rw [if_neg h];exact Nat.le_refl _','rw [if_neg h]').replaceAll('rw [if_pos h];exact Nat.le_refl _','rw [if_pos h]')+'\nuniverse u v w z\n'
+const p=(name,k)=>'  have '+name+' : '+(['VecShift','VecUnshift','VecZero'][k-2])+' := by\n    intro '+(k===4?'n bad':'n i h bad')+'\n    apply Replay.exportedNegative\n'+('    intro _ rest\n    apply rest\n').repeat(k)+'    intro law _\n    exact law '+(k===4?'n bad':'n i h bad')+'\n'
+const pr='  have comp : VecComplement := by\n    intro n i j h bad\n    apply Replay.exportedNegative\n'+('    intro _ rest\n    apply rest\n').repeat(9)+'    intro law _\n    exact law n i j h bad\n'+'  have strict : SortStrict := by\n    intro n m h ne bad\n    apply Replay.exportedNegative\n'+('    intro _ rest\n    apply rest\n').repeat(7)+'    intro law _\n    exact law n m h ne bad\n'+'  have leUnshift : BasicLEUnshift := by\n    intro n m h bad\n    apply Replay.exportedNegative\n'+('    intro _ rest\n    apply rest\n').repeat(6)+'    intro law _\n    exact law n m h bad\n'+p('shift',2)+p('unshift',3)+p('zero',4)+'  have outside : BasicOutside := by\n    intro n i h bad\n    apply Replay.exportedNegative\n    intro _ rest\n    apply rest\n    intro law _\n    exact law n i h bad\n'
+const c=(source,type,intro,proof)=>['multiset_fold_graph_'+createHash('sha256').update(source).digest('hex').slice(0,16),source,type,'\n  intro '+intro+'\n'+pr+'  '+proof.replaceAll('\n','\n  ')]
+host += '\nnamespace Peanlib.ScopeListSum\n'
+for(const [n,tp] of [['shift','VecShift'],['unshift','VecUnshift'],['zero','VecZero'],['strict','SortStrict'],['comp','VecComplement']]) {
+  host += 'theorem multi_'+n+' : '+tp+' := by\n'+pr+'  exact '+n+'\n'
+}
+host += 'end Peanlib.ScopeListSum\n'
+const R='multiFoldrCF multi_shift multi_unshift multi_zero multi_strict'
+const L='multiFoldlCF multi_shift multi_unshift multi_zero'
+const T='∀ {A:Type v} {B:Type u}'
+const cases=[
+c('Multiset.foldr_zero',T+` (f:A→B→B) [hc:LeftCommutative f] (b:B),${R} f (fun x y b=>hc.left_comm x y b) b (([]:List A):Multiset A)=b`,'A B f hc b','exact multiFoldrSwapPA shift unshift zero strict comp f (fun x y b=>hc.left_comm x y b) b (([]:List A):Multiset A)'),
+c('Multiset.foldl_zero',T+` (f:B→A→B) [hc:RightCommutative f] (b:B),${L} f (fun b x y=>hc.right_comm b x y) b (([]:List A):Multiset A)=b`,'A B f hc b','exact multiFoldlSwapPA shift unshift zero strict f (fun b x y=>hc.right_comm b x y) b (([]:List A):Multiset A)'),
+c('Multiset.foldr_singleton',T+` (f:A→B→B) [hc:LeftCommutative f] (b:B) (a:A),${R} f (fun x y b=>hc.left_comm x y b) b (([a]:List A):Multiset A)=f a b`,'A B f hc b a',`exact (multiFoldrSwapPA shift unshift zero strict comp f (fun x y b=>hc.left_comm x y b) b (([a]:List A):Multiset A)).trans (foldDualHeadStepPA unshift zero (fun b x=>f x b) a b [])`),
+c('Multiset.coe_foldr',T+` (f:A→B→B) [hc:LeftCommutative f] (b:B) (l:List A),${R} f (fun x y b=>hc.left_comm x y b) b (l:Multiset A)=l.foldr f b`,'A B f hc b l',`exact (multiFoldrSwapPA shift unshift zero strict comp f (fun x y b=>hc.left_comm x y b) b (l:Multiset A)).trans (foldDualFlipLeftPA shift unshift zero strict comp f (fun x y b=>hc.left_comm x y b) l b)`),
+c('Multiset.coe_foldl',T+` (f:B→A→B) [hc:RightCommutative f] (b:B) (l:List A),${L} f (fun b x y=>hc.right_comm b x y) b (l:Multiset A)=l.foldl f b`,'A B f hc b l',`exact (multiFoldlSwapPA shift unshift zero strict f (fun b x y=>hc.right_comm b x y) b (l:Multiset A)).trans (foldDualFlipRightPA shift unshift zero f (fun b x y=>hc.right_comm b x y) l b)`)
+]
+await groupedCohort({stage:process.argv[2],taskId:'scope_list_sort_indexes',cohort:'multiset-fold-explicit',sharedReceipt:'list-sort-insert-core',host,cases,description:'Actual Multiset scalar accumulator finite quotient representatives and empty/singleton inputs. PA-certified finite index/fold permutation reversal correspondence realizes native representative folds and singleton/empty branches, original arbitrary supplied commutative operation preserved; no quotient-valued map equality.'})

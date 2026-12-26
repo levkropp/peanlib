@@ -1,0 +1,15 @@
+import '../../tools/proofs.mjs';import {vars,v,s,add,mul,eq,lt,le,neg,imp,impl,and,conj,all,every,ex,exists,gen,gens,intro,intros,mp,ap,pack,both,left,right,unpack,obtain,obtainAll,witness,witnesses,via,sym,rw,lemma,apply,use,have,spec,invoke,induct,absurd,cases,congr,request,entries,replace} from '../../tools/calculus.mjs';import {modEq as M} from '../../tools/graphs.mjs';import {entry as E} from '../../tools/sequence.mjs';import {changeM} from '../../tools/modular.mjs';import {Trace,Step,Pair,Bound,gBase,hBase} from './pair-common.mjs';import {prover,saveResult} from '../../tools/prover.mjs';
+const [q,n,x,y,A,B,C,D,i,a,b,u,w,I,X,Y,U,W]=vars('q n x y A B C D i a b u w I X Y U W');
+const tr=(q,g,h,n,x,y)=>replace(Trace(q,n,x,y),new Map([[gBase,g],[hBase,h]]));
+const fixedStep=(q,a,b,x,y)=>and(M(q,add(mul(2,a),mul(3,b)),x),M(q,add(a,mul(2,b)),y));
+const frule=(q,A,B,C,D,n)=>{const [i,a,b,x,y]=vars('fixed step index left real imag nextReal nextImag');return every([i,a,b,x,y],impl(lt(i,n),E(A,B,i,a),E(C,D,i,b),E(A,B,s(i),x),E(C,D,s(i),y),and(Bound(q,x,y),fixedStep(q,a,b,x,y))))};
+const fparts=(q,n,x,y,A,B,C,D)=>[E(A,B,0,1),E(C,D,0,0),frule(q,A,B,C,D,n),E(A,B,n,x),E(C,D,n,y)];
+const Fixed=(q,n,x,y)=>{const [A,B,C,D]=vars('fixed real code stride imaginary code stride');return exists([A,B,C,D],conj(...fparts(q,n,x,y,A,B,C,D)))};
+const gstep=(q,a,b,u,w)=>replace(Step(q,a,b,u,w),new Map([[gBase,2],[hBase,1]]));
+const grule=(q,A,B,C,D,n)=>{const [i,a,b,x,y]=vars('general step index left real imag nextReal nextImag');return every([i,a,b,x,y],impl(lt(i,n),E(A,B,i,a),E(C,D,i,b),E(A,B,s(i),x),E(C,D,s(i),y),and(Bound(q,x,y),gstep(q,a,b,x,y))))};
+const gparts=(q,n,x,y,A,B,C,D)=>[E(A,B,0,1),E(C,D,0,0),grule(q,A,B,C,D,n),E(A,B,n,x),E(C,D,n,y)];
+const fixedA=(a,b)=>add(mul(2,a),mul(3,b)),fixedB=(a,b)=>add(a,mul(2,b)),generalA=(a,b)=>add(mul(2,a),mul(mul(3,1),b)),generalB=(a,b)=>add(mul(1,a),mul(2,b));
+const before=invoke([I,X,Y,U,W],[lt(I,n),E(A,B,I,X),E(C,D,I,Y),E(A,B,s(I),U),E(C,D,s(I),W)],and(Bound(q,U,W),gstep(q,X,Y,U,W)),[i,a,b,u,w]);
+const proofRule=gens([i,a,b,u,w],intros(5,unpack([Bound(q,u,w),gstep(q,a,b,u,w)],before,both('hyp',both(changeM(q,fixedA(a,b),u,generalA(a,b),u,left(M(q,generalB(a,b),w)),'ring','rfl'),changeM(q,fixedB(a,b),w,generalB(a,b),w,right(M(q,generalA(a,b),u)),'ring','rfl'))))));
+lemma('scope_ll_general_to_fixed_trace',[q,n,x,y],[tr(q,2,1,n,x,y)],Fixed(q,n,x,y),obtainAll([A,B,C,D],conj(...gparts(q,n,x,y,A,B,C,D)),'hyp',unpack(gparts(q,n,x,y,A,B,C,D),'hyp',witnesses([A,B,C,D],pack('hyp','hyp',proofRule,'hyp','hyp')))));
+const proof=request('scope_ll_general_to_fixed_trace'),task=['pa',proof[1],'?'];console.log('candidate bytes',JSON.stringify(proof).length);const worker=prover([]);try{const r=await worker.verify(task,proof,{receiptMode:'auto',retainArtifacts:true});if(!r.ok){console.log(r.trial?.issues?.slice(0,2));process.exitCode=1}else{saveResult(r,'.work/lucas-lehmer-necessity152/trace-bridge');console.log('checked',r.evidence.sha256.task)}}finally{await worker.close()}

@@ -1,0 +1,3 @@
+# Explicit positive Pell signed variant
+
+Actual PA constructs the positive-real/nonnegative-imaginary magnitude witness from full signed canonical coordinates, establishes norm and positivity, and proves the exact four alternatives of the source solution relative to that witness. Native proof reconstructs the subtype using exact verified norm and decides only finite coordinate equalities; the literal Set membership normalizes kernel-definitionally to the four alternatives. Full original source confirmed fresh, zero saved axioms and actual PA lineage. Prior checked Pell native modules are referenced by immutable paths; link exact new Replay block with prior stock core.
