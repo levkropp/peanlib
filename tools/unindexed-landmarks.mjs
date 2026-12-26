@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {json,read,sha,here} from './environment.mjs'
 import {readFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
 import {assertReceiptRevision,reportReplay} from './records.mjs'
 import {revision} from '../survey/catalog.mjs'
 
@@ -40,8 +41,32 @@ export function validateUnindexedLandmarks(registry,catalog,records=json('source
   const log=get(row.stock_log_path,row.stock_log_sha256)
   assert.deepEqual(log.trimEnd().split('\n').sort(),expected.map(n=>"'"+n+"' does not depend on any axioms").sort(),'Unexpected actual stock PA audit output')
   assert.ok(typeof m.description==='string'&&m.description.length)
-  let sourceMatchVerified=false
-  if(row.sourceGate!==undefined){
+  let sourceMatchVerified=false,sourceSemanticVerified=false,semanticEquivalenceAxioms=[]
+  if(row.sourceGate?.kind==='inverse-triangle-semantic-archive'){
+   const g=row.sourceGate
+   assert.equal(row.landmarkId,'42');assert.equal(m.sourceModule,'Archive/Wiedijk100Theorems/InverseTriangleSum.lean')
+   assert.deepEqual(m.sourceDeclarations,['Theorems100.inverse_triangle_sum'])
+   const base=row.candidate_path.slice(0,row.candidate_path.lastIndexOf('/')+1)
+   const names=['ArchiveInverseTriangleSum.lean.txt','TriangleHost.lean','TriangleHost.log','TriangleArchiveFresh.lean','TriangleArchiveFresh.log','ArchiveBuild.log']
+   assert.deepEqual(Object.keys(g.artifacts).sort(),names.sort(),'Incomplete inverse triangular source bridge')
+   const artifacts={};for(const n of names){const o=g.artifacts[n];assert.equal(o.path,base+'native/'+n);if(n==='ArchiveInverseTriangleSum.lean.txt'){const raw=readFileSync(here(o.path));assert.equal(sha(raw),o.sha256,'Archive source bytes differ');assert.equal(g.source_sha256,o.sha256);const blobBytes=Buffer.from(raw.toString('utf8').replaceAll('\r\n','\n'));assert.equal(createHash('sha1').update('blob '+blobBytes.length+'\0').update(blobBytes).digest('hex'),g.source_git_blob,'Pinned Archive Git blob differs');assert.equal(g.source_git_blob,'77486ebfbdbf00017e6062cb7beebeeb1852211b');artifacts[n]=raw.toString('utf8')}else artifacts[n]=get(o.path,o.sha256)}
+   assert.ok(artifacts['ArchiveInverseTriangleSum.lean.txt'].includes('theorem Theorems100.inverse_triangle_sum'))
+   const deps=[{path:'survey/rat-padic-norm-basic-exact/prior/GraphBridge.lean',sha256:'e9ea2187edbed69c5ee20dfe81464410df46cc21badee6e6960ba499e8daa223'},{path:'survey/rat-padic-norm-basic-exact/prior/RatValReplay.lean',sha256:'17249cc86c1ebd1216aaa558329fc9edcbe72ffbccf0aca1eb427a66a9d96244'}]
+   assert.deepEqual(g.dependencies,deps);for(const d of deps)get(d.path,d.sha256)
+   const gate=artifacts['TriangleArchiveFresh.lean'],host=artifacts['TriangleHost.lean']
+   for(const marker of ['import Archive.Wiedijk100Theorems.InverseTriangleSum','Kernel.isDefEq','Kernel.check','Expr.letE','allowOpaque := true','Replay.exportedNegative','Replay.verified','collectAxioms','source proof occurs transitively','actual PA target proof not reached'])assert.ok(gate.includes(marker),'Missing complete original semantic audit: '+marker)
+   for(const marker of ['import Replay','import GraphBridge','theorem codedTarget','theorem total','theorem rawToCoded','theorem codedToRaw','theorem semantic','theorem sourceProof : RawTarget := codedToRaw codedTarget','Replay.exportedNegative'])assert.ok(host.includes(marker),'Missing actual PA-native arithmetic bridge: '+marker)
+   const sourceTypeAxioms=['propext','Quot.sound','Classical.choice'],savedAxioms=['propext','Classical.choice','Quot.sound'],p='Peanlib.InverseTriangle.'
+   const audit={source:'Theorems100.inverse_triangle_sum',saved:p+'sourceProof',equivalence:p+'semantic',rawToCoded:p+'rawToCoded',codedToRaw:p+'codedToRaw',coded:p+'codedTarget',total:p+'total',paDependent:true,sourceTypeAxioms,savedAxioms,equivalenceAxioms:savedAxioms,codedAxioms:[]}
+   assert.deepEqual(g.sourceAudits,[audit],'Incorrect or incomplete semantic source audit')
+   const ax=n=>"'"+p+n+"' depends on axioms: [propext, Classical.choice, Quot.sound]",zero=n=>"'"+p+n+"' does not depend on any axioms"
+   const checked=[...['sourceProof','semantic','rawToCoded','codedToRaw'].map(ax),zero('total'),zero('codedTarget')]
+   assert.equal(artifacts['TriangleArchiveFresh.log'],[JSON.stringify([sourceTypeAxioms,[savedAxioms,[savedAxioms,[]]]]),'fresh actual Archive source typed assignment and complete semantic equivalence accepted; source theorem absent transitively (opaque included)',...checked].join('\n')+'\n','Fresh whole-Rat source semantic audit differs')
+   assert.equal(artifacts['TriangleHost.log'],[zero('total'),zero('codedTarget'),...checked.slice(0,4)].join('\n')+'\n','Native full trace audit differs')
+   assert.equal(artifacts['ArchiveBuild.log'],'')
+   sourceSemanticVerified=true;semanticEquivalenceAxioms=savedAxioms
+  }else if(row.sourceGate!==undefined){
+   assert.equal(row.landmarkId,'70','Unrecognized unindexed exact source gate')
    const g=row.sourceGate
    assert.ok(g&&typeof g==='object'&&g.artifacts&&Array.isArray(g.sourceAudits),'Missing unindexed source gate')
    const names=['ArchivePerfectNumbers.lean.txt','EulerSigmaReplay.lean','EulerSigmaReplay.log','EulerHostLogic.lean','EulerHostLogic.log','EulerNativeExact.lean','EulerNativeExact.log','EulerArchiveFresh.lean','EulerArchiveFresh.log','KummerValReplay.lean','KummerValBridge.lean','KummerValExact.lean']
@@ -78,7 +103,7 @@ export function validateUnindexedLandmarks(registry,catalog,records=json('source
   }
   const sourceURL='https://github.com/leanprover-community/mathlib4/blob/'+revision+'/'+m.sourceModule
   const evidenceURL='https://github.com/levkropp/peanlib/tree/main/'+row.candidate_path.split('/').slice(0,-1).join('/')
-  out.set(row.landmarkId,{sourceModule:m.sourceModule,sourceDeclarations:m.sourceDeclarations,description:m.description,sourceURL,evidenceURL,formulation:true,proof:true,sourceMatchVerified,sourceIndexCredit:0})
+  out.set(row.landmarkId,{sourceModule:m.sourceModule,sourceDeclarations:m.sourceDeclarations,description:m.description,sourceURL,evidenceURL,formulation:true,proof:true,sourceMatchVerified,sourceSemanticVerified,semanticEquivalenceAxioms,sourceIndexCredit:0})
  }
  return out
 }

@@ -1,0 +1,5 @@
+# Catalan Gosper rational identity: gosper_catalan_sub_eq_central_binom_div
+
+For every n and central-binomial value c at n+1, the PA proof verifies ((n+1)c+(n+1)c)(n+2)=2(n+1)(n+2)c. The raw rational endpoint difference is equivalent to this cleared identity by actual nonzero denominator and native signed rational algebra. The graph restriction in the coded target binds c to the actual central-binomial value rather than an unrelated scalar.
+
+This is the entire pinned private Mathlib source theorem, including all quantified natural inputs, not a specialization. It is a semantic-only source match: native rational type and equivalence use the disclosed host axioms; the PA graph itself is zero-axiom and independently replayed with stock Lean. Both original Gosper proof names are excluded transitively including opaque bodies. Both source comparisons share identical arithmetic receipt bytes; no additional exact-coverage credit. The native mathematical proof does not invoke either private source theorem. Reproduce with `./verify-stock.ps1 -MathlibWorkspace <pinned-workspace>`.

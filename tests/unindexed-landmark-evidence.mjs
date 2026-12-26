@@ -18,3 +18,13 @@ const incomplete=structuredClone(r);delete incomplete.entries[0].sourceGate;asse
 const fakeGate=structuredClone(r);fakeGate.entries[0].sourceGate.sourceAudits[0].sourceTypeAxioms=[];assert.throws(()=>validateUnindexedLandmarks(registry,catalog,fakeGate),/Fresh original Archive audit differs/)
 const forgedNative=structuredClone(r);forgedNative.entries[0].sourceGate.artifacts['EulerNativeExact.lean'].sha256='0'.repeat(64);assert.throws(()=>validateUnindexedLandmarks(registry,catalog,forgedNative),/artifact hash differs/)
 console.log('Closed unindexed PA landmark validated without exact source credit; tampered evidence, wrong formulas and source-match claims rejected.')
+const triangle=r.entries.find(x=>x.landmarkId==='42');assert.ok(triangle)
+const tr=out.get('42');assert.equal(tr.sourceIndexCredit,0);assert.equal(tr.sourceMatchVerified,false);assert.equal(tr.sourceSemanticVerified,true)
+assert.deepEqual(tr.semanticEquivalenceAxioms,['propext','Classical.choice','Quot.sound'])
+const triangleOnly=f=>{const q=structuredClone(triangle);f(q);return validateUnindexedLandmarks(registry,catalog,{...r,entries:[q]})}
+assert.throws(()=>triangleOnly(q=>q.sourceGate.source_git_blob='0'.repeat(40)),/Pinned Archive Git blob differs/)
+assert.throws(()=>triangleOnly(q=>q.sourceGate.sourceAudits[0].codedAxioms=['Classical.choice']),/Incorrect or incomplete semantic source audit/)
+assert.throws(()=>triangleOnly(q=>q.sourceGate.sourceAudits[0].savedAxioms=[]),/Incorrect or incomplete semantic source audit/)
+assert.throws(()=>triangleOnly(q=>q.sourceGate.artifacts['TriangleArchiveFresh.log'].sha256='0'.repeat(64)),/artifact hash differs/)
+const noGate=triangleOnly(q=>delete q.sourceGate).get('42');assert.equal(noGate.sourceSemanticVerified,false);assert.equal(noGate.sourceIndexCredit,0)
+console.log('Complete unindexed rational reciprocal-triangle equivalence is independently labeled without exact source credit; altered archive bytes and hidden host axioms rejected.')

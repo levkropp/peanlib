@@ -68,7 +68,7 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
     if(group==='hundred')ext.push({label:'Current Lean 100-theorem entry',url:registry.leanStatusUrl+'#'+id})
     const declarations=names.map(name=>{
       const match=indexed.get(name)
-      if(!match)return independent?{name,kind:'not-indexed',status:independent.sourceMatchVerified?'exact':'pa-only',url:independent.sourceURL}:{name,kind:id==='74'&&name==='Nat'?'core':'not-indexed',status:'unreviewed'}
+      if(!match)return independent?{name,kind:'not-indexed',status:independent.sourceMatchVerified?'exact':independent.sourceSemanticVerified?'semantic-equivalent':'pa-only',url:independent.sourceURL,...(independent.sourceSemanticVerified?{semanticEquivalenceAxioms:independent.semanticEquivalenceAxioms}:{})}:{name,kind:id==='74'&&name==='Nat'?'core':'not-indexed',status:'unreviewed'}
       let status='unreviewed'
       if(match.kind==='theorem'){
         if(exact.has(name))status='exact'
@@ -94,7 +94,7 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
       proof='unprovable'
     }else if(independent){
       assert.ok(numExact===0&&numSemantic===0&&numPending===0,'Unindexed landmark conflicts with indexed PA evidence '+id)
-      formulation='verified';proof='verified';strength='verified-pa'
+      formulation='verified';proof=independent.sourceSemanticVerified?'verified-equivalence':'verified';strength=independent.sourceSemanticVerified?'verified-pa-equivalent':'verified-pa'
     }else if(fullyExact){
       formulation='verified';proof='verified';strength='verified-pa'
     }else if(fullyEquivalent){formulation='verified';proof='verified-equivalence';strength='verified-pa-equivalent'}
@@ -112,13 +112,13 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
       row.externalLinks?.length?'external':'not-listed-in-pin'
     // Generic research-lead notes describe an unverified state, not an immutable claim.
     // Once the linked actual sources are fully audited, derive the note from that same status.
-    const liveNote=independent?independent.description+(independent.sourceMatchVerified?' The complete closed PA derivation and original Archive source types passed independent stock Lean; the Archive source is outside the v2 index. No global coverage credit.':' The closed arithmetic proof passed independent stock Lean; the original Archive source is outside the v2 index and exact source matching remains separate. No global coverage credit.'):note==='Route is a research lead, not a checked equivalence or proof.'
+    const liveNote=independent?independent.description+(independent.sourceMatchVerified?' The complete closed PA derivation and original Archive source types passed independent stock Lean; the Archive source is outside the v2 index. No global coverage credit.':independent.sourceSemanticVerified?' The complete closed PA derivation and original Archive semantic equivalence passed stock Lean; host axioms are disclosed separately. The Archive is not indexed. No global coverage credit.':' The closed arithmetic proof passed independent stock Lean; the original Archive source is outside the v2 index and exact source matching remains separate. No global coverage credit.'):note==='Route is a research lead, not a checked equivalence or proof.'
       ? fullyExact?'The linked original source theorem types have verified PA certificates and fresh stock Lean exact checks.'
         : fullyEquivalent?'The linked original propositions have verified PA equivalence and checked arithmetic proof evidence.'
         : numExact+numSemantic>0?`Verified PA proof evidence is available for ${numExact+numSemantic} of ${declarations.length} linked source statements. The remaining statements still need review or proof.`:note
       :note
     const result={id,group,title,route,formulation,proof,strength,note:liveNote,acl2,nqthm,mathlibStatus,
-      declarations,externalLinks:ext,evidenceLinks:eLinks,...(independent?{unindexedPAProof:true,sourceIndexCredit:0,archiveSourceFreshVerified:independent.sourceMatchVerified}:{})}
+      declarations,externalLinks:ext,evidenceLinks:eLinks,...(independent?{unindexedPAProof:true,sourceIndexCredit:0,archiveSourceFreshVerified:independent.sourceMatchVerified,archiveSourceSemanticVerified:independent.sourceSemanticVerified}:{})}
     if(formulationLink)result.formulationLink=formulationLink
     if(group==='top500'){
       Object.assign(result,{rank:row.rank,problemId:row.problemId,subject:row.subject,externalStatus:row.externalStatus,
