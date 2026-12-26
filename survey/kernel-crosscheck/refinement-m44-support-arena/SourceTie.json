@@ -1,0 +1,203 @@
+{
+  "constants": {
+    "BITS_EXTRA": 16,
+    "HAS_EXPR_MVAR": 2,
+    "HAS_FVAR": 1,
+    "HAS_LEVEL_MVAR": 4,
+    "HAS_LEVEL_PARAM": 8,
+    "HAS_OWN_FVAR": 32,
+    "LARGE_RANGE": 2147483648,
+    "LBR_LARGE": 65535,
+    "LEVEL_HAS_MVAR": 2,
+    "LEVEL_HAS_PARAM": 1,
+    "SUPPORT_MAX_RANGE": 31,
+    "SUPPORT_NONE": 4294967295
+  },
+  "files": {
+    "engines/slean-kernel/src/nbe/decl.rs": "2a5be9e17d56036d4dbf70d6e02df4041d73336553bb1df29742c8e8ad0c8393",
+    "engines/slean-kernel/src/nbe/eval.rs": "d41adbcb208d2424121434117dc50ebf27378fd3cb35859abf3212dc0e51b3d6",
+    "engines/slean-kernel/src/nbe/mod.rs": "3ba80f28afd503dde9cf02d12e63d77dfde29217bacb14c363e8b282793c222e",
+    "engines/slean-term/src/bulk.rs": "2769db2e6ed95df9a5884f0abed82399c304e81955b96c88df395bc702d7e5dd",
+    "engines/slean-term/src/mapped.rs": "1a86f0f09a2e129b5277d217ad878e89dd37739e07ed8b8ab610e421dae37f71",
+    "engines/slean-term/src/node.rs": "ea946204bef5deb0e4cf844a4a05f82c5166603a30024a74794ed94b83bbd523",
+    "engines/slean-term/src/terms.rs": "6906ade2568e38eb7d65fb263319f277169f9d3c14333a30b9debc5e265cba11"
+  },
+  "functions": {
+    "engines/slean-kernel/src/nbe/decl.rs:83-102": {
+      "mapping": "checkerClosed / check_closed_sound; valid non-NONE read premise",
+      "rust": "fn check_closed(&self, n: NameId, e: ExprId) -> R<()> {\n        if e == ExprId::NONE {\n            return reject(format!(\n                \"declaration '{}' is missing a required expression\",\n                self.name_str(n)\n            ));\n        }\n        let node = self.ex(e);\n        if node.has_mvar() {\n            return reject_as(Rejection::closed(Detail::DeclHasMVars(n, e)));\n        }\n        if node.has_fvar() {\n            return reject_as(Rejection::closed(Detail::DeclHasFVars(n, e)));\n        }\n        // The first thing `infer_type_core` asks of it.\n        if node.loose_bvar_range() > 0 {\n            return reject(super::terms::LOOSE_BVARS);\n        }\n        Ok(())\n    }",
+      "sha256": "3e6e592e47ca7c584670fd5a484d82925366dc09143275709e1e61b25d8da222"
+    },
+    "engines/slean-kernel/src/nbe/eval.rs:320-330": {
+      "mapping": "quickBinder / quick_binder_exact (node mask/range 0/1 only)",
+      "rust": "fn reads_binder_quickly(&mut self, body: ExprId, bn: &ExprNode) -> Reads {\n        let mask = match (bn.support_mask(), bn.loose_bvar_range()) {\n            (Some(m), _) => u64::from(m),\n            (None, k @ (0 | 1)) => u64::from(k),\n            _ => match self.support(body) {\n                Some(m) => m,\n                None => return Reads::Maybe,\n            },\n        };\n        if mask & 1 != 0 { Reads::Yes } else { Reads::No }\n    }",
+      "sha256": "31f03ea64cb34b0f25b8acc645dd950b5b6e19fedbd95b0b498b22283880d413"
+    },
+    "engines/slean-kernel/src/nbe/eval.rs:57-63": {
+      "mapping": "unread guard, actual native environment read not verified",
+      "rust": "fn read(&self, env: EnvId, i: u32) -> R<V> {\n        let v = self.env_get(env, i)?;\n        if v == self.w.unread {\n            return Self::no_term();\n        }\n        Ok(v)\n    }",
+      "sha256": "bdaea8c6f725d60c48a9d3ce01a8d52a0be98b830203aa712bcc135330011b62"
+    },
+    "engines/slean-kernel/src/nbe/eval.rs:68-91": {
+      "mapping": "closed reset / exact key observation; actual evaluator not verified",
+      "rust": "fn eval_node(&mut self, e: ExprId, n: &ExprNode, env: EnvId, sub: Sub) -> R<V> {\n        if n.kind() == ExprKind::BVar {\n            return self.read(env, n.raw_a());\n        }\n        let env = if n.is_closed() { EnvId::EMPTY } else { env };\n        stat!(self.evals);\n        stat!(self.evals_by_kind[(n.kind() as usize).min(15)]);\n        let slot = if env == EnvId::EMPTY {\n            let slot = (e.0 as usize) & (EVAL_CLOSED - 1);\n            let c = self.eval_closed[slot];\n            if c.0 == e.0 && c.1 == sub.0 {\n                return Ok(V::of_field(c.2));\n            }\n            slot\n        } else {\n            let slot = open_slot(e, env, sub);\n            let c = self.eval_open[slot];\n            if c.0 == e.0 && c.1 == env.0 && c.2 == sub.0 {\n                return Ok(V::of_field(c.3));\n            }\n            slot\n        };\n        self.eval_slow(e, n, env, sub, slot)\n    }",
+      "sha256": "ad8a0804bde042a7d32e633e2310b5c23bbd32ff5b1a88f4de9a72fa89035b7d"
+    },
+    "engines/slean-kernel/src/nbe/mod.rs:2848-2860": {
+      "mapping": "fastSupport / fast_support_exact; slow support branch pending",
+      "rust": "fn support_node(&mut self, e: ExprId, n: &ExprNode) -> Option<u64> {\n        // A closed term, and one of range at most `SUPPORT_MAX_RANGE` without a `let`, keep\n        // their support in their node.\n        if let Some(m) = n.support_mask() {\n            return Some(u64::from(m));\n        }\n        match n.loose_bvar_range() {\n            // No loose variable, or only the innermost one.\n            k @ (0 | 1) => Some(u64::from(k)),\n            k @ ..=63 => Some(self.support_slow(e, n, k)),\n            _ => None,\n        }\n    }",
+      "sha256": "25725cb76b3fe3ec648cadb95cd37219602780661d89583720461033aa4dcf2f"
+    },
+    "engines/slean-kernel/src/nbe/mod.rs:2865-2897": {
+      "mapping": "support cache source identity, not verified",
+      "rust": "fn support_slow(&mut self, e: ExprId, n: &ExprNode, k: u32) -> u64 {\n        stat!(self.support_slow);\n        let slot = (e.0 as usize) & (SUPPORT_CACHE - 1);\n        let (id, m) = self.support_cache[slot];\n        if id == e.0 {\n            return m;\n        }\n        let base_e = BaseExprId::new(e);\n        let cached = match base_e {\n            Some(be) => self.support_memo.get(&be).copied(),\n            None => self.support_local.get(&e.0).copied(),\n        };\n        if let Some(m) = cached {\n            self.support_cache[slot] = (e.0, m);\n            return m;\n        }\n        let m = self.support_by_parts(e, n).unwrap_or_else(|| {\n            let s = self.support_wide(e);\n            let outermost_first = self.wide_sets[s as usize].first();\n            outermost_first.map_or(0, |w| w.reverse_bits() >> (64 - k))\n        });\n        stat!(self.support_computed);\n        match base_e {\n            Some(be) => {\n                self.support_memo.insert(be, m);\n            }\n            None => {\n                self.support_local.insert(e.0, m);\n            }\n        }\n        self.support_cache[slot] = (e.0, m);\n        m\n    }",
+      "sha256": "251528077aa803a19eec99f7a018d8ef87959a53a9bc195865bafbdabd4287e5"
+    },
+    "engines/slean-kernel/src/nbe/mod.rs:2902-2914": {
+      "mapping": "recursive 64-bit branch, not verified yet",
+      "rust": "fn support_by_parts(&mut self, e: ExprId, n: &ExprNode) -> Option<u64> {\n        Some(match n.shape() {\n            Shape::BVar(i) => 1u64 << i,\n            Shape::App(f, a) => self.support(f)? | self.support(a)?,\n            Shape::Lam(t, b) | Shape::Pi(t, b) => self.support(t)? | self.support(b)? >> 1,\n            Shape::Let(t, v) => {\n                let b = self.st.let_body(e);\n                self.support(t)? | self.support(v)? | self.support(b)? >> 1\n            }\n            Shape::Proj(_, x) | Shape::MData(_, x) => self.support(x)?,\n            _ => 0,\n        })\n    }",
+      "sha256": "8877086ff6090d161d3e915f00473e59795ee74688e7a4fed141334097e7b694"
+    },
+    "engines/slean-kernel/src/nbe/mod.rs:2921-2929": {
+      "mapping": "closure environment readback/open flag, not verified",
+      "rust": "fn closure_env(&mut self, env: EnvId, e: ExprId, n: &ExprNode) -> R<(EnvId, bool)> {\n        let kept = self.trim_node(env, e, n)?;\n        let open = self.envs[kept.0 as usize].open;\n        // (With no more than 63 variables, what it keeps is what `e` reads.)\n        if open && kept == env && n.loose_bvar_range() > 63 {\n            return Ok((kept, self.reads_open(env, e, n)));\n        }\n        Ok((kept, open))\n    }",
+      "sha256": "b20898331cc5301259a2496610c3dea6c155bcc89ed63b5268fe44379dc3088b"
+    },
+    "engines/slean-kernel/src/nbe/mod.rs:2948-3015": {
+      "mapping": "fast_trim_preserves_reads for abstract slots, actual frame/cache pending",
+      "rust": "fn trim_node(&mut self, env: EnvId, e: ExprId, n: &ExprNode) -> R<EnvId> {\n        if n.is_closed() {\n            return Ok(EnvId::EMPTY);\n        }\n        let k = n.loose_bvar_range();\n        let Some(mask) = self.support_node(e, n) else {\n            return self.trim_wide(env, e, k);\n        };\n        let full = (1u64 << k) - 1;\n        let n0 = self.envs[env.0 as usize];\n        if n0.len == k && mask == full {\n            return Ok(env);\n        }\n        let slot = (mix2(u64::from(env.0), mask) as usize) & (TRIM_CACHE - 1);\n        let (ce, cm, cr) = self.trim_cache[slot];\n        if ce == env.0 && cm == mask {\n            return Ok(EnvId::of_field(cr));\n        }\n        // The trimmed environment is a frame: one hash-consed node however many slots,\n        // and the one representation of its contents, so closures over equal contents\n        // are one value.\n        if n0.len < k {\n            // A loose variable beyond the environment: keep it so the error surfaces.\n            return Ok(env);\n        }\n        // The values go straight to the frame arena ([`Vk::frame_at_hashed`]), and into their\n        // `frame_hash` as they are pushed: the run's, then those of the frames under it.\n        let start = self.frame_vals.len();\n        let mut h = FrameHasher::new(k);\n        let unread = self.w.unread;\n        let (mut i, mut e) = (0, env);\n        if !n0.frame {\n            for j in 0..u32::from(n0.depth).min(k) {\n                let v = if j == 0 {\n                    n0.head\n                } else {\n                    n0.run[j as usize - 1]\n                };\n                let x = if mask >> j & 1 == 1 { v } else { unread };\n                h.add(x);\n                self.frame_vals.push(x);\n            }\n            i = u32::from(n0.depth).min(k);\n            e = n0.base;\n        }\n        while i < k {\n            let f = self.envs[e.0 as usize];\n            let own = if f.sparse { f.len } else { f.own() }.min(k - i);\n            for j in 0..own {\n                let x = if mask >> (i + j) & 1 == 0 {\n                    unread\n                } else if f.sparse {\n                    self.sparse_get(&f, j)\n                } else {\n                    self.frame_vals[(f.head.0 + j) as usize]\n                };\n                h.add(x);\n                self.frame_vals.push(x);\n            }\n            i += own;\n            e = f.tail;\n        }\n        stat!(self.trim_builds);\n        stat!(self.trim_pushes += k as usize);\n        let out = self.frame_at_hashed(start, h.finish(), EnvId::EMPTY)?;\n        self.trim_cache[slot] = (env.0, mask, out.0);\n        Ok(out)\n    }",
+      "sha256": "370d5e87d98f8224330e6c270c68d0822fad0fea8cdaee264fe45e315631cd15"
+    },
+    "engines/slean-kernel/src/nbe/mod.rs:3023-3063": {
+      "mapping": "wide set sparse cache, not verified",
+      "rust": "fn trim_wide(&mut self, env: EnvId, e: ExprId, k: u32) -> R<EnvId> {\n        // Past so many variables, or a term that reads more than a sparse frame counts, the\n        // environment stays whole: the sets of the terms in such a context, and a frame for each\n        // closure of one, held its variables once for each other (spec 014 FR88).\n        if k > TRIM_MAX {\n            return Ok(env);\n        }\n        let s = self.support_wide(e);\n        let set = WideSet::from_slice(&self.wide_sets[s as usize]);\n        let read: u32 = set.iter().map(|w| w.count_ones()).sum();\n        if read > u32::from(u8::MAX) || read == k && self.envs[env.0 as usize].len == k {\n            return Ok(env);\n        }\n        // A key no 64-bit mask has (theirs leave bit 63 clear: their terms read under 64 slots). (`k` has 15\n        // bits.)\n        let key = (1u64 << 63) | u64::from(k) << 32 | u64::from(s);\n        let slot = (mix2(u64::from(env.0), key) as usize) & (TRIM_CACHE - 1);\n        let (ce, cm, cr) = self.trim_cache[slot];\n        if ce == env.0 && cm == key {\n            return Ok(EnvId::of_field(cr));\n        }\n        // The frame holds the values of the slots the term reads alone, its others the\n        // placeholder (a sparse frame): one of all `k` slots was built for each closure\n        // (lean-bench recursion-match: 575 k frames of about 162 slots holding 8 values; on the\n        // RH export a declaration's environments reached 1 GiB, spec 014 FR24).\n        let start = self.frame_vals.len();\n        for i in bits_of(&set) {\n            match self.env_get(env, k - 1 - i) {\n                Ok(v) => self.frame_vals.push(v),\n                // A loose variable beyond the environment: keep it so the error surfaces.\n                Err(_) => {\n                    self.frame_vals.truncate(start);\n                    return Ok(env);\n                }\n            }\n        }\n        stat!(self.trim_builds);\n        let out = self.sparse_frame_at(s, k, start)?;\n        self.trim_cache[slot] = (env.0, key, out.0);\n        Ok(out)\n    }",
+      "sha256": "872cac6991aa44e627a2c21c0e99d74492479d2faa91bf71b7c5ab6583e49d01"
+    },
+    "engines/slean-term/src/bulk.rs:1105-1129": {
+      "mapping": "source loader boundary, not verified",
+      "rust": "fn build_other<const READY: bool>(\n    id: u32,\n    cold: &impl Fn(u32) -> Cold,\n    flat: &FlatEnv<'_>,\n    leaves: &mut Vec<u32>,\n    left: &mut Left,\n    ready: u32,\n) -> Result<Option<ExprNode>, String> {\n    // Read again here, so that the caller's loop keeps it in registers.\n    let raw = flat.e(ExprId(id));\n    let c = if raw.has_cold() {\n        cold(id)\n    } else {\n        Cold::default()\n    };\n    let (kids, n) = kids_of(&raw, c, id)?;\n    if READY && kids[..n].iter().any(|&k| left.waits_now(k, ready)) {\n        left.leave(id);\n        return Ok(None);\n    }\n    if raw.kind().is_leaf() {\n        leaves.push(id);\n    }\n    Ok(Some(ExprNode::build(raw.view(c), flat).0))\n}",
+      "sha256": "49f3a14d98ef8f30e8c96f3466daa3e0d1d61e3cedf06fe78318a3c5b3dd4168"
+    },
+    "engines/slean-term/src/bulk.rs:1134-1146": {
+      "mapping": "source loader boundary, not verified",
+      "rust": "fn kids_of(raw: &ExprNode, cold: Cold, id: u32) -> Result<([u32; 3], usize), String> {\n    let (kids, n): ([u32; 3], usize) = match raw.kind() {\n        ExprKind::Hole => return Err(format!(\"expression {id} is missing\")),\n        ExprKind::App | ExprKind::Lam | ExprKind::Pi => ([raw.a, raw.b, 0], 2),\n        ExprKind::Let => ([raw.a, raw.b, cold.y], 3),\n        ExprKind::Proj | ExprKind::MData => ([raw.b, 0, 0], 1),\n        _ => ([0, 0, 0], 0),\n    };\n    if kids[..n].iter().any(|&k| k >= id) {\n        return Err(format!(\"expression {id} refers to a later expression\"));\n    }\n    Ok((kids, n))\n}",
+      "sha256": "e775f96a530613034ad9ec070037cef8bbd579a40ceab14f796dd105a4220824"
+    },
+    "engines/slean-term/src/bulk.rs:482-573": {
+      "mapping": "Sparse.lean checked predecessor/fresh slot abstract model; parallel source correspondence pending",
+      "rust": "fn build_ids_with<const READY: bool>(\n        &self,\n        ids: impl Iterator<Item = u32>,\n        hi: u32,\n        block: Option<(*const ExprNode, usize)>,\n        ready: u32,\n        left: &mut Left,\n    ) -> Result<(), String> {\n        let env = Env(&self.data);\n        let mut leaves = Vec::new();\n        // The cold fields of a `let` (its body, a child) and of a projection, written by the\n        // writers before the ids were published.\n        let colds = self\n            .data\n            .bulk_colds\n            .read()\n            .unwrap_or_else(|p| p.into_inner());\n        let cold = |id: u32| colds.get(&id).copied().unwrap_or_default();\n        if let Some((base, _)) = block {\n            // One contiguous block (`Store::reserve_exprs`): nodes are read and written\n            // in place, and children are read directly. (Prefetching the children of a node\n            // a little ahead cost 2.3 G instructions on Mathlib's export for no measured\n            // time: the builder keeps up with the parsers.)\n            let flat = FlatEnv { env, base };\n            let base = base.cast_mut();\n            for id in ids {\n                debug_assert!(id < hi, \"expression {id} is past the range\");\n                // SAFETY: `id < hi`, inside the block. Its writers are done (the Acquire\n                // load of `bulk_build_check`), and until `bulk_index_exprs_and_publish` only\n                // the thread building its range reads and writes it; its children are read\n                // once built (after the Acquire loads of the built bound, or this thread's\n                // own writes).\n                let raw = unsafe { *base.add(id as usize) };\n                let kind = raw.kind();\n                // An application (nine nodes in ten) and a binder (one in eight) are built\n                // without a view in between.\n                let node = if kind == ExprKind::App || kind == ExprKind::Lam || kind == ExprKind::Pi\n                {\n                    if raw.a.max(raw.b) >= id {\n                        return Err(format!(\"expression {id} refers to a later expression\"));\n                    }\n                    if READY && (left.waits_now(raw.a, ready) || left.waits_now(raw.b, ready)) {\n                        left.leave(id);\n                        continue;\n                    }\n                    if kind == ExprKind::App {\n                        ExprNode::build_app(ExprId(raw.a), ExprId(raw.b), &flat)\n                    } else {\n                        ExprNode::build_binder(kind, ExprId(raw.a), ExprId(raw.b), &flat)\n                    }\n                } else {\n                    // Any other node (one in twenty) out of line, so that the loop's registers\n                    // stay the applications' and binders'.\n                    match build_other::<READY>(id, &cold, &flat, &mut leaves, left, ready)? {\n                        Some(node) => node,\n                        None => continue,\n                    }\n                };\n                // SAFETY: as above.\n                unsafe { base.add(id as usize).write(node) };\n            }\n        } else {\n            for id in ids {\n                let Some(&raw) = self.data.exprs.try_get(id) else {\n                    return Err(format!(\"expression {id} is missing\"));\n                };\n                let c = if raw.has_cold() {\n                    cold(id)\n                } else {\n                    Cold::default()\n                };\n                let (kids, n) = kids_of(&raw, c, id)?;\n                if READY && kids[..n].iter().any(|&k| left.waits_now(k, ready)) {\n                    left.leave(id);\n                    continue;\n                }\n                if raw.kind().is_leaf() {\n                    leaves.push(id);\n                }\n                let node = ExprNode::build(raw.view(c), &env).0;\n                self.data.exprs.write(id, node);\n            }\n        }\n        if !leaves.is_empty() {\n            self.data\n                .bulk_leaves\n                .lock()\n                .unwrap_or_else(|p| p.into_inner())\n                .extend(leaves);\n        }\n        Ok(())\n    }",
+      "sha256": "b7e25160817f79f527206ad4cc2bad533d8a347852a7a8684574b9256b8f3274"
+    },
+    "engines/slean-term/src/mapped.rs:59-195": {
+      "mapping": "mapped store boundary, not verified",
+      "rust": "fn validate(&self) -> Result<(), String> {\n        let c = self.counts();\n        let d = &self.data;\n        // Which ids hold an object: a reference to an unused slot (a hole) is as bad as one\n        // past the end (a hole box is null).\n        let names = Bits::of(c.names, |i| {\n            d.names.try_get(i).is_some_and(|x| !x.is_hole())\n        });\n        let strs = Bits::of(c.strs, |i| {\n            d.strs.try_get(i).is_some_and(|e| !e.ptr.is_null())\n        });\n        let levels = Bits::of(c.levels, |i| {\n            d.levels\n                .try_get(i)\n                .is_some_and(|x| x.kind() != LevelKind::Hole)\n        });\n        let lists = Bits::of(c.level_lists, |i| {\n            d.lists.try_get(i).is_some_and(|e| !e.ptr.is_null())\n        });\n        let exprs = Bits::of_par(c.exprs, |i| {\n            d.exprs.try_get(i).is_some_and(|x| !x.is_hole())\n        });\n        let nats = boxed_bits(&d.nats, c.nats);\n        let mdatas = boxed_bits(&d.mdatas, c.mdatas);\n        let syntaxes = boxed_bits(&d.syntaxes, c.syntaxes);\n        let mut bad: Option<String> = None;\n        let mut note = |what: &str, i: u32| {\n            if bad.is_none() {\n                bad = Some(format!(\"{what} {i}\"));\n            }\n        };\n        if let Some(i) = first_bad(&names, |i| match d.names.get(i).view() {\n            NameView::Anonymous => true,\n            NameView::Str(p, s) => names.has(p.0) && strs.has(s.0),\n            NameView::Num(p, NameNumber::Small(_)) => names.has(p.0),\n            NameView::Num(p, NameNumber::Big(digits)) => {\n                names.has(p.0) && strs.has(digits.0) && is_big_name_number(self.str(digits))\n            }\n        }) {\n            note(\"name\", i);\n        }\n        for i in levels.iter() {\n            let good = match d.levels.get(i).view() {\n                LevelView::Zero => true,\n                LevelView::Succ(a) => levels.has(a.0),\n                LevelView::Max(a, b) | LevelView::IMax(a, b) => levels.has(a.0) && levels.has(b.0),\n                LevelView::Param(n) | LevelView::MVar(n) => names.has(n.0),\n            };\n            if !good {\n                note(\"level\", i);\n            }\n        }\n        for i in lists.iter() {\n            if d.lists.get(i).as_slice().iter().any(|l| !levels.has(l.0)) {\n                note(\"level list\", i);\n            }\n        }\n        if let Some(i) = first_bad(&exprs, |i| match d.expr_view(ExprId(i)) {\n            ExprView::BVar(_) | ExprView::Nat(NatValue::Small(_)) | ExprView::FVar(_) => true,\n            ExprView::MVar(n) => names.has(n.0),\n            ExprView::Sort(l) => levels.has(l.0),\n            ExprView::Const(n, ls) => names.has(n.0) && lists.has(ls.0),\n            ExprView::App(f, a) => exprs.has(f.0) && exprs.has(a.0),\n            ExprView::Lam(n, t, b, _) | ExprView::Pi(n, t, b, _) => {\n                names.has(n.0) && exprs.has(t.0) && exprs.has(b.0)\n            }\n            ExprView::Let(n, t, v, b, _) => {\n                names.has(n.0) && exprs.has(t.0) && exprs.has(v.0) && exprs.has(b.0)\n            }\n            ExprView::Nat(NatValue::Big(n)) => nats.has(n.0),\n            ExprView::Str(s) => strs.has(s.0),\n            ExprView::MData(m, e) => mdatas.has(m.0) && exprs.has(e.0),\n            ExprView::Proj(n, _, e) => names.has(n.0) && exprs.has(e.0),\n        }) {\n            note(\"expr\", i);\n        }\n        let nat_ok = |v: &NatValue| match v {\n            NatValue::Small(_) => true,\n            NatValue::Big(n) => nats.has(n.0),\n        };\n        for i in mdatas.iter() {\n            let good = d.mdatas.get(i).get().0.iter().all(|(k, v)| {\n                names.has(k.0)\n                    && match v {\n                        DataValue::String(s) => strs.has(s.0),\n                        DataValue::Bool(_) => true,\n                        DataValue::Name(n) => names.has(n.0),\n                        DataValue::Nat(v) | DataValue::Int { mag: v, .. } => nat_ok(v),\n                        DataValue::Syntax(s) => syntaxes.has(s.0),\n                        // (No file has one.)\n                        DataValue::Kept(..) => false,\n                    }\n            });\n            if !good {\n                note(\"metadata\", i);\n            }\n        }\n        let sub_ok = |s: &Substring| strs.has(s.str.0);\n        let info_ok = |info: &SourceInfo| match info {\n            SourceInfo::Original {\n                leading, trailing, ..\n            } => sub_ok(leading) && sub_ok(trailing),\n            SourceInfo::Synthetic { .. } | SourceInfo::None => true,\n        };\n        for i in syntaxes.iter() {\n            let good = match d.syntaxes.get(i).get() {\n                SyntaxNode::Missing => true,\n                SyntaxNode::Node { info, kind, args } => {\n                    info_ok(info) && names.has(kind.0) && args.iter().all(|a| syntaxes.has(a.0))\n                }\n                SyntaxNode::Atom { info, val } => info_ok(info) && strs.has(val.0),\n                SyntaxNode::Ident {\n                    info,\n                    raw_val,\n                    val,\n                    preresolved,\n                } => {\n                    info_ok(info)\n                        && sub_ok(raw_val)\n                        && names.has(val.0)\n                        && preresolved.iter().all(|p| match p {\n                            Preresolved::Namespace(n) => names.has(n.0),\n                            Preresolved::Decl(n, fs) => {\n                                names.has(n.0) && fs.iter().all(|f| strs.has(f.0))\n                            }\n                        })\n                }\n            };\n            if !good {\n                note(\"syntax\", i);\n            }\n        }\n        match bad {\n            Some(b) => Err(format!(\"slean-term store: {b} refers to a missing object\")),\n            None => Ok(()),\n        }\n    }",
+      "sha256": "8a0a49c83378cd65669ca095e7e4b593871759fecd3135a70a27538ce82bdd3a"
+    },
+    "engines/slean-term/src/node.rs:1010-1021": {
+      "mapping": "build Lam/Pi",
+      "rust": "fn build_binder(\n        kind: ExprKind,\n        t: ExprId,\n        b: ExprId,\n        env: &impl NodeEnv,\n    ) -> ExprNode {\n        let (nt, nb) = (&env.e(t), &env.e(b));\n        let flags = nt.flags() | nb.flags();\n        let lbr = nt.loose_bvar_range().max(lbr_under(nb.loose_bvar_range()));\n        let sup = nt.support_for_parent() | support_under(nb.support_for_parent());\n        Self::make(kind, false, t.0, b.0, flags, lbr, sup)\n    }",
+      "sha256": "130244021c4449370ceb8b3c1a38aec28d40a5b073a287269dd4fa6327c95597"
+    },
+    "engines/slean-term/src/node.rs:1025-1031": {
+      "mapping": "build App",
+      "rust": "fn build_app(f: ExprId, a: ExprId, env: &impl NodeEnv) -> ExprNode {\n        let (nf, na) = (&env.e(f), &env.e(a));\n        let flags = nf.flags() | na.flags();\n        let lbr = nf.wider(na);\n        let sup = nf.support_for_parent() | na.support_for_parent();\n        Self::make(ExprKind::App, false, f.0, a.0, flags, lbr, sup)\n    }",
+      "sha256": "afcbb512faff375ab36b70d267b5de79679f517c93c36303c79d82a5101c9fac"
+    },
+    "engines/slean-term/src/node.rs:270-323": {
+      "mapping": "levelBits / level_bits_sound",
+      "rust": "pub fn build(\n        v: LevelView,\n        child: impl Fn(LevelId) -> (u64, u8),\n        name_hash: impl Fn(NameId) -> u64,\n    ) -> LevelNode {\n        let (kind, a, b, hash, flags) = match v {\n            LevelView::Zero => return LevelNode::ZERO,\n            LevelView::Succ(l) => {\n                let (h, f) = child(l);\n                (LevelKind::Succ, l.0, 0, hash::hash1(SEED_LSUCC, h), f)\n            }\n            LevelView::Max(x, y) => {\n                let ((hx, fx), (hy, fy)) = (child(x), child(y));\n                (\n                    LevelKind::Max,\n                    x.0,\n                    y.0,\n                    hash::hash2(SEED_LMAX, hx, hy),\n                    fx | fy,\n                )\n            }\n            LevelView::IMax(x, y) => {\n                let ((hx, fx), (hy, fy)) = (child(x), child(y));\n                (\n                    LevelKind::IMax,\n                    x.0,\n                    y.0,\n                    hash::hash2(SEED_LIMAX, hx, hy),\n                    fx | fy,\n                )\n            }\n            LevelView::Param(n) => (\n                LevelKind::Param,\n                n.0,\n                0,\n                hash::hash1(SEED_LPARAM, name_hash(n)),\n                LEVEL_HAS_PARAM,\n            ),\n            LevelView::MVar(n) => (\n                LevelKind::MVar,\n                n.0,\n                0,\n                hash::hash1(SEED_LMVAR, name_hash(n)),\n                LEVEL_HAS_MVAR,\n            ),\n        };\n        LevelNode {\n            kind,\n            flags,\n            a,\n            b,\n            hash,\n        }\n    }",
+      "sha256": "b29429d5b16e942db98a36964b2c0c604dbd27bbe4dff4f2c00bc74eab4dc9b7"
+    },
+    "engines/slean-term/src/node.rs:473-479": {
+      "mapping": "nativeUnder / covers_under",
+      "rust": "fn lbr_under(k: u32) -> u32 {\n    if k == u32::MAX {\n        k\n    } else {\n        k.saturating_sub(1)\n    }\n}",
+      "sha256": "8834bf2b0285ce949d5970f516a8e0b3b6e15271c5e7eeca8eb1263340bbdf9b"
+    },
+    "engines/slean-term/src/node.rs:483-485": {
+      "mapping": "nativeSupportUnder (support semantic proof pending)",
+      "rust": "fn support_under(x: u32) -> u32 {\n    if x == SUPPORT_NONE { x } else { x >> 1 }\n}",
+      "sha256": "d7a1848f2f172515123978838b37c953d27eb5ff2e82401ccf14c67c32d3d55e"
+    },
+    "engines/slean-term/src/node.rs:527-532": {
+      "mapping": "nativeWider / nativeWider_correct",
+      "rust": "fn wider(&self, o: &ExprNode) -> u32 {\n        match self.lbr.max(o.lbr) {\n            LBR_LARGE => self.loose_bvar_range().max(o.loose_bvar_range()),\n            k => u32::from(k),\n        }\n    }",
+      "sha256": "6e9147a6df0b7b69b31dbf7315de8a9c27e4c7730723f36a998c4678991b880a"
+    },
+    "engines/slean-term/src/node.rs:537-539": {
+      "mapping": "nativeSupportForParent (support semantic proof pending)",
+      "rust": "fn support_for_parent(&self) -> u32 {\n        if self.lbr == 0 { 0 } else { self.sup }\n    }",
+      "sha256": "1e5cac293f9293e7accda9893a3fe56316b4e187f3ce450434d77ad7aafbaee6"
+    },
+    "engines/slean-term/src/node.rs:544-577": {
+      "mapping": "nativeMake / wordMake / word_make_refines",
+      "rust": "fn make(\n        kind: ExprKind,\n        extra: bool,\n        a: u32,\n        b: u32,\n        flags: u8,\n        lbr: u32,\n        sup: u32,\n    ) -> ExprNode {\n        let sup = if lbr >= u32::from(LBR_LARGE) {\n            if lbr < LARGE_RANGE {\n                LARGE_RANGE | lbr\n            } else {\n                SUPPORT_NONE\n            }\n        } else if kind == ExprKind::Let {\n            SUPPORT_NONE\n        } else if lbr == 0 {\n            // A closed term reads no variable, whatever its children keep.\n            0\n        } else if lbr <= SUPPORT_MAX_RANGE {\n            sup\n        } else {\n            SUPPORT_NONE\n        };\n        ExprNode {\n            kind,\n            bits: flags | if extra { BITS_EXTRA } else { 0 },\n            lbr: lbr.min(u32::from(LBR_LARGE)) as u16,\n            a,\n            b,\n            sup,\n        }\n    }",
+      "sha256": "900ceca0d63d73b8820a0e2393a71b60c8c56a740a3cb7f90f8b561642740137"
+    },
+    "engines/slean-term/src/node.rs:644-653": {
+      "mapping": "levelExprFlags / level_feature",
+      "rust": "fn level_flags_to_expr(f: u8) -> u8 {\n    let mut r = 0;\n    if f & LEVEL_HAS_PARAM != 0 {\n        r |= HAS_LEVEL_PARAM;\n    }\n    if f & LEVEL_HAS_MVAR != 0 {\n        r |= HAS_LEVEL_MVAR;\n    }\n    r\n}",
+      "sha256": "9496b0ac9a51b92fb1d27e78f7918398a62bec133c818d1cda0f3af0fb192186"
+    },
+    "engines/slean-term/src/node.rs:709-717": {
+      "mapping": "nativeRange / wordRange / word_range_refines",
+      "rust": "fn loose_bvar_range(&self) -> u32 {\n        if self.lbr != LBR_LARGE {\n            u32::from(self.lbr)\n        } else if self.sup != SUPPORT_NONE {\n            self.sup & !LARGE_RANGE\n        } else {\n            u32::MAX\n        }\n    }",
+      "sha256": "1881ac0f20b7bf31ad58b7f0c4a2b2ef1760ea1248f336004fcc4380f0382640"
+    },
+    "engines/slean-term/src/node.rs:723-725": {
+      "mapping": "nativeSupportMask (support semantic proof pending)",
+      "rust": "fn support_mask(&self) -> Option<u32> {\n        (self.sup & LARGE_RANGE == 0).then_some(self.sup)\n    }",
+      "sha256": "372c1894c2eba6fd477fb7186ec89d152b74117a1b445e93df599e5299ba7a14"
+    },
+    "engines/slean-term/src/node.rs:729-731": {
+      "mapping": "nativeFlags / make_feature",
+      "rust": "fn flags(&self) -> u8 {\n        self.bits & (0xF | HAS_OWN_FVAR)\n    }",
+      "sha256": "970fbf2237517490326718b1fd6a6e74a4bb0f2bc2c8db186d6867f304e72c0a"
+    },
+    "engines/slean-term/src/node.rs:735-737": {
+      "mapping": "nativeHasFVar",
+      "rust": "fn has_fvar(&self) -> bool {\n        self.flags() & HAS_FVAR != 0\n    }",
+      "sha256": "3eb6aac922c64840447f9e40e3c81da9a9cdac02358ab8dddf3914bc7cef916e"
+    },
+    "engines/slean-term/src/node.rs:741-743": {
+      "mapping": "nativeHasOwnFVar",
+      "rust": "fn has_own_fvar(&self) -> bool {\n        self.flags() & HAS_OWN_FVAR != 0\n    }",
+      "sha256": "b731c5e5d951c71ed37ac93ae64c4116f0847d4d4e92c0bd84cdd832479a6da6"
+    },
+    "engines/slean-term/src/node.rs:747-749": {
+      "mapping": "nativeHasExprMVar",
+      "rust": "fn has_expr_mvar(&self) -> bool {\n        self.flags() & HAS_EXPR_MVAR != 0\n    }",
+      "sha256": "eea08f939bf3057504c88aca8c1e6366ec54b43de8d7ee3f82f6a9c83c094ccb"
+    },
+    "engines/slean-term/src/node.rs:753-755": {
+      "mapping": "nativeHasLevelMVar",
+      "rust": "fn has_level_mvar(&self) -> bool {\n        self.flags() & HAS_LEVEL_MVAR != 0\n    }",
+      "sha256": "5e44fc22e024756dcbb7511ac728e3f8ff3b36aaef5298d7aa9cbf428cf946a3"
+    },
+    "engines/slean-term/src/node.rs:759-761": {
+      "mapping": "nativeHasMVar",
+      "rust": "fn has_mvar(&self) -> bool {\n        self.flags() & (HAS_EXPR_MVAR | HAS_LEVEL_MVAR) != 0\n    }",
+      "sha256": "96b122d0a8c135cbcac896ac459c551ff5083040df37393551e0174c19688dd6"
+    },
+    "engines/slean-term/src/node.rs:765-767": {
+      "mapping": "nativeHasLevelParam",
+      "rust": "fn has_level_param(&self) -> bool {\n        self.flags() & HAS_LEVEL_PARAM != 0\n    }",
+      "sha256": "9c42cbc264828864b038813a8beaddb10c8f59da506779554fd8e0167b225359"
+    },
+    "engines/slean-term/src/node.rs:914-919": {
+      "mapping": "build dispatch",
+      "rust": "fn build(v: ExprView, env: &impl NodeEnv) -> (ExprNode, Cold) {\n        match v {\n            ExprView::App(f, a) => (Self::build_app(f, a, env), Cold::default()),\n            _ => Self::build_other(v, env),\n        }\n    }",
+      "sha256": "c3a04770970413094f1f28f9c6895034e4efd1970cb6d486500df4f37aa70f9f"
+    },
+    "engines/slean-term/src/node.rs:922-1005": {
+      "mapping": "build cases, metadata projection",
+      "rust": "fn build_other(v: ExprView, env: &impl NodeEnv) -> (ExprNode, Cold) {\n        let none = Cold::default();\n        match v {\n            ExprView::BVar(i) => {\n                let lbr = i.saturating_add(1);\n                let sup = if i < SUPPORT_MAX_RANGE {\n                    1 << i\n                } else {\n                    SUPPORT_NONE\n                };\n                (Self::make(ExprKind::BVar, false, i, 0, 0, lbr, sup), none)\n            }\n            ExprView::FVar(f) => {\n                let own = f.0 & crate::FOREIGN_FVAR == 0;\n                let flags = HAS_FVAR | if own { HAS_OWN_FVAR } else { 0 };\n                (Self::make(ExprKind::FVar, false, f.0, 0, flags, 0, 0), none)\n            }\n            ExprView::MVar(m) => (\n                Self::make(ExprKind::MVar, false, m.0, 0, HAS_EXPR_MVAR, 0, 0),\n                none,\n            ),\n            ExprView::Sort(l) => {\n                let flags = level_flags_to_expr(env.level_info(l).1);\n                (Self::make(ExprKind::Sort, false, l.0, 0, flags, 0, 0), none)\n            }\n            ExprView::Const(c, ls) => {\n                let flags = level_flags_to_expr(env.levels_info(ls).1);\n                (\n                    Self::make(ExprKind::Const, false, c.0, ls.0, flags, 0, 0),\n                    none,\n                )\n            }\n            ExprView::App(f, a) => (Self::build_app(f, a, env), none),\n            ExprView::Lam(x, t, b, bi) => (\n                Self::build_binder(ExprKind::Lam, t, b, env),\n                Cold::binder(x, bi),\n            ),\n            ExprView::Pi(x, t, b, bi) => (\n                Self::build_binder(ExprKind::Pi, t, b, env),\n                Cold::binder(x, bi),\n            ),\n            ExprView::Let(x, t, val, b, nondep) => {\n                let (nt, nv, nb) = (&env.e(t), &env.e(val), &env.e(b));\n                let flags = nt.flags() | nv.flags() | nb.flags();\n                let lbr = nt.wider(nv).max(lbr_under(nb.loose_bvar_range()));\n                let n = Self::make(ExprKind::Let, nondep, t.0, val.0, flags, lbr, SUPPORT_NONE);\n                (n, Cold::let_(x, b))\n            }\n            ExprView::Nat(crate::NatValue::Small(v)) => (\n                Self::make(ExprKind::NatLit, false, v as u32, (v >> 32) as u32, 0, 0, 0),\n                none,\n            ),\n            ExprView::Nat(crate::NatValue::Big(id)) => {\n                (Self::make(ExprKind::NatLit, true, id.0, 0, 0, 0, 0), none)\n            }\n            ExprView::Str(s) => (Self::make(ExprKind::StrLit, false, s.0, 0, 0, 0, 0), none),\n            ExprView::MData(m, e) => {\n                let ne = &env.e(e);\n                let n = Self::make(\n                    ExprKind::MData,\n                    false,\n                    m.0,\n                    e.0,\n                    ne.flags(),\n                    ne.loose_bvar_range(),\n                    ne.support_for_parent(),\n                );\n                (n, none)\n            }\n            ExprView::Proj(s, i, e) => {\n                let ne = &env.e(e);\n                let n = Self::make(\n                    ExprKind::Proj,\n                    false,\n                    i,\n                    e.0,\n                    ne.flags(),\n                    ne.loose_bvar_range(),\n                    ne.support_for_parent(),\n                );\n                (n, Cold::proj(s))\n            }\n        }\n    }",
+      "sha256": "58b2d2289d70ce40a8a6276ede1a17c77cd10517dd8211679f451748b1c3a8fd"
+    },
+    "engines/slean-term/src/terms.rs:502-512": {
+      "mapping": "levelListBits / level_list_bits_sound; iterator consumption premise",
+      "rust": "fn levels_hash_flags_with(ls: impl IntoIterator<Item = (u64, u8)>) -> (u64, u8) {\n    let mut flags = 0;\n    let h = crate::hash::list_hash(\n        0x4c4c,\n        ls.into_iter().map(|(h, f)| {\n            flags |= f;\n            h\n        }),\n    );\n    (h, flags)\n}",
+      "sha256": "0c913611e778618bf75b3a5beef9cdad5f4903b692616bf21c2d9ca135c704d3"
+    }
+  },
+  "revision": "a4a914958b8daf0f66f02625f6a7455b61d6ac00"
+}

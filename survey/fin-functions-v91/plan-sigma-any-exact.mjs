@@ -1,0 +1,26 @@
+import {json,save,pretty} from '../../tools/environment.mjs';
+const p=json('.work/fin-functions/plans-alist-perm-exact.json')[0],P='Peanlib.ListSigmaAnyExact.',A='Peanlib.AListExact.',U='Peanlib.AListUnionExact.',rows=[];
+function add(name,binders,host,ns=P){rows.push({...p,name:'List.'+name,binders,host:ns+host,normalizedType:null,listSigmaAnyExactSupport:true})}
+add('dlookup_isSome',['α','β','inst','a','l'],'dlookupSome certificate a l',A);
+add('dlookup_eq_none',['α','β','inst','a','l'],'dlookupNone certificate a l',A);
+add('of_mem_dlookup',['α','β','inst','a','v','l','h'],'ofLookupMem certificate a v l h');
+add('mem_dlookup',['α','β','inst','a','v','l','nd','h'],'lookupOfMem certificate a v l nd h');
+add('mem_dlookup_iff',['α','β','inst','a','v','l','nd'],'dlookupMem certificate a v l nd',A);
+add('perm_dlookup',['α','β','inst','a','l','r','nd','h'],'permLookup certificate a l r nd h');
+add('lookup_ext',['α','β','inst','l','r','nd','ndR','h'],'lookupExt certificate l r nd ndR h');
+add('sublist_dlookup',['α','β','inst','l','r','a','v','nd','h','hm'],'sublistLookup certificate a v l r nd h hm');
+add('kerase_of_notMem_keys',['α','β','inst','a','l','h'],'eraseAbsent certificate a l h');
+add('kerase_keys_subset',['α','β','inst','a','l'],'eraseKeySubsetAny certificate a l');rows.at(-1).host='fun {x} hx=>'+P+'eraseKeySubsetAny certificate a l hx';
+add('mem_keys_of_mem_keys_kerase',['α','β','inst','a','b','l','h'],'eraseKeySubsetAny certificate b l h');
+add('mem_keys_kerase_of_ne',['α','β','inst','a','b','l','h'],'eraseMemOther certificate a b l h');
+add('dlookup_kerase_ne',['α','β','inst','a','b','l','h'],'eraseLookupAny certificate a b l h');
+add('mem_keys_kinsert',['α','β','inst','a','b','v','l'],'insertMemAny certificate a b v l');
+add('dlookup_kinsert_ne',['α','β','inst','a','b','v','l','h'],'insertLookupAny certificate a b v l h');
+add('dlookup_dedupKeys',['α','β','inst','a','l'],'dedupLookup certificate a l',U);
+add('mem_keys_kunion',['α','β','inst','a','l','r'],'unionMemAny certificate a l r');
+add('dlookup_kunion_left',['α','β','inst','a','l','r','h'],'unionLeftAny certificate a l r h');
+add('dlookup_kunion_right',['α','β','inst','a','l','r','h'],'unionRightAny certificate a l r h');
+add('mem_dlookup_kunion',['α','β','inst','a','v','l','r'],'unionLookupAny certificate a v l r');
+add('dlookup_kunion_eq_some',['α','β','inst','a','v','l','r'],'unionLookupAny certificate a v l r');
+add('mem_dlookup_kunion_middle',['α','β','inst','a','v','l','m','r','h','hn'],'unionMiddleAny certificate a v l m r h hn');
+save('.work/fin-functions/plans-sigma-any-exact.json',pretty(rows));

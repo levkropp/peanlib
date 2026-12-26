@@ -444,3 +444,27 @@ pinned slean code and reviewed constructor dispatch, but actual arena/readback
 agreement, publication invariants, complete native kernel rules and executable
 correspondence remain open. This is not a complete native checker proof or a
 production speed claim, and grants no Peanlib source coverage.
+
+[M44 exact loose-variable support and sparse publication](refinement-m44-support-arena/README.md)
+proves universal support-mask and range correctness, closure soundness, and
+preservation of a mathematical sparse publication invariant from an all-hole
+table through arbitrary accepted replay. Fast binder and trim read-preservation
+branches are covered. All 34 theorem audits were independently rebuilt in
+stock Lean 4.33.1 and matched the archived dependency records. These are
+source-tied mathematical models with standard metatheory dependencies, not a
+verified Rust or machine-code execution relation. Native memory, actual
+publication, slow and wide support branches, and whole kernel soundness
+remain open. No production speed claim or Peanlib coverage is awarded.
+
+[M45 direct mutual inductive positivity](refinement-m45-inductive-positivity/README.md)
+proves exact occurrence, application-spine, parameter and universe-list guards,
+with a strict positivity theorem conditional on typed WHNF and valid freshness.
+All 20 stock metatheorems match the independent rebuild.
+[M46 constructor universe and complete parameter-return checks](refinement-m46-constructor/README.md)
+composes these guards with the pinned upstream level proofs and proves that
+an accepted FVar-free raw direct constructor must cross its required parameter
+locals. All 42 recorded audit lines (including unchanged M45 and upstream
+results) match the independent stock rebuild. Typed WHNF, defeq, local context,
+full recursor/nested inductive validation and executable correspondence remain
+explicitly unproved. These proof packages grant no production authority or PA
+source coverage.

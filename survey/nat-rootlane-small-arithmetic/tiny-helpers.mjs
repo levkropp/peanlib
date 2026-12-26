@@ -1,0 +1,21 @@
+import '../../tools/proofs.mjs';
+import {entries,vars,s,add,mul,eq,lt,le,neg,and,imp,impl,conj,all,every,exists,lemma,use,apply,both,left,right,intro,intros,gen,gens,mp,obtain,via,sym,congr,invoke,induct,spec,have,cases,witness,absurd} from '../../tools/calculus.mjs';
+import {refl,zero,weaken,fromEq,strict,change,posSucc,ne,conflict,plus,posMul,unsucc,trans,eqLE,ltLe,leLt,convert,notLe,notLt} from '../../tools/order.mjs';
+import {sub as Sub,quotient as Q} from '../../tools/graphs.mjs';import {divides as dvd,prime as Pr} from '../../tools/sequence.mjs';import {iff,addCan,forward,reverse} from '../../tools/divisibility.mjs';import {subEq} from '../../tools/truncated.mjs';
+const [n,m,k,z,i]=vars('tinyN tinyM tinyK tinyZ tinyI');
+const ge2=le(2,n);const gt1=convert(s(1),n,2,n,'hyp');const ne1=intro(conflict(1,n,gt1,fromEq(n,1,'hyp')));const ne0=intro(conflict(1,n,gt1,convert(n,1,0,1,zero(1),'hyp')));
+lemma('scope_tiny_atleast_one_lt',[n],[ge2],lt(1,n),gt1);
+lemma('scope_tiny_atleast_ne_one',[n],[ge2],neg(eq(n,1)),ne1);
+lemma('scope_tiny_atleast_ne_zero',[n],[ge2],neg(eq(n,0)),ne0);
+const low1=weaken(1,n,gt1);const z0eq=via(add(1,z),via(add(1,0),'ring',congr(i,add(1,i),0,z,sym())),subEq(n,1,z,low1));
+lemma('scope_tiny_atleast_sub_ne_zero',[n,z],[ge2,Sub(n,1,z)],neg(eq(z,0)),intro(mp(eq(n,1),ne1,sym(z0eq))));
+const cov=(m,n)=>and(lt(m,n),all(i,imp(lt(m,i),neg(lt(i,n)))));
+const leftCov=intro(have(le(s(m),n),left(all(i,imp(lt(m,i),neg(lt(i,n))))),eqLE(s(m),n,'hyp',notLt(s(m),n,invoke([i],[lt(m,i)],neg(lt(i,n)),[s(m)],[refl(s(m))],right(lt(m,n)))))));
+const rightCov=intro(both(fromEq(s(m),n,'hyp'),gen(i,intros(2,conflict(i,n,'hyp',convert(n,i,s(m),i,'hyp',sym()))))));
+lemma('scope_tiny_cover_iff',[m,n],[],iff(cov(m,n),eq(s(m),n)),both(leftCov,rightCov));
+lemma('scope_tiny_succ_inj',[m,n],[eq(s(m),s(n))],eq(m,n),addCan(m,n,1,via(s(m),'ring',s(n),'hyp','ring')));
+const divLaw=apply('le_quotient_iff',[n,2,k,m],[posSucc(s(0)),'hyp']);
+lemma('scope_tiny_div_two',[n,m,k],[Q(n,2,k)],iff(le(m,k),le(mul(2,m),n)),divLaw);
+const labels=['scope_tiny_atleast_one_lt','scope_tiny_atleast_ne_one','scope_tiny_atleast_ne_zero','scope_tiny_atleast_sub_ne_zero','scope_tiny_cover_iff','scope_tiny_succ_inj','scope_tiny_div_two','dvd_antisymm','nat_prime_one_lt','nat_prime_two','nat_prime_three'];const formula=id=>{let r=entries.get(id);if(!r)throw Error('missing '+id);return every(r.xs,impl(...r.hs,r.goal))};const pack=xs=>xs.reduceRight((b,a)=>both(a,b));lemma('scope_tiny_bundle',[],[],conj(...labels.map(formula)),pack(labels.map(id=>use(id))));
+export const helpers=[...entries].filter(([id])=>id.startsWith('scope_tiny_')).map(([id,r])=>[id,r.formula,r.script]);
+

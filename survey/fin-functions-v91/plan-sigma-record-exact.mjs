@@ -1,0 +1,21 @@
+import {json} from '../../tools/environment.mjs';
+import {saveCompactPlan} from './plan-compact.mjs';
+const p=json('.work/fin-functions/plans-sigma-any-exact.json')[0],S='Peanlib.ListSigmaMapExact.',A='Peanlib.AListRecordExact.',I='Peanlib.AListUnionExact.',C='Replay.exportedNegative',rows=[],base='∀ {α:Type u} {β:α→Type v} [DecidableEq α] ';
+function add(name,binders,host,ns=S,type=null){rows.push({...p,name,binders,host:ns+host,normalizedType:type===null?null:base+type,listSigmaMapExactSupport:true,aListRecordExactSupport:true})}
+add('List.map_dlookup_eq_find',['α','β','inst','a','l'],'mapFind certificate a l');
+add('List.dlookup_map',['α','γ','β','δ','inst','instG','l','f','hf','g','a'],'dlookupMap certificate f g hf a l');
+add('List.dlookup_map₁',['α','γ','inst','instG','β','l','f','hf','a'],'dlookupMap1 certificate f hf a l');
+add('List.dlookup_map₂',['α','inst','β','δ','l','g','a'],'dlookupMap2 certificate g a l');
+add('List.dlookup_append',['α','β','inst','l','r','a'],'appendLookup certificate l r a');
+add('List.kextract_eq_dlookup_kerase',['α','β','inst','a','l'],'extractEq certificate a l');
+const E=A+'eraseCF '+C+' ',U=A+'unionCF '+C+' ',K=I+'insertCF '+C+' ',X=A+'extractCF '+C+' ';
+add('AList.erase_erase',['α','β','inst','a','b','s'],'eraseErase certificate a b s',A,'(a b:α) (s:AList β), '+E+'b ('+E+'a s)='+E+'a ('+E+'b s)');
+add('AList.insert_insert',['α','β','inst','a','v','w','s'],'insertInsert certificate a v w s',A,'{a:α} {v w:β a} (s:AList β), '+K+'a w ('+K+'a v s)='+K+'a w s');
+add('AList.insert_insert_of_ne',['α','β','inst','a','b','v','w','s','h'],'insertInsertNe certificate a b v w s h',A,'{a b:α} {v:β a} {w:β b} (s:AList β), a≠b → ('+K+'b w ('+K+'a v s)).entries.Perm ('+K+'a v ('+K+'b w s)).entries');
+add('AList.union_erase',['α','β','inst','a','s','t'],'unionErase certificate a s t',A,'(a:α) (s t:AList β), '+E+'a ('+U+'s t)='+U+'('+E+'a s) ('+E+'a t)');
+add('AList.insert_union',['α','β','inst','a','v','s','t'],'insertUnion certificate a v s t',A,'{a:α} {v:β a} {s t:AList β}, '+K+'a v ('+U+'s t)='+U+'('+K+'a v s) t');
+add('AList.extract_eq_lookup_erase',['α','β','inst','a','s'],'extractRecord certificate a s',A,'(a:α) (s:AList β), '+X+'a s=(s.lookup a,'+E+'a s)');
+add('AList.union_assoc',['α','β','inst','s','t','u'],'unionAssoc certificate s t u',A,'{s t u:AList β}, (List.kunion (List.kunion s.entries t.entries) u.entries).Perm (List.kunion s.entries (List.kunion t.entries u.entries))');
+add('AList.union_comm_of_disjoint',['α','β','inst','s','t','h'],'unionCommDisj certificate s t h',A,'{s t:AList β}, (∀ k∈s.entries.keys,k∉t.entries.keys) → (List.kunion s.entries t.entries).Perm (List.kunion t.entries s.entries)');
+const compact=saveCompactPlan('.work/fin-functions/plans-sigma-record-exact.json',rows);
+console.log('compact plan rows',rows.length,'expanded sha256',compact.expandedSHA256);
