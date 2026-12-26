@@ -103,7 +103,13 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
     let mathlibStatus=mapped.length?(mapped.length===declarations.length?'indexed':'partial-index'):
       declarations.some(d=>d.kind==='core')?'core':group==='limits'?'not-in-pin':
       row.externalLinks?.length?'external':'not-listed-in-pin'
-    const result={id,group,title,route,formulation,proof,strength,note,acl2,nqthm,mathlibStatus,
+    // Generic research-lead notes describe an unverified state, not an immutable claim.
+    // Once the linked actual sources are fully audited, derive the note from that same status.
+    const liveNote=note==='Route is a research lead, not a checked equivalence or proof.'
+      ? fullyExact?'The linked original source theorem types have verified PA certificates and fresh stock Lean exact checks.'
+        : fullyEquivalent?'The linked original propositions have verified PA equivalence and checked arithmetic proof evidence.':note
+      :note
+    const result={id,group,title,route,formulation,proof,strength,note:liveNote,acl2,nqthm,mathlibStatus,
       declarations,externalLinks:ext,evidenceLinks:eLinks}
     if(formulationLink)result.formulationLink=formulationLink
     if(group==='top500'){

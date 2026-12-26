@@ -39,6 +39,10 @@ assert.equal(get(live,'top500-2').externalVerification,'reported-independent-che
 assert.equal(get(live,'top500-20').formulation,'mathematically-expressible')
 assert.equal(get(live,'top500-20').proof,'not-verified')
 assert.equal(get(live,'60').proof,'verified')
+assert.equal(get(live,'23').proof,'verified')
+assert.match(get(live,'23').note,/verified PA certificates/)
+for(const r of live.rows.filter(r=>r.strength==='verified-pa'))
+  assert.notEqual(r.note,'Route is a research lead, not a checked equivalence or proof.')
 assert.equal(get(live,'1').proof,'verified-equivalence')
 assert.equal(get(live,'1').formulation,'verified')
 assert.equal(get(live,'1').strength,'verified-pa-equivalent')
@@ -56,6 +60,9 @@ assert.ok(get(live,'5').externalLinks.length>0)
 const base={catalog:loadCatalog(),all:new Map(),compared:new Map(),translated:new Map(),supplemental:{exact:[],pending:[]}}
 const fromEmpty=buildLandmarks(base)
 assert.equal(get(fromEmpty,'60').proof,'not-verified')
+assert.equal(get(fromEmpty,'23').note,'Route is a research lead, not a checked equivalence or proof.')
+const exactPyth={...base,supplemental:{exact:[{name:'PythagoreanTriple.classification'}],pending:[]}}
+assert.match(get(buildLandmarks(exactPyth),'23').note,/verified PA certificates/)
 base.supplemental.pending=[{name:'Nat.gcd_eq_gcd_ab'}]
 assert.equal(get(buildLandmarks(base),'60').proof,'certificate-awaiting-match')
 base.supplemental.pending=[]
