@@ -1,0 +1,134 @@
+   Compiling getrandom v0.4.4
+   Compiling cfg-if v1.0.5
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.17
+   Compiling jobserver v0.1.35
+   Compiling cc v1.13.0
+   Compiling crossbeam-utils v0.8.23
+   Compiling rustversion v1.0.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling crossbeam-deque v0.8.8
+   Compiling constant_time_eq v0.6.2
+   Compiling libc v0.2.191
+   Compiling rayon-core v1.13.0
+   Compiling pkg-config v0.3.34
+   Compiling proc-macro2 v1.0.107
+   Compiling zstd-sys v2.2.0+zstd.1.6.0
+   Compiling blake3 v1.8.9
+   Compiling windows-link v0.2.1
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.229
+   Compiling windows-sys v0.61.2
+   Compiling either v1.19.0
+   Compiling arrayvec v0.7.9
+   Compiling cpufeatures v0.3.1
+   Compiling zmij v1.0.23
+   Compiling rayon v1.12.0
+   Compiling slean-os v0.0.0 (C:\Users\Med\AppData\Local\Temp\slean-typing-refinement-m31\engines\slean-os)
+   Compiling zstd-safe v7.4.2
+   Compiling serde_json v1.0.157
+   Compiling slean-base v0.0.0 (C:\Users\Med\AppData\Local\Temp\slean-typing-refinement-m31\engines\slean-base)
+   Compiling syn v3.0.10
+warning: variable does not need to be mutable
+   --> engines\slean-base\src\replace.rs:101:13
+    |
+101 |         let mut how = File::options();
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `slean-base` (lib) generated 1 warning (run `cargo fix --lib -p slean-base` to apply 1 suggestion)
+   Compiling allocator-api2 v0.2.22
+   Compiling serde v1.0.229
+   Compiling filetime v0.2.30
+   Compiling foldhash v0.2.0
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.2
+   Compiling serde_derive v1.0.229
+   Compiling smallvec v1.16.6
+   Compiling slean-term v0.0.0 (C:\Users\Med\AppData\Local\Temp\slean-typing-refinement-m31\engines\slean-term)
+warning: missing documentation for a method
+   --> engines\slean-term\src\local.rs:109:5
+    |
+109 |     pub fn base(&self) -> &'a Frozen {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: the lint level is defined here
+   --> engines\slean-term\src\lib.rs:44:9
+    |
+ 44 | #![warn(missing_docs)]
+    |         ^^^^^^^^^^^^
+
+warning: `slean-term` (lib) generated 1 warning
+   Compiling zstd v0.13.6
+   Compiling memmap2 v0.9.12
+   Compiling xxhash-rust v0.8.21
+   Compiling tar v0.4.46
+   Compiling slean-test-env v0.0.0 (C:\Users\Med\AppData\Local\Temp\slean-typing-refinement-m31\engines\slean-test-env)
+   Compiling slean-olean v0.0.0 (C:\Users\Med\AppData\Local\Temp\slean-typing-refinement-m31\engines\slean-olean)
+   Compiling slean-pack v0.0.0 (C:\Users\Med\AppData\Local\Temp\slean-typing-refinement-m31\engines\slean-pack)
+   Compiling slean-kernel v0.0.0 (C:\Users\Med\AppData\Local\Temp\slean-typing-refinement-m31\engines\slean-kernel)
+warning: fields `next`, `exprs`, and `vals` are never read
+   --> engines\slean-kernel\src\nbe\trace23.rs:101:5
+    |
+100 | struct Eval29 {
+    |        ------ fields in this struct
+101 |     next:usize,
+    |     ^^^^
+102 |     stack:Vec<usize>,
+103 |     exprs:HashSet<u32>,
+    |     ^^^^^
+104 |     subs:HashSet<u32>,
+105 |     vals:HashSet<u32>,
+    |     ^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `m29_mark` is never used
+   --> engines\slean-kernel\src\nbe\trace23.rs:112:15
+    |
+112 | pub(super) fn m29_mark(k:&str){
+    |               ^^^^^^^^
+
+warning: methods `m29_expr`, `m29_val`, `m29_begin`, and `m29_end` are never used
+   --> engines\slean-kernel\src\nbe\trace23.rs:118:8
+    |
+117 | impl<const OVERLAY:bool,const FLAT:bool,L:EnvLoader> Vk<'_,OVERLAY,FLAT,L>{
+    | -------------------------------------------------------------------------- methods in this implementation
+118 |     fn m29_expr(&self,e:ExprId){
+    |        ^^^^^^^^
+...
+141 |     fn m29_val(&self,v:V){
+    |        ^^^^^^^
+...
+161 |     pub(super) fn m29_begin(&self,e:ExprId,n:&slean_term::ExprNode,env:EnvId,sub:Sub)->usize{
+    |                   ^^^^^^^^^
+...
+170 |     pub(super) fn m29_end(&self,id:usize,out:Option<V>){
+    |                   ^^^^^^^
+
+warning: missing documentation for a function
+  --> engines\slean-kernel\src\nbe\trace23.rs:13:1
+   |
+13 | pub fn begin_trace(){C30.with(|q|*q.borrow_mut()=Capture30::default());E29.with(|e|*e.borrow_mut()=Eval29::default());CAP.with(|c|{a...
+   | ^^^^^^^^^^^^^^^^^^^^
+   |
+note: the lint level is defined here
+  --> engines\slean-kernel\src\lib.rs:20:9
+   |
+20 | #![warn(missing_docs)]
+   |         ^^^^^^^^^^^^
+
+warning: missing documentation for a function
+  --> engines\slean-kernel\src\nbe\trace23.rs:14:1
+   |
+14 | pub fn finish_trace()->Result<Vec<String>,String>{if C30.with(|q|!q.borrow().eval.is_empty()||!q.borrow().inst.is_empty())||E29.with...
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `slean-kernel` (lib) generated 5 warnings
+    Finished `release` profile [optimized] target(s) in 2m 35s

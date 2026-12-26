@@ -1,0 +1,3 @@
+# Fixed quadratic modular characters — signed and finite-product input
+
+The three actual pinned character computational functions χ₄, χ₈ and χ₈′ are definitionally equal in the stock kernel to clean explicit bounded Fin pattern clones. Compiler-generated impossible branches were replaced by elementary arithmetic contradictions. Full independently checked first-order PA finite range and modular parity/remainder laws underlie nine source theorem wrappers (complete Int sign branches, modular cast laws and full finite/product character relation). All native constants in normalized saved proofs are axiom-free; raw source type dependencies (including choice) are explicit and the original typed assignment is independently kernel checked in a fresh import.

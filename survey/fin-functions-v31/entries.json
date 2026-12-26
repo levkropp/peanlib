@@ -1,0 +1,1198 @@
+[
+  {
+    "source": "PNat.find_comp_succ",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n) (h2:∃ n,p (Peanlib.PNatFind.succCF n)), ¬p Peanlib.PNatFind.oneCF→Peanlib.PNatFind.find p h=Peanlib.PNatFind.succCF (Peanlib.PNatFind.find (fun n=>p (Peanlib.PNatFind.succCF n)) h2)",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",2]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]],[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]]]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_dd9600c1a966",
+    "bridgeFile": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_dd9600c1a966.lean",
+    "bridgeSHA256": "51625f2d21ca2376d64b1359f29a3ae896cfded2220ff07d70ad590159190e5b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFindClean.lean",
+        "sha256": "81053451103bb72729b0233efc42869fdfa1107499cd06a8a2ff26b1117f1755",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinPredicateSupport.lean",
+        "sha256": "a4699202b09ea33dabece0e4af2e68fb9207f5cda88b94ae101e05e8e42e67d4",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindClean.lean",
+        "sha256": "1991eae2cb83f0f1fe207920a04b42f2e00544b082bfb4fa04da16b1e1b23f5a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindPA.lean",
+        "sha256": "f1ef85743fadae5e52eac5377baa51e883657a4d6f7405da9ad143cd960634ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/PNatFind.lean",
+        "sha256": "50200cee3a1a99cd2882054372c0c10612f3902c331aab35eada06ba7b1d5f42",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/evidence.json",
+      "task_sha256": "3e9b2d69b14735b5f92d9f3d93f4e633e7a61ad26255f392debd0d3b537a5507",
+      "proof_sha256": "cbab6d0b35fb9076b421efa8e85f7f836083d1cfe90262fc0b6bd96e28f8823c",
+      "replay_sha256": "43ecf71de19d3ab313762b2abce1f54778878e912e1d09aaad251feab032c46c",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_dd9600c1a966",
+        "comparison_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_dd9600c1a966.lean",
+        "comparison_sha256": "51625f2d21ca2376d64b1359f29a3ae896cfded2220ff07d70ad590159190e5b",
+        "fresh_import_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/CheckFinFunctionExactNormalized_dd9600c1a966.lean",
+        "fresh_import_sha256": "b9115ea658026230ac1170db6779178741201c9f2c3ebe5801dd9206e00dfbb9",
+        "fresh_import_report_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/ExactImportNormalized_dd9600c1a966.log",
+        "fresh_import_report_sha256": "92bd2f7099a251bbd3522d4d5393b59ba5ef3e07430c66ac9ee73b9cf304b204",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n) (h2:∃ n,p (Peanlib.PNatFind.succCF n)), ¬p Peanlib.PNatFind.oneCF→Peanlib.PNatFind.find p h=Peanlib.PNatFind.succCF (Peanlib.PNatFind.find (fun n=>p (Peanlib.PNatFind.succCF n)) h2)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "PNat.find_eq_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n) {m:PNat}, Peanlib.PNatFind.find p h=m ↔ p m ∧ ∀ n:PNat,n.val<m.val→¬p n",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",2]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]],[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]]]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_b9a8caf8d345",
+    "bridgeFile": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_b9a8caf8d345.lean",
+    "bridgeSHA256": "4c71857f6797580d88e38e98e9753702974ecbb2845d2317a899f79e680662c6",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFindClean.lean",
+        "sha256": "81053451103bb72729b0233efc42869fdfa1107499cd06a8a2ff26b1117f1755",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinPredicateSupport.lean",
+        "sha256": "a4699202b09ea33dabece0e4af2e68fb9207f5cda88b94ae101e05e8e42e67d4",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindClean.lean",
+        "sha256": "1991eae2cb83f0f1fe207920a04b42f2e00544b082bfb4fa04da16b1e1b23f5a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindPA.lean",
+        "sha256": "f1ef85743fadae5e52eac5377baa51e883657a4d6f7405da9ad143cd960634ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/PNatFind.lean",
+        "sha256": "50200cee3a1a99cd2882054372c0c10612f3902c331aab35eada06ba7b1d5f42",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/evidence.json",
+      "task_sha256": "3e9b2d69b14735b5f92d9f3d93f4e633e7a61ad26255f392debd0d3b537a5507",
+      "proof_sha256": "cbab6d0b35fb9076b421efa8e85f7f836083d1cfe90262fc0b6bd96e28f8823c",
+      "replay_sha256": "43ecf71de19d3ab313762b2abce1f54778878e912e1d09aaad251feab032c46c",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_b9a8caf8d345",
+        "comparison_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_b9a8caf8d345.lean",
+        "comparison_sha256": "4c71857f6797580d88e38e98e9753702974ecbb2845d2317a899f79e680662c6",
+        "fresh_import_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/CheckFinFunctionExactNormalized_b9a8caf8d345.lean",
+        "fresh_import_sha256": "4c7fba8254df4284dc4e5c75eea0cd08d3a73a527f9fe5e236ab2231ea595622",
+        "fresh_import_report_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/ExactImportNormalized_b9a8caf8d345.log",
+        "fresh_import_report_sha256": "c3072f81187275f1b50c1817562bd7045b5ff8d3073ad4fb4847e784b4e0386c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n) {m:PNat}, Peanlib.PNatFind.find p h=m ↔ p m ∧ ∀ n:PNat,n.val<m.val→¬p n",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "PNat.find_eq_one",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n), Peanlib.PNatFind.find p h=Peanlib.PNatFind.oneCF ↔ p Peanlib.PNatFind.oneCF",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",2]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]],[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]]]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_99d12763bdc9",
+    "bridgeFile": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_99d12763bdc9.lean",
+    "bridgeSHA256": "8f877cc19d3d30c39ef076ff18eb52cff8a47b41efd33b220ce801f30ff463c5",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFindClean.lean",
+        "sha256": "81053451103bb72729b0233efc42869fdfa1107499cd06a8a2ff26b1117f1755",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinPredicateSupport.lean",
+        "sha256": "a4699202b09ea33dabece0e4af2e68fb9207f5cda88b94ae101e05e8e42e67d4",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindClean.lean",
+        "sha256": "1991eae2cb83f0f1fe207920a04b42f2e00544b082bfb4fa04da16b1e1b23f5a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindPA.lean",
+        "sha256": "f1ef85743fadae5e52eac5377baa51e883657a4d6f7405da9ad143cd960634ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/PNatFind.lean",
+        "sha256": "50200cee3a1a99cd2882054372c0c10612f3902c331aab35eada06ba7b1d5f42",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/evidence.json",
+      "task_sha256": "3e9b2d69b14735b5f92d9f3d93f4e633e7a61ad26255f392debd0d3b537a5507",
+      "proof_sha256": "cbab6d0b35fb9076b421efa8e85f7f836083d1cfe90262fc0b6bd96e28f8823c",
+      "replay_sha256": "43ecf71de19d3ab313762b2abce1f54778878e912e1d09aaad251feab032c46c",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_99d12763bdc9",
+        "comparison_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_99d12763bdc9.lean",
+        "comparison_sha256": "8f877cc19d3d30c39ef076ff18eb52cff8a47b41efd33b220ce801f30ff463c5",
+        "fresh_import_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/CheckFinFunctionExactNormalized_99d12763bdc9.lean",
+        "fresh_import_sha256": "d97c262bc62a75b9376929b1737492d39de101e554a33cabb8da97d51d797869",
+        "fresh_import_report_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/ExactImportNormalized_99d12763bdc9.log",
+        "fresh_import_report_sha256": "5e8eb07c56bf37f40a07ed5cf291ad85ee389fdf3e65e5b33f09db11a58325e8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n), Peanlib.PNatFind.find p h=Peanlib.PNatFind.oneCF ↔ p Peanlib.PNatFind.oneCF",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "PNat.find_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {p:PNat→Prop} [inst:DecidablePred p] {n:PNat} {h:∃ n,p n}, p n→(Peanlib.PNatFind.find p h).val≤n.val",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",2]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]],[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]]]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_73e72c4da152",
+    "bridgeFile": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_73e72c4da152.lean",
+    "bridgeSHA256": "10a698567830df819f9b5b9166cf3ca63264238010e5d9ef8158e23ec18054aa",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFindClean.lean",
+        "sha256": "81053451103bb72729b0233efc42869fdfa1107499cd06a8a2ff26b1117f1755",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinPredicateSupport.lean",
+        "sha256": "a4699202b09ea33dabece0e4af2e68fb9207f5cda88b94ae101e05e8e42e67d4",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindClean.lean",
+        "sha256": "1991eae2cb83f0f1fe207920a04b42f2e00544b082bfb4fa04da16b1e1b23f5a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindPA.lean",
+        "sha256": "f1ef85743fadae5e52eac5377baa51e883657a4d6f7405da9ad143cd960634ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/PNatFind.lean",
+        "sha256": "50200cee3a1a99cd2882054372c0c10612f3902c331aab35eada06ba7b1d5f42",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/evidence.json",
+      "task_sha256": "3e9b2d69b14735b5f92d9f3d93f4e633e7a61ad26255f392debd0d3b537a5507",
+      "proof_sha256": "cbab6d0b35fb9076b421efa8e85f7f836083d1cfe90262fc0b6bd96e28f8823c",
+      "replay_sha256": "43ecf71de19d3ab313762b2abce1f54778878e912e1d09aaad251feab032c46c",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_73e72c4da152",
+        "comparison_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_73e72c4da152.lean",
+        "comparison_sha256": "10a698567830df819f9b5b9166cf3ca63264238010e5d9ef8158e23ec18054aa",
+        "fresh_import_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/CheckFinFunctionExactNormalized_73e72c4da152.lean",
+        "fresh_import_sha256": "2b2f29a050b93a1ef26019f3b569e0bf9053a818e55574265c2430fa13e9b492",
+        "fresh_import_report_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/ExactImportNormalized_73e72c4da152.log",
+        "fresh_import_report_sha256": "bf23591855c957fee31fcccc8b31e13f3044653f7ade9520a4feecd7abceb755",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {p:PNat→Prop} [inst:DecidablePred p] {n:PNat} {h:∃ n,p n}, p n→(Peanlib.PNatFind.find p h).val≤n.val",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "PNat.find_le_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n) (n:PNat), (Peanlib.PNatFind.find p h).val≤n.val ↔ ∃ m:PNat,m.val≤n.val ∧ p m",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",2]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]],[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]]]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_c8f9dfbec6cb",
+    "bridgeFile": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_c8f9dfbec6cb.lean",
+    "bridgeSHA256": "e4eb79b25ff24b3d599d157bb35b9d204b4bc941dc5c27263daeb8be8e5945fb",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFindClean.lean",
+        "sha256": "81053451103bb72729b0233efc42869fdfa1107499cd06a8a2ff26b1117f1755",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinPredicateSupport.lean",
+        "sha256": "a4699202b09ea33dabece0e4af2e68fb9207f5cda88b94ae101e05e8e42e67d4",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindClean.lean",
+        "sha256": "1991eae2cb83f0f1fe207920a04b42f2e00544b082bfb4fa04da16b1e1b23f5a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindPA.lean",
+        "sha256": "f1ef85743fadae5e52eac5377baa51e883657a4d6f7405da9ad143cd960634ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/PNatFind.lean",
+        "sha256": "50200cee3a1a99cd2882054372c0c10612f3902c331aab35eada06ba7b1d5f42",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/evidence.json",
+      "task_sha256": "3e9b2d69b14735b5f92d9f3d93f4e633e7a61ad26255f392debd0d3b537a5507",
+      "proof_sha256": "cbab6d0b35fb9076b421efa8e85f7f836083d1cfe90262fc0b6bd96e28f8823c",
+      "replay_sha256": "43ecf71de19d3ab313762b2abce1f54778878e912e1d09aaad251feab032c46c",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_c8f9dfbec6cb",
+        "comparison_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_c8f9dfbec6cb.lean",
+        "comparison_sha256": "e4eb79b25ff24b3d599d157bb35b9d204b4bc941dc5c27263daeb8be8e5945fb",
+        "fresh_import_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/CheckFinFunctionExactNormalized_c8f9dfbec6cb.lean",
+        "fresh_import_sha256": "1467d1aa372d76752bd36fb75b243438b032734af0c5c82bb68823174d7de1fa",
+        "fresh_import_report_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/ExactImportNormalized_c8f9dfbec6cb.log",
+        "fresh_import_report_sha256": "e7742baf003cd8a8d3a363db4ea8d79310a644b04d88ab7c2ad1702874f01dfe",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n) (n:PNat), (Peanlib.PNatFind.find p h).val≤n.val ↔ ∃ m:PNat,m.val≤n.val ∧ p m",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "PNat.find_lt_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n) (n:PNat), (Peanlib.PNatFind.find p h).val<n.val ↔ ∃ m:PNat,m.val<n.val ∧ p m",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",2]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]],[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]]]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_62d3e6b0e3ec",
+    "bridgeFile": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_62d3e6b0e3ec.lean",
+    "bridgeSHA256": "15c98a4a7efbb3aca8c4b9dce4a2354064b7963a45d80a86cabf5f0e290b57b2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFindClean.lean",
+        "sha256": "81053451103bb72729b0233efc42869fdfa1107499cd06a8a2ff26b1117f1755",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinPredicateSupport.lean",
+        "sha256": "a4699202b09ea33dabece0e4af2e68fb9207f5cda88b94ae101e05e8e42e67d4",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindClean.lean",
+        "sha256": "1991eae2cb83f0f1fe207920a04b42f2e00544b082bfb4fa04da16b1e1b23f5a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindPA.lean",
+        "sha256": "f1ef85743fadae5e52eac5377baa51e883657a4d6f7405da9ad143cd960634ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/PNatFind.lean",
+        "sha256": "50200cee3a1a99cd2882054372c0c10612f3902c331aab35eada06ba7b1d5f42",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/evidence.json",
+      "task_sha256": "3e9b2d69b14735b5f92d9f3d93f4e633e7a61ad26255f392debd0d3b537a5507",
+      "proof_sha256": "cbab6d0b35fb9076b421efa8e85f7f836083d1cfe90262fc0b6bd96e28f8823c",
+      "replay_sha256": "43ecf71de19d3ab313762b2abce1f54778878e912e1d09aaad251feab032c46c",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_62d3e6b0e3ec",
+        "comparison_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_62d3e6b0e3ec.lean",
+        "comparison_sha256": "15c98a4a7efbb3aca8c4b9dce4a2354064b7963a45d80a86cabf5f0e290b57b2",
+        "fresh_import_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/CheckFinFunctionExactNormalized_62d3e6b0e3ec.lean",
+        "fresh_import_sha256": "64b1e563ed1ad8cf76b3a8c3c028527879c1b851f9a3c22cf7606740e19bf7ef",
+        "fresh_import_report_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/ExactImportNormalized_62d3e6b0e3ec.log",
+        "fresh_import_report_sha256": "1563d792ea4c50dd6caed2e558d0d6342e2deb2cc4e765165a754d7826dfdfa4",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n) (n:PNat), (Peanlib.PNatFind.find p h).val<n.val ↔ ∃ m:PNat,m.val<n.val ∧ p m",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "PNat.find_min",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n) {m:PNat}, m.val<(Peanlib.PNatFind.find p h).val→¬p m",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",2]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]],[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]]]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_cb0f147c8302",
+    "bridgeFile": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_cb0f147c8302.lean",
+    "bridgeSHA256": "ba15080bbdc2bf5c8b3c9c5b168028dcba9375fe62b4c83fe3820bf1d18ad608",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFindClean.lean",
+        "sha256": "81053451103bb72729b0233efc42869fdfa1107499cd06a8a2ff26b1117f1755",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinPredicateSupport.lean",
+        "sha256": "a4699202b09ea33dabece0e4af2e68fb9207f5cda88b94ae101e05e8e42e67d4",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindClean.lean",
+        "sha256": "1991eae2cb83f0f1fe207920a04b42f2e00544b082bfb4fa04da16b1e1b23f5a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindPA.lean",
+        "sha256": "f1ef85743fadae5e52eac5377baa51e883657a4d6f7405da9ad143cd960634ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/PNatFind.lean",
+        "sha256": "50200cee3a1a99cd2882054372c0c10612f3902c331aab35eada06ba7b1d5f42",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/evidence.json",
+      "task_sha256": "3e9b2d69b14735b5f92d9f3d93f4e633e7a61ad26255f392debd0d3b537a5507",
+      "proof_sha256": "cbab6d0b35fb9076b421efa8e85f7f836083d1cfe90262fc0b6bd96e28f8823c",
+      "replay_sha256": "43ecf71de19d3ab313762b2abce1f54778878e912e1d09aaad251feab032c46c",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_cb0f147c8302",
+        "comparison_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_cb0f147c8302.lean",
+        "comparison_sha256": "ba15080bbdc2bf5c8b3c9c5b168028dcba9375fe62b4c83fe3820bf1d18ad608",
+        "fresh_import_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/CheckFinFunctionExactNormalized_cb0f147c8302.lean",
+        "fresh_import_sha256": "b721a3d129645184e6a14ca5eb91d1c9570166258ecac5ccd49d92fbfdea1665",
+        "fresh_import_report_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/ExactImportNormalized_cb0f147c8302.log",
+        "fresh_import_report_sha256": "2560db6354db0e6cc2488c25f8cf4267e9d101d45c99bc41b332e507f2f633ff",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n) {m:PNat}, m.val<(Peanlib.PNatFind.find p h).val→¬p m",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "PNat.find_min'",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n) {m:PNat}, p m→(Peanlib.PNatFind.find p h).val≤m.val",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",2]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]],[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]]]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_4def94ec3e32",
+    "bridgeFile": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_4def94ec3e32.lean",
+    "bridgeSHA256": "8134a8885ae197fde6aeccf021c213e1513a671b3110305229a568759768a1d7",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFindClean.lean",
+        "sha256": "81053451103bb72729b0233efc42869fdfa1107499cd06a8a2ff26b1117f1755",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinPredicateSupport.lean",
+        "sha256": "a4699202b09ea33dabece0e4af2e68fb9207f5cda88b94ae101e05e8e42e67d4",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindClean.lean",
+        "sha256": "1991eae2cb83f0f1fe207920a04b42f2e00544b082bfb4fa04da16b1e1b23f5a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindPA.lean",
+        "sha256": "f1ef85743fadae5e52eac5377baa51e883657a4d6f7405da9ad143cd960634ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/PNatFind.lean",
+        "sha256": "50200cee3a1a99cd2882054372c0c10612f3902c331aab35eada06ba7b1d5f42",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/evidence.json",
+      "task_sha256": "3e9b2d69b14735b5f92d9f3d93f4e633e7a61ad26255f392debd0d3b537a5507",
+      "proof_sha256": "cbab6d0b35fb9076b421efa8e85f7f836083d1cfe90262fc0b6bd96e28f8823c",
+      "replay_sha256": "43ecf71de19d3ab313762b2abce1f54778878e912e1d09aaad251feab032c46c",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_4def94ec3e32",
+        "comparison_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_4def94ec3e32.lean",
+        "comparison_sha256": "8134a8885ae197fde6aeccf021c213e1513a671b3110305229a568759768a1d7",
+        "fresh_import_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/CheckFinFunctionExactNormalized_4def94ec3e32.lean",
+        "fresh_import_sha256": "7a312d6266a24938d51a3f6582d526a6de5412fc3dece0205cffb092664f3865",
+        "fresh_import_report_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/ExactImportNormalized_4def94ec3e32.log",
+        "fresh_import_report_sha256": "357c0bc170df8afb8920359ec7ab3717d8298782c3988b76b4e21bbbede67f7c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n) {m:PNat}, p m→(Peanlib.PNatFind.find p h).val≤m.val",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "PNat.find_mono",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {p q:PNat→Prop} [inst:DecidablePred p] [inst2:DecidablePred q], (∀ n,q n→p n)→∀ {hp:∃ n,p n} {hq:∃ n,q n}, (Peanlib.PNatFind.find p hp).val≤(Peanlib.PNatFind.find q hq).val",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",2]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]],[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]]]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_4ad383990a79",
+    "bridgeFile": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_4ad383990a79.lean",
+    "bridgeSHA256": "edc4ff42fb88a96619f41d98044eb433a82bce8ec6bb5d8650503192530b2edf",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFindClean.lean",
+        "sha256": "81053451103bb72729b0233efc42869fdfa1107499cd06a8a2ff26b1117f1755",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinPredicateSupport.lean",
+        "sha256": "a4699202b09ea33dabece0e4af2e68fb9207f5cda88b94ae101e05e8e42e67d4",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindClean.lean",
+        "sha256": "1991eae2cb83f0f1fe207920a04b42f2e00544b082bfb4fa04da16b1e1b23f5a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindPA.lean",
+        "sha256": "f1ef85743fadae5e52eac5377baa51e883657a4d6f7405da9ad143cd960634ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/PNatFind.lean",
+        "sha256": "50200cee3a1a99cd2882054372c0c10612f3902c331aab35eada06ba7b1d5f42",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/evidence.json",
+      "task_sha256": "3e9b2d69b14735b5f92d9f3d93f4e633e7a61ad26255f392debd0d3b537a5507",
+      "proof_sha256": "cbab6d0b35fb9076b421efa8e85f7f836083d1cfe90262fc0b6bd96e28f8823c",
+      "replay_sha256": "43ecf71de19d3ab313762b2abce1f54778878e912e1d09aaad251feab032c46c",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_4ad383990a79",
+        "comparison_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_4ad383990a79.lean",
+        "comparison_sha256": "edc4ff42fb88a96619f41d98044eb433a82bce8ec6bb5d8650503192530b2edf",
+        "fresh_import_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/CheckFinFunctionExactNormalized_4ad383990a79.lean",
+        "fresh_import_sha256": "6d174262647071df89815b486db1f24d0bc8b31f75032454fb95d79a50aad703",
+        "fresh_import_report_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/ExactImportNormalized_4ad383990a79.log",
+        "fresh_import_report_sha256": "01cd075642d2c5366b13df56d83be5455b13e7b46347a9b5e3325784c553a047",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {p q:PNat→Prop} [inst:DecidablePred p] [inst2:DecidablePred q], (∀ n,q n→p n)→∀ {hp:∃ n,p n} {hq:∃ n,q n}, (Peanlib.PNatFind.find p hp).val≤(Peanlib.PNatFind.find q hq).val",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "PNat.find_spec",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n), p (Peanlib.PNatFind.find p h)",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",2]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]],[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]]]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_76da0aeeee4d",
+    "bridgeFile": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_76da0aeeee4d.lean",
+    "bridgeSHA256": "2eb67443ead2bd0645c7a29a6034d280075b95875941d8be77e26a0bc8a82c76",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFindClean.lean",
+        "sha256": "81053451103bb72729b0233efc42869fdfa1107499cd06a8a2ff26b1117f1755",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinPredicateSupport.lean",
+        "sha256": "a4699202b09ea33dabece0e4af2e68fb9207f5cda88b94ae101e05e8e42e67d4",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindClean.lean",
+        "sha256": "1991eae2cb83f0f1fe207920a04b42f2e00544b082bfb4fa04da16b1e1b23f5a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindPA.lean",
+        "sha256": "f1ef85743fadae5e52eac5377baa51e883657a4d6f7405da9ad143cd960634ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/PNatFind.lean",
+        "sha256": "50200cee3a1a99cd2882054372c0c10612f3902c331aab35eada06ba7b1d5f42",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/evidence.json",
+      "task_sha256": "3e9b2d69b14735b5f92d9f3d93f4e633e7a61ad26255f392debd0d3b537a5507",
+      "proof_sha256": "cbab6d0b35fb9076b421efa8e85f7f836083d1cfe90262fc0b6bd96e28f8823c",
+      "replay_sha256": "43ecf71de19d3ab313762b2abce1f54778878e912e1d09aaad251feab032c46c",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_76da0aeeee4d",
+        "comparison_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_76da0aeeee4d.lean",
+        "comparison_sha256": "2eb67443ead2bd0645c7a29a6034d280075b95875941d8be77e26a0bc8a82c76",
+        "fresh_import_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/CheckFinFunctionExactNormalized_76da0aeeee4d.lean",
+        "fresh_import_sha256": "a4979a7d758d0d0c6880bfce17b26033e3ca39d719f95e4986d7067ef9fe0e5a",
+        "fresh_import_report_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/ExactImportNormalized_76da0aeeee4d.log",
+        "fresh_import_report_sha256": "a1b150338f3566a3f8120de07d8f286e0bd34497db38702e08b53c392f2c8673",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n), p (Peanlib.PNatFind.find p h)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "PNat.le_find_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n) (n:PNat), n.val≤(Peanlib.PNatFind.find p h).val ↔ ∀ m:PNat,m.val<n.val→¬p m",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",2]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]],[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]]]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_b9934046f982",
+    "bridgeFile": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_b9934046f982.lean",
+    "bridgeSHA256": "c76f69b98ca180ef9585c716ab66eaaa8e8c53d47c1b0342de808d0f9026abb4",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFindClean.lean",
+        "sha256": "81053451103bb72729b0233efc42869fdfa1107499cd06a8a2ff26b1117f1755",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinPredicateSupport.lean",
+        "sha256": "a4699202b09ea33dabece0e4af2e68fb9207f5cda88b94ae101e05e8e42e67d4",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindClean.lean",
+        "sha256": "1991eae2cb83f0f1fe207920a04b42f2e00544b082bfb4fa04da16b1e1b23f5a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindPA.lean",
+        "sha256": "f1ef85743fadae5e52eac5377baa51e883657a4d6f7405da9ad143cd960634ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/PNatFind.lean",
+        "sha256": "50200cee3a1a99cd2882054372c0c10612f3902c331aab35eada06ba7b1d5f42",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/evidence.json",
+      "task_sha256": "3e9b2d69b14735b5f92d9f3d93f4e633e7a61ad26255f392debd0d3b537a5507",
+      "proof_sha256": "cbab6d0b35fb9076b421efa8e85f7f836083d1cfe90262fc0b6bd96e28f8823c",
+      "replay_sha256": "43ecf71de19d3ab313762b2abce1f54778878e912e1d09aaad251feab032c46c",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_b9934046f982",
+        "comparison_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_b9934046f982.lean",
+        "comparison_sha256": "c76f69b98ca180ef9585c716ab66eaaa8e8c53d47c1b0342de808d0f9026abb4",
+        "fresh_import_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/CheckFinFunctionExactNormalized_b9934046f982.lean",
+        "fresh_import_sha256": "1ea1c8f9510d82d10e7ea8d8a14cb994a5792db4e588a6db85cbf2edf36aacc5",
+        "fresh_import_report_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/ExactImportNormalized_b9934046f982.log",
+        "fresh_import_report_sha256": "fc58b21e848df9085a8f5442422c219cee7a8de1345027eace7e83bc8a9118f8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n) (n:PNat), n.val≤(Peanlib.PNatFind.find p h).val ↔ ∀ m:PNat,m.val<n.val→¬p m",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "PNat.lt_find_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n) (n:PNat), n.val<(Peanlib.PNatFind.find p h).val ↔ ∀ m:PNat,m.val≤n.val→¬p m",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",2]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]],[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]]]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_dd2e4e3dbc81",
+    "bridgeFile": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_dd2e4e3dbc81.lean",
+    "bridgeSHA256": "444a56aed4ffe4647726d18032c674b35e03a417b18ff19013ccca61ebe1488b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFindClean.lean",
+        "sha256": "81053451103bb72729b0233efc42869fdfa1107499cd06a8a2ff26b1117f1755",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinPredicateSupport.lean",
+        "sha256": "a4699202b09ea33dabece0e4af2e68fb9207f5cda88b94ae101e05e8e42e67d4",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindClean.lean",
+        "sha256": "1991eae2cb83f0f1fe207920a04b42f2e00544b082bfb4fa04da16b1e1b23f5a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindPA.lean",
+        "sha256": "f1ef85743fadae5e52eac5377baa51e883657a4d6f7405da9ad143cd960634ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/PNatFind.lean",
+        "sha256": "50200cee3a1a99cd2882054372c0c10612f3902c331aab35eada06ba7b1d5f42",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/evidence.json",
+      "task_sha256": "3e9b2d69b14735b5f92d9f3d93f4e633e7a61ad26255f392debd0d3b537a5507",
+      "proof_sha256": "cbab6d0b35fb9076b421efa8e85f7f836083d1cfe90262fc0b6bd96e28f8823c",
+      "replay_sha256": "43ecf71de19d3ab313762b2abce1f54778878e912e1d09aaad251feab032c46c",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_dd2e4e3dbc81",
+        "comparison_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_dd2e4e3dbc81.lean",
+        "comparison_sha256": "444a56aed4ffe4647726d18032c674b35e03a417b18ff19013ccca61ebe1488b",
+        "fresh_import_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/CheckFinFunctionExactNormalized_dd2e4e3dbc81.lean",
+        "fresh_import_sha256": "800f01d5c7b862594baea3362642dbeccf5d8614e5b478396a6104799a1e5e80",
+        "fresh_import_report_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/ExactImportNormalized_dd2e4e3dbc81.log",
+        "fresh_import_report_sha256": "4a5b3656d6ae74515d96535411e903652785bcfd6727109025d7acc45aba4f78",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n) (n:PNat), n.val<(Peanlib.PNatFind.find p h).val ↔ ∀ m:PNat,m.val≤n.val→¬p m",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "PNat.one_le_find",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n), 1<(Peanlib.PNatFind.find p h).val ↔ ¬p Peanlib.PNatFind.oneCF",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",2]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]],[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]]]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",1]],[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",3]]]],1]]]],[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"not\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],1]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_cc0e12ce516b",
+    "bridgeFile": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_cc0e12ce516b.lean",
+    "bridgeSHA256": "ef5d05226fa168e9fc00303ea157d7276d5c1955ed460ce765561d233c5f72f0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFindClean.lean",
+        "sha256": "81053451103bb72729b0233efc42869fdfa1107499cd06a8a2ff26b1117f1755",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinPredicateSupport.lean",
+        "sha256": "a4699202b09ea33dabece0e4af2e68fb9207f5cda88b94ae101e05e8e42e67d4",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindClean.lean",
+        "sha256": "1991eae2cb83f0f1fe207920a04b42f2e00544b082bfb4fa04da16b1e1b23f5a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/NatFindPA.lean",
+        "sha256": "f1ef85743fadae5e52eac5377baa51e883657a4d6f7405da9ad143cd960634ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/PNatFind.lean",
+        "sha256": "50200cee3a1a99cd2882054372c0c10612f3902c331aab35eada06ba7b1d5f42",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/evidence.json",
+      "task_sha256": "3e9b2d69b14735b5f92d9f3d93f4e633e7a61ad26255f392debd0d3b537a5507",
+      "proof_sha256": "cbab6d0b35fb9076b421efa8e85f7f836083d1cfe90262fc0b6bd96e28f8823c",
+      "replay_sha256": "43ecf71de19d3ab313762b2abce1f54778878e912e1d09aaad251feab032c46c",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_cc0e12ce516b",
+        "comparison_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/FinFunctionExactNormalized_cc0e12ce516b.lean",
+        "comparison_sha256": "ef5d05226fa168e9fc00303ea157d7276d5c1955ed460ce765561d233c5f72f0",
+        "fresh_import_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/CheckFinFunctionExactNormalized_cc0e12ce516b.lean",
+        "fresh_import_sha256": "411b77e4e4061cdff2c9ea49585d7f90b7a5c53c80b00e48bb5668d239ce4d90",
+        "fresh_import_report_path": "survey/fin-functions-v31/evidence/finfind_3e9b2d69b14735b5/ExactImportNormalized_cc0e12ce516b.log",
+        "fresh_import_report_sha256": "111b7412202667c76d399992b81382159fa5d5faf44f74886c826b153544658b",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {p:PNat→Prop} [inst:DecidablePred p] (h:∃ n,p n), 1<(Peanlib.PNatFind.find p h).val ↔ ¬p Peanlib.PNatFind.oneCF",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  }
+]

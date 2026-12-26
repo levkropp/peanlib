@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "padicValRat.pow",
+      "sourceKind": "theorem",
+      "encodingRoute": "signed-rational-pow-full-domain-valuation-projected-coordinates",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ {p : Nat} [_hp : Fact (Peanlib.MathlibView.prime p)] (q : Rat) {k : Nat}, Int.ofNat (V p (Int.pow q.num k).natAbs) - Int.ofNat (V p (Nat.pow q.den k)) = Int.ofNat k * R p q",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"prime\",[\"v\",2]],[\"=\",[\"valuation\",[\"v\",2],[\"pow\",[\"v\",1],[\"v\",0]]],[\"*\",[\"v\",0],[\"valuation\",[\"v\",2],[\"v\",1]]]]]]]]",
+      "bridge": "Peanlib.RatValuation.powExact",
+      "bridgeFile": "survey/rat-valuation-pow-projection/evidence/ExactPow.lean",
+      "bridgeSHA256": "9845fc38956e8364a9725532549f141d6e88842192bb1bfbb866a834889198ba",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-factorization-sixth/evidence/struct_4a82e3ca510ad8a4/GraphBridge.lean",
+          "sha256": "9dcc8fca84ac6ec39b5d4337999e3c326e2b554998a43f75e0e6d556e5bcc6fa",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-valuation-pow-projection/evidence/RatValSupport.lean",
+          "sha256": "4e7db6a15ac3d6cd406f2fd62574e7600bafcf6d6bc9826f9f9729ff0ba80bbc",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-valuation-pow-projection/evidence/InverseSupport.lean",
+          "sha256": "08b71a682b3029688c0f84deaaf82ecf61a78198d59c64ef424ec71ea4d6d5f0",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-valuation-pow-projection/evidence/PowSupport.lean",
+          "sha256": "3eae16d786866d3d1d95514a10ca671bb460d5e82fc381f6cbd1d63f6ce396ab",
+          "axioms": []
+        }
+      ],
+      "graphSupport": [
+        {
+          "id": "power_total",
+          "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+          "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/nat-factorization-sixth/evidence/struct_4a82e3ca510ad8a4/evidence.json",
+        "task_sha256": "4a82e3ca510ad8a41f92f05ae4c625ff1917e68ca072878a6b9bbe378680e242",
+        "proof_sha256": "29a5d52e4b33714fef2d4943bbdc2e4488ffe099f1704d8531222c1a4f1f239f",
+        "replay_sha256": "f02d416ddf012b9aec679166c99a04237cf0f20f4b5ff56e9f1893703aa91a84",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.RatValuation.powExact",
+          "comparison_path": "survey/rat-valuation-pow-projection/evidence/ExactPow.lean",
+          "comparison_sha256": "9845fc38956e8364a9725532549f141d6e88842192bb1bfbb866a834889198ba",
+          "fresh_import_path": "survey/rat-valuation-pow-projection/evidence/FreshPow.lean",
+          "fresh_import_sha256": "858e7327f19e7c21bd2ed174856540ce47945d1282bb6e7d45a8c5751f30c7ca",
+          "fresh_import_report_path": "survey/rat-valuation-pow-projection/evidence/FreshPow.lean.log",
+          "fresh_import_report_sha256": "0cf16d913410525117afb5a9459d8475c4c4db28feaa95091472617bf37c4cb0",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ {p : Nat} [_hp : Fact (Peanlib.MathlibView.prime p)] (q : Rat) {k : Nat}, Int.ofNat (V p (Int.pow q.num k).natAbs) - Int.ofNat (V p (Nat.pow q.den k)) = Int.ofNat k * R p q",
+          "fresh_check_kind": "kernel_defeq_typed_let"
+        }
+      },
+      "reusedPAAnchor": "padicValNat.pow"
+    }
+  ]
+}

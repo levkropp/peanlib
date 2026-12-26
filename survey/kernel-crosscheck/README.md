@@ -385,3 +385,11 @@ the exact authenticated declaration header and proof typing in the
 independent model. General native success, unsupported reduction rules,
 source-observer fidelity and machine-code correctness are not proved.
 This is a fail-closed model milestone, not production proof credit.
+
+[M32 restricted lazy-delta conversion](refinement-m32-delta/README.md)
+checks a complete seven-frame actual native conversion subtree with
+independent exact stock `id`, `Unit` and PUnit singleton authority. Its
+stock proof establishes the exact source root equality and rejects five
+tampered cases. The rest of the native theorem trace and general native
+acceptance remain unproved; the carry trace identifies ordinary recursor
+and iota reduction as remaining high-value targets. No production credit.

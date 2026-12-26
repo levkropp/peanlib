@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "padicValRat.mul",
+      "sourceKind": "theorem",
+      "encodingRoute": "signed-rational-mul-full-domain-valuation-projected-coordinates",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {p : Nat} [_hp : Fact (Peanlib.MathlibView.prime p)] {q r : Rat}, q ≠ rint 0 → r ≠ rint 0 → Int.ofNat (V p (mn q r).natAbs) - Int.ofNat (V p (md q r)) = R p q + R p r",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"prime\",[\"v\",2]],[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"num\",\"0\"]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],[\"num\",\"0\"]]],[\"=\",[\"valuation\",[\"v\",2],[\"*\",[\"v\",1],[\"v\",0]]],[\"+\",[\"valuation\",[\"v\",2],[\"v\",1]],[\"valuation\",[\"v\",2],[\"v\",0]]]]]]]]]]",
+      "bridge": "Peanlib.RatValuation.mulExact",
+      "bridgeFile": "survey/rat-valuation-mul-projection/evidence/ExactMul.lean",
+      "bridgeSHA256": "d1166b3bbb5eae3f5d4598d31cc836e6628f71c1e5d1ec2d8d1bb7d37cf918db",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-valuation-more/evidence/struct_ced4eeb44ea4d232/GraphBridge.lean",
+          "sha256": "82d4767d663367b80570511b644dfecd606d14bea48dbb7aa46b7c7547872072",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-valuation-mul-projection/evidence/RatValSupport.lean",
+          "sha256": "4e7db6a15ac3d6cd406f2fd62574e7600bafcf6d6bc9826f9f9729ff0ba80bbc",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-valuation-mul-projection/evidence/InverseSupport.lean",
+          "sha256": "08b71a682b3029688c0f84deaaf82ecf61a78198d59c64ef424ec71ea4d6d5f0",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-valuation-mul-projection/evidence/DifferenceSupport.lean",
+          "sha256": "2b2a971157928f05ec2dff45b1f69ecb20755942e6401f6de9a06eea52404fa1",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-valuation-mul-projection/evidence/MulSupport.lean",
+          "sha256": "d14d3232448f00771b3e101d82ea12312101cf25de3d0dea0b05b009994bef52",
+          "axioms": []
+        }
+      ],
+      "graphSupport": [
+        {
+          "id": "power_total",
+          "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+          "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/nat-valuation-more/evidence/struct_ced4eeb44ea4d232/evidence.json",
+        "task_sha256": "ced4eeb44ea4d2324015c763dc2d5abd88369b36c0e3f720ebd68dcb5556ae37",
+        "proof_sha256": "ffede439e083e26f060338e7e822bcf1db2455a3048565de3d2206ab4b77a65e",
+        "replay_sha256": "8d74eb1c0be3064141b97ed48604bd4e90c590a43160a9327365e5db800b262f",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.RatValuation.mulExact",
+          "comparison_path": "survey/rat-valuation-mul-projection/evidence/ExactMul.lean",
+          "comparison_sha256": "d1166b3bbb5eae3f5d4598d31cc836e6628f71c1e5d1ec2d8d1bb7d37cf918db",
+          "fresh_import_path": "survey/rat-valuation-mul-projection/evidence/FreshMul.lean",
+          "fresh_import_sha256": "ca32c6c53abe615690fb2f582c6fd2b60ccc4dcb1a9fb1c62aed4be94eb5a14d",
+          "fresh_import_report_path": "survey/rat-valuation-mul-projection/evidence/FreshMul.lean.log",
+          "fresh_import_report_sha256": "2e8db5be952c1211114b3ea4ca2585033a0b657c7644424a4cecb06261f5c990",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {p : Nat} [_hp : Fact (Peanlib.MathlibView.prime p)] {q r : Rat}, q ≠ rint 0 → r ≠ rint 0 → Int.ofNat (V p (mn q r).natAbs) - Int.ofNat (V p (md q r)) = R p q + R p r",
+          "fresh_check_kind": "kernel_defeq_typed_let"
+        }
+      },
+      "reusedPAAnchor": "padicValNat.mul"
+    }
+  ]
+}

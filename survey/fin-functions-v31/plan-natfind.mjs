@@ -1,0 +1,21 @@
+import {json,save} from '../../tools/environment.mjs'
+const p=json('.work/fin-functions/plans-find.json')[0],rows=[],ns='Peanlib.NatFindPA.'
+function add(name,binders,host){rows.push({...p,name:'Nat.'+name,binders,normalizedType:null,host:ns+host,natFindSupport:true,rawFirst:true})}
+add('find_spec',['p','inst','h'],'spec certificate p h')
+add('find_min',['p','inst','h','m','hm'],'min certificate p h m hm')
+add("find_min'",['p','inst','h','m','hm'],'leOfPos certificate p h m hm')
+add('find_eq_iff',['m','p','inst','h'],'eqIff certificate p h m')
+add('find_lt_iff',['p','inst','h','n'],'ltIff certificate p h n')
+add('find_le_iff',['p','inst','h','n'],'leIff certificate p h n')
+add('le_find_iff',['p','inst','h','n'],'leFindIff certificate p h n')
+add('lt_find_iff',['p','inst','h','n'],'ltFindIff certificate p h n')
+add('find_eq_zero',['p','inst','h'],'eqZero certificate p h')
+add('find_mono_of_le',['p','q','inst','inst2','x','hx','hpq'],'monoLe certificate p q x hx hpq')
+add('find_mono',['p','q','inst','inst2','h','hp','hq'],'mono certificate p q h hp hq')
+add('find_congr',['p','q','inst','inst2','x','hx','hpq'],'congrLe certificate p q x hx hpq')
+add("find_congr'",['p','q','inst','inst2','hp','hq','h'],'congrAll certificate p q hp hq h')
+add('find_le',['n','p','inst','h','hn'],'leOfPos certificate p h n hn')
+add('find_comp_succ',['p','inst','h1','h2','h0'],'compSucc certificate p h1 h2 h0')
+add('find_pos',['p','inst','h'],'pos certificate p h')
+add('find_add',['n','p','inst','hm','hn','h'],'addShift certificate p n hm hn h')
+save('.work/fin-functions/plans-natfind.json',JSON.stringify(rows));console.log('planned',rows.length)

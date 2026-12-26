@@ -1,0 +1,668 @@
+[
+  {
+    "source": "ZMod.χ₄_int_eq_if_mod_four",
+    "sourceKind": "theorem",
+    "encodingRoute": "signed-zmod-quadratic-character-residue-parity-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ n:Int, char4 (castI 4 n (by decide)) = if n%2=0 then 0 else if n%4=1 then 1 else -1",
+    "arithmeticStatement": "[\"and\",[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],4],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"=\",[\"v\",0],3]]]]]],[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],8],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"imp\",[\"not\",[\"=\",[\"v\",0],3]],[\"imp\",[\"not\",[\"=\",[\"v\",0],4]],[\"imp\",[\"not\",[\"=\",[\"v\",0],5]],[\"imp\",[\"not\",[\"=\",[\"v\",0],6]],[\"=\",[\"v\",0],7]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",3]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",3]],[\"imp\",[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",1]],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",2]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"*\",2,[\"v\",4]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",7],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],2],[\"imp\",[\"lt\",[\"v\",0],2],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",6],[\"v\",5]],[\"v\",4]]],[\"imp\",[\"=\",[\"s\",[\"v\",7]],[\"+\",[\"*\",[\"v\",6],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"s\",[\"v\",4]],[\"+\",[\"*\",[\"v\",6],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",6]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",6]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",8],[\"*\",[\"v\",7],[\"v\",4]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",8],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",7],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",7],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",7]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",7]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.ModCharIntExact.char4IntIf",
+    "bridgeFile": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+    "bridgeSHA256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/CharView.lean",
+        "sha256": "0def9b3d34e6ee6becfdd5efce5431215082956caedb6ad246f09fe83bfce7b7",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactNat.lean",
+        "sha256": "4ce1b125add53285b741e0097092435ff12f6ef7a6be9e5d3e4f745059f96445",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/evidence.json",
+      "task_sha256": "c0d4f2bfe37df9e4aa0adc9a77b60ca401f2dba93a7d979c620c7a122b3ba995",
+      "proof_sha256": "73ab352d6a48133ef4d1143973fb1cbc932ad7640c2eccc30b1f18903ef1bd7e",
+      "replay_sha256": "fbe33ff65ad798fb731b28e1b9954552c97c1e2f1c0fda1de0472d692a51c2e2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ModCharIntExact.char4IntIf",
+        "comparison_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+        "comparison_sha256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+        "fresh_import_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_char4IntIf.lean",
+        "fresh_import_sha256": "6073e7ea4f5a34698044361d742bf991d71bd820cda47696fca842276ea6301e",
+        "fresh_import_report_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_char4IntIf.log",
+        "fresh_import_report_sha256": "071ecee7d2fd4b62d78b153f0dc4fe604f7890881fb131f41c397a2e3a97f1a4",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ n:Int, char4 (castI 4 n (by decide)) = if n%2=0 then 0 else if n%4=1 then 1 else -1",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "ZMod.χ₄_int_mod_four",
+    "sourceKind": "theorem",
+    "encodingRoute": "signed-zmod-quadratic-character-residue-parity-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ n:Int, char4 (castI 4 n (by decide)) = char4 (castI 4 (n%4) (by decide))",
+    "arithmeticStatement": "[\"and\",[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],4],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"=\",[\"v\",0],3]]]]]],[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],8],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"imp\",[\"not\",[\"=\",[\"v\",0],3]],[\"imp\",[\"not\",[\"=\",[\"v\",0],4]],[\"imp\",[\"not\",[\"=\",[\"v\",0],5]],[\"imp\",[\"not\",[\"=\",[\"v\",0],6]],[\"=\",[\"v\",0],7]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",3]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",3]],[\"imp\",[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",1]],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",2]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"*\",2,[\"v\",4]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",7],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],2],[\"imp\",[\"lt\",[\"v\",0],2],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",6],[\"v\",5]],[\"v\",4]]],[\"imp\",[\"=\",[\"s\",[\"v\",7]],[\"+\",[\"*\",[\"v\",6],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"s\",[\"v\",4]],[\"+\",[\"*\",[\"v\",6],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",6]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",6]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",8],[\"*\",[\"v\",7],[\"v\",4]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",8],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",7],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",7],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",7]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",7]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.ModCharIntExact.char4IntMod",
+    "bridgeFile": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+    "bridgeSHA256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/CharView.lean",
+        "sha256": "0def9b3d34e6ee6becfdd5efce5431215082956caedb6ad246f09fe83bfce7b7",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactNat.lean",
+        "sha256": "4ce1b125add53285b741e0097092435ff12f6ef7a6be9e5d3e4f745059f96445",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/evidence.json",
+      "task_sha256": "c0d4f2bfe37df9e4aa0adc9a77b60ca401f2dba93a7d979c620c7a122b3ba995",
+      "proof_sha256": "73ab352d6a48133ef4d1143973fb1cbc932ad7640c2eccc30b1f18903ef1bd7e",
+      "replay_sha256": "fbe33ff65ad798fb731b28e1b9954552c97c1e2f1c0fda1de0472d692a51c2e2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ModCharIntExact.char4IntMod",
+        "comparison_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+        "comparison_sha256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+        "fresh_import_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_char4IntMod.lean",
+        "fresh_import_sha256": "a5173f926f1ee6fa0a966e29d88b93a67242ea5796f7eafe6f3f7fea638177dc",
+        "fresh_import_report_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_char4IntMod.log",
+        "fresh_import_report_sha256": "4ca37cccc4769d6ab46759432a5ebbe651dd1d5e05d547ea26dff7e2ef56a807",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ n:Int, char4 (castI 4 n (by decide)) = char4 (castI 4 (n%4) (by decide))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "ZMod.χ₄_int_one_mod_four",
+    "sourceKind": "theorem",
+    "encodingRoute": "signed-zmod-quadratic-character-residue-parity-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ {n:Int}, n%4=1 → char4 (castI 4 n (by decide))=1",
+    "arithmeticStatement": "[\"and\",[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],4],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"=\",[\"v\",0],3]]]]]],[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],8],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"imp\",[\"not\",[\"=\",[\"v\",0],3]],[\"imp\",[\"not\",[\"=\",[\"v\",0],4]],[\"imp\",[\"not\",[\"=\",[\"v\",0],5]],[\"imp\",[\"not\",[\"=\",[\"v\",0],6]],[\"=\",[\"v\",0],7]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",3]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",3]],[\"imp\",[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",1]],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",2]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"*\",2,[\"v\",4]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",7],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],2],[\"imp\",[\"lt\",[\"v\",0],2],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",6],[\"v\",5]],[\"v\",4]]],[\"imp\",[\"=\",[\"s\",[\"v\",7]],[\"+\",[\"*\",[\"v\",6],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"s\",[\"v\",4]],[\"+\",[\"*\",[\"v\",6],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",6]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",6]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",8],[\"*\",[\"v\",7],[\"v\",4]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",8],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",7],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",7],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",7]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",7]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.ModCharIntExact.char4Int1",
+    "bridgeFile": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+    "bridgeSHA256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/CharView.lean",
+        "sha256": "0def9b3d34e6ee6becfdd5efce5431215082956caedb6ad246f09fe83bfce7b7",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactNat.lean",
+        "sha256": "4ce1b125add53285b741e0097092435ff12f6ef7a6be9e5d3e4f745059f96445",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/evidence.json",
+      "task_sha256": "c0d4f2bfe37df9e4aa0adc9a77b60ca401f2dba93a7d979c620c7a122b3ba995",
+      "proof_sha256": "73ab352d6a48133ef4d1143973fb1cbc932ad7640c2eccc30b1f18903ef1bd7e",
+      "replay_sha256": "fbe33ff65ad798fb731b28e1b9954552c97c1e2f1c0fda1de0472d692a51c2e2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ModCharIntExact.char4Int1",
+        "comparison_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+        "comparison_sha256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+        "fresh_import_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_char4Int1.lean",
+        "fresh_import_sha256": "0d1df25bacfbbfd6b17bc3005ba9a31332dfc15192f1cc5a0b3bf888d5200564",
+        "fresh_import_report_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_char4Int1.log",
+        "fresh_import_report_sha256": "d7e8cec363b9e967f9622d6ac4fd68f0676c822d478d329ac2a385f3d465a021",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ {n:Int}, n%4=1 → char4 (castI 4 n (by decide))=1",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "ZMod.χ₄_int_three_mod_four",
+    "sourceKind": "theorem",
+    "encodingRoute": "signed-zmod-quadratic-character-residue-parity-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ {n:Int}, n%4=3 → char4 (castI 4 n (by decide))=-1",
+    "arithmeticStatement": "[\"and\",[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],4],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"=\",[\"v\",0],3]]]]]],[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],8],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"imp\",[\"not\",[\"=\",[\"v\",0],3]],[\"imp\",[\"not\",[\"=\",[\"v\",0],4]],[\"imp\",[\"not\",[\"=\",[\"v\",0],5]],[\"imp\",[\"not\",[\"=\",[\"v\",0],6]],[\"=\",[\"v\",0],7]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",3]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",3]],[\"imp\",[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",1]],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",2]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"*\",2,[\"v\",4]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",7],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],2],[\"imp\",[\"lt\",[\"v\",0],2],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",6],[\"v\",5]],[\"v\",4]]],[\"imp\",[\"=\",[\"s\",[\"v\",7]],[\"+\",[\"*\",[\"v\",6],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"s\",[\"v\",4]],[\"+\",[\"*\",[\"v\",6],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",6]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",6]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",8],[\"*\",[\"v\",7],[\"v\",4]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",8],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",7],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",7],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",7]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",7]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.ModCharIntExact.char4Int3",
+    "bridgeFile": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+    "bridgeSHA256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/CharView.lean",
+        "sha256": "0def9b3d34e6ee6becfdd5efce5431215082956caedb6ad246f09fe83bfce7b7",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactNat.lean",
+        "sha256": "4ce1b125add53285b741e0097092435ff12f6ef7a6be9e5d3e4f745059f96445",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/evidence.json",
+      "task_sha256": "c0d4f2bfe37df9e4aa0adc9a77b60ca401f2dba93a7d979c620c7a122b3ba995",
+      "proof_sha256": "73ab352d6a48133ef4d1143973fb1cbc932ad7640c2eccc30b1f18903ef1bd7e",
+      "replay_sha256": "fbe33ff65ad798fb731b28e1b9954552c97c1e2f1c0fda1de0472d692a51c2e2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ModCharIntExact.char4Int3",
+        "comparison_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+        "comparison_sha256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+        "fresh_import_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_char4Int3.lean",
+        "fresh_import_sha256": "36eeb5a004732d1b870ac6dc2998b3f72f0a92a7ec756ba4f9f1725365158f90",
+        "fresh_import_report_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_char4Int3.log",
+        "fresh_import_report_sha256": "4ff83078ce53fbdd65bd8b09c1c90af2b6e8a9443f8cbc0ca502ec7809e43fca",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ {n:Int}, n%4=3 → char4 (castI 4 n (by decide))=-1",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "ZMod.χ₈_int_eq_if_mod_eight",
+    "sourceKind": "theorem",
+    "encodingRoute": "signed-zmod-quadratic-character-residue-parity-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ n:Int, char8 (castI 8 n (by decide)) = if n%2=0 then 0 else if n%8=1 ∨ n%8=7 then 1 else -1",
+    "arithmeticStatement": "[\"and\",[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],4],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"=\",[\"v\",0],3]]]]]],[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],8],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"imp\",[\"not\",[\"=\",[\"v\",0],3]],[\"imp\",[\"not\",[\"=\",[\"v\",0],4]],[\"imp\",[\"not\",[\"=\",[\"v\",0],5]],[\"imp\",[\"not\",[\"=\",[\"v\",0],6]],[\"=\",[\"v\",0],7]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",3]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",3]],[\"imp\",[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",1]],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",2]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"*\",2,[\"v\",4]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",7],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],2],[\"imp\",[\"lt\",[\"v\",0],2],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",6],[\"v\",5]],[\"v\",4]]],[\"imp\",[\"=\",[\"s\",[\"v\",7]],[\"+\",[\"*\",[\"v\",6],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"s\",[\"v\",4]],[\"+\",[\"*\",[\"v\",6],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",6]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",6]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",8],[\"*\",[\"v\",7],[\"v\",4]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",8],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",7],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",7],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",7]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",7]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.ModCharIntExact.char8IntIf",
+    "bridgeFile": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+    "bridgeSHA256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/CharView.lean",
+        "sha256": "0def9b3d34e6ee6becfdd5efce5431215082956caedb6ad246f09fe83bfce7b7",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactNat.lean",
+        "sha256": "4ce1b125add53285b741e0097092435ff12f6ef7a6be9e5d3e4f745059f96445",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/evidence.json",
+      "task_sha256": "c0d4f2bfe37df9e4aa0adc9a77b60ca401f2dba93a7d979c620c7a122b3ba995",
+      "proof_sha256": "73ab352d6a48133ef4d1143973fb1cbc932ad7640c2eccc30b1f18903ef1bd7e",
+      "replay_sha256": "fbe33ff65ad798fb731b28e1b9954552c97c1e2f1c0fda1de0472d692a51c2e2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ModCharIntExact.char8IntIf",
+        "comparison_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+        "comparison_sha256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+        "fresh_import_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_char8IntIf.lean",
+        "fresh_import_sha256": "c04a46f80c34228743df4c003a8417b0aacc837d39e50f4f562fe8abe8b0c072",
+        "fresh_import_report_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_char8IntIf.log",
+        "fresh_import_report_sha256": "bc0f7d256d63bbe5ea7000ace703e25fe3eb9681a0288da72b8ee6d91e4bb842",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ n:Int, char8 (castI 8 n (by decide)) = if n%2=0 then 0 else if n%8=1 ∨ n%8=7 then 1 else -1",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "ZMod.χ₈_int_mod_eight",
+    "sourceKind": "theorem",
+    "encodingRoute": "signed-zmod-quadratic-character-residue-parity-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ n:Int, char8 (castI 8 n (by decide)) = char8 (castI 8 (n%8) (by decide))",
+    "arithmeticStatement": "[\"and\",[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],4],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"=\",[\"v\",0],3]]]]]],[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],8],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"imp\",[\"not\",[\"=\",[\"v\",0],3]],[\"imp\",[\"not\",[\"=\",[\"v\",0],4]],[\"imp\",[\"not\",[\"=\",[\"v\",0],5]],[\"imp\",[\"not\",[\"=\",[\"v\",0],6]],[\"=\",[\"v\",0],7]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",3]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",3]],[\"imp\",[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",1]],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",2]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"*\",2,[\"v\",4]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",7],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],2],[\"imp\",[\"lt\",[\"v\",0],2],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",6],[\"v\",5]],[\"v\",4]]],[\"imp\",[\"=\",[\"s\",[\"v\",7]],[\"+\",[\"*\",[\"v\",6],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"s\",[\"v\",4]],[\"+\",[\"*\",[\"v\",6],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",6]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",6]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",8],[\"*\",[\"v\",7],[\"v\",4]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",8],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",7],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",7],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",7]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",7]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.ModCharIntExact.char8IntMod",
+    "bridgeFile": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+    "bridgeSHA256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/CharView.lean",
+        "sha256": "0def9b3d34e6ee6becfdd5efce5431215082956caedb6ad246f09fe83bfce7b7",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactNat.lean",
+        "sha256": "4ce1b125add53285b741e0097092435ff12f6ef7a6be9e5d3e4f745059f96445",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/evidence.json",
+      "task_sha256": "c0d4f2bfe37df9e4aa0adc9a77b60ca401f2dba93a7d979c620c7a122b3ba995",
+      "proof_sha256": "73ab352d6a48133ef4d1143973fb1cbc932ad7640c2eccc30b1f18903ef1bd7e",
+      "replay_sha256": "fbe33ff65ad798fb731b28e1b9954552c97c1e2f1c0fda1de0472d692a51c2e2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ModCharIntExact.char8IntMod",
+        "comparison_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+        "comparison_sha256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+        "fresh_import_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_char8IntMod.lean",
+        "fresh_import_sha256": "f7ea6ebc6fd7824c50b5e41f43b3e491df3772aa29eddfe4becf460dd80ce8b5",
+        "fresh_import_report_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_char8IntMod.log",
+        "fresh_import_report_sha256": "f58f9d47978a232bc8fea5ff2b2bee495ca29c36870cf191ff06d360860f795d",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ n:Int, char8 (castI 8 n (by decide)) = char8 (castI 8 (n%8) (by decide))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "ZMod.χ₈'_eq_χ₄_mul_χ₈",
+    "sourceKind": "theorem",
+    "encodingRoute": "signed-zmod-quadratic-character-residue-parity-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ a : ZMod 8, char8p a = char4 (castN 4 a.val (by decide)) * char8 a",
+    "arithmeticStatement": "[\"and\",[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],4],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"=\",[\"v\",0],3]]]]]],[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],8],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"imp\",[\"not\",[\"=\",[\"v\",0],3]],[\"imp\",[\"not\",[\"=\",[\"v\",0],4]],[\"imp\",[\"not\",[\"=\",[\"v\",0],5]],[\"imp\",[\"not\",[\"=\",[\"v\",0],6]],[\"=\",[\"v\",0],7]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",3]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",3]],[\"imp\",[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",1]],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",2]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"*\",2,[\"v\",4]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",7],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],2],[\"imp\",[\"lt\",[\"v\",0],2],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",6],[\"v\",5]],[\"v\",4]]],[\"imp\",[\"=\",[\"s\",[\"v\",7]],[\"+\",[\"*\",[\"v\",6],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"s\",[\"v\",4]],[\"+\",[\"*\",[\"v\",6],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",6]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",6]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",8],[\"*\",[\"v\",7],[\"v\",4]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",8],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",7],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",7],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",7]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",7]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.ModCharIntExact.productFinite",
+    "bridgeFile": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+    "bridgeSHA256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/CharView.lean",
+        "sha256": "0def9b3d34e6ee6becfdd5efce5431215082956caedb6ad246f09fe83bfce7b7",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactNat.lean",
+        "sha256": "4ce1b125add53285b741e0097092435ff12f6ef7a6be9e5d3e4f745059f96445",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/evidence.json",
+      "task_sha256": "c0d4f2bfe37df9e4aa0adc9a77b60ca401f2dba93a7d979c620c7a122b3ba995",
+      "proof_sha256": "73ab352d6a48133ef4d1143973fb1cbc932ad7640c2eccc30b1f18903ef1bd7e",
+      "replay_sha256": "fbe33ff65ad798fb731b28e1b9954552c97c1e2f1c0fda1de0472d692a51c2e2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ModCharIntExact.productFinite",
+        "comparison_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+        "comparison_sha256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+        "fresh_import_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_productFinite.lean",
+        "fresh_import_sha256": "c6f411b568471e5dbeb0a6aa5fe6c64a0919a2b726c784f8fe8b2152de04efbd",
+        "fresh_import_report_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_productFinite.log",
+        "fresh_import_report_sha256": "cbba48ef15e681a489c58c368853a0c23b613c2632d84ab0ebd14d15a4088c12",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ a : ZMod 8, char8p a = char4 (castN 4 a.val (by decide)) * char8 a",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "ZMod.χ₈'_int_eq_if_mod_eight",
+    "sourceKind": "theorem",
+    "encodingRoute": "signed-zmod-quadratic-character-residue-parity-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ n:Int, char8p (castI 8 n (by decide)) = if n%2=0 then 0 else if n%8=1 ∨ n%8=3 then 1 else -1",
+    "arithmeticStatement": "[\"and\",[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],4],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"=\",[\"v\",0],3]]]]]],[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],8],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"imp\",[\"not\",[\"=\",[\"v\",0],3]],[\"imp\",[\"not\",[\"=\",[\"v\",0],4]],[\"imp\",[\"not\",[\"=\",[\"v\",0],5]],[\"imp\",[\"not\",[\"=\",[\"v\",0],6]],[\"=\",[\"v\",0],7]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",3]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",3]],[\"imp\",[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",1]],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",2]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"*\",2,[\"v\",4]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",7],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],2],[\"imp\",[\"lt\",[\"v\",0],2],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",6],[\"v\",5]],[\"v\",4]]],[\"imp\",[\"=\",[\"s\",[\"v\",7]],[\"+\",[\"*\",[\"v\",6],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"s\",[\"v\",4]],[\"+\",[\"*\",[\"v\",6],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",6]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",6]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",8],[\"*\",[\"v\",7],[\"v\",4]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",8],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",7],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",7],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",7]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",7]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.ModCharIntExact.char8pIntIf",
+    "bridgeFile": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+    "bridgeSHA256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/CharView.lean",
+        "sha256": "0def9b3d34e6ee6becfdd5efce5431215082956caedb6ad246f09fe83bfce7b7",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactNat.lean",
+        "sha256": "4ce1b125add53285b741e0097092435ff12f6ef7a6be9e5d3e4f745059f96445",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/evidence.json",
+      "task_sha256": "c0d4f2bfe37df9e4aa0adc9a77b60ca401f2dba93a7d979c620c7a122b3ba995",
+      "proof_sha256": "73ab352d6a48133ef4d1143973fb1cbc932ad7640c2eccc30b1f18903ef1bd7e",
+      "replay_sha256": "fbe33ff65ad798fb731b28e1b9954552c97c1e2f1c0fda1de0472d692a51c2e2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ModCharIntExact.char8pIntIf",
+        "comparison_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+        "comparison_sha256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+        "fresh_import_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_char8pIntIf.lean",
+        "fresh_import_sha256": "7fffb246aef0ee718a276f67941487bd7bb790bdf59d8e547aa7bc3cf37ba674",
+        "fresh_import_report_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_char8pIntIf.log",
+        "fresh_import_report_sha256": "ec8e60332061880aa93f569991afa16005bfb5b437267315a59eddf8a5767028",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ n:Int, char8p (castI 8 n (by decide)) = if n%2=0 then 0 else if n%8=1 ∨ n%8=3 then 1 else -1",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "ZMod.χ₈'_int_eq_χ₄_mul_χ₈",
+    "sourceKind": "theorem",
+    "encodingRoute": "signed-zmod-quadratic-character-residue-parity-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ a : Int, char8p (castI 8 a (by decide)) = char4 (castI 4 a (by decide)) * char8 (castI 8 a (by decide))",
+    "arithmeticStatement": "[\"and\",[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],4],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"=\",[\"v\",0],3]]]]]],[\"and\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],8],[\"imp\",[\"not\",[\"=\",[\"v\",0],0]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"imp\",[\"not\",[\"=\",[\"v\",0],3]],[\"imp\",[\"not\",[\"=\",[\"v\",0],4]],[\"imp\",[\"not\",[\"=\",[\"v\",0],5]],[\"imp\",[\"not\",[\"=\",[\"v\",0],6]],[\"=\",[\"v\",0],7]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",3]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",3]],[\"imp\",[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",1]],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",2]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"*\",2,[\"v\",4]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",7],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",8],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],2],[\"imp\",[\"lt\",[\"v\",0],2],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",6],[\"v\",5]],[\"v\",4]]],[\"imp\",[\"=\",[\"s\",[\"v\",7]],[\"+\",[\"*\",[\"v\",6],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"s\",[\"v\",4]],[\"+\",[\"*\",[\"v\",6],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",6]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",6]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",8],[\"*\",[\"v\",7],[\"v\",4]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",8],[\"v\",6]],[\"v\",5]]],[\"imp\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",7],[\"v\",3]],[\"v\",2]]],[\"imp\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",7],[\"v\",1]],[\"v\",0]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",7]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",7]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.ModCharIntExact.productInt",
+    "bridgeFile": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+    "bridgeSHA256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/CharView.lean",
+        "sha256": "0def9b3d34e6ee6becfdd5efce5431215082956caedb6ad246f09fe83bfce7b7",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactNat.lean",
+        "sha256": "4ce1b125add53285b741e0097092435ff12f6ef7a6be9e5d3e4f745059f96445",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/evidence.json",
+      "task_sha256": "c0d4f2bfe37df9e4aa0adc9a77b60ca401f2dba93a7d979c620c7a122b3ba995",
+      "proof_sha256": "73ab352d6a48133ef4d1143973fb1cbc932ad7640c2eccc30b1f18903ef1bd7e",
+      "replay_sha256": "fbe33ff65ad798fb731b28e1b9954552c97c1e2f1c0fda1de0472d692a51c2e2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ModCharIntExact.productInt",
+        "comparison_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/ExactInt.lean",
+        "comparison_sha256": "ab06d9cafd8a9f2880676442f6ae4ca54364afd32e22a0f18ecae70ce09d315b",
+        "fresh_import_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_productInt.lean",
+        "fresh_import_sha256": "9360bf8db2c08dac96e38101d0ba4311eba67707cb782841f6938dd1a9ef4902",
+        "fresh_import_report_path": "survey/nat-rootlane-zmod-char-int/evidence/scope_qchar_int_bundle/Check_productInt.log",
+        "fresh_import_report_sha256": "1c19f618d0cb2c07be9dff7ea3a08262f57d1b80dbb499727df7213dcf458742",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ a : Int, char8p (castI 8 a (by decide)) = char4 (castI 4 a (by decide)) * char8 (castI 8 a (by decide))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  }
+]

@@ -1,0 +1,1 @@
+Full-domain rational inverse: clean coordinate swap in nonzero cases, including both signs; actual PA zero conjunction is necessary when q.num=0. Separate zero-axiom exact theorem and original source typed-let. No new PA receipt claimed. Requires previously integrated survey/rat-valuation-base-cohort.

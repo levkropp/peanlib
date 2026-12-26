@@ -1,0 +1,47 @@
+[
+  [
+    "ZMod.χ₄_int_mod_four",
+    "char4IntMod",
+    "∀ n:Int, char4 (castI 4 n (by decide)) = char4 (castI 4 (n%4) (by decide))"
+  ],
+  [
+    "ZMod.χ₄_int_eq_if_mod_four",
+    "char4IntIf",
+    "∀ n:Int, char4 (castI 4 n (by decide)) = if n%2=0 then 0 else if n%4=1 then 1 else -1"
+  ],
+  [
+    "ZMod.χ₄_int_one_mod_four",
+    "char4Int1",
+    "∀ {n:Int}, n%4=1 → char4 (castI 4 n (by decide))=1"
+  ],
+  [
+    "ZMod.χ₄_int_three_mod_four",
+    "char4Int3",
+    "∀ {n:Int}, n%4=3 → char4 (castI 4 n (by decide))=-1"
+  ],
+  [
+    "ZMod.χ₈_int_mod_eight",
+    "char8IntMod",
+    "∀ n:Int, char8 (castI 8 n (by decide)) = char8 (castI 8 (n%8) (by decide))"
+  ],
+  [
+    "ZMod.χ₈_int_eq_if_mod_eight",
+    "char8IntIf",
+    "∀ n:Int, char8 (castI 8 n (by decide)) = if n%2=0 then 0 else if n%8=1 ∨ n%8=7 then 1 else -1"
+  ],
+  [
+    "ZMod.χ₈'_int_eq_if_mod_eight",
+    "char8pIntIf",
+    "∀ n:Int, char8p (castI 8 n (by decide)) = if n%2=0 then 0 else if n%8=1 ∨ n%8=3 then 1 else -1"
+  ],
+  [
+    "ZMod.χ₈'_eq_χ₄_mul_χ₈",
+    "productFinite",
+    "∀ a : ZMod 8, char8p a = char4 (castN 4 a.val (by decide)) * char8 a"
+  ],
+  [
+    "ZMod.χ₈'_int_eq_χ₄_mul_χ₈",
+    "productInt",
+    "∀ a : Int, char8p (castI 8 a (by decide)) = char4 (castI 4 a (by decide)) * char8 (castI 8 a (by decide))"
+  ]
+]

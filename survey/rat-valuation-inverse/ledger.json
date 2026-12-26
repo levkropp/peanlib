@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "padicValRat.inv",
+      "sourceKind": "theorem",
+      "encodingRoute": "signed-rational-inverse-full-domain-valuation-coordinates",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ {p : Nat} [_hp : Fact (Peanlib.MathlibView.prime p)] (q : Rat), R p (rinv q) = -(R p q)",
+      "arithmeticStatement": "[\"all\",[\"and\",[\"=\",[\"valuation\",[\"v\",0],[\"num\",\"0\"]],[\"num\",\"0\"]],[\"=\",[\"valuation\",[\"v\",0],[\"num\",\"1\"]],[\"num\",\"0\"]]]]",
+      "bridge": "Peanlib.RatValuation.invExact",
+      "bridgeFile": "survey/rat-valuation-inverse/evidence/ExactInv.lean",
+      "bridgeSHA256": "b19a40ab379cc350f10134b9c9a613fc8e6850388fced6b768f2413056ed4689",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/rat-valuation-base-cohort/evidence/rat_zero/GraphBridge.lean",
+          "sha256": "9cb889cc84c226e2ac7d238bbaf73110d9afe9ae7fa9e8f37d1a330888df739e",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-valuation-inverse/evidence/RatValSupport.lean",
+          "sha256": "4e7db6a15ac3d6cd406f2fd62574e7600bafcf6d6bc9826f9f9729ff0ba80bbc",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-valuation-inverse/evidence/InverseSupport.lean",
+          "sha256": "08b71a682b3029688c0f84deaaf82ecf61a78198d59c64ef424ec71ea4d6d5f0",
+          "axioms": []
+        }
+      ],
+      "graphSupport": [
+        {
+          "id": "power_total",
+          "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+          "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/rat-valuation-base-cohort/evidence/rat_zero/evidence.json",
+        "task_sha256": "87f9da2b1a1b05fecbe9ce37be464a7fe186f8709d777e26402fc8870823e1ab",
+        "proof_sha256": "b0c49e01104c2288cc311834ef0c1dadc47897ecae2fd8d3d9c77d8f996ae9c8",
+        "replay_sha256": "d88082c7d99349fae56077f33ec0c6b3d3777b1cd1560f5eff4745d91479df54",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.RatValuation.invExact",
+          "comparison_path": "survey/rat-valuation-inverse/evidence/ExactInv.lean",
+          "comparison_sha256": "b19a40ab379cc350f10134b9c9a613fc8e6850388fced6b768f2413056ed4689",
+          "fresh_import_path": "survey/rat-valuation-inverse/evidence/FreshInv.lean",
+          "fresh_import_sha256": "d8f18890d55f5c9dd25aa2c3d7551246fd45c4bcd8a44afcde10a543706e91d9",
+          "fresh_import_report_path": "survey/rat-valuation-inverse/evidence/FreshInv.lean.log",
+          "fresh_import_report_sha256": "adce7904d3acbd37883855f6b774f762dd58e63a7a59dcf61f9dadbcdb8c791b",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ {p : Nat} [_hp : Fact (Peanlib.MathlibView.prime p)] (q : Rat), R p (rinv q) = -(R p q)",
+          "fresh_check_kind": "kernel_defeq_typed_let"
+        }
+      },
+      "reusedPAAnchor": "padicValRat.zero"
+    }
+  ]
+}

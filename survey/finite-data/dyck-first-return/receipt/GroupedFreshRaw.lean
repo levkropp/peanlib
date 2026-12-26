@@ -1,0 +1,23 @@
+import GroupedPort
+import Lean.Util.CollectAxioms
+open Lean Meta Elab Command
+run_cmd liftTermElabM do
+  let env ← getEnv
+  let source := `DyckWord.count_D_lt_count_U_of_lt_firstReturn
+  let proof := `Peanlib.ScopeListSum.scopeExact_before
+  let some (.thmInfo raw) := env.find? source | throwError "actual source missing"
+  let some (.thmInfo clean) := env.find? proof | throwError "saved theorem missing"
+  if clean.value.getUsedConstants.contains source then throwError "actual source proof used"
+  unless clean.value.getUsedConstants.contains `Replay.exportedNegative do throwError "negative PA export missing"
+  unless (← collectAxioms proof).isEmpty do throwError "saved theorem axiom dependency"
+  let mut rawDeps : Array String := #[]
+  for c in raw.type.getUsedConstants do
+    for ax in ← collectAxioms c do
+      unless rawDeps.contains ax.toString do rawDeps := rawDeps.push ax.toString
+  let .ok true := Kernel.isDefEq env {} raw.type clean.type | throwError "actual raw type mismatch"
+  unless rawDeps == #[] do throwError "actual source dependency mismatch"
+  let checked := `Peanlib.ScopeListSum.freshRaw_before
+  addDecl (.thmDecl {name := checked, levelParams := raw.levelParams, type := raw.type, value := mkConst proof})
+  unless (← collectAxioms checked).isEmpty do throwError "actual raw theorem axiom dependency"
+  IO.println (toJson rawDeps).compress
+#print axioms Peanlib.ScopeListSum.scopeExact_before
