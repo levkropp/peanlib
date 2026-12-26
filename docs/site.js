@@ -10,9 +10,25 @@ globalThis.PeanlibUI=(()=>{
   const pre=(x,caption='Copy')=>'<div class="sample"><pre><code>'+esc(x)+'</code></pre><button class="copy" type="button">'+caption+'</button></div>'
   const source=(path,line)=>'https://github.com/leanprover-community/mathlib4/blob/'+Peanlib_header.summary.revision+
     '/Mathlib/'+path.split('/').map(encodeURIComponent).join('/')+'.lean'+(line?'#L'+line:'')
-  const icons={matched:'All matched',partial:'Partial',ready:'Open arithmetic',nat:'Nat grammar gap',outside:'Encoding review needed',other:'No theorem slots',
+  const icons={matched:'All matched',partial:'Partial',ready:'Open arithmetic',nat:'Nat translation needed',outside:'Encoding review needed',other:'No theorem slots',
     verified:'Verified',scopeExact:'Supplementary exact',scopePending:'Awaiting match',semantic:'Verified PA equivalence',counterpart:'Awaiting match',open:'Open',unknown:'Unresolved',definition:'Other declaration'}
-  const badge=s=>'<span class="tag '+s+'"><i class="mark '+s+'"></i>'+esc(icons[s])+'</span>'
+  const statusHelp={
+    matched:'Every indexed theorem in this file has an exact source-type PA proof, with no unresolved theorem slots.',
+    partial:'Some indexed theorem slots are verified exactly, but the file is not completely matched.',
+    counterpart:'A PA certificate and standalone Lean replay exist. The original Mathlib type has not yet been matched; this does not count toward exact coverage.',
+    ready:'A direct arithmetic translation exists, but its PA proof is still open. A proposed target earns no exact proof credit.',
+    nat:'A first-order statement about natural numbers that the current direct grammar does not yet represent. A PA encoding may exist; this is not a proof of impossibility.',
+    outside:'The original type needs broader encoding review, for example because it uses other data types, functions or abstract structures. A PA formulation may exist.',
+    other:'This file has no indexed theorem slots; definitions and infrastructure are available for context but not counted in coverage.',
+    verified:'The exact original source type has an independently checked PA certificate, standalone Lean replay and kernel-checked source assignment.',
+    scopeExact:'A supplementary encoding has an independently checked PA certificate and standalone proof at the exact original source type. It counts once toward exact coverage.',
+    scopePending:'A supplementary PA certificate and standalone replay exist; its exact original source-type comparison is still open.',
+    semantic:'The whole source proposition is verified equivalent to a proven PA formulation. Host axioms are disclosed separately and it earns no exact-port credit.',
+    open:'A proposed direct arithmetic target exists; no verified exact PA port yet.',
+    unknown:'The source name is indexed but its declaration kind or definition remains unresolved. It is not a claim of nonexpressibility.',
+    definition:'An indexed definition or other declaration, not a theorem slot.'
+  }
+  const badge=s=>'<span class="tag '+esc(s)+'" title="'+esc(statusHelp[s]||'')+'"><i class="mark '+esc(s)+'"></i>'+esc(icons[s])+'</span>'
   const buttons=id=>'<div class="links">'+[file('tasks/'+id+'.json','Task'),file('proofs/'+id+'.json','Proof'),
     file('replays/'+id+'.lean','Lean replay'),file('evidence/'+id+'.json','Evidence')].join('')+'</div>'
   const preview=s=>s.length>330?s.slice(0,328)+'…':s
@@ -46,5 +62,5 @@ globalThis.PeanlibUI=(()=>{
       e.preventDefault();$('query').focus()
     }
   })
-  return {$,esc,fmt,percent,artifact,file,link,pre,source,badge,buttons,preview,norm,page}
+  return {$,esc,fmt,percent,artifact,file,link,pre,source,badge,buttons,preview,norm,page,statusHelp}
 })()

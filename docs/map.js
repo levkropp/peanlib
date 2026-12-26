@@ -47,10 +47,6 @@
   set('lemmaCount',fmt(lemmas))
   set('floor',s.globalFloorPercent??s.floorPercent)
   set('basis',fmt(s.totalVerified??s.verified)+' verified source types / '+fmt(s.total)+' indexed theorem slots · '+fmt(s.verified)+' canonical + '+fmt(s.supplementalExact??0)+' supplementary'+(s.catalogVersion>1?' · Catalog v'+s.catalogVersion+' (v1: '+fmt(s.historicalSourceSlots)+' slots)':''))
-  set('verified',fmt(s.totalVerified??s.verified))
-  set('paOnly',fmt(s.totalAwaitingMatch??s.paOnly))
-  set('open',fmt(s.totalDirectAwaitingProof??s.awaitingProof))
-  set('outside',fmt(priorityCount))
   set('scopePriorityTotal',fmt(priorityCount))
   if($('semanticCount'))set('semanticCount',fmt(semantic.size))
   set('scopeOverview',fmt(s.total+s.otherDeclarations)+' declaration slots indexed; '+fmt(s.supplementalExact??0)+' supplementary exact source types are included in the global total. Research leads are not a claim of PA expressibility.')
@@ -63,13 +59,6 @@
   $('goalMeter').setAttribute('aria-valuetext',fmt(goal.verified)+' verified of '+fmt(goal.target)+' for the '+milestonePercent+'% coverage goal')
   set('pin','Mathlib @ '+s.revision.slice(0,8)+' ↗')
   $('pin').href='https://github.com/leanprover-community/mathlib4/tree/'+s.revision+'/Mathlib'
-  set('methodCount','We scanned all '+fmt(s.files)+' Mathlib source files in this revision. The pinned inventory denominator includes '+fmt(s.theorems)+
-    ' named theorems and '+fmt(s.unresolved)+' unresolved names. Every theorem slot is classified syntactically: '+fmt(s.recognized)+
-    ' arithmetic targets accepted by the current grammar, '+fmt(s.nat)+' first-order Nat statements requiring a grammar extension, and '+fmt(s.outside)+
-    ' statements requiring broader encoding review. '+fmt(s.otherDeclarations)+' other declarations are available in the explorer. '+fmt(s.verified)+
-    ' canonical source matches use '+fmt(s.distinctStatements)+' distinct pinned PA formulas; '+fmt(s.supplementalExact??0)+' supplementary exact ports also count toward the combined pinned inventory lower bound. Filters never change the totals.')
-  $('scopeLinks').innerHTML=file('sources/mathlib.json','Source inventory')+file('survey/Scan.lean','Signature scanner')+
-    file('sources/targets.json','Target hashes')+file('sources/counterparts.json','PA translations')+file('sources/type-dependencies.json','Type audits')+file('sources/comparisons.json','Comparison record')+link('guide.html#evidence','Replay the checks')
   for(const key of Object.keys(grouped).sort())$('area').add(new Option(key+' ('+fmt(grouped[key])+')',key))
   for(const [i,lane] of scope.d.lanes.entries())$('scopeLane').add(new Option(scope.label(i),lane))
   $('scopeLegend').innerHTML=scope.d.lanes.map((_,i)=>'<span><i class="mark" style="background:'+scope.color(i)+'"></i>'+esc(scope.label(i))+'</span>').join('')
@@ -192,7 +181,7 @@
         link('guide.html#counterparts','Why is the comparison open?')+'</div>'
     }else{
       const explanation={open:'This statement has an arithmetic translation. The translation is a proposed goal. It has no verified port here.',
-        nat:'This is a first-order statement about Nat outside the current arithmetic translation grammar. See the research evidence above for independently verified encodings, certificates or exact imports.',
+        nat:'This is a first-order statement about Nat that the current direct translation grammar does not yet represent. It remains a candidate for PA encoding; this is not a proof of impossibility. See any independently verified research evidence above.',
         outside:'The original type is not in the current direct first-order Nat grammar. It may involve other data types, higher-order objects, typeclasses or functions; an arithmetic encoding may still exist. This is not a judgment of PA unprovability.',
         unknown:'The source index contains this name, but the compiled declaration kind was unresolved. It remains in the denominator.',
         definition:'This declaration is available for context. Only theorem slots count toward coverage.'}
@@ -233,7 +222,7 @@
     const order={verified:0,scopeExact:0,semantic:1,counterpart:1,scopePending:1,open:2,nat:3,outside:4,unknown:5,definition:6}
     const ordered=[...sourceNames].sort((a,b)=>order[statusOf(a)]-order[statusOf(b)]||a[1]-b[1])
     const counts=fmt(f.displayVerified)+' / '+fmt(f.total)+' exact source types ('+fmt(f.verified)+' canonical + '+fmt(f.supplemental)+' supplementary) · '+fmt(f.displayAwaitingMatch)+' awaiting exact comparison · '+fmt(f.displayOpen)+' direct targets awaiting proof'+(f.semanticCount?' · '+fmt(f.semanticCount)+' verified PA equivalents (separate)':'')
-    const grammar=fmt(f.recognized)+' direct grammar · '+fmt(f.nat)+' Nat grammar gap · '+fmt(f.outside)+' broader encoding review'+(f.unknown?' · '+fmt(f.unknown)+' unresolved':'')
+    const grammar=fmt(f.recognized)+' direct grammar · '+fmt(f.nat)+' Nat translation needed · '+fmt(f.outside)+' broader encoding review'+(f.unknown?' · '+fmt(f.unknown)+' unresolved':'')
     aside.innerHTML='<div class="crumbs"><span>'+esc(['Mathlib',...parts].join(' / '))+'</span>'+badge(f.proofState)+'</div>'+
       '<h3>'+esc(name)+'.lean</h3><p class="small">'+counts+'</p><p class="small"><b>Original grammar inventory:</b> '+grammar+' (includes ports verified through additional encodings).</p><div class="scope-inspector"><h4>Research lanes in this file</h4><p class="small">'+scope.counts(f.path,true).map(([i,n])=>esc(scope.label(i))+' · '+fmt(n)).join('  |  ')+'</p></div><div class="links">'+link(source(f.path),'View source ↗')+
       '<a href="'+esc(pathLink(f))+'">Permalink</a></div>'+

@@ -98,8 +98,9 @@ for(const r of selected){
  await inspect(live,r);keySet.add(group(r));assert.equal(detailRequests(live).length,keySet.size)
 }
 assert.equal(nodes.get('floor').textContent,s.globalFloorPercent)
-assert.equal(nodes.get('goalMeter').value,Math.min(s.totalVerified,Math.ceil(s.total/20)))
-assert.equal(nodes.get('paOnly').textContent,s.totalAwaitingMatch.toLocaleString('en-US'))
+assert.equal(nodes.get('goalMeter').value,Math.min(s.totalVerified,Math.ceil(s.total*(s.coverageGoalPercent??10)/100)))
+assert.equal(nodes.has('paOnly'),false,'Homepage no longer renders the superseded coverage disclosure')
+assert.ok(Number.isSafeInteger(s.totalAwaitingMatch)&&s.totalAwaitingMatch>=0,'Awaiting-match count remains part of the generated source data')
 assert.ok(detailRequests(live).every(p=>p.includes('?v=')),'HTTPS chunks require matching version tokens')
 // Full legacy header still renders byte-for-byte identical detail HTML with
 // no detail chunk downloads; an offline file URL uses local proof links.

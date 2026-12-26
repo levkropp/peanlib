@@ -20,11 +20,15 @@ const nav=new Node('nav'),root=new Node('html'),data=new Map(),win=new Node()
 const proof=nodes.get('proofLegend')
 for(let i=0;i<7;i++){const span=new Node('span');span.append(new Node('i'),new Node('text'));proof.append(span)}
 const laneLegend=nodes.get('scopeLegend');for(let i=0;i<2;i++){const span=new Node('span');span.append(new Node('i'),new Node('text'));laneLegend.append(span)}
+const statusCtx=vm.createContext({document:{addEventListener(){},getElementById(){}},addEventListener(){}})
+vm.runInContext(src('site.js'),statusCtx)
+const laneCtx=vm.createContext({PeanlibScopeMap:{lanes:['translated_arithmetic','finite_data_encoding_review']}})
+vm.runInContext(src('scope-explorer.js'),laneCtx)
 const summary={total:221667,totalVerified:6128,coverageGoalPercent:10,coverageGoalTarget:22167}
 const ctx=vm.createContext({document:{documentElement:root,querySelector:s=>s==='header .nav'?nav:null,getElementById:id=>nodes.get(id),createElement:t=>new Node(t)},
  localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)},
- window:win,Event:Evt,queueMicrotask,Peanlib_header:{summary},
- PeanlibScopeUI:{d:{lanes:['translated_arithmetic','finite_data_encoding_review']},coverageGoal:s=>({verified:s.totalVerified,target:s.coverageGoalTarget,percent:s.coverageGoalPercent,progress:s.totalVerified,remaining:s.coverageGoalTarget-s.totalVerified})}})
+ window:win,Event:Evt,queueMicrotask,PeanlibUI:statusCtx.PeanlibUI,Peanlib_header:{summary},
+ PeanlibScopeUI:{d:{lanes:['translated_arithmetic','finite_data_encoding_review']},laneDescription:laneCtx.PeanlibScopeUI.laneDescription,coverageGoal:s=>({verified:s.totalVerified,target:s.coverageGoalTarget,percent:s.coverageGoalPercent,progress:s.totalVerified,remaining:s.coverageGoalTarget-s.totalVerified})}})
 let themeEvents=0; win.addEventListener('peanlib-theme',()=>themeEvents++)
 let detailFocused=0,detailScrolled=0;nodes.get('detail').focus=()=>detailFocused++;nodes.get('detail').scrollIntoView=()=>detailScrolled++;
 let changeEvents=0;nodes.get('state').addEventListener('change',()=>changeEvents++)
@@ -41,13 +45,28 @@ assert.equal(root.dataset.theme,'light');assert.equal(data.get('peanlib-theme'),
 assert.equal(theme.attrs['aria-label'],'Use dark theme');theme.onclick()
 assert.equal(root.dataset.theme,'dark');assert.equal(themeEvents,2)
 assert.equal(proof.children.length,7)
+const helpNode=nodes.get('legendHelp'),hintNode=nodes.get('mapHint');
+const desc=nodes.get('legendDescriptions')
+assert.equal(desc.children.length,9)
+for(const button of proof.children){
+ const id=button.attrs['aria-describedby'];
+ assert.ok(id && desc.children.some(n=>n.id===id && n.textContent.length>35))
+ button.dispatchEvent(new Evt('pointerenter'));assert.equal(helpNode.hidden,false);assert.equal(hintNode.hidden,true)
+ assert.equal(helpNode.textContent,button.dataset.help)
+ button.dispatchEvent(new Evt('pointerleave'));assert.equal(helpNode.hidden,true);assert.equal(hintNode.hidden,false)
+ button.dispatchEvent(new Evt('focus'));assert.equal(helpNode.textContent,button.dataset.help)
+ button.dispatchEvent(new Evt('blur'));assert.equal(helpNode.hidden,true)
+}
+assert.match(proof.children[4].dataset.help,/PA encoding may exist/);
+assert.match(proof.children[4].dataset.help,/not a proof of impossibility/);
+
 const matched=proof.children[0];assert.equal(matched.dataset.filter,'matched');matched.onclick()
-assert.equal(nodes.get('state').value,'matched');assert.equal(matched.attrs['aria-pressed'],'true');assert.equal(changeEvents,1)
-matched.onclick();assert.equal(nodes.get('state').value,'');assert.equal(matched.attrs['aria-pressed'],'false')
+assert.equal(nodes.get('state').value,'matched');assert.equal(matched.attrs['aria-pressed'],'true');assert.equal(changeEvents,1);assert.equal(helpNode.hidden,false);assert.equal(helpNode.textContent,matched.dataset.help)
+matched.onclick();assert.equal(nodes.get('state').value,'');assert.equal(matched.attrs['aria-pressed'],'false');assert.equal(helpNode.hidden,true)
 nodes.get('state').value='outside';nodes.get('state').dispatchEvent(new Evt('change'));assert.equal(proof.children[5].attrs['aria-pressed'],'true')
 laneLegend.children[1].onclick();assert.equal(nodes.get('scopeLane').value,'finite_data_encoding_review');assert.equal(laneLegend.children[1].attrs['aria-pressed'],'true');laneLegend.children[1].onclick();assert.equal(nodes.get('scopeLane').value,'');
-assert.match(html,/Broader encoding review/);assert.doesNotMatch(html,/Outside Nat fragment/i)
-assert.match(html,/separate from exact coverage/);assert.match(html,/goalTargetLabel/);assert.doesNotMatch(html,/class="dashboard-cards"/);assert.match(html,/class="history-disclosure"/);assert.match(html,/Mathematics from/);assert.match(html,/id="detailJump"/);assert.match(src('observatory.css'),/\.sublime-main \.workspace\{display:grid;grid-template-columns:minmax\(0,1fr\)/);assert.match(src('observatory.css'),/prefers-reduced-motion:no-preference/);assert.match(src('observatory.css'),/quiet-reveal/)
+assert.match(html,/Broader encoding review/);assert.match(html,/Nat translation needed/);assert.doesNotMatch(html,/Nat grammar gap/);assert.doesNotMatch(html,/Outside Nat fragment/i)
+assert.match(html,/separate from exact coverage/);assert.match(html,/goalTargetLabel/);assert.doesNotMatch(html,/class="dashboard-cards"/);assert.match(html,/class="history-disclosure"/);assert.match(html,/Mathematics from/);assert.match(html,/class="top-summary"/);assert.doesNotMatch(html,/id="method"|About this coverage figure/);assert.match(src('observatory.css'),/\.top-summary\{grid-template-columns:minmax\(0,1\.25fr\) minmax\(0,\.75fr\)/);assert.match(html,/id="detailJump"/);assert.match(src('observatory.css'),/\.sublime-main \.workspace\{display:grid;grid-template-columns:minmax\(0,1fr\)/);assert.match(src('observatory.css'),/prefers-reduced-motion:no-preference/);assert.match(src('observatory.css'),/quiet-reveal/)
 for (const file of ['index','scope','landmarks','library','guide','mcp']) {
  const h=src(file+'.html');assert.match(h,/href="observatory\.css"/);assert.match(h,/src="observatory\.js"/);assert.match(h,/href="scope\.html">Research/);
 }

@@ -90,6 +90,9 @@ try{
   for(const [width,height] of [[768,1024],[834,1112],[1024,768],[1280,800],[1920,1080],[2560,1440]]){
     await open('index.html',width,height)
     await pause(1200)
+    const top=await evaluate('(()=>{const a=document.querySelector(".sublime-hero").getBoundingClientRect(),b=document.querySelector(".quiet-progress").getBoundingClientRect();return {introRight:a.right,coverageLeft:b.left,coverageRight:b.right,viewport:document.documentElement.clientWidth}})()')
+    assert.ok(top.coverageLeft>=top.introRight-2&&top.coverageRight<=top.viewport+1,'Top summary must be two columns at '+width)
+    assert.equal(await evaluate('document.querySelector("#method")===null'),true)
     await screenshot('home-'+width)
     await evaluate('document.querySelector("#exploreTitle").scrollIntoView({block:"start",behavior:"instant"})')
     await pause(400)
@@ -123,6 +126,22 @@ try{
   const tip=await evaluate('(()=>{const r=document.querySelector("#tooltip").getBoundingClientRect();return {x:r.left,y:r.top,right:r.right,bottom:r.bottom,visible:!document.querySelector("#tooltip").hidden}})()')
   if(tip.visible)assert.ok(!(box.x>=tip.x&&box.x<=tip.right&&box.y>=tip.y&&box.y<=tip.bottom),'Tooltip covers pointer')
   await screenshot('map-tooltip')
+  await evaluate('document.querySelector("#proofLegend").scrollIntoView({block:"center",behavior:"instant"})')
+  for(const status of ['matched','partial','counterpart','ready','nat','outside','other']){
+    const box=await evaluate('(()=>{const b=[...document.querySelectorAll("#proofLegend button")].find(x=>x.dataset.filter==='+JSON.stringify(status)+'),r=b.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,description:b.getAttribute("aria-describedby")}})()')
+    assert.ok(box.description,'Missing accessible status description '+status)
+    await cdp.call('Input.dispatchMouseEvent',{type:'mouseMoved',x:box.x,y:box.y})
+    await until(async()=>await evaluate('!document.querySelector("#legendHelp").hidden&&document.querySelector("#legendHelp").textContent.length>20'),'hover explanation '+status)
+    const tip=await evaluate('(()=>{const h=document.querySelector("#legendHelp").getBoundingClientRect(),l=document.querySelector("#proofLegend").getBoundingClientRect();return {top:h.top,left:h.left,right:h.right,bottom:h.bottom,legendBottom:l.bottom,text:document.querySelector("#legendHelp").textContent}})()')
+    assert.ok(tip.top>=tip.legendBottom-1,'Explanation overlaps legend '+status)
+    assert.ok(!(box.x>=tip.left&&box.x<=tip.right&&box.y>=tip.top&&box.y<=tip.bottom),'Explanation covers hovered key')
+    if(status==='nat'){assert.match(tip.text,/not a proof of impossibility/);await screenshot('nat-status-help')}
+  }
+  await cdp.call('Input.dispatchMouseEvent',{type:'mouseMoved',x:1,y:1})
+  await evaluate('document.querySelector("#proofLegend button[data-filter=nat]").focus()')
+  await until(async()=>await evaluate('!document.querySelector("#legendHelp").hidden&&document.querySelector("#legendHelp").textContent.includes("not a proof of impossibility")'),'keyboard-accessible Nat status explanation')
+  await evaluate('document.activeElement.blur()')
+  await screenshot('keyboard-status-help')
   await evaluate('document.querySelector("#proofLegend button[data-filter=matched]").click()')
   assert.equal(await evaluate('document.querySelector("#state").value'),'matched')
   await evaluate('(()=>{let q=document.querySelector("#query");q.value="Nat.bertrand";q.dispatchEvent(new Event("input",{bubbles:true}))})()')
@@ -133,6 +152,9 @@ try{
   }
   await open('index.html',390,844,true)
   await pause(1700)
+  const mobileTop=await evaluate('(()=>{const a=document.querySelector(".sublime-hero").getBoundingClientRect(),b=document.querySelector(".quiet-progress").getBoundingClientRect();return {introBottom:a.bottom,coverageTop:b.top}})()')
+  assert.ok(mobileTop.coverageTop>=mobileTop.introBottom-1,'Phone summary must stack')
+  assert.equal(await evaluate('document.querySelector("#method")===null'),true)
   await screenshot('mobile-home')
   await evaluate('document.querySelector("#exploreTitle").scrollIntoView({block:"start",behavior:"instant"})')
   await pause(500)
@@ -141,7 +163,7 @@ try{
   await open('scope.html',390,844,true)
   await open('index.html',320,740,true)
   assert.deepEqual(errors,[],'Browser JS errors')
-  console.log('Quiet Peanlib browser PASS: goal, disclosure, themes, tooltip position, legend, search, all six pages, mobile.');
+  console.log('Quiet Peanlib browser PASS: goal, two-column summary, no disclosure, themes, all seven hover and keyboard-help tooltips, legend, search, all six pages, mobile.');
   console.log('Screenshots:',artifacts);
 }finally{
   if(cdp)cdp.close()

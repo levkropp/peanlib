@@ -42,7 +42,6 @@
       const exact=s.globalFloorPercent??s.floorPercent??(Math.floor(verified*10000000/s.total)/100000).toFixed(5);
       $('floor').textContent=(Math.floor(verified*10000/s.total)/100).toFixed(2);
       $('floor').setAttribute('title','Full conservative precision: '+exact+'%');
-      if($('preciseCoverage'))$('preciseCoverage').textContent='Full conservative precision: '+exact+'%.';
     }
     if($('basis'))$('basis').textContent=(s.totalVerified??s.verified).toLocaleString('en-US')+' of '+s.total.toLocaleString('en-US')+' indexed theorem slots verified';
     $('goalMilestone').textContent = g.target.toLocaleString('en-US')+' verified source slots';
@@ -86,6 +85,35 @@
       const n=document.createElement('strong');n.textContent=current.toLocaleString('en-US');row.append(a,track,n);history.append(row);
     }
   }
+  // Explanations use an in-flow caption below the legend. It never overlays
+  // the canvas, a legend button, or the user's pointer.
+  const legendHelp=$('legendHelp'), mapHint=$('mapHint'), descriptions=$('legendDescriptions');
+  let hoveredHelp=null, focusedHelp=null, pinnedHelp=null;
+  const visibleHelp=button=>button && !button.parentNode?.hidden;
+  const renderHelp=()=>{
+    if(!legendHelp||!mapHint)return;
+    const button=[hoveredHelp,focusedHelp,pinnedHelp].find(visibleHelp);
+    const text=button?.dataset.help;
+    legendHelp.hidden=!text;
+    mapHint.hidden=!!text;
+    legendHelp.textContent=text||'';
+  };
+  const attachHelp=(button,id,text)=>{
+    if(!text||!descriptions)return;
+    button.dataset.help=text;
+    const description=document.createElement('span');
+    description.id=id;description.textContent=text;descriptions.append(description);
+    button.setAttribute('aria-describedby',id);
+    button.addEventListener('pointerenter',()=>{hoveredHelp=button;renderHelp()});
+    button.addEventListener('pointerleave',()=>{if(hoveredHelp===button)hoveredHelp=null;renderHelp()});
+    button.addEventListener('focus',()=>{focusedHelp=button;renderHelp()});
+    button.addEventListener('blur',()=>{if(focusedHelp===button)focusedHelp=null;renderHelp()});
+  };
+  const pinHelp=(button,selected)=>{pinnedHelp=selected?button:null;renderHelp()};
+  for(const id of ['proofMode','scopeMode','reset'])$(''+id)?.addEventListener('click',()=>{
+    hoveredHelp=focusedHelp=pinnedHelp=null;
+    queueMicrotask(renderHelp);
+  });
   const filter = $('state');
   const controls = $('proofLegend');
   if (filter && controls) {
@@ -97,15 +125,17 @@
       button.dataset.filter = states[i];
       while (item.firstChild) button.append(item.firstChild);
       item.replaceWith(button);
+      attachHelp(button,'proof-help-'+states[i],globalThis.PeanlibUI?.statusHelp?.[states[i]]);
       button.onclick = () => {
         filter.value = filter.value === states[i] ? '' : states[i];
         filter.dispatchEvent(new Event('change',{bubbles:true}));
         sync();
+        pinHelp(button,filter.value===states[i]);
       };
     });
     const sync = () => controls.querySelectorAll('button').forEach(b =>
       b.setAttribute('aria-pressed', String(filter.value === b.dataset.filter)));
-    filter.addEventListener('change',sync);
+    filter.addEventListener('change',()=>{sync();if(pinnedHelp?.dataset.filter&&pinnedHelp.dataset.filter!==filter.value){pinnedHelp=null;renderHelp()}});
     $('reset')?.addEventListener('click',()=>queueMicrotask(sync));
     $('semanticFilter')?.addEventListener('click',()=>{
       queueMicrotask(sync);
@@ -122,14 +152,16 @@
       const button=document.createElement('button');button.type='button';button.className='legend-filter';button.dataset.lane=lanes[i];
       while(item.firstChild)button.append(item.firstChild);
       item.replaceWith(button);
+      attachHelp(button,'lane-help-'+i,PeanlibScopeUI.laneDescription?.(i));
       button.onclick=()=>{
         laneSelect.value=laneSelect.value===lanes[i]?'':lanes[i];
         laneSelect.dispatchEvent(new Event('change',{bubbles:true}));syncLanes();
+        pinHelp(button,laneSelect.value===lanes[i]);
       };
     });
     const syncLanes=()=>laneLegend.querySelectorAll('button').forEach(b=>
       b.setAttribute('aria-pressed',String(laneSelect.value===b.dataset.lane)));
-    laneSelect.addEventListener('change',syncLanes);
+    laneSelect.addEventListener('change',()=>{syncLanes();if(pinnedHelp?.dataset.lane&&pinnedHelp.dataset.lane!==laneSelect.value){pinnedHelp=null;renderHelp()}});
     $('reset')?.addEventListener('click',()=>queueMicrotask(syncLanes));
     window.addEventListener('hashchange',()=>queueMicrotask(syncLanes));
     syncLanes();
