@@ -1,0 +1,3 @@
+# Exact weighted prime power product reconstruction of interval LCM
+
+The complete PA prime valuation invariant for the finite prime-filtered weighted product shows that its valuation at every prime equals the natural logarithm at that prime, with all out-of-range primes contributing zero. This matches the independently proved interval LCM valuation. The all-prime valuation divisibility criterion in both directions yields full equality. Two exact original pinned Mathlib weighted products, one with logarithmic exponents and one with factorization exponents, use fully clean stock finite product folds, with actual PA valuation/log transfer in the second weight law. Each exact source is freshly checked with whole-type conversion and opaque-inclusive source-proof exclusion.

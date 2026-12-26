@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "List.Pairwise.merge",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-merge",
+      "arithmeticStatement": "Native actual List.merge on generic finite sorted lists via verified PA strict index transport, explicit low-level well-founded recursion and finite sorted merge witness proof.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_merge_pairwise",
+      "bridgeFile": "survey/finite-data/list-sort-merge/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ec20b3a55ae70c856ecf3a0a3052f2f701db935c95c5f94ce4424ed8fb53a494",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_merge_pairwise",
+          "comparison_path": "survey/finite-data/list-sort-merge/receipt/GroupedPort.lean",
+          "comparison_sha256": "ec20b3a55ae70c856ecf3a0a3052f2f701db935c95c5f94ce4424ed8fb53a494",
+          "fresh_import_path": "survey/finite-data/list-sort-merge/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "5353bcca006990d3e0782905c70e83bacb620637c886e91a0e51fdb18a98d3ae",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {r:α→α→Prop} [DecidableRel r] [Std.Total r] [IsTrans α r] {l t:List α}, List.Pairwise r l → List.Pairwise r t → List.Pairwise r (sortMergeCF l t (fun a b=>decide (r a b)))",
+          "fresh_import_report_path": "survey/finite-data/list-sort-merge/receipt/ExactImport-merge_pairwise.log",
+          "fresh_import_report_sha256": "b05e9faa82afea602b57ac69cf82503eb1a9031154bcd1fc37a031b7ffa71133"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {r:α→α→Prop} [DecidableRel r] [Std.Total r] [IsTrans α r] {l t:List α}, List.Pairwise r l → List.Pairwise r t → List.Pairwise r (sortMergeCF l t (fun a b=>decide (r a b)))"
+    }
+  ]
+}

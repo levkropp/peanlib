@@ -1,0 +1,15 @@
+import {json,save,pretty} from '../../tools/environment.mjs';import{loadCatalog as defaultCatalog}from'../catalog.mjs';
+const p=json('.work/fin-functions/plans-replicate-exact.json')[0],M='Peanlib.ShortlexExact.',rows=[];
+const add=(name,binders,host)=>rows.push({...p,name:'List.'+name,binders,normalizedType:null,rawFirst:true,normalizedOnly:false,host,polymorphic:true,shortlexSupport:true});
+const b=['α','R'];
+add('shortlex_iff_lex',[...b,'l','r','e'],M+'iffLex certificate R l r e');
+const k=[...b,'inst','a','l','r'];
+add('shortlex_cons_iff',k,M+'shortCons certificate R a l r');
+add('Shortlex.of_cons',[...k,'h'],'('+M+'shortCons certificate R a l r).mp h');
+add('Shortlex.cons',[...k,'h'],'('+M+'shortCons certificate R a l r).mpr h');
+add('not_shortlex_nil_right',[...b,'l'],M+'notNil certificate R l');
+add('shortlex_nil_or_eq_nil',[...b,'l'],M+'nilOr certificate R l');
+add('shortlex_singleton_iff',[...b,'a','b'],M+'singleton certificate R a b');
+add('Shortlex.append_right',[...b,'l','r','t','h'],M+'appendRight certificate R l r t h');
+add('Shortlex.append_left',[...b,'l','r','h','t'],M+'appendLeft certificate R l r t h');
+const catalog=process.env.PEANLIB_CATALOG_MODULE?(await import(process.env.PEANLIB_CATALOG_MODULE)).loadCatalog():defaultCatalog();const ns=new Set();for(const {decls}of catalog.files.values())for(const[n,,k]of decls)if(k==='t')ns.add(n);console.log('uncatalogued',rows.filter(x=>!ns.has(x.name)).map(x=>x.name));save('.work/fin-functions/plans-shortlex-exact.json',pretty(rows.filter(x=>ns.has(x.name))));

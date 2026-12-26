@@ -1,0 +1,740 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "List.nodup_iff_injective_getElem",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-nodup-index",
+      "arithmeticStatement": "Native arbitrary List no-duplicate characterizations via PA certified finite strict index and successor transport, including get/getElem, bounded option indexing, and cons.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_nodup_0",
+      "bridgeFile": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+      "bridgeSHA256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_nodup_0",
+          "comparison_path": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+          "comparison_sha256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+          "fresh_import_path": "survey/finite-data/list-nodup-index/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "9f9ee9ee8122a847a722a7baa8ef98c48ead65c272f331c731ebad54baa4b2b6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α},l.Nodup ↔ Function.Injective l.get",
+          "fresh_import_report_path": "survey/finite-data/list-nodup-index/receipt/ExactImport-nodup_0.log",
+          "fresh_import_report_sha256": "b5de0226aeff223f72f80dc99e94aad14b739a62138223a9b0d1d6d064aab672"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α},l.Nodup ↔ Function.Injective l.get"
+    },
+    {
+      "source": "List.nodup_iff_injective_get",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-nodup-index",
+      "arithmeticStatement": "Native arbitrary List no-duplicate characterizations via PA certified finite strict index and successor transport, including get/getElem, bounded option indexing, and cons.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_nodup_1",
+      "bridgeFile": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+      "bridgeSHA256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_nodup_1",
+          "comparison_path": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+          "comparison_sha256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+          "fresh_import_path": "survey/finite-data/list-nodup-index/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "39b482266ea698dad85a5e64235bc32de772add8706e2bbbe7cc6eedcfb5ac39",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.Nodup.injective_get",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-nodup-index",
+      "arithmeticStatement": "Native arbitrary List no-duplicate characterizations via PA certified finite strict index and successor transport, including get/getElem, bounded option indexing, and cons.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_nodup_2",
+      "bridgeFile": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+      "bridgeSHA256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_nodup_2",
+          "comparison_path": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+          "comparison_sha256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+          "fresh_import_path": "survey/finite-data/list-nodup-index/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "39b482266ea698dad85a5e64235bc32de772add8706e2bbbe7cc6eedcfb5ac39",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "Function.Injective.nodup",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-nodup-index",
+      "arithmeticStatement": "Native arbitrary List no-duplicate characterizations via PA certified finite strict index and successor transport, including get/getElem, bounded option indexing, and cons.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_nodup_3",
+      "bridgeFile": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+      "bridgeSHA256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_nodup_3",
+          "comparison_path": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+          "comparison_sha256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+          "fresh_import_path": "survey/finite-data/list-nodup-index/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "39b482266ea698dad85a5e64235bc32de772add8706e2bbbe7cc6eedcfb5ac39",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.Nodup.get_inj_iff",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-nodup-index",
+      "arithmeticStatement": "Native arbitrary List no-duplicate characterizations via PA certified finite strict index and successor transport, including get/getElem, bounded option indexing, and cons.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_nodup_4",
+      "bridgeFile": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+      "bridgeSHA256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_nodup_4",
+          "comparison_path": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+          "comparison_sha256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+          "fresh_import_path": "survey/finite-data/list-nodup-index/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "39b482266ea698dad85a5e64235bc32de772add8706e2bbbe7cc6eedcfb5ac39",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.Nodup.getElem_inj_iff",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-nodup-index",
+      "arithmeticStatement": "Native arbitrary List no-duplicate characterizations via PA certified finite strict index and successor transport, including get/getElem, bounded option indexing, and cons.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_nodup_5",
+      "bridgeFile": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+      "bridgeSHA256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_nodup_5",
+          "comparison_path": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+          "comparison_sha256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+          "fresh_import_path": "survey/finite-data/list-nodup-index/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "39b482266ea698dad85a5e64235bc32de772add8706e2bbbe7cc6eedcfb5ac39",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.nodup_iff_getElem?_ne_getElem?",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-nodup-index",
+      "arithmeticStatement": "Native arbitrary List no-duplicate characterizations via PA certified finite strict index and successor transport, including get/getElem, bounded option indexing, and cons.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_nodup_6",
+      "bridgeFile": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+      "bridgeSHA256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_nodup_6",
+          "comparison_path": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+          "comparison_sha256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+          "fresh_import_path": "survey/finite-data/list-nodup-index/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "9f9ee9ee8122a847a722a7baa8ef98c48ead65c272f331c731ebad54baa4b2b6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α},l.Nodup ↔ ∀ i j:Nat,i<j → j<l.length → l.rotGetOpt i≠l.rotGetOpt j",
+          "fresh_import_report_path": "survey/finite-data/list-nodup-index/receipt/ExactImport-nodup_6.log",
+          "fresh_import_report_sha256": "6b1a209e08c0f50fc744124fbcf26c3fd5a1dd521fe6c370329003464fd16f4a"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α},l.Nodup ↔ ∀ i j:Nat,i<j → j<l.length → l.rotGetOpt i≠l.rotGetOpt j"
+    },
+    {
+      "source": "List.not_nodup_of_get_eq_of_ne",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-nodup-index",
+      "arithmeticStatement": "Native arbitrary List no-duplicate characterizations via PA certified finite strict index and successor transport, including get/getElem, bounded option indexing, and cons.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_nodup_7",
+      "bridgeFile": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+      "bridgeSHA256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_nodup_7",
+          "comparison_path": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+          "comparison_sha256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+          "fresh_import_path": "survey/finite-data/list-nodup-index/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "39b482266ea698dad85a5e64235bc32de772add8706e2bbbe7cc6eedcfb5ac39",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.Nodup.cons",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-nodup-index",
+      "arithmeticStatement": "Native arbitrary List no-duplicate characterizations via PA certified finite strict index and successor transport, including get/getElem, bounded option indexing, and cons.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_nodup_8",
+      "bridgeFile": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+      "bridgeSHA256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_nodup_8",
+          "comparison_path": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+          "comparison_sha256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+          "fresh_import_path": "survey/finite-data/list-nodup-index/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "39b482266ea698dad85a5e64235bc32de772add8706e2bbbe7cc6eedcfb5ac39",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.Nodup.of_cons",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-nodup-index",
+      "arithmeticStatement": "Native arbitrary List no-duplicate characterizations via PA certified finite strict index and successor transport, including get/getElem, bounded option indexing, and cons.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_nodup_9",
+      "bridgeFile": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+      "bridgeSHA256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_nodup_9",
+          "comparison_path": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+          "comparison_sha256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+          "fresh_import_path": "survey/finite-data/list-nodup-index/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "39b482266ea698dad85a5e64235bc32de772add8706e2bbbe7cc6eedcfb5ac39",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.Nodup.notMem",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-nodup-index",
+      "arithmeticStatement": "Native arbitrary List no-duplicate characterizations via PA certified finite strict index and successor transport, including get/getElem, bounded option indexing, and cons.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_nodup_10",
+      "bridgeFile": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+      "bridgeSHA256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_nodup_10",
+          "comparison_path": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+          "comparison_sha256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+          "fresh_import_path": "survey/finite-data/list-nodup-index/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "39b482266ea698dad85a5e64235bc32de772add8706e2bbbe7cc6eedcfb5ac39",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.not_nodup_cons_of_mem",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-nodup-index",
+      "arithmeticStatement": "Native arbitrary List no-duplicate characterizations via PA certified finite strict index and successor transport, including get/getElem, bounded option indexing, and cons.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_nodup_11",
+      "bridgeFile": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+      "bridgeSHA256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_nodup_11",
+          "comparison_path": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+          "comparison_sha256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+          "fresh_import_path": "survey/finite-data/list-nodup-index/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "39b482266ea698dad85a5e64235bc32de772add8706e2bbbe7cc6eedcfb5ac39",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.not_nodup_pair",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-nodup-index",
+      "arithmeticStatement": "Native arbitrary List no-duplicate characterizations via PA certified finite strict index and successor transport, including get/getElem, bounded option indexing, and cons.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_nodup_12",
+      "bridgeFile": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+      "bridgeSHA256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_nodup_12",
+          "comparison_path": "survey/finite-data/list-nodup-index/receipt/GroupedPort.lean",
+          "comparison_sha256": "4ccdb56d4acc37f3a645509d94354505fe34655f4c79036382a3c09ffef53d76",
+          "fresh_import_path": "survey/finite-data/list-nodup-index/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "39b482266ea698dad85a5e64235bc32de772add8706e2bbbe7cc6eedcfb5ac39",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    }
+  ]
+}

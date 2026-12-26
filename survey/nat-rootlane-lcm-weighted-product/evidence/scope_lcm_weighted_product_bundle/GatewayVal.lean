@@ -1,0 +1,2341 @@
+import Lean.Elab.Command
+import Lean.Util.CollectAxioms
+
+
+
+/- Lemmas used for comparing an exported theorem to a familiar Lean
+   statement. There is no import of Mathlib and no reference to a theorem
+   being ported. The independent PA derivation needs none of this file. -/
+namespace Peanlib.LcmProductCompare
+set_option genInjectivity false
+
+def delta (x y : Nat) : Nat := x - y + (y - x)
+def below (a b : Nat) : Prop := ∃ k : Nat, a + k = b
+def gap (a b z : Nat) : Prop := (a + z = b → False) → b + z = a
+
+theorem leIff (x y : Nat) : below x y ↔ x ≤ y :=
+  ⟨fun ⟨_, e⟩ => Nat.le.intro e, Nat.le.dest⟩
+
+theorem ltIff (x y : Nat) : below x.succ y ↔ x < y :=
+  leIff _ _
+
+theorem dvdIff (x y : Nat) : (∃ z : Nat, x * z = y) ↔ x ∣ y :=
+  ⟨fun ⟨z,e⟩ => ⟨z,e.symm⟩, fun ⟨z,e⟩ => ⟨z,e.symm⟩⟩
+
+theorem biIff {P Q R S : Prop} (h : P ↔ R) (k : Q ↔ S) :
+    ((P → Q) ∧ (Q → P)) ↔ (R ↔ S) :=
+  ⟨fun f => ⟨(imp_congr h k).mp f.1, (imp_congr k h).mp f.2⟩,
+   fun f => ⟨(imp_congr h k).mpr f.mp, (imp_congr k h).mpr f.mpr⟩⟩
+
+theorem orIff (em : ∀ P : Prop, P ∨ ¬P) {P Q R S : Prop} (h : P ↔ R) (k : Q ↔ S) :
+    ((P → False) → Q) ↔ (R ∨ S) :=
+  ⟨fun f => (em P).elim (fun p => .inl (h.mp p)) (fun n => .inr (k.mp (f n))),
+   fun f n => f.elim (fun r => False.elim (n (h.mpr r))) k.mpr⟩
+
+-- Prove these calculations from the recursion equations to avoid
+-- importing extensionality through simplification lemmas.
+theorem subZero {x y : Nat} (h : x ≤ y) : x - y = 0 := by
+  induction x generalizing y with
+  | zero => exact Nat.zero_sub _
+  | succ x ih =>
+    cases y with
+    | zero => exact False.elim (Nat.not_succ_le_zero _ h)
+    | succ y => exact (Nat.succ_sub_succ x y).trans (ih (Nat.le_of_succ_le_succ h))
+
+theorem undo (x z : Nat) : x + z - x = z := by
+  induction x with
+  | zero => exact Nat.zero_add z
+  | succ x ih =>
+    exact (congrArg (fun a => a - x.succ) (Nat.succ_add x z)).trans
+      ((Nat.succ_sub_succ (x + z) x).trans ih)
+
+theorem readSub {x y z : Nat} (h : x + z = y) : z = y - x :=
+  (undo x z).symm.trans (congrArg (fun a => a - x) h)
+
+theorem addSub {x y : Nat} (h : x ≤ y) : x + (y - x) = y :=
+  let ⟨_,h⟩ := Nat.le.dest h
+  (congrArg (fun a => x + a) (readSub h)).symm.trans h
+
+theorem subIff (x y z : Nat) :
+    ((below y x → y + z = x) ∧ (below x y → z = 0)) ↔ z = x - y := by
+  constructor
+  · intro h
+    exact (Nat.le_total y x).elim
+      (fun g => readSub (h.1 (Nat.le.dest g)))
+      (fun g => (h.2 (Nat.le.dest g)).trans (subZero g).symm)
+  · intro h
+    subst z
+    exact ⟨fun g => addSub ((leIff _ _).mp g), fun g => subZero ((leIff _ _).mp g)⟩
+
+theorem distIff (x y z : Nat) : gap x y z ↔ z = delta x y := by
+  constructor
+  · intro h
+    by_cases f : x + z = y
+    · have e := subZero (Nat.le.intro f)
+      exact (readSub f).trans ((Nat.zero_add _).symm.trans
+        (congrArg (fun a => a + (y - x)) e.symm))
+    · have g := h f
+      exact (readSub g).trans (congrArg (fun a => (x - y) + a) (subZero (Nat.le.intro g)).symm)
+  · intro h
+    subst z
+    intro f
+    cases Nat.le_total x y with
+    | inl le =>
+      have e : delta x y = y - x :=
+        (congrArg (fun a => a + (y - x)) (subZero le)).trans (Nat.zero_add _)
+      exact False.elim (f ((congrArg (fun a => x + a) e).trans (addSub le)))
+    | inr le =>
+      have e : delta x y = x - y := congrArg (fun a => (x - y) + a) (subZero le)
+      exact (congrArg (fun a => y + a) e).trans (addSub le)
+
+theorem minRight {x y : Nat} (g : y ≤ x) : min x y = y := by
+  by_cases h : x ≤ y
+  · exact (Nat.min_eq_left h).trans (Nat.le_antisymm h g)
+  · exact if_neg h
+
+theorem maxLeft {x y : Nat} (g : y ≤ x) : max x y = x := by
+  by_cases h : x ≤ y
+  · exact (Nat.max_eq_right h).trans (Nat.le_antisymm g h)
+  · exact if_neg h
+
+theorem minIff (x y z : Nat) :
+    ((below x y → z = x) ∧ (below y x → z = y)) ↔ z = min x y := by
+  constructor
+  · intro h
+    exact (Nat.le_total x y).elim
+      (fun g => (h.1 (Nat.le.dest g)).trans (Nat.min_eq_left g).symm)
+      (fun g => (h.2 (Nat.le.dest g)).trans (minRight g).symm)
+  · intro h
+    exact ⟨fun g => h.trans (Nat.min_eq_left ((leIff _ _).mp g)),
+           fun g => h.trans (minRight ((leIff _ _).mp g))⟩
+
+theorem maxIff (x y z : Nat) :
+    ((below x y → z = y) ∧ (below y x → z = x)) ↔ z = max x y := by
+  constructor
+  · intro h
+    exact (Nat.le_total x y).elim
+      (fun g => (h.1 (Nat.le.dest g)).trans (Nat.max_eq_right g).symm)
+      (fun g => (h.2 (Nat.le.dest g)).trans (maxLeft g).symm)
+  · intro h
+    exact ⟨fun g => h.trans (Nat.max_eq_right ((leIff _ _).mp g)),
+           fun g => h.trans (maxLeft ((leIff _ _).mp g))⟩
+
+-- These statements use the unconditional negative export. Recover only
+-- the specific decidable facts needed for this arithmetic fragment.
+def nle (x y : Nat) : Prop := (∀ k : Nat, x + k = y → False) → False
+
+theorem nleIff (x y : Nat) : nle x y ↔ x ≤ y :=
+  ⟨fun h => Decidable.byContradiction (fun bad => h (fun _ e => bad (Nat.le.intro e))),
+   fun h bad => let ⟨k,e⟩ := Nat.le.dest h; bad k e⟩
+
+theorem nltIff (x y : Nat) : nle x.succ y ↔ x < y := nleIff _ _
+
+theorem nside (x y a b c d : Nat) :
+    (((nle x y → a = b) → (nle y x → c = d) → False) → False) ↔
+      ((below x y → a = b) ∧ (below y x → c = d)) := by
+  have xy := (nleIff x y).trans (leIff x y).symm
+  have yx := (nleIff y x).trans (leIff y x).symm
+  exact ⟨fun k => ⟨fun h => Decidable.byContradiction (fun f => k (fun p _ => f (p (xy.mpr h)))),
+                    fun h => Decidable.byContradiction (fun f => k (fun _ q => f (q (yx.mpr h))))⟩,
+         fun k f => f (fun h => k.1 (xy.mp h)) (fun h => k.2 (yx.mp h))⟩
+
+theorem nsubIff (x y z : Nat) :
+    (((nle y x → y + z = x) → (nle x y → z = 0) → False) → False) ↔ z = x - y :=
+  (nside _ _ _ _ _ _).trans (subIff x y z)
+
+theorem nminIff (x y z : Nat) :
+    (((nle x y → z = x) → (nle y x → z = y) → False) → False) ↔ z = min x y :=
+  (nside _ _ _ _ _ _).trans (minIff x y z)
+
+theorem nmaxIff (x y z : Nat) :
+    (((nle x y → z = y) → (nle y x → z = x) → False) → False) ↔ z = max x y :=
+  (nside _ _ _ _ _ _).trans (maxIff x y z)
+
+-- Quotients and remainders. The fuel arguments in the two Lean
+-- definitions decrease in lockstep, so we can reason about both at once.
+theorem splitFuel (m : Nat) (hm : 0 < m) (fuel n : Nat) (hn : n < fuel) :
+    m * Nat.div.go m hm fuel n hn + Nat.modCore.go m hm fuel n hn = n := by
+  induction fuel generalizing n with
+  | zero => exact False.elim (Nat.not_lt_zero _ hn)
+  | succ k ih =>
+    rw [Nat.div.go, Nat.modCore.go]
+    by_cases h : m ≤ n
+    · rw [dif_pos h, dif_pos h, Nat.mul_succ, Nat.add_comm (_ * _), Nat.add_assoc]
+      exact (congrArg (fun r => m + r) (ih _ (Nat.div_rec_fuel_lemma hm h hn))).trans (addSub h)
+    · rw [dif_neg h, dif_neg h]
+      exact Nat.zero_add _
+
+theorem splitCore {m : Nat} (hm : 0 < m) (n : Nat) :
+    m * (n / m) + Nat.modCore n m = n := by
+  change m * Nat.div n m + Nat.modCore n m = n
+  unfold Nat.div Nat.modCore
+  rw [dif_pos hm, dif_pos hm]
+  exact splitFuel m hm _ n _
+
+theorem remSmall {m n : Nat} (h : n < m) : Nat.modCore n m = n := by
+  have hm : 0 < m := Nat.lt_of_le_of_lt (Nat.zero_le n) h
+  unfold Nat.modCore
+  rw [dif_pos hm, Nat.modCore.go, dif_neg (Nat.not_le_of_lt h)]
+
+theorem splitNat {m : Nat} (hm : 0 < m) (n : Nat) :
+    m * (n / m) + n % m = n := by
+  have e : n % m = Nat.modCore n m := by
+    cases n with
+    | zero => exact (remSmall hm).symm
+    | succ n =>
+      change (if m ≤ n.succ then Nat.modCore n.succ m else n.succ) = _
+      by_cases h : m ≤ n.succ
+      · exact if_pos h
+      · exact (if_neg h).trans (remSmall (Nat.lt_of_not_ge h)).symm
+  exact (congrArg (fun r => m * (n / m) + r) e).trans (splitCore hm n)
+
+theorem byZero (n : Nat) : n / 0 = 0 := by
+  change Nat.div n 0 = _
+  unfold Nat.div
+  exact dif_neg (Nat.not_lt_zero _)
+
+theorem modZero (n : Nat) : n % 0 = n := by
+  cases n with
+  | zero => rfl
+  | succ n =>
+    change (if 0 ≤ n.succ then Nat.modCore n.succ 0 else n.succ) = n.succ
+    unfold Nat.modCore
+    rw [if_pos (Nat.zero_le _), dif_neg (Nat.not_lt_zero _)]
+
+theorem smaller {m a b r s : Nat} (hlt : a < b) (h : r < m) :
+    m * a + r < m * b + s :=
+  Nat.lt_of_lt_of_le (Nat.add_lt_add_left h (m * a))
+    (Nat.le_trans (Nat.mul_le_mul_left m hlt) (Nat.le_add_right _ _))
+
+theorem splitUnique {m a b r s : Nat} (hr : r < m) (hs : s < m)
+    (he : m * a + r = m * b + s) : a = b ∧ r = s := by
+  have eq : a = b := by
+    apply Nat.le_antisymm
+    · exact Nat.le_of_not_gt (fun h => Nat.not_lt_of_ge (Nat.le_of_eq he) (smaller h hs))
+    · exact Nat.le_of_not_gt (fun h => Nat.not_lt_of_ge (Nat.le_of_eq he.symm) (smaller h hr))
+  subst b
+  exact ⟨rfl,(readSub he).trans (undo _ _)⟩
+-- Decide divisibility via the remainder, without an axiom-dependent
+-- decision instance. The zero-divisor case is included.
+theorem dvdMod (m n : Nat) : m ∣ n ↔ n % m = 0 := by
+  constructor
+  · rintro ⟨q,hq⟩
+    cases m with
+    | zero => exact (modZero n).trans (hq.trans (Nat.zero_mul q))
+    | succ m =>
+      have h := Nat.succ_pos m
+      exact (splitUnique (Nat.mod_lt n h) h ((splitNat h n).trans hq)).2
+  · intro e
+    cases m with
+    | zero => exact ⟨0,(modZero n).symm.trans e⟩
+    | succ m =>
+      exact ⟨n / m.succ,(splitNat (Nat.succ_pos m) n).symm.trans (congrArg (_ + ·) e)⟩
+
+class Stable (P : Prop) : Prop where
+  take : (¬¬P) → P
+
+instance eqStable (a b : Nat) : Stable (a = b) := ⟨Decidable.byContradiction⟩
+instance ltStable (a b : Nat) : Stable (a < b) := ⟨Decidable.byContradiction⟩
+instance leStable (a b : Nat) : Stable (a ≤ b) := ⟨Decidable.byContradiction⟩
+instance notStable (p : Prop) : Stable (¬p) := ⟨fun h p => h (fun no => no p)⟩
+instance falseStable : Stable False := ⟨fun h => h id⟩
+instance dvdStable (a b : Nat) : Stable (a ∣ b) :=
+  ⟨fun h => (dvdMod a b).mpr (Decidable.byContradiction fun k => h (fun p => k ((dvdMod _ _).mp p)))⟩
+instance impStable {P Q : Prop} [Stable Q] : Stable (P → Q) :=
+  ⟨fun h p => Stable.take fun f => h (fun k => f (k p))⟩
+instance allStable {P : Nat → Prop} [∀ n, Stable (P n)] : Stable (∀ n, P n) :=
+  ⟨fun h n => Stable.take fun f => h (fun k => f (k n))⟩
+instance andStable {P Q : Prop} [Stable P] [Stable Q] : Stable (P ∧ Q) :=
+  ⟨fun h => ⟨Stable.take fun f => h fun t => f t.1, Stable.take fun f => h fun t => f t.2⟩⟩
+instance iffStable {P Q : Prop} [Stable P] [Stable Q] : Stable (P ↔ Q) :=
+  ⟨fun h => ⟨fun p => Stable.take fun f => h fun t => f (t.mp p),
+              fun q => Stable.take fun f => h fun t => f (t.mpr q)⟩⟩
+
+theorem nDvdIff (a b : Nat) :
+    ((∀ k : Nat, a * k = b → False) → False) ↔ a ∣ b :=
+  ⟨fun k => Stable.take (fun f => k fun t h => f ⟨t,h.symm⟩),
+   fun ⟨t,h⟩ k => k t h.symm⟩
+
+theorem nAndIff {P Q R S : Prop} [Stable R] [Stable S] (a : P ↔ R) (b : Q ↔ S) :
+    ((P → Q → False) → False) ↔ R ∧ S :=
+  ⟨fun h => ⟨Stable.take fun k => h fun p _ => k (a.mp p),
+             Stable.take fun k => h fun _ q => k (b.mp q)⟩,
+   fun h k => k (a.mpr h.1) (b.mpr h.2)⟩
+
+theorem nBiIff {P Q R S : Prop} [Stable R] [Stable S] (a : P ↔ R) (b : Q ↔ S) :
+    (((P → Q) → (Q → P) → False) → False) ↔ (R ↔ S) :=
+  (nAndIff (imp_congr a b) (imp_congr b a)).trans
+    ⟨fun ⟨r,s⟩ => ⟨r,s⟩,fun h => ⟨h.mp,h.mpr⟩⟩
+
+class Splits (P : Prop) : Prop where
+  split : P ∨ ¬P
+
+instance splitEq (a b : Nat) : Splits (a = b) := ⟨Decidable.em _⟩
+instance splitLt (a b : Nat) : Splits (a < b) := ⟨Decidable.em _⟩
+instance splitLe (a b : Nat) : Splits (a ≤ b) := ⟨Decidable.em _⟩
+instance splitDvd (a b : Nat) : Splits (a ∣ b) :=
+  ⟨(Decidable.em (b % a = 0)).elim
+    (fun e => Or.inl ((dvdMod a b).mpr e))
+    (fun e => Or.inr (fun h => e ((dvdMod a b).mp h)))⟩
+instance orStable {P Q : Prop} [Splits P] [Stable Q] : Stable (P ∨ Q) :=
+  ⟨fun h => Splits.split.elim Or.inl
+    (fun f => Or.inr (Stable.take fun k => h (fun x => x.elim f k)))⟩
+
+theorem nOrIff {P Q R S : Prop} [Splits R] (a : P ↔ R) (b : Q ↔ S) :
+    ((P → False) → Q) ↔ (R ∨ S) :=
+  ⟨fun h => Splits.split.elim Or.inl (fun e => Or.inr (b.mp (h fun p => e (a.mp p)))),
+   fun h f => h.elim (fun r => False.elim (f (a.mpr r))) b.mpr⟩
+
+theorem shifted {m : Nat} (h : 0 < m) (n u : Nat) :
+    m * (u + n / m) + n % m = n + m * u :=
+  (congrArg (· + n % m) (Nat.mul_add m u (n / m))).trans
+    ((Nat.add_assoc _ _ _).trans ((congrArg (m*u + ·) (splitNat h n)).trans (Nat.add_comm _ _)))
+
+theorem readBalanced {m a b u v : Nat} (h : a + m * u = b + m * v) :
+    a % m = b % m := by
+  cases m with
+  | zero =>
+    rw [Nat.zero_mul, Nat.zero_mul] at h
+    exact (modZero a).trans (h.trans (modZero b).symm)
+  | succ m =>
+    have p := Nat.succ_pos m
+    exact (splitUnique (Nat.mod_lt a p) (Nat.mod_lt b p)
+      ((shifted p a u).trans (h.trans (shifted p b v).symm))).2
+
+theorem writeBalanced {m a b : Nat} (h : a % m = b % m) :
+    a + m * (b / m) = b + m * (a / m) := by
+  cases m with
+  | zero =>
+    rw [Nat.zero_mul, Nat.zero_mul]
+    exact (modZero a).symm.trans (h.trans (modZero b))
+  | succ m =>
+    have p := Nat.succ_pos m
+    rw [← shifted p a, ← shifted p b, Nat.add_comm (b / m.succ), h]
+
+abbrev sameMod (m a b : Nat) := a % m = b % m
+
+theorem nModEqIff (m a b : Nat) :
+    ((∀ u : Nat, ((∀ v : Nat, a + m * u = b + m * v → False) → False) → False) → False)
+       ↔ a % m = b % m :=
+  ⟨fun h => Decidable.byContradiction (fun bad => h fun _ k => k fun _ e => bad (readBalanced e)),
+   fun e bad => bad (b / m) (fun k => k (a / m) (writeBalanced e))⟩
+
+def nRem (a m r : Nat) : Prop :=
+  ((m = 0 → r = a) →
+    (nle 1 m → ((nle r.succ m → ((∀ q : Nat, m * q + r = a → False) → False) → False) → False)) →
+    False) → False
+
+theorem nmodIff (a m r : Nat) : nRem a m r ↔ r = a % m := by
+  constructor
+  · intro h
+    apply Decidable.byContradiction
+    intro bad
+    apply h
+    intro hz hp
+    cases m with
+    | zero => exact bad ((hz rfl).trans (modZero a).symm)
+    | succ m =>
+      have p := Nat.succ_pos m
+      apply hp ((nltIff _ _).mpr p)
+      intro hr ex
+      apply ex
+      intro q e
+      exact bad (splitUnique ((nltIff _ _).mp hr) (Nat.mod_lt a p) (e.trans (splitNat p a).symm)).2
+  · intro h
+    subst r
+    intro k
+    apply k
+    · intro e; subst m; exact modZero a
+    · intro hm deny
+      have p := (nltIff 0 m).mp hm
+      exact deny ((nltIff _ _).mpr (Nat.mod_lt a p)) (fun no => no (a / m) (splitNat p a))
+
+def nQuot (a m q : Nat) : Prop :=
+  ((m = 0 → q = 0) →
+    (nle 1 m → ((∀ r : Nat, ((nle r.succ m → m * q + r = a → False) → False) → False) → False)) →
+    False) → False
+
+theorem ndivIff (a m q : Nat) : nQuot a m q ↔ q = a / m := by
+  constructor
+  · intro h
+    apply Decidable.byContradiction
+    intro bad
+    apply h
+    intro hz hp
+    cases m with
+    | zero => exact bad ((hz rfl).trans (byZero a).symm)
+    | succ m =>
+      have p := Nat.succ_pos m
+      apply hp ((nltIff _ _).mpr p)
+      intro r hr
+      apply hr
+      intro lt e
+      exact bad (splitUnique ((nltIff _ _).mp lt) (Nat.mod_lt a p) (e.trans (splitNat p a).symm)).1
+  · intro h
+    subst q
+    intro k
+    apply k
+    · intro e; subst m; exact byZero a
+    · intro hm deny
+      have p := (nltIff 0 m).mp hm
+      exact deny (a % m) (fun no => no ((nltIff _ _).mpr (Nat.mod_lt a p)) (splitNat p a))
+-- Only recover an existential when its specific witness problem is
+-- stable. An arbitrary double negated existential is insufficient.
+theorem nExistsIff {P Q : Nat → Prop} [Stable (∃ n, Q n)] (h : ∀ n, P n ↔ Q n) :
+    ((∀ n, P n → False) → False) ↔ ∃ n, Q n :=
+  ⟨fun f => Stable.take fun no => f fun n p => no ⟨n,(h n).mp p⟩,
+   fun ⟨n,q⟩ f => f n ((h n).mpr q)⟩
+
+instance stableAddMul (a b c : Nat) : Stable (∃ n : Nat, c = b + a * n) :=
+  ⟨fun h => by
+    have le : b ≤ c := Stable.take (fun no => h (fun ⟨_,e⟩ => no (Nat.le.intro e.symm)))
+    have dv : a ∣ c - b :=
+      Stable.take (fun no => h (fun ⟨n,e⟩ => no ⟨n,(readSub e.symm).symm⟩))
+    obtain ⟨n,t⟩ := dv
+    exact ⟨n, (addSub le).symm.trans (congrArg (b + ·) t)⟩⟩
+-- Parity can be decided by division even in the absence of a general
+-- witness extraction principle.
+abbrev twiceNat (a : Nat) := ∃ k : Nat, a = k + k
+
+theorem double (n : Nat) : 2 * n = n + n := by
+  rw [Nat.mul_comm, Nat.mul_succ, Nat.mul_succ, Nat.mul_zero, Nat.zero_add]
+
+theorem evenDvd (n : Nat) : twiceNat n ↔ 2 ∣ n :=
+  ⟨fun ⟨k,h⟩ => ⟨k,h.trans (double k).symm⟩,
+   fun ⟨k,h⟩ => ⟨k,h.trans (double k)⟩⟩
+
+instance splitEven (a : Nat) : Splits (twiceNat a) :=
+  ⟨(Splits.split (P := 2 ∣ a)).elim
+    (fun h => Or.inl ((evenDvd a).mpr h))
+    (fun h => Or.inr fun e => h ((evenDvd a).mp e))⟩
+
+instance stableEven (a : Nat) : Stable (twiceNat a) :=
+  ⟨fun h => (evenDvd a).mpr (Stable.take (fun no => h fun e => no ((evenDvd a).mp e)))⟩
+
+theorem nEvenIff (a : Nat) :
+    ((∀ k : Nat, a = k + k → False) → False) ↔ twiceNat a :=
+  ⟨fun h => Stable.take (fun f => h fun k hk => f ⟨k,hk⟩),
+   fun ⟨k,h⟩ no => no k h⟩
+-- Work directly with the fuel used by Init's gcd implementation.
+-- Its general recursion equation uses function extensionality. For
+-- this step the recursive function is applied to just one smaller pair.
+abbrev GKey := (_ : Nat) ×' Nat
+abbrev measureG (p : GKey) : Nat := PSigma.casesOn p fun a _ => a
+abbrev stepG : (p : GKey) → ((q : GKey) → measureG q < measureG p → Nat) → Nat :=
+  fun p => PSigma.casesOn
+    (motive := fun p => ((q : GKey) → measureG q < measureG p → Nat) → Nat) p
+    (fun a b rec => if e : a = 0 then b else
+      rec ⟨b % a,a⟩ (Nat.mod_lt b (Nat.pos_of_ne_zero e)))
+
+abbrev runG (fuel a b : Nat) (h : a < fuel) : Nat :=
+  WellFounded.Nat.fix.go (motive := fun _ => Nat) measureG stepG fuel ⟨a,b⟩ h
+
+theorem gcdFuel (a b : Nat) :
+    Nat.gcd a b = runG (WellFounded.Nat.eager (a + 1)) a b
+      (by rw [WellFounded.Nat.eager_eq]; exact Nat.lt_succ_self _) := by
+  delta Nat.gcd Nat.gcd._unary
+  rfl
+
+theorem mulAssoc (a b c : Nat) : a * b * c = a * (b*c) := by
+  induction c with
+  | zero => rfl
+  | succ c ih => rw [Nat.mul_succ, Nat.mul_succ b, Nat.mul_add, ih]
+
+theorem dvdToZero (a : Nat) : a ∣ 0 := ⟨0,rfl⟩
+theorem dvdSelf (a : Nat) : a ∣ a := ⟨1,(Nat.mul_one a).symm⟩
+theorem dvdComposes {a b c : Nat} (h : a ∣ b) (k : b ∣ c) : a ∣ c := by
+  obtain ⟨p,hp⟩ := h
+  obtain ⟨q,hq⟩ := k
+  exact ⟨p*q,hq.trans ((congrArg (· * q) hp).trans (mulAssoc _ _ _))⟩
+
+theorem dvdSmaller {a b : Nat} (d : a ∣ b) (ne : b ≠ 0) : a ≤ b := by
+  obtain ⟨k,e⟩ := d
+  cases k with
+  | zero => exact False.elim (ne e)
+  | succ k => rw [e, Nat.mul_succ]; exact Nat.le_add_left _ _
+
+theorem dvdEqual {a b : Nat} (d : a ∣ b) (e : b ∣ a) : a = b := by
+  by_cases ha : a = 0
+  · subst a
+    obtain ⟨k,h⟩ := d
+    exact (h.trans (Nat.zero_mul k)).symm
+  by_cases hb : b = 0
+  · subst b
+    obtain ⟨k,h⟩ := e
+    exact h.trans (Nat.zero_mul k)
+  exact Nat.le_antisymm (dvdSmaller d hb) (dvdSmaller e ha)
+
+theorem dvdModStep {a d : Nat} (b : Nat) (ha : 0 < a) (hd : d ∣ a) :
+    d ∣ b % a ↔ d ∣ b := by
+  obtain ⟨k,hk⟩ := hd
+  have balanced : b % a + d * (k * (b / a)) = b + d * 0 := by
+    rw [← mulAssoc, ← hk, Nat.add_comm]
+    exact splitNat ha b
+  exact (dvdMod d _).trans ((iff_of_eq (congrArg (· = 0) (readBalanced balanced))).trans (dvdMod d b).symm)
+
+def greatest (a b g : Nat) := g ∣ a ∧ g ∣ b ∧ ∀ d : Nat, d ∣ a → d ∣ b → d ∣ g
+
+theorem stepGreatest {a b g : Nat} (ha : 0 < a) (h : greatest (b % a) a g) :
+    greatest a b g :=
+  ⟨h.2.1,(dvdModStep b ha h.2.1).mp h.1,
+    fun d x y => h.2.2 d ((dvdModStep b ha x).mpr y) x⟩
+
+theorem runGreatest (fuel a b : Nat) (h : a < fuel) :
+    greatest a b (runG fuel a b h) := by
+  induction fuel generalizing a b with
+  | zero => exact False.elim (Nat.not_lt_zero _ h)
+  | succ fuel ih =>
+    cases a with
+    | zero => exact ⟨dvdToZero b, dvdSelf b, fun _ _ y => y⟩
+    | succ a =>
+      have p := Nat.succ_pos a
+      exact stepGreatest p (ih (b % a.succ) a.succ
+        (Nat.lt_of_lt_of_le (Nat.mod_lt b p) (Nat.le_of_lt_succ h)))
+
+theorem gcdGreatest (a b : Nat) : greatest a b (Nat.gcd a b) := by
+  rw [gcdFuel]
+  exact runGreatest _ _ _ _
+
+theorem greatestIff (a b g : Nat) : greatest a b g ↔ g = Nat.gcd a b := by
+  have c := gcdGreatest a b
+  exact ⟨fun h => dvdEqual (c.2.2 g h.1 h.2.1) (h.2.2 _ c.1 c.2.1),
+    fun e => e.symm ▸ c⟩
+
+abbrev nPair (P Q : Prop) := (P → Q → False) → False
+abbrev nDvd (a b : Nat) := (∀ k : Nat, a * k = b → False) → False
+
+theorem nGcdIff (a b g : Nat) :
+    nPair (nDvd g a) (nPair (nDvd g b) (∀ d, nDvd d a → nDvd d b → nDvd d g)) ↔
+    g = Nat.gcd a b :=
+  (nAndIff (nDvdIff _ _) (nAndIff (nDvdIff _ _)
+    (forall_congr' fun d : Nat =>
+      imp_congr (nDvdIff d a) (imp_congr (nDvdIff d b) (nDvdIff d g))))).trans (greatestIff a b g)
+
+theorem nCoprimeIff (a b : Nat) :
+    (∀ d, nDvd d a → nDvd d b → d = 1) ↔ Nat.Coprime a b := by
+  have c := gcdGreatest a b
+  constructor
+  · intro h
+    exact h _ ((nDvdIff _ _).mpr c.1) ((nDvdIff _ _).mpr c.2.1)
+  · intro e d da db
+    have k := c.2.2 d ((nDvdIff _ _).mp da) ((nDvdIff _ _).mp db)
+    change Nat.gcd a b = 1 at e
+    rw [e] at k
+    exact dvdEqual k ⟨d,(Nat.one_mul _).symm⟩
+
+instance stableTrue : Stable True := ⟨fun _ => True.intro⟩
+theorem nTrueIff : (False → False) ↔ True := ⟨fun _ => True.intro, fun _ h => h⟩
+-- Scaling and removing a common factor use cancellation only at a
+-- positive factor. Treat the zero cases by the defining equations.
+theorem mulCancel {k x y : Nat} (p : 0 < k) (e : k*x = k*y) : x = y :=
+  (splitUnique p p (a := x) (b := y) e).1
+
+theorem mulSwap (x y z : Nat) : x * (y*z) = y * (x*z) :=
+  (mulAssoc _ _ _).symm.trans ((congrArg (· * z) (Nat.mul_comm x y)).trans (mulAssoc _ _ _))
+
+theorem cancelDvd {a b k : Nat} (p : 0 < k) (h : k*a ∣ k*b) : a ∣ b := by
+  obtain ⟨t,e⟩ := h
+  exact ⟨t,mulCancel p (e.trans (mulAssoc _ _ _))⟩
+
+theorem scaledCommon {a b d k : Nat} (x : d ∣ k*a) (y : d ∣ k*b) :
+    d ∣ k * Nat.gcd a b := by
+  by_cases hk : k = 0
+  · rw [hk, Nat.zero_mul]
+    exact dvdToZero d
+  have h := gcdGreatest (k*a) (k*b)
+  have kg := h.2.2 k ⟨a,rfl⟩ ⟨b,rfl⟩
+  apply dvdComposes (h.2.2 d x y)
+  obtain ⟨g,eg⟩ := kg
+  have ga := h.1
+  have gb := h.2.1
+  rw [eg] at ga gb ⊢
+  have pk := Nat.pos_of_ne_zero hk
+  obtain ⟨q,hq⟩ := (gcdGreatest a b).2.2 g (cancelDvd pk ga) (cancelDvd pk gb)
+  exact ⟨q,(congrArg (k * ·) hq).trans (mulAssoc _ _ _).symm⟩
+
+theorem mulQuot {k a : Nat} (h : k ∣ a) : k * (a / k) = a := by
+  by_cases hk : k = 0
+  · subst k
+    obtain ⟨t,e⟩ := h
+    exact (Nat.zero_mul _).trans (e.trans (Nat.zero_mul t)).symm
+  have e := splitNat (Nat.pos_of_ne_zero hk) a
+  rw [(dvdMod k a).mp h] at e
+  exact e
+
+theorem lcmIdentity (a b : Nat) : Nat.gcd a b * Nat.lcm a b = a * b :=
+  mulQuot (dvdComposes (gcdGreatest a b).1 ⟨b,rfl⟩)
+
+def leastCommon (a b l : Nat) := a ∣ l ∧ b ∣ l ∧ ∀ n : Nat, a ∣ n → b ∣ n → l ∣ n
+
+theorem lcmLeast (a b : Nat) : leastCommon a b (Nat.lcm a b) := by
+  have g := gcdGreatest a b
+  have e := lcmIdentity a b
+  by_cases hz : Nat.gcd a b = 0
+  · have z : Nat.lcm a b = 0 := by
+      change a*b / Nat.gcd a b = 0
+      rw [hz,byZero]
+    rw [z]
+    refine ⟨dvdToZero _,dvdToZero _,fun _ h _ => ?_⟩
+    rw [hz] at g
+    exact dvdComposes g.1 h
+  have p := Nat.pos_of_ne_zero hz
+  refine ⟨?_,?_,?_⟩
+  · obtain ⟨q,t⟩ := g.2.1
+    exact ⟨q,mulCancel p (e.trans ((congrArg (a * ·) t).trans (mulSwap _ _ _)))⟩
+  · obtain ⟨q,t⟩ := g.1
+    exact ⟨q,mulCancel p (e.trans ((Nat.mul_comm a b).trans
+      ((congrArg (b * ·) t).trans (mulSwap _ _ _))))⟩
+  · intro n h j
+    obtain ⟨t,f⟩ := h
+    have x : b ∣ t*a := by rw [Nat.mul_comm, ← f]; exact j
+    have y : b ∣ t*b := ⟨t,Nat.mul_comm _ _⟩
+    obtain ⟨q,hq⟩ := scaledCommon x y
+    refine ⟨q,mulCancel p ?_⟩
+    rw [f, mulSwap, Nat.mul_comm (Nat.gcd a b) t, hq, ← mulAssoc, ← e, mulAssoc]
+
+theorem nLcmIff (a b l : Nat) :
+    nPair (nDvd a l) (nPair (nDvd b l) (∀ d, nDvd a d → nDvd b d → nDvd l d)) ↔
+    l = Nat.lcm a b := by
+  have c := lcmLeast a b
+  have h : leastCommon a b l ↔ l = Nat.lcm a b :=
+    ⟨fun k => dvdEqual (k.2.2 _ c.1 c.2.1) (c.2.2 _ k.1 k.2.1), fun e => e.symm ▸ c⟩
+  exact (nAndIff (nDvdIff _ _) (nAndIff (nDvdIff _ _)
+    (forall_congr' fun d : Nat =>
+      imp_congr (nDvdIff a d) (imp_congr (nDvdIff b d) (nDvdIff l d))))).trans h
+
+instance splitPair {P Q : Prop} [Splits P] [Splits Q] : Splits (P ∧ Q) :=
+  ⟨(Splits.split (P := P)).elim
+    (fun hp => (Splits.split (P := Q)).elim
+      (fun hq => Or.inl ⟨hp,hq⟩) (fun hq => Or.inr fun h => hq h.2))
+    (fun hp => Or.inr fun h => hp h.1)⟩
+
+-- Negative interpretations of beta-table computations. No choice of
+-- representative is necessary. Graph totality is itself a PA theorem.
+abbrev nEx (P : Nat → Prop) := (∀ x, P x → False) → False
+abbrev cellMod (b i : Nat) := (i.succ * b).succ
+abbrev nCell (a b i x : Nat) :=
+  nPair (nle x.succ (cellMod b i)) (nEx fun q => a = q * cellMod b i + x)
+abbrev nTrace (step : Nat → Nat → Nat) (n z : Nat) :=
+  nEx fun a => nEx fun b => nPair (nCell a b 0 1)
+    (nPair (∀ i x, nle i.succ n → nCell a b i x → nCell a b i.succ (step i x))
+      (nCell a b n z))
+
+theorem singleCell {a b i x y : Nat} (p : nCell a b i x) (q : nCell a b i y) :
+    x = y := by
+  apply Decidable.byContradiction
+  intro ne
+  apply p
+  intro hx ex
+  apply q
+  intro hy ey
+  apply ex
+  intro u eu
+  apply ey
+  intro v ev
+  have e : cellMod b i * u + x = cellMod b i * v + y := by
+    rw [Nat.mul_comm (cellMod b i) u, Nat.mul_comm (cellMod b i) v]
+    exact eu.symm.trans ev
+  exact ne (splitUnique ((nltIff _ _).mp hx) ((nltIff _ _).mp hy) e).2
+
+theorem readTrace {step : Nat → Nat → Nat} {f : Nat → Nat}
+    (init : f 0 = 1) (next : ∀ i, f i.succ = step i (f i))
+    {n z : Nat} (trace : nTrace step n z) : z = f n := by
+  apply Decidable.byContradiction
+  intro bad
+  apply trace
+  intro a row
+  apply row
+  intro b cells
+  apply cells
+  intro first rest
+  apply rest
+  intro advance last
+  have atIndex (i : Nat) (hi : i ≤ n) : nCell a b i (f i) := by
+    induction i with
+    | zero => rw [init]; exact first
+    | succ i ih =>
+      rw [next]
+      exact advance i _ ((nltIff i n).mpr hi) (ih (Nat.le_of_lt hi))
+  exact bad (singleCell last (atIndex n (Nat.le_refl n)))
+
+theorem traceIff {step : Nat → Nat → Nat} {f : Nat → Nat}
+    (init : f 0 = 1) (next : ∀ i, f i.succ = step i (f i))
+    (n z : Nat) (total : nEx (nTrace step n)) : nTrace step n z ↔ z = f n :=
+  ⟨readTrace init next, fun e no => total fun k h =>
+    have eq : k = z := (readTrace init next h).trans e.symm
+    (eq ▸ h : nTrace step n z) no⟩
+
+def facNat : Nat → Nat
+  | 0 => 1
+  | Nat.succ n => Nat.succ n * facNat n
+
+theorem nPowerIff
+    (total : ∀ a n, nEx (nTrace (fun _ x => x*a) n))
+    (a n z : Nat) : nTrace (fun _ x => x*a) n z ↔ z = a ^ n :=
+  traceIff (f := fun i => a ^ i) rfl (fun _ => rfl) n z (total a n)
+theorem nFactorialIff
+    (total : ∀ n, nEx (nTrace (fun i x => i.succ*x) n))
+    (n z : Nat) : nTrace (fun i x => i.succ*x) n z ↔ z = facNat n :=
+  traceIff (f := facNat) rfl (fun _ => rfl) n z (total n)
+
+-- Bounds on floor division, the binary logarithm and Newton's method.
+-- We use the defining recursions and elementary arithmetic throughout.
+theorem cancelAdd {a b c : Nat} (h : a + b ≤ a + c) : b ≤ c :=
+  Nat.le_of_not_gt fun lt => Nat.not_lt_of_ge h (Nat.add_lt_add_left lt a)
+
+theorem divLower (n k : Nat) : k * (n / k) ≤ n := by
+  cases k with
+  | zero => rw [Nat.zero_mul]; exact Nat.zero_le _
+  | succ k =>
+    exact Nat.le.intro (splitNat (Nat.succ_pos k) n)
+
+theorem divUpper (n : Nat) {k : Nat} (hk : 0 < k) : n < k * (n / k + 1) := by
+  have e := Nat.add_lt_add_left (Nat.mod_lt n hk) (k * (n / k))
+  rw [splitNat hk n] at e
+  rw [Nat.mul_succ]
+  exact e
+
+theorem halfBounds {n : Nat} (h : 2 ≤ n) : 0 < n / 2 ∧ n / 2 < n := by
+  have p : 0 < n / 2 := by
+    apply Nat.pos_of_ne_zero
+    intro e
+    have t := divUpper n (Nat.succ_pos 1)
+    rw [e] at t
+    exact Nat.not_lt_of_ge h t
+  have t := Nat.mul_lt_mul_of_pos_right (Nat.succ_lt_succ Nat.zero_lt_one) p
+  rw [Nat.one_mul] at t
+  exact ⟨p,Nat.lt_of_lt_of_le t (divLower n 2)⟩
+
+noncomputable abbrev logFuel (fuel n : Nat) : Nat :=
+  Nat.rec (motive := fun _ => Nat → Nat) (fun _ => 0)
+    (fun _ f t => (Nat.ble 2 t).rec 0 (f (t / 2)).succ) fuel n
+
+def logSpec (n l : Nat) :=
+  n < 2 ^ l.succ ∧ (0 < n → 2 ^ l ≤ n) ∧ (n = 0 → l = 0)
+
+theorem logNext {n l : Nat} (p : 2 ≤ n) (h : logSpec (n / 2) l) :
+    logSpec n l.succ := by
+  have e (u : Nat) : 2 ^ u.succ = 2 * 2 ^ u := Nat.mul_comm _ _
+  refine ⟨?_,fun _ => ?_,fun eq => ?_⟩
+  · rw [e]
+    exact Nat.lt_of_lt_of_le (divUpper n (Nat.succ_pos 1)) (Nat.mul_le_mul_left 2 h.1)
+  · rw [e]
+    exact Nat.le_trans (Nat.mul_le_mul_left 2 (h.2.1 (halfBounds p).1)) (divLower n 2)
+  · subst n
+    exact False.elim (Nat.not_lt_zero _ p)
+
+theorem logZero : logSpec 0 0 :=
+  ⟨Nat.succ_pos 1, fun p => p,fun _ => rfl⟩
+
+theorem logBounds (fuel n : Nat) (p : n ≤ fuel) : logSpec n (logFuel fuel n) := by
+  induction fuel generalizing n with
+  | zero => cases p; exact logZero
+  | succ k ih =>
+    cases n with
+    | zero => exact logZero
+    | succ n =>
+      cases n with
+      | zero => exact ⟨Nat.lt_succ_self _,fun _ => Nat.le_refl _,fun e => nomatch e⟩
+      | succ n =>
+        have h : 2 ≤ n.succ.succ := Nat.succ_le_succ (Nat.succ_pos _)
+        exact logNext h (ih _ (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le (halfBounds h).2 p)))
+
+theorem binaryLogSpec (n : Nat) : logSpec n n.log2 :=
+  logBounds n n (Nat.le_refl n)
+
+theorem twoMono {m n : Nat} (e : m ≤ n) : 2 ^ m ≤ 2 ^ n := by
+  induction e with
+  | refl => exact Nat.le_refl _
+  | @step n _ ih =>
+    exact Nat.le_trans ih (Nat.le.intro (congrArg (· + 2^n) (Nat.mul_one (2^n)).symm))
+
+theorem twoAdd (a b : Nat) : 2 ^ (a+b) = 2^a * 2^b := by
+  induction b with
+  | zero => exact (Nat.mul_one _).symm
+  | succ b ih =>
+    exact (congrArg (· * 2) ih).trans (mulAssoc _ _ _)
+
+theorem shiftNat (v n : Nat) : v <<< n = v * 2^n := by
+  induction n generalizing v with
+  | zero => exact (Nat.mul_one _).symm
+  | succ i ih =>
+    change (2*v) <<< i = v * (2^i * 2)
+    rw [ih, mulAssoc, Nat.mul_comm 2, mulAssoc]
+
+theorem shiftBound (n : Nat) :
+    n < (1 <<< (n.log2 / 2 + 1)) * (1 <<< (n.log2 / 2 + 1)) := by
+  have h := divUpper n.log2 (Nat.succ_pos 1)
+  have l := (binaryLogSpec n).1
+  have v := Nat.lt_of_lt_of_le l (twoMono h)
+  rw [double,twoAdd] at v
+  rw [shiftNat,Nat.one_mul]
+  exact v
+
+theorem halfAM {a b t : Nat} (ha : a ≤ t) (h : a + b ≤ t + t) : a*b ≤ t*t := by
+  obtain ⟨u,e⟩ := Nat.le.dest ha
+  have hb : b ≤ t + u := by
+    apply cancelAdd (a := a)
+    rw [Nat.add_comm t u, ← Nat.add_assoc, e]
+    exact h
+  apply Nat.le_trans (Nat.mul_le_mul_left a hb)
+  rw [Nat.mul_add, Nat.mul_comm a t]
+  have v := Nat.add_le_add_left (Nat.mul_le_mul_right u ha) (t*a)
+  rw [← Nat.mul_add, e] at v
+  exact v
+
+theorem productBound {a b t : Nat} (h : a + b ≤ t + t) : a*b ≤ t*t := by
+  by_cases ha : a ≤ t
+  · exact halfAM ha h
+  have hb : b ≤ t := Nat.le_of_not_gt fun e =>
+    Nat.not_lt_of_ge h (Nat.lt_of_lt_of_le
+      (Nat.add_lt_add_left e t) (Nat.add_le_add_right (Nat.le_of_lt (Nat.lt_of_not_ge ha)) b))
+  rw [Nat.mul_comm,Nat.add_comm a b] at *
+  exact halfAM hb h
+
+abbrev newGuess (n k : Nat) := (k + n/k)/2
+def safe (n k : Nat) := n < k.succ * k.succ
+theorem guessSafe {n k : Nat} (p : 0 < k) : safe n (newGuess n k) := by
+  have e := divUpper (k + n/k) (Nat.succ_pos 1)
+  rw [double] at e
+  exact Nat.lt_of_lt_of_le (divUpper n p)
+    (productBound (a := k) (b := n/k + 1) (t := (newGuess n k).succ) e)
+
+theorem guessStops {n k : Nat} (h : ¬newGuess n k < k) : k*k ≤ n := by
+  have v := Nat.le_trans (Nat.mul_le_mul_left 2 (Nat.le_of_not_gt h))
+    (divLower (k + n/k) 2)
+  rw [double] at v
+  exact Nat.le_trans (Nat.mul_le_mul_left k (cancelAdd v)) (divLower n k)
+
+abbrev rootStep (n k : Nat) (cont : (j : Nat) → j < k → Nat) :=
+  if e : newGuess n k < k then cont (newGuess n k) e else k
+
+abbrev rootRun (n fuel k : Nat) (h : k < fuel) : Nat :=
+  WellFounded.Nat.fix.go (motive := fun _ => Nat) (fun x => x) (rootStep n) fuel k h
+
+theorem rootFuel (n k : Nat) : Nat.sqrt.iter n k =
+    rootRun n (WellFounded.Nat.eager (k+1)) k (by rw [WellFounded.Nat.eager_eq]; exact Nat.lt_succ_self _) := by
+  delta Nat.sqrt.iter
+  rfl
+
+abbrev rootSpec (n k : Nat) := k*k ≤ n ∧ n < k.succ*k.succ
+
+theorem runRootSpec (n fuel k : Nat) (h : k < fuel) (upper : safe n k) :
+    rootSpec n (rootRun n fuel k h) := by
+  induction fuel generalizing k with
+  | zero => exact False.elim (Nat.not_lt_zero _ h)
+  | succ f ih =>
+    have dec (e : newGuess n k < k) : newGuess n k < f :=
+      Nat.lt_of_lt_of_le e (Nat.le_of_lt_succ h)
+    change rootSpec n (if e : newGuess n k < k then rootRun n f _ (dec e) else k)
+    by_cases e : newGuess n k < k
+    · rw [dif_pos e]
+      exact ih _ _ (guessSafe (Nat.lt_of_le_of_lt (Nat.zero_le _) e))
+    · rw [dif_neg e]
+      exact ⟨guessStops e, upper⟩
+
+theorem rootCorrect (n : Nat) : rootSpec n n.sqrt := by
+  unfold Nat.sqrt
+  by_cases small : n ≤ 1
+  · rw [if_pos small]
+    cases n with
+    | zero => exact ⟨Nat.le_refl _,Nat.zero_lt_one⟩
+    | succ n =>
+      cases Nat.le_of_succ_le_succ small
+      exact ⟨Nat.le_refl _,Nat.succ_le_succ (Nat.succ_pos _)⟩
+  · rw [if_neg small, rootFuel]
+    exact runRootSpec n _ _ _ (Nat.lt_of_lt_of_le (shiftBound n)
+      (Nat.mul_le_mul (Nat.le_succ _) (Nat.le_succ _)))
+
+theorem rootOnly {n r s : Nat} (a : rootSpec n r) (b : rootSpec n s) : r = s :=
+  Nat.le_antisymm
+    (Nat.le_of_not_gt fun h => Nat.not_lt_of_ge (Nat.le_trans (Nat.mul_le_mul h h) a.1) b.2)
+    (Nat.le_of_not_gt fun h => Nat.not_lt_of_ge (Nat.le_trans (Nat.mul_le_mul h h) b.1) a.2)
+
+theorem nSqrtIff (n r : Nat) :
+    nPair (nle (r*r) n) (nle n.succ (r.succ*r.succ)) ↔ r = n.sqrt :=
+  (nAndIff (nleIff _ _) (nltIff _ _)).trans
+    ⟨fun h => rootOnly h (rootCorrect n), fun e => e.symm ▸ rootCorrect n⟩
+
+-- A square witness, if there is one, must be the integer square root.
+theorem rootOfSquare {n r : Nat} (e : r*r = n) : n.sqrt = r := by
+  subst n
+  exact rootOnly (rootCorrect _) ⟨Nat.le_refl _, Nat.lt_of_le_of_lt
+    (Nat.mul_le_mul_left r (Nat.le_succ _))
+    (Nat.mul_lt_mul_of_pos_right (Nat.lt_succ_self r) (Nat.succ_pos r))⟩
+
+instance stableSquare (n : Nat) : Stable (∃ r : Nat, r*r = n) :=
+  ⟨fun h => ⟨n.sqrt,Decidable.byContradiction fun bad => h fun ⟨_,e⟩ =>
+    bad ((congrArg (fun x => x*x) (rootOfSquare e)).trans e)⟩⟩
+
+theorem squarePow (r : Nat) : r ^ 2 = r*r :=
+  congrArg (· * r) (Nat.one_mul r)
+
+instance stableSquarePow (n : Nat) : Stable (∃ r : Nat, r ^ 2 = n) :=
+  ⟨fun h => by
+    have f : ∃ r : Nat, r*r = n :=
+      Stable.take fun no => h fun ⟨r,e⟩ => no ⟨r,(squarePow r).symm.trans e⟩
+    exact ⟨n.sqrt, (squarePow _).trans (by
+      obtain ⟨r,e⟩ := f
+      exact (congrArg (fun x => x*x) (rootOfSquare e)).trans e)⟩⟩
+
+theorem binaryLogOnly {n r : Nat} (hn : 0 < n) (lo : 2 ^ r ≤ n)
+    (hi : n < 2 ^ r.succ) : r = n.log2 :=
+  Nat.le_antisymm
+    (Nat.le_of_not_gt fun h => Nat.not_lt_of_ge (Nat.le_trans (twoMono h) lo) (binaryLogSpec n).1)
+    (Nat.le_of_not_gt fun h =>
+      Nat.not_lt_of_ge (Nat.le_trans (twoMono h) ((binaryLogSpec n).2.1 hn)) hi)
+
+abbrev nLog2 (n z : Nat) := nPair (nle 2 1 → z = 0)
+  (nPair (n = 0 → z = 0) (nle 2 2 → nle 1 n →
+    nEx fun t => nPair (nTrace (fun _ x => x * 2) z t)
+      (nPair (nle t n) (nle n.succ (t * 2)))))
+
+theorem nLog2Iff (total : ∀ a n, nEx (nTrace (fun _ x => x*a) n))
+    (n z : Nat) : nLog2 n z ↔ z = n.log2 := by
+  constructor
+  · intro h
+    apply Decidable.byContradiction
+    intro no
+    apply h
+    intro _ rest
+    apply rest
+    intro atZero atPos
+    by_cases e : n = 0
+    · exact no ((atZero e).trans ((binaryLogSpec n).2.2 e).symm)
+    have p := Nat.pos_of_ne_zero e
+    apply atPos ((nleIff 2 2).mpr (Nat.le_refl _)) ((nltIff _ _).mpr p)
+    intro t ht
+    apply ht
+    intro hp size
+    have eq := (nPowerIff total _ _ _).mp hp
+    subst t
+    apply size
+    intro lo hi
+    exact no (binaryLogOnly p ((nleIff _ _).mp lo) ((nltIff _ _).mp hi))
+  · intro h
+    subst z
+    intro f
+    apply f
+    · intro h
+      exact False.elim (Nat.not_lt_of_ge (Nat.le_refl 1) ((nleIff 2 1).mp h))
+    · intro g
+      apply g (binaryLogSpec n).2.2
+      intro _ hn deny
+      apply deny (2 ^ n.log2)
+      intro k
+      apply k ((nPowerIff total _ _ _).mpr rfl)
+      intro j
+      exact j ((nleIff _ _).mpr ((binaryLogSpec n).2.1 ((nltIff _ _).mp hn)))
+        ((nltIff _ _).mpr (binaryLogSpec n).1)
+
+-- Integer logarithms. The auxiliary computations deliberately mirror the
+-- kernel definitions at the pinned revision. Reprove their specifications
+-- here using only Nat arithmetic in stock Lean.
+def floorAux (n : Nat) : Nat → Nat → Nat × Nat
+  | _, 0 => (n, 0)
+  | b, k+1 =>
+    if n < b then (n, 0) else
+      let (q, e) := floorAux n (b*b) k
+      if q < b then (q, 2*e) else (q/b, 2*e+1)
+
+def floorLog (b n : Nat) :=
+  if b ≤ 1 then 0 else (floorAux n b n).2
+
+def ceilAux (n : Nat) : Nat → Nat → Nat × Nat
+  | b, 0 => (b/n, 0)
+  | b, k+1 =>
+    if n ≤ b then (b/n, 0) else
+      let (q, e) := ceilAux n (b*b) k
+      if q < b then (q, 2*e+1) else (q/b, 2*e)
+
+def ceilLog (b n : Nat) :=
+  if 1 < b ∧ 1 < n then (ceilAux n b n).2 + 1 else 0
+
+theorem powDouble (b e : Nat) : b^(2*e) = (b*b)^e := by
+  induction e with
+  | zero => rfl
+  | succ k ih =>
+    rw [Nat.mul_succ]
+    exact (mulAssoc (b^(2*k)) b b).trans (congrArg (· * (b*b)) ih)
+
+theorem nextFuel {n b k : Nat} (hb : 1 < b)
+    (fuel : n < b^k.succ) (enough : b ≤ n) : n < (b*b)^k := by
+  cases k with
+  | zero =>
+    have e : b^1 = b := Nat.one_mul b
+    exact False.elim (Nat.not_lt_of_ge enough (e ▸ fuel))
+  | succ k =>
+    rw [← powDouble]
+    have h : k.succ.succ ≤ 2*k.succ := by
+      rw [Nat.mul_succ, Nat.mul_comm 2 k, Nat.mul_succ k 1, Nat.mul_one]
+      exact Nat.succ_le_succ (Nat.succ_le_succ (Nat.le_add_right _ _))
+    exact Nat.lt_of_lt_of_le fuel (Nat.pow_le_pow_right (Nat.lt_trans Nat.zero_lt_one hb) h)
+
+theorem baseGrow {b : Nat} (hb : 1 < b) : b < b*b := by
+  have h := Nat.mul_lt_mul_of_pos_right hb (Nat.lt_trans Nat.zero_lt_one hb)
+  rw [Nat.one_mul] at h
+  exact h
+
+theorem fuelBound {b : Nat} (hb : 1 < b) (n : Nat) : n < b^n := by
+  induction n with
+  | zero => exact Nat.zero_lt_one
+  | succ n ih =>
+    have h := Nat.mul_lt_mul_of_pos_right hb (Nat.lt_of_le_of_lt (Nat.zero_le _) ih)
+    rw [Nat.one_mul, Nat.mul_comm] at h
+    exact Nat.lt_of_le_of_lt ih h
+
+theorem quotPositive {q b : Nat} (hb : 0 < b) (hq : b ≤ q) : 0 < q/b := by
+  apply Nat.pos_of_ne_zero
+  intro eq
+  have t := divUpper q hb
+  rw [eq, Nat.mul_one] at t
+  exact Nat.not_lt_of_ge hq t
+
+theorem quotBelow {q b : Nat} (hq : q < b*b) : q/b < b := by
+  apply Nat.lt_of_not_ge
+  intro e
+  exact Nat.not_lt_of_ge (Nat.le_trans (Nat.mul_le_mul_left _ e) (divLower _ _)) hq
+
+def floorRange (n b : Nat) (r : Nat × Nat) : Prop :=
+  0 < r.1 ∧ r.1 < b ∧ b^r.2*r.1 ≤ n ∧ n < b^r.2*r.1.succ
+
+theorem floorRangeNext {n b q e : Nat} (hb : 1 < b)
+    (h : floorRange n (b*b) (q,e)) :
+    floorRange n b (if q < b then (q, 2*e) else (q/b, 2*e+1)) := by
+  have bp := Nat.lt_trans Nat.zero_lt_one hb
+  obtain ⟨p,size,left,right⟩ := h
+  by_cases small : q < b
+  · rw [if_pos small]
+    refine ⟨p,small,?_,?_⟩
+    · change b^(2*e)*q ≤ n
+      rw [powDouble]
+      exact left
+    · change n < b^(2*e)*q.succ
+      rw [powDouble]
+      exact right
+  · rw [if_neg small]
+    refine ⟨quotPositive bp (Nat.le_of_not_lt small),quotBelow size,?_,?_⟩
+    · change b^(2*e)*b*(q/b) ≤ n
+      rw [powDouble, mulAssoc]
+      exact Nat.le_trans (Nat.mul_le_mul_left _ (divLower _ _)) left
+    · change n < b^(2*e)*b*(q/b).succ
+      rw [powDouble, mulAssoc]
+      exact Nat.lt_of_lt_of_le right (Nat.mul_le_mul_left _ (divUpper _ bp))
+
+theorem floorRangeProof {b n : Nat} (hb : 1 < b)
+    (hn : 0 < n) (k : Nat) (fuel : n < b^k) : floorRange n b (floorAux n b k) := by
+  induction k generalizing b with
+  | zero => exact False.elim (Nat.not_lt_of_ge hn fuel)
+  | succ k ih =>
+    rw [floorAux]
+    by_cases small : n < b
+    · rw [if_pos small]
+      refine ⟨hn,small,?_,?_⟩
+      · change 1*n ≤ n
+        rw [Nat.one_mul]
+        exact Nat.le_refl _
+      · change n < 1*n.succ
+        rw [Nat.one_mul]
+        exact Nat.lt_succ_self _
+    · rw [if_neg small]
+      have t := ih (Nat.lt_trans hb (baseGrow hb)) (nextFuel hb fuel (Nat.le_of_not_lt small))
+      cases h : floorAux n (b*b) k with
+      | mk q e =>
+        rw [h] at t
+        exact floorRangeNext hb t
+
+theorem floorRangeBounds {n b : Nat} {r : Nat × Nat} (h : floorRange n b r) :
+    b^r.2 ≤ n ∧ n < b^r.2.succ := by
+  refine ⟨?_,Nat.lt_of_lt_of_le h.2.2.2 (Nat.mul_le_mul_left _ h.2.1)⟩
+  have p := Nat.mul_le_mul_left (b^r.2) h.1
+  rw [Nat.mul_one] at p
+  exact Nat.le_trans p h.2.2.1
+
+theorem floorBounds {n b : Nat} (hb : 1 < b) (hn : 0 < n) :
+    b^(floorLog b n) ≤ n ∧ n < b^(floorLog b n).succ := by
+  rw [floorLog, if_neg (Nat.not_le_of_lt hb)]
+  exact floorRangeBounds (floorRangeProof hb hn n (fuelBound hb n))
+
+theorem floorSmall {b : Nat} (hb : b ≤ 1) (n : Nat) : floorLog b n = 0 := by
+  rw [floorLog, if_pos hb]
+
+theorem floorZero (b : Nat) : floorLog b 0 = 0 := by
+  by_cases hb : b ≤ 1
+  · exact floorSmall hb _
+  · rw [floorLog, if_neg hb]
+    rfl
+
+theorem floorOnly {b n z : Nat} (hb : 1 < b) (hn : 0 < n)
+    (lo : b^z ≤ n) (hi : n < b^z.succ) : z = floorLog b n := by
+  have bp := Nat.lt_trans Nat.zero_lt_one hb
+  obtain ⟨low,high⟩ := floorBounds hb hn
+  apply Nat.le_antisymm
+  · exact Nat.le_of_not_gt fun e =>
+      Nat.not_lt_of_ge (Nat.le_trans (Nat.pow_le_pow_right bp e) lo) high
+  · exact Nat.le_of_not_gt fun e =>
+      Nat.not_lt_of_ge (Nat.le_trans (Nat.pow_le_pow_right bp e) low) hi
+
+abbrev nLog (b n z : Nat) := nPair (nle b 1 → z = 0)
+  (nPair (n = 0 → z = 0) (nle 2 b → nle 1 n →
+    nEx fun t => nPair (nTrace (fun _ x => x * b) z t)
+      (nPair (nle t n) (nle n.succ (t * b)))))
+
+theorem nLogIff (total : ∀ a n, nEx (nTrace (fun _ x => x*a) n))
+    (b n z : Nat) : nLog b n z ↔ z = floorLog b n := by
+  constructor
+  · intro h
+    apply Decidable.byContradiction
+    intro no
+    apply h
+    intro small rest
+    by_cases hb : b ≤ 1
+    · exact no ((small ((nleIff _ _).mpr hb)).trans (floorSmall hb n).symm)
+    have big := Nat.lt_of_not_ge hb
+    apply rest
+    intro zero positive
+    by_cases hn : n = 0
+    · subst n
+      exact no ((zero rfl).trans (floorZero b).symm)
+    have p := Nat.pos_of_ne_zero hn
+    apply positive ((nltIff _ _).mpr big) ((nltIff _ _).mpr p)
+    intro t ht
+    apply ht
+    intro trace size
+    have eq := (nPowerIff total _ _ _).mp trace
+    subst t
+    apply size
+    intro lo hi
+    exact no (floorOnly big p ((nleIff _ _).mp lo) ((nltIff _ _).mp hi))
+  · intro h
+    subst z
+    intro f
+    apply f
+    · intro hb
+      exact floorSmall ((nleIff _ _).mp hb) n
+    · intro g
+      apply g
+      · intro e
+        subst n
+        exact floorZero b
+      · intro hb hn deny
+        have h := floorBounds ((nltIff _ _).mp hb) ((nltIff _ _).mp hn)
+        apply deny (b ^ floorLog b n)
+        intro k
+        apply k ((nPowerIff total _ _ _).mpr rfl)
+        intro j
+        exact j ((nleIff _ _).mpr h.1) ((nltIff _ _).mpr h.2)
+
+-- For a ceiling logarithm the accumulated quotient runs in the other
+-- direction. The exponent stored by ceilAux is the predecessor.
+def ceilRange (n b : Nat) (r : Nat × Nat) : Prop :=
+  0 < r.1 ∧ r.1 < b ∧ n*r.1 ≤ b^r.2.succ ∧ b^r.2.succ < n*r.1.succ
+
+theorem ceilStart {b n : Nat} (hn : 1 < n) (h : n ≤ b) :
+    ceilRange n b (b/n, 0) := by
+  have np := Nat.lt_trans Nat.zero_lt_one hn
+  refine ⟨quotPositive np h,?_,?_,?_⟩
+  · apply Nat.lt_of_not_ge
+    intro g
+    have less := Nat.mul_lt_mul_of_pos_right hn (Nat.lt_of_lt_of_le np h)
+    rw [Nat.one_mul] at less
+    exact Nat.not_lt_of_ge (Nat.le_trans (Nat.mul_le_mul_left n g) (divLower _ _)) less
+  · change n*(b/n) ≤ 1*b
+    rw [Nat.one_mul]
+    exact divLower _ _
+  · change 1*b < n*(b/n).succ
+    rw [Nat.one_mul]
+    exact divUpper _ np
+
+theorem powLift (b e : Nat) : b^(2*e+1)*b = (b*b)^e.succ := by
+  exact (mulAssoc (b^(2*e)) b b).trans (congrArg (· * (b*b)) (powDouble b e))
+
+theorem ceilRangeNext {n b q e : Nat} (hb : 1 < b)
+    (h : ceilRange n (b*b) (q,e)) :
+    ceilRange n b (if q < b then (q,2*e+1) else (q/b,2*e)) := by
+  have bp := Nat.lt_trans Nat.zero_lt_one hb
+  obtain ⟨p,size,left,right⟩ := h
+  by_cases small : q < b
+  · rw [if_pos small]
+    refine ⟨p,small,?_,?_⟩
+    · change n*q ≤ b^(2*e+1)*b
+      rw [powLift]
+      exact left
+    · change b^(2*e+1)*b < n*q.succ
+      rw [powLift]
+      exact right
+  · rw [if_neg small]
+    refine ⟨quotPositive bp (Nat.le_of_not_lt small),quotBelow size,?_,?_⟩
+    · change n*(q/b) ≤ b^(2*e+1)
+      apply Nat.le_of_not_gt
+      intro lt
+      have less := Nat.mul_lt_mul_of_pos_right lt bp
+      rw [powLift, mulAssoc, Nat.mul_comm (q/b)] at less
+      exact Nat.not_lt_of_ge (Nat.le_trans (Nat.mul_le_mul_left _ (divLower _ _)) left) less
+    · change b^(2*e+1) < n*(q/b).succ
+      apply Nat.lt_of_not_ge
+      intro ge
+      have upper := Nat.mul_le_mul_right b ge
+      rw [powLift, mulAssoc, Nat.mul_comm (q/b).succ] at upper
+      exact Nat.not_lt_of_ge (Nat.le_trans (Nat.mul_le_mul_left _ (divUpper _ bp)) upper) right
+
+theorem ceilRangeProof {b n : Nat} (hb : 1 < b)
+    (hn : 1 < n) (k : Nat) (fuel : n < b^k) : ceilRange n b (ceilAux n b k) := by
+  induction k generalizing b with
+  | zero => exact False.elim (Nat.not_lt_of_ge (Nat.le_of_lt hn) fuel)
+  | succ k ih =>
+    rw [ceilAux]
+    by_cases small : n ≤ b
+    · rw [if_pos small]
+      exact ceilStart hn small
+    · rw [if_neg small]
+      have t := ih (Nat.lt_trans hb (baseGrow hb)) (nextFuel hb fuel
+        (Nat.le_of_lt (Nat.lt_of_not_ge small)))
+      cases h : ceilAux n (b*b) k with
+      | mk q e =>
+        rw [h] at t
+        exact ceilRangeNext hb t
+
+theorem ceilRangeBounds {n b : Nat} {r : Nat × Nat} (h : ceilRange n b r) :
+    b^r.2 < n ∧ n ≤ b^r.2.succ := by
+  constructor
+  · apply Nat.lt_of_not_ge
+    intro ge
+    exact Nat.not_lt_of_ge (Nat.mul_le_mul ge h.2.1) h.2.2.2
+  · have p := Nat.mul_le_mul_left n h.1
+    rw [Nat.mul_one] at p
+    exact Nat.le_trans p h.2.2.1
+
+theorem ceilBounds {n b : Nat} (hb : 1 < b) (hn : 1 < n) :
+    ∃ r, r.succ = ceilLog b n ∧ b^r < n ∧ n ≤ b^r.succ := by
+  rw [ceilLog, if_pos (And.intro hb hn)]
+  exact ⟨_,rfl,ceilRangeBounds (ceilRangeProof hb hn n (fuelBound hb n))⟩
+
+theorem ceilOnly {n b r : Nat} (hb : 1 < b) (hn : 1 < n)
+    (lo : b^r < n) (hi : n ≤ b^r.succ) : r.succ = ceilLog b n := by
+  obtain ⟨k,e,low,high⟩ := ceilBounds hb hn
+  have bp := Nat.lt_trans Nat.zero_lt_one hb
+  have eq : r = k := Nat.le_antisymm
+    (Nat.le_of_not_gt fun lt =>
+      Nat.not_lt_of_ge (Nat.le_trans high (Nat.pow_le_pow_right bp lt)) lo)
+    (Nat.le_of_not_gt fun lt =>
+      Nat.not_lt_of_ge (Nat.le_trans hi (Nat.pow_le_pow_right bp lt)) low)
+  exact (congrArg Nat.succ eq).trans e
+
+theorem ceilSmall {b n : Nat} (h : ¬(1 < b ∧ 1 < n)) : ceilLog b n = 0 := by
+  rw [ceilLog, if_neg h]
+
+abbrev nClog (b n z : Nat) := nPair (nle b 1 → z = 0)
+  (nPair (nle n 1 → z = 0) (nle 2 b → nle 2 n →
+    nEx fun r => nEx fun t => nPair (r.succ = z)
+      (nPair (nTrace (fun _ x => x * b) r t)
+        (nPair (nle t.succ n) (nle n (t * b))))))
+
+theorem nClogIff (total : ∀ a n, nEx (nTrace (fun _ x => x*a) n))
+    (b n z : Nat) : nClog b n z ↔ z = ceilLog b n := by
+  constructor
+  · intro h
+    apply Decidable.byContradiction
+    intro no
+    apply h
+    intro small rest
+    by_cases hb : b ≤ 1
+    · exact no ((small ((nleIff _ _).mpr hb)).trans
+        (ceilSmall (fun h => Nat.not_lt_of_ge hb h.1)).symm)
+    apply rest
+    intro low big
+    by_cases hn : n ≤ 1
+    · exact no ((low ((nleIff _ _).mpr hn)).trans
+        (ceilSmall (fun h => Nat.not_lt_of_ge hn h.2)).symm)
+    have a := Nat.lt_of_not_ge hb
+    have p := Nat.lt_of_not_ge hn
+    apply big ((nltIff _ _).mpr a) ((nltIff _ _).mpr p)
+    intro r hr
+    apply hr
+    intro t ht
+    apply ht
+    intro e data
+    apply data
+    intro trace size
+    have eq := (nPowerIff total _ _ _).mp trace
+    subst t
+    apply size
+    intro left right
+    exact no (e.symm.trans (ceilOnly a p ((nltIff _ _).mp left) ((nleIff _ _).mp right)))
+  · intro h
+    subst z
+    intro f
+    apply f
+    · intro hb
+      exact ceilSmall (fun p => Nat.not_lt_of_ge ((nleIff _ _).mp hb) p.1)
+    · intro g
+      apply g
+      · intro hn
+        exact ceilSmall (fun p => Nat.not_lt_of_ge ((nleIff _ _).mp hn) p.2)
+      · intro hb hn no
+        obtain ⟨r,e,left,right⟩ := ceilBounds ((nltIff _ _).mp hb) ((nltIff _ _).mp hn)
+        apply no r
+        intro deny
+        apply deny (b^r)
+        intro k
+        apply k e
+        intro l
+        apply l ((nPowerIff total _ _ _).mpr rfl)
+        intro j
+        exact j ((nltIff _ _).mpr left) ((nleIff _ _).mpr right)
+
+instance splitNeg {P : Prop} [Splits P] : Splits (¬P) :=
+  ⟨(Splits.split (P := P)).elim (fun p => .inr (fun h => h p)) Or.inl⟩
+
+theorem npredIff (n k : Nat) :
+    nPair (nle 1 n → 1 + k = n) (nle n 1 → k = 0) ↔ k = n.pred := by
+  have e : n.pred = n - 1 := by cases n <;> rfl
+  rw [e]
+  exact nsubIff n 1 k
+
+-- A Fibonacci table starts with 0 and 1, unlike the one-step
+-- recurrences used by powers and factorials.
+def iterNat {α : Sort u} (f : α → α) : Nat → α → α
+  | 0, a => a
+  | k+1, a => iterNat f k (f a)
+
+def fibStep (p : Nat × Nat) : Nat × Nat := (p.2, p.1 + p.2)
+def fibNat (n : Nat) := (iterNat fibStep n (0,1)).1
+
+theorem iterateOnce (n : Nat) (p : Nat × Nat) :
+    iterNat fibStep n.succ p = fibStep (iterNat fibStep n p) := by
+  induction n generalizing p with
+  | zero => rfl
+  | succ n ih =>
+    rw [iterNat, iterNat.eq_2 fibStep p n]
+    exact ih _
+
+theorem fibNext (n : Nat) : fibNat n.succ.succ = fibNat n + fibNat n.succ := by
+  unfold fibNat
+  rw [iterateOnce n.succ, iterateOnce n]
+  rfl
+
+abbrev nFib (n z : Nat) :=
+  nEx fun a => nEx fun b => nPair (nCell a b 0 0) (nPair (nCell a b 1 1)
+    (nPair (∀ i x y, nle i.succ.succ n → nCell a b i x → nCell a b i.succ y →
+      nCell a b i.succ.succ (x+y)) (nCell a b n z)))
+
+theorem fibRead {n z : Nat} (p : nFib n z) : z = fibNat n := by
+  apply Decidable.byContradiction
+  intro bad
+  apply p
+  intro a ha
+  apply ha
+  intro b hb
+  apply hb
+  intro zero more
+  apply more
+  intro one rest
+  apply rest
+  intro next last
+  have paired (i : Nat) (hi : i ≤ n) :
+      nCell a b i (fibNat i) ∧ (i.succ ≤ n → nCell a b i.succ (fibNat i.succ)) := by
+    induction i with
+    | zero => exact ⟨zero,fun _ => one⟩
+    | succ i ih =>
+      obtain ⟨l,r⟩ := ih (Nat.le_of_lt hi)
+      refine ⟨r hi,fun h => ?_⟩
+      rw [fibNext]
+      exact next i _ _ ((nleIff _ _).mpr h) l (r hi)
+  exact bad (singleCell last (paired n (Nat.le_refl _)).1)
+
+theorem nFibIff (total : ∀ n, nEx (nFib n)) (n z : Nat) : nFib n z ↔ z = fibNat n :=
+  ⟨fibRead, fun e bad => total n fun k h =>
+    have eq : k = z := (fibRead h).trans e.symm
+    (eq ▸ h : nFib n z) bad⟩
+
+-- The stock recurrence has the same reduction equations as the
+-- Peano natural-number binomial coefficient in the pinned source.
+def chooseNat : Nat → Nat → Nat
+  | _, 0 => 1
+  | 0, _+1 => 0
+  | n+1, k+1 => chooseNat n k + chooseNat n (k+1)
+
+theorem chooseEmpty {n k : Nat} (h : n < k) : chooseNat n k = 0 := by
+  induction n generalizing k with
+  | zero =>
+    cases k with
+    | zero => exact False.elim (Nat.not_lt_zero _ h)
+    | succ k => rfl
+  | succ n ih =>
+    cases k with
+    | zero => exact False.elim (Nat.not_lt_zero _ h)
+    | succ k =>
+      have a := Nat.lt_of_succ_lt_succ h
+      rw [chooseNat, ih a, ih (Nat.lt_succ_of_lt a)]
+
+theorem chooseSelf (n : Nat) : chooseNat n n = 1 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [chooseNat, ih, chooseEmpty (Nat.lt_succ_self _)]
+
+theorem facPos (n : Nat) : 0 < facNat n := by
+  induction n with
+  | zero => exact Nat.zero_lt_one
+  | succ n ih =>
+    rw [facNat]
+    exact Nat.mul_pos (Nat.succ_pos _) ih
+
+theorem facStepProd {n k r : Nat} (sum : k.succ + r.succ = n.succ)
+    (h : facNat k * facNat r.succ * chooseNat n k = facNat n)
+    (j : facNat k.succ * facNat r * chooseNat n k.succ = facNat n) :
+    facNat k.succ * facNat r.succ * chooseNat n.succ k.succ = facNat n.succ := by
+  have a : facNat k.succ * facNat r.succ * chooseNat n k = k.succ * facNat n := by
+    rw [facNat.eq_2 k, mulAssoc k.succ, mulAssoc k.succ, h]
+  have b : facNat k.succ * facNat r.succ * chooseNat n k.succ = r.succ * facNat n := by
+    rw [facNat.eq_2 r, mulSwap _ r.succ, mulAssoc r.succ, j]
+  rw [chooseNat, Nat.mul_add, a, b, Nat.mul_comm k.succ, Nat.mul_comm r.succ, ← Nat.mul_add, sum,
+    Nat.mul_comm, facNat.eq_2 n]
+
+theorem facSplit (n k r : Nat) (sum : k + r = n) :
+    facNat k * facNat r * chooseNat n k = facNat n := by
+  induction n generalizing k r with
+  | zero =>
+    cases k with
+    | zero =>
+      rw [Nat.zero_add] at sum
+      subst r
+      rfl
+    | succ k =>
+      rw [Nat.succ_add] at sum
+      exact nomatch sum
+  | succ n ih =>
+    cases k with
+    | zero =>
+      rw [Nat.zero_add] at sum
+      subst r
+      rw [facNat.eq_1, Nat.one_mul, chooseNat, Nat.mul_one]
+    | succ k =>
+      cases r with
+      | zero =>
+        rw [Nat.add_zero] at sum
+        rw [sum, facNat.eq_1, Nat.mul_one, chooseSelf, Nat.mul_one]
+      | succ r =>
+        have left : k + r.succ = n := Nat.succ.inj ((Nat.succ_add _ _).symm.trans sum)
+        have right : k.succ + r = n := Nat.succ.inj ((Nat.add_succ _ _).symm.trans sum)
+        exact facStepProd sum (ih _ _ left) (ih _ _ right)
+
+abbrev nFac (n : Nat) := nTrace (fun i x => i.succ*x) n
+
+abbrev nChoose (n k z : Nat) := nPair
+  (nle n.succ k → z = 0)
+  (nle k n → nEx fun r => nEx fun x => nEx fun y => nEx fun w =>
+    nPair (k+r = n) (nPair (nFac n x) (nPair (nFac k y)
+      (nPair (nFac r w) (y*w*z = x)))))
+
+theorem nChooseIff (total : ∀ n, nEx (nFac n))
+    (n k z : Nat) : nChoose n k z ↔ z = chooseNat n k := by
+  constructor
+  · intro h
+    apply Decidable.byContradiction
+    intro bad
+    apply h
+    intro zero pos
+    by_cases order : k ≤ n
+    · apply pos ((nleIff _ _).mpr order)
+      intro r er
+      apply er
+      intro x ex
+      apply ex
+      intro y ey
+      apply ey
+      intro w witnesses
+      apply witnesses
+      intro e more
+      apply more
+      intro h₁ rest
+      apply rest
+      intro h₂ last
+      apply last
+      intro h₃ value
+      have a := (nFactorialIff total _ _).mp h₁
+      have b := (nFactorialIff total _ _).mp h₂
+      have c := (nFactorialIff total _ _).mp h₃
+      rw [a,b,c] at value
+      exact bad (mulCancel (Nat.mul_pos (facPos k) (facPos r))
+        (value.trans (facSplit n k r e).symm))
+    · have lt := Nat.lt_of_not_ge order
+      exact bad ((zero ((nltIff _ _).mpr lt)).trans (chooseEmpty lt).symm)
+  · intro h
+    subst z
+    intro f
+    apply f
+    · exact fun e => chooseEmpty ((nltIff _ _).mp e)
+    · intro le no
+      obtain ⟨r,e⟩ := Nat.le.dest ((nleIff _ _).mp le)
+      apply no r
+      intro nx
+      apply nx (facNat n)
+      intro ny
+      apply ny (facNat k)
+      intro nw
+      apply nw (facNat r)
+      intro p
+      apply p e
+      intro q
+      apply q ((nFactorialIff total _ _).mpr rfl)
+      intro s
+      apply s ((nFactorialIff total _ _).mpr rfl)
+      intro t
+      exact t ((nFactorialIff total _ _).mpr rfl) (facSplit n k r e)
+
+-- A constructive finite search is enough to recover bounded witnesses
+-- from the negative interpretation. No choice of a global witness function.
+theorem splitWindow (P : Nat → Prop) [∀ k, Splits (P k)] (n : Nat) :
+    (∃ k, k < n ∧ P k) ∨ ¬ (∃ k, k < n ∧ P k) := by
+  induction n with
+  | zero => exact .inr (fun ⟨_,h,_⟩ => Nat.not_lt_zero _ h)
+  | succ n ih =>
+    cases ih with
+    | inl f =>
+      obtain ⟨k,h,p⟩ := f
+      exact .inl ⟨k,Nat.lt_succ_of_lt h,p⟩
+    | inr no =>
+      cases Splits.split (P := P n) with
+      | inl hn => exact .inl ⟨n,Nat.lt_succ_self n,hn⟩
+      | inr hn =>
+        exact .inr fun ⟨k,h,p⟩ =>
+          (Nat.lt_or_eq_of_le (Nat.le_of_lt_succ h)).elim
+            (fun e => no ⟨k,e,p⟩) (fun e => hn (e ▸ p))
+
+instance boundedStable (P : Nat → Prop) [∀ k, Splits (P k)] (n : Nat) :
+    Stable (∃ k, k < n ∧ P k) :=
+  ⟨fun h => (splitWindow P n).elim id (fun no => False.elim (h no))⟩
+
+theorem splitReduced (P : Nat → Prop) [∀ k, Splits (P k)] (n : Nat)
+    (shrink : ∀ i, P i → ∃ j, j < n ∧ P j) : (∃ k, P k) ∨ ¬ (∃ k, P k) :=
+  (splitWindow P n).elim (fun ⟨i,_,p⟩ => .inl ⟨i,p⟩)
+    (fun no => .inr (fun ⟨i,p⟩ => no (shrink i p)))
+
+theorem reduceFactor {x a c : Nat} (le : x * a ≤ c) :
+    ∃ y, y < c.succ ∧ y * a = x * a := by
+  cases a with
+  | zero => exact ⟨0,Nat.succ_pos _,rfl⟩
+  | succ a =>
+    exact ⟨x,Nat.lt_succ_of_le (Nat.le_trans (Nat.le_add_left _ _) le),rfl⟩
+
+instance splitLinearTail (t b c : Nat) : Splits (∃ y : Nat, t + y*b = c) :=
+  ⟨splitReduced (fun y => t + y*b = c) c.succ (fun y h => by
+    obtain ⟨z,lt,e⟩ := reduceFactor (show y*b ≤ c from h ▸ Nat.le_add_left _ _)
+    exact ⟨z,lt,(congrArg (t + ·) e).trans h⟩)⟩
+
+instance linearTailStable (t b c : Nat) : Stable (∃ y : Nat, t + y*b = c) :=
+  ⟨fun h => Splits.split.elim id (fun no => False.elim (h no))⟩
+
+instance linearPairStable (a b c : Nat) : Stable (∃ x y : Nat, x*a + y*b = c) :=
+  ⟨fun h => (splitReduced (fun x => ∃ y : Nat, x*a + y*b = c) c.succ (fun x ⟨y,w⟩ => by
+    obtain ⟨z,lt,e⟩ := reduceFactor (show x*a ≤ c from Nat.le.intro w)
+    exact ⟨z,lt,y,(congrArg (· + y*b) e).trans w⟩)).elim id (fun no => False.elim (h no))⟩
+
+instance splitsOr {P Q : Prop} [Splits P] [Splits Q] : Splits (P ∨ Q) :=
+  ⟨(Splits.split (P := P)).elim (fun p => .inl (.inl p))
+    (fun f => (Splits.split (P := Q)).elim (fun q => .inl (.inr q))
+      (fun g => .inr (fun h => h.elim f g)))⟩
+
+instance stableDoubleChoice (a : Nat) : Stable (∃ k : Nat, a = 2*k ∨ a = 2*k+1) :=
+  ⟨fun h => (splitReduced (fun k => a = 2*k ∨ a = 2*k+1) a.succ (fun k p => by
+    have le : 2*k ≤ a := p.elim (fun e => Nat.le_of_eq e.symm) (fun e => Nat.le.intro e.symm)
+    have sm : k ≤ 2*k := Nat.mul_comm k 2 ▸ (show k ≤ k*2 from Nat.le_add_left _ _)
+    exact ⟨k,Nat.lt_succ_of_le (Nat.le_trans sm le),p⟩)).elim id (fun no => False.elim (h no))⟩
+
+-- The arithmetic definitions here are independent of the algebraic
+-- structures behind the Mathlib spelling. All logic is constructive.
+abbrev oddNat (n : Nat) : Prop := ∃ a : Nat, n = 2*a + 1
+
+instance splitOdd (n : Nat) : Splits (oddNat n) :=
+  ⟨splitReduced (fun a => n = 2*a + 1) n.succ (fun a e => by
+    have small : a ≤ 2*a := (double a).symm ▸ Nat.le_add_left a a
+    exact ⟨a,Nat.lt_succ_of_le (Nat.le_trans small (Nat.le.intro e.symm)),e⟩)⟩
+
+instance stableOdd (n : Nat) : Stable (oddNat n) :=
+  ⟨fun f => Splits.split.elim id (fun no => False.elim (f no))⟩
+
+theorem nOddIff (n : Nat) :
+    ((∀ a : Nat, n = 2*a + 1 → False) → False) ↔ oddNat n :=
+  ⟨fun h => Stable.take (fun no => h fun a e => no ⟨a,e⟩),
+   fun ⟨a,e⟩ f => f a e⟩
+
+def primeNat (n : Nat) : Prop := 1 < n ∧ ∀ d : Nat, d ∣ n → d = 1 ∨ d = n
+
+theorem nPrimeIff (n : Nat) :
+    ((nle 2 n → (∀ d : Nat, nDvd d n → (d = 1 → False) → d = n) → False) → False) ↔
+      primeNat n :=
+  nAndIff (nltIff 1 n) (forall_congr' fun d : Nat =>
+    imp_congr (nDvdIff d n) (nOrIff Iff.rfl Iff.rfl))
+
+instance splitNot {P : Prop} [Splits P] : Splits (¬P) :=
+  ⟨Splits.split.elim (fun p => Or.inr fun f => f p) Or.inl⟩
+
+instance splitCoprime (a b : Nat) : Splits (Nat.Coprime a b) :=
+  splitEq (Nat.gcd a b) 1
+
+instance splitPrime (n : Nat) : Splits (primeNat n) := by
+  constructor
+  by_cases h : 1 < n
+  · have nz : n ≠ 0 := Nat.ne_of_gt (Nat.lt_trans (Nat.succ_pos 0) h)
+    cases splitWindow (fun d => d ∣ n ∧ ¬(d = 1 ∨ d = n)) n.succ with
+    | inl bad =>
+      obtain ⟨d,_,w,no⟩ := bad
+      exact .inr fun p => no (p.2 d w)
+    | inr good =>
+      refine .inl ⟨h,fun d hd => ?_⟩
+      exact Stable.take fun no => good ⟨d,Nat.lt_succ_of_le (dvdSmaller hd nz),hd,no⟩
+  · exact .inr fun p => h p.1
+
+instance stablePrime (n : Nat) : Stable (primeNat n) :=
+  ⟨fun f => Splits.split.elim id (fun no => False.elim (f no))⟩
+
+-- Recovering an existential needs a valid search bound, not just a
+-- decision for each numeral. Include the unbounded divisors of zero.
+theorem smallFactor (p : Nat) (lo : 1 < p) (hi : p ≤ 3) : primeNat p := by
+  refine ⟨lo,fun d h => ?_⟩
+  have nz : p ≠ 0 := Nat.ne_of_gt (Nat.lt_trans (Nat.succ_pos 0) lo)
+  have le := dvdSmaller h nz
+  match d with
+  | 0 =>
+    obtain ⟨k,e⟩ := h
+    exact False.elim (nz (e.trans (Nat.zero_mul _)))
+  | 1 => exact .inl rfl
+  | 2 =>
+    cases Nat.lt_or_eq_of_le (show 2 ≤ p from lo) with
+    | inr e => exact .inr e
+    | inl hlt =>
+      have e := Nat.le_antisymm hi (show 3 ≤ p from hlt)
+      have f : 2 ∣ 3 := e ▸ h
+      exact False.elim (Nat.noConfusion ((dvdMod 2 3).mp f))
+  | Nat.succ (Nat.succ (Nat.succ k)) =>
+    exact .inr (Nat.le_antisymm le (Nat.le_trans hi
+      (Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le k))))))
+
+theorem byBound {P : Nat → Prop} [∀ i, Splits (P i)] (n : Nat)
+    (cut : ∀ i, P i → ∃ j, j < n ∧ P j) : Stable (∃ i, P i) :=
+  ⟨fun h => (splitReduced P n cut).elim id (fun no => False.elim (h no))⟩
+
+instance boundedFactors (n : Nat) : Stable (∃ p, primeNat p ∧ p ∣ n) := by
+  cases n with
+  | zero =>
+    exact ⟨fun _ => ⟨2,smallFactor 2 (Nat.le_refl _) (Nat.le_succ _),dvdToZero 2⟩⟩
+  | succ k =>
+    exact byBound (P := fun p => primeNat p ∧ p ∣ k.succ) k.succ.succ fun p h =>
+      ⟨p,Nat.lt_succ_of_le (dvdSmaller h.2 (Nat.ne_of_gt (Nat.succ_pos _))),h⟩
+
+instance boundedOddFactors (n : Nat) : Stable (∃ p, primeNat p ∧ p ∣ n ∧ oddNat p) := by
+  cases n with
+  | zero =>
+    exact ⟨fun _ => ⟨3,smallFactor 3 (Nat.le_succ _) (Nat.le_refl _),dvdToZero 3,1,rfl⟩⟩
+  | succ k =>
+    exact byBound (P := fun p => primeNat p ∧ p ∣ k.succ ∧ oddNat p) k.succ.succ fun p h =>
+      ⟨p,Nat.lt_succ_of_le (dvdSmaller h.2.1 (Nat.ne_of_gt (Nat.succ_pos _))),h⟩
+
+instance boundedCommon (a b : Nat) : Stable (∃ p, primeNat p ∧ p ∣ a ∧ p ∣ b) := by
+  by_cases x : a = 0
+  · by_cases y : b = 0
+    · subst a; subst b
+      exact ⟨fun _ => ⟨2,smallFactor 2 (Nat.le_refl _) (Nat.le_succ _),dvdToZero 2,dvdToZero 2⟩⟩
+    · exact byBound (P := fun p => primeNat p ∧ p ∣ a ∧ p ∣ b) b.succ fun p h =>
+        ⟨p,Nat.lt_succ_of_le (dvdSmaller h.2.2 y),h⟩
+  · exact byBound (P := fun p => primeNat p ∧ p ∣ a ∧ p ∣ b) a.succ fun p h =>
+      ⟨p,Nat.lt_succ_of_le (dvdSmaller h.2.1 x),h⟩
+
+instance boundedProper (n : Nat) : Stable (∃ d : Nat, d ∣ n ∧ d ≠ 1 ∧ d ≠ n) := by
+  by_cases x : n = 0
+  · subst n
+    exact ⟨fun _ => ⟨2,dvdToZero 2,fun h => Nat.noConfusion (Nat.succ.inj h),Nat.ne_of_gt (Nat.succ_pos _)⟩⟩
+  · exact byBound (P := fun d => d ∣ n ∧ d ≠ 1 ∧ d ≠ n) n.succ fun d h =>
+      ⟨d,Nat.lt_succ_of_le (dvdSmaller h.1 x),h⟩
+
+instance boundedProperLt (n : Nat) : Stable (∃ d : Nat, d ∣ n ∧ 2 ≤ d ∧ d < n) :=
+  byBound (P := fun d => d ∣ n ∧ 2 ≤ d ∧ d < n) n fun d h => ⟨d,h.2.2,h⟩
+
+instance boundedInterval (a b : Nat) : Stable (∃ p : Nat, primeNat p ∧ a < p ∧ p ≤ b) :=
+  byBound (P := fun p => primeNat p ∧ a < p ∧ p ≤ b) b.succ fun p h => ⟨p,Nat.lt_succ_of_le h.2.2,h⟩
+
+instance splitFactorPair (n d : Nat) : Splits (∃ e, d < n ∧ e < n ∧ d*e = n) :=
+  ⟨splitReduced (fun e => d < n ∧ e < n ∧ d*e = n) n fun e h => ⟨e,h.2.1,h⟩⟩
+
+instance stablePairInner (n d : Nat) : Stable (∃ e, d < n ∧ e < n ∧ d*e = n) :=
+  ⟨fun h => (splitFactorPair n d).split.elim id fun no => False.elim (h no)⟩
+
+instance stableFactors (n : Nat) : Stable (∃ d e, d < n ∧ e < n ∧ d*e = n) :=
+  byBound (P := fun d => ∃ e, d < n ∧ e < n ∧ d*e = n) n
+    fun d h => ⟨d,h.elim (fun _ q => q.1),h⟩
+-- From a witness, isolate a least one by finite search below that
+-- witness. The later PA bound on this least element never presupposes
+-- that a prime above the threshold exists.
+theorem leastGiven (P : Nat → Prop) [∀ i, Splits (P i)] {m : Nat} (h : P m) :
+    ∃ p, P p ∧ ∀ i, P i → p ≤ i := by
+  suffices ∀ n : Nat, (∃ i, i < n ∧ P i) → ∃ p, P p ∧ ∀ i, P i → p ≤ i from
+    this m.succ ⟨m,Nat.lt_succ_self m,h⟩
+  intro n
+  induction n with
+  | zero => exact fun ⟨i,lt,_⟩ => False.elim (Nat.not_lt_zero i lt)
+  | succ n ih =>
+    intro e
+    cases splitWindow P n with
+    | inl f => exact ih f
+    | inr small =>
+      obtain ⟨i,lt,p⟩ := e
+      exact ⟨i,p,fun k q => Nat.le_trans (Nat.le_of_lt_succ lt)
+        (Nat.le_of_not_gt (fun hk => small ⟨k,hk,q⟩))⟩
+
+abbrev nPrime (p : Nat) : Prop :=
+  (nle 2 p → (∀ d : Nat, nDvd d p → (d = 1 → False) → d = p) → False) → False
+
+theorem primeWindowIff
+    (total : ∀ n, nEx (nTrace (fun i x => i.succ*x) n))
+    (limit : ∀ n p x, nPrime p → nle n p →
+      (∀ q, nPrime q → nle n q → nle p q) →
+      nTrace (fun i x => i.succ*x) n x → nle p (x+1)) :
+    (∀ n, nEx (fun p => nPair (nle n p) (nPrime p))) ↔
+      ∀ n, ∃ p, n ≤ p ∧ primeNat p := by
+  refine forall_congr' fun n => ?_
+  let P := fun p => n ≤ p ∧ primeNat p
+  have cut : ∀ i, P i → ∃ p, p < (facNat n + 1).succ ∧ P p := by
+    intro i given
+    obtain ⟨p,hp,least⟩ := leastGiven P given
+    have bound := limit n p (facNat n) ((nPrimeIff _).mpr hp.2) ((nleIff _ _).mpr hp.1)
+      (fun q hq ge => (nleIff _ _).mpr
+        (least q ⟨(nleIff _ _).mp ge,(nPrimeIff _).mp hq⟩))
+      ((nFactorialIff total n _).mpr rfl)
+    exact ⟨p,Nat.lt_succ_of_le ((nleIff _ _).mp bound),hp⟩
+  letI : Stable (∃ p, n ≤ p ∧ primeNat p) := byBound (P := P) _ cut
+  exact nExistsIff fun p => nAndIff (nleIff n p) (nPrimeIff p)
+
+-- Finset.card of a filtered range reduces to this list computation.
+-- Work directly with it so theorems depend only on natural arithmetic.
+def coprimeTest (n i : Nat) : Bool := decide (Nat.gcd n i = 1)
+def phiNat (n : Nat) : Nat := ((List.range n).filter (coprimeTest n)).length
+
+def tally (p : Nat → Bool) : Nat → Nat
+  | 0 => 0
+  | i+1 => if p i then (tally p i).succ else tally p i
+
+theorem filteredHead (p : Nat → Bool) (n : Nat) (xs : List Nat) :
+    (n :: xs).filter p = if p n then n :: xs.filter p else xs.filter p := by
+  have e : (n :: xs).filter p =
+      (match p n with | true => n :: xs.filter p | false => xs.filter p) := rfl
+  rw [e]
+  cases p n <;> rfl
+
+theorem tallyLength (p : Nat → Bool) (n : Nat) (xs : List Nat) :
+    ((List.range.loop n xs).filter p).length = tally p n + (xs.filter p).length := by
+  induction n generalizing xs with
+  | zero => exact (Nat.zero_add _).symm
+  | succ n ih =>
+    change ((List.range.loop n (n :: xs)).filter p).length = _
+    rw [ih, filteredHead, tally]
+    by_cases h : p n = true
+    · rw [if_pos h,if_pos h,List.length_cons,Nat.succ_add,Nat.add_succ]
+    · rw [if_neg h,if_neg h]
+
+theorem phiValue (n : Nat) : phiNat n = tally (coprimeTest n) n :=
+  tallyLength (coprimeTest n) n []
+
+abbrev nCop (n i : Nat) := ∀ d : Nat, nDvd d n → nDvd d i → d = 1
+
+abbrev nCount (n k z : Nat) :=
+  nEx fun a => nEx fun b => nPair (nCell a b 0 0)
+    (nPair (∀ i x, nle i.succ k → nCell a b i x →
+      nPair (nCop n i → nCell a b i.succ x.succ)
+        ((nCop n i → False) → nCell a b i.succ x))
+      (nCell a b k z))
+
+theorem readCount {n k z : Nat} (trace : nCount n k z) : z = tally (coprimeTest n) k := by
+  apply Decidable.byContradiction
+  intro bad
+  apply trace
+  intro a row
+  apply row
+  intro b cells
+  apply cells
+  intro first rest
+  apply rest
+  intro advance last
+  have atIndex (i : Nat) (hi : i ≤ k) : nCell a b i (tally (coprimeTest n) i) := by
+    induction i with
+    | zero => exact first
+    | succ i ih =>
+      have step := advance i _ ((nltIff i k).mpr hi) (ih (Nat.le_of_lt hi))
+      rw [tally]
+      intro reject
+      apply step
+      intro yes no
+      by_cases h : Nat.gcd n i = 1
+      · rw [if_pos (show coprimeTest n i = true from decide_eq_true h)] at reject
+        exact yes ((nCoprimeIff _ _).mpr h) reject
+      · have miss : ¬ coprimeTest n i = true := fun e => h (of_decide_eq_true e)
+        rw [if_neg miss] at reject
+        exact no (fun c => h ((nCoprimeIff _ _).mp c)) reject
+  exact bad (singleCell last (atIndex k (Nat.le_refl k)))
+
+theorem nTotientIff (total : ∀ n, nEx (nCount n n)) (n z : Nat) :
+    nCount n n z ↔ z = phiNat n :=
+  ⟨fun h => (readCount h).trans (phiValue n).symm, fun e no => total n fun x h =>
+    have eq : x = z := (readCount h).trans ((phiValue n).symm.trans e.symm)
+    (eq ▸ h : nCount n n z) no⟩
+
+-- The lexicographic recursion is made explicit so each equation uses
+-- only WellFounded.fix_eq and the two elementary predecessor steps.
+abbrev spot := (_ : Nat) ×' Nat
+abbrev steps : WellFoundedRelation spot :=
+  invImage (fun x => PSigma.casesOn x (fun a b => (a, b))) Prod.instWellFoundedRelation
+
+def multiBody (x : spot) : ((y : spot) → steps.rel y x → Nat) → Nat :=
+  PSigma.casesOn (motive := fun x => ((y : spot) → steps.rel y x → Nat) → Nat)
+    x fun a b go =>
+      (match (motive := (a b : Nat) → ((y : spot) → steps.rel y ⟨a,b⟩ → Nat) → Nat) a,b with
+        | _, 0 => fun _ => 1
+        | 0, _+1 => fun _ => 0
+        | n+1, k+1 => fun f =>
+          f ⟨n,k+1⟩ (Prod.Lex.left _ _ (Nat.lt_succ_self _)) +
+          f ⟨n+1,k⟩ (Prod.Lex.right _ (Nat.lt_succ_self _))) go
+
+def multiNat (m n : Nat) : Nat := steps.wf.fix (C := fun _ => Nat) multiBody ⟨m,n⟩
+
+theorem multiZero (m : Nat) : multiNat m 0 = 1 := by
+  unfold multiNat
+  rw [WellFounded.fix_eq]
+  rfl
+
+theorem multiEmpty (n : Nat) : multiNat 0 (n+1) = 0 := by
+  unfold multiNat
+  rw [WellFounded.fix_eq]
+  rfl
+
+theorem multiAdd (m n : Nat) :
+    multiNat (m+1) (n+1) = multiNat m (n+1) + multiNat (m+1) n := by
+  unfold multiNat
+  rw [WellFounded.fix_eq]
+  rfl
+
+theorem multiValue (m n : Nat) : multiNat m n = chooseNat (m+n-1) n := by
+  induction m generalizing n with
+  | zero =>
+    cases n with
+    | zero => exact multiZero 0
+    | succ n =>
+      rw [multiEmpty, Nat.zero_add]
+      exact (chooseEmpty (Nat.lt_succ_self n)).symm
+  | succ m ih =>
+    induction n with
+    | zero => rw [multiZero, chooseNat]
+    | succ n inner =>
+      rw [multiAdd, ih, inner]
+      change chooseNat (m+n.succ-1) n.succ + chooseNat (m.succ+n-1) n =
+        chooseNat (m.succ+n.succ-1) n.succ
+      rw [Nat.succ_add m n, Nat.succ_add m n.succ, Nat.add_succ m n]
+      change chooseNat (m+n) n.succ + chooseNat (m+n) n =
+        chooseNat (m+n).succ n.succ
+      rw [chooseNat, Nat.add_comm]
+
+def ascend (n : Nat) : Nat → Nat
+  | 0 => 1
+  | k+1 => (n+k) * ascend n k
+def descend (n : Nat) : Nat → Nat
+  | 0 => 1
+  | k+1 => (n-k) * descend n k
+
+theorem ascendSplit (r k : Nat) :
+    facNat r * ascend (r+1) k = facNat (r+k) := by
+  induction k with
+  | zero => rw [ascend, Nat.mul_one, Nat.add_zero]
+  | succ k ih =>
+    rw [ascend, Nat.succ_add, mulSwap, ih, Nat.add_succ, facNat]
+
+theorem descendSplit (n k r : Nat) (gap : k+r = n) :
+    facNat r * descend n k = facNat n := by
+  induction k generalizing r with
+  | zero =>
+    rw [Nat.zero_add] at gap
+    subst r
+    rw [descend, Nat.mul_one]
+  | succ k ih =>
+    have step : k + r.succ = n := (Nat.add_succ _ _).trans ((Nat.succ_add _ _).symm.trans gap)
+    have e : n - k = r.succ := (readSub step).symm
+    rw [descend, e, ← mulAssoc, Nat.mul_comm _ r.succ, ← facNat.eq_2, ih r.succ step]
+
+theorem descendEmpty {n k : Nat} (h : n < k) : descend n k = 0 := by
+  induction k with
+  | zero => exact False.elim (Nat.not_lt_zero _ h)
+  | succ k ih =>
+    cases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ h) with
+    | inl e => subst n; rw [descend, Nat.sub_self, Nat.zero_mul]
+    | inr lt => rw [descend, ih lt, Nat.mul_zero]
+
+theorem descendValue (n k : Nat) : descend n k = facNat k * chooseNat n k := by
+  by_cases h : k ≤ n
+  · obtain ⟨r,e⟩ := Nat.le.dest h
+    apply mulCancel (facPos r)
+    rw [descendSplit _ _ _ e, ← mulAssoc, Nat.mul_comm (facNat r), facSplit _ _ _ e]
+  · have lt := Nat.lt_of_not_ge h
+    rw [descendEmpty lt, chooseEmpty lt, Nat.mul_zero]
+
+theorem ascendValue (n k : Nat) : ascend n k = facNat k * multiNat n k := by
+  cases n with
+  | zero =>
+    induction k with
+    | zero => rw [ascend, multiZero, facNat.eq_1, Nat.mul_one]
+    | succ k ih =>
+      rw [ascend, ih, multiEmpty, Nat.mul_zero]
+      cases k with
+      | zero => rw [Nat.zero_add, Nat.zero_mul]
+      | succ k => rw [multiEmpty, Nat.mul_zero, Nat.mul_zero]
+  | succ n =>
+    rw [multiValue, Nat.succ_add]
+    change ascend n.succ k = facNat k * chooseNat (n+k) k
+    apply mulCancel (facPos n)
+    rw [ascendSplit, ← mulAssoc, Nat.mul_comm (facNat n), facSplit _ _ _ (Nat.add_comm k n)]
+
+abbrev nMulti (n k z : Nat) := nEx fun row => nPair
+  (nPair (nle 1 (n+k) → 1+row = n+k) (nle (n+k) 1 → row = 0))
+  (nChoose row k z)
+
+theorem nMultiIff (total : ∀ n, nEx (nFac n)) (n k z : Nat) :
+    nMulti n k z ↔ z = multiNat n k := by
+  rw [multiValue]
+  constructor
+  · intro h
+    apply Decidable.byContradiction
+    intro bad
+    apply h
+    intro row pair
+    apply pair
+    intro sub chosen
+    have e := (nsubIff (n+k) 1 row).mp sub
+    subst row
+    exact bad ((nChooseIff total _ _ _).mp chosen)
+  · intro e reject
+    exact reject (n+k-1) (fun f => f ((nsubIff _ _ _).mpr rfl) ((nChooseIff total _ _ _).mpr e))
+
+def centralNat (n : Nat) := chooseNat (2*n) n
+
+theorem nCentralIff (total : ∀ n, nEx (nFac n)) (n z : Nat) :
+    nChoose (2*n) n z ↔ z = centralNat n :=
+  nChooseIff total _ _ _
+
+abbrev nOrdered (P : Nat → Prop) (k z : Nat) :=
+  nEx fun f => nEx fun y => nPair (nFac k f) (nPair (P y) (z = f*y))
+
+theorem nOrderedIff (total : ∀ n, nEx (nFac n)) {P : Nat → Prop}
+    {x : Nat} (read : ∀ y, P y ↔ y = x) (k z : Nat) :
+    nOrdered P k z ↔ z = facNat k * x := by
+  constructor
+  · intro h
+    apply Decidable.byContradiction
+    intro bad
+    apply h
+    intro f next
+    apply next
+    intro y row
+    apply row
+    intro fac last
+    apply last
+    intro chosen e
+    have hf := (nFactorialIff total _ _).mp fac
+    have hy := (read _).mp chosen
+    subst f
+    subst y
+    exact bad e
+  · intro e reject
+    exact reject (facNat k) fun more =>
+      more x (fun f => f ((nFactorialIff total _ _).mpr rfl) fun g => g ((read _).mpr rfl) e)
+
+theorem nAscIff (total : ∀ n, nEx (nFac n)) (n k z : Nat) :
+    nOrdered (nMulti n k) k z ↔ z = ascend n k := by
+  rw [ascendValue]
+  exact nOrderedIff total (nMultiIff total _ _) _ _
+
+theorem nDescIff (total : ∀ n, nEx (nFac n)) (n k z : Nat) :
+    nOrdered (nChoose n k) k z ↔ z = descend n k := by
+  rw [descendValue]
+  exact nOrderedIff total (nChooseIff total _ _) _ _
+
+end Peanlib.LcmProductCompare
+
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let mut checked := 0
+  for (n, d) in env.constants.map₂.toList do
+    if (Name.isPrefixOf `Peanlib.LcmProductCompare n) && d.isTheorem then
+      checked := checked + 1
+      let deps ← collectAxioms n
+      unless deps.isEmpty do throwError "unexpected axioms in {n} = {deps}"
+  unless checked ≥ 15 do throwError "incomplete comparison audit"
+  IO.println s!"Checked {checked} comparison lemmas with zero axioms."
+
+
+namespace Peanlib.LcmProductValuationView
+open Peanlib.LcmProductCompare
+
+def maxPowDvdDiv (p n : Nat) : Nat × Nat :=
+  if H : 1 < p ∧ n ≠ 0 then
+    go p H
+  else
+    (0, n)
+  where
+  go (p : Nat) (hp : 1 < p ∧ n ≠ 0) :=
+    if hmod : n % p = 0 then
+      let (e, q) := go (p * p) ⟨Nat.lt_of_lt_of_le hp.1 (by
+        have h := Nat.mul_le_mul_left p (Nat.le_of_lt hp.1)
+        rw [Nat.mul_one] at h
+        exact h), hp.2⟩
+      if q % p = 0 then (2 * e + 1, q / p) else (2 * e, q)
+    else
+      (0, n)
+  termination_by n / p
+  decreasing_by
+    have hp0 : 0 < p := Nat.lt_trans Nat.zero_lt_one hp.1
+    have he : p * (n / p) = n := by
+      have h := splitNat hp0 n
+      rw [hmod, Nat.add_zero] at h
+      exact h
+    have hmul : p * (p * (n / (p*p))) ≤ p * (n / p) := by
+      rw [← mulAssoc, he]
+      exact divLower n (p*p)
+    have hprle : p * (n / (p*p)) ≤ n / p :=
+      Nat.le_of_not_gt (fun h => Nat.not_lt_of_ge hmul (Nat.mul_lt_mul_of_pos_left h hp0))
+    have qpos : 0 < n / p := Nat.zero_lt_of_ne_zero (fun hq => hp.2 (by
+      rw [hq, Nat.mul_zero] at he
+      exact he.symm))
+    by_cases hr : n / (p*p) = 0
+    · rw [hr]; exact qpos
+    · have hlt := Nat.mul_lt_mul_of_pos_right hp.1 (Nat.zero_lt_of_ne_zero hr)
+      rw [Nat.one_mul] at hlt
+      exact Nat.lt_of_lt_of_le hlt hprle
+
+def padicValNat (p n : Nat) : Nat := (maxPowDvdDiv p n).1
+def divMaxPow (n p : Nat) : Nat := (maxPowDvdDiv p n).2
+
+end Peanlib.LcmProductValuationView
+
+
+
+
+
+namespace Peanlib.LcmProductValuationView
+open Peanlib.LcmProductCompare
+
+abbrev Args (n : Nat) := (p : Nat) ×' 1 < p ∧ n ≠ 0
+abbrev measure (n : Nat) (x : Args n) := n / x.1
+
+theorem bigSq {n p : Nat} (hp : 1 < p ∧ n ≠ 0) : 1 < p*p ∧ n ≠ 0 := ⟨Nat.lt_of_lt_of_le hp.1 (by
+  have h := Nat.mul_le_mul_left p (Nat.le_of_lt hp.1)
+  rw [Nat.mul_one] at h
+  exact h), hp.2⟩
+
+theorem decreasing {n p : Nat} (hp : 1 < p ∧ n ≠ 0) (hmod : n % p = 0) : n / (p*p) < n / p := by
+    have hp0 : 0 < p := Nat.lt_trans Nat.zero_lt_one hp.1
+    have he : p * (n / p) = n := by
+      have h := splitNat hp0 n
+      rw [hmod, Nat.add_zero] at h
+      exact h
+    have hmul : p * (p * (n / (p*p))) ≤ p * (n / p) := by
+      rw [← mulAssoc, he]
+      exact divLower n (p*p)
+    have hprle : p * (n / (p*p)) ≤ n / p :=
+      Nat.le_of_not_gt (fun h => Nat.not_lt_of_ge hmul (Nat.mul_lt_mul_of_pos_left h hp0))
+    have qpos : 0 < n / p := Nat.zero_lt_of_ne_zero (fun hq => hp.2 (by
+      rw [hq, Nat.mul_zero] at he
+      exact he.symm))
+    by_cases hr : n / (p*p) = 0
+    · rw [hr]; exact qpos
+    · have hlt := Nat.mul_lt_mul_of_pos_right hp.1 (Nat.zero_lt_of_ne_zero hr)
+      rw [Nat.one_mul] at hlt
+      exact Nat.lt_of_lt_of_le hlt hprle
+
+def step (n : Nat) (x : Args n) (rec : (y : Args n) → InvImage (fun a b : Nat => a < b) (measure n) y x → Nat × Nat) : Nat × Nat :=
+  match x with
+  | ⟨p,hp⟩ => if hmod : n % p = 0 then
+      let (e,q) := rec ⟨p*p,bigSq hp⟩ (decreasing hp hmod)
+      if q % p = 0 then (2*e+1,q/p) else (2*e,q)
+    else (0,n)
+
+abbrev fuel (n f : Nat) (x : Args n) (h : measure n x < f) : Nat × Nat :=
+  WellFounded.Nat.fix.go (measure n) (step n) f x h
+
+def Spec (n p : Nat) (r : Nat × Nat) : Prop := p^r.1 * r.2 = n ∧ ¬ p ∣ r.2
+
+theorem stepSpec {n : Nat} (x : Args n)
+    (rec : (y : Args n) → InvImage (fun a b : Nat => a < b) (measure n) y x → Nat × Nat)
+    (ih : ∀ y h, Spec n y.1 (rec y h)) : Spec n x.1 (step n x rec) := by
+  cases x with
+  | mk p hp =>
+    change Spec n p (if hmod : n % p = 0 then
+      match rec ⟨p*p,bigSq hp⟩ (decreasing hp hmod) with
+      | (e,q) => if q % p = 0 then (2*e+1,q/p) else (2*e,q)
+      else (0,n))
+    by_cases hmod : n % p = 0
+    · rw [dif_pos hmod]
+      let z : Args n := ⟨p*p,bigSq hp⟩
+      have ih' := ih z (decreasing hp hmod)
+      cases hq : rec z (decreasing hp hmod) with
+      | mk e q =>
+        change Spec n (p*p) (rec z (decreasing hp hmod)) at ih'
+        rw [hq] at ih'
+        change (p*p)^e * q = n ∧ ¬ (p*p) ∣ q at ih'
+        change Spec n p (if q % p = 0 then (2*e+1,q/p) else (2*e,q))
+        by_cases hqp : q % p = 0
+        · rw [if_pos hqp]
+          have hsplit := splitNat (Nat.lt_trans Nat.zero_lt_one hp.1) q
+          rw [hqp,Nat.add_zero] at hsplit
+          constructor
+          · change p^(2*e+1)*(q/p)=n
+            rw [Nat.pow_succ,powDouble,mulAssoc,hsplit]
+            exact ih'.1
+          · intro h
+            obtain ⟨t,ht⟩ := h
+            apply ih'.2
+            refine ⟨t, ?_⟩
+            change q / p = p * t at ht
+            rw [← hsplit,ht,← mulAssoc]
+        · rw [if_neg hqp]
+          constructor
+          · change p^(2*e)*q = n
+            rw [powDouble]
+            exact ih'.1
+          · exact fun h => hqp ((dvdMod p q).mp h)
+    · rw [dif_neg hmod]
+      exact ⟨Nat.one_mul _, fun h => hmod ((dvdMod p n).mp h)⟩
+
+theorem fuelSpec (n f : Nat) (x : Args n) (h : measure n x < f) : Spec n x.1 (fuel n f x h) := by
+  induction f generalizing x with
+  | zero => exact False.elim (Nat.not_lt_zero _ h)
+  | succ k ih =>
+    change Spec n x.1 (step n x (fun y hy => fuel n k y (Nat.lt_of_lt_of_le hy (Nat.le_of_lt_succ h))))
+    exact stepSpec x _ (fun y hy => ih y _)
+
+theorem goSpec (n p : Nat) (hp : 1 < p ∧ n ≠ 0) : Spec n p (maxPowDvdDiv.go n p hp) := by
+  let x : Args n := ⟨p,hp⟩
+  delta maxPowDvdDiv.go maxPowDvdDiv.go._unary
+  change Spec n p (WellFounded.Nat.fix (measure n) (step n) x)
+  change Spec n p (fuel n (WellFounded.Nat.eager (measure n x+1)) x _)
+  exact fuelSpec n _ x _
+
+end Peanlib.LcmProductValuationView
+
+
+
+
+
+
+namespace Peanlib.LcmProductValuationView
+open Peanlib.LcmProductCompare
+
+def PlainJoint (p n e q : Nat) : Prop := (p ≤ 1 → e = 0) ∧ (n = 0 → e = 0) ∧
+  (p^e*q = n) ∧ (1 < p → n ≠ 0 → ¬p ∣ q)
+
+theorem wholeSpec (p n : Nat) : PlainJoint p n (padicValNat p n) (divMaxPow n p) := by
+  unfold padicValNat divMaxPow
+  by_cases h : 1 < p ∧ n ≠ 0
+  · rw [maxPowDvdDiv.eq_1, dif_pos h]
+    have step := goSpec n p h
+    exact ⟨fun small => False.elim (Nat.not_lt_of_ge small h.1),fun zero => False.elim (h.2 zero),step.1, fun _ _ => step.2⟩
+  · rw [maxPowDvdDiv.eq_1, dif_neg h]
+    exact ⟨fun _ => rfl,fun _ => rfl,Nat.one_mul n,fun big nonzero => False.elim (h ⟨big,nonzero⟩)⟩
+
+theorem powAdd (p a b : Nat) : p^(a+b) = p^a*p^b := by
+  induction b with
+  | zero => exact (Nat.mul_one _).symm
+  | succ k ih =>
+    rw [Nat.add_succ,Nat.pow_succ,Nat.pow_succ,ih,mulAssoc]
+
+theorem exponentLe {p n e q f r : Nat} (hp : 1 < p)
+    (he : p^e*q = n) (hf : p^f*r = n) (hr : ¬p ∣ r) : e ≤ f := by
+  apply Nat.le_of_not_gt
+  intro h
+  obtain ⟨k,hk⟩ := Nat.le.dest h
+  have hp0 := Nat.lt_trans Nat.zero_lt_one hp
+  have hmul : p^f * (p*(p^k*q)) = p^f*r := calc
+    _ = ((p^f*p)*p^k)*q := by rw [mulAssoc (p^f*p) (p^k) q, mulAssoc (p^f) p (p^k*q)]
+    _ = p^e*q := by rw [← Nat.pow_succ, ← powAdd, hk]
+    _ = n := he
+    _ = p^f*r := hf.symm
+  exact hr ⟨p^k*q,(mulCancel (Nat.pow_pos hp0) hmul).symm⟩
+
+theorem sameJoint {p n e q f r : Nat} (h : PlainJoint p n e q) (g : PlainJoint p n f r) : e = f ∧ q = r := by
+  by_cases small : p ≤ 1
+  · have e0 := h.1 small
+    have f0 := g.1 small
+    subst e; subst f
+    exact ⟨rfl, ((Nat.one_mul q).symm.trans (h.2.2.1.trans (g.2.2.1.symm.trans (Nat.one_mul r))))⟩
+  · by_cases hn : n = 0
+    · have e0 := h.2.1 hn
+      have f0 := g.2.1 hn
+      subst e; subst f
+      exact ⟨rfl, ((Nat.one_mul q).symm.trans (h.2.2.1.trans (g.2.2.1.symm.trans (Nat.one_mul r))))⟩
+    · have hp := Nat.lt_of_not_ge small
+      have e0 := Nat.le_antisymm (exponentLe hp h.2.2.1 g.2.2.1 (g.2.2.2 hp hn))
+        (exponentLe hp g.2.2.1 h.2.2.1 (h.2.2.2 hp hn))
+      subst f
+      exact ⟨rfl,mulCancel (Nat.pow_pos (Nat.lt_trans Nat.zero_lt_one hp)) (h.2.2.1.trans g.2.2.1.symm)⟩
+
+abbrev nProduct (p n e q : Nat) := nEx fun u => nPair (nTrace (fun _ x => x*p) e u) (u*q=n)
+abbrev nJoint (p n e q : Nat) := nPair (nle p 1 → e=0) (nPair (n=0 → e=0)
+  (nPair (nProduct p n e q) (nle 2 p → (n=0 → False) → nDvd p q → False)))
+abbrev nVal (p n e : Nat) := nEx fun q => nJoint p n e q
+abbrev nStrip (n p q : Nat) := nEx fun e => nJoint p n e q
+
+theorem nProductIff (total : ∀ a n, nEx (nTrace (fun _ x => x*a) n)) (p n e q : Nat) : nProduct p n e q ↔ p^e*q=n := by
+  constructor
+  · intro h
+    apply Decidable.byContradiction
+    intro no
+    apply h
+    intro u hu
+    apply hu
+    intro htrace he
+    have eq := (nPowerIff total _ _ _).mp htrace
+    exact no (eq ▸ he)
+  · intro he no
+    apply no (p^e)
+    intro k
+    exact k ((nPowerIff total _ _ _).mpr rfl) he
+
+theorem nJointIff (total : ∀ a n, nEx (nTrace (fun _ x => x*a) n)) (p n e q : Nat) : nJoint p n e q ↔ PlainJoint p n e q :=
+  nAndIff (imp_congr (nleIff p 1) Iff.rfl) (nAndIff Iff.rfl
+    (nAndIff (nProductIff total p n e q) (imp_congr (nltIff 1 p) (imp_congr Iff.rfl (imp_congr (nDvdIff p q) Iff.rfl)))))
+
+theorem nValIff (total : ∀ a n, nEx (nTrace (fun _ x => x*a) n)) (p n e : Nat) : nVal p n e ↔ e = padicValNat p n := by
+  constructor
+  · intro h
+    apply Decidable.byContradiction
+    intro no
+    apply h
+    intro q hq
+    exact no (sameJoint ((nJointIff total p n e q).mp hq) (wholeSpec p n)).1
+  · intro eq no
+    subst e
+    exact no (divMaxPow n p) ((nJointIff total _ _ _ _).mpr (wholeSpec p n))
+
+theorem nStripIff (total : ∀ a n, nEx (nTrace (fun _ x => x*a) n)) (n p q : Nat) : nStrip n p q ↔ q = divMaxPow n p := by
+  constructor
+  · intro h
+    apply Decidable.byContradiction
+    intro no
+    apply h
+    intro e he
+    exact no (sameJoint ((nJointIff total p n e q).mp he) (wholeSpec p n)).2
+  · intro eq no
+    subst q
+    exact no (padicValNat p n) ((nJointIff total _ _ _ _).mpr (wholeSpec p n))
+
+end Peanlib.LcmProductValuationView
+
+
+
+
+
+
+namespace Peanlib.LcmProductValuationView
+open Peanlib.LcmProductCompare
+
+def PrimeBound (p : Nat) := 2 ≤ p ∧ ∀ m : Nat, 2 ≤ m → m < p → ¬ m ∣ p
+
+theorem primeBoundIff (p : Nat) : primeNat p ↔ PrimeBound p := by
+  constructor
+  · intro h
+    refine ⟨h.1, ?_⟩
+    intro m hm ml md
+    cases h.2 m md with
+    | inl e =>
+      rw [e] at hm
+      exact Nat.not_lt_of_ge hm (show 1 < 2 from Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 0)))
+    | inr e => exact Nat.not_lt_of_ge (Nat.le_of_eq e.symm) ml
+  · intro h
+    refine ⟨h.1, ?_⟩
+    intro d hd
+    by_cases h1 : d = 1
+    · exact Or.inl h1
+    · apply Or.inr
+      apply Nat.le_antisymm (dvdSmaller hd (Nat.ne_of_gt (Nat.lt_of_succ_lt h.1)))
+      apply Nat.le_of_not_gt
+      intro dl
+      have d0 : d ≠ 0 := fun e => by
+        obtain ⟨k,hk⟩ := hd
+        rw [e,Nat.zero_mul] at hk
+        exact Nat.not_lt_of_ge (Nat.le_of_eq hk) (Nat.lt_of_succ_lt h.1)
+      have d2 : 2 ≤ d := Nat.lt_of_le_of_ne (Nat.zero_lt_of_ne_zero d0) (fun h => h1 h.symm)
+      exact h.2 d d2 dl hd
+
+theorem loHiIff (lo hi : Nat) (P : Nat → Prop) :
+    (∀ x, hi > x → lo ≤ x → P x) ↔ (∀ x, x < hi-lo → P (lo+x)) := by
+  constructor
+  · intro h x hx
+    by_cases hl : lo ≤ hi
+    · apply h (lo+x)
+      · have t := Nat.add_lt_add_left hx lo
+        rw [addSub hl] at t
+        exact t
+      · exact Nat.le_add_right _ _
+    · have e := subZero (Nat.le_of_not_ge hl)
+      rw [e] at hx
+      exact False.elim (Nat.not_lt_zero _ hx)
+  · intro h x hx hl
+    have hlhi := Nat.le_trans hl (Nat.le_of_lt hx)
+    have t : lo+(x-lo) < lo+(hi-lo) := by rw [addSub hl,addSub hlhi]; exact hx
+    have u := h (x-lo) (Nat.lt_of_add_lt_add_left t)
+    rw [addSub hl] at u
+    exact u
+
+theorem loHiIff' (lo hi : Nat) (P : Nat → Prop) :
+    (∀ x, lo ≤ x → x < hi → P x) ↔ (∀ x, x < hi-lo → P (lo+x)) :=
+  ⟨fun h => (loHiIff lo hi P).mp (fun x a b => h x b a),fun h x a b => (loHiIff lo hi P).mpr h x b a⟩
+
+def cleanDvd (a n : Nat) : Decidable (a ∣ n) :=
+  @decidable_of_decidable_of_iff (n%a=0) (a∣n) (instDecidableEqNat _ _) (dvdMod a n).symm
+
+def cleanLoHi (lo hi : Nat) (P : Nat → Prop) [d : DecidablePred P] : Decidable (∀ x, lo ≤ x → x < hi → P x) :=
+  @decidable_of_iff _ _ (loHiIff' lo hi P).symm (@Nat.decidableBallLT (hi-lo) (fun x _ => P (lo+x)) (fun n _ => d (lo+n)))
+
+def boundDecision (p : Nat) : Decidable (PrimeBound p) :=
+  @instDecidableAnd _ _ (Nat.decLe 2 p) (@cleanLoHi 2 p (fun m => ¬m ∣ p) (fun a => @instDecidableNot _ (cleanDvd a p)))
+
+def primeDecision (p : Nat) : Decidable (primeNat p) := @decidable_of_iff' _ _ (primeBoundIff p) (boundDecision p)
+
+def scalarFactor (n p : Nat) : Nat := @ite Nat (primeNat p) (primeDecision p) (padicValNat p n) 0
+
+end Peanlib.LcmProductValuationView
+
+
+
+
+
+
+
+
+namespace Peanlib.LcmProductValuationView
+open Peanlib.LcmProductCompare
+abbrev nPr (p:Nat) := nPair (nle 2 p) (∀ d : Nat, nDvd d p → (d=1 → False) → d=p)
+abbrev nScalarFactor (n p e : Nat) := nPair (nPr p → nVal p n e) ((nPr p → False) → e=0)
+
+theorem nScalarFactorIff (total : ∀ a n, nEx (nTrace (fun _ x => x*a) n)) (n p e : Nat) :
+    nScalarFactor n p e ↔ e = scalarFactor n p := by
+  have interpretation : nScalarFactor n p e ↔ ((primeNat p → e = padicValNat p n) ∧ ((primeNat p → False) → e = 0)) := nAndIff (imp_congr (nPrimeIff p) (nValIff total p n e))
+    (imp_congr (imp_congr (nPrimeIff p) Iff.rfl) Iff.rfl)
+  constructor
+  · intro h
+    have h' := interpretation.mp h
+    cases primeDecision p with
+    | isTrue hp => unfold scalarFactor; rw [if_pos hp]; exact h'.1 hp
+    | isFalse hp => unfold scalarFactor; rw [if_neg hp]; exact h'.2 hp
+  · intro h
+    apply interpretation.mpr
+    constructor
+    · intro hp; unfold scalarFactor at h; rw [if_pos hp] at h; exact h
+    · intro hp; unfold scalarFactor at h; rw [if_neg hp] at h; exact h
+end Peanlib.LcmProductValuationView
+
+
+#print axioms Peanlib.LcmProductValuationView.primeBoundIff
+#print axioms Peanlib.LcmProductValuationView.loHiIff'
+#print axioms Peanlib.LcmProductValuationView.cleanDvd
+#print axioms Peanlib.LcmProductValuationView.cleanLoHi
+#print axioms Peanlib.LcmProductValuationView.primeDecision
+#print axioms Peanlib.LcmProductValuationView.scalarFactor
+#print axioms Peanlib.LcmProductValuationView.nScalarFactorIff

@@ -1,0 +1,14 @@
+import './lcm-helpers.mjs';
+import {entries,vars,v,s,add,mul,eq,lt,le,neg,and,imp,impl,every,all,lemma,use,apply,both,left,right,intro,intros,gen,gens,mp,obtain,unpack,via,sym,congr,invoke,induct,spec,have,cases,witness,absurd} from '../../tools/calculus.mjs';
+import {refl,weaken,zero,fromEq,strict,change,posSucc,ne,conflict,plus,posMul,unsucc,trans,eqLE,ltLe,posPred,notLe,notLt,leLt} from '../../tools/order.mjs';
+import {entry as E,divides as dvd,prime as Pr,either} from '../../tools/sequence.mjs';import {readEntry,sameEntry} from '../../tools/entry.mjs';import {forward,reverse,iff,dvdLE} from '../../tools/divisibility.mjs';import {lcm as LC} from '../../tools/graphs.mjs';import {dividesThrough,selfDvd} from '../../tools/euclid.mjs';import {factorLeft,factorRight} from '../../tools/scaling.mjs';import {nonzero,bound} from '../../tools/prime.mjs';
+const [A,B,N,Z,p,i,x,y,J,X,Y]=vars('a b n lcm prime i x y stepIdx stepX stepY');const steps=every([J,X,Y],impl(lt(J,N),E(A,B,J,X),E(A,B,s(J),Y),LC(s(J),X,Y)));const local=invoke([J,X,Y],[lt(J,N),E(A,B,J,X),E(A,B,s(J),Y)],LC(s(J),X,Y),[i,x,y],['hyp','hyp','hyp']);
+const at=i=>every([Y],impl(le(i,N),E(A,B,i,Y),dvd(p,Y),le(p,i)));
+const base=gen(y,intros(3,absurd(mp(dvd(p,1),apply('nat_prime_not_dvd_one',[p]),change(t=>dvd(p,t),y,1,sameEntry(A,B,0,y,1),'hyp')))));
+const prodDvd=apply('lcm_dvd',[s(i),x,y,mul(s(i),x)],[local,factorLeft(s(i),x),factorRight(s(i),x)]);
+const union=forward(dvd(p,mul(s(i),x)),either(dvd(p,s(i)),dvd(p,x)),apply('nat_prime_dvd_mul',[p,s(i),x]),dividesThrough(p,y,mul(s(i),x),'hyp',prodDvd));
+const old=invoke([Y],[le(i,N),E(A,B,i,Y),dvd(p,Y)],le(p,i),[x],[weaken(i,N,'hyp'),'hyp',mp(neg(dvd(p,s(i))),union,'hyp')]);
+const adv=gen(y,intros(3,obtain(x,E(A,B,i,x),readEntry(A,B,i),cases(le(p,s(i)),dvd(p,s(i)),dvdLE(p,s(i),'hyp',nonzero(s(i),posSucc(i))),trans(p,i,s(i),old,use('le_succ',i))))));
+const hs=[Pr(p),E(A,B,0,1),E(A,B,N,Z),steps];const fwd=intro(invoke([Y],[le(N,N),E(A,B,N,Y),dvd(p,Y)],le(p,N),[Z],[refl(N),'hyp','hyp'],spec(i,at(i),N,induct(i,base,adv))));const back=intro(apply('scope_lcmupto_all_dvd',[A,B,N,Z,p],['hyp','hyp','hyp',weaken(1,p,bound(p)),'hyp']));lemma('scope_lcm_prime_membership',[p,A,B,N,Z],hs,iff(dvd(p,Z),le(p,N)),both(fwd,back));
+const f=id=>{let r=entries.get(id);return every(r.xs,impl(...r.hs,r.goal))};lemma('scope_lcm_prime_membership_bundle',[],[],and(f('beta_append'),and(f('scope_lcm_prime_membership'),f('scope_lcmupto_pos'))),both(use('beta_append'),both(use('scope_lcm_prime_membership'),use('scope_lcmupto_pos'))));
+export const helpers=[...entries].filter(([id])=>id.startsWith('scope_lcm_')||id.startsWith('scope_lcmupto')).map(([id,r])=>[id,r.formula,r.script]);

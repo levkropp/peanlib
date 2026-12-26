@@ -1,0 +1,14 @@
+import {json,save,pretty} from '../../tools/environment.mjs';import{loadCatalog as defaultCatalog}from'../catalog.mjs';
+const p=json('.work/fin-functions/plans-take-boundary-exact.json')[0],P='Peanlib.InitsTailsExact.',rows=[];
+const add=(name,binders,host)=>rows.push({...p,name:'List.'+name,binders,normalizedType:null,rawFirst:true,normalizedOnly:false,host:P+host,polymorphic:true,revzipExactSupport:true,initsTailsSupport:true});
+add('getElem_tails',['α','l','n','h'],'getTails certificate l n h');
+add('get_tails',['α','l','n'],'getTailsFin certificate l n');
+add('getElem_inits',['α','l','n','h'],'getInits certificate l n h');
+add('get_inits',['α','l','n'],'getInitsFin certificate l n');
+add('mem_inits',['α','s','t'],'memInits certificate s t');
+add('mem_tails',['α','s','t'],'memTails certificate s t');
+add('mem_zip_inits_tails',['α','l','s','t'],'memZipSplit certificate l s t');
+add('map_inits',['α','l','β','f'],'mapInits certificate l f');
+add('map_tails',['α','l','β','f'],'mapTails certificate l f');
+add('take_inits',['α','l','n'],'takeInits certificate l n');
+const catalog=process.env.PEANLIB_CATALOG_MODULE?(await import(process.env.PEANLIB_CATALOG_MODULE)).loadCatalog():defaultCatalog();const ns=new Set();for(const {decls}of catalog.files.values())for(const[n,,k]of decls)if(k==='t')ns.add(n);console.log('uncatalogued',rows.filter(x=>!ns.has(x.name)).map(x=>x.name));save('.work/fin-functions/plans-inits-tails-exact.json',pretty(rows.filter(x=>ns.has(x.name))));
