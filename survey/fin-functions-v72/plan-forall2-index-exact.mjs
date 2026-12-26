@@ -1,0 +1,15 @@
+import {json,save,pretty} from '../../tools/environment.mjs';import{loadCatalog as defaultCatalog}from'../catalog.mjs';
+const p=json('.work/fin-functions/plans-inits-tails-exact.json')[0],M='Peanlib.Forall2IndexExact.',rows=[];
+const add=(name,binders,host)=>rows.push({...p,name:'List.'+name,binders,normalizedType:null,rawFirst:true,normalizedOnly:false,host:M+host,polymorphic:true,lastBoundarySupport:true,forall2IndexSupport:true});
+const b=['α','β','R','l','r'];
+add('Forall₂.length_eq',[...b,'h'],'lengthEq certificate h');
+add('Forall₂.get',[...b,'h','i','hl','hr'],'getRelation certificate h i hl hr');
+add('forall₂_of_length_eq_of_get',[...b,'h','g'],'fromGet certificate R l r h g');
+add('forall₂_iff_get',b,'getIff certificate R l r');
+add('forall₂_zip',[...b,'h','a','b','hm'],'zipRelationPA certificate h hm');
+add('forall₂_iff_zip',b,'zipIff certificate R l r');
+for(const k of ['take','drop'])add('forall₂_'+k,['α','β','R','n','l','r','h'],k+'Relation certificate l r h n');
+for(const k of ['take','drop'])add('forall₂_'+k+'_append',['α','β','R','l','r','s','h'],k+'Append certificate R l r s h');
+add('rel_reverse',[...b,'h'],'reverseRelation certificate R l r h');
+add('forall₂_reverse_iff',b,'reverseIff certificate R l r');
+const catalog=process.env.PEANLIB_CATALOG_MODULE?(await import(process.env.PEANLIB_CATALOG_MODULE)).loadCatalog():defaultCatalog();const ns=new Set();for(const {decls}of catalog.files.values())for(const[n,,k]of decls)if(k==='t')ns.add(n);console.log('uncatalogued',rows.filter(x=>!ns.has(x.name)).map(x=>x.name));save('.work/fin-functions/plans-forall2-index-exact.json',pretty(rows.filter(x=>ns.has(x.name))));

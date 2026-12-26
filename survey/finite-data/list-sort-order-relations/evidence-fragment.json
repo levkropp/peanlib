@@ -1,0 +1,3583 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "List.sortedLE_iff_isChain",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LE_chain_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LE_chain_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLECF l↔List.IsChain (·≤·) l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LE_chain_iff.log",
+          "fresh_import_report_sha256": "64796f13dac80fcdce7ada25b3ee915a9dce1e67171dd2654740b52a001ed66d"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLECF l↔List.IsChain (·≤·) l"
+    },
+    {
+      "source": "List.SortedLE.isChain",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LE_chain",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LE_chain",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLECF l → List.IsChain (·≤·) l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LE_chain.log",
+          "fresh_import_report_sha256": "1f13da04d01955fdfa50d262714b91ed15f0ebc35a9b552af8d2a606c23e767c"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLECF l → List.IsChain (·≤·) l"
+    },
+    {
+      "source": "List.IsChain.sortedLE",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LE_of_chain",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LE_of_chain",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],List.IsChain (·≤·) l → Peanlib.ScopeListSum.sortLECF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LE_of_chain.log",
+          "fresh_import_report_sha256": "d8ecb2c278d549932cf40e2d21edbe6f6c976a24e2855fd0228c550e3bcaa4b8"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],List.IsChain (·≤·) l → Peanlib.ScopeListSum.sortLECF l"
+    },
+    {
+      "source": "List.sortedLE_reverse",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LE_reverse_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LE_reverse_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLECF l.reverse↔Peanlib.ScopeListSum.sortGECF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LE_reverse_iff.log",
+          "fresh_import_report_sha256": "59107857bb24169daa156ec567335d468421bbd7db999467152a278848d9aa14"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLECF l.reverse↔Peanlib.ScopeListSum.sortGECF l"
+    },
+    {
+      "source": "List.SortedLE.of_reverse",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LE_of_reverse",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LE_of_reverse",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLECF l.reverse → Peanlib.ScopeListSum.sortGECF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LE_of_reverse.log",
+          "fresh_import_report_sha256": "4e173a6ccc7feca7be0aed19aa7330d41ff9ccb986d3a1a858d2c7887ab4e23a"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLECF l.reverse → Peanlib.ScopeListSum.sortGECF l"
+    },
+    {
+      "source": "List.SortedGE.reverse",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GE_reverse",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GE_reverse",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGECF l → Peanlib.ScopeListSum.sortLECF l.reverse",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GE_reverse.log",
+          "fresh_import_report_sha256": "22f5063996910a51e15b4051a799fb74baaf66d891eab312067e625343eb9697"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGECF l → Peanlib.ScopeListSum.sortLECF l.reverse"
+    },
+    {
+      "source": "List.sortedLE_map_ofDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LE_ofDual_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LE_ofDual_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLECF (l.map (fun x:α=>x))↔Peanlib.ScopeListSum.sortLECF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LE_ofDual_iff.log",
+          "fresh_import_report_sha256": "234fc681f4c2942908d0af78debf41437060b993f987d59260a676603cd36997"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLECF (l.map (fun x:α=>x))↔Peanlib.ScopeListSum.sortLECF l"
+    },
+    {
+      "source": "List.SortedLE.map_ofDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LE_ofDual",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LE_ofDual",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLECF (l.map (fun x:α=>x)) → Peanlib.ScopeListSum.sortLECF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LE_ofDual.log",
+          "fresh_import_report_sha256": "c2d00edd5ed624d52f2d9d2441ad3fc07280833602a9dce3e5a51d02a9a08f26"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLECF (l.map (fun x:α=>x)) → Peanlib.ScopeListSum.sortLECF l"
+    },
+    {
+      "source": "List.SortedGE.of_map_ofDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GE_from_ofDual",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GE_from_ofDual",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLECF l → Peanlib.ScopeListSum.sortLECF (l.map (fun x:α=>x))",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GE_from_ofDual.log",
+          "fresh_import_report_sha256": "85d6e7ba6deb4f1545be2b0a5e0e6ba7fd51d18bc171f69b55f3625463e3257c"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLECF l → Peanlib.ScopeListSum.sortLECF (l.map (fun x:α=>x))"
+    },
+    {
+      "source": "List.sortedLE_map_toDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LE_toDual_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LE_toDual_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGECF (l.map (fun x:α=>x))↔Peanlib.ScopeListSum.sortGECF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LE_toDual_iff.log",
+          "fresh_import_report_sha256": "6e0c6e5122f5555be0c587c30dd28cca41cae13db8468b7d6333ac00246cb1e3"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGECF (l.map (fun x:α=>x))↔Peanlib.ScopeListSum.sortGECF l"
+    },
+    {
+      "source": "List.SortedLE.map_toDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LE_toDual",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LE_toDual",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGECF (l.map (fun x:α=>x)) → Peanlib.ScopeListSum.sortGECF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LE_toDual.log",
+          "fresh_import_report_sha256": "c9c0a7e5b7478aaa7468c68d64e55202081f8f21d10ffb3b11fb5987b914a239"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGECF (l.map (fun x:α=>x)) → Peanlib.ScopeListSum.sortGECF l"
+    },
+    {
+      "source": "List.SortedGE.of_map_toDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GE_from_toDual",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GE_from_toDual",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGECF l → Peanlib.ScopeListSum.sortGECF (l.map (fun x:α=>x))",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GE_from_toDual.log",
+          "fresh_import_report_sha256": "75cae98183de78d213c14a84450c603c298bf178d4766e15f79a29669a8794e7"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGECF l → Peanlib.ScopeListSum.sortGECF (l.map (fun x:α=>x))"
+    },
+    {
+      "source": "List.sortedLE_ofFn_iff",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LE_ofFn_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LE_ofFn_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin n → α},Peanlib.ScopeListSum.sortLECF (List.ofFn f)↔(∀ i j:Fin n,i.val≤j.val → f i≤f j)",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LE_ofFn_iff.log",
+          "fresh_import_report_sha256": "579c9675cfbc3e17520d0ed2b75502eeb3fc95f7e4eaf601a55b056e6e16ec1e"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin n → α},Peanlib.ScopeListSum.sortLECF (List.ofFn f)↔(∀ i j:Fin n,i.val≤j.val → f i≤f j)"
+    },
+    {
+      "source": "List.SortedLE.monotone",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LE_ofFn_mono",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LE_ofFn_mono",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin n → α},Peanlib.ScopeListSum.sortLECF (List.ofFn f) → (∀ i j:Fin n,i.val≤j.val → f i≤f j)",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LE_ofFn_mono.log",
+          "fresh_import_report_sha256": "6edb72a9691c2cd1b0b6cbfa2cbd86ce333ecfe5d3b5184a5b0dde3c5baa7526"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin n → α},Peanlib.ScopeListSum.sortLECF (List.ofFn f) → (∀ i j:Fin n,i.val≤j.val → f i≤f j)"
+    },
+    {
+      "source": "List.sortedGE_iff_isChain",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GE_chain_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GE_chain_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGECF l↔List.IsChain (·≥·) l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GE_chain_iff.log",
+          "fresh_import_report_sha256": "5496af3965b11e3983065dd47c77e946a6729613c5aaac0f5dec378cf42591a9"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGECF l↔List.IsChain (·≥·) l"
+    },
+    {
+      "source": "List.SortedGE.isChain",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GE_chain",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GE_chain",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGECF l → List.IsChain (·≥·) l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GE_chain.log",
+          "fresh_import_report_sha256": "1b296ec75ebf937bc40b144bb4c98c59b27c21ac355207919848d7d21d24bc7e"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGECF l → List.IsChain (·≥·) l"
+    },
+    {
+      "source": "List.IsChain.sortedGE",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GE_of_chain",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GE_of_chain",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],List.IsChain (·≥·) l → Peanlib.ScopeListSum.sortGECF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GE_of_chain.log",
+          "fresh_import_report_sha256": "97d5d62b80554204a01010644541a7f930740b206366374a35a9c8b193726ffb"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],List.IsChain (·≥·) l → Peanlib.ScopeListSum.sortGECF l"
+    },
+    {
+      "source": "List.sortedGE_reverse",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GE_reverse_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GE_reverse_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGECF l.reverse↔Peanlib.ScopeListSum.sortLECF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GE_reverse_iff.log",
+          "fresh_import_report_sha256": "6512d91713d4665d33809955ca6331b19383f5666fb8b0e367adcb9b8bfe59cf"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGECF l.reverse↔Peanlib.ScopeListSum.sortLECF l"
+    },
+    {
+      "source": "List.SortedGE.of_reverse",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GE_of_reverse",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GE_of_reverse",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGECF l.reverse → Peanlib.ScopeListSum.sortLECF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GE_of_reverse.log",
+          "fresh_import_report_sha256": "2e2e50e9a773cbc54881ef0b49ee59028601341e7d540a487cd701fc964a610e"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGECF l.reverse → Peanlib.ScopeListSum.sortLECF l"
+    },
+    {
+      "source": "List.SortedLE.reverse",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LE_reverse",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LE_reverse",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLECF l → Peanlib.ScopeListSum.sortGECF l.reverse",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LE_reverse.log",
+          "fresh_import_report_sha256": "b520dad1eeebb30307cd31e13214e1ba386abcbed87ac728f935605806fa4079"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLECF l → Peanlib.ScopeListSum.sortGECF l.reverse"
+    },
+    {
+      "source": "List.sortedGE_map_ofDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GE_ofDual_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GE_ofDual_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGECF (l.map (fun x:α=>x))↔Peanlib.ScopeListSum.sortGECF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GE_ofDual_iff.log",
+          "fresh_import_report_sha256": "d1e4cf67181111d13e8bd3062a11c2bf5d4f9272c49deca71a8c597e9222e404"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGECF (l.map (fun x:α=>x))↔Peanlib.ScopeListSum.sortGECF l"
+    },
+    {
+      "source": "List.SortedGE.map_ofDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GE_ofDual",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GE_ofDual",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGECF (l.map (fun x:α=>x)) → Peanlib.ScopeListSum.sortGECF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GE_ofDual.log",
+          "fresh_import_report_sha256": "7f2ccac559b19d8fcfa6d584ee98b0c9f54f2fb334de8f8e53da57ab8497e1ec"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGECF (l.map (fun x:α=>x)) → Peanlib.ScopeListSum.sortGECF l"
+    },
+    {
+      "source": "List.SortedLE.of_map_ofDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LE_from_ofDual",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LE_from_ofDual",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGECF l → Peanlib.ScopeListSum.sortGECF (l.map (fun x:α=>x))",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LE_from_ofDual.log",
+          "fresh_import_report_sha256": "d8748edf04c106439450a8c1dbffd91f680d3031508b8e47f2e373389bca74af"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGECF l → Peanlib.ScopeListSum.sortGECF (l.map (fun x:α=>x))"
+    },
+    {
+      "source": "List.sortedGE_map_toDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GE_toDual_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GE_toDual_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLECF (l.map (fun x:α=>x))↔Peanlib.ScopeListSum.sortLECF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GE_toDual_iff.log",
+          "fresh_import_report_sha256": "699f62101bdfbc4e157f6b2f780157c1f8671b08d23952b1bea3429a6084adb8"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLECF (l.map (fun x:α=>x))↔Peanlib.ScopeListSum.sortLECF l"
+    },
+    {
+      "source": "List.SortedGE.map_toDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GE_toDual",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GE_toDual",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLECF (l.map (fun x:α=>x)) → Peanlib.ScopeListSum.sortLECF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GE_toDual.log",
+          "fresh_import_report_sha256": "ad67c86318974a9e2148c0326e187e224e2bdf0980a8efe1b1cb447e80d9965a"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLECF (l.map (fun x:α=>x)) → Peanlib.ScopeListSum.sortLECF l"
+    },
+    {
+      "source": "List.SortedLE.of_map_toDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LE_from_toDual",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LE_from_toDual",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLECF l → Peanlib.ScopeListSum.sortLECF (l.map (fun x:α=>x))",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LE_from_toDual.log",
+          "fresh_import_report_sha256": "5e4af1d05448c39a46640f560a01dd361a90060cf703bbce2840af99b12aede9"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLECF l → Peanlib.ScopeListSum.sortLECF (l.map (fun x:α=>x))"
+    },
+    {
+      "source": "List.sortedGE_ofFn_iff",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GE_ofFn_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GE_ofFn_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin n → α},Peanlib.ScopeListSum.sortGECF (List.ofFn f)↔(∀ i j:Fin n,i.val≤j.val → f i≥f j)",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GE_ofFn_iff.log",
+          "fresh_import_report_sha256": "afdc233a1c981b94f2d0a68e4c60ff224189e1f6707e43421916a11fa1172620"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin n → α},Peanlib.ScopeListSum.sortGECF (List.ofFn f)↔(∀ i j:Fin n,i.val≤j.val → f i≥f j)"
+    },
+    {
+      "source": "List.SortedGE.antitone",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GE_ofFn_mono",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GE_ofFn_mono",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin n → α},Peanlib.ScopeListSum.sortGECF (List.ofFn f) → (∀ i j:Fin n,i.val≤j.val → f i≥f j)",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GE_ofFn_mono.log",
+          "fresh_import_report_sha256": "511b618a33ba624dbadd5bd3a37b459bf52524e5754dfca14302474bb2d26113"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin n → α},Peanlib.ScopeListSum.sortGECF (List.ofFn f) → (∀ i j:Fin n,i.val≤j.val → f i≥f j)"
+    },
+    {
+      "source": "List.sortedLT_iff_isChain",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LT_chain_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LT_chain_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLTCF l↔List.IsChain (·<·) l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LT_chain_iff.log",
+          "fresh_import_report_sha256": "9469845dd527c969c6a929d4c7fb7ae398f6b550d2691accf9a83e7f0a11bb1c"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLTCF l↔List.IsChain (·<·) l"
+    },
+    {
+      "source": "List.SortedLT.isChain",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LT_chain",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LT_chain",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLTCF l → List.IsChain (·<·) l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LT_chain.log",
+          "fresh_import_report_sha256": "6e70729923cc6a247f215383ed4dd5dd0de100d2e588ab0f7edb5b2ed5ee8e99"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLTCF l → List.IsChain (·<·) l"
+    },
+    {
+      "source": "List.IsChain.sortedLT",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LT_of_chain",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LT_of_chain",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],List.IsChain (·<·) l → Peanlib.ScopeListSum.sortLTCF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LT_of_chain.log",
+          "fresh_import_report_sha256": "fddc719e794a535d1d91a004b08e753f0c5736b70e2d538ecce6e7a594ba6e2d"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],List.IsChain (·<·) l → Peanlib.ScopeListSum.sortLTCF l"
+    },
+    {
+      "source": "List.sortedLT_reverse",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LT_reverse_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LT_reverse_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLTCF l.reverse↔Peanlib.ScopeListSum.sortGTCF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LT_reverse_iff.log",
+          "fresh_import_report_sha256": "c12412650552e2ad8aaaa13363f6f9f19cdb8b9eb9e3dcb50fd1d7ce5831ba7e"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLTCF l.reverse↔Peanlib.ScopeListSum.sortGTCF l"
+    },
+    {
+      "source": "List.SortedLT.of_reverse",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LT_of_reverse",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LT_of_reverse",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLTCF l.reverse → Peanlib.ScopeListSum.sortGTCF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LT_of_reverse.log",
+          "fresh_import_report_sha256": "8a6e3c558001d8c9582e5a8b28552bd33a9cc50fd26ed8f0e093c68dadb2650f"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLTCF l.reverse → Peanlib.ScopeListSum.sortGTCF l"
+    },
+    {
+      "source": "List.SortedGT.reverse",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GT_reverse",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GT_reverse",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGTCF l → Peanlib.ScopeListSum.sortLTCF l.reverse",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GT_reverse.log",
+          "fresh_import_report_sha256": "f23c7c02068d8af626b0ff216e3bb15164f9aba479c6dd0c28bd72dd99c78b94"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGTCF l → Peanlib.ScopeListSum.sortLTCF l.reverse"
+    },
+    {
+      "source": "List.sortedLT_map_ofDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LT_ofDual_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LT_ofDual_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLTCF (l.map (fun x:α=>x))↔Peanlib.ScopeListSum.sortLTCF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LT_ofDual_iff.log",
+          "fresh_import_report_sha256": "e6257b44e8ed7a02ba02507e99cefa65067cb88928cebb7ddbbaca71cc80d795"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLTCF (l.map (fun x:α=>x))↔Peanlib.ScopeListSum.sortLTCF l"
+    },
+    {
+      "source": "List.SortedLT.map_ofDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LT_ofDual",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LT_ofDual",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLTCF (l.map (fun x:α=>x)) → Peanlib.ScopeListSum.sortLTCF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LT_ofDual.log",
+          "fresh_import_report_sha256": "a91fc7b74cf750a8845868fd41bd431a96531e7e32280d52527ace33ebb817b0"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLTCF (l.map (fun x:α=>x)) → Peanlib.ScopeListSum.sortLTCF l"
+    },
+    {
+      "source": "List.SortedGT.of_map_ofDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GT_from_ofDual",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GT_from_ofDual",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLTCF l → Peanlib.ScopeListSum.sortLTCF (l.map (fun x:α=>x))",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GT_from_ofDual.log",
+          "fresh_import_report_sha256": "2aa3e31e65bf48ceb79b3e24d4eed8b5955b455cebe3a90f9354c533fd78603d"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortLTCF l → Peanlib.ScopeListSum.sortLTCF (l.map (fun x:α=>x))"
+    },
+    {
+      "source": "List.sortedLT_map_toDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LT_toDual_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LT_toDual_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x))↔Peanlib.ScopeListSum.sortGTCF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LT_toDual_iff.log",
+          "fresh_import_report_sha256": "8f4f29e80419b21ebf8bb110fecb5e9d27fada77d97d77b292206db07354e1b0"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x))↔Peanlib.ScopeListSum.sortGTCF l"
+    },
+    {
+      "source": "List.SortedLT.map_toDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LT_toDual",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LT_toDual",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x)) → Peanlib.ScopeListSum.sortGTCF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LT_toDual.log",
+          "fresh_import_report_sha256": "457c4d7a916e5cbfa5f77fc85ccaaad4308901184f2300a4799ba3108ddb0521"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x)) → Peanlib.ScopeListSum.sortGTCF l"
+    },
+    {
+      "source": "List.SortedGT.of_map_toDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GT_from_toDual",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GT_from_toDual",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF l → Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x))",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GT_from_toDual.log",
+          "fresh_import_report_sha256": "3c4073797ba2fcba77dbc504ba349f9e7462d4c1e0595e2972ea18bef1cb6148"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF l → Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x))"
+    },
+    {
+      "source": "List.sortedLT_ofFn_iff",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LT_ofFn_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LT_ofFn_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin n → α},Peanlib.ScopeListSum.sortLTCF (List.ofFn f)↔(∀ i j:Fin n,i.val<j.val → f i<f j)",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LT_ofFn_iff.log",
+          "fresh_import_report_sha256": "938b319a8461c9fbcf52faa2c4192887a44ae5b0a27fb1fb365d7047b08e7d99"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin n → α},Peanlib.ScopeListSum.sortLTCF (List.ofFn f)↔(∀ i j:Fin n,i.val<j.val → f i<f j)"
+    },
+    {
+      "source": "List.SortedLT.strictMono",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LT_ofFn_mono",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LT_ofFn_mono",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin n → α},Peanlib.ScopeListSum.sortLTCF (List.ofFn f) → (∀ i j:Fin n,i.val<j.val → f i<f j)",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LT_ofFn_mono.log",
+          "fresh_import_report_sha256": "dfc8a170b86059bd6f7f96f2641e6017183aca8f037d9452afbab2638f13024f"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin n → α},Peanlib.ScopeListSum.sortLTCF (List.ofFn f) → (∀ i j:Fin n,i.val<j.val → f i<f j)"
+    },
+    {
+      "source": "List.sortedGT_iff_isChain",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GT_chain_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GT_chain_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGTCF l↔List.IsChain (·>·) l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GT_chain_iff.log",
+          "fresh_import_report_sha256": "3d87637ecb10891946ae8c15f4ea9869a54a607c19177d8d23db4e60efc50096"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGTCF l↔List.IsChain (·>·) l"
+    },
+    {
+      "source": "List.SortedGT.isChain",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GT_chain",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GT_chain",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGTCF l → List.IsChain (·>·) l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GT_chain.log",
+          "fresh_import_report_sha256": "d222697bf9fb64b9a93edef8a47e22da689089cbc030ba0db7ee69bf17330aeb"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGTCF l → List.IsChain (·>·) l"
+    },
+    {
+      "source": "List.IsChain.sortedGT",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GT_of_chain",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GT_of_chain",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],List.IsChain (·>·) l → Peanlib.ScopeListSum.sortGTCF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GT_of_chain.log",
+          "fresh_import_report_sha256": "4d0a5f54db1e37be8bb409a23efb1ab028bec470b1eaa4a091ccadaea386ab9f"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],List.IsChain (·>·) l → Peanlib.ScopeListSum.sortGTCF l"
+    },
+    {
+      "source": "List.sortedGT_reverse",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GT_reverse_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GT_reverse_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGTCF l.reverse↔Peanlib.ScopeListSum.sortLTCF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GT_reverse_iff.log",
+          "fresh_import_report_sha256": "a1f794018c3cc84b04ca632adc8113f79ab0079a8ef8a6d78d0fbd90b5ecfd10"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGTCF l.reverse↔Peanlib.ScopeListSum.sortLTCF l"
+    },
+    {
+      "source": "List.SortedGT.of_reverse",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GT_of_reverse",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GT_of_reverse",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGTCF l.reverse → Peanlib.ScopeListSum.sortLTCF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GT_of_reverse.log",
+          "fresh_import_report_sha256": "d8d84f0697aac1c9ab7316af027a95cb9970d44c49db659ac7096ceca6965ba4"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortGTCF l.reverse → Peanlib.ScopeListSum.sortLTCF l"
+    },
+    {
+      "source": "List.SortedLT.reverse",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LT_reverse",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LT_reverse",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLTCF l → Peanlib.ScopeListSum.sortGTCF l.reverse",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LT_reverse.log",
+          "fresh_import_report_sha256": "b2ef69db93abe47fc2445a200299358025662d8b8f676986f3a4c417b058f59a"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [Preorder α],Peanlib.ScopeListSum.sortLTCF l → Peanlib.ScopeListSum.sortGTCF l.reverse"
+    },
+    {
+      "source": "List.sortedGT_map_ofDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GT_ofDual_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GT_ofDual_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x))↔Peanlib.ScopeListSum.sortGTCF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GT_ofDual_iff.log",
+          "fresh_import_report_sha256": "90ca2bb4ee4d99bd8c0f8265e5be4070f0dae8c2e351400ab241c4a1dd08bf40"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x))↔Peanlib.ScopeListSum.sortGTCF l"
+    },
+    {
+      "source": "List.SortedGT.map_ofDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GT_ofDual",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GT_ofDual",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x)) → Peanlib.ScopeListSum.sortGTCF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GT_ofDual.log",
+          "fresh_import_report_sha256": "c6b179a1b861c27ece3b0cb8fbbc80a9011c773a333865e09f8a73812e612b47"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x)) → Peanlib.ScopeListSum.sortGTCF l"
+    },
+    {
+      "source": "List.SortedLT.of_map_ofDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LT_from_ofDual",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LT_from_ofDual",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF l → Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x))",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LT_from_ofDual.log",
+          "fresh_import_report_sha256": "3216ea01c56c7076c2efa1589ccf720226c0b6ac9e9751f2c69bad00f58ff859"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF l → Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x))"
+    },
+    {
+      "source": "List.sortedGT_map_toDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GT_toDual_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GT_toDual_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x))↔Peanlib.ScopeListSum.sortGTCF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GT_toDual_iff.log",
+          "fresh_import_report_sha256": "1008cefc82ca250ed2395704a36c9658e39db5b02ecb2f69e4a393788aa9d284"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x))↔Peanlib.ScopeListSum.sortGTCF l"
+    },
+    {
+      "source": "List.SortedGT.map_toDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GT_toDual",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GT_toDual",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x)) → Peanlib.ScopeListSum.sortGTCF l",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GT_toDual.log",
+          "fresh_import_report_sha256": "ca3193db70cd915ff620e6c4d77844e9c5253bbc3dac6ec5c4b016f73e0f4897"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x)) → Peanlib.ScopeListSum.sortGTCF l"
+    },
+    {
+      "source": "List.SortedLT.of_map_toDual",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LT_from_toDual",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LT_from_toDual",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF l → Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x))",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-LT_from_toDual.log",
+          "fresh_import_report_sha256": "607363459b38a87722bebe6426c9b6ff52fe5df37cc39d8b50adb48137a28167"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {l:List α},Peanlib.ScopeListSum.sortGTCF l → Peanlib.ScopeListSum.sortGTCF (l.map (fun x:α=>x))"
+    },
+    {
+      "source": "List.sortedGT_ofFn_iff",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GT_ofFn_iff",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GT_ofFn_iff",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin n → α},Peanlib.ScopeListSum.sortGTCF (List.ofFn f)↔(∀ i j:Fin n,i.val<j.val → f i>f j)",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GT_ofFn_iff.log",
+          "fresh_import_report_sha256": "240cdd625269abe5166a3d1cd3d24445582d9cecefbfaebc9637f2e007a8ab56"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin n → α},Peanlib.ScopeListSum.sortGTCF (List.ofFn f)↔(∀ i j:Fin n,i.val<j.val → f i>f j)"
+    },
+    {
+      "source": "List.SortedGT.strictAnti",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-sort-order-relations",
+      "arithmeticStatement": "PA index reversal via complementary bounded positions and strict reversed order; finite native chain, list map of dual orders, and tabulation correspondences. Full original source signatures normalized and checked.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GT_ofFn_mono",
+      "bridgeFile": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GT_ofFn_mono",
+          "comparison_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "37b04f4a2a502430a56ab3755f799160ac80d1cfb503a99e21ea591a14a30989",
+          "fresh_import_path": "survey/finite-data/list-sort-order-relations/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "992d9fc2e83a48bf3ed9a1e3265d2f3c22923ccd35be9eb32ff8c853bee158c6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin n → α},Peanlib.ScopeListSum.sortGTCF (List.ofFn f) → (∀ i j:Fin n,i.val<j.val → f i>f j)",
+          "fresh_import_report_path": "survey/finite-data/list-sort-order-relations/receipt/ExactImport-GT_ofFn_mono.log",
+          "fresh_import_report_sha256": "9eba04442bfc5e57488fb263bd1b994468376a9f6f95bf07d79a31c9b93deade"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin n → α},Peanlib.ScopeListSum.sortGTCF (List.ofFn f) → (∀ i j:Fin n,i.val<j.val → f i>f j)"
+    }
+  ]
+}

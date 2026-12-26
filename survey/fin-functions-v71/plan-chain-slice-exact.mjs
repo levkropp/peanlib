@@ -1,0 +1,16 @@
+import {json,save,pretty} from '../../tools/environment.mjs';import{loadCatalog as defaultCatalog}from'../catalog.mjs';
+const p=json('.work/fin-functions/plans-prefix-exact.json')[0],M='Peanlib.ChainSliceExact.',rows=[];
+const add=(name,binders,host)=>rows.push({...p,name:'List.'+name,binders,normalizedType:null,rawFirst:true,normalizedOnly:false,host:M+host,polymorphic:true,lastBoundarySupport:true,initsRelationsSupport:true,sliceSublistSupport:true,chainSliceSupport:true});
+for(const k of ['take','drop'])add('IsChain.'+k,['α','R','l','h','n'],k+'Proof certificate R l h n');
+add('IsChain.dropLast',['α','R','l','h'],'dropLastProof certificate R l h');
+for(const k of ['prefix','suffix','infix'])add('IsChain.'+k,['α','R','l','r','h','hr'],k+'Proof certificate R r l h hr');
+add('isChain_append',['α','R','l','r'],'appendIff certificate R l r');
+add('IsChain.append',['α','R','l','r','hl','hr','hh'],'appendComplete certificate R l r hl hr hh');
+add('IsChain.left_of_append',['α','R','l','r','h'],'appendLeft certificate R l r h');
+add('IsChain.right_of_append',['α','R','l','r','h'],'appendRight certificate R l r h');
+add('IsChain.rel_getLast_head_of_append',['α','R','l','r','h','hl','hr'],'appendBoundary certificate R l r h hl hr');
+add('isChain_split',['α','R','a','l','r'],'splitCons certificate R l r a');
+add('isChain_cons_split',['α','R','a','b','l','r'],'splitConsHead certificate R l r a b');
+add('isChain_append_cons_cons',['α','R','a','b','l','r'],'splitDouble certificate R l r a b');
+add('isChain_cons_append_cons_cons',['α','R','a','b','d','l','r'],'splitDoubleHead certificate R l r a b d');
+const catalog=process.env.PEANLIB_CATALOG_MODULE?(await import(process.env.PEANLIB_CATALOG_MODULE)).loadCatalog():defaultCatalog();const ns=new Set();for(const {decls}of catalog.files.values())for(const[n,,k]of decls)if(k==='t')ns.add(n);console.log('uncatalogued',rows.filter(x=>!ns.has(x.name)).map(x=>x.name));save('.work/fin-functions/plans-chain-slice-exact.json',pretty(rows.filter(x=>ns.has(x.name))));

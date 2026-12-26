@@ -1,0 +1,3 @@
+# Prime exponent of the natural interval LCM
+
+The full first-order PA theorem relates each prime valuation of the actual LCM finite trace to the exact natural logarithm. Valuation monotonicity under divisibility, gcd prime exponent minimum and the gcd*lcm=ab valuation identity prove the required binary upper bound; complete natural interval induction and the prime-power lower bound give equality including n=0. The independently clean original scalar factorization, logarithm and LCM computations kernel-convert to their pinned Mathlib counterparts, then opaque-inclusive fresh original source exclusion is checked.
