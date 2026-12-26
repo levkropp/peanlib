@@ -1,0 +1,168 @@
+[
+  {
+    "source": "ArithmeticFunction.IsMultiplicative.iff_ne_zero",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {R : Type u} [MonoidWithZero R] {f : @ZeroHom Nat R ⟨0⟩ inferInstance}, MultCF f ↔ f.toFun 1=1 ∧ ∀ {m n : Nat}, m≠0 → n≠0 → Nat.Coprime m n → f.toFun (m*n)=f.toFun m*f.toFun n",
+    "encodingRoute": "PA-coprime-zero-unit-and-product-one-components-with-full-native-arbitrary-monoid-multiplicativity",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",7]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",6]]],[\"=\",[\"v\",0],1]]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",4],[\"v\",0]],[\"v\",6]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",6]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"imp\",[\"=\",[\"*\",[\"v\",3],[\"v\",2]],[\"*\",[\"v\",1],[\"v\",0]]],[\"and\",[\"=\",[\"v\",3],[\"v\",1]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],0]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"=\",[\"v\",0],1]]]],[\"=\",[\"v\",0],1]]],[\"and\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],0]],[\"=\",[\"v\",0],1]]]],[\"=\",[\"v\",0],1]]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],1],[\"and\",[\"=\",[\"v\",1],1],[\"=\",[\"v\",0],1]]]]]]]]",
+    "bridge": "Peanlib.ArithCoprimeDiv.exactIffNZ",
+    "bridgeFile": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/ArithCoprimeDiv.lean",
+    "bridgeSHA256": "2167021341a61cfef5289a62abcca973ed55928a5947f2ad43697399388b7581",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/FactorView.lean",
+        "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/FilterView.lean",
+        "sha256": "d945ace9696b2be63c46b0d13d4d18e360f1f75104463c86049e04a3fc1e3005",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/SmoothRange.lean",
+        "sha256": "e701d6e6a2a1ffa423bffcfee7b8edb64b311adf58648cce6058bd03b587d27e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/PrimeDivisorFold.lean",
+        "sha256": "e36f7fb591abc376e204d2f8bed1944f7c7e1dd391eaa8034eaffd9cedbc9056",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/evidence.json",
+      "task_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/task.json",
+      "proof_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/proof.json",
+      "replay_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/Replay.lean",
+      "task_sha256": "869b84e7d24405a926c85e33318ed9bd9d728066dbe7e5b1cd66713c843d9b24",
+      "proof_sha256": "c49ff78f4030009da20eaa9e14713c23e48359872207635158f822efa73ad5d7",
+      "replay_sha256": "51962a7f0300fa4175a51f2fd1904a96869a216951317896e7504173996c5dc8",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ArithCoprimeDiv.exactIffNZ",
+        "comparison_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/ArithCoprimeDiv.lean",
+        "comparison_sha256": "2167021341a61cfef5289a62abcca973ed55928a5947f2ad43697399388b7581",
+        "fresh_import_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/Fresh_exactIffNZ.lean",
+        "fresh_import_sha256": "c9dc704a7181779603f689daa3e7a06a13a1b140ae2b4e7474c33cc7247b60ff",
+        "fresh_import_report_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/Fresh_exactIffNZ.log",
+        "fresh_import_report_sha256": "b3e8424de90826b96f95e0de959857f039714eaa20240d591de64d4630953822",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {R : Type u} [MonoidWithZero R] {f : @ZeroHom Nat R ⟨0⟩ inferInstance}, MultCF f ↔ f.toFun 1=1 ∧ ∀ {m n : Nat}, m≠0 → n≠0 → Nat.Coprime m n → f.toFun (m*n)=f.toFun m*f.toFun n"
+      }
+    }
+  },
+  {
+    "source": "ArithmeticFunction.isMultiplicative_one",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {R : Type u} [MonoidWithZero R], MultCF (oneCF (R:=R))",
+    "encodingRoute": "PA-coprime-zero-unit-and-product-one-components-with-full-native-arbitrary-monoid-multiplicativity",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",7]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",6]]],[\"=\",[\"v\",0],1]]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",4],[\"v\",0]],[\"v\",6]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",6]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"imp\",[\"=\",[\"*\",[\"v\",3],[\"v\",2]],[\"*\",[\"v\",1],[\"v\",0]]],[\"and\",[\"=\",[\"v\",3],[\"v\",1]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],0]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"=\",[\"v\",0],1]]]],[\"=\",[\"v\",0],1]]],[\"and\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],0]],[\"=\",[\"v\",0],1]]]],[\"=\",[\"v\",0],1]]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],1],[\"and\",[\"=\",[\"v\",1],1],[\"=\",[\"v\",0],1]]]]]]]]",
+    "bridge": "Peanlib.ArithCoprimeDiv.exactOne",
+    "bridgeFile": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/ArithCoprimeDiv.lean",
+    "bridgeSHA256": "2167021341a61cfef5289a62abcca973ed55928a5947f2ad43697399388b7581",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/FactorView.lean",
+        "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/FilterView.lean",
+        "sha256": "d945ace9696b2be63c46b0d13d4d18e360f1f75104463c86049e04a3fc1e3005",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/SmoothRange.lean",
+        "sha256": "e701d6e6a2a1ffa423bffcfee7b8edb64b311adf58648cce6058bd03b587d27e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/PrimeDivisorFold.lean",
+        "sha256": "e36f7fb591abc376e204d2f8bed1944f7c7e1dd391eaa8034eaffd9cedbc9056",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/evidence.json",
+      "task_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/task.json",
+      "proof_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/proof.json",
+      "replay_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/Replay.lean",
+      "task_sha256": "869b84e7d24405a926c85e33318ed9bd9d728066dbe7e5b1cd66713c843d9b24",
+      "proof_sha256": "c49ff78f4030009da20eaa9e14713c23e48359872207635158f822efa73ad5d7",
+      "replay_sha256": "51962a7f0300fa4175a51f2fd1904a96869a216951317896e7504173996c5dc8",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ArithCoprimeDiv.exactOne",
+        "comparison_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/ArithCoprimeDiv.lean",
+        "comparison_sha256": "2167021341a61cfef5289a62abcca973ed55928a5947f2ad43697399388b7581",
+        "fresh_import_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/Fresh_exactOne.lean",
+        "fresh_import_sha256": "fc2b652ed1da121fc0acb12742af0e0333c3a3dad8005c6d21c98cfcf13c6ae2",
+        "fresh_import_report_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/Fresh_exactOne.log",
+        "fresh_import_report_sha256": "c76dd8bac708cf890f9b5872c71e020b1e6692ca3b39f2c13c521c49aa3737e3",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {R : Type u} [MonoidWithZero R], MultCF (oneCF (R:=R))"
+      }
+    }
+  }
+]

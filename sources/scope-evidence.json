@@ -564212,6 +564212,1848 @@
           "normalized_type": "∀ {R : Type u} [CommMonoidWithZero R] {f : @ZeroHom Nat R ⟨0⟩ inferInstance}\n    (h_mult : MultCF f) {l : Nat} (hl : cleanSquarefree l), foldCF f.toFun (cleanPrimeFactorsList l).dedup=f.toFun l"
         }
       }
+    },
+    {
+      "source": "SimpleGraph.Walk.support_induce",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-walk-induce-finite",
+      "arithmeticStatement": "Actual native induced finite-subtype walk and inclusion roundtrip, preserving complete finite support and dependent vertex membership proofs. PA finite length and index graph, clean native graph/recursor and subtype hom data kernel normalization; only supplied membership evidence on finite sequence is used.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_56ee5f0063ebb40a",
+      "bridgeFile": "survey/finite-data/walk-induce-finite/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ed9ead613612b60a56b728ebcb7629834e5a70c40bf1707036ef937341768fc6",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_56ee5f0063ebb40a",
+          "comparison_path": "survey/finite-data/walk-induce-finite/receipt/GroupedPort.lean",
+          "comparison_sha256": "ed9ead613612b60a56b728ebcb7629834e5a70c40bf1707036ef937341768fc6",
+          "fresh_import_path": "survey/finite-data/walk-induce-finite/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "a48b6192085192cb7c9db6e5a1fd822ed093e6b50266a0d32504dde255b2a24b",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {s:Set V} {a b:V} (p:G.Walk a b) (hw:∀ x∈p.support,x∈s),(induceCF Replay.exportedNegative s p hw).support=p.support.attachWith (Membership.mem s) hw",
+          "fresh_import_report_path": "survey/finite-data/walk-induce-finite/receipt/ExactImport-walk_index_56ee5f0063ebb40a.log",
+          "fresh_import_report_sha256": "84b0fbf8613c988bf2dc6b20ddc16affc35dfb08eb54b17680b120ef2a772819"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {s:Set V} {a b:V} (p:G.Walk a b) (hw:∀ x∈p.support,x∈s),(induceCF Replay.exportedNegative s p hw).support=p.support.attachWith (Membership.mem s) hw"
+    },
+    {
+      "source": "SimpleGraph.Walk.map_induce",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-walk-induce-finite",
+      "arithmeticStatement": "Actual native induced finite-subtype walk and inclusion roundtrip, preserving complete finite support and dependent vertex membership proofs. PA finite length and index graph, clean native graph/recursor and subtype hom data kernel normalization; only supplied membership evidence on finite sequence is used.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_1afebf2adda6549f",
+      "bridgeFile": "survey/finite-data/walk-induce-finite/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ed9ead613612b60a56b728ebcb7629834e5a70c40bf1707036ef937341768fc6",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_1afebf2adda6549f",
+          "comparison_path": "survey/finite-data/walk-induce-finite/receipt/GroupedPort.lean",
+          "comparison_sha256": "ed9ead613612b60a56b728ebcb7629834e5a70c40bf1707036ef937341768fc6",
+          "fresh_import_path": "survey/finite-data/walk-induce-finite/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "a48b6192085192cb7c9db6e5a1fd822ed093e6b50266a0d32504dde255b2a24b",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {s:Set V} {a b:V} (p:G.Walk a b) (hw:∀ x∈p.support,x∈s),(induceCF Replay.exportedNegative s p hw).map (induceInclusionCF G s)=p",
+          "fresh_import_report_path": "survey/finite-data/walk-induce-finite/receipt/ExactImport-walk_index_1afebf2adda6549f.log",
+          "fresh_import_report_sha256": "46c8196b00f12002ca403e16f8ba597ae676834ba4ff8a556a0b15d8a8d99d33"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {s:Set V} {a b:V} (p:G.Walk a b) (hw:∀ x∈p.support,x∈s),(induceCF Replay.exportedNegative s p hw).map (induceInclusionCF G s)=p"
+    },
+    {
+      "source": "SimpleGraph.Walk.map_induce_induceHomOfLE",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "encodingRoute": "finite-data-walk-induce-finite",
+      "arithmeticStatement": "Actual native induced finite-subtype walk and inclusion roundtrip, preserving complete finite support and dependent vertex membership proofs. PA finite length and index graph, clean native graph/recursor and subtype hom data kernel normalization; only supplied membership evidence on finite sequence is used.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_8f6a50007f47edd1",
+      "bridgeFile": "survey/finite-data/walk-induce-finite/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ed9ead613612b60a56b728ebcb7629834e5a70c40bf1707036ef937341768fc6",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_8f6a50007f47edd1",
+          "comparison_path": "survey/finite-data/walk-induce-finite/receipt/GroupedPort.lean",
+          "comparison_sha256": "ed9ead613612b60a56b728ebcb7629834e5a70c40bf1707036ef937341768fc6",
+          "fresh_import_path": "survey/finite-data/walk-induce-finite/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "a48b6192085192cb7c9db6e5a1fd822ed093e6b50266a0d32504dde255b2a24b",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {s t:Set V} (h:s⊆t) {a b:V} (p:G.Walk a b) (hw:∀ x∈p.support,x∈s),(induceCF Replay.exportedNegative s p hw).map (induceSubsetCF G h)=induceCF Replay.exportedNegative t p (fun x hx=>h (hw x hx))",
+          "fresh_import_report_path": "survey/finite-data/walk-induce-finite/receipt/ExactImport-walk_index_8f6a50007f47edd1.log",
+          "fresh_import_report_sha256": "b549a554463279d0694e679ddb468590450a5f92b0ef936c6be31168fd68b812"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {s t:Set V} (h:s⊆t) {a b:V} (p:G.Walk a b) (hw:∀ x∈p.support,x∈s),(induceCF Replay.exportedNegative s p hw).map (induceSubsetCF G h)=induceCF Replay.exportedNegative t p (fun x hx=>h (hw x hx))"
+    },
+    {
+      "source": "SimpleGraph.Walk.map_fst_darts",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-dart-projection",
+      "arithmeticStatement": "Actual native finite dart endpoint projections and complete map/zip equality through PA bounded support/Dart/edge index graph and min/length arithmetic; oriented dart nodup from support index uniqueness and exact infix equivalence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_09c53ca73b8ee3df",
+      "bridgeFile": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+      "bridgeSHA256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_09c53ca73b8ee3df",
+          "comparison_path": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+          "comparison_sha256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+          "fresh_import_path": "survey/finite-data/walk-dart-projection/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "3bfa630c832aa9a455d791ebd51ec0458fe157e6794bedf3b7854c8f19b99f6e",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.map_snd_darts",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-dart-projection",
+      "arithmeticStatement": "Actual native finite dart endpoint projections and complete map/zip equality through PA bounded support/Dart/edge index graph and min/length arithmetic; oriented dart nodup from support index uniqueness and exact infix equivalence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_1be5be54f7129534",
+      "bridgeFile": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+      "bridgeSHA256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_1be5be54f7129534",
+          "comparison_path": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+          "comparison_sha256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+          "fresh_import_path": "survey/finite-data/walk-dart-projection/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "3bfa630c832aa9a455d791ebd51ec0458fe157e6794bedf3b7854c8f19b99f6e",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.cons_map_snd_darts",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-dart-projection",
+      "arithmeticStatement": "Actual native finite dart endpoint projections and complete map/zip equality through PA bounded support/Dart/edge index graph and min/length arithmetic; oriented dart nodup from support index uniqueness and exact infix equivalence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_7b344632081d58ab",
+      "bridgeFile": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+      "bridgeSHA256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_7b344632081d58ab",
+          "comparison_path": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+          "comparison_sha256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+          "fresh_import_path": "survey/finite-data/walk-dart-projection/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "3bfa630c832aa9a455d791ebd51ec0458fe157e6794bedf3b7854c8f19b99f6e",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.map_fst_darts_append",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-dart-projection",
+      "arithmeticStatement": "Actual native finite dart endpoint projections and complete map/zip equality through PA bounded support/Dart/edge index graph and min/length arithmetic; oriented dart nodup from support index uniqueness and exact infix equivalence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_4ad71367a85204e2",
+      "bridgeFile": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+      "bridgeSHA256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_4ad71367a85204e2",
+          "comparison_path": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+          "comparison_sha256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+          "fresh_import_path": "survey/finite-data/walk-dart-projection/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "3bfa630c832aa9a455d791ebd51ec0458fe157e6794bedf3b7854c8f19b99f6e",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.fst_darts_getElem",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-walk-dart-projection",
+      "arithmeticStatement": "Actual native finite dart endpoint projections and complete map/zip equality through PA bounded support/Dart/edge index graph and min/length arithmetic; oriented dart nodup from support index uniqueness and exact infix equivalence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_74ff88d3ffe63497",
+      "bridgeFile": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+      "bridgeSHA256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_74ff88d3ffe63497",
+          "comparison_path": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+          "comparison_sha256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+          "fresh_import_path": "survey/finite-data/walk-dart-projection/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "e9a3281558943f68a0af5a62979156fe9fa7475cb3149de89c72100d010fcd1c",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b} {i:Nat} (h:i<p.darts.length),(p.darts.get ⟨i,h⟩).fst=p.support.dropLast.get ⟨i,fstDartBoundPA Replay.exportedNegative p i h⟩",
+          "fresh_import_report_path": "survey/finite-data/walk-dart-projection/receipt/ExactImport-walk_index_74ff88d3ffe63497.log",
+          "fresh_import_report_sha256": "99db2eb003012fe5a368fc757ab19b9065199fb1e780e6ab72441f417c8e7ad4"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b} {i:Nat} (h:i<p.darts.length),(p.darts.get ⟨i,h⟩).fst=p.support.dropLast.get ⟨i,fstDartBoundPA Replay.exportedNegative p i h⟩"
+    },
+    {
+      "source": "SimpleGraph.Walk.snd_darts_getElem",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-walk-dart-projection",
+      "arithmeticStatement": "Actual native finite dart endpoint projections and complete map/zip equality through PA bounded support/Dart/edge index graph and min/length arithmetic; oriented dart nodup from support index uniqueness and exact infix equivalence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_77fc8b8bc0bc0323",
+      "bridgeFile": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+      "bridgeSHA256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_77fc8b8bc0bc0323",
+          "comparison_path": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+          "comparison_sha256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+          "fresh_import_path": "survey/finite-data/walk-dart-projection/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "e9a3281558943f68a0af5a62979156fe9fa7475cb3149de89c72100d010fcd1c",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b} {i:Nat} (h:i<p.darts.length),(p.darts.get ⟨i,h⟩).snd=p.support.tail.get ⟨i,sndDartBoundPA Replay.exportedNegative p i h⟩",
+          "fresh_import_report_path": "survey/finite-data/walk-dart-projection/receipt/ExactImport-walk_index_77fc8b8bc0bc0323.log",
+          "fresh_import_report_sha256": "659aa3d8b26883d719386ea57a1e1dd6a17907c57d8a79ae95fd24bd3fda1e96"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b} {i:Nat} (h:i<p.darts.length),(p.darts.get ⟨i,h⟩).snd=p.support.tail.get ⟨i,sndDartBoundPA Replay.exportedNegative p i h⟩"
+    },
+    {
+      "source": "SimpleGraph.Walk.support_getElem_zero",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-dart-projection",
+      "arithmeticStatement": "Actual native finite dart endpoint projections and complete map/zip equality through PA bounded support/Dart/edge index graph and min/length arithmetic; oriented dart nodup from support index uniqueness and exact infix equivalence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_16d63eb579ef8944",
+      "bridgeFile": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+      "bridgeSHA256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_16d63eb579ef8944",
+          "comparison_path": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+          "comparison_sha256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+          "fresh_import_path": "survey/finite-data/walk-dart-projection/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "e9a3281558943f68a0af5a62979156fe9fa7475cb3149de89c72100d010fcd1c",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} (p:G.Walk a b),p.support.get ⟨0,supportBoundPA Replay.exportedNegative p 0 (Nat.zero_le _)⟩=a",
+          "fresh_import_report_path": "survey/finite-data/walk-dart-projection/receipt/ExactImport-walk_index_16d63eb579ef8944.log",
+          "fresh_import_report_sha256": "7b7b5ebdb8e08203b7fcfa9b5c91385055d03e089f05299df5cf293b81658695"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} (p:G.Walk a b),p.support.get ⟨0,supportBoundPA Replay.exportedNegative p 0 (Nat.zero_le _)⟩=a"
+    },
+    {
+      "source": "SimpleGraph.Walk.mem_darts_iff_infix_support",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-dart-projection",
+      "arithmeticStatement": "Actual native finite dart endpoint projections and complete map/zip equality through PA bounded support/Dart/edge index graph and min/length arithmetic; oriented dart nodup from support index uniqueness and exact infix equivalence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_fb9ba020093e5e16",
+      "bridgeFile": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+      "bridgeSHA256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_fb9ba020093e5e16",
+          "comparison_path": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+          "comparison_sha256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+          "fresh_import_path": "survey/finite-data/walk-dart-projection/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "3bfa630c832aa9a455d791ebd51ec0458fe157e6794bedf3b7854c8f19b99f6e",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.mem_darts_iff_fst_snd_infix_support",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-dart-projection",
+      "arithmeticStatement": "Actual native finite dart endpoint projections and complete map/zip equality through PA bounded support/Dart/edge index graph and min/length arithmetic; oriented dart nodup from support index uniqueness and exact infix equivalence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_2c02e3867a783113",
+      "bridgeFile": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+      "bridgeSHA256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_2c02e3867a783113",
+          "comparison_path": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+          "comparison_sha256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+          "fresh_import_path": "survey/finite-data/walk-dart-projection/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "3bfa630c832aa9a455d791ebd51ec0458fe157e6794bedf3b7854c8f19b99f6e",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.dart_fst_mem_support_of_mem_darts",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-dart-projection",
+      "arithmeticStatement": "Actual native finite dart endpoint projections and complete map/zip equality through PA bounded support/Dart/edge index graph and min/length arithmetic; oriented dart nodup from support index uniqueness and exact infix equivalence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_7c5da8fc7c1df02b",
+      "bridgeFile": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+      "bridgeSHA256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_7c5da8fc7c1df02b",
+          "comparison_path": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+          "comparison_sha256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+          "fresh_import_path": "survey/finite-data/walk-dart-projection/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "3bfa630c832aa9a455d791ebd51ec0458fe157e6794bedf3b7854c8f19b99f6e",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.dart_snd_mem_support_of_mem_darts",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-dart-projection",
+      "arithmeticStatement": "Actual native finite dart endpoint projections and complete map/zip equality through PA bounded support/Dart/edge index graph and min/length arithmetic; oriented dart nodup from support index uniqueness and exact infix equivalence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_b63ef14535650351",
+      "bridgeFile": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+      "bridgeSHA256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_b63ef14535650351",
+          "comparison_path": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+          "comparison_sha256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+          "fresh_import_path": "survey/finite-data/walk-dart-projection/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "3bfa630c832aa9a455d791ebd51ec0458fe157e6794bedf3b7854c8f19b99f6e",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.darts_nodup_of_support_nodup",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-dart-projection",
+      "arithmeticStatement": "Actual native finite dart endpoint projections and complete map/zip equality through PA bounded support/Dart/edge index graph and min/length arithmetic; oriented dart nodup from support index uniqueness and exact infix equivalence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_d27a6b8f809a1f1e",
+      "bridgeFile": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+      "bridgeSHA256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_d27a6b8f809a1f1e",
+          "comparison_path": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+          "comparison_sha256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+          "fresh_import_path": "survey/finite-data/walk-dart-projection/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "3bfa630c832aa9a455d791ebd51ec0458fe157e6794bedf3b7854c8f19b99f6e",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.edges_eq_zipWith_support",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-dart-projection",
+      "arithmeticStatement": "Actual native finite dart endpoint projections and complete map/zip equality through PA bounded support/Dart/edge index graph and min/length arithmetic; oriented dart nodup from support index uniqueness and exact infix equivalence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_5f6dd9cd471c15c0",
+      "bridgeFile": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+      "bridgeSHA256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_5f6dd9cd471c15c0",
+          "comparison_path": "survey/finite-data/walk-dart-projection/receipt/GroupedPort.lean",
+          "comparison_sha256": "c822e3f568ff498d1601d4b5e85b11785849d24d853dfda26f2bb5f9efd5ed0d",
+          "fresh_import_path": "survey/finite-data/walk-dart-projection/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "3bfa630c832aa9a455d791ebd51ec0458fe157e6794bedf3b7854c8f19b99f6e",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "Nat.Coprime.stdSymm",
+      "sourceKind": "theorem",
+      "encodingRoute": "PA-full-natural-coprime-relation-symmetry-instance-exact",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"=\",[\"v\",0],1]]]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]],[\"=\",[\"v\",0],1]]]]]]]",
+      "bridge": "Peanlib.NatCoprimeRelation.exact",
+      "bridgeFile": "survey/nat-coprime-relation-symmetry-exact/Exact.lean",
+      "bridgeSHA256": "9e9fe4f61ab5e1002c61545d31ff7b2ddd2667cab15d9e3ec29b56c9770c60de",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "mathlibTypeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-coprime-relation-symmetry-exact/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        }
+      ],
+      "graphSupport": [],
+      "paCertificate": {
+        "evidence_path": "survey/nat-coprime-relation-symmetry-exact/evidence.json",
+        "task_path": "survey/nat-coprime-relation-symmetry-exact/task.json",
+        "proof_path": "survey/nat-coprime-relation-symmetry-exact/proof.json",
+        "replay_path": "survey/nat-coprime-relation-symmetry-exact/Replay.lean",
+        "task_sha256": "8ca7fd84c9809f30014f5901432b9730db4f711e68af2210153e434e10513af0",
+        "proof_sha256": "3769d347052e1f77959f30e27b433214454ce0a57c67760565cf1ea866fa7862",
+        "replay_sha256": "91f2dfbbd50e7374109aa5e3a98b4127e0df78b35b7560cdc8c6789527256351",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.NatCoprimeRelation.exact",
+          "comparison_path": "survey/nat-coprime-relation-symmetry-exact/Exact.lean",
+          "comparison_sha256": "9e9fe4f61ab5e1002c61545d31ff7b2ddd2667cab15d9e3ec29b56c9770c60de",
+          "fresh_import_path": "survey/nat-coprime-relation-symmetry-exact/Fresh.lean",
+          "fresh_import_sha256": "89733b8f27770e24681130fc146f692b00d601d1dfb1372d8df9d50731e26be7",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "ArithmeticFunction.IsMultiplicative.iff_ne_zero",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "normalizedType": "∀ {R : Type u} [MonoidWithZero R] {f : @ZeroHom Nat R ⟨0⟩ inferInstance}, MultCF f ↔ f.toFun 1=1 ∧ ∀ {m n : Nat}, m≠0 → n≠0 → Nat.Coprime m n → f.toFun (m*n)=f.toFun m*f.toFun n",
+      "encodingRoute": "PA-coprime-zero-unit-and-product-one-components-with-full-native-arbitrary-monoid-multiplicativity",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",7]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",6]]],[\"=\",[\"v\",0],1]]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",4],[\"v\",0]],[\"v\",6]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",6]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"imp\",[\"=\",[\"*\",[\"v\",3],[\"v\",2]],[\"*\",[\"v\",1],[\"v\",0]]],[\"and\",[\"=\",[\"v\",3],[\"v\",1]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],0]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"=\",[\"v\",0],1]]]],[\"=\",[\"v\",0],1]]],[\"and\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],0]],[\"=\",[\"v\",0],1]]]],[\"=\",[\"v\",0],1]]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],1],[\"and\",[\"=\",[\"v\",1],1],[\"=\",[\"v\",0],1]]]]]]]]",
+      "bridge": "Peanlib.ArithCoprimeDiv.exactIffNZ",
+      "bridgeFile": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/ArithCoprimeDiv.lean",
+      "bridgeSHA256": "2167021341a61cfef5289a62abcca973ed55928a5947f2ad43697399388b7581",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/FactorView.lean",
+          "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/FilterView.lean",
+          "sha256": "d945ace9696b2be63c46b0d13d4d18e360f1f75104463c86049e04a3fc1e3005",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/SmoothRange.lean",
+          "sha256": "e701d6e6a2a1ffa423bffcfee7b8edb64b311adf58648cce6058bd03b587d27e",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/PrimeDivisorFold.lean",
+          "sha256": "e36f7fb591abc376e204d2f8bed1944f7c7e1dd391eaa8034eaffd9cedbc9056",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/evidence.json",
+        "task_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/task.json",
+        "proof_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/proof.json",
+        "replay_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/Replay.lean",
+        "task_sha256": "869b84e7d24405a926c85e33318ed9bd9d728066dbe7e5b1cd66713c843d9b24",
+        "proof_sha256": "c49ff78f4030009da20eaa9e14713c23e48359872207635158f822efa73ad5d7",
+        "replay_sha256": "51962a7f0300fa4175a51f2fd1904a96869a216951317896e7504173996c5dc8",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ArithCoprimeDiv.exactIffNZ",
+          "comparison_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/ArithCoprimeDiv.lean",
+          "comparison_sha256": "2167021341a61cfef5289a62abcca973ed55928a5947f2ad43697399388b7581",
+          "fresh_import_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/Fresh_exactIffNZ.lean",
+          "fresh_import_sha256": "c9dc704a7181779603f689daa3e7a06a13a1b140ae2b4e7474c33cc7247b60ff",
+          "fresh_import_report_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/Fresh_exactIffNZ.log",
+          "fresh_import_report_sha256": "b3e8424de90826b96f95e0de959857f039714eaa20240d591de64d4630953822",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "∀ {R : Type u} [MonoidWithZero R] {f : @ZeroHom Nat R ⟨0⟩ inferInstance}, MultCF f ↔ f.toFun 1=1 ∧ ∀ {m n : Nat}, m≠0 → n≠0 → Nat.Coprime m n → f.toFun (m*n)=f.toFun m*f.toFun n"
+        }
+      }
+    },
+    {
+      "source": "ArithmeticFunction.isMultiplicative_one",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "normalizedType": "∀ {R : Type u} [MonoidWithZero R], MultCF (oneCF (R:=R))",
+      "encodingRoute": "PA-coprime-zero-unit-and-product-one-components-with-full-native-arbitrary-monoid-multiplicativity",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",7]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",6]]],[\"=\",[\"v\",0],1]]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",4],[\"v\",0]],[\"v\",6]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",6]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"imp\",[\"=\",[\"*\",[\"v\",3],[\"v\",2]],[\"*\",[\"v\",1],[\"v\",0]]],[\"and\",[\"=\",[\"v\",3],[\"v\",1]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],0]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"=\",[\"v\",0],1]]]],[\"=\",[\"v\",0],1]]],[\"and\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],0]],[\"=\",[\"v\",0],1]]]],[\"=\",[\"v\",0],1]]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],1],[\"and\",[\"=\",[\"v\",1],1],[\"=\",[\"v\",0],1]]]]]]]]",
+      "bridge": "Peanlib.ArithCoprimeDiv.exactOne",
+      "bridgeFile": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/ArithCoprimeDiv.lean",
+      "bridgeSHA256": "2167021341a61cfef5289a62abcca973ed55928a5947f2ad43697399388b7581",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/FactorView.lean",
+          "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/FilterView.lean",
+          "sha256": "d945ace9696b2be63c46b0d13d4d18e360f1f75104463c86049e04a3fc1e3005",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/SmoothRange.lean",
+          "sha256": "e701d6e6a2a1ffa423bffcfee7b8edb64b311adf58648cce6058bd03b587d27e",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/PrimeDivisorFold.lean",
+          "sha256": "e36f7fb591abc376e204d2f8bed1944f7c7e1dd391eaa8034eaffd9cedbc9056",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/evidence.json",
+        "task_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/task.json",
+        "proof_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/proof.json",
+        "replay_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/Replay.lean",
+        "task_sha256": "869b84e7d24405a926c85e33318ed9bd9d728066dbe7e5b1cd66713c843d9b24",
+        "proof_sha256": "c49ff78f4030009da20eaa9e14713c23e48359872207635158f822efa73ad5d7",
+        "replay_sha256": "51962a7f0300fa4175a51f2fd1904a96869a216951317896e7504173996c5dc8",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ArithCoprimeDiv.exactOne",
+          "comparison_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/ArithCoprimeDiv.lean",
+          "comparison_sha256": "2167021341a61cfef5289a62abcca973ed55928a5947f2ad43697399388b7581",
+          "fresh_import_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/Fresh_exactOne.lean",
+          "fresh_import_sha256": "fc2b652ed1da121fc0acb12742af0e0333c3a3dad8005c6d21c98cfcf13c6ae2",
+          "fresh_import_report_path": "survey/fin-functions-v156/evidence/arithfunc-coprime-divisors/Fresh_exactOne.log",
+          "fresh_import_report_sha256": "c76dd8bac708cf890f9b5872c71e020b1e6692ca3b39f2c13c521c49aa3737e3",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "∀ {R : Type u} [MonoidWithZero R], MultCF (oneCF (R:=R))"
+        }
+      }
+    },
+    {
+      "source": "ArithmeticFunction.IsMultiplicative.prodPrimeFactors",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ {R : Type u} [CommMonoidWithZero R] (f : Nat→R), MultCF (primeFoldCF f)",
+      "encodingRoute": "PA-factorization-product-complete-prime-support-and-coprime-disjointness-native-generic-fold",
+      "arithmeticStatement": "[\"and\",[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",5]]]],[\"ex\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",6]]]],1]]]],[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",4]]]],1]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",5]]]],[\"ex\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",6]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",4]]]],[\"v\",1]]]]],[\"imp\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",8]]]],[\"ex\",[\"=\",[\"v\",10],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",9]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",7]]]],[\"v\",1]]]]],[\"ex\",[\"ex\",[\"and\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",2],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",3]],[\"v\",0]],[\"v\",1]]]]]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",1]]],[\"and\",[\"and\",[\"lt\",[\"*\",[\"v\",1],[\"v\",3]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",4]]],[\"v\",10]]]],[\"ex\",[\"=\",[\"v\",12],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",5]]],[\"v\",11]]]],[\"*\",[\"v\",2],[\"v\",4]]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",4]]],[\"v\",8]]]],[\"ex\",[\"=\",[\"v\",10],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",5]]],[\"v\",9]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",4]]]],[\"ex\",[\"=\",[\"v\",6],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",5]]]],1]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],[\"ex\",[\"=\",[\"v\",6],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",5]]]],[\"v\",1]]]]],[\"imp\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",4]],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"ex\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",8]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",5]]]],[\"ex\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",6]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",1]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",7]]]],[\"ex\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",3]]],[\"v\",8]]]],[\"*\",[\"v\",1],[\"v\",2]]]]]]]]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",3]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],[\"ex\",[\"=\",[\"v\",6],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",5]]]],[\"v\",1]]]]],[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"imp\",[\"not\",[\"ex\",[\"=\",[\"*\",2,[\"v\",0]],[\"v\",1]]]],[\"all\",[\"imp\",[\"lt\",1,[\"v\",0]],[\"imp\",[\"lt\",[\"v\",0],3],[\"not\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]]]]]]]],[\"and\",[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",2,[\"v\",0]],[\"v\",1]]],[\"and\",[\"lt\",1,2],[\"and\",[\"ex\",[\"=\",[\"*\",2,[\"v\",0]],[\"v\",1]]],[\"all\",[\"imp\",[\"lt\",1,[\"v\",0]],[\"imp\",[\"lt\",[\"v\",0],2],[\"not\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"imp\",[\"lt\",1,[\"v\",0]],[\"imp\",[\"lt\",[\"v\",0],[\"+\",[\"*\",2,[\"v\",1]],1]],[\"not\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]]]]]],[\"imp\",[\"not\",[\"ex\",[\"=\",[\"*\",[\"+\",[\"*\",2,[\"v\",1]],1],[\"v\",0]],[\"v\",2]]]],[\"imp\",[\"not\",[\"ex\",[\"=\",[\"*\",2,[\"v\",0]],[\"v\",2]]]],[\"all\",[\"imp\",[\"lt\",1,[\"v\",0]],[\"imp\",[\"lt\",[\"v\",0],[\"s\",[\"s\",[\"+\",[\"*\",2,[\"v\",1]],1]]]],[\"not\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",1,[\"v\",1]],[\"imp\",[\"lt\",1,[\"v\",0]],[\"imp\",[\"lt\",[\"v\",1],[\"*\",[\"v\",0],[\"v\",0]]],[\"imp\",[\"all\",[\"imp\",[\"lt\",1,[\"v\",0]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"not\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]]]]]],[\"and\",[\"lt\",1,[\"v\",1]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",2]]],[\"all\",[\"imp\",[\"lt\",1,[\"v\",0]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",2]],[\"not\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",0]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"all\",[\"imp\",[\"lt\",1,[\"v\",0]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"not\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]]]]]]]],[\"and\",[\"lt\",1,[\"v\",0]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",1]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",1]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",2]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",5]]]],[\"ex\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",6]]]],1]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",5]]]],[\"ex\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",6]]]],[\"v\",1]]]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",1]]],[\"imp\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",8]]]],[\"ex\",[\"=\",[\"v\",10],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",9]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",1]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",8]]]],[\"ex\",[\"=\",[\"v\",10],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",3]]],[\"v\",9]]]],[\"*\",[\"v\",1],[\"v\",2]]]]]]]]]]]],[\"imp\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",4]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",5]]]],[\"ex\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",6]]]],[\"v\",1]]]]],[\"and\",[\"lt\",1,[\"v\",0]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",1]]]]]]]]]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",4]]]],[\"ex\",[\"=\",[\"v\",6],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",5]]]],[\"v\",3]]]]]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",2]],[\"imp\",[\"=\",[\"*\",[\"v\",2],[\"v\",1]],[\"*\",[\"v\",2],[\"v\",0]]],[\"=\",[\"v\",1],[\"v\",0]]]]]]],[\"and\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",6]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",7]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"le\",[\"v\",5],1],[\"=\",[\"v\",3],0]],[\"and\",[\"imp\",[\"=\",[\"v\",4],0],[\"=\",[\"v\",3],0]],[\"and\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",8]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",10]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",11]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",6]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",7]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"*\",[\"v\",0],[\"v\",3]],[\"v\",5]]]],[\"imp\",[\"lt\",1,[\"v\",5]],[\"imp\",[\"not\",[\"=\",[\"v\",4],0]],[\"not\",[\"ex\",[\"=\",[\"*\",[\"v\",6],[\"v\",0]],[\"v\",3]]]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"le\",[\"v\",5],1],[\"=\",[\"v\",1],0]],[\"and\",[\"imp\",[\"=\",[\"v\",4],0],[\"=\",[\"v\",1],0]],[\"and\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",6]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",10]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",11]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"*\",[\"v\",0],[\"v\",1]],[\"v\",5]]]],[\"imp\",[\"lt\",1,[\"v\",5]],[\"imp\",[\"not\",[\"=\",[\"v\",4],0]],[\"not\",[\"ex\",[\"=\",[\"*\",[\"v\",6],[\"v\",0]],[\"v\",1]]]]]]]]],[\"=\",[\"v\",3],[\"v\",1]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",1]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",4]]],[\"all\",[\"imp\",[\"lt\",1,[\"v\",0]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",2]],[\"not\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",5]]]]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"v\",0]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]],[\"all\",[\"imp\",[\"lt\",1,[\"v\",0]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"not\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",4]]]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",2],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",3]],[\"v\",0]],[\"v\",4]]]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",4]],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",5]]]],[\"ex\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",6]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",5]]]],[\"ex\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",6]]]],[\"v\",1]]]]],[\"imp\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",2]],[\"v\",7]],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",8]]]],[\"ex\",[\"=\",[\"v\",10],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",9]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",8]]]],[\"ex\",[\"=\",[\"v\",10],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",3]]],[\"v\",9]]]],[\"v\",1]]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]]]]]]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",8]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",10]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",9]]]]]],[\"imp\",[\"not\",[\"=\",[\"v\",7],0]],[\"imp\",[\"not\",[\"=\",[\"v\",6],0]],[\"imp\",[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",6],[\"v\",0]],[\"v\",8]]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",6],[\"v\",0]],[\"v\",7]]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",9]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",8]]],[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",7]]]]]]]],[\"imp\",[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",8],[\"v\",0]],[\"v\",5]]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",7],[\"v\",0]],[\"v\",5]]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",9],[\"v\",0]],[\"v\",1]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",8],[\"v\",0]],[\"v\",1]]],[\"ex\",[\"=\",[\"*\",[\"v\",6],[\"v\",0]],[\"v\",1]]]]]]]],[\"imp\",[\"ex\",[\"and\",[\"imp\",[\"le\",[\"v\",9],1],[\"=\",[\"v\",4],0]],[\"and\",[\"imp\",[\"=\",[\"v\",8],0],[\"=\",[\"v\",4],0]],[\"and\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",9]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",14]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",15]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",7]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",8]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"*\",[\"v\",0],[\"v\",1]],[\"v\",9]]]],[\"imp\",[\"lt\",1,[\"v\",9]],[\"imp\",[\"not\",[\"=\",[\"v\",8],0]],[\"not\",[\"ex\",[\"=\",[\"*\",[\"v\",10],[\"v\",0]],[\"v\",1]]]]]]]]]],[\"imp\",[\"ex\",[\"and\",[\"imp\",[\"le\",[\"v\",9],1],[\"=\",[\"v\",3],0]],[\"and\",[\"imp\",[\"=\",[\"v\",7],0],[\"=\",[\"v\",3],0]],[\"and\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",8]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",14]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",15]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",6]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",7]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"*\",[\"v\",0],[\"v\",1]],[\"v\",8]]]],[\"imp\",[\"lt\",1,[\"v\",9]],[\"imp\",[\"not\",[\"=\",[\"v\",7],0]],[\"not\",[\"ex\",[\"=\",[\"*\",[\"v\",10],[\"v\",0]],[\"v\",1]]]]]]]]]],[\"imp\",[\"ex\",[\"and\",[\"imp\",[\"le\",[\"v\",9],1],[\"=\",[\"v\",2],0]],[\"and\",[\"imp\",[\"=\",[\"v\",6],0],[\"=\",[\"v\",2],0]],[\"and\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",7]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",14]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",15]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",6]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"*\",[\"v\",0],[\"v\",1]],[\"v\",7]]]],[\"imp\",[\"lt\",1,[\"v\",9]],[\"imp\",[\"not\",[\"=\",[\"v\",6],0]],[\"not\",[\"ex\",[\"=\",[\"*\",[\"v\",10],[\"v\",0]],[\"v\",1]]]]]]]]]],[\"imp\",[\"ex\",[\"and\",[\"imp\",[\"le\",[\"v\",9],1],[\"=\",[\"v\",1],0]],[\"and\",[\"imp\",[\"=\",[\"v\",5],0],[\"=\",[\"v\",1],0]],[\"and\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",6]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",14]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",15]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"*\",[\"v\",0],[\"v\",1]],[\"v\",6]]]],[\"imp\",[\"lt\",1,[\"v\",9]],[\"imp\",[\"not\",[\"=\",[\"v\",5],0]],[\"not\",[\"ex\",[\"=\",[\"*\",[\"v\",10],[\"v\",0]],[\"v\",1]]]]]]]]]],[\"and\",[\"imp\",[\"le\",[\"v\",3],[\"v\",2]],[\"and\",[\"=\",[\"v\",1],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",2]]]],[\"imp\",[\"le\",[\"v\",2],[\"v\",3]],[\"and\",[\"=\",[\"v\",1],[\"v\",2]],[\"=\",[\"v\",0],[\"v\",3]]]]]]]]]]]]]]]]]]]]]]]]",
+      "bridge": "Peanlib.ArithPrimeFold.exactPrimeFoldMult",
+      "bridgeFile": "survey/fin-functions-v157/host/ArithPrimeFold.lean",
+      "bridgeSHA256": "6fcaf8ba3f24cb29ca14329031685c25b63f7d7c29077aba08fbe9cfe1986347",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/fin-functions-v155/evidence/arithfunc-lcm-val/OldProjection.lean",
+          "sha256": "ed397defe4b4da06954afe3c3de6e6cb8db7d7c47d4830f84e435b290c880087",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v155/evidence/arithfunc-lcm-val/FiniteExact.lean",
+          "sha256": "5375ce9814285350e74b85554da9ac028b0af355435e961d05d4b51c04072330",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v155/evidence/arithfunc-lcm-val/ArithFactorization.lean",
+          "sha256": "e74e710edac63a1cfb36ee0ac5541636f033c8bd6a7d471d5100aa7f05312e2a",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v155/evidence/arithfunc-lcm-val/ArithLcm.lean",
+          "sha256": "825eed1dbf1ba8b3c188d6bf1dbc42c48bea669c366f7ebab2684a5ab728ab1a",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v155/evidence/arithfunc-lcm-val/evidence.json",
+        "task_path": "survey/fin-functions-v155/evidence/arithfunc-lcm-val/task.json",
+        "proof_path": "survey/fin-functions-v155/evidence/arithfunc-lcm-val/proof.json",
+        "replay_path": "survey/fin-functions-v155/evidence/arithfunc-lcm-val/Replay.lean",
+        "task_sha256": "63af8bb13ea6576a9baf6db8cd0a4f7e712802fac82584aa92e9b74a0c110b9d",
+        "proof_sha256": "7c1b2c4f36b85371e03efe32f431ebd84c2ff95ab7d187a215fb670b00485af5",
+        "replay_sha256": "71c9375d8276130de540e9e3a91f9ee714e54ec87b67e35fb8edf5e9c73b5e42",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ArithPrimeFold.exactPrimeFoldMult",
+          "comparison_path": "survey/fin-functions-v157/host/ArithPrimeFold.lean",
+          "comparison_sha256": "6fcaf8ba3f24cb29ca14329031685c25b63f7d7c29077aba08fbe9cfe1986347",
+          "fresh_import_path": "survey/fin-functions-v157/host/Fresh_exactPrimeFoldMult.lean",
+          "fresh_import_sha256": "6ca18e50f92dc41912f96a0cd6a5ebeb174abac8514955d20dda8e7a91d6c92c",
+          "fresh_import_report_path": "survey/fin-functions-v157/host/Fresh_exactPrimeFoldMult.log",
+          "fresh_import_report_sha256": "8ab5781f5fd40ae2ef2871c4d862873d1c0ddd19c26cb8b135c3e89e0ac3bbab",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ {R : Type u} [CommMonoidWithZero R] (f : Nat→R), MultCF (primeFoldCF f)"
+        }
+      }
+    },
+    {
+      "source": "Matrix.cons_val'",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-matrix-dot-finite",
+      "arithmeticStatement": "Actual native finite Fin-index matrix row reads and scalar dotProduct with every original arbitrary AddCommMonoid/Mul carrier assumption retained. PA finite enumeration/index/shift table certified correspondence to List.ofFn and native foldr; generic supplied operations used only on finitely read values. Full stock original source exact normalization, no function extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_matrix_dot_767185b33d7f2db4",
+      "bridgeFile": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+      "bridgeSHA256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_matrix_dot_767185b33d7f2db4",
+          "comparison_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+          "comparison_sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+          "fresh_import_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "07d6dc4b74ef15d7097fefc45bf77015cdb32dfe398543c26281a684e10129f7",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {n:Nat} {ι:Type v} (v:ι→α) (B:Fin n→ι→α) (i:Fin (n+1)) (j:ι),vCons v B i j=vCons (v j) (fun i=>B i j) i",
+          "fresh_import_report_path": "survey/finite-data/matrix-dot-finite/receipt/ExactImport-matrix_dot_767185b33d7f2db4.log",
+          "fresh_import_report_sha256": "25d9744f7422360244a8a164e5cf838c2672fe5a5c272c21ba300bba5cd6938e"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {n:Nat} {ι:Type v} (v:ι→α) (B:Fin n→ι→α) (i:Fin (n+1)) (j:ι),vCons v B i j=vCons (v j) (fun i=>B i j) i"
+    },
+    {
+      "source": "Matrix.cons_dotProduct",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-matrix-dot-finite",
+      "arithmeticStatement": "Actual native finite Fin-index matrix row reads and scalar dotProduct with every original arbitrary AddCommMonoid/Mul carrier assumption retained. PA finite enumeration/index/shift table certified correspondence to List.ofFn and native foldr; generic supplied operations used only on finitely read values. Full stock original source exact normalization, no function extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_matrix_dot_99830111769b8ee0",
+      "bridgeFile": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+      "bridgeSHA256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_matrix_dot_99830111769b8ee0",
+          "comparison_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+          "comparison_sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+          "fresh_import_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "07d6dc4b74ef15d7097fefc45bf77015cdb32dfe398543c26281a684e10129f7",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {n:Nat} [AddCommMonoid α] [Mul α] (x:α) (v:Fin n→α) (w:Fin (n+1)→α),dotCF (vCons x v) w=x*vHead w+dotCF v (vTail w)",
+          "fresh_import_report_path": "survey/finite-data/matrix-dot-finite/receipt/ExactImport-matrix_dot_99830111769b8ee0.log",
+          "fresh_import_report_sha256": "057d197c67d6fb8c83ca87d01529d807eff003ca0de97c0891b2319d50367c26"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {n:Nat} [AddCommMonoid α] [Mul α] (x:α) (v:Fin n→α) (w:Fin (n+1)→α),dotCF (vCons x v) w=x*vHead w+dotCF v (vTail w)"
+    },
+    {
+      "source": "Matrix.dotProduct_cons",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-matrix-dot-finite",
+      "arithmeticStatement": "Actual native finite Fin-index matrix row reads and scalar dotProduct with every original arbitrary AddCommMonoid/Mul carrier assumption retained. PA finite enumeration/index/shift table certified correspondence to List.ofFn and native foldr; generic supplied operations used only on finitely read values. Full stock original source exact normalization, no function extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_matrix_dot_0e7f5469de4509fb",
+      "bridgeFile": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+      "bridgeSHA256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_matrix_dot_0e7f5469de4509fb",
+          "comparison_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+          "comparison_sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+          "fresh_import_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "07d6dc4b74ef15d7097fefc45bf77015cdb32dfe398543c26281a684e10129f7",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {n:Nat} [AddCommMonoid α] [Mul α] (v:Fin (n+1)→α) (x:α) (w:Fin n→α),dotCF v (vCons x w)=vHead v*x+dotCF (vTail v) w",
+          "fresh_import_report_path": "survey/finite-data/matrix-dot-finite/receipt/ExactImport-matrix_dot_0e7f5469de4509fb.log",
+          "fresh_import_report_sha256": "f3d1cb4725960a3648211c1d33bf5f9ebd145a6b264d9627dabefcda1e3c7c9b"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {n:Nat} [AddCommMonoid α] [Mul α] (v:Fin (n+1)→α) (x:α) (w:Fin n→α),dotCF v (vCons x w)=vHead v*x+dotCF (vTail v) w"
+    },
+    {
+      "source": "Matrix.cons_dotProduct_cons",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-matrix-dot-finite",
+      "arithmeticStatement": "Actual native finite Fin-index matrix row reads and scalar dotProduct with every original arbitrary AddCommMonoid/Mul carrier assumption retained. PA finite enumeration/index/shift table certified correspondence to List.ofFn and native foldr; generic supplied operations used only on finitely read values. Full stock original source exact normalization, no function extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_matrix_dot_a2b0d0c403984de3",
+      "bridgeFile": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+      "bridgeSHA256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_matrix_dot_a2b0d0c403984de3",
+          "comparison_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+          "comparison_sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+          "fresh_import_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "07d6dc4b74ef15d7097fefc45bf77015cdb32dfe398543c26281a684e10129f7",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {n:Nat} [AddCommMonoid α] [Mul α] (x:α) (v:Fin n→α) (y:α) (w:Fin n→α),dotCF (vCons x v) (vCons y w)=x*y+dotCF v w",
+          "fresh_import_report_path": "survey/finite-data/matrix-dot-finite/receipt/ExactImport-matrix_dot_a2b0d0c403984de3.log",
+          "fresh_import_report_sha256": "edd2dac17d81622e04e520dff5bf3daf34598145169781a138413b0b3cc0fc3e"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {n:Nat} [AddCommMonoid α] [Mul α] (x:α) (v:Fin n→α) (y:α) (w:Fin n→α),dotCF (vCons x v) (vCons y w)=x*y+dotCF v w"
+    },
+    {
+      "source": "Matrix.vec2_dotProduct",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-matrix-dot-finite",
+      "arithmeticStatement": "Actual native finite Fin-index matrix row reads and scalar dotProduct with every original arbitrary AddCommMonoid/Mul carrier assumption retained. PA finite enumeration/index/shift table certified correspondence to List.ofFn and native foldr; generic supplied operations used only on finitely read values. Full stock original source exact normalization, no function extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_matrix_dot_a90c108200e04941",
+      "bridgeFile": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+      "bridgeSHA256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_matrix_dot_a90c108200e04941",
+          "comparison_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+          "comparison_sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+          "fresh_import_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "07d6dc4b74ef15d7097fefc45bf77015cdb32dfe398543c26281a684e10129f7",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [AddCommMonoid α] [Mul α] (v w:Fin 2→α),dotCF v w=v (zeroAt 1)*w (zeroAt 1)+v (zeroAt 0).succ*w (zeroAt 0).succ",
+          "fresh_import_report_path": "survey/finite-data/matrix-dot-finite/receipt/ExactImport-matrix_dot_a90c108200e04941.log",
+          "fresh_import_report_sha256": "08be41b8a239fddd77694a8f2f2c0b0d337f6660e68299bf9c7d7fac6cc6c479"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [AddCommMonoid α] [Mul α] (v w:Fin 2→α),dotCF v w=v (zeroAt 1)*w (zeroAt 1)+v (zeroAt 0).succ*w (zeroAt 0).succ"
+    },
+    {
+      "source": "Matrix.vec3_dotProduct",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-matrix-dot-finite",
+      "arithmeticStatement": "Actual native finite Fin-index matrix row reads and scalar dotProduct with every original arbitrary AddCommMonoid/Mul carrier assumption retained. PA finite enumeration/index/shift table certified correspondence to List.ofFn and native foldr; generic supplied operations used only on finitely read values. Full stock original source exact normalization, no function extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_matrix_dot_0092fe840681a525",
+      "bridgeFile": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+      "bridgeSHA256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_matrix_dot_0092fe840681a525",
+          "comparison_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+          "comparison_sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+          "fresh_import_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "07d6dc4b74ef15d7097fefc45bf77015cdb32dfe398543c26281a684e10129f7",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [AddCommMonoid α] [Mul α] (v w:Fin 3→α),dotCF v w=v (zeroAt 2)*w (zeroAt 2)+v (zeroAt 1).succ*w (zeroAt 1).succ+v (zeroAt 0).succ.succ*w (zeroAt 0).succ.succ",
+          "fresh_import_report_path": "survey/finite-data/matrix-dot-finite/receipt/ExactImport-matrix_dot_0092fe840681a525.log",
+          "fresh_import_report_sha256": "a38f9e2acb5841b72ea51397e4df728c9d39c9bf3826897d031091172d6a49c0"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [AddCommMonoid α] [Mul α] (v w:Fin 3→α),dotCF v w=v (zeroAt 2)*w (zeroAt 2)+v (zeroAt 1).succ*w (zeroAt 1).succ+v (zeroAt 0).succ.succ*w (zeroAt 0).succ.succ"
+    },
+    {
+      "source": "Matrix.vec2_dotProduct'",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-matrix-dot-finite",
+      "arithmeticStatement": "Actual native finite Fin-index matrix row reads and scalar dotProduct with every original arbitrary AddCommMonoid/Mul carrier assumption retained. PA finite enumeration/index/shift table certified correspondence to List.ofFn and native foldr; generic supplied operations used only on finitely read values. Full stock original source exact normalization, no function extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_matrix_dot_1d78e9c3d48ac905",
+      "bridgeFile": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+      "bridgeSHA256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_matrix_dot_1d78e9c3d48ac905",
+          "comparison_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+          "comparison_sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+          "fresh_import_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "07d6dc4b74ef15d7097fefc45bf77015cdb32dfe398543c26281a684e10129f7",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [AddCommMonoid α] [Mul α] {a b d e:α},dotCF (vTwo a b) (vTwo d e)=a*d+b*e",
+          "fresh_import_report_path": "survey/finite-data/matrix-dot-finite/receipt/ExactImport-matrix_dot_1d78e9c3d48ac905.log",
+          "fresh_import_report_sha256": "8d27a032ed052d89b6ba89c18f95340a63ce8538e70997bc1389ebbcf4faf660"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [AddCommMonoid α] [Mul α] {a b d e:α},dotCF (vTwo a b) (vTwo d e)=a*d+b*e"
+    },
+    {
+      "source": "Matrix.vec3_dotProduct'",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-matrix-dot-finite",
+      "arithmeticStatement": "Actual native finite Fin-index matrix row reads and scalar dotProduct with every original arbitrary AddCommMonoid/Mul carrier assumption retained. PA finite enumeration/index/shift table certified correspondence to List.ofFn and native foldr; generic supplied operations used only on finitely read values. Full stock original source exact normalization, no function extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_matrix_dot_c28b3237af85ced9",
+      "bridgeFile": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+      "bridgeSHA256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_matrix_dot_c28b3237af85ced9",
+          "comparison_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+          "comparison_sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+          "fresh_import_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "07d6dc4b74ef15d7097fefc45bf77015cdb32dfe398543c26281a684e10129f7",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} [AddCommMonoid α] [Mul α] {a b d e f g:α},dotCF (vThree a b d) (vThree e f g)=a*e+b*f+d*g",
+          "fresh_import_report_path": "survey/finite-data/matrix-dot-finite/receipt/ExactImport-matrix_dot_c28b3237af85ced9.log",
+          "fresh_import_report_sha256": "66d49a73abefe3e16489b8fc2b63866751735ae65e24323f63bc661f693cacd9"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} [AddCommMonoid α] [Mul α] {a b d e f g:α},dotCF (vThree a b d) (vThree e f g)=a*e+b*f+d*g"
+    },
+    {
+      "source": "injective_pair_iff_ne",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-matrix-dot-finite",
+      "arithmeticStatement": "Actual native finite Fin-index matrix row reads and scalar dotProduct with every original arbitrary AddCommMonoid/Mul carrier assumption retained. PA finite enumeration/index/shift table certified correspondence to List.ofFn and native foldr; generic supplied operations used only on finitely read values. Full stock original source exact normalization, no function extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_matrix_dot_889d25f8f5f4b2e0",
+      "bridgeFile": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+      "bridgeSHA256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_matrix_dot_889d25f8f5f4b2e0",
+          "comparison_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedPort.lean",
+          "comparison_sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+          "fresh_import_path": "survey/finite-data/matrix-dot-finite/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "07d6dc4b74ef15d7097fefc45bf77015cdb32dfe398543c26281a684e10129f7",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {x y:α},Function.Injective (vTwo x y)↔x≠y",
+          "fresh_import_report_path": "survey/finite-data/matrix-dot-finite/receipt/ExactImport-matrix_dot_889d25f8f5f4b2e0.log",
+          "fresh_import_report_sha256": "8a31479f5f5261d3fca75bdda5cd5c270ba735a5287959a702bb658034ed74bc"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {x y:α},Function.Injective (vTwo x y)↔x≠y"
     }
   ]
 }
