@@ -46,7 +46,7 @@
   const set=(id,v)=>{$(id).textContent=v}
   set('lemmaCount',fmt(lemmas))
   set('floor',s.globalFloorPercent??s.floorPercent)
-  set('basis',fmt(s.totalVerified??s.verified)+' verified source types / '+fmt(s.total)+' indexed theorem slots · '+fmt(s.verified)+' canonical + '+fmt(s.supplementalExact??0)+' supplementary')
+  set('basis',fmt(s.totalVerified??s.verified)+' verified source types / '+fmt(s.total)+' indexed theorem slots · '+fmt(s.verified)+' canonical + '+fmt(s.supplementalExact??0)+' supplementary'+(s.catalogVersion>1?' · Catalog v'+s.catalogVersion+' (v1: '+fmt(s.historicalSourceSlots)+' slots)':''))
   set('verified',fmt(s.totalVerified??s.verified))
   set('paOnly',fmt(s.totalAwaitingMatch??s.paOnly))
   set('open',fmt(s.totalDirectAwaitingProof??s.awaitingProof))

@@ -13,6 +13,21 @@ assert.ok(flags.every(f=>['--write','--reuse-scan','--lean-path'].includes(f)))
 const write=flags.includes('--write')
 leanPin()
 const root=checkout()
+const previousManifest=jsonSafe('sources/mathlib.json')
+function jsonSafe(file){return existsSync(here(file))?JSON.parse(read(file)):null}
+const v2=previousManifest?.catalogVersion===2
+const admissions=v2?JSON.parse(read('sources/catalog-v2-admissions.json')):[]
+const additionsByModule=new Map()
+if(v2){
+  assert.equal(sha(read('sources/catalog-v2-admissions.json')),previousManifest.admissionSha256)
+  assert.equal(sha(read('sources/catalog-history/v1-mathlib.json')),previousManifest.previousCatalog.manifestSha256)
+  const names=new Set()
+  for(const a of admissions){
+    assert.ok(!names.has(a.source));names.add(a.source)
+    if(!additionsByModule.has(a.module))additionsByModule.set(a.module,[])
+    additionsByModule.get(a.module).push(a)
+  }
+}
 const sources=git(root,'-c','core.quotePath=false','ls-tree','-r','HEAD','--','Mathlib').split('\n')
   .filter(row=>row.endsWith('.lean')).map(row=>{
     const [,blob,path]=/^100644 blob ([a-f0-9]{40})\tMathlib\/(.+)\.lean$/.exec(row)
@@ -64,6 +79,21 @@ for(const {path,blob,module} of sources){
     else stats.others++
     decls.push(cls?[name,line,kind,ast,cls]:[name,line,kind])
   }
+  // Version 2 additions are frozen exact-name/source-range admissions.
+  // Reclassify from the current pinned compiler signature scan, never trust
+  // the catalogue claim or count a source merely because an alias exists.
+  for(const a of additionsByModule.get(module)??[]){
+    assert.ok(!Object.hasOwn(index.decls,a.source),'Admission already in v1 location map '+a.source)
+    const row=info.get(a.source)
+    assert.ok(row&&row[1]==='t','Missing actual theorem signature '+a.source)
+    assert.equal(row[3],a.classification)
+    assert.ok(['arithmetic','nat','outside'].includes(row[3]))
+    const ast=row[2]??null
+    assert.equal(Boolean(ast),row[3]==='arithmetic')
+    decls.push([a.source,a.source_line,'t',ast,row[3]])
+    stats.theorems++
+    if(row[3]==='arithmetic')stats.recognized++;else stats[row[3]]++
+  }
   decls.sort((a,b)=>a[1]-b[1]||order(a[0],b[0]))
   const key=path.includes('/')?path.split('/')[0]:'Root'
   assert.match(key,/^[A-Za-z0-9_]+$/)
@@ -76,6 +106,7 @@ function check(file,src){
   assert.ok(existsSync(here(file))&&read(file)===src,'Stale '+file)
 }
 const manifest={repository,revision,lean:'4.33.1',root:wrapper,scanner:sha(read('survey/Scan.lean')),stats,chunks:{}}
+if(v2)Object.assign(manifest,{catalogVersion:2,catalogPolicy:previousManifest.catalogPolicy,previousCatalog:previousManifest.previousCatalog,admissionSha256:previousManifest.admissionSha256})
 for(const [key,group] of [...chunks].sort(([x],[y])=>order(x,y))){
   const text=code(key,group)
   manifest.chunks[key]=sha(text)

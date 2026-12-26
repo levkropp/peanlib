@@ -8,7 +8,7 @@ const ctx=vm.createContext({URLSearchParams})
 const run=p=>vm.runInContext(src(p),ctx)
 run('docs/scope-map.js');run('docs/scope-explorer.js');run('docs/scope-data.js');run('docs/header.js');run('docs/arithmetic.js')
 const S=ctx.PeanlibScopeMap,UI=ctx.PeanlibScopeUI,D=ctx.PeanlibScope
-assert.equal(S.revision,manifest.revision);assert.equal(S.footprints_matched,257446)
+assert.equal(S.revision,manifest.revision);assert.equal(S.footprints_matched,manifest.stats.theorems+manifest.stats.others)
 let rows=0,files=0,source,scope
 ctx.PeanlibIndex={add:(k,r)=>source=[k,r]};ctx.PeanlibScopeCatalog={add:(k,r)=>scope=[k,r]}
 for(const chunk of Object.keys(manifest.chunks)){
@@ -25,7 +25,12 @@ for(const chunk of Object.keys(manifest.chunks)){
   for(const [lane,evidence,status]of meta){assert.ok(S.lanes[lane]&&S.evidence[evidence]&&S.statuses[status])}
  }
 }
-assert.equal(files,8311);assert.equal(rows,257452)
+assert.equal(files,8311);assert.equal(rows,manifest.stats.theorems+manifest.stats.unresolved+manifest.stats.others)
+if(manifest.catalogVersion===2){
+ const s=ctx.Peanlib_header.summary
+ assert.equal(s.catalogVersion,2);assert.equal(s.historicalSourceSlots,202064)
+ assert.equal(rows,257452+s.catalogAddedSlots)
+}else assert.equal(rows,257452)
 const pCount=Object.entries(D.summary.all_declarations_by_research_lane).filter(([k])=>UI.priority.has(k)).reduce((a,[,x])=>a+(x.t||0),0)
 assert.equal(pCount,Object.entries(D.summary.all_declarations_by_research_lane).filter(([k])=>UI.priority.has(k)).reduce((a,[,x])=>a+(x.t||0),0));assert.equal(ctx.Peanlib_header.summary.totalVerified,ctx.Peanlib_header.summary.verified+ctx.Peanlib_header.summary.supplementalExact);assert.ok(UI.counts('Data/Nat/Bits').length);assert.ok(UI.accepts(S.lanes.indexOf('nat_grammar_extension'),'priority'))
 // Regression: proof-state overlay aggregates the exact source ledger without

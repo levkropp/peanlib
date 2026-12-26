@@ -105,6 +105,10 @@ export function inventory(){
   summary.totalNormalized=summary.normalized+summary.supplementalNormalized
   summary.supplementalAwaitingMatch=supplemental.pending.length
   Object.assign(summary,combinedCoverage(all,compared,translated,supplemental))
+  summary.catalogVersion=catalog.version.version
+  summary.catalogPolicy=catalog.version.policy
+  summary.historicalSourceSlots=catalog.version.historicalDenominator
+  summary.catalogAddedSlots=catalog.version.admitted
   summary.globalFloorPercent=floorPercent(summary.totalVerified,total)
   const semantic=semanticCoverage(catalog,new Set([...compared.keys(),...supplemental.exact.map(r=>r.name)]))
   summary.semanticEquivalences=semantic.length
@@ -239,7 +243,7 @@ export function pages(write=false){
     '<!-- progress:start -->',
     '**'+data.header.lemmas+' standalone PA library lemmas** · '+data.library.definitions.length+' predicate templates · **'+s.totalVerified+' verified Mathlib source types** ('+s.verified+' canonical + '+s.supplementalExact+' supplementary exact ports).',
     '',
-    'Within the frozen pinned source inventory, '+s.totalVerified+' / '+s.total+' indexed possible theorem slots gives a conservative floor of **'+s.globalFloorPercent+'%**. The canonical grammar has '+s.verified+' exact matches ('+s.distinctStatements+' distinct pinned formulas). The scanner recognizes '+s.recognized+' arithmetic targets. Every source-indexed theorem slot is classified: '+s.nat+' are first-order statements about Nat outside the current grammar, '+s.outside+' lie outside the Nat fragment, and '+s.unresolved+' names remain unresolved. Classification describes the current inventory grammar, not PA provability.',
+    'Within the frozen pinned source inventory'+(s.catalogVersion>1?' v'+s.catalogVersion+' ('+s.catalogPolicy+' policy; v1 historical denominator '+s.historicalSourceSlots+')':'')+', '+s.totalVerified+' / '+s.total+' indexed possible theorem slots gives a conservative floor of **'+s.globalFloorPercent+'%**. The canonical grammar has '+s.verified+' exact matches ('+s.distinctStatements+' distinct pinned formulas). The scanner recognizes '+s.recognized+' arithmetic targets. Every source-indexed theorem slot is classified: '+s.nat+' are first-order statements about Nat outside the current grammar, '+s.outside+' lie outside the Nat fragment, and '+s.unresolved+' names remain unresolved. Classification describes the current inventory grammar, not PA provability.',
     '',
     '**'+s.totalNormalized+'** verified source ports use axiom-free normalized theorems at definitionally equal original types ('+s.normalized+' canonical + '+s.supplementalNormalized+' supplementary). '+s.totalAwaitingMatch+' PA translations await exact comparison. '+s.totalDirectAwaitingProof+' recognized targets await a PA proof. Only exact matches count toward the percentage.',
     '',

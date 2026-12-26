@@ -23,7 +23,10 @@ for(const {id,task,proof} of original.tasks){
 for(const id of original.support)assert.ok(ids.includes(id))
 const data=inventory(),{summary:s,files,all,compared}=data
 assert.equal(s.files,8311)
-assert.equal(s.theorems,202058)
+assert.equal(s.theorems,202058+data.catalog.version.admitted)
+assert.equal(data.catalog.version.historicalDenominator,202064)
+assert.equal(s.catalogVersion,data.catalog.version.version)
+assert.equal(s.catalogAddedSlots,data.catalog.version.admitted)
 assert.equal(s.total,s.theorems+s.unresolved)
 assert.equal(s.verified+s.open+s.nat+s.outside+s.unresolved,s.total)
 assert.equal(s.recognized,s.verified+s.open)

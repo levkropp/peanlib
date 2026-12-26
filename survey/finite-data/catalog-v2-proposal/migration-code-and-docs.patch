@@ -1,0 +1,303 @@
+--- a/survey/catalog.mjs
++++ b/survey/catalog.mjs
+@@ -7,8 +7,51 @@
+ export const repository='leanprover-community/mathlib4'
+ export const wrapper='globalThis.PeanlibIndex.add('
+ export const code=(key,rows)=>wrapper+JSON.stringify(key)+',[\n'+
+   rows.map(row=>JSON.stringify(row)).join(',\n')+'\n])\n'
++
++// A versioned additive repair must reconstruct every historical v1 chunk
++// byte-for-byte, not merely claim the old counts. Proof receipts are unchanged.
++export function catalogVersionInfo(manifest,files){
++ const version=manifest.catalogVersion??1
++ if(version===1)return {version:1,policy:'historical',historicalDenominator:manifest.stats.theorems+manifest.stats.unresolved,admitted:0}
++ assert.equal(version,2,'Unsupported catalogue version')
++ const historyText=read('sources/catalog-history/v1-mathlib.json'),history=JSON.parse(historyText)
++ assert.equal(manifest.previousCatalog.version,1)
++ assert.equal(sha(historyText),manifest.previousCatalog.manifestSha256)
++ assert.deepEqual(history.stats,manifest.previousCatalog.stats)
++ assert.equal(history.revision,manifest.revision)
++ assert.equal(sha(read('sources/catalog-v2-admissions.json')),manifest.admissionSha256)
++ const admissions=json('sources/catalog-v2-admissions.json'),added=new Map(),seen=new Set(),expected={...history.stats}
++ const allowed=manifest.catalogPolicy==='core'?['handwritten','handwritten_multiline']:manifest.catalogPolicy==='aliases'?['handwritten','handwritten_multiline','explicit_alias']:manifest.catalogPolicy==='extended'?['handwritten','handwritten_multiline','explicit_alias','generated_translation']:[]
++ assert.ok(allowed.length,'Unknown catalogue admission policy')
++ for(const a of admissions){
++  assert.ok(!added.has(a.source),'Repeated catalogue admission '+a.source)
++  assert.ok(allowed.includes(a.category),'Admission outside chosen policy '+a.source)
++  assert.ok(['arithmetic','nat','outside'].includes(a.classification))
++  expected.theorems++;expected[a.classification==='arithmetic'?'recognized':a.classification]++
++  added.set(a.source,a)
++ }
++ const grouped=new Map()
++ for(const f of files.values()){
++  const old=[]
++  for(const d of f.decls){
++   const a=added.get(d[0])
++   if(!a){old.push(d);continue}
++   assert.ok(!seen.has(a.source),'Repeated actual admission '+a.source)
++   assert.equal(a.module,'Mathlib.'+f.path.replaceAll('/','.'))
++   assert.equal(d[1],a.source_line);assert.equal(d[2],'t');assert.equal(d[4],a.classification)
++   seen.add(a.source)
++  }
++  if(!grouped.has(f.key))grouped.set(f.key,[])
++  grouped.get(f.key).push([f.path,f.blob,f.imports,old])
++ }
++ assert.equal(seen.size,added.size)
++ assert.deepEqual([...grouped.keys()].sort(),Object.keys(history.chunks).sort())
++ for(const [key,rows] of grouped)assert.equal(sha(code(key,rows)),history.chunks[key],'Historical row mutation '+key)
++ assert.deepEqual(manifest.stats,expected)
++ return {version:2,policy:manifest.catalogPolicy,historicalDenominator:history.stats.theorems+history.stats.unresolved,admitted:added.size}
++}
+ 
+ export function loadCatalog(){
+   const manifest=json('sources/mathlib.json')
+   assert.equal(manifest.repository,repository)
+@@ -49,8 +92,8 @@
+   assert.equal(stats.theorems,stats.recognized+stats.nat+stats.outside)
+   assert.deepEqual(stats,manifest.stats)
+   for(const {imports} of files.values())
+     for(const path of imports)assert.ok(files.has(path),'Missing imported source '+path)
+-  return {manifest,files,candidates,stats}
++  return {manifest,files,candidates,stats,version:catalogVersionInfo(manifest,files)}
+ }
+ export const sourceLink=(path,line)=>'https://github.com/'+repository+'/blob/'+revision+
+   '/Mathlib/'+path.split('/').map(encodeURIComponent).join('/')+'.lean'+(line?'#L'+line:'')
+--- a/survey/run.mjs
++++ b/survey/run.mjs
+@@ -12,8 +12,23 @@
+ assert.ok(flags.every(f=>['--write','--reuse-scan','--lean-path'].includes(f)))
+ const write=flags.includes('--write')
+ leanPin()
+ const root=checkout()
++const previousManifest=jsonSafe('sources/mathlib.json')
++function jsonSafe(file){return existsSync(here(file))?JSON.parse(read(file)):null}
++const v2=previousManifest?.catalogVersion===2
++const admissions=v2?JSON.parse(read('sources/catalog-v2-admissions.json')):[]
++const additionsByModule=new Map()
++if(v2){
++  assert.equal(sha(read('sources/catalog-v2-admissions.json')),previousManifest.admissionSha256)
++  assert.equal(sha(read('sources/catalog-history/v1-mathlib.json')),previousManifest.previousCatalog.manifestSha256)
++  const names=new Set()
++  for(const a of admissions){
++    assert.ok(!names.has(a.source));names.add(a.source)
++    if(!additionsByModule.has(a.module))additionsByModule.set(a.module,[])
++    additionsByModule.get(a.module).push(a)
++  }
++}
+ const sources=git(root,'-c','core.quotePath=false','ls-tree','-r','HEAD','--','Mathlib').split('\n')
+   .filter(row=>row.endsWith('.lean')).map(row=>{
+     const [,blob,path]=/^100644 blob ([a-f0-9]{40})\tMathlib\/(.+)\.lean$/.exec(row)
+     return {path,blob,module:'Mathlib.'+path.replaceAll('/','.')}
+@@ -63,8 +78,23 @@
+     }else if(kind==='?')stats.unresolved++
+     else stats.others++
+     decls.push(cls?[name,line,kind,ast,cls]:[name,line,kind])
+   }
++  // Version 2 additions are frozen exact-name/source-range admissions.
++  // Reclassify from the current pinned compiler signature scan, never trust
++  // the catalogue claim or count a source merely because an alias exists.
++  for(const a of additionsByModule.get(module)??[]){
++    assert.ok(!Object.hasOwn(index.decls,a.source),'Admission already in v1 location map '+a.source)
++    const row=info.get(a.source)
++    assert.ok(row&&row[1]==='t','Missing actual theorem signature '+a.source)
++    assert.equal(row[3],a.classification)
++    assert.ok(['arithmetic','nat','outside'].includes(row[3]))
++    const ast=row[2]??null
++    assert.equal(Boolean(ast),row[3]==='arithmetic')
++    decls.push([a.source,a.source_line,'t',ast,row[3]])
++    stats.theorems++
++    if(row[3]==='arithmetic')stats.recognized++;else stats[row[3]]++
++  }
+   decls.sort((a,b)=>a[1]-b[1]||order(a[0],b[0]))
+   const key=path.includes('/')?path.split('/')[0]:'Root'
+   assert.match(key,/^[A-Za-z0-9_]+$/)
+   if(!chunks.has(key))chunks.set(key,[])
+@@ -75,8 +105,9 @@
+   if(write)save(file,src)
+   assert.ok(existsSync(here(file))&&read(file)===src,'Stale '+file)
+ }
+ const manifest={repository,revision,lean:'4.33.1',root:wrapper,scanner:sha(read('survey/Scan.lean')),stats,chunks:{}}
++if(v2)Object.assign(manifest,{catalogVersion:2,catalogPolicy:previousManifest.catalogPolicy,previousCatalog:previousManifest.previousCatalog,admissionSha256:previousManifest.admissionSha256})
+ for(const [key,group] of [...chunks].sort(([x],[y])=>order(x,y))){
+   const text=code(key,group)
+   manifest.chunks[key]=sha(text)
+   check('docs/catalog/'+key+'.js',text)
+--- a/tools/progress.mjs
++++ b/tools/progress.mjs
+@@ -104,8 +104,12 @@
+   summary.supplementalNormalized=supplemental.exact.filter(r=>r.exact.normalized).length
+   summary.totalNormalized=summary.normalized+summary.supplementalNormalized
+   summary.supplementalAwaitingMatch=supplemental.pending.length
+   Object.assign(summary,combinedCoverage(all,compared,translated,supplemental))
++  summary.catalogVersion=catalog.version.version
++  summary.catalogPolicy=catalog.version.policy
++  summary.historicalSourceSlots=catalog.version.historicalDenominator
++  summary.catalogAddedSlots=catalog.version.admitted
+   summary.globalFloorPercent=floorPercent(summary.totalVerified,total)
+   const semantic=semanticCoverage(catalog,new Set([...compared.keys(),...supplemental.exact.map(r=>r.name)]))
+   summary.semanticEquivalences=semantic.length
+   return {catalog,all,files,grouped,summary,compared,translated,typeAxioms,supplemental,semantic}
+@@ -238,9 +242,9 @@
+   const generated=[
+     '<!-- progress:start -->',
+     '**'+data.header.lemmas+' standalone PA library lemmas** · '+data.library.definitions.length+' predicate templates · **'+s.totalVerified+' verified Mathlib source types** ('+s.verified+' canonical + '+s.supplementalExact+' supplementary exact ports).',
+     '',
+-    'Within the frozen pinned source inventory, '+s.totalVerified+' / '+s.total+' indexed possible theorem slots gives a conservative floor of **'+s.globalFloorPercent+'%**. The canonical grammar has '+s.verified+' exact matches ('+s.distinctStatements+' distinct pinned formulas). The scanner recognizes '+s.recognized+' arithmetic targets. Every source-indexed theorem slot is classified: '+s.nat+' are first-order statements about Nat outside the current grammar, '+s.outside+' lie outside the Nat fragment, and '+s.unresolved+' names remain unresolved. Classification describes the current inventory grammar, not PA provability.',
++    'Within the frozen pinned source inventory'+(s.catalogVersion>1?' v'+s.catalogVersion+' ('+s.catalogPolicy+' policy; v1 historical denominator '+s.historicalSourceSlots+')':'')+', '+s.totalVerified+' / '+s.total+' indexed possible theorem slots gives a conservative floor of **'+s.globalFloorPercent+'%**. The canonical grammar has '+s.verified+' exact matches ('+s.distinctStatements+' distinct pinned formulas). The scanner recognizes '+s.recognized+' arithmetic targets. Every source-indexed theorem slot is classified: '+s.nat+' are first-order statements about Nat outside the current grammar, '+s.outside+' lie outside the Nat fragment, and '+s.unresolved+' names remain unresolved. Classification describes the current inventory grammar, not PA provability.',
+     '',
+     '**'+s.totalNormalized+'** verified source ports use axiom-free normalized theorems at definitionally equal original types ('+s.normalized+' canonical + '+s.supplementalNormalized+' supplementary). '+s.totalAwaitingMatch+' PA translations await exact comparison. '+s.totalDirectAwaitingProof+' recognized targets await a PA proof. Only exact matches count toward the percentage.',
+     '',
+     '**'+s.semanticEquivalences+'** separately verified PA semantic equivalents; each has a complete original proposition equivalence and zero-axiom PA target, but is excluded from the exact-port percentage.',
+--- a/docs/map.js
++++ b/docs/map.js
+@@ -45,9 +45,9 @@
+     cls==='nat'?'nat':'outside'
+   const set=(id,v)=>{$(id).textContent=v}
+   set('lemmaCount',fmt(lemmas))
+   set('floor',s.globalFloorPercent??s.floorPercent)
+-  set('basis',fmt(s.totalVerified??s.verified)+' verified source types / '+fmt(s.total)+' indexed theorem slots · '+fmt(s.verified)+' canonical + '+fmt(s.supplementalExact??0)+' supplementary')
++  set('basis',fmt(s.totalVerified??s.verified)+' verified source types / '+fmt(s.total)+' indexed theorem slots · '+fmt(s.verified)+' canonical + '+fmt(s.supplementalExact??0)+' supplementary'+(s.catalogVersion>1?' · Catalog v'+s.catalogVersion+' (v1: '+fmt(s.historicalSourceSlots)+' slots)':''))
+   set('verified',fmt(s.totalVerified??s.verified))
+   set('paOnly',fmt(s.totalAwaitingMatch??s.paOnly))
+   set('open',fmt(s.totalDirectAwaitingProof??s.awaitingProof))
+   set('outside',fmt(priorityCount))
+--- a/tests/inventory.mjs
++++ b/tests/inventory.mjs
+@@ -22,9 +22,12 @@
+ }
+ for(const id of original.support)assert.ok(ids.includes(id))
+ const data=inventory(),{summary:s,files,all,compared}=data
+ assert.equal(s.files,8311)
+-assert.equal(s.theorems,202058)
++assert.equal(s.theorems,202058+data.catalog.version.admitted)
++assert.equal(data.catalog.version.historicalDenominator,202064)
++assert.equal(s.catalogVersion,data.catalog.version.version)
++assert.equal(s.catalogAddedSlots,data.catalog.version.admitted)
+ assert.equal(s.total,s.theorems+s.unresolved)
+ assert.equal(s.verified+s.open+s.nat+s.outside+s.unresolved,s.total)
+ assert.equal(s.recognized,s.verified+s.open)
+ assert.equal(s.verified,compared.size)
+--- a/tests/scope-ui.mjs
++++ b/tests/scope-ui.mjs
+@@ -7,9 +7,9 @@
+ const ctx=vm.createContext({URLSearchParams})
+ const run=p=>vm.runInContext(src(p),ctx)
+ run('docs/scope-map.js');run('docs/scope-explorer.js');run('docs/scope-data.js');run('docs/header.js');run('docs/arithmetic.js')
+ const S=ctx.PeanlibScopeMap,UI=ctx.PeanlibScopeUI,D=ctx.PeanlibScope
+-assert.equal(S.revision,manifest.revision);assert.equal(S.footprints_matched,257446)
++assert.equal(S.revision,manifest.revision);assert.equal(S.footprints_matched,manifest.stats.theorems+manifest.stats.others)
+ let rows=0,files=0,source,scope
+ ctx.PeanlibIndex={add:(k,r)=>source=[k,r]};ctx.PeanlibScopeCatalog={add:(k,r)=>scope=[k,r]}
+ for(const chunk of Object.keys(manifest.chunks)){
+  run('docs/catalog/'+chunk+'.js');run('docs/scope-catalog/'+chunk+'.js');assert.equal(source[0],scope[0]);assert.equal(source[1].length,scope[1].length)
+@@ -24,9 +24,14 @@
+   const counted=S.files[path].flat().reduce((a,[,n])=>a+n,0);assert.equal(counted,meta.length);rows+=meta.length
+   for(const [lane,evidence,status]of meta){assert.ok(S.lanes[lane]&&S.evidence[evidence]&&S.statuses[status])}
+  }
+ }
+-assert.equal(files,8311);assert.equal(rows,257452)
++assert.equal(files,8311);assert.equal(rows,manifest.stats.theorems+manifest.stats.unresolved+manifest.stats.others)
++if(manifest.catalogVersion===2){
++ const s=ctx.Peanlib_header.summary
++ assert.equal(s.catalogVersion,2);assert.equal(s.historicalSourceSlots,202064)
++ assert.equal(rows,257452+s.catalogAddedSlots)
++}else assert.equal(rows,257452)
+ const pCount=Object.entries(D.summary.all_declarations_by_research_lane).filter(([k])=>UI.priority.has(k)).reduce((a,[,x])=>a+(x.t||0),0)
+ assert.equal(pCount,Object.entries(D.summary.all_declarations_by_research_lane).filter(([k])=>UI.priority.has(k)).reduce((a,[,x])=>a+(x.t||0),0));assert.equal(ctx.Peanlib_header.summary.totalVerified,ctx.Peanlib_header.summary.verified+ctx.Peanlib_header.summary.supplementalExact);assert.ok(UI.counts('Data/Nat/Bits').length);assert.ok(UI.accepts(S.lanes.indexOf('nat_grammar_extension'),'priority'))
+ // Regression: proof-state overlay aggregates the exact source ledger without
+ // changing research lanes or grammar classes; promotes canonical pending forms.
+--- a/README.md
++++ b/README.md
+@@ -72,9 +72,9 @@
+ 
+ The [landmark tracker](https://levkropp.github.io/peanlib/landmarks.html) separates arithmetic formulation, exact PA proof and documented logical strength for all 100 classic theorems, the Top 500 ranked problems, and limits of first-order arithmetic. See [methodology](survey/landmarks/README.md).
+ 
+ 
+-See the [research scope explorer](docs/scope.html) and [scope methodology](survey/SCOPE.md). The first source audit reconciled 257,452 declaration slots (202,064 theorem slots and 55,388 other declarations), with a **42,334-theorem source-only research queue**. The elaborated Lean type audit matched all 257,446 resolved declarations, expanding the current review queue to **54,087 theorem slots**. The queue is not a proven PA-eligible denominator. Supplementary exact ports are independently replayed and fresh-imported without axioms; see [scope proofs](survey/scope-proofs/README.md) and [signed/rational proofs](survey/signed-rational/README.md). The generated global coverage above automatically includes supplementary source matches without double-counting canonical ports. `node tools/library.mjs build` refreshes the generated README and website after a successful proof audit; `node tools/progress.mjs --write` refreshes the same output after an independent comparison-ledger change. GitHub Pages publishes the updated docs on each push. The existing exact proof coverage above remains independent of candidate encodings, external equivalences, and local PA certificate checks.
++See the [research scope explorer](docs/scope.html) and [scope methodology](survey/SCOPE.md). The first source audit reconciled 257,452 declaration slots (202,064 theorem slots and 55,388 other declarations), with a **42,334-theorem source-only research queue**. The historical v1 elaborated Lean type audit matched all 257,446 resolved declarations, expanding that historical review queue to **54,087 theorem slots**. The versioned v2 scope explorer uses the regenerated source and footprint index. The queue is not a proven PA-eligible denominator. Supplementary exact ports are independently replayed and fresh-imported without axioms; see [scope proofs](survey/scope-proofs/README.md) and [signed/rational proofs](survey/signed-rational/README.md). The generated global coverage above automatically includes supplementary source matches without double-counting canonical ports. `node tools/library.mjs build` refreshes the generated README and website after a successful proof audit; `node tools/progress.mjs --write` refreshes the same output after an independent comparison-ledger change. GitHub Pages publishes the updated docs on each push. The existing exact proof coverage above remains independent of candidate encodings, external equivalences, and local PA certificate checks.
+ 
+ **Separate verified-equivalence research:** [Nat.ModEq.multisetSum_zero](survey/multiset-semantic-lead/README.md)
+ has a full first-order PA proof and a machine-checked bidirectional
+ interpretation of the complete original Mathlib multiset proposition.
+@@ -306,9 +306,9 @@
+ ## Pinned Mathlib source inventory coverage
+ 
+ The [inventory](sources/mathlib.json) covers all 8,311 tracked source files under `Mathlib/` at [0df444a3](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib). We intersect source positions in the compiler’s `.ilean` files with declaration kinds and elaborated theorem signatures. The [scanner](survey/Scan.lean) never uses theorem bodies. The catalog retains file paths, Git blobs, direct imports, declaration names and source lines.
+ 
+-There is no general decision procedure for PA provability, and abstract statements do not come with unique encodings. The exact PA-portable denominator is unknown. Our conservative floor counts every source-indexed theorem and unresolved name as a possible target. It is confined to this named inventory. The website tracks a 5% indexed coverage milestone derived from this combined numerator and the frozen indexed theorem denominator. Our [independently reproduced omission audit](survey/finite-data/ilean-reference-omissions-review/README.md) found source theorems absent from the compiler location index, so the current denominator is not an exhaustive Mathlib census. A versioned correction is under review; unindexed proofs are not yet credited. The arithmetic-grammar counts are retained for research triage, not presented as an alternative coverage percentage. This coverage does not measure proof effort or the proportion of a particular research project completed.
++There is no general decision procedure for PA provability, and abstract statements do not come with unique encodings. The exact PA-portable denominator is unknown. Our conservative floor counts every source-indexed theorem and unresolved name as a possible target. It is confined to this named inventory. The website tracks a 5% indexed coverage milestone derived from this combined numerator and the versioned indexed theorem denominator. [Historical v1](sources/catalog-history/v1-mathlib.json) had 202,064 possible slots (5% target 10,104). Version 2 has 221,667 (5% target 11,084), adding 379 handwritten theorem names, 4,797 explicitly named alias theorems, and 14,427 generated additive/dual translation names. The [independent omission/range audit](survey/finite-data/catalog-v2-proposal/README.md) verifies each actual name, owning module, and source range. This is not an exhaustive Mathlib theorem census. Aliases and generated declaration names are source slots, not distinct mathematical statements or new PA proof credits. Newly indexed names require the same fresh exact proof gate; out-of-inventory names earn no exact credit. The arithmetic-grammar counts are retained for research triage, not presented as an alternative coverage percentage. This coverage does not measure proof effort or the proportion of a particular research project completed.
+ 
+ [Proposed targets](sources/targets.json) are closed PA formulas accepted with a single proof hole. For each nonprimitive operation the [translator](survey/translate.mjs) introduces a graph result local to the atom. Some graph definitions remain proposals. The grammar omits many arithmetic encodings. Every non-recognized source-indexed theorem slot is classified by the scanner: `nat` means a first-order statement about natural numbers outside the current grammar, and `outside` means its type involves another data type, a higher-order object, typeclasses or functions. Unresolved source-indexed names remain a small separate class. This explains the inventory grammar, not PA provability.
+ 
+ The [translation ledger](sources/counterparts.json) holds proved PA translations awaiting an exact match. Every such lemma has the same PA checks and independent Lean replay. It earns no source credit until Lean proves the correspondence and checks the original type.
+--- a/survey/SCOPE.md
++++ b/survey/SCOPE.md
+@@ -1,8 +1,8 @@
+ # Scope audit: which parts of Mathlib can be ported?
+ 
+-The existing catalog is complete as a source-indexed inventory, not as an
+-assessment of PA expressibility. Keep its syntax classes for compatibility and
++The versioned catalog is a named, pinned source-index inventory, not an exhaustive
++Mathlib theorem census or an assessment of PA expressibility. Keep its syntax classes for compatibility and
+ layer an evidence-based scope review on top. In particular, `outside` means
+ outside the current first-order Nat scanner, **not** outside Peanis, ACA0 or PA.
+ 
+ ## Independent axes
+@@ -34,15 +34,27 @@
+ mathematical generality. Label the specialization, and never count it as exact.
+ 
+ ## Denominators and metrics
+ 
+-The current pinned source universe is 202,064 theorem slots (202,058 resolved
+-and six unresolved), plus 55,388 other declarations. This is a fixed inventory
+-coverage denominator, not a count of all PA-provable theorems. Initial syntax
+-coverage: 630 accepted grammar targets, of which 626 are exact matches; 580 Nat
+-statements outside the grammar; 200,848 other theorem statements unassessed for
+-arithmetic expressibility. All numbers refer to Mathlib revision
++Historical catalog v1 contains 202,064 theorem slots (202,058 resolved and
++six unresolved), plus 55,388 other declarations. The versioned v2 extended
++repair preserves every v1 source row, adding 379 handwritten theorem names,
++4,797 explicitly named alias theorems and 14,427 generated additive/dual
++translated names. Its denominator is 221,667 indexed possible theorem slots
++(221,661 resolved and six unresolved), with 648 arithmetic grammar targets,
++598 Nat grammar-gap theorems and 220,415 outside-grammar theorems. The 5%
++indexed target is 11,084 exact source names; the historical v1 target was
++10,104. All numbers refer to the same Mathlib revision
+ `0df444a360eaa60ab8c11dca51a86af692955474`.
++
++This is a named source-slot lower bound, not a count of PA-provable theorems
++or independent mathematical results. Aliases and generated translations are
++separately tagged declaration names, not proof credit for their origin. The
++independent source-location and server-extension evidence is documented in
++the [v2 migration audit](finite-data/catalog-v2-proposal/README.md).
++Every new exact credit still requires its full standalone PA replay and fresh
++original source-type verification. Other internal/generated theorem constants
++remain unadmitted absent explicit reviewed source provenance.
+ 
+ Publish separate measures:
+ 
+ - source inventory reviewed / fixed source universe;
+@@ -77,9 +89,9 @@
+ sibling riemann-peano project has an actual arithmetic equivalence theorem, but
+ its analytic bridge uses propext, Classical.choice and Quot.sound, and the
+ pinned Mertens goal remains open in PA. See `sources/scope-evidence.json` for
+ concrete reviewed entries.
+-The source-only audit queued 42,334 theorem slots; ingesting Lean footprints from all 257,446 resolved source declarations expands the prioritized review queue to 54,087 theorem slots. Both are heuristics, not an eligible denominator.
++The historical v1 source-only audit queued 42,334 theorem slots; its elaborated footprints from all 257,446 resolved source declarations expanded the prioritized review queue to 54,087 theorem slots. The v2 research scope is regenerated from the versioned catalog. These lane counts are heuristics, not an eligible denominator.
+ 
+ ## Parallel encoding tranches
+ 
+ The first parallel milestone batch added 97 distinct exact source types: 29
+--- a/docs/index.html
++++ b/docs/index.html
+@@ -42,9 +42,9 @@
+   </section>
+   <details class="method" id="method"><summary>How is the percentage calculated?</summary>
+     <div class="prose">
+       <p id="methodCount"></p>
+-      <p>PA provability is undecidable in general. Abstract objects may admit several arithmetic encodings. We cannot give an exact total for “everything in Mathlib that PA can prove.” The global numerator combines canonical and supplementary exact verified source types, deduplicated by source name. Counting every indexed theorem slot gives a conservative minimum for the share ported within this named inventory. Percentages round down. The denominator is the frozen inventory, not an exhaustive count of Mathlib theorem declarations. An <a href="https://github.com/levkropp/peanlib/tree/main/survey/finite-data/ilean-reference-omissions-review">independently reproduced omission audit</a> found unindexed source theorems; a versioned correction is under review. No out-of-inventory proof earns exact coverage yet.</p>
++      <p>PA provability is undecidable in general. Abstract objects may admit several arithmetic encodings. We cannot give an exact total for “everything in Mathlib that PA can prove.” The global numerator combines canonical and supplementary exact verified source types, deduplicated by source name. Counting every indexed theorem slot gives a conservative minimum for the share ported within this named inventory. Percentages round down. The denominator is the versioned named inventory, not an exhaustive count of Mathlib theorem declarations. Historical v1 contained 202,064 indexed theorem slots; v2 contains 221,667 after an <a href="https://github.com/levkropp/peanlib/tree/main/survey/finite-data/catalog-v2-proposal">independent source-range audit</a> of 379 handwritten, 4,797 explicit alias and 14,427 generated additive/dual source declarations. The 5% indexed target is now 11,084 exact source names. Aliases and translations are indexed declaration slots, not additional independent mathematical proofs. Newly indexed names require fresh exact proof verification.</p>
+       <p>The milestone uses the same verified source-type numerator and targets at least 5% of all indexed theorem slots, rounded up to a whole source slot. A well-formed translation earns no proof credit. Every source-indexed theorem slot is classified syntactically: arithmetic targets accepted by the current grammar, first-order Nat statements outside that grammar, statements outside the Nat fragment, or unresolved source-indexed names. A theorem classified as Nat-only may become portable when the grammar or an interpretation grows; the classification does not assert PA unprovability. We do not count declarations outside the source index, including compiler helpers, Lean core and external packages.</p>
+       <p>A verified port needs an unchanged PA task, successful Peanis verification, a standalone replay, a Lean equivalence for the exported proposition and a proof accepted at the exact original Mathlib type. A file marked “All matched” has a match for every indexed theorem and no unresolved names. Definitions and infrastructure are tracked separately.</p>
+       <p>Every proof in Peanlib is PA. An entry awaiting a match already has a PA certificate and a Lean replay. Only a kernel check against the original Mathlib type earns exact credit. This includes definitionally equal, axiom-free types. <a href="guide.html#counterparts">See how conversion works.</a></p>
+       <div id="scopeLinks" class="links"></div>

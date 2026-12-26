@@ -1,7 +1,7 @@
 # Scope audit: which parts of Mathlib can be ported?
 
-The existing catalog is complete as a source-indexed inventory, not as an
-assessment of PA expressibility. Keep its syntax classes for compatibility and
+The versioned catalog is a named, pinned source-index inventory, not an exhaustive
+Mathlib theorem census or an assessment of PA expressibility. Keep its syntax classes for compatibility and
 layer an evidence-based scope review on top. In particular, `outside` means
 outside the current first-order Nat scanner, **not** outside Peanis, ACA0 or PA.
 
@@ -35,13 +35,25 @@ mathematical generality. Label the specialization, and never count it as exact.
 
 ## Denominators and metrics
 
-The current pinned source universe is 202,064 theorem slots (202,058 resolved
-and six unresolved), plus 55,388 other declarations. This is a fixed inventory
-coverage denominator, not a count of all PA-provable theorems. Initial syntax
-coverage: 630 accepted grammar targets, of which 626 are exact matches; 580 Nat
-statements outside the grammar; 200,848 other theorem statements unassessed for
-arithmetic expressibility. All numbers refer to Mathlib revision
+Historical catalog v1 contains 202,064 theorem slots (202,058 resolved and
+six unresolved), plus 55,388 other declarations. The versioned v2 extended
+repair preserves every v1 source row, adding 379 handwritten theorem names,
+4,797 explicitly named alias theorems and 14,427 generated additive/dual
+translated names. Its denominator is 221,667 indexed possible theorem slots
+(221,661 resolved and six unresolved), with 648 arithmetic grammar targets,
+598 Nat grammar-gap theorems and 220,415 outside-grammar theorems. The 5%
+indexed target is 11,084 exact source names; the historical v1 target was
+10,104. All numbers refer to the same Mathlib revision
 `0df444a360eaa60ab8c11dca51a86af692955474`.
+
+This is a named source-slot lower bound, not a count of PA-provable theorems
+or independent mathematical results. Aliases and generated translations are
+separately tagged declaration names, not proof credit for their origin. The
+independent source-location and server-extension evidence is documented in
+the [v2 migration audit](finite-data/catalog-v2-proposal/README.md).
+Every new exact credit still requires its full standalone PA replay and fresh
+original source-type verification. Other internal/generated theorem constants
+remain unadmitted absent explicit reviewed source provenance.
 
 Publish separate measures:
 
@@ -78,7 +90,7 @@ sibling riemann-peano project has an actual arithmetic equivalence theorem, but
 its analytic bridge uses propext, Classical.choice and Quot.sound, and the
 pinned Mertens goal remains open in PA. See `sources/scope-evidence.json` for
 concrete reviewed entries.
-The source-only audit queued 42,334 theorem slots; ingesting Lean footprints from all 257,446 resolved source declarations expands the prioritized review queue to 54,087 theorem slots. Both are heuristics, not an eligible denominator.
+The historical v1 source-only audit queued 42,334 theorem slots; its elaborated footprints from all 257,446 resolved source declarations expanded the prioritized review queue to 54,087 theorem slots. The v2 research scope is regenerated from the versioned catalog. These lane counts are heuristics, not an eligible denominator.
 
 ## Parallel encoding tranches
 
