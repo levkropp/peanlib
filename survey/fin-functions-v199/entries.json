@@ -1,0 +1,906 @@
+[
+  {
+    "source": "List.prod_drop_succ",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ (l:List G)(i:Nat)(h:i<l.length), (l.drop (i+1)).prod=(l.get ⟨i,h⟩)⁻¹*(l.drop i).prod",
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Full original arbitrary supplied group or commutative group, all finite lists/ranges. Complete actual PA finite index and range recurrence supports suffix cancellation, noncommutative telescoping, reversed telescoping with supplied commutation, and replacement as original whole-fold times correction, including out-of-range. Direct supplied group operations, arbitrary carrier itself not PA-coded.",
+    "bridge": "Peanlib.ListGroupFold.exact_prod_drop_succ",
+    "bridgeFile": "survey/fin-functions-v199/host/ListGroupFold.lean",
+    "bridgeSHA256": "8674a44557303c87e68e43f53a27f3f9dfc4116823da8bdb8e6a3dbe62d524c0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v189/host/FinNatRangeFold.lean",
+        "sha256": "5743679d283445dfa895942d2000d23f88eea893d372e6811eb77f59ed9834c2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v191/host/FinsetRangeLaws.lean",
+        "sha256": "a502f49fcf1fb977e1952cb25ce249aac01df465fcd0fb17d7268e693e3b92b2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v192/host/FinsetRangeGroup.lean",
+        "sha256": "fd95d4e0421a738334de69b38076d62619a4715d7249f86b86d86a92e8294d4f",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v194/host/RingRangeFold.lean",
+        "sha256": "8a0b5b2a57f9a1620821e7940544d66397540ba5ff5c7cf29ef84967e770ee9d",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v195/host/CastListFold.lean",
+        "sha256": "af32bef021fc45767f4e9bdcc622fe647782916fb84f79c1604b7b8caf6f6ab6",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v197/host/ListHomFold.lean",
+        "sha256": "12d4b7a0a86af6ddad9e07a184b593eb492b80f45cc895256fd2752537a4dfcc",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v198/host/ListIndexFold.lean",
+        "sha256": "6088c6d226f37578e6db580835f4fa819c25c56039824b06df9bcd0e241bc8b9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ListGroupFold.exact_prod_drop_succ",
+        "comparison_path": "survey/fin-functions-v199/host/ListGroupFold.lean",
+        "comparison_sha256": "8674a44557303c87e68e43f53a27f3f9dfc4116823da8bdb8e6a3dbe62d524c0",
+        "fresh_import_path": "survey/fin-functions-v199/host/GroupListGroupFreshNorm.lean",
+        "fresh_import_sha256": "1f797d001856975be5b9af2884186490cc91fc8c516590671dfd3d4895681e5e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ (l:List G)(i:Nat)(h:i<l.length), (l.drop (i+1)).prod=(l.get ⟨i,h⟩)⁻¹*(l.drop i).prod",
+        "fresh_import_report_path": "survey/fin-functions-v199/host/ExactImport-prod_drop_succ.log",
+        "fresh_import_report_sha256": "eb19b0ac66938e84a37f655fc403ca39397207763d02d03fc391b7a8b99105e4"
+      }
+    }
+  },
+  {
+    "source": "List.prod_range_div'",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ (n:Nat)(f:Nat→G), ((List.range n).map (fun k=>f k/f (k+1))).prod=f 0/f n",
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Full original arbitrary supplied group or commutative group, all finite lists/ranges. Complete actual PA finite index and range recurrence supports suffix cancellation, noncommutative telescoping, reversed telescoping with supplied commutation, and replacement as original whole-fold times correction, including out-of-range. Direct supplied group operations, arbitrary carrier itself not PA-coded.",
+    "bridge": "Peanlib.ListGroupFold.exact_prod_range_div'",
+    "bridgeFile": "survey/fin-functions-v199/host/ListGroupFold.lean",
+    "bridgeSHA256": "8674a44557303c87e68e43f53a27f3f9dfc4116823da8bdb8e6a3dbe62d524c0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v189/host/FinNatRangeFold.lean",
+        "sha256": "5743679d283445dfa895942d2000d23f88eea893d372e6811eb77f59ed9834c2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v191/host/FinsetRangeLaws.lean",
+        "sha256": "a502f49fcf1fb977e1952cb25ce249aac01df465fcd0fb17d7268e693e3b92b2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v192/host/FinsetRangeGroup.lean",
+        "sha256": "fd95d4e0421a738334de69b38076d62619a4715d7249f86b86d86a92e8294d4f",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v194/host/RingRangeFold.lean",
+        "sha256": "8a0b5b2a57f9a1620821e7940544d66397540ba5ff5c7cf29ef84967e770ee9d",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v195/host/CastListFold.lean",
+        "sha256": "af32bef021fc45767f4e9bdcc622fe647782916fb84f79c1604b7b8caf6f6ab6",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v197/host/ListHomFold.lean",
+        "sha256": "12d4b7a0a86af6ddad9e07a184b593eb492b80f45cc895256fd2752537a4dfcc",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v198/host/ListIndexFold.lean",
+        "sha256": "6088c6d226f37578e6db580835f4fa819c25c56039824b06df9bcd0e241bc8b9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ListGroupFold.exact_prod_range_div'",
+        "comparison_path": "survey/fin-functions-v199/host/ListGroupFold.lean",
+        "comparison_sha256": "8674a44557303c87e68e43f53a27f3f9dfc4116823da8bdb8e6a3dbe62d524c0",
+        "fresh_import_path": "survey/fin-functions-v199/host/GroupListGroupFreshNorm.lean",
+        "fresh_import_sha256": "1f797d001856975be5b9af2884186490cc91fc8c516590671dfd3d4895681e5e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ (n:Nat)(f:Nat→G), ((List.range n).map (fun k=>f k/f (k+1))).prod=f 0/f n",
+        "fresh_import_report_path": "survey/fin-functions-v199/host/ExactImport-prod_range_div'.log",
+        "fresh_import_report_sha256": "e1275b0a1f9e652b8bf1f7a48c547d3d3df1bb3a838b46cb030695172bec6702"
+      }
+    }
+  },
+  {
+    "source": "List.prod_range_div",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ (n:Nat)(f:Nat→G), ((List.range n).map (fun k=>f (k+1)/f k)).prod=f n/f 0",
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Full original arbitrary supplied group or commutative group, all finite lists/ranges. Complete actual PA finite index and range recurrence supports suffix cancellation, noncommutative telescoping, reversed telescoping with supplied commutation, and replacement as original whole-fold times correction, including out-of-range. Direct supplied group operations, arbitrary carrier itself not PA-coded.",
+    "bridge": "Peanlib.ListGroupFold.exact_prod_range_div",
+    "bridgeFile": "survey/fin-functions-v199/host/ListGroupFold.lean",
+    "bridgeSHA256": "8674a44557303c87e68e43f53a27f3f9dfc4116823da8bdb8e6a3dbe62d524c0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v189/host/FinNatRangeFold.lean",
+        "sha256": "5743679d283445dfa895942d2000d23f88eea893d372e6811eb77f59ed9834c2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v191/host/FinsetRangeLaws.lean",
+        "sha256": "a502f49fcf1fb977e1952cb25ce249aac01df465fcd0fb17d7268e693e3b92b2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v192/host/FinsetRangeGroup.lean",
+        "sha256": "fd95d4e0421a738334de69b38076d62619a4715d7249f86b86d86a92e8294d4f",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v194/host/RingRangeFold.lean",
+        "sha256": "8a0b5b2a57f9a1620821e7940544d66397540ba5ff5c7cf29ef84967e770ee9d",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v195/host/CastListFold.lean",
+        "sha256": "af32bef021fc45767f4e9bdcc622fe647782916fb84f79c1604b7b8caf6f6ab6",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v197/host/ListHomFold.lean",
+        "sha256": "12d4b7a0a86af6ddad9e07a184b593eb492b80f45cc895256fd2752537a4dfcc",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v198/host/ListIndexFold.lean",
+        "sha256": "6088c6d226f37578e6db580835f4fa819c25c56039824b06df9bcd0e241bc8b9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ListGroupFold.exact_prod_range_div",
+        "comparison_path": "survey/fin-functions-v199/host/ListGroupFold.lean",
+        "comparison_sha256": "8674a44557303c87e68e43f53a27f3f9dfc4116823da8bdb8e6a3dbe62d524c0",
+        "fresh_import_path": "survey/fin-functions-v199/host/GroupListGroupFreshNorm.lean",
+        "fresh_import_sha256": "1f797d001856975be5b9af2884186490cc91fc8c516590671dfd3d4895681e5e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ (n:Nat)(f:Nat→G), ((List.range n).map (fun k=>f (k+1)/f k)).prod=f n/f 0",
+        "fresh_import_report_path": "survey/fin-functions-v199/host/ExactImport-prod_range_div.log",
+        "fresh_import_report_sha256": "4c40ad9970448ac1917926f8dde8646bf8e8d3c973969940cccb025e3843a3d0"
+      }
+    }
+  },
+  {
+    "source": "List.prod_set'",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ (l:List G)(n:Nat)(a:G), (l.set n a).prod=l.prod*(if h:n<l.length then (l.get ⟨n,h⟩)⁻¹*a else 1)",
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Full original arbitrary supplied group or commutative group, all finite lists/ranges. Complete actual PA finite index and range recurrence supports suffix cancellation, noncommutative telescoping, reversed telescoping with supplied commutation, and replacement as original whole-fold times correction, including out-of-range. Direct supplied group operations, arbitrary carrier itself not PA-coded.",
+    "bridge": "Peanlib.ListGroupFold.exact_prod_set'",
+    "bridgeFile": "survey/fin-functions-v199/host/ListGroupFold.lean",
+    "bridgeSHA256": "8674a44557303c87e68e43f53a27f3f9dfc4116823da8bdb8e6a3dbe62d524c0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v189/host/FinNatRangeFold.lean",
+        "sha256": "5743679d283445dfa895942d2000d23f88eea893d372e6811eb77f59ed9834c2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v191/host/FinsetRangeLaws.lean",
+        "sha256": "a502f49fcf1fb977e1952cb25ce249aac01df465fcd0fb17d7268e693e3b92b2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v192/host/FinsetRangeGroup.lean",
+        "sha256": "fd95d4e0421a738334de69b38076d62619a4715d7249f86b86d86a92e8294d4f",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v194/host/RingRangeFold.lean",
+        "sha256": "8a0b5b2a57f9a1620821e7940544d66397540ba5ff5c7cf29ef84967e770ee9d",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v195/host/CastListFold.lean",
+        "sha256": "af32bef021fc45767f4e9bdcc622fe647782916fb84f79c1604b7b8caf6f6ab6",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v197/host/ListHomFold.lean",
+        "sha256": "12d4b7a0a86af6ddad9e07a184b593eb492b80f45cc895256fd2752537a4dfcc",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v198/host/ListIndexFold.lean",
+        "sha256": "6088c6d226f37578e6db580835f4fa819c25c56039824b06df9bcd0e241bc8b9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ListGroupFold.exact_prod_set'",
+        "comparison_path": "survey/fin-functions-v199/host/ListGroupFold.lean",
+        "comparison_sha256": "8674a44557303c87e68e43f53a27f3f9dfc4116823da8bdb8e6a3dbe62d524c0",
+        "fresh_import_path": "survey/fin-functions-v199/host/GroupListGroupFreshNorm.lean",
+        "fresh_import_sha256": "1f797d001856975be5b9af2884186490cc91fc8c516590671dfd3d4895681e5e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ (l:List G)(n:Nat)(a:G), (l.set n a).prod=l.prod*(if h:n<l.length then (l.get ⟨n,h⟩)⁻¹*a else 1)",
+        "fresh_import_report_path": "survey/fin-functions-v199/host/ExactImport-prod_set'.log",
+        "fresh_import_report_sha256": "6e1f5a0c287a9a756f2c20b44dd2906dd2b114529bddc712c166f5e0496fba49"
+      }
+    }
+  },
+  {
+    "source": "List.sum_drop_succ",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ (l:List G)(i:Nat)(h:i<l.length), (l.drop (i+1)).sum=-(l.get ⟨i,h⟩)+(l.drop i).sum",
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Full original arbitrary supplied group or commutative group, all finite lists/ranges. Complete actual PA finite index and range recurrence supports suffix cancellation, noncommutative telescoping, reversed telescoping with supplied commutation, and replacement as original whole-fold times correction, including out-of-range. Direct supplied group operations, arbitrary carrier itself not PA-coded.",
+    "bridge": "Peanlib.ListGroupFold.exact_sum_drop_succ",
+    "bridgeFile": "survey/fin-functions-v199/host/ListGroupFold.lean",
+    "bridgeSHA256": "8674a44557303c87e68e43f53a27f3f9dfc4116823da8bdb8e6a3dbe62d524c0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v189/host/FinNatRangeFold.lean",
+        "sha256": "5743679d283445dfa895942d2000d23f88eea893d372e6811eb77f59ed9834c2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v191/host/FinsetRangeLaws.lean",
+        "sha256": "a502f49fcf1fb977e1952cb25ce249aac01df465fcd0fb17d7268e693e3b92b2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v192/host/FinsetRangeGroup.lean",
+        "sha256": "fd95d4e0421a738334de69b38076d62619a4715d7249f86b86d86a92e8294d4f",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v194/host/RingRangeFold.lean",
+        "sha256": "8a0b5b2a57f9a1620821e7940544d66397540ba5ff5c7cf29ef84967e770ee9d",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v195/host/CastListFold.lean",
+        "sha256": "af32bef021fc45767f4e9bdcc622fe647782916fb84f79c1604b7b8caf6f6ab6",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v197/host/ListHomFold.lean",
+        "sha256": "12d4b7a0a86af6ddad9e07a184b593eb492b80f45cc895256fd2752537a4dfcc",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v198/host/ListIndexFold.lean",
+        "sha256": "6088c6d226f37578e6db580835f4fa819c25c56039824b06df9bcd0e241bc8b9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ListGroupFold.exact_sum_drop_succ",
+        "comparison_path": "survey/fin-functions-v199/host/ListGroupFold.lean",
+        "comparison_sha256": "8674a44557303c87e68e43f53a27f3f9dfc4116823da8bdb8e6a3dbe62d524c0",
+        "fresh_import_path": "survey/fin-functions-v199/host/GroupListGroupFreshNorm.lean",
+        "fresh_import_sha256": "1f797d001856975be5b9af2884186490cc91fc8c516590671dfd3d4895681e5e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ (l:List G)(i:Nat)(h:i<l.length), (l.drop (i+1)).sum=-(l.get ⟨i,h⟩)+(l.drop i).sum",
+        "fresh_import_report_path": "survey/fin-functions-v199/host/ExactImport-sum_drop_succ.log",
+        "fresh_import_report_sha256": "8ceaa89a0735dd003b5441579e0e878891ba70d10e12910a5e9ce02ef3fe5ed1"
+      }
+    }
+  },
+  {
+    "source": "List.sum_range_sub'",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ (n:Nat)(f:Nat→G), ((List.range n).map (fun k=>f k-f (k+1))).sum=f 0-f n",
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Full original arbitrary supplied group or commutative group, all finite lists/ranges. Complete actual PA finite index and range recurrence supports suffix cancellation, noncommutative telescoping, reversed telescoping with supplied commutation, and replacement as original whole-fold times correction, including out-of-range. Direct supplied group operations, arbitrary carrier itself not PA-coded.",
+    "bridge": "Peanlib.ListGroupFold.exact_sum_range_sub'",
+    "bridgeFile": "survey/fin-functions-v199/host/ListGroupFold.lean",
+    "bridgeSHA256": "8674a44557303c87e68e43f53a27f3f9dfc4116823da8bdb8e6a3dbe62d524c0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v189/host/FinNatRangeFold.lean",
+        "sha256": "5743679d283445dfa895942d2000d23f88eea893d372e6811eb77f59ed9834c2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v191/host/FinsetRangeLaws.lean",
+        "sha256": "a502f49fcf1fb977e1952cb25ce249aac01df465fcd0fb17d7268e693e3b92b2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v192/host/FinsetRangeGroup.lean",
+        "sha256": "fd95d4e0421a738334de69b38076d62619a4715d7249f86b86d86a92e8294d4f",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v194/host/RingRangeFold.lean",
+        "sha256": "8a0b5b2a57f9a1620821e7940544d66397540ba5ff5c7cf29ef84967e770ee9d",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v195/host/CastListFold.lean",
+        "sha256": "af32bef021fc45767f4e9bdcc622fe647782916fb84f79c1604b7b8caf6f6ab6",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v197/host/ListHomFold.lean",
+        "sha256": "12d4b7a0a86af6ddad9e07a184b593eb492b80f45cc895256fd2752537a4dfcc",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v198/host/ListIndexFold.lean",
+        "sha256": "6088c6d226f37578e6db580835f4fa819c25c56039824b06df9bcd0e241bc8b9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ListGroupFold.exact_sum_range_sub'",
+        "comparison_path": "survey/fin-functions-v199/host/ListGroupFold.lean",
+        "comparison_sha256": "8674a44557303c87e68e43f53a27f3f9dfc4116823da8bdb8e6a3dbe62d524c0",
+        "fresh_import_path": "survey/fin-functions-v199/host/GroupListGroupFreshNorm.lean",
+        "fresh_import_sha256": "1f797d001856975be5b9af2884186490cc91fc8c516590671dfd3d4895681e5e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ (n:Nat)(f:Nat→G), ((List.range n).map (fun k=>f k-f (k+1))).sum=f 0-f n",
+        "fresh_import_report_path": "survey/fin-functions-v199/host/ExactImport-sum_range_sub'.log",
+        "fresh_import_report_sha256": "a2c5ddbb186fbec44f339bc76cf1f5b429e12a8700761cdf76f23bbb27cb93f5"
+      }
+    }
+  },
+  {
+    "source": "List.sum_range_sub",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ (n:Nat)(f:Nat→G), ((List.range n).map (fun k=>f (k+1)-f k)).sum=f n-f 0",
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Full original arbitrary supplied group or commutative group, all finite lists/ranges. Complete actual PA finite index and range recurrence supports suffix cancellation, noncommutative telescoping, reversed telescoping with supplied commutation, and replacement as original whole-fold times correction, including out-of-range. Direct supplied group operations, arbitrary carrier itself not PA-coded.",
+    "bridge": "Peanlib.ListGroupFold.exact_sum_range_sub",
+    "bridgeFile": "survey/fin-functions-v199/host/ListGroupFold.lean",
+    "bridgeSHA256": "8674a44557303c87e68e43f53a27f3f9dfc4116823da8bdb8e6a3dbe62d524c0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v189/host/FinNatRangeFold.lean",
+        "sha256": "5743679d283445dfa895942d2000d23f88eea893d372e6811eb77f59ed9834c2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v191/host/FinsetRangeLaws.lean",
+        "sha256": "a502f49fcf1fb977e1952cb25ce249aac01df465fcd0fb17d7268e693e3b92b2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v192/host/FinsetRangeGroup.lean",
+        "sha256": "fd95d4e0421a738334de69b38076d62619a4715d7249f86b86d86a92e8294d4f",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v194/host/RingRangeFold.lean",
+        "sha256": "8a0b5b2a57f9a1620821e7940544d66397540ba5ff5c7cf29ef84967e770ee9d",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v195/host/CastListFold.lean",
+        "sha256": "af32bef021fc45767f4e9bdcc622fe647782916fb84f79c1604b7b8caf6f6ab6",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v197/host/ListHomFold.lean",
+        "sha256": "12d4b7a0a86af6ddad9e07a184b593eb492b80f45cc895256fd2752537a4dfcc",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v198/host/ListIndexFold.lean",
+        "sha256": "6088c6d226f37578e6db580835f4fa819c25c56039824b06df9bcd0e241bc8b9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ListGroupFold.exact_sum_range_sub",
+        "comparison_path": "survey/fin-functions-v199/host/ListGroupFold.lean",
+        "comparison_sha256": "8674a44557303c87e68e43f53a27f3f9dfc4116823da8bdb8e6a3dbe62d524c0",
+        "fresh_import_path": "survey/fin-functions-v199/host/GroupListGroupFreshNorm.lean",
+        "fresh_import_sha256": "1f797d001856975be5b9af2884186490cc91fc8c516590671dfd3d4895681e5e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ (n:Nat)(f:Nat→G), ((List.range n).map (fun k=>f (k+1)-f k)).sum=f n-f 0",
+        "fresh_import_report_path": "survey/fin-functions-v199/host/ExactImport-sum_range_sub.log",
+        "fresh_import_report_sha256": "44446cb50fa2dc427293e61dcd138a30aaec6664d8a6bd990af9b5c3e76da569"
+      }
+    }
+  },
+  {
+    "source": "List.sum_set'",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ (l:List G)(n:Nat)(a:G), (l.set n a).sum=l.sum+(if h:n<l.length then -(l.get ⟨n,h⟩)+a else 0)",
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Full original arbitrary supplied group or commutative group, all finite lists/ranges. Complete actual PA finite index and range recurrence supports suffix cancellation, noncommutative telescoping, reversed telescoping with supplied commutation, and replacement as original whole-fold times correction, including out-of-range. Direct supplied group operations, arbitrary carrier itself not PA-coded.",
+    "bridge": "Peanlib.ListGroupFold.exact_sum_set'",
+    "bridgeFile": "survey/fin-functions-v199/host/ListGroupFold.lean",
+    "bridgeSHA256": "8674a44557303c87e68e43f53a27f3f9dfc4116823da8bdb8e6a3dbe62d524c0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v189/host/FinNatRangeFold.lean",
+        "sha256": "5743679d283445dfa895942d2000d23f88eea893d372e6811eb77f59ed9834c2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v191/host/FinsetRangeLaws.lean",
+        "sha256": "a502f49fcf1fb977e1952cb25ce249aac01df465fcd0fb17d7268e693e3b92b2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v192/host/FinsetRangeGroup.lean",
+        "sha256": "fd95d4e0421a738334de69b38076d62619a4715d7249f86b86d86a92e8294d4f",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v194/host/RingRangeFold.lean",
+        "sha256": "8a0b5b2a57f9a1620821e7940544d66397540ba5ff5c7cf29ef84967e770ee9d",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v195/host/CastListFold.lean",
+        "sha256": "af32bef021fc45767f4e9bdcc622fe647782916fb84f79c1604b7b8caf6f6ab6",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v197/host/ListHomFold.lean",
+        "sha256": "12d4b7a0a86af6ddad9e07a184b593eb492b80f45cc895256fd2752537a4dfcc",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v198/host/ListIndexFold.lean",
+        "sha256": "6088c6d226f37578e6db580835f4fa819c25c56039824b06df9bcd0e241bc8b9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ListGroupFold.exact_sum_set'",
+        "comparison_path": "survey/fin-functions-v199/host/ListGroupFold.lean",
+        "comparison_sha256": "8674a44557303c87e68e43f53a27f3f9dfc4116823da8bdb8e6a3dbe62d524c0",
+        "fresh_import_path": "survey/fin-functions-v199/host/GroupListGroupFreshNorm.lean",
+        "fresh_import_sha256": "1f797d001856975be5b9af2884186490cc91fc8c516590671dfd3d4895681e5e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ (l:List G)(n:Nat)(a:G), (l.set n a).sum=l.sum+(if h:n<l.length then -(l.get ⟨n,h⟩)+a else 0)",
+        "fresh_import_report_path": "survey/fin-functions-v199/host/ExactImport-sum_set'.log",
+        "fresh_import_report_sha256": "66af67b973e6dae732d53ca44f93e9ec427481fd1bc5066152232ad082686cee"
+      }
+    }
+  }
+]

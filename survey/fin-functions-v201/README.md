@@ -1,0 +1,3 @@
+# Full native finite neutral and noncommutative list fold laws
+
+Twelve actual full original source signatures. All arbitrary supplied original monoid/additive monoid, without assuming commutativity. Genuine PA full finite enumeration, snoc, membership and bounded index predecessor transport establish neutral factor removal, commute with each indexed factor, and insertion/erasure under supplied commuting-prefix hypothesis. Native and actual raw source type axioms empty; independent fresh raw-only stock addDecl, actual PA receipt reach and opaque original source exclusion. No arbitrary carrier itself PA-coded. Requires v189/v191/v194/v195/v197/v198/v200 prior frozen dependencies.

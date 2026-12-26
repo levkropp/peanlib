@@ -1,0 +1,5 @@
+# Full signed_sum-convention Faulhaber finite power sum
+
+The complete unconditional first-order PA formula combines the actual prior Bernoulli graph with factorial-cleared finite coefficient arrays, binomial expansion, discrete difference and telescoping. All components are independently official-stock checked at their actual revision; exact formula premises are discharged by the linked Derives proofs. The complete pinned original Mathlib source sum_bernoulli is checked by a separate stock native fresh typed assignment, with raw dependency audit and no source proof reuse. Earlier canonical Bernoulli and rational inputs are exact immutable references; for subsequent signed cohorts, any identical positive component and its formal source are referenced by prior published path and exact SHA rather than duplicated.
+
+For the signed branch, lower-row alternating convolution is established by independent parity-masked finite matrices, exact binomial kernel correction, and signed coordinate equalities; no power-series or choice principle is imported into PA.

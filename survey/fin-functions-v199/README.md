@@ -1,0 +1,3 @@
+# Complete generic finite list group telescopes
+
+Eight full original source signatures and all finite dimensions/lists. Arbitrary original noncommutative group for suffix cancellation and forward ratio telescoping; supplied commutative group for reversed ratios and indexed replacement correction with explicit out-of-range branch. Genuine PA-certified finite range and bounded-index induction, direct supplied group fields. All native zero axioms; actual raw propext disclosed for every source; independent fresh normalized-only full source kernel typed-let, actual PA reach and opaque original source exclusion. No arbitrary carrier itself PA-coded. Requires v189/v191/v192/v194/v195/v197/v198 prior frozen dependencies.

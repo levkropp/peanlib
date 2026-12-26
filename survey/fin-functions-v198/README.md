@@ -1,0 +1,3 @@
+# Full finite generic list indexed folds
+
+Twelve complete actual original Mathlib signatures, arbitrary original supplied additive/multiplicative monoid, commutative and left-cancellative variants. Genuine PA bounded index predecessor transport and full indexed extensionality establish prefix/suffix split, take successor, replacement inside/outside range, insertion/deletion and recovery of a whole finite list from all prefix folds. All actual source raw dependencies and native proofs have zero axioms; independent fresh raw stock addDecl and opaque source exclusion, PA receipt reach pass. No arbitrary carrier itself PA-coded. Requires v189/v191/v194/v195/v197 prior frozen dependencies.

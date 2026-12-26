@@ -1,0 +1,7259 @@
+import Replay
+
+namespace FaulTransformColsBalanceEvenLinked
+set_option Elab.async false
+set_option maxRecDepth 16384
+set_option maxHeartbeats 32000000
+def target : Peanis.Form :=
+  peanis_table% "v n4
+s 0
+v n0
++ 1 2
+v n5
+= 3 4
+bot
+imp 5 6
+all 7
+imp 8 6
+z
+s 10
++ 11 2
+v n1
+* 11 13
+s 14
+= 12 15
+imp 16 6
+all 17
+imp 18 6
+v n2
+* 2 15
++ 21 10
+= 20 22
+imp 23 6
+all 24
+imp 25 6
+imp 26 6
+imp 19 27
+imp 28 6
+s 4
++ 30 2
+v n8
+s 32
+* 33 13
+s 34
+= 31 35
+imp 36 6
+all 37
+imp 38 6
+* 2 35
++ 40 4
+= 20 41
+imp 42 6
+all 43
+imp 44 6
+imp 45 6
+imp 39 46
+imp 47 6
+s 13
++ 49 2
+v n9
+= 50 51
+imp 52 6
+all 53
+imp 54 6
+s 20
++ 56 2
+v n3
+s 58
+* 59 0
+s 60
+= 57 61
+imp 62 6
+all 63
+imp 64 6
+* 2 61
++ 66 20
+= 4 67
+imp 68 6
+all 69
+imp 70 6
+imp 71 6
+imp 65 72
+imp 73 6
+v n16
+s 75
++ 76 2
+= 77 32
+imp 78 6
+all 79
+imp 80 6
+= 2 10
+imp 81 82
++ 32 2
+= 84 75
+imp 85 6
+all 86
+imp 87 6
+v n11
++ 89 58
+v n19
+= 90 91
+s 11
++ 93 2
+= 94 15
+imp 95 6
+all 96
+imp 97 6
++ 21 11
+= 20 99
+imp 100 6
+all 101
+imp 102 6
+imp 103 6
+imp 98 104
+imp 105 6
+v n24
+= 57 107
+imp 108 6
+all 109
+imp 110 6
+* 56 58
+s 112
+= 50 113
+imp 114 6
+all 115
+imp 116 6
+* 2 113
++ 118 13
+= 0 119
+imp 120 6
+all 121
+imp 122 6
+imp 123 6
+imp 117 124
+imp 125 6
+* 56 13
+s 127
++ 128 2
+s 56
+* 130 58
+s 131
+= 129 132
+imp 133 6
+all 134
+imp 135 6
+* 2 132
++ 137 127
+= 0 138
+imp 139 6
+all 140
+imp 141 6
+imp 142 6
+imp 136 143
+imp 144 6
+imp 126 145
+imp 111 146
+all 147
+all 148
+v n22
+s 150
+* 151 13
+s 152
+= 31 153
+imp 154 6
+all 155
+imp 156 6
+* 2 153
++ 158 4
+= 20 159
+imp 160 6
+all 161
+imp 162 6
+imp 163 6
+imp 157 164
+imp 165 6
+imp 166 6
+imp 149 167
+imp 168 6
+imp 169 6
+imp 106 170
+imp 171 6
+imp 172 6
+all 173
+imp 174 6
+imp 175 6
+all 176
+imp 177 6
+= 57 75
+imp 179 6
+all 180
+imp 181 6
+imp 182 146
+all 183
+all 184
+v n14
+s 186
+* 187 13
+s 188
+= 3 189
+imp 190 6
+all 191
+imp 192 6
+* 2 189
++ 194 0
+= 20 195
+imp 196 6
+all 197
+imp 198 6
+imp 199 6
+imp 193 200
+imp 201 6
+imp 202 6
+imp 185 203
+imp 204 6
+imp 205 6
+imp 106 206
+imp 207 6
+imp 208 6
+all 209
+imp 210 6
+imp 211 6
+all 212
+imp 213 6
+= 57 32
+imp 215 6
+all 216
+imp 217 6
+imp 218 146
+all 219
+all 220
++ 59 2
+v n6
+s 223
+* 224 13
+s 225
+= 222 226
+imp 227 6
+all 228
+imp 229 6
+* 2 226
++ 231 58
+= 20 232
+imp 233 6
+all 234
+imp 235 6
+imp 236 6
+imp 230 237
+imp 238 6
+imp 239 6
+imp 221 240
+imp 241 6
+imp 242 6
+imp 106 243
+imp 244 6
+imp 245 6
+all 246
+imp 247 6
+imp 248 6
+all 249
+imp 250 6
+* 13 2
+* 252 0
+= 253 20
+imp 254 6
+imp 251 255
+imp 256 6
+imp 257 6
+imp 214 258
+imp 259 6
+imp 260 6
+imp 178 261
+imp 262 6
+imp 263 6
+imp 92 264
+imp 265 6
+imp 266 6
+all 267
+imp 268 6
+imp 269 6
+all 270
+imp 271 6
+imp 272 6
+all 273
+imp 274 6
+imp 275 6
+all 276
+imp 277 6
+imp 88 278
+imp 279 6
+imp 83 280
+imp 281 6
++ 2 2
+= 32 283
+imp 284 6
+all 285
+imp 286 6
+= 20 2
+imp 287 288
+imp 287 6
+= 20 10
+imp 290 291
+imp 292 6
+imp 289 293
+imp 294 6
+imp 295 6
+imp 282 296
+imp 297 6
+imp 298 6
+all 299
+imp 300 6
+v n7
+s 302
++ 303 2
+v n13
+= 304 305
+imp 306 6
+all 307
+imp 308 6
+imp 309 82
++ 305 2
+= 311 302
+imp 312 6
+all 313
+imp 314 6
++ 75 58
+v n10
+= 316 317
+v n15
+= 57 319
+imp 320 6
+all 321
+imp 322 6
+imp 323 146
+all 324
+all 325
+s 305
+* 327 13
+s 328
+= 31 329
+imp 330 6
+all 331
+imp 332 6
+* 2 329
++ 334 4
+= 20 335
+imp 336 6
+all 337
+imp 338 6
+imp 339 6
+imp 333 340
+imp 341 6
+imp 342 6
+imp 326 343
+imp 344 6
+imp 345 6
+imp 106 346
+imp 347 6
+imp 348 6
+all 349
+imp 350 6
+imp 351 6
+all 352
+imp 353 6
+v n21
+= 57 355
+imp 356 6
+all 357
+imp 358 6
+imp 359 146
+all 360
+all 361
+s 91
+* 363 13
+s 364
+= 3 365
+imp 366 6
+all 367
+imp 368 6
+* 2 365
++ 370 0
+= 20 371
+imp 372 6
+all 373
+imp 374 6
+imp 375 6
+imp 369 376
+imp 377 6
+imp 378 6
+imp 362 379
+imp 380 6
+imp 381 6
+imp 106 382
+imp 383 6
+imp 384 6
+all 385
+imp 386 6
+imp 387 6
+all 388
+imp 389 6
+imp 390 258
+imp 391 6
+imp 392 6
+imp 354 393
+imp 394 6
+imp 395 6
+imp 318 396
+imp 397 6
+imp 398 6
+all 399
+imp 400 6
+imp 401 6
+all 402
+imp 403 6
+imp 404 6
+all 405
+imp 406 6
+imp 407 6
+all 408
+imp 409 6
+imp 315 410
+imp 411 6
+imp 310 412
+imp 413 6
+= 58 252
+imp 415 6
+imp 414 416
+imp 417 6
+imp 418 6
+imp 301 419
+imp 420 6
+imp 421 6
+all 422
+imp 423 6
+imp 424 6
+all 425
+imp 426 6
+s 89
+* 428 186
+s 429
+= 50 430
+imp 431 6
+all 432
+imp 433 6
+* 2 430
++ 435 13
+= 319 436
+imp 437 6
+all 438
+imp 439 6
+imp 440 6
+imp 434 441
+imp 442 6
+= 20 252
+imp 444 6
+imp 443 445
+imp 446 6
+imp 447 6
+imp 427 448
+imp 449 6
+imp 450 6
+all 451
+imp 452 6
+imp 453 6
+all 454
+imp 455 6
++ 20 13
+s 457
++ 458 2
+s 59
+* 460 0
+s 461
+= 459 462
+imp 463 6
+all 464
+imp 465 6
+* 2 462
++ 467 457
+= 4 468
+imp 469 6
+all 470
+imp 471 6
+imp 472 6
+imp 466 473
+imp 474 6
+imp 475 6
+imp 456 476
+imp 477 6
+imp 478 6
+imp 74 479
+imp 480 6
+imp 481 6
+all 482
+imp 483 6
+imp 484 6
+all 485
+imp 486 6
+imp 55 487
+all 488
+imp 489 6
+imp 48 490
+imp 491 6
+imp 492 6
+imp 29 493
+imp 494 6
+imp 495 6
+all 496
+imp 497 6
+imp 498 6
+all 499
+imp 500 6
+= 3 35
+imp 502 6
+all 503
+imp 504 6
++ 40 0
+= 20 506
+imp 507 6
+all 508
+imp 509 6
+imp 510 6
+imp 505 511
+imp 512 6
+imp 290 288
+imp 287 291
+imp 515 6
+imp 514 516
+imp 517 6
+imp 518 6
+imp 282 519
+imp 520 6
+imp 521 6
+all 522
+imp 523 6
+imp 524 419
+imp 525 6
+imp 526 6
+all 527
+imp 528 6
+imp 529 6
+all 530
+imp 531 6
+imp 532 448
+imp 533 6
+imp 534 6
+all 535
+imp 536 6
+imp 537 6
+all 538
+imp 539 6
+imp 540 476
+imp 541 6
+imp 542 6
+imp 74 543
+imp 544 6
+imp 545 6
+all 546
+imp 547 6
+imp 548 6
+all 549
+imp 550 6
+imp 55 551
+all 552
+imp 553 6
+imp 513 554
+imp 555 6
+imp 556 6
+imp 29 557
+imp 558 6
+imp 559 6
+all 560
+imp 561 6
+imp 562 6
+all 563
+imp 564 6
+* 224 51
+s 566
+= 57 567
+imp 568 6
+all 569
+imp 570 6
+* 2 567
++ 572 20
+= 317 573
+imp 574 6
+all 575
+imp 576 6
+imp 577 6
+imp 571 578
+imp 579 6
++ 33 2
+= 581 223
+imp 582 6
+all 583
+imp 584 6
+imp 585 82
++ 223 2
+= 587 32
+imp 588 6
+all 589
+imp 590 6
++ 51 58
+= 592 89
+= 31 189
+imp 594 6
+all 595
+imp 596 6
++ 194 4
+= 20 598
+imp 599 6
+all 600
+imp 601 6
+imp 602 6
+imp 597 603
+imp 604 6
+imp 605 6
+imp 185 606
+imp 607 6
+imp 608 6
+imp 106 609
+imp 610 6
+imp 611 6
+all 612
+imp 613 6
+imp 614 6
+all 615
+imp 616 6
+= 57 186
+imp 618 6
+all 619
+imp 620 6
+imp 621 146
+all 622
+all 623
+v n12
+s 625
+* 626 13
+s 627
+= 3 628
+imp 629 6
+all 630
+imp 631 6
+* 2 628
++ 633 0
+= 20 634
+imp 635 6
+all 636
+imp 637 6
+imp 638 6
+imp 632 639
+imp 640 6
+imp 641 6
+imp 624 642
+imp 643 6
+imp 644 6
+imp 106 645
+imp 646 6
+imp 647 6
+all 648
+imp 649 6
+imp 650 6
+all 651
+imp 652 6
+imp 653 258
+imp 654 6
+imp 655 6
+imp 617 656
+imp 657 6
+imp 658 6
+imp 593 659
+imp 660 6
+imp 661 6
+all 662
+imp 663 6
+imp 664 6
+all 665
+imp 666 6
+imp 667 6
+all 668
+imp 669 6
+imp 670 6
+all 671
+imp 672 6
+imp 591 673
+imp 674 6
+imp 586 675
+imp 676 6
+imp 677 445
+imp 678 6
+imp 679 6
+imp 580 680
+imp 681 6
+imp 682 6
+all 683
+imp 684 6
+imp 685 6
+all 686
+imp 687 6
++ 20 2
+= 689 13
+imp 688 690
+imp 565 691
+imp 501 692
+imp 9 693
+all 694
+all 695
+all 696
+all 697
+= 31 226
+imp 699 6
+all 700
+imp 701 6
++ 231 4
+= 20 703
+imp 704 6
+all 705
+imp 706 6
+imp 707 6
+imp 702 708
+imp 709 6
+= 50 302
+imp 711 6
+all 712
+imp 713 6
+= 222 628
+imp 715 6
+all 716
+imp 717 6
++ 633 58
+= 20 719
+imp 720 6
+all 721
+imp 722 6
+imp 723 6
+imp 718 724
+imp 725 6
+= 50 305
+imp 727 6
+all 728
+imp 729 6
+v n20
+s 731
++ 732 2
+= 733 32
+imp 734 6
+all 735
+imp 736 6
+imp 737 82
+= 84 731
+imp 739 6
+all 740
+imp 741 6
+v n23
+= 90 743
+v n28
+= 57 745
+imp 746 6
+all 747
+imp 748 6
+imp 749 146
+all 750
+all 751
+v n26
+s 753
+* 754 13
+s 755
+= 31 756
+imp 757 6
+all 758
+imp 759 6
+* 2 756
++ 761 4
+= 20 762
+imp 763 6
+all 764
+imp 765 6
+imp 766 6
+imp 760 767
+imp 768 6
+imp 769 6
+imp 752 770
+imp 771 6
+imp 772 6
+imp 106 773
+imp 774 6
+imp 775 6
+all 776
+imp 777 6
+imp 778 6
+all 779
+imp 780 6
+imp 781 261
+imp 782 6
+imp 783 6
+imp 744 784
+imp 785 6
+imp 786 6
+all 787
+imp 788 6
+imp 789 6
+all 790
+imp 791 6
+imp 792 6
+all 793
+imp 794 6
+imp 795 6
+all 796
+imp 797 6
+imp 742 798
+imp 799 6
+imp 738 800
+imp 801 6
+imp 802 296
+imp 803 6
+imp 804 6
+all 805
+imp 806 6
+= 304 625
+imp 808 6
+all 809
+imp 810 6
+imp 811 82
++ 625 2
+= 813 302
+imp 814 6
+all 815
+imp 816 6
++ 319 58
+= 818 317
+= 57 731
+imp 820 6
+all 821
+imp 822 6
+imp 823 146
+all 824
+all 825
+v n18
+s 827
+* 828 13
+s 829
+= 3 830
+imp 831 6
+all 832
+imp 833 6
+* 2 830
++ 835 0
+= 20 836
+imp 837 6
+all 838
+imp 839 6
+imp 840 6
+imp 834 841
+imp 842 6
+imp 843 6
+imp 826 844
+imp 845 6
+imp 846 6
+imp 106 847
+imp 848 6
+imp 849 6
+all 850
+imp 851 6
+imp 852 6
+all 853
+imp 854 6
+imp 855 258
+imp 856 6
+imp 857 6
+imp 354 858
+imp 859 6
+imp 860 6
+imp 819 861
+imp 862 6
+imp 863 6
+all 864
+imp 865 6
+imp 866 6
+all 867
+imp 868 6
+imp 869 6
+all 870
+imp 871 6
+imp 872 6
+all 873
+imp 874 6
+imp 817 875
+imp 876 6
+imp 812 877
+imp 878 6
+imp 879 416
+imp 880 6
+imp 881 6
+imp 807 882
+imp 883 6
+imp 884 6
+all 885
+imp 886 6
+imp 887 6
+all 888
+imp 889 6
+s 317
+* 891 827
+s 892
+= 50 893
+imp 894 6
+all 895
+imp 896 6
+* 2 893
++ 898 13
+= 91 899
+imp 900 6
+all 901
+imp 902 6
+imp 903 6
+imp 897 904
+imp 905 6
+imp 906 445
+imp 907 6
+imp 908 6
+imp 890 909
+imp 910 6
+imp 911 6
+all 912
+imp 913 6
+imp 914 6
+all 915
+imp 916 6
+imp 917 476
+imp 918 6
+imp 919 6
+imp 74 920
+imp 921 6
+imp 922 6
+all 923
+imp 924 6
+imp 925 6
+all 926
+imp 927 6
+imp 730 928
+all 929
+imp 930 6
+imp 726 931
+imp 932 6
+imp 933 6
+imp 29 934
+imp 935 6
+imp 936 6
+all 937
+imp 938 6
+imp 939 6
+all 940
+imp 941 6
+imp 942 476
+imp 943 6
+imp 944 6
+imp 74 945
+imp 946 6
+imp 947 6
+all 948
+imp 949 6
+imp 950 6
+all 951
+imp 952 6
+imp 714 953
+all 954
+imp 955 6
+imp 710 956
+imp 957 6
+imp 958 6
+imp 29 959
+imp 960 6
+imp 961 6
+all 962
+imp 963 6
+imp 964 6
+all 965
+imp 966 6
+= 3 226
+imp 968 6
+all 969
+imp 970 6
++ 231 0
+= 20 972
+imp 973 6
+all 974
+imp 975 6
+imp 976 6
+imp 971 977
+imp 978 6
+imp 802 519
+imp 980 6
+imp 981 6
+all 982
+imp 983 6
+imp 984 882
+imp 985 6
+imp 986 6
+all 987
+imp 988 6
+imp 989 6
+all 990
+imp 991 6
+imp 992 909
+imp 993 6
+imp 994 6
+all 995
+imp 996 6
+imp 997 6
+all 998
+imp 999 6
+imp 1000 476
+imp 1001 6
+imp 1002 6
+imp 74 1003
+imp 1004 6
+imp 1005 6
+all 1006
+imp 1007 6
+imp 1008 6
+all 1009
+imp 1010 6
+imp 730 1011
+all 1012
+imp 1013 6
+imp 726 1014
+imp 1015 6
+imp 1016 6
+imp 29 1017
+imp 1018 6
+imp 1019 6
+all 1020
+imp 1021 6
+imp 1022 6
+all 1023
+imp 1024 6
+imp 1025 476
+imp 1026 6
+imp 1027 6
+imp 74 1028
+imp 1029 6
+imp 1030 6
+all 1031
+imp 1032 6
+imp 1033 6
+all 1034
+imp 1035 6
+imp 714 1036
+all 1037
+imp 1038 6
+imp 979 1039
+imp 1040 6
+imp 1041 6
+imp 29 1042
+imp 1043 6
+imp 1044 6
+all 1045
+imp 1046 6
+imp 1047 6
+all 1048
+imp 1049 6
+* 30 305
+s 1051
+= 57 1052
+imp 1053 6
+all 1054
+imp 1055 6
+* 2 1052
++ 1057 20
+= 186 1058
+imp 1059 6
+all 1060
+imp 1061 6
+imp 1062 6
+imp 1056 1063
+imp 1064 6
++ 626 2
+= 1066 4
+imp 1067 6
+all 1068
+imp 1069 6
+imp 1070 82
++ 4 2
+= 1072 625
+imp 1073 6
+all 1074
+imp 1075 6
++ 32 58
+= 1077 319
+= 31 830
+imp 1079 6
+all 1080
+imp 1081 6
++ 835 4
+= 20 1083
+imp 1084 6
+all 1085
+imp 1086 6
+imp 1087 6
+imp 1082 1088
+imp 1089 6
+imp 1090 6
+imp 826 1091
+imp 1092 6
+imp 1093 6
+imp 106 1094
+imp 1095 6
+imp 1096 6
+all 1097
+imp 1098 6
+imp 1099 6
+all 1100
+imp 1101 6
+= 57 305
+imp 1103 6
+all 1104
+imp 1105 6
+imp 1106 146
+all 1107
+all 1108
+* 428 13
+s 1110
+= 3 1111
+imp 1112 6
+all 1113
+imp 1114 6
+* 2 1111
++ 1116 0
+= 20 1117
+imp 1118 6
+all 1119
+imp 1120 6
+imp 1121 6
+imp 1115 1122
+imp 1123 6
+imp 1124 6
+imp 1109 1125
+imp 1126 6
+imp 1127 6
+imp 106 1128
+imp 1129 6
+imp 1130 6
+all 1131
+imp 1132 6
+imp 1133 6
+all 1134
+imp 1135 6
+imp 1136 258
+imp 1137 6
+imp 1138 6
+imp 1102 1139
+imp 1140 6
+imp 1141 6
+imp 1078 1142
+imp 1143 6
+imp 1144 6
+all 1145
+imp 1146 6
+imp 1147 6
+all 1148
+imp 1149 6
+imp 1150 6
+all 1151
+imp 1152 6
+imp 1153 6
+all 1154
+imp 1155 6
+imp 1076 1156
+imp 1157 6
+imp 1071 1158
+imp 1159 6
+imp 1160 445
+imp 1161 6
+imp 1162 6
+imp 1065 1163
+imp 1164 6
+imp 1165 6
+all 1166
+imp 1167 6
+imp 1168 6
+all 1169
+imp 1170 6
+imp 1171 476
+imp 1172 6
+imp 1173 6
+imp 74 1174
+imp 1175 6
+imp 1176 6
+all 1177
+imp 1178 6
+imp 1179 6
+all 1180
+imp 1181 6
+imp 714 1182
+all 1183
+imp 1184 6
+imp 239 1185
+imp 1186 6
+imp 1187 6
+imp 29 1188
+imp 1189 6
+imp 1190 6
+all 1191
+imp 1192 6
+imp 1193 6
+all 1194
+imp 1195 6
+imp 1196 690
+imp 1050 1197
+imp 967 1198
+all 1199
+all 1200
+all 1201
+imp 698 1202
+all 1203
+all 1204
+all 1205
+all 1206
+= 4 283
+imp 1208 6
+all 1209
+imp 1210 6
+* 303 13
+s 1212
+= 31 1213
+imp 1214 6
+all 1215
+imp 1216 6
+* 2 1213
++ 1218 4
+= 20 1219
+imp 1220 6
+all 1221
+imp 1222 6
+imp 1223 6
+imp 1217 1224
+imp 1225 6
+= 50 32
+imp 1227 6
+all 1228
+imp 1229 6
+s 319
++ 1231 2
+= 1232 32
+imp 1233 6
+all 1234
+imp 1235 6
+imp 1236 82
+= 84 319
+imp 1238 6
+all 1239
+imp 1240 6
+= 90 827
+= 57 743
+imp 1243 6
+all 1244
+imp 1245 6
+imp 1246 146
+all 1247
+all 1248
+s 355
+* 1250 13
+s 1251
+= 31 1252
+imp 1253 6
+all 1254
+imp 1255 6
+* 2 1252
++ 1257 4
+= 20 1258
+imp 1259 6
+all 1260
+imp 1261 6
+imp 1262 6
+imp 1256 1263
+imp 1264 6
+imp 1265 6
+imp 1249 1266
+imp 1267 6
+imp 1268 6
+imp 106 1269
+imp 1270 6
+imp 1271 6
+all 1272
+imp 1273 6
+imp 1274 6
+all 1275
+imp 1276 6
+imp 1277 261
+imp 1278 6
+imp 1279 6
+imp 1242 1280
+imp 1281 6
+imp 1282 6
+all 1283
+imp 1284 6
+imp 1285 6
+all 1286
+imp 1287 6
+imp 1288 6
+all 1289
+imp 1290 6
+imp 1291 6
+all 1292
+imp 1293 6
+imp 1241 1294
+imp 1295 6
+imp 1237 1296
+imp 1297 6
+imp 1298 296
+imp 1299 6
+imp 1300 6
+all 1301
+imp 1302 6
+imp 1303 419
+imp 1304 6
+imp 1305 6
+all 1306
+imp 1307 6
+imp 1308 6
+all 1309
+imp 1310 6
+* 428 305
+s 1312
+= 50 1313
+imp 1314 6
+all 1315
+imp 1316 6
+* 2 1313
++ 1318 13
+= 186 1319
+imp 1320 6
+all 1321
+imp 1322 6
+imp 1323 6
+imp 1317 1324
+imp 1325 6
+imp 1326 445
+imp 1327 6
+imp 1328 6
+imp 1311 1329
+imp 1330 6
+imp 1331 6
+all 1332
+imp 1333 6
+imp 1334 6
+all 1335
+imp 1336 6
+imp 1337 476
+imp 1338 6
+imp 1339 6
+imp 74 1340
+imp 1341 6
+imp 1342 6
+all 1343
+imp 1344 6
+imp 1345 6
+all 1346
+imp 1347 6
+imp 1230 1348
+all 1349
+imp 1350 6
+imp 1226 1351
+imp 1352 6
+imp 1353 6
+imp 29 1354
+imp 1355 6
+imp 1356 6
+all 1357
+imp 1358 6
+imp 1359 6
+all 1360
+imp 1361 6
+= 3 1213
+imp 1363 6
+all 1364
+imp 1365 6
++ 1218 0
+= 20 1367
+imp 1368 6
+all 1369
+imp 1370 6
+imp 1371 6
+imp 1366 1372
+imp 1373 6
+imp 1298 519
+imp 1375 6
+imp 1376 6
+all 1377
+imp 1378 6
+imp 1379 419
+imp 1380 6
+imp 1381 6
+all 1382
+imp 1383 6
+imp 1384 6
+all 1385
+imp 1386 6
+imp 1387 1329
+imp 1388 6
+imp 1389 6
+all 1390
+imp 1391 6
+imp 1392 6
+all 1393
+imp 1394 6
+imp 1395 476
+imp 1396 6
+imp 1397 6
+imp 74 1398
+imp 1399 6
+imp 1400 6
+all 1401
+imp 1402 6
+imp 1403 6
+all 1404
+imp 1405 6
+imp 1230 1406
+all 1407
+imp 1408 6
+imp 1374 1409
+imp 1410 6
+imp 1411 6
+imp 29 1412
+imp 1413 6
+imp 1414 6
+all 1415
+imp 1416 6
+imp 1417 6
+all 1418
+imp 1419 6
+* 224 32
+s 1421
+= 57 1422
+imp 1423 6
+all 1424
+imp 1425 6
+* 2 1422
++ 1427 20
+= 51 1428
+imp 1429 6
+all 1430
+imp 1431 6
+imp 1432 6
+imp 1426 1433
+imp 1434 6
+= 304 223
+imp 1436 6
+all 1437
+imp 1438 6
+imp 1439 82
+= 587 302
+imp 1441 6
+all 1442
+imp 1443 6
+= 592 317
+imp 354 656
+imp 1446 6
+imp 1447 6
+imp 1445 1448
+imp 1449 6
+imp 1450 6
+all 1451
+imp 1452 6
+imp 1453 6
+all 1454
+imp 1455 6
+imp 1456 6
+all 1457
+imp 1458 6
+imp 1459 6
+all 1460
+imp 1461 6
+imp 1444 1462
+imp 1463 6
+imp 1440 1464
+imp 1465 6
+imp 1466 445
+imp 1467 6
+imp 1468 6
+imp 1435 1469
+imp 1470 6
+imp 1471 6
+all 1472
+imp 1473 6
+imp 1474 6
+all 1475
+imp 1476 6
+imp 1477 690
+imp 1420 1478
+imp 1362 1479
+imp 1211 1480
+imp 9 1481
+all 1482
+all 1483
+all 1484
+all 1485
+all 1486
+all 1487
+all 1488
+= 0 283
+imp 1490 6
+all 1491
+imp 1492 6
+= 222 1111
+imp 1494 6
+all 1495
+imp 1496 6
++ 1116 58
+= 20 1498
+imp 1499 6
+all 1500
+imp 1501 6
+imp 1502 6
+imp 1497 1503
+imp 1504 6
+= 50 625
+imp 1506 6
+all 1507
+imp 1508 6
++ 363 2
+= 1510 32
+imp 1511 6
+all 1512
+imp 1513 6
+imp 1514 82
+= 84 91
+imp 1516 6
+all 1517
+imp 1518 6
+= 90 150
+v n27
+= 57 1521
+imp 1522 6
+all 1523
+imp 1524 6
+imp 1525 146
+all 1526
+all 1527
+v n25
+s 1529
+* 1530 13
+s 1531
+= 31 1532
+imp 1533 6
+all 1534
+imp 1535 6
+* 2 1532
++ 1537 4
+= 20 1538
+imp 1539 6
+all 1540
+imp 1541 6
+imp 1542 6
+imp 1536 1543
+imp 1544 6
+imp 1545 6
+imp 1528 1546
+imp 1547 6
+imp 1548 6
+imp 106 1549
+imp 1550 6
+imp 1551 6
+all 1552
+imp 1553 6
+imp 1554 6
+all 1555
+imp 1556 6
+imp 1557 261
+imp 1558 6
+imp 1559 6
+imp 1520 1560
+imp 1561 6
+imp 1562 6
+all 1563
+imp 1564 6
+imp 1565 6
+all 1566
+imp 1567 6
+imp 1568 6
+all 1569
+imp 1570 6
+imp 1571 6
+all 1572
+imp 1573 6
+imp 1519 1574
+imp 1575 6
+imp 1515 1576
+imp 1577 6
+imp 1578 296
+imp 1579 6
+imp 1580 6
+all 1581
+imp 1582 6
+imp 1583 882
+imp 1584 6
+imp 1585 6
+all 1586
+imp 1587 6
+imp 1588 6
+all 1589
+imp 1590 6
+v n17
+* 891 1592
+s 1593
+= 50 1594
+imp 1595 6
+all 1596
+imp 1597 6
+* 2 1594
++ 1599 13
+= 827 1600
+imp 1601 6
+all 1602
+imp 1603 6
+imp 1604 6
+imp 1598 1605
+imp 1606 6
+imp 1607 445
+imp 1608 6
+imp 1609 6
+imp 1591 1610
+imp 1611 6
+imp 1612 6
+all 1613
+imp 1614 6
+imp 1615 6
+all 1616
+imp 1617 6
+imp 1618 476
+imp 1619 6
+imp 1620 6
+imp 74 1621
+imp 1622 6
+imp 1623 6
+all 1624
+imp 1625 6
+imp 1626 6
+all 1627
+imp 1628 6
+imp 1509 1629
+all 1630
+imp 1631 6
+imp 1505 1632
+imp 1633 6
+imp 1634 6
+imp 29 1635
+imp 1636 6
+imp 1637 6
+all 1638
+imp 1639 6
+imp 1640 6
+all 1641
+imp 1642 6
+imp 1643 476
+imp 1644 6
+imp 1645 6
+imp 74 1646
+imp 1647 6
+imp 1648 6
+all 1649
+imp 1650 6
+imp 1651 6
+all 1652
+imp 1653 6
+imp 714 1654
+all 1655
+imp 1656 6
+imp 710 1657
+imp 1658 6
+imp 1659 6
+imp 29 1660
+imp 1661 6
+imp 1662 6
+all 1663
+imp 1664 6
+imp 1665 6
+all 1666
+imp 1667 6
+imp 1578 519
+imp 1669 6
+imp 1670 6
+all 1671
+imp 1672 6
+imp 1673 882
+imp 1674 6
+imp 1675 6
+all 1676
+imp 1677 6
+imp 1678 6
+all 1679
+imp 1680 6
+imp 1681 1610
+imp 1682 6
+imp 1683 6
+all 1684
+imp 1685 6
+imp 1686 6
+all 1687
+imp 1688 6
+imp 1689 476
+imp 1690 6
+imp 1691 6
+imp 74 1692
+imp 1693 6
+imp 1694 6
+all 1695
+imp 1696 6
+imp 1697 6
+all 1698
+imp 1699 6
+imp 1509 1700
+all 1701
+imp 1702 6
+imp 1505 1703
+imp 1704 6
+imp 1705 6
+imp 29 1706
+imp 1707 6
+imp 1708 6
+all 1709
+imp 1710 6
+imp 1711 6
+all 1712
+imp 1713 6
+imp 1714 476
+imp 1715 6
+imp 1716 6
+imp 74 1717
+imp 1718 6
+imp 1719 6
+all 1720
+imp 1721 6
+imp 1722 6
+all 1723
+imp 1724 6
+imp 714 1725
+all 1726
+imp 1727 6
+imp 979 1728
+imp 1729 6
+imp 1730 6
+imp 29 1731
+imp 1732 6
+imp 1733 6
+all 1734
+imp 1735 6
+imp 1736 6
+all 1737
+imp 1738 6
+* 30 625
+s 1740
+= 57 1741
+imp 1742 6
+all 1743
+imp 1744 6
+* 2 1741
++ 1746 20
+= 305 1747
+imp 1748 6
+all 1749
+imp 1750 6
+imp 1751 6
+imp 1745 1752
+imp 1753 6
++ 428 2
+= 1755 4
+imp 1756 6
+all 1757
+imp 1758 6
+imp 1759 82
+= 1072 89
+imp 1761 6
+all 1762
+imp 1763 6
+= 1077 186
+= 57 91
+imp 1766 6
+all 1767
+imp 1768 6
+imp 1769 146
+all 1770
+all 1771
+s 1592
+* 1773 13
+s 1774
+= 31 1775
+imp 1776 6
+all 1777
+imp 1778 6
+* 2 1775
++ 1780 4
+= 20 1781
+imp 1782 6
+all 1783
+imp 1784 6
+imp 1785 6
+imp 1779 1786
+imp 1787 6
+imp 1788 6
+imp 1772 1789
+imp 1790 6
+imp 1791 6
+imp 106 1792
+imp 1793 6
+imp 1794 6
+all 1795
+imp 1796 6
+imp 1797 6
+all 1798
+imp 1799 6
+imp 1800 1139
+imp 1801 6
+imp 1802 6
+imp 1765 1803
+imp 1804 6
+imp 1805 6
+all 1806
+imp 1807 6
+imp 1808 6
+all 1809
+imp 1810 6
+imp 1811 6
+all 1812
+imp 1813 6
+imp 1814 6
+all 1815
+imp 1816 6
+imp 1764 1817
+imp 1818 6
+imp 1760 1819
+imp 1820 6
+imp 1821 445
+imp 1822 6
+imp 1823 6
+imp 1754 1824
+imp 1825 6
+imp 1826 6
+all 1827
+imp 1828 6
+imp 1829 6
+all 1830
+imp 1831 6
+imp 1832 476
+imp 1833 6
+imp 1834 6
+imp 74 1835
+imp 1836 6
+imp 1837 6
+all 1838
+imp 1839 6
+imp 1840 6
+all 1841
+imp 1842 6
+imp 714 1843
+all 1844
+imp 1845 6
+imp 239 1846
+imp 1847 6
+imp 1848 6
+imp 29 1849
+imp 1850 6
+imp 1851 6
+all 1852
+imp 1853 6
+imp 1854 6
+all 1855
+imp 1856 6
+imp 1857 690
+imp 1739 1858
+imp 1668 1859
+imp 1493 1860
+all 1861
+all 1862
+all 1863
+all 1864
+all 1865
+all 1866
+imp 1489 1867
+imp 1207 1868"
+noncomputable def certificate : Peanis.Proof :=
+  peanis_table% "v n4
+s 0
+v n0
++ 1 2
+v n5
+= 3 4
+bot
+imp 5 6
+all 7
+imp 8 6
+z
+s 10
++ 11 2
+v n1
+* 11 13
+s 14
+= 12 15
+imp 16 6
+all 17
+imp 18 6
+v n2
+* 2 15
++ 21 10
+= 20 22
+imp 23 6
+all 24
+imp 25 6
+imp 26 6
+imp 19 27
+imp 28 6
+s 4
++ 30 2
+v n8
+s 32
+* 33 13
+s 34
+= 31 35
+imp 36 6
+all 37
+imp 38 6
+* 2 35
++ 40 4
+= 20 41
+imp 42 6
+all 43
+imp 44 6
+imp 45 6
+imp 39 46
+imp 47 6
+s 13
++ 49 2
+v n9
+= 50 51
+imp 52 6
+all 53
+imp 54 6
+s 20
++ 56 2
+v n3
+s 58
+* 59 0
+s 60
+= 57 61
+imp 62 6
+all 63
+imp 64 6
+* 2 61
++ 66 20
+= 4 67
+imp 68 6
+all 69
+imp 70 6
+imp 71 6
+imp 65 72
+imp 73 6
+v n16
+s 75
++ 76 2
+= 77 32
+imp 78 6
+all 79
+imp 80 6
+= 2 10
+imp 81 82
++ 32 2
+= 84 75
+imp 85 6
+all 86
+imp 87 6
+v n11
++ 89 58
+v n19
+= 90 91
+s 11
++ 93 2
+= 94 15
+imp 95 6
+all 96
+imp 97 6
++ 21 11
+= 20 99
+imp 100 6
+all 101
+imp 102 6
+imp 103 6
+imp 98 104
+imp 105 6
+v n24
+= 57 107
+imp 108 6
+all 109
+imp 110 6
+* 56 58
+s 112
+= 50 113
+imp 114 6
+all 115
+imp 116 6
+* 2 113
++ 118 13
+= 0 119
+imp 120 6
+all 121
+imp 122 6
+imp 123 6
+imp 117 124
+imp 125 6
+* 56 13
+s 127
++ 128 2
+s 56
+* 130 58
+s 131
+= 129 132
+imp 133 6
+all 134
+imp 135 6
+* 2 132
++ 137 127
+= 0 138
+imp 139 6
+all 140
+imp 141 6
+imp 142 6
+imp 136 143
+imp 144 6
+imp 126 145
+imp 111 146
+all 147
+all 148
+v n22
+s 150
+* 151 13
+s 152
+= 31 153
+imp 154 6
+all 155
+imp 156 6
+* 2 153
++ 158 4
+= 20 159
+imp 160 6
+all 161
+imp 162 6
+imp 163 6
+imp 157 164
+imp 165 6
+imp 166 6
+imp 149 167
+imp 168 6
+imp 169 6
+imp 106 170
+imp 171 6
+imp 172 6
+all 173
+imp 174 6
+imp 175 6
+all 176
+imp 177 6
+= 57 75
+imp 179 6
+all 180
+imp 181 6
+imp 182 146
+all 183
+all 184
+v n14
+s 186
+* 187 13
+s 188
+= 3 189
+imp 190 6
+all 191
+imp 192 6
+* 2 189
++ 194 0
+= 20 195
+imp 196 6
+all 197
+imp 198 6
+imp 199 6
+imp 193 200
+imp 201 6
+imp 202 6
+imp 185 203
+imp 204 6
+imp 205 6
+imp 106 206
+imp 207 6
+imp 208 6
+all 209
+imp 210 6
+imp 211 6
+all 212
+imp 213 6
+= 57 32
+imp 215 6
+all 216
+imp 217 6
+imp 218 146
+all 219
+all 220
++ 59 2
+v n6
+s 223
+* 224 13
+s 225
+= 222 226
+imp 227 6
+all 228
+imp 229 6
+* 2 226
++ 231 58
+= 20 232
+imp 233 6
+all 234
+imp 235 6
+imp 236 6
+imp 230 237
+imp 238 6
+imp 239 6
+imp 221 240
+imp 241 6
+imp 242 6
+imp 106 243
+imp 244 6
+imp 245 6
+all 246
+imp 247 6
+imp 248 6
+all 249
+imp 250 6
+* 13 2
+* 252 0
+= 253 20
+imp 254 6
+imp 251 255
+imp 256 6
+imp 257 6
+imp 214 258
+imp 259 6
+imp 260 6
+imp 178 261
+imp 262 6
+imp 263 6
+imp 92 264
+imp 265 6
+imp 266 6
+all 267
+imp 268 6
+imp 269 6
+all 270
+imp 271 6
+imp 272 6
+all 273
+imp 274 6
+imp 275 6
+all 276
+imp 277 6
+imp 88 278
+imp 279 6
+imp 83 280
+imp 281 6
++ 2 2
+= 32 283
+imp 284 6
+all 285
+imp 286 6
+= 20 2
+imp 287 288
+imp 287 6
+= 20 10
+imp 290 291
+imp 292 6
+imp 289 293
+imp 294 6
+imp 295 6
+imp 282 296
+imp 297 6
+imp 298 6
+all 299
+imp 300 6
+v n7
+s 302
++ 303 2
+v n13
+= 304 305
+imp 306 6
+all 307
+imp 308 6
+imp 309 82
++ 305 2
+= 311 302
+imp 312 6
+all 313
+imp 314 6
++ 75 58
+v n10
+= 316 317
+v n15
+= 57 319
+imp 320 6
+all 321
+imp 322 6
+imp 323 146
+all 324
+all 325
+s 305
+* 327 13
+s 328
+= 31 329
+imp 330 6
+all 331
+imp 332 6
+* 2 329
++ 334 4
+= 20 335
+imp 336 6
+all 337
+imp 338 6
+imp 339 6
+imp 333 340
+imp 341 6
+imp 342 6
+imp 326 343
+imp 344 6
+imp 345 6
+imp 106 346
+imp 347 6
+imp 348 6
+all 349
+imp 350 6
+imp 351 6
+all 352
+imp 353 6
+v n21
+= 57 355
+imp 356 6
+all 357
+imp 358 6
+imp 359 146
+all 360
+all 361
+s 91
+* 363 13
+s 364
+= 3 365
+imp 366 6
+all 367
+imp 368 6
+* 2 365
++ 370 0
+= 20 371
+imp 372 6
+all 373
+imp 374 6
+imp 375 6
+imp 369 376
+imp 377 6
+imp 378 6
+imp 362 379
+imp 380 6
+imp 381 6
+imp 106 382
+imp 383 6
+imp 384 6
+all 385
+imp 386 6
+imp 387 6
+all 388
+imp 389 6
+imp 390 258
+imp 391 6
+imp 392 6
+imp 354 393
+imp 394 6
+imp 395 6
+imp 318 396
+imp 397 6
+imp 398 6
+all 399
+imp 400 6
+imp 401 6
+all 402
+imp 403 6
+imp 404 6
+all 405
+imp 406 6
+imp 407 6
+all 408
+imp 409 6
+imp 315 410
+imp 411 6
+imp 310 412
+imp 413 6
+= 58 252
+imp 415 6
+imp 414 416
+imp 417 6
+imp 418 6
+imp 301 419
+imp 420 6
+imp 421 6
+all 422
+imp 423 6
+imp 424 6
+all 425
+imp 426 6
+s 89
+* 428 186
+s 429
+= 50 430
+imp 431 6
+all 432
+imp 433 6
+* 2 430
++ 435 13
+= 319 436
+imp 437 6
+all 438
+imp 439 6
+imp 440 6
+imp 434 441
+imp 442 6
+= 20 252
+imp 444 6
+imp 443 445
+imp 446 6
+imp 447 6
+imp 427 448
+imp 449 6
+imp 450 6
+all 451
+imp 452 6
+imp 453 6
+all 454
+imp 455 6
++ 20 13
+s 457
++ 458 2
+s 59
+* 460 0
+s 461
+= 459 462
+imp 463 6
+all 464
+imp 465 6
+* 2 462
++ 467 457
+= 4 468
+imp 469 6
+all 470
+imp 471 6
+imp 472 6
+imp 466 473
+imp 474 6
+imp 475 6
+imp 456 476
+imp 477 6
+imp 478 6
+imp 74 479
+imp 480 6
+imp 481 6
+all 482
+imp 483 6
+imp 484 6
+all 485
+imp 486 6
+imp 55 487
+all 488
+imp 489 6
+imp 48 490
+imp 491 6
+imp 492 6
+imp 29 493
+imp 494 6
+imp 495 6
+all 496
+imp 497 6
+imp 498 6
+all 499
+imp 500 6
+= 3 35
+imp 502 6
+all 503
+imp 504 6
++ 40 0
+= 20 506
+imp 507 6
+all 508
+imp 509 6
+imp 510 6
+imp 505 511
+imp 512 6
+imp 290 288
+imp 287 291
+imp 515 6
+imp 514 516
+imp 517 6
+imp 518 6
+imp 282 519
+imp 520 6
+imp 521 6
+all 522
+imp 523 6
+imp 524 419
+imp 525 6
+imp 526 6
+all 527
+imp 528 6
+imp 529 6
+all 530
+imp 531 6
+imp 532 448
+imp 533 6
+imp 534 6
+all 535
+imp 536 6
+imp 537 6
+all 538
+imp 539 6
+imp 540 476
+imp 541 6
+imp 542 6
+imp 74 543
+imp 544 6
+imp 545 6
+all 546
+imp 547 6
+imp 548 6
+all 549
+imp 550 6
+imp 55 551
+all 552
+imp 553 6
+imp 513 554
+imp 555 6
+imp 556 6
+imp 29 557
+imp 558 6
+imp 559 6
+all 560
+imp 561 6
+imp 562 6
+all 563
+imp 564 6
+* 224 51
+s 566
+= 57 567
+imp 568 6
+all 569
+imp 570 6
+* 2 567
++ 572 20
+= 317 573
+imp 574 6
+all 575
+imp 576 6
+imp 577 6
+imp 571 578
+imp 579 6
++ 33 2
+= 581 223
+imp 582 6
+all 583
+imp 584 6
+imp 585 82
++ 223 2
+= 587 32
+imp 588 6
+all 589
+imp 590 6
++ 51 58
+= 592 89
+= 31 189
+imp 594 6
+all 595
+imp 596 6
++ 194 4
+= 20 598
+imp 599 6
+all 600
+imp 601 6
+imp 602 6
+imp 597 603
+imp 604 6
+imp 605 6
+imp 185 606
+imp 607 6
+imp 608 6
+imp 106 609
+imp 610 6
+imp 611 6
+all 612
+imp 613 6
+imp 614 6
+all 615
+imp 616 6
+= 57 186
+imp 618 6
+all 619
+imp 620 6
+imp 621 146
+all 622
+all 623
+v n12
+s 625
+* 626 13
+s 627
+= 3 628
+imp 629 6
+all 630
+imp 631 6
+* 2 628
++ 633 0
+= 20 634
+imp 635 6
+all 636
+imp 637 6
+imp 638 6
+imp 632 639
+imp 640 6
+imp 641 6
+imp 624 642
+imp 643 6
+imp 644 6
+imp 106 645
+imp 646 6
+imp 647 6
+all 648
+imp 649 6
+imp 650 6
+all 651
+imp 652 6
+imp 653 258
+imp 654 6
+imp 655 6
+imp 617 656
+imp 657 6
+imp 658 6
+imp 593 659
+imp 660 6
+imp 661 6
+all 662
+imp 663 6
+imp 664 6
+all 665
+imp 666 6
+imp 667 6
+all 668
+imp 669 6
+imp 670 6
+all 671
+imp 672 6
+imp 591 673
+imp 674 6
+imp 586 675
+imp 676 6
+imp 677 445
+imp 678 6
+imp 679 6
+imp 580 680
+imp 681 6
+imp 682 6
+all 683
+imp 684 6
+imp 685 6
+all 686
+imp 687 6
++ 20 2
+= 689 13
+imp 688 690
+imp 565 691
+imp 501 692
+imp 9 693
+all 694
+all 695
+all 696
+all 697
+= 31 226
+imp 699 6
+all 700
+imp 701 6
++ 231 4
+= 20 703
+imp 704 6
+all 705
+imp 706 6
+imp 707 6
+imp 702 708
+imp 709 6
+= 50 302
+imp 711 6
+all 712
+imp 713 6
+= 222 628
+imp 715 6
+all 716
+imp 717 6
++ 633 58
+= 20 719
+imp 720 6
+all 721
+imp 722 6
+imp 723 6
+imp 718 724
+imp 725 6
+= 50 305
+imp 727 6
+all 728
+imp 729 6
+v n20
+s 731
++ 732 2
+= 733 32
+imp 734 6
+all 735
+imp 736 6
+imp 737 82
+= 84 731
+imp 739 6
+all 740
+imp 741 6
+v n23
+= 90 743
+v n28
+= 57 745
+imp 746 6
+all 747
+imp 748 6
+imp 749 146
+all 750
+all 751
+v n26
+s 753
+* 754 13
+s 755
+= 31 756
+imp 757 6
+all 758
+imp 759 6
+* 2 756
++ 761 4
+= 20 762
+imp 763 6
+all 764
+imp 765 6
+imp 766 6
+imp 760 767
+imp 768 6
+imp 769 6
+imp 752 770
+imp 771 6
+imp 772 6
+imp 106 773
+imp 774 6
+imp 775 6
+all 776
+imp 777 6
+imp 778 6
+all 779
+imp 780 6
+imp 781 261
+imp 782 6
+imp 783 6
+imp 744 784
+imp 785 6
+imp 786 6
+all 787
+imp 788 6
+imp 789 6
+all 790
+imp 791 6
+imp 792 6
+all 793
+imp 794 6
+imp 795 6
+all 796
+imp 797 6
+imp 742 798
+imp 799 6
+imp 738 800
+imp 801 6
+imp 802 296
+imp 803 6
+imp 804 6
+all 805
+imp 806 6
+= 304 625
+imp 808 6
+all 809
+imp 810 6
+imp 811 82
++ 625 2
+= 813 302
+imp 814 6
+all 815
+imp 816 6
++ 319 58
+= 818 317
+= 57 731
+imp 820 6
+all 821
+imp 822 6
+imp 823 146
+all 824
+all 825
+v n18
+s 827
+* 828 13
+s 829
+= 3 830
+imp 831 6
+all 832
+imp 833 6
+* 2 830
++ 835 0
+= 20 836
+imp 837 6
+all 838
+imp 839 6
+imp 840 6
+imp 834 841
+imp 842 6
+imp 843 6
+imp 826 844
+imp 845 6
+imp 846 6
+imp 106 847
+imp 848 6
+imp 849 6
+all 850
+imp 851 6
+imp 852 6
+all 853
+imp 854 6
+imp 855 258
+imp 856 6
+imp 857 6
+imp 354 858
+imp 859 6
+imp 860 6
+imp 819 861
+imp 862 6
+imp 863 6
+all 864
+imp 865 6
+imp 866 6
+all 867
+imp 868 6
+imp 869 6
+all 870
+imp 871 6
+imp 872 6
+all 873
+imp 874 6
+imp 817 875
+imp 876 6
+imp 812 877
+imp 878 6
+imp 879 416
+imp 880 6
+imp 881 6
+imp 807 882
+imp 883 6
+imp 884 6
+all 885
+imp 886 6
+imp 887 6
+all 888
+imp 889 6
+s 317
+* 891 827
+s 892
+= 50 893
+imp 894 6
+all 895
+imp 896 6
+* 2 893
++ 898 13
+= 91 899
+imp 900 6
+all 901
+imp 902 6
+imp 903 6
+imp 897 904
+imp 905 6
+imp 906 445
+imp 907 6
+imp 908 6
+imp 890 909
+imp 910 6
+imp 911 6
+all 912
+imp 913 6
+imp 914 6
+all 915
+imp 916 6
+imp 917 476
+imp 918 6
+imp 919 6
+imp 74 920
+imp 921 6
+imp 922 6
+all 923
+imp 924 6
+imp 925 6
+all 926
+imp 927 6
+imp 730 928
+all 929
+imp 930 6
+imp 726 931
+imp 932 6
+imp 933 6
+imp 29 934
+imp 935 6
+imp 936 6
+all 937
+imp 938 6
+imp 939 6
+all 940
+imp 941 6
+imp 942 476
+imp 943 6
+imp 944 6
+imp 74 945
+imp 946 6
+imp 947 6
+all 948
+imp 949 6
+imp 950 6
+all 951
+imp 952 6
+imp 714 953
+all 954
+imp 955 6
+imp 710 956
+imp 957 6
+imp 958 6
+imp 29 959
+imp 960 6
+imp 961 6
+all 962
+imp 963 6
+imp 964 6
+all 965
+imp 966 6
+= 3 226
+imp 968 6
+all 969
+imp 970 6
++ 231 0
+= 20 972
+imp 973 6
+all 974
+imp 975 6
+imp 976 6
+imp 971 977
+imp 978 6
+imp 802 519
+imp 980 6
+imp 981 6
+all 982
+imp 983 6
+imp 984 882
+imp 985 6
+imp 986 6
+all 987
+imp 988 6
+imp 989 6
+all 990
+imp 991 6
+imp 992 909
+imp 993 6
+imp 994 6
+all 995
+imp 996 6
+imp 997 6
+all 998
+imp 999 6
+imp 1000 476
+imp 1001 6
+imp 1002 6
+imp 74 1003
+imp 1004 6
+imp 1005 6
+all 1006
+imp 1007 6
+imp 1008 6
+all 1009
+imp 1010 6
+imp 730 1011
+all 1012
+imp 1013 6
+imp 726 1014
+imp 1015 6
+imp 1016 6
+imp 29 1017
+imp 1018 6
+imp 1019 6
+all 1020
+imp 1021 6
+imp 1022 6
+all 1023
+imp 1024 6
+imp 1025 476
+imp 1026 6
+imp 1027 6
+imp 74 1028
+imp 1029 6
+imp 1030 6
+all 1031
+imp 1032 6
+imp 1033 6
+all 1034
+imp 1035 6
+imp 714 1036
+all 1037
+imp 1038 6
+imp 979 1039
+imp 1040 6
+imp 1041 6
+imp 29 1042
+imp 1043 6
+imp 1044 6
+all 1045
+imp 1046 6
+imp 1047 6
+all 1048
+imp 1049 6
+* 30 305
+s 1051
+= 57 1052
+imp 1053 6
+all 1054
+imp 1055 6
+* 2 1052
++ 1057 20
+= 186 1058
+imp 1059 6
+all 1060
+imp 1061 6
+imp 1062 6
+imp 1056 1063
+imp 1064 6
++ 626 2
+= 1066 4
+imp 1067 6
+all 1068
+imp 1069 6
+imp 1070 82
++ 4 2
+= 1072 625
+imp 1073 6
+all 1074
+imp 1075 6
++ 32 58
+= 1077 319
+= 31 830
+imp 1079 6
+all 1080
+imp 1081 6
++ 835 4
+= 20 1083
+imp 1084 6
+all 1085
+imp 1086 6
+imp 1087 6
+imp 1082 1088
+imp 1089 6
+imp 1090 6
+imp 826 1091
+imp 1092 6
+imp 1093 6
+imp 106 1094
+imp 1095 6
+imp 1096 6
+all 1097
+imp 1098 6
+imp 1099 6
+all 1100
+imp 1101 6
+= 57 305
+imp 1103 6
+all 1104
+imp 1105 6
+imp 1106 146
+all 1107
+all 1108
+* 428 13
+s 1110
+= 3 1111
+imp 1112 6
+all 1113
+imp 1114 6
+* 2 1111
++ 1116 0
+= 20 1117
+imp 1118 6
+all 1119
+imp 1120 6
+imp 1121 6
+imp 1115 1122
+imp 1123 6
+imp 1124 6
+imp 1109 1125
+imp 1126 6
+imp 1127 6
+imp 106 1128
+imp 1129 6
+imp 1130 6
+all 1131
+imp 1132 6
+imp 1133 6
+all 1134
+imp 1135 6
+imp 1136 258
+imp 1137 6
+imp 1138 6
+imp 1102 1139
+imp 1140 6
+imp 1141 6
+imp 1078 1142
+imp 1143 6
+imp 1144 6
+all 1145
+imp 1146 6
+imp 1147 6
+all 1148
+imp 1149 6
+imp 1150 6
+all 1151
+imp 1152 6
+imp 1153 6
+all 1154
+imp 1155 6
+imp 1076 1156
+imp 1157 6
+imp 1071 1158
+imp 1159 6
+imp 1160 445
+imp 1161 6
+imp 1162 6
+imp 1065 1163
+imp 1164 6
+imp 1165 6
+all 1166
+imp 1167 6
+imp 1168 6
+all 1169
+imp 1170 6
+imp 1171 476
+imp 1172 6
+imp 1173 6
+imp 74 1174
+imp 1175 6
+imp 1176 6
+all 1177
+imp 1178 6
+imp 1179 6
+all 1180
+imp 1181 6
+imp 714 1182
+all 1183
+imp 1184 6
+imp 239 1185
+imp 1186 6
+imp 1187 6
+imp 29 1188
+imp 1189 6
+imp 1190 6
+all 1191
+imp 1192 6
+imp 1193 6
+all 1194
+imp 1195 6
+imp 1196 690
+imp 1050 1197
+imp 967 1198
+all 1199
+all 1200
+all 1201
+imp 698 1202
+all 1203
+all 1204
+all 1205
+all 1206
+imp 1207 1207
+= 4 283
+imp 1209 6
+all 1210
+imp 1211 6
+* 303 13
+s 1213
+= 31 1214
+imp 1215 6
+all 1216
+imp 1217 6
+* 2 1214
++ 1219 4
+= 20 1220
+imp 1221 6
+all 1222
+imp 1223 6
+imp 1224 6
+imp 1218 1225
+imp 1226 6
+= 50 32
+imp 1228 6
+all 1229
+imp 1230 6
+s 319
++ 1232 2
+= 1233 32
+imp 1234 6
+all 1235
+imp 1236 6
+imp 1237 82
+= 84 319
+imp 1239 6
+all 1240
+imp 1241 6
+= 90 827
+= 57 743
+imp 1244 6
+all 1245
+imp 1246 6
+imp 1247 146
+all 1248
+all 1249
+s 355
+* 1251 13
+s 1252
+= 31 1253
+imp 1254 6
+all 1255
+imp 1256 6
+* 2 1253
++ 1258 4
+= 20 1259
+imp 1260 6
+all 1261
+imp 1262 6
+imp 1263 6
+imp 1257 1264
+imp 1265 6
+imp 1266 6
+imp 1250 1267
+imp 1268 6
+imp 1269 6
+imp 106 1270
+imp 1271 6
+imp 1272 6
+all 1273
+imp 1274 6
+imp 1275 6
+all 1276
+imp 1277 6
+imp 1278 261
+imp 1279 6
+imp 1280 6
+imp 1243 1281
+imp 1282 6
+imp 1283 6
+all 1284
+imp 1285 6
+imp 1286 6
+all 1287
+imp 1288 6
+imp 1289 6
+all 1290
+imp 1291 6
+imp 1292 6
+all 1293
+imp 1294 6
+imp 1242 1295
+imp 1296 6
+imp 1238 1297
+imp 1298 6
+imp 1299 296
+imp 1300 6
+imp 1301 6
+all 1302
+imp 1303 6
+imp 1304 419
+imp 1305 6
+imp 1306 6
+all 1307
+imp 1308 6
+imp 1309 6
+all 1310
+imp 1311 6
+* 428 305
+s 1313
+= 50 1314
+imp 1315 6
+all 1316
+imp 1317 6
+* 2 1314
++ 1319 13
+= 186 1320
+imp 1321 6
+all 1322
+imp 1323 6
+imp 1324 6
+imp 1318 1325
+imp 1326 6
+imp 1327 445
+imp 1328 6
+imp 1329 6
+imp 1312 1330
+imp 1331 6
+imp 1332 6
+all 1333
+imp 1334 6
+imp 1335 6
+all 1336
+imp 1337 6
+imp 1338 476
+imp 1339 6
+imp 1340 6
+imp 74 1341
+imp 1342 6
+imp 1343 6
+all 1344
+imp 1345 6
+imp 1346 6
+all 1347
+imp 1348 6
+imp 1231 1349
+all 1350
+imp 1351 6
+imp 1227 1352
+imp 1353 6
+imp 1354 6
+imp 29 1355
+imp 1356 6
+imp 1357 6
+all 1358
+imp 1359 6
+imp 1360 6
+all 1361
+imp 1362 6
+= 3 1214
+imp 1364 6
+all 1365
+imp 1366 6
++ 1219 0
+= 20 1368
+imp 1369 6
+all 1370
+imp 1371 6
+imp 1372 6
+imp 1367 1373
+imp 1374 6
+imp 1299 519
+imp 1376 6
+imp 1377 6
+all 1378
+imp 1379 6
+imp 1380 419
+imp 1381 6
+imp 1382 6
+all 1383
+imp 1384 6
+imp 1385 6
+all 1386
+imp 1387 6
+imp 1388 1330
+imp 1389 6
+imp 1390 6
+all 1391
+imp 1392 6
+imp 1393 6
+all 1394
+imp 1395 6
+imp 1396 476
+imp 1397 6
+imp 1398 6
+imp 74 1399
+imp 1400 6
+imp 1401 6
+all 1402
+imp 1403 6
+imp 1404 6
+all 1405
+imp 1406 6
+imp 1231 1407
+all 1408
+imp 1409 6
+imp 1375 1410
+imp 1411 6
+imp 1412 6
+imp 29 1413
+imp 1414 6
+imp 1415 6
+all 1416
+imp 1417 6
+imp 1418 6
+all 1419
+imp 1420 6
+* 224 32
+s 1422
+= 57 1423
+imp 1424 6
+all 1425
+imp 1426 6
+* 2 1423
++ 1428 20
+= 51 1429
+imp 1430 6
+all 1431
+imp 1432 6
+imp 1433 6
+imp 1427 1434
+imp 1435 6
+= 304 223
+imp 1437 6
+all 1438
+imp 1439 6
+imp 1440 82
+= 587 302
+imp 1442 6
+all 1443
+imp 1444 6
+= 592 317
+imp 354 656
+imp 1447 6
+imp 1448 6
+imp 1446 1449
+imp 1450 6
+imp 1451 6
+all 1452
+imp 1453 6
+imp 1454 6
+all 1455
+imp 1456 6
+imp 1457 6
+all 1458
+imp 1459 6
+imp 1460 6
+all 1461
+imp 1462 6
+imp 1445 1463
+imp 1464 6
+imp 1441 1465
+imp 1466 6
+imp 1467 445
+imp 1468 6
+imp 1469 6
+imp 1436 1470
+imp 1471 6
+imp 1472 6
+all 1473
+imp 1474 6
+imp 1475 6
+all 1476
+imp 1477 6
+imp 1478 690
+imp 1421 1479
+imp 1363 1480
+imp 1212 1481
+imp 9 1482
+all 1483
+all 1484
+all 1485
+all 1486
+all 1487
+all 1488
+all 1489
+imp 1490 1490
+* 30 625
+s 1492
+= 57 1493
+imp 1494 6
+all 1495
+imp 1496 6
+* 2 1493
++ 1498 20
+= 305 1499
+imp 1500 6
+all 1501
+imp 1502 6
+imp 1503 6
+imp 1497 1504
+imp 1505 6
++ 428 2
+= 1507 4
+imp 1508 6
+all 1509
+imp 1510 6
+imp 1511 82
+= 1072 89
+imp 1513 6
+all 1514
+imp 1515 6
+= 1077 186
+= 57 91
+imp 1518 6
+all 1519
+imp 1520 6
+imp 1521 146
+all 1522
+all 1523
+v n17
+s 1525
+* 1526 13
+s 1527
+= 31 1528
+imp 1529 6
+all 1530
+imp 1531 6
+* 2 1528
++ 1533 4
+= 20 1534
+imp 1535 6
+all 1536
+imp 1537 6
+imp 1538 6
+imp 1532 1539
+imp 1540 6
+imp 1541 6
+imp 1524 1542
+imp 1543 6
+imp 1544 6
+imp 106 1545
+imp 1546 6
+imp 1547 6
+all 1548
+imp 1549 6
+imp 1550 6
+all 1551
+imp 1552 6
+imp 1553 1139
+imp 1554 6
+imp 1555 6
+imp 1517 1556
+imp 1557 6
+imp 1558 6
+all 1559
+imp 1560 6
+imp 1561 6
+all 1562
+imp 1563 6
+imp 1564 6
+all 1565
+imp 1566 6
+imp 1567 6
+all 1568
+imp 1569 6
+imp 1516 1570
+imp 1571 6
+imp 1512 1572
+imp 1573 6
+imp 1574 445
+imp 1575 6
+imp 1576 6
+imp 1506 1577
+imp 1578 6
+imp 1579 6
+all 1580
+imp 1581 6
+imp 1582 6
+all 1583
+imp 1584 6
+imp 1585 476
+imp 1586 6
+imp 1587 6
+imp 74 1588
+imp 1589 6
+imp 1590 6
+all 1591
+imp 1592 6
+imp 1593 6
+all 1594
+imp 1595 6
+imp 714 1596
+all 1597
+imp 1598 6
+imp 239 1599
+imp 1600 6
+imp 1601 6
+imp 29 1602
+imp 1603 6
+imp 1604 6
+all 1605
+imp 1606 6
+imp 1607 6
+all 1608
+imp 1609 6
+= 222 1111
+imp 1611 6
+all 1612
+imp 1613 6
++ 1116 58
+= 20 1615
+imp 1616 6
+all 1617
+imp 1618 6
+imp 1619 6
+imp 1614 1620
+imp 1621 6
+= 50 625
+imp 1623 6
+all 1624
+imp 1625 6
++ 363 2
+= 1627 32
+imp 1628 6
+all 1629
+imp 1630 6
+imp 1631 82
+= 84 91
+imp 1633 6
+all 1634
+imp 1635 6
+= 90 150
+v n27
+= 57 1638
+imp 1639 6
+all 1640
+imp 1641 6
+imp 1642 146
+all 1643
+all 1644
+v n25
+s 1646
+* 1647 13
+s 1648
+= 31 1649
+imp 1650 6
+all 1651
+imp 1652 6
+* 2 1649
++ 1654 4
+= 20 1655
+imp 1656 6
+all 1657
+imp 1658 6
+imp 1659 6
+imp 1653 1660
+imp 1661 6
+imp 1662 6
+imp 1645 1663
+imp 1664 6
+imp 1665 6
+imp 106 1666
+imp 1667 6
+imp 1668 6
+all 1669
+imp 1670 6
+imp 1671 6
+all 1672
+imp 1673 6
+imp 1674 261
+imp 1675 6
+imp 1676 6
+imp 1637 1677
+imp 1678 6
+imp 1679 6
+all 1680
+imp 1681 6
+imp 1682 6
+all 1683
+imp 1684 6
+imp 1685 6
+all 1686
+imp 1687 6
+imp 1688 6
+all 1689
+imp 1690 6
+imp 1636 1691
+imp 1692 6
+imp 1632 1693
+imp 1694 6
+imp 1695 519
+imp 1696 6
+imp 1697 6
+all 1698
+imp 1699 6
+imp 1700 882
+imp 1701 6
+imp 1702 6
+all 1703
+imp 1704 6
+imp 1705 6
+all 1706
+imp 1707 6
+* 891 1525
+s 1709
+= 50 1710
+imp 1711 6
+all 1712
+imp 1713 6
+* 2 1710
++ 1715 13
+= 827 1716
+imp 1717 6
+all 1718
+imp 1719 6
+imp 1720 6
+imp 1714 1721
+imp 1722 6
+imp 1723 445
+imp 1724 6
+imp 1725 6
+imp 1708 1726
+imp 1727 6
+imp 1728 6
+all 1729
+imp 1730 6
+imp 1731 6
+all 1732
+imp 1733 6
+imp 1734 476
+imp 1735 6
+imp 1736 6
+imp 74 1737
+imp 1738 6
+imp 1739 6
+all 1740
+imp 1741 6
+imp 1742 6
+all 1743
+imp 1744 6
+imp 1626 1745
+all 1746
+imp 1747 6
+imp 1622 1748
+imp 1749 6
+imp 1750 6
+imp 29 1751
+imp 1752 6
+imp 1753 6
+all 1754
+imp 1755 6
+imp 1756 6
+all 1757
+imp 1758 6
+imp 1759 476
+imp 1760 6
+imp 1761 6
+imp 74 1762
+imp 1763 6
+imp 1764 6
+all 1765
+imp 1766 6
+imp 1767 6
+all 1768
+imp 1769 6
+imp 714 1770
+all 1771
+imp 1772 6
+imp 979 1773
+imp 1774 6
+imp 1775 6
+imp 29 1776
+imp 1777 6
+imp 1778 6
+all 1779
+imp 1780 6
+imp 1781 6
+all 1782
+imp 1783 6
+imp 1695 296
+imp 1785 6
+imp 1786 6
+all 1787
+imp 1788 6
+imp 1789 882
+imp 1790 6
+imp 1791 6
+all 1792
+imp 1793 6
+imp 1794 6
+all 1795
+imp 1796 6
+imp 1797 1726
+imp 1798 6
+imp 1799 6
+all 1800
+imp 1801 6
+imp 1802 6
+all 1803
+imp 1804 6
+imp 1805 476
+imp 1806 6
+imp 1807 6
+imp 74 1808
+imp 1809 6
+imp 1810 6
+all 1811
+imp 1812 6
+imp 1813 6
+all 1814
+imp 1815 6
+imp 1626 1816
+all 1817
+imp 1818 6
+imp 1622 1819
+imp 1820 6
+imp 1821 6
+imp 29 1822
+imp 1823 6
+imp 1824 6
+all 1825
+imp 1826 6
+imp 1827 6
+all 1828
+imp 1829 6
+imp 1830 476
+imp 1831 6
+imp 1832 6
+imp 74 1833
+imp 1834 6
+imp 1835 6
+all 1836
+imp 1837 6
+imp 1838 6
+all 1839
+imp 1840 6
+imp 714 1841
+all 1842
+imp 1843 6
+imp 710 1844
+imp 1845 6
+imp 1846 6
+imp 29 1847
+imp 1848 6
+imp 1849 6
+all 1850
+imp 1851 6
+imp 1852 6
+all 1853
+imp 1854 6
++ 224 2
+= 1856 1214
+imp 1857 6
+all 1858
+imp 1859 6
++ 1219 223
+= 20 1861
+imp 1862 6
+all 1863
+imp 1864 6
+imp 1865 6
+imp 1860 1866
+imp 1867 6
+imp 1231 953
+all 1869
+imp 1870 6
+imp 1868 1871
+imp 1872 6
+imp 1873 6
+imp 29 1874
+imp 1875 6
+imp 1876 6
+all 1877
+imp 1878 6
+imp 1879 6
+all 1880
+imp 1881 6
+imp 1231 1036
+all 1883
+imp 1884 6
+imp 1227 1885
+imp 1886 6
+imp 1887 6
+imp 29 1888
+imp 1889 6
+imp 1890 6
+all 1891
+imp 1892 6
+imp 1893 6
+all 1894
+imp 1895 6
+= 222 1214
+imp 1897 6
+all 1898
+imp 1899 6
++ 1219 58
+= 20 1901
+imp 1902 6
+all 1903
+imp 1904 6
+imp 1905 6
+imp 1900 1906
+imp 1907 6
+imp 1231 1182
+all 1909
+imp 1910 6
+imp 1908 1911
+imp 1912 6
+imp 1913 6
+imp 29 1914
+imp 1915 6
+imp 1916 6
+all 1917
+imp 1918 6
+imp 1919 6
+all 1920
+imp 1921 6
++ 58 2
+= 1923 20
+imp 1922 1924
+imp 1896 1925
+imp 1882 1926
+= 304 35
+imp 1928 6
+all 1929
+imp 1930 6
++ 40 302
+= 20 1932
+imp 1933 6
+all 1934
+imp 1935 6
+imp 1936 6
+imp 1931 1937
+imp 1938 6
+= 222 329
+imp 1940 6
+all 1941
+imp 1942 6
++ 334 58
+= 20 1944
+imp 1945 6
+all 1946
+imp 1947 6
+imp 1948 6
+imp 1943 1949
+imp 1950 6
+= 50 186
+imp 1952 6
+all 1953
+imp 1954 6
++ 1251 2
+= 1956 32
+imp 1957 6
+all 1958
+imp 1959 6
+imp 1960 82
+= 84 355
+imp 1962 6
+all 1963
+imp 1964 6
+= 90 107
+v n29
+= 57 1967
+imp 1968 6
+all 1969
+imp 1970 6
+imp 1971 146
+all 1972
+all 1973
+s 1638
+* 1975 13
+s 1976
+= 31 1977
+imp 1978 6
+all 1979
+imp 1980 6
+* 2 1977
++ 1982 4
+= 20 1983
+imp 1984 6
+all 1985
+imp 1986 6
+imp 1987 6
+imp 1981 1988
+imp 1989 6
+imp 1990 6
+imp 1974 1991
+imp 1992 6
+imp 1993 6
+imp 106 1994
+imp 1995 6
+imp 1996 6
+all 1997
+imp 1998 6
+imp 1999 6
+all 2000
+imp 2001 6
+imp 2002 261
+imp 2003 6
+imp 2004 6
+imp 1966 2005
+imp 2006 6
+imp 2007 6
+all 2008
+imp 2009 6
+imp 2010 6
+all 2011
+imp 2012 6
+imp 2013 6
+all 2014
+imp 2015 6
+imp 2016 6
+all 2017
+imp 2018 6
+imp 1965 2019
+imp 2020 6
+imp 1961 2021
+imp 2022 6
+imp 2023 296
+imp 2024 6
+imp 2025 6
+all 2026
+imp 2027 6
+imp 2028 882
+imp 2029 6
+imp 2030 6
+all 2031
+imp 2032 6
+imp 2033 6
+all 2034
+imp 2035 6
+* 891 91
+s 2037
+= 50 2038
+imp 2039 6
+all 2040
+imp 2041 6
+* 2 2038
++ 2043 13
+= 731 2044
+imp 2045 6
+all 2046
+imp 2047 6
+imp 2048 6
+imp 2042 2049
+imp 2050 6
+imp 2051 445
+imp 2052 6
+imp 2053 6
+imp 2036 2054
+imp 2055 6
+imp 2056 6
+all 2057
+imp 2058 6
+imp 2059 6
+all 2060
+imp 2061 6
+imp 2062 476
+imp 2063 6
+imp 2064 6
+imp 74 2065
+imp 2066 6
+imp 2067 6
+all 2068
+imp 2069 6
+imp 2070 6
+all 2071
+imp 2072 6
+imp 1955 2073
+all 2074
+imp 2075 6
+imp 1951 2076
+imp 2077 6
+imp 2078 6
+imp 29 2079
+imp 2080 6
+imp 2081 6
+all 2082
+imp 2083 6
+imp 2084 6
+all 2085
+imp 2086 6
+imp 2087 476
+imp 2088 6
+imp 2089 6
+imp 74 2090
+imp 2091 6
+imp 2092 6
+all 2093
+imp 2094 6
+imp 2095 6
+all 2096
+imp 2097 6
+imp 55 2098
+all 2099
+imp 2100 6
+imp 1939 2101
+imp 2102 6
+imp 2103 6
+imp 29 2104
+imp 2105 6
+imp 2106 6
+all 2107
+imp 2108 6
+imp 2109 6
+all 2110
+imp 2111 6
+imp 2023 519
+imp 2113 6
+imp 2114 6
+all 2115
+imp 2116 6
+imp 2117 882
+imp 2118 6
+imp 2119 6
+all 2120
+imp 2121 6
+imp 2122 6
+all 2123
+imp 2124 6
+imp 2125 2054
+imp 2126 6
+imp 2127 6
+all 2128
+imp 2129 6
+imp 2130 6
+all 2131
+imp 2132 6
+imp 2133 476
+imp 2134 6
+imp 2135 6
+imp 74 2136
+imp 2137 6
+imp 2138 6
+all 2139
+imp 2140 6
+imp 2141 6
+all 2142
+imp 2143 6
+imp 1955 2144
+all 2145
+imp 2146 6
+imp 1951 2147
+imp 2148 6
+imp 2149 6
+imp 29 2150
+imp 2151 6
+imp 2152 6
+all 2153
+imp 2154 6
+imp 2155 6
+all 2156
+imp 2157 6
+imp 2158 476
+imp 2159 6
+imp 2160 6
+imp 74 2161
+imp 2162 6
+imp 2163 6
+all 2164
+imp 2165 6
+imp 2166 6
+all 2167
+imp 2168 6
+imp 55 2169
+all 2170
+imp 2171 6
+imp 513 2172
+imp 2173 6
+imp 2174 6
+imp 29 2175
+imp 2176 6
+imp 2177 6
+all 2178
+imp 2179 6
+imp 2180 6
+all 2181
+imp 2182 6
+= 222 35
+imp 2184 6
+all 2185
+imp 2186 6
++ 40 58
+= 20 2188
+imp 2189 6
+all 2190
+imp 2191 6
+imp 2192 6
+imp 2187 2193
+imp 2194 6
+* 30 186
+s 2196
+= 57 2197
+imp 2198 6
+all 2199
+imp 2200 6
+* 2 2197
++ 2202 20
+= 319 2203
+imp 2204 6
+all 2205
+imp 2206 6
+imp 2207 6
+imp 2201 2208
+imp 2209 6
++ 327 2
+= 2211 4
+imp 2212 6
+all 2213
+imp 2214 6
+imp 2215 82
+= 1072 305
+imp 2217 6
+all 2218
+imp 2219 6
+= 1077 75
+= 31 365
+imp 2222 6
+all 2223
+imp 2224 6
++ 370 4
+= 20 2226
+imp 2227 6
+all 2228
+imp 2229 6
+imp 2230 6
+imp 2225 2231
+imp 2232 6
+imp 2233 6
+imp 362 2234
+imp 2235 6
+imp 2236 6
+imp 106 2237
+imp 2238 6
+imp 2239 6
+all 2240
+imp 2241 6
+imp 2242 6
+all 2243
+imp 2244 6
+imp 2245 1139
+imp 2246 6
+imp 2247 6
+imp 2221 2248
+imp 2249 6
+imp 2250 6
+all 2251
+imp 2252 6
+imp 2253 6
+all 2254
+imp 2255 6
+imp 2256 6
+all 2257
+imp 2258 6
+imp 2259 6
+all 2260
+imp 2261 6
+imp 2220 2262
+imp 2263 6
+imp 2216 2264
+imp 2265 6
+imp 2266 445
+imp 2267 6
+imp 2268 6
+imp 2210 2269
+imp 2270 6
+imp 2271 6
+all 2272
+imp 2273 6
+imp 2274 6
+all 2275
+imp 2276 6
+imp 2277 476
+imp 2278 6
+imp 2279 6
+imp 74 2280
+imp 2281 6
+imp 2282 6
+all 2283
+imp 2284 6
+imp 2285 6
+all 2286
+imp 2287 6
+imp 55 2288
+all 2289
+imp 2290 6
+imp 2195 2291
+imp 2292 6
+imp 2293 6
+imp 29 2294
+imp 2295 6
+imp 2296 6
+all 2297
+imp 2298 6
+imp 2299 6
+all 2300
+imp 2301 6
++ 0 2
+= 2303 13
+imp 2302 2304
+imp 2183 2305
+imp 2112 2306
+all 2307
+s 51
+* 2309 13
+s 2310
+= 31 2311
+imp 2312 6
+all 2313
+imp 2314 6
+* 2 2311
++ 2316 4
+= 20 2317
+imp 2318 6
+all 2319
+imp 2320 6
+imp 2321 6
+imp 2315 2322
+imp 2323 6
+= 50 317
+imp 2325 6
+all 2326
+imp 2327 6
+= 222 189
+imp 2329 6
+all 2330
+imp 2331 6
++ 194 58
+= 20 2333
+imp 2334 6
+all 2335
+imp 2336 6
+imp 2337 6
+imp 2332 2338
+imp 2339 6
+= 50 319
+imp 2341 6
+all 2342
+imp 2343 6
++ 151 2
+= 2345 32
+imp 2346 6
+all 2347
+imp 2348 6
+imp 2349 82
+= 84 150
+imp 2351 6
+all 2352
+imp 2353 6
+= 90 1646
+v n30
+= 57 2356
+imp 2357 6
+all 2358
+imp 2359 6
+imp 2360 146
+all 2361
+all 2362
+s 745
+* 2364 13
+s 2365
+= 31 2366
+imp 2367 6
+all 2368
+imp 2369 6
+* 2 2366
++ 2371 4
+= 20 2372
+imp 2373 6
+all 2374
+imp 2375 6
+imp 2376 6
+imp 2370 2377
+imp 2378 6
+imp 2379 6
+imp 2363 2380
+imp 2381 6
+imp 2382 6
+imp 106 2383
+imp 2384 6
+imp 2385 6
+all 2386
+imp 2387 6
+imp 2388 6
+all 2389
+imp 2390 6
+imp 2391 261
+imp 2392 6
+imp 2393 6
+imp 2355 2394
+imp 2395 6
+imp 2396 6
+all 2397
+imp 2398 6
+imp 2399 6
+all 2400
+imp 2401 6
+imp 2402 6
+all 2403
+imp 2404 6
+imp 2405 6
+all 2406
+imp 2407 6
+imp 2354 2408
+imp 2409 6
+imp 2350 2410
+imp 2411 6
+imp 2412 296
+imp 2413 6
+imp 2414 6
+all 2415
+imp 2416 6
+imp 2417 882
+imp 2418 6
+imp 2419 6
+all 2420
+imp 2421 6
+imp 2422 6
+all 2423
+imp 2424 6
+* 891 731
+s 2426
+= 50 2427
+imp 2428 6
+all 2429
+imp 2430 6
+* 2 2427
++ 2432 13
+= 355 2433
+imp 2434 6
+all 2435
+imp 2436 6
+imp 2437 6
+imp 2431 2438
+imp 2439 6
+imp 2440 445
+imp 2441 6
+imp 2442 6
+imp 2425 2443
+imp 2444 6
+imp 2445 6
+all 2446
+imp 2447 6
+imp 2448 6
+all 2449
+imp 2450 6
+imp 2451 476
+imp 2452 6
+imp 2453 6
+imp 74 2454
+imp 2455 6
+imp 2456 6
+all 2457
+imp 2458 6
+imp 2459 6
+all 2460
+imp 2461 6
+imp 2344 2462
+all 2463
+imp 2464 6
+imp 2340 2465
+imp 2466 6
+imp 2467 6
+imp 29 2468
+imp 2469 6
+imp 2470 6
+all 2471
+imp 2472 6
+imp 2473 6
+all 2474
+imp 2475 6
+imp 2476 476
+imp 2477 6
+imp 2478 6
+imp 74 2479
+imp 2480 6
+imp 2481 6
+all 2482
+imp 2483 6
+imp 2484 6
+all 2485
+imp 2486 6
+imp 2328 2487
+all 2488
+imp 2489 6
+imp 2324 2490
+imp 2491 6
+imp 2492 6
+imp 29 2493
+imp 2494 6
+imp 2495 6
+all 2496
+imp 2497 6
+imp 2498 6
+all 2499
+imp 2500 6
+= 3 2311
+imp 2502 6
+all 2503
+imp 2504 6
++ 2316 0
+= 20 2506
+imp 2507 6
+all 2508
+imp 2509 6
+imp 2510 6
+imp 2505 2511
+imp 2512 6
+imp 2412 519
+imp 2514 6
+imp 2515 6
+all 2516
+imp 2517 6
+imp 2518 882
+imp 2519 6
+imp 2520 6
+all 2521
+imp 2522 6
+imp 2523 6
+all 2524
+imp 2525 6
+imp 2526 2443
+imp 2527 6
+imp 2528 6
+all 2529
+imp 2530 6
+imp 2531 6
+all 2532
+imp 2533 6
+imp 2534 476
+imp 2535 6
+imp 2536 6
+imp 74 2537
+imp 2538 6
+imp 2539 6
+all 2540
+imp 2541 6
+imp 2542 6
+all 2543
+imp 2544 6
+imp 2344 2545
+all 2546
+imp 2547 6
+imp 2340 2548
+imp 2549 6
+imp 2550 6
+imp 29 2551
+imp 2552 6
+imp 2553 6
+all 2554
+imp 2555 6
+imp 2556 6
+all 2557
+imp 2558 6
+imp 2559 476
+imp 2560 6
+imp 2561 6
+imp 74 2562
+imp 2563 6
+imp 2564 6
+all 2565
+imp 2566 6
+imp 2567 6
+all 2568
+imp 2569 6
+imp 2328 2570
+all 2571
+imp 2572 6
+imp 2513 2573
+imp 2574 6
+imp 2575 6
+imp 29 2576
+imp 2577 6
+imp 2578 6
+all 2579
+imp 2580 6
+imp 2581 6
+all 2582
+imp 2583 6
+= 222 2311
+imp 2585 6
+all 2586
+imp 2587 6
++ 2316 58
+= 20 2589
+imp 2590 6
+all 2591
+imp 2592 6
+imp 2593 6
+imp 2588 2594
+imp 2595 6
+* 30 319
+s 2597
+= 57 2598
+imp 2599 6
+all 2600
+imp 2601 6
+* 2 2598
++ 2603 20
+= 75 2604
+imp 2605 6
+all 2606
+imp 2607 6
+imp 2608 6
+imp 2602 2609
+imp 2610 6
++ 187 2
+= 2612 4
+imp 2613 6
+all 2614
+imp 2615 6
+imp 2616 82
+= 1072 186
+imp 2618 6
+all 2619
+imp 2620 6
+= 1077 1525
+= 57 150
+imp 2623 6
+all 2624
+imp 2625 6
+imp 2626 146
+all 2627
+all 2628
+* 732 13
+s 2630
+= 31 2631
+imp 2632 6
+all 2633
+imp 2634 6
+* 2 2631
++ 2636 4
+= 20 2637
+imp 2638 6
+all 2639
+imp 2640 6
+imp 2641 6
+imp 2635 2642
+imp 2643 6
+imp 2644 6
+imp 2629 2645
+imp 2646 6
+imp 2647 6
+imp 106 2648
+imp 2649 6
+imp 2650 6
+all 2651
+imp 2652 6
+imp 2653 6
+all 2654
+imp 2655 6
+imp 2656 1139
+imp 2657 6
+imp 2658 6
+imp 2622 2659
+imp 2660 6
+imp 2661 6
+all 2662
+imp 2663 6
+imp 2664 6
+all 2665
+imp 2666 6
+imp 2667 6
+all 2668
+imp 2669 6
+imp 2670 6
+all 2671
+imp 2672 6
+imp 2621 2673
+imp 2674 6
+imp 2617 2675
+imp 2676 6
+imp 2677 445
+imp 2678 6
+imp 2679 6
+imp 2611 2680
+imp 2681 6
+imp 2682 6
+all 2683
+imp 2684 6
+imp 2685 6
+all 2686
+imp 2687 6
+imp 2688 476
+imp 2689 6
+imp 2690 6
+imp 74 2691
+imp 2692 6
+imp 2693 6
+all 2694
+imp 2695 6
+imp 2696 6
+all 2697
+imp 2698 6
+imp 2328 2699
+all 2700
+imp 2701 6
+imp 2596 2702
+imp 2703 6
+imp 2704 6
+imp 29 2705
+imp 2706 6
+imp 2707 6
+all 2708
+imp 2709 6
+imp 2710 6
+all 2711
+imp 2712 6
+imp 2713 690
+imp 2584 2714
+imp 2501 2715
+all 2716
+all 2717
+= 3 32
+imp 2719 6
+all 2720
+imp 2721 6
+* 891 13
+s 2723
+= 31 2724
+imp 2725 6
+all 2726
+imp 2727 6
+* 2 2724
++ 2729 4
+= 20 2730
+imp 2731 6
+all 2732
+imp 2733 6
+imp 2734 6
+imp 2728 2735
+imp 2736 6
+= 50 89
+imp 2738 6
+all 2739
+imp 2740 6
++ 828 2
+= 2742 32
+imp 2743 6
+all 2744
+imp 2745 6
+imp 2746 82
+= 84 827
+imp 2748 6
+all 2749
+imp 2750 6
+= 90 355
+= 57 753
+imp 2753 6
+all 2754
+imp 2755 6
+imp 2756 146
+all 2757
+all 2758
+s 107
+* 2760 13
+s 2761
+= 31 2762
+imp 2763 6
+all 2764
+imp 2765 6
+* 2 2762
++ 2767 4
+= 20 2768
+imp 2769 6
+all 2770
+imp 2771 6
+imp 2772 6
+imp 2766 2773
+imp 2774 6
+imp 2775 6
+imp 2759 2776
+imp 2777 6
+imp 2778 6
+imp 106 2779
+imp 2780 6
+imp 2781 6
+all 2782
+imp 2783 6
+imp 2784 6
+all 2785
+imp 2786 6
+imp 2787 261
+imp 2788 6
+imp 2789 6
+imp 2752 2790
+imp 2791 6
+imp 2792 6
+all 2793
+imp 2794 6
+imp 2795 6
+all 2796
+imp 2797 6
+imp 2798 6
+all 2799
+imp 2800 6
+imp 2801 6
+all 2802
+imp 2803 6
+imp 2751 2804
+imp 2805 6
+imp 2747 2806
+imp 2807 6
+imp 2808 296
+imp 2809 6
+imp 2810 6
+all 2811
+imp 2812 6
+imp 2813 419
+imp 2814 6
+imp 2815 6
+all 2816
+imp 2817 6
+imp 2818 6
+all 2819
+imp 2820 6
+* 428 75
+s 2822
+= 50 2823
+imp 2824 6
+all 2825
+imp 2826 6
+* 2 2823
++ 2828 13
+= 1525 2829
+imp 2830 6
+all 2831
+imp 2832 6
+imp 2833 6
+imp 2827 2834
+imp 2835 6
+imp 2836 445
+imp 2837 6
+imp 2838 6
+imp 2821 2839
+imp 2840 6
+imp 2841 6
+all 2842
+imp 2843 6
+imp 2844 6
+all 2845
+imp 2846 6
+imp 2847 476
+imp 2848 6
+imp 2849 6
+imp 74 2850
+imp 2851 6
+imp 2852 6
+all 2853
+imp 2854 6
+imp 2855 6
+all 2856
+imp 2857 6
+imp 2741 2858
+all 2859
+imp 2860 6
+imp 2737 2861
+imp 2862 6
+imp 2863 6
+imp 29 2864
+imp 2865 6
+imp 2866 6
+all 2867
+imp 2868 6
+imp 2869 6
+all 2870
+imp 2871 6
+= 3 2724
+imp 2873 6
+all 2874
+imp 2875 6
++ 2729 0
+= 20 2877
+imp 2878 6
+all 2879
+imp 2880 6
+imp 2881 6
+imp 2876 2882
+imp 2883 6
+imp 2808 519
+imp 2885 6
+imp 2886 6
+all 2887
+imp 2888 6
+imp 2889 419
+imp 2890 6
+imp 2891 6
+all 2892
+imp 2893 6
+imp 2894 6
+all 2895
+imp 2896 6
+imp 2897 2839
+imp 2898 6
+imp 2899 6
+all 2900
+imp 2901 6
+imp 2902 6
+all 2903
+imp 2904 6
+imp 2905 476
+imp 2906 6
+imp 2907 6
+imp 74 2908
+imp 2909 6
+imp 2910 6
+all 2911
+imp 2912 6
+imp 2913 6
+all 2914
+imp 2915 6
+imp 2741 2916
+all 2917
+imp 2918 6
+imp 2884 2919
+imp 2920 6
+imp 2921 6
+imp 29 2922
+imp 2923 6
+imp 2924 6
+all 2925
+imp 2926 6
+imp 2927 6
+all 2928
+imp 2929 6
+* 224 89
+s 2931
+= 57 2932
+imp 2933 6
+all 2934
+imp 2935 6
+* 2 2932
++ 2937 20
+= 625 2938
+imp 2939 6
+all 2940
+imp 2941 6
+imp 2942 6
+imp 2936 2943
+imp 2944 6
++ 891 2
+= 2946 223
+imp 2947 6
+all 2948
+imp 2949 6
+imp 2950 82
+= 587 317
+imp 2952 6
+all 2953
+imp 2954 6
+= 592 305
+= 57 827
+imp 2957 6
+all 2958
+imp 2959 6
+imp 2960 146
+all 2961
+all 2962
+* 76 13
+s 2964
+= 31 2965
+imp 2966 6
+all 2967
+imp 2968 6
+* 2 2965
++ 2970 4
+= 20 2971
+imp 2972 6
+all 2973
+imp 2974 6
+imp 2975 6
+imp 2969 2976
+imp 2977 6
+imp 2978 6
+imp 2963 2979
+imp 2980 6
+imp 2981 6
+imp 106 2982
+imp 2983 6
+imp 2984 6
+all 2985
+imp 2986 6
+imp 2987 6
+all 2988
+imp 2989 6
+imp 2990 656
+imp 2991 6
+imp 2992 6
+imp 2956 2993
+imp 2994 6
+imp 2995 6
+all 2996
+imp 2997 6
+imp 2998 6
+all 2999
+imp 3000 6
+imp 3001 6
+all 3002
+imp 3003 6
+imp 3004 6
+all 3005
+imp 3006 6
+imp 2955 3007
+imp 3008 6
+imp 2951 3009
+imp 3010 6
+imp 3011 445
+imp 3012 6
+imp 3013 6
+imp 2945 3014
+imp 3015 6
+imp 3016 6
+all 3017
+imp 3018 6
+imp 3019 6
+all 3020
+imp 3021 6
+imp 3022 690
+imp 2930 3023
+imp 2872 3024
+imp 2722 3025
+all 3026
+all 3027
+all 3028
+all 3029
+= 31 1111
+imp 3031 6
+all 3032
+imp 3033 6
++ 1116 4
+= 20 3035
+imp 3036 6
+all 3037
+imp 3038 6
+imp 3039 6
+imp 3034 3040
+imp 3041 6
+imp 1789 419
+imp 3043 6
+imp 3044 6
+all 3045
+imp 3046 6
+imp 3047 6
+all 3048
+imp 3049 6
+* 428 1525
+s 3051
+= 50 3052
+imp 3053 6
+all 3054
+imp 3055 6
+* 2 3052
++ 3057 13
+= 827 3058
+imp 3059 6
+all 3060
+imp 3061 6
+imp 3062 6
+imp 3056 3063
+imp 3064 6
+imp 3065 445
+imp 3066 6
+imp 3067 6
+imp 3050 3068
+imp 3069 6
+imp 3070 6
+all 3071
+imp 3072 6
+imp 3073 6
+all 3074
+imp 3075 6
+imp 3076 476
+imp 3077 6
+imp 3078 6
+imp 74 3079
+imp 3080 6
+imp 3081 6
+all 3082
+imp 3083 6
+imp 3084 6
+all 3085
+imp 3086 6
+imp 1626 3087
+all 3088
+imp 3089 6
+imp 3042 3090
+imp 3091 6
+imp 3092 6
+imp 29 3093
+imp 3094 6
+imp 3095 6
+all 3096
+imp 3097 6
+imp 3098 6
+all 3099
+imp 3100 6
+imp 1700 419
+imp 3102 6
+imp 3103 6
+all 3104
+imp 3105 6
+imp 3106 6
+all 3107
+imp 3108 6
+imp 3109 3068
+imp 3110 6
+imp 3111 6
+all 3112
+imp 3113 6
+imp 3114 6
+all 3115
+imp 3116 6
+imp 3117 476
+imp 3118 6
+imp 3119 6
+imp 74 3120
+imp 3121 6
+imp 3122 6
+all 3123
+imp 3124 6
+imp 3125 6
+all 3126
+imp 3127 6
+imp 1626 3128
+all 3129
+imp 3130 6
+imp 1124 3131
+imp 3132 6
+imp 3133 6
+imp 29 3134
+imp 3135 6
+imp 3136 6
+all 3137
+imp 3138 6
+imp 3139 6
+all 3140
+imp 3141 6
+* 224 625
+s 3143
+= 57 3144
+imp 3145 6
+all 3146
+imp 3147 6
+* 2 3144
++ 3149 20
+= 305 3150
+imp 3151 6
+all 3152
+imp 3153 6
+imp 3154 6
+imp 3148 3155
+imp 3156 6
+= 1507 223
+imp 3158 6
+all 3159
+imp 3160 6
+imp 3161 82
+= 587 89
+imp 3163 6
+all 3164
+imp 3165 6
+= 592 186
+imp 1553 656
+imp 3168 6
+imp 3169 6
+imp 3167 3170
+imp 3171 6
+imp 3172 6
+all 3173
+imp 3174 6
+imp 3175 6
+all 3176
+imp 3177 6
+imp 3178 6
+all 3179
+imp 3180 6
+imp 3181 6
+all 3182
+imp 3183 6
+imp 3166 3184
+imp 3185 6
+imp 3162 3186
+imp 3187 6
+imp 3188 445
+imp 3189 6
+imp 3190 6
+imp 3157 3191
+imp 3192 6
+imp 3193 6
+all 3194
+imp 3195 6
+imp 3196 6
+all 3197
+imp 3198 6
+imp 3199 690
+imp 3142 3200
+imp 3101 3201
+imp 9 3202
+all 3203
+all 3204
+all 3205
+all 3206
+* 1232 13
+s 3208
+= 222 3209
+imp 3210 6
+all 3211
+imp 3212 6
+* 2 3209
++ 3214 58
+= 20 3215
+imp 3216 6
+all 3217
+imp 3218 6
+imp 3219 6
+imp 3213 3220
+imp 3221 6
+= 50 75
+imp 3223 6
+all 3224
+imp 3225 6
+s 743
++ 3227 2
+= 3228 32
+imp 3229 6
+all 3230
+imp 3231 6
+imp 3232 82
+= 84 743
+imp 3234 6
+all 3235
+imp 3236 6
+= 90 753
+v n31
+= 57 3239
+imp 3240 6
+all 3241
+imp 3242 6
+imp 3243 146
+all 3244
+all 3245
+s 1967
+* 3247 13
+s 3248
+= 31 3249
+imp 3250 6
+all 3251
+imp 3252 6
+* 2 3249
++ 3254 4
+= 20 3255
+imp 3256 6
+all 3257
+imp 3258 6
+imp 3259 6
+imp 3253 3260
+imp 3261 6
+imp 3262 6
+imp 3246 3263
+imp 3264 6
+imp 3265 6
+imp 106 3266
+imp 3267 6
+imp 3268 6
+all 3269
+imp 3270 6
+imp 3271 6
+all 3272
+imp 3273 6
+imp 3274 261
+imp 3275 6
+imp 3276 6
+imp 3238 3277
+imp 3278 6
+imp 3279 6
+all 3280
+imp 3281 6
+imp 3282 6
+all 3283
+imp 3284 6
+imp 3285 6
+all 3286
+imp 3287 6
+imp 3288 6
+all 3289
+imp 3290 6
+imp 3237 3291
+imp 3292 6
+imp 3233 3293
+imp 3294 6
+imp 3295 296
+imp 3296 6
+imp 3297 6
+all 3298
+imp 3299 6
+imp 3300 882
+imp 3301 6
+imp 3302 6
+all 3303
+imp 3304 6
+imp 3305 6
+all 3306
+imp 3307 6
+* 891 355
+s 3309
+= 50 3310
+imp 3311 6
+all 3312
+imp 3313 6
+* 2 3310
++ 3315 13
+= 150 3316
+imp 3317 6
+all 3318
+imp 3319 6
+imp 3320 6
+imp 3314 3321
+imp 3322 6
+imp 3323 445
+imp 3324 6
+imp 3325 6
+imp 3308 3326
+imp 3327 6
+imp 3328 6
+all 3329
+imp 3330 6
+imp 3331 6
+all 3332
+imp 3333 6
+imp 3334 476
+imp 3335 6
+imp 3336 6
+imp 74 3337
+imp 3338 6
+imp 3339 6
+all 3340
+imp 3341 6
+imp 3342 6
+all 3343
+imp 3344 6
+imp 3226 3345
+all 3346
+imp 3347 6
+imp 3222 3348
+imp 3349 6
+imp 3350 6
+imp 29 3351
+imp 3352 6
+imp 3353 6
+all 3354
+imp 3355 6
+imp 3356 6
+all 3357
+imp 3358 6
+imp 3359 476
+imp 3360 6
+imp 3361 6
+imp 74 3362
+imp 3363 6
+imp 3364 6
+all 3365
+imp 3366 6
+imp 3367 6
+all 3368
+imp 3369 6
+imp 714 3370
+all 3371
+imp 3372 6
+imp 710 3373
+imp 3374 6
+imp 3375 6
+imp 29 3376
+imp 3377 6
+imp 3378 6
+all 3379
+imp 3380 6
+imp 3381 6
+all 3382
+imp 3383 6
+imp 3295 519
+imp 3385 6
+imp 3386 6
+all 3387
+imp 3388 6
+imp 3389 882
+imp 3390 6
+imp 3391 6
+all 3392
+imp 3393 6
+imp 3394 6
+all 3395
+imp 3396 6
+imp 3397 3326
+imp 3398 6
+imp 3399 6
+all 3400
+imp 3401 6
+imp 3402 6
+all 3403
+imp 3404 6
+imp 3405 476
+imp 3406 6
+imp 3407 6
+imp 74 3408
+imp 3409 6
+imp 3410 6
+all 3411
+imp 3412 6
+imp 3413 6
+all 3414
+imp 3415 6
+imp 3226 3416
+all 3417
+imp 3418 6
+imp 3222 3419
+imp 3420 6
+imp 3421 6
+imp 29 3422
+imp 3423 6
+imp 3424 6
+all 3425
+imp 3426 6
+imp 3427 6
+all 3428
+imp 3429 6
+imp 3430 476
+imp 3431 6
+imp 3432 6
+imp 74 3433
+imp 3434 6
+imp 3435 6
+all 3436
+imp 3437 6
+imp 3438 6
+all 3439
+imp 3440 6
+imp 714 3441
+all 3442
+imp 3443 6
+imp 979 3444
+imp 3445 6
+imp 3446 6
+imp 29 3447
+imp 3448 6
+imp 3449 6
+all 3450
+imp 3451 6
+imp 3452 6
+all 3453
+imp 3454 6
+* 30 75
+s 3456
+= 57 3457
+imp 3458 6
+all 3459
+imp 3460 6
+* 2 3457
++ 3462 20
+= 1525 3463
+imp 3464 6
+all 3465
+imp 3466 6
+imp 3467 6
+imp 3461 3468
+imp 3469 6
+= 1233 4
+imp 3471 6
+all 3472
+imp 3473 6
+imp 3474 82
+= 1072 319
+imp 3476 6
+all 3477
+imp 3478 6
+= 1077 827
+imp 1278 1139
+imp 3481 6
+imp 3482 6
+imp 3480 3483
+imp 3484 6
+imp 3485 6
+all 3486
+imp 3487 6
+imp 3488 6
+all 3489
+imp 3490 6
+imp 3491 6
+all 3492
+imp 3493 6
+imp 3494 6
+all 3495
+imp 3496 6
+imp 3479 3497
+imp 3498 6
+imp 3475 3499
+imp 3500 6
+imp 3501 445
+imp 3502 6
+imp 3503 6
+imp 3470 3504
+imp 3505 6
+imp 3506 6
+all 3507
+imp 3508 6
+imp 3509 6
+all 3510
+imp 3511 6
+imp 3512 476
+imp 3513 6
+imp 3514 6
+imp 74 3515
+imp 3516 6
+imp 3517 6
+all 3518
+imp 3519 6
+imp 3520 6
+all 3521
+imp 3522 6
+imp 714 3523
+all 3524
+imp 3525 6
+imp 239 3526
+imp 3527 6
+imp 3528 6
+imp 29 3529
+imp 3530 6
+imp 3531 6
+all 3532
+imp 3533 6
+imp 3534 6
+all 3535
+imp 3536 6
+imp 3537 690
+imp 3455 3538
+imp 3384 3539
+all 3540
+all 3541
+all 3542
+imp 3207 3543
+* 428 827
+s 3545
+= 50 3546
+imp 3547 6
+all 3548
+imp 3549 6
+* 2 3546
++ 3551 13
+= 91 3552
+imp 3553 6
+all 3554
+imp 3555 6
+imp 3556 6
+imp 3550 3557
+imp 3558 6
+imp 3559 445
+imp 3560 6
+imp 3561 6
+imp 427 3562
+imp 3563 6
+imp 3564 6
+all 3565
+imp 3566 6
+imp 3567 6
+all 3568
+imp 3569 6
+imp 3570 476
+imp 3571 6
+imp 3572 6
+imp 74 3573
+imp 3574 6
+imp 3575 6
+all 3576
+imp 3577 6
+imp 3578 6
+all 3579
+imp 3580 6
+imp 55 3581
+all 3582
+imp 3583 6
+imp 48 3584
+imp 3585 6
+imp 3586 6
+imp 29 3587
+imp 3588 6
+imp 3589 6
+all 3590
+imp 3591 6
+imp 3592 6
+all 3593
+imp 3594 6
+imp 532 3562
+imp 3596 6
+imp 3597 6
+all 3598
+imp 3599 6
+imp 3600 6
+all 3601
+imp 3602 6
+imp 3603 476
+imp 3604 6
+imp 3605 6
+imp 74 3606
+imp 3607 6
+imp 3608 6
+all 3609
+imp 3610 6
+imp 3611 6
+all 3612
+imp 3613 6
+imp 55 3614
+all 3615
+imp 3616 6
+imp 513 3617
+imp 3618 6
+imp 3619 6
+imp 29 3620
+imp 3621 6
+imp 3622 6
+all 3623
+imp 3624 6
+imp 3625 6
+all 3626
+imp 3627 6
+* 224 305
+s 3629
+= 57 3630
+imp 3631 6
+all 3632
+imp 3633 6
+* 2 3630
++ 3635 20
+= 186 3636
+imp 3637 6
+all 3638
+imp 3639 6
+imp 3640 6
+imp 3634 3641
+imp 3642 6
+imp 3643 680
+imp 3644 6
+imp 3645 6
+all 3646
+imp 3647 6
+imp 3648 6
+all 3649
+imp 3650 6
+imp 3651 690
+imp 3628 3652
+imp 3595 3653
+imp 9 3654
+all 3655
+all 3656
+all 3657
+all 3658
+* 891 150
+s 3660
+= 50 3661
+imp 3662 6
+all 3663
+imp 3664 6
+* 2 3661
++ 3666 13
+= 743 3667
+imp 3668 6
+all 3669
+imp 3670 6
+imp 3671 6
+imp 3665 3672
+imp 3673 6
+imp 3674 445
+imp 3675 6
+imp 3676 6
+imp 890 3677
+imp 3678 6
+imp 3679 6
+all 3680
+imp 3681 6
+imp 3682 6
+all 3683
+imp 3684 6
+imp 3685 476
+imp 3686 6
+imp 3687 6
+imp 74 3688
+imp 3689 6
+imp 3690 6
+all 3691
+imp 3692 6
+imp 3693 6
+all 3694
+imp 3695 6
+imp 730 3696
+all 3697
+imp 3698 6
+imp 726 3699
+imp 3700 6
+imp 3701 6
+imp 29 3702
+imp 3703 6
+imp 3704 6
+all 3705
+imp 3706 6
+imp 3707 6
+all 3708
+imp 3709 6
+imp 3710 476
+imp 3711 6
+imp 3712 6
+imp 74 3713
+imp 3714 6
+imp 3715 6
+all 3716
+imp 3717 6
+imp 3718 6
+all 3719
+imp 3720 6
+imp 714 3721
+all 3722
+imp 3723 6
+imp 710 3724
+imp 3725 6
+imp 3726 6
+imp 29 3727
+imp 3728 6
+imp 3729 6
+all 3730
+imp 3731 6
+imp 3732 6
+all 3733
+imp 3734 6
+imp 992 3677
+imp 3736 6
+imp 3737 6
+all 3738
+imp 3739 6
+imp 3740 6
+all 3741
+imp 3742 6
+imp 3743 476
+imp 3744 6
+imp 3745 6
+imp 74 3746
+imp 3747 6
+imp 3748 6
+all 3749
+imp 3750 6
+imp 3751 6
+all 3752
+imp 3753 6
+imp 730 3754
+all 3755
+imp 3756 6
+imp 726 3757
+imp 3758 6
+imp 3759 6
+imp 29 3760
+imp 3761 6
+imp 3762 6
+all 3763
+imp 3764 6
+imp 3765 6
+all 3766
+imp 3767 6
+imp 3768 476
+imp 3769 6
+imp 3770 6
+imp 74 3771
+imp 3772 6
+imp 3773 6
+all 3774
+imp 3775 6
+imp 3776 6
+all 3777
+imp 3778 6
+imp 714 3779
+all 3780
+imp 3781 6
+imp 979 3782
+imp 3783 6
+imp 3784 6
+imp 29 3785
+imp 3786 6
+imp 3787 6
+all 3788
+imp 3789 6
+imp 3790 6
+all 3791
+imp 3792 6
+* 30 1525
+s 3794
+= 57 3795
+imp 3796 6
+all 3797
+imp 3798 6
+* 2 3795
++ 3800 20
+= 827 3801
+imp 3802 6
+all 3803
+imp 3804 6
+imp 3805 6
+imp 3799 3806
+imp 3807 6
+imp 3808 1163
+imp 3809 6
+imp 3810 6
+all 3811
+imp 3812 6
+imp 3813 6
+all 3814
+imp 3815 6
+imp 3816 476
+imp 3817 6
+imp 3818 6
+imp 74 3819
+imp 3820 6
+imp 3821 6
+all 3822
+imp 3823 6
+imp 3824 6
+all 3825
+imp 3826 6
+imp 714 3827
+all 3828
+imp 3829 6
+imp 239 3830
+imp 3831 6
+imp 3832 6
+imp 29 3833
+imp 3834 6
+imp 3835 6
+all 3836
+imp 3837 6
+imp 3838 6
+all 3839
+imp 3840 6
+imp 3841 690
+imp 3793 3842
+imp 3735 3843
+all 3844
+all 3845
+all 3846
+imp 3659 3847
+all 3848
+= 731 436
+imp 3850 6
+all 3851
+imp 3852 6
+imp 3853 6
+imp 434 3854
+imp 3855 6
+imp 3856 445
+imp 3857 6
+imp 3858 6
+imp 427 3859
+imp 3860 6
+imp 3861 6
+all 3862
+imp 3863 6
+imp 3864 6
+all 3865
+imp 3866 6
+imp 3867 476
+imp 3868 6
+imp 3869 6
+imp 74 3870
+imp 3871 6
+imp 3872 6
+all 3873
+imp 3874 6
+imp 3875 6
+all 3876
+imp 3877 6
+imp 55 3878
+all 3879
+imp 3880 6
+imp 48 3881
+imp 3882 6
+imp 3883 6
+imp 29 3884
+imp 3885 6
+imp 3886 6
+all 3887
+imp 3888 6
+imp 3889 6
+all 3890
+imp 3891 6
+imp 532 3859
+imp 3893 6
+imp 3894 6
+all 3895
+imp 3896 6
+imp 3897 6
+all 3898
+imp 3899 6
+imp 3900 476
+imp 3901 6
+imp 3902 6
+imp 74 3903
+imp 3904 6
+imp 3905 6
+all 3906
+imp 3907 6
+imp 3908 6
+all 3909
+imp 3910 6
+imp 55 3911
+all 3912
+imp 3913 6
+imp 513 3914
+imp 3915 6
+imp 3916 6
+imp 29 3917
+imp 3918 6
+imp 3919 6
+all 3920
+imp 3921 6
+imp 3922 6
+all 3923
+imp 3924 6
+= 319 573
+imp 3926 6
+all 3927
+imp 3928 6
+imp 3929 6
+imp 571 3930
+imp 3931 6
+imp 3932 680
+imp 3933 6
+imp 3934 6
+all 3935
+imp 3936 6
+imp 3937 6
+all 3938
+imp 3939 6
+imp 3940 690
+imp 3925 3941
+imp 3892 3942
+imp 9 3943
+all 3944
+all 3945
+all 3946
+all 3947
+= 107 899
+imp 3949 6
+all 3950
+imp 3951 6
+imp 3952 6
+imp 897 3953
+imp 3954 6
+imp 3955 445
+imp 3956 6
+imp 3957 6
+imp 890 3958
+imp 3959 6
+imp 3960 6
+all 3961
+imp 3962 6
+imp 3963 6
+all 3964
+imp 3965 6
+imp 3966 476
+imp 3967 6
+imp 3968 6
+imp 74 3969
+imp 3970 6
+imp 3971 6
+all 3972
+imp 3973 6
+imp 3974 6
+all 3975
+imp 3976 6
+imp 730 3977
+all 3978
+imp 3979 6
+imp 726 3980
+imp 3981 6
+imp 3982 6
+imp 29 3983
+imp 3984 6
+imp 3985 6
+all 3986
+imp 3987 6
+imp 3988 6
+all 3989
+imp 3990 6
+imp 3991 476
+imp 3992 6
+imp 3993 6
+imp 74 3994
+imp 3995 6
+imp 3996 6
+all 3997
+imp 3998 6
+imp 3999 6
+all 4000
+imp 4001 6
+imp 714 4002
+all 4003
+imp 4004 6
+imp 710 4005
+imp 4006 6
+imp 4007 6
+imp 29 4008
+imp 4009 6
+imp 4010 6
+all 4011
+imp 4012 6
+imp 4013 6
+all 4014
+imp 4015 6
+imp 992 3958
+imp 4017 6
+imp 4018 6
+all 4019
+imp 4020 6
+imp 4021 6
+all 4022
+imp 4023 6
+imp 4024 476
+imp 4025 6
+imp 4026 6
+imp 74 4027
+imp 4028 6
+imp 4029 6
+all 4030
+imp 4031 6
+imp 4032 6
+all 4033
+imp 4034 6
+imp 730 4035
+all 4036
+imp 4037 6
+imp 726 4038
+imp 4039 6
+imp 4040 6
+imp 29 4041
+imp 4042 6
+imp 4043 6
+all 4044
+imp 4045 6
+imp 4046 6
+all 4047
+imp 4048 6
+imp 4049 476
+imp 4050 6
+imp 4051 6
+imp 74 4052
+imp 4053 6
+imp 4054 6
+all 4055
+imp 4056 6
+imp 4057 6
+all 4058
+imp 4059 6
+imp 714 4060
+all 4061
+imp 4062 6
+imp 979 4063
+imp 4064 6
+imp 4065 6
+imp 29 4066
+imp 4067 6
+imp 4068 6
+all 4069
+imp 4070 6
+imp 4071 6
+all 4072
+imp 4073 6
+= 91 1058
+imp 4075 6
+all 4076
+imp 4077 6
+imp 4078 6
+imp 1056 4079
+imp 4080 6
+imp 4081 1163
+imp 4082 6
+imp 4083 6
+all 4084
+imp 4085 6
+imp 4086 6
+all 4087
+imp 4088 6
+imp 4089 476
+imp 4090 6
+imp 4091 6
+imp 74 4092
+imp 4093 6
+imp 4094 6
+all 4095
+imp 4096 6
+imp 4097 6
+all 4098
+imp 4099 6
+imp 714 4100
+all 4101
+imp 4102 6
+imp 239 4103
+imp 4104 6
+imp 4105 6
+imp 29 4106
+imp 4107 6
+imp 4108 6
+all 4109
+imp 4110 6
+imp 4111 6
+all 4112
+imp 4113 6
+imp 4114 690
+imp 4074 4115
+imp 4016 4116
+all 4117
+all 4118
+all 4119
+imp 3948 4120
+all 4121
+all 4122
+hyp
+mp 1207 4124 4124
+spec 1206 4 4125
+spec 4123 0 4126
+spec 3849 58 4127
+spec 3544 58 4128
+= 31 51
+imp 4130 6
+all 4131
+imp 4132 6
+= 51 283
+imp 4134 6
+all 4135
+imp 4136 6
+= 1856 1111
+imp 4138 6
+all 4139
+imp 4140 6
++ 1116 223
+= 20 4142
+imp 4143 6
+all 4144
+imp 4145 6
+imp 4146 6
+imp 4141 4147
+imp 4148 6
+= 304 186
+imp 4150 6
+all 4151
+imp 4152 6
+imp 4153 82
++ 186 2
+= 4155 302
+imp 4156 6
+all 4157
+imp 4158 6
++ 1525 58
+= 4160 317
+= 3 2631
+imp 4162 6
+all 4163
+imp 4164 6
++ 2636 0
+= 20 4166
+imp 4167 6
+all 4168
+imp 4169 6
+imp 4170 6
+imp 4165 4171
+imp 4172 6
+imp 4173 6
+imp 2629 4174
+imp 4175 6
+imp 4176 6
+imp 106 4177
+imp 4178 6
+imp 4179 6
+all 4180
+imp 4181 6
+imp 4182 6
+all 4183
+imp 4184 6
+imp 4185 258
+imp 4186 6
+imp 4187 6
+imp 354 4188
+imp 4189 6
+imp 4190 6
+imp 4161 4191
+imp 4192 6
+imp 4193 6
+all 4194
+imp 4195 6
+imp 4196 6
+all 4197
+imp 4198 6
+imp 4199 6
+all 4200
+imp 4201 6
+imp 4202 6
+all 4203
+imp 4204 6
+imp 4159 4205
+imp 4206 6
+imp 4154 4207
+imp 4208 6
+imp 4209 416
+imp 4210 6
+imp 4211 6
+imp 1789 4212
+imp 4213 6
+imp 4214 6
+all 4215
+imp 4216 6
+imp 4217 6
+all 4218
+imp 4219 6
+* 626 1525
+s 4221
+= 50 4222
+imp 4223 6
+all 4224
+imp 4225 6
+* 2 4222
++ 4227 13
+= 827 4228
+imp 4229 6
+all 4230
+imp 4231 6
+imp 4232 6
+imp 4226 4233
+imp 4234 6
+imp 4235 445
+imp 4236 6
+imp 4237 6
+imp 4220 4238
+imp 4239 6
+imp 4240 6
+all 4241
+imp 4242 6
+imp 4243 6
+all 4244
+imp 4245 6
+imp 4246 476
+imp 4247 6
+imp 4248 6
+imp 74 4249
+imp 4250 6
+imp 4251 6
+all 4252
+imp 4253 6
+imp 4254 6
+all 4255
+imp 4256 6
+imp 1626 4257
+all 4258
+imp 4259 6
+imp 4149 4260
+imp 4261 6
+imp 4262 6
+imp 29 4263
+imp 4264 6
+imp 4265 6
+all 4266
+imp 4267 6
+imp 4268 6
+all 4269
+imp 4270 6
+imp 1700 4212
+imp 4272 6
+imp 4273 6
+all 4274
+imp 4275 6
+imp 4276 6
+all 4277
+imp 4278 6
+imp 4279 4238
+imp 4280 6
+imp 4281 6
+all 4282
+imp 4283 6
+imp 4284 6
+all 4285
+imp 4286 6
+imp 4287 476
+imp 4288 6
+imp 4289 6
+imp 74 4290
+imp 4291 6
+imp 4292 6
+all 4293
+imp 4294 6
+imp 4295 6
+all 4296
+imp 4297 6
+imp 1626 4298
+all 4299
+imp 4300 6
+imp 3042 4301
+imp 4302 6
+imp 4303 6
+imp 29 4304
+imp 4305 6
+imp 4306 6
+all 4307
+imp 4308 6
+imp 4309 6
+all 4310
+imp 4311 6
+* 303 625
+s 4313
+= 57 4314
+imp 4315 6
+all 4316
+imp 4317 6
+* 2 4314
++ 4319 20
+= 305 4320
+imp 4321 6
+all 4322
+imp 4323 6
+imp 4324 6
+imp 4318 4325
+imp 4326 6
+= 1507 302
+imp 4328 6
+all 4329
+imp 4330 6
+imp 4331 82
++ 302 2
+= 4333 89
+imp 4334 6
+all 4335
+imp 4336 6
++ 317 58
+= 4338 186
+= 3 329
+imp 4340 6
+all 4341
+imp 4342 6
++ 334 0
+= 20 4344
+imp 4345 6
+all 4346
+imp 4347 6
+imp 4348 6
+imp 4343 4349
+imp 4350 6
+imp 4351 6
+imp 326 4352
+imp 4353 6
+imp 4354 6
+imp 106 4355
+imp 4356 6
+imp 4357 6
+all 4358
+imp 4359 6
+imp 4360 6
+all 4361
+imp 4362 6
+imp 4363 258
+imp 4364 6
+imp 4365 6
+imp 1553 4366
+imp 4367 6
+imp 4368 6
+imp 4339 4369
+imp 4370 6
+imp 4371 6
+all 4372
+imp 4373 6
+imp 4374 6
+all 4375
+imp 4376 6
+imp 4377 6
+all 4378
+imp 4379 6
+imp 4380 6
+all 4381
+imp 4382 6
+imp 4337 4383
+imp 4384 6
+imp 4332 4385
+imp 4386 6
+imp 4387 445
+imp 4388 6
+imp 4389 6
+imp 4327 4390
+imp 4391 6
+imp 4392 6
+all 4393
+imp 4394 6
+imp 4395 6
+all 4396
+imp 4397 6
+imp 4398 1924
+imp 4312 4399
+imp 4271 4400
+imp 4137 4401
+imp 4133 4402
+= 1856 317
+imp 4404 6
+all 4405
+imp 4406 6
+= 317 283
+imp 4408 6
+all 4409
+imp 4410 6
+= 304 628
+imp 4412 6
+all 4413
+imp 4414 6
++ 633 302
+= 20 4416
+imp 4417 6
+all 4418
+imp 4419 6
+imp 4420 6
+imp 4415 4421
+imp 4422 6
+= 304 319
+imp 4424 6
+all 4425
+imp 4426 6
+imp 4427 82
++ 319 2
+= 4429 302
+imp 4430 6
+all 4431
+imp 4432 6
++ 827 58
+= 4434 317
+= 3 1253
+imp 4436 6
+all 4437
+imp 4438 6
++ 1258 0
+= 20 4440
+imp 4441 6
+all 4442
+imp 4443 6
+imp 4444 6
+imp 4439 4445
+imp 4446 6
+imp 4447 6
+imp 1250 4448
+imp 4449 6
+imp 4450 6
+imp 106 4451
+imp 4452 6
+imp 4453 6
+all 4454
+imp 4455 6
+imp 4456 6
+all 4457
+imp 4458 6
+imp 4459 258
+imp 4460 6
+imp 4461 6
+imp 354 4462
+imp 4463 6
+imp 4464 6
+imp 4435 4465
+imp 4466 6
+imp 4467 6
+all 4468
+imp 4469 6
+imp 4470 6
+all 4471
+imp 4472 6
+imp 4473 6
+all 4474
+imp 4475 6
+imp 4476 6
+all 4477
+imp 4478 6
+imp 4433 4479
+imp 4480 6
+imp 4428 4481
+imp 4482 6
+imp 4483 416
+imp 4484 6
+imp 4485 6
+imp 807 4486
+imp 4487 6
+imp 4488 6
+all 4489
+imp 4490 6
+imp 4491 6
+all 4492
+imp 4493 6
+* 327 827
+s 4495
+= 50 4496
+imp 4497 6
+all 4498
+imp 4499 6
+* 2 4496
++ 4501 13
+= 91 4502
+imp 4503 6
+all 4504
+imp 4505 6
+imp 4506 6
+imp 4500 4507
+imp 4508 6
+imp 4509 445
+imp 4510 6
+imp 4511 6
+imp 4494 4512
+imp 4513 6
+imp 4514 6
+all 4515
+imp 4516 6
+imp 4517 6
+all 4518
+imp 4519 6
+imp 4520 476
+imp 4521 6
+imp 4522 6
+imp 74 4523
+imp 4524 6
+imp 4525 6
+all 4526
+imp 4527 6
+imp 4528 6
+all 4529
+imp 4530 6
+imp 730 4531
+all 4532
+imp 4533 6
+imp 4423 4534
+imp 4535 6
+imp 4536 6
+imp 29 4537
+imp 4538 6
+imp 4539 6
+all 4540
+imp 4541 6
+imp 4542 6
+all 4543
+imp 4544 6
+imp 984 4486
+imp 4546 6
+imp 4547 6
+all 4548
+imp 4549 6
+imp 4550 6
+all 4551
+imp 4552 6
+imp 4553 4512
+imp 4554 6
+imp 4555 6
+all 4556
+imp 4557 6
+imp 4558 6
+all 4559
+imp 4560 6
+imp 4561 476
+imp 4562 6
+imp 4563 6
+imp 74 4564
+imp 4565 6
+imp 4566 6
+all 4567
+imp 4568 6
+imp 4569 6
+all 4570
+imp 4571 6
+imp 730 4572
+all 4573
+imp 4574 6
+imp 641 4575
+imp 4576 6
+imp 4577 6
+imp 29 4578
+imp 4579 6
+imp 4580 6
+all 4581
+imp 4582 6
+imp 4583 6
+all 4584
+imp 4585 6
+* 33 305
+s 4587
+= 57 4588
+imp 4589 6
+all 4590
+imp 4591 6
+* 2 4588
++ 4593 20
+= 186 4594
+imp 4595 6
+all 4596
+imp 4597 6
+imp 4598 6
+imp 4592 4599
+imp 4600 6
+= 1066 32
+imp 4602 6
+all 4603
+imp 4604 6
+imp 4605 82
+= 84 625
+imp 4607 6
+all 4608
+imp 4609 6
+= 90 319
+imp 1102 261
+imp 4612 6
+imp 4613 6
+imp 4611 4614
+imp 4615 6
+imp 4616 6
+all 4617
+imp 4618 6
+imp 4619 6
+all 4620
+imp 4621 6
+imp 4622 6
+all 4623
+imp 4624 6
+imp 4625 6
+all 4626
+imp 4627 6
+imp 4610 4628
+imp 4629 6
+imp 4606 4630
+imp 4631 6
+imp 4632 445
+imp 4633 6
+imp 4634 6
+imp 4601 4635
+imp 4636 6
+imp 4637 6
+all 4638
+imp 4639 6
+imp 4640 6
+all 4641
+imp 4642 6
+imp 4643 2304
+imp 4586 4644
+imp 4545 4645
+imp 4411 4646
+imp 4407 4647
+all 4648
+= 304 89
+imp 4650 6
+all 4651
+imp 4652 6
+= 89 283
+imp 4654 6
+all 4655
+imp 4656 6
+= 304 75
+imp 4658 6
+all 4659
+imp 4660 6
+imp 4661 82
++ 75 2
+= 4663 302
+imp 4664 6
+all 4665
+imp 4666 6
++ 91 58
+= 4668 317
+= 3 153
+imp 4670 6
+all 4671
+imp 4672 6
++ 158 0
+= 20 4674
+imp 4675 6
+all 4676
+imp 4677 6
+imp 4678 6
+imp 4673 4679
+imp 4680 6
+imp 4681 6
+imp 149 4682
+imp 4683 6
+imp 4684 6
+imp 106 4685
+imp 4686 6
+imp 4687 6
+all 4688
+imp 4689 6
+imp 4690 6
+all 4691
+imp 4692 6
+imp 4693 258
+imp 4694 6
+imp 4695 6
+imp 354 4696
+imp 4697 6
+imp 4698 6
+imp 4669 4699
+imp 4700 6
+imp 4701 6
+all 4702
+imp 4703 6
+imp 4704 6
+all 4705
+imp 4706 6
+imp 4707 6
+all 4708
+imp 4709 6
+imp 4710 6
+all 4711
+imp 4712 6
+imp 4667 4713
+imp 4714 6
+imp 4662 4715
+imp 4716 6
+imp 4717 416
+imp 4718 6
+imp 4719 6
+imp 2028 4720
+imp 4721 6
+imp 4722 6
+all 4723
+imp 4724 6
+imp 4725 6
+all 4726
+imp 4727 6
+* 187 91
+s 4729
+= 50 4730
+imp 4731 6
+all 4732
+imp 4733 6
+* 2 4730
++ 4735 13
+= 731 4736
+imp 4737 6
+all 4738
+imp 4739 6
+imp 4740 6
+imp 4734 4741
+imp 4742 6
+imp 4743 445
+imp 4744 6
+imp 4745 6
+imp 4728 4746
+imp 4747 6
+imp 4748 6
+all 4749
+imp 4750 6
+imp 4751 6
+all 4752
+imp 4753 6
+imp 4754 476
+imp 4755 6
+imp 4756 6
+imp 74 4757
+imp 4758 6
+imp 4759 6
+all 4760
+imp 4761 6
+imp 4762 6
+all 4763
+imp 4764 6
+imp 1955 4765
+all 4766
+imp 4767 6
+imp 342 4768
+imp 4769 6
+imp 4770 6
+imp 29 4771
+imp 4772 6
+imp 4773 6
+all 4774
+imp 4775 6
+imp 4776 6
+all 4777
+imp 4778 6
+imp 2117 4720
+imp 4780 6
+imp 4781 6
+all 4782
+imp 4783 6
+imp 4784 6
+all 4785
+imp 4786 6
+imp 4787 4746
+imp 4788 6
+imp 4789 6
+all 4790
+imp 4791 6
+imp 4792 6
+all 4793
+imp 4794 6
+imp 4795 476
+imp 4796 6
+imp 4797 6
+imp 74 4798
+imp 4799 6
+imp 4800 6
+all 4801
+imp 4802 6
+imp 4803 6
+all 4804
+imp 4805 6
+imp 1955 4806
+all 4807
+imp 4808 6
+imp 4351 4809
+imp 4810 6
+imp 4811 6
+imp 29 4812
+imp 4813 6
+imp 4814 6
+all 4815
+imp 4816 6
+imp 4817 6
+all 4818
+imp 4819 6
+* 2309 186
+s 4821
+= 57 4822
+imp 4823 6
+all 4824
+imp 4825 6
+* 2 4822
++ 4827 20
+= 319 4828
+imp 4829 6
+all 4830
+imp 4831 6
+imp 4832 6
+imp 4826 4833
+imp 4834 6
+= 2211 51
+imp 4836 6
+all 4837
+imp 4838 6
+imp 4839 82
++ 51 2
+= 4841 305
+imp 4842 6
+all 4843
+imp 4844 6
++ 625 58
+= 4846 75
+= 57 1525
+imp 4848 6
+all 4849
+imp 4850 6
+imp 4851 146
+all 4852
+all 4853
+= 3 3209
+imp 4855 6
+all 4856
+imp 4857 6
++ 3214 0
+= 20 4859
+imp 4860 6
+all 4861
+imp 4862 6
+imp 4863 6
+imp 4858 4864
+imp 4865 6
+imp 4866 6
+imp 4854 4867
+imp 4868 6
+imp 4869 6
+imp 106 4870
+imp 4871 6
+imp 4872 6
+all 4873
+imp 4874 6
+imp 4875 6
+all 4876
+imp 4877 6
+imp 4878 258
+imp 4879 6
+imp 4880 6
+imp 2245 4881
+imp 4882 6
+imp 4883 6
+imp 4847 4884
+imp 4885 6
+imp 4886 6
+all 4887
+imp 4888 6
+imp 4889 6
+all 4890
+imp 4891 6
+imp 4892 6
+all 4893
+imp 4894 6
+imp 4895 6
+all 4896
+imp 4897 6
+imp 4845 4898
+imp 4899 6
+imp 4840 4900
+imp 4901 6
+imp 4902 445
+imp 4903 6
+imp 4904 6
+imp 4835 4905
+imp 4906 6
+imp 4907 6
+all 4908
+imp 4909 6
+imp 4910 6
+all 4911
+imp 4912 6
+imp 4913 690
+imp 4820 4914
+imp 4779 4915
+imp 4657 4916
+imp 4653 4917
+all 4918
+all 4919
+= 3 625
+imp 4921 6
+all 4922
+imp 4923 6
+= 625 283
+imp 4925 6
+all 4926
+imp 4927 6
+imp 2417 419
+imp 4929 6
+imp 4930 6
+all 4931
+imp 4932 6
+imp 4933 6
+all 4934
+imp 4935 6
+* 428 731
+s 4937
+= 50 4938
+imp 4939 6
+all 4940
+imp 4941 6
+* 2 4938
++ 4943 13
+= 355 4944
+imp 4945 6
+all 4946
+imp 4947 6
+imp 4948 6
+imp 4942 4949
+imp 4950 6
+imp 4951 445
+imp 4952 6
+imp 4953 6
+imp 4936 4954
+imp 4955 6
+imp 4956 6
+all 4957
+imp 4958 6
+imp 4959 6
+all 4960
+imp 4961 6
+imp 4962 476
+imp 4963 6
+imp 4964 6
+imp 74 4965
+imp 4966 6
+imp 4967 6
+all 4968
+imp 4969 6
+imp 4970 6
+all 4971
+imp 4972 6
+imp 2344 4973
+all 4974
+imp 4975 6
+imp 605 4976
+imp 4977 6
+imp 4978 6
+imp 29 4979
+imp 4980 6
+imp 4981 6
+all 4982
+imp 4983 6
+imp 4984 6
+all 4985
+imp 4986 6
+imp 2518 419
+imp 4988 6
+imp 4989 6
+all 4990
+imp 4991 6
+imp 4992 6
+all 4993
+imp 4994 6
+imp 4995 4954
+imp 4996 6
+imp 4997 6
+all 4998
+imp 4999 6
+imp 5000 6
+all 5001
+imp 5002 6
+imp 5003 476
+imp 5004 6
+imp 5005 6
+imp 74 5006
+imp 5007 6
+imp 5008 6
+all 5009
+imp 5010 6
+imp 5011 6
+all 5012
+imp 5013 6
+imp 2344 5014
+all 5015
+imp 5016 6
+imp 202 5017
+imp 5018 6
+imp 5019 6
+imp 29 5020
+imp 5021 6
+imp 5022 6
+all 5023
+imp 5024 6
+imp 5025 6
+all 5026
+imp 5027 6
+* 224 319
+s 5029
+= 57 5030
+imp 5031 6
+all 5032
+imp 5033 6
+* 2 5030
++ 5035 20
+= 75 5036
+imp 5037 6
+all 5038
+imp 5039 6
+imp 5040 6
+imp 5034 5041
+imp 5042 6
+= 2612 223
+imp 5044 6
+all 5045
+imp 5046 6
+imp 5047 82
+= 587 186
+imp 5049 6
+all 5050
+imp 5051 6
+= 592 1525
+imp 2656 656
+imp 5054 6
+imp 5055 6
+imp 5053 5056
+imp 5057 6
+imp 5058 6
+all 5059
+imp 5060 6
+imp 5061 6
+all 5062
+imp 5063 6
+imp 5064 6
+all 5065
+imp 5066 6
+imp 5067 6
+all 5068
+imp 5069 6
+imp 5052 5070
+imp 5071 6
+imp 5048 5072
+imp 5073 6
+imp 5074 445
+imp 5075 6
+imp 5076 6
+imp 5043 5077
+imp 5078 6
+imp 5079 6
+all 5080
+imp 5081 6
+imp 5082 6
+all 5083
+imp 5084 6
+imp 5085 690
+imp 5028 5086
+imp 4987 5087
+imp 4928 5088
+imp 4924 5089
+all 5090
+all 5091
+all 5092
+* 428 355
+s 5094
+= 50 5095
+imp 5096 6
+all 5097
+imp 5098 6
+* 2 5095
++ 5100 13
+= 150 5101
+imp 5102 6
+all 5103
+imp 5104 6
+imp 5105 6
+imp 5099 5106
+imp 5107 6
+imp 5108 445
+imp 5109 6
+imp 5110 6
+imp 1312 5111
+imp 5112 6
+imp 5113 6
+all 5114
+imp 5115 6
+imp 5116 6
+all 5117
+imp 5118 6
+imp 5119 476
+imp 5120 6
+imp 5121 6
+imp 74 5122
+imp 5123 6
+imp 5124 6
+all 5125
+imp 5126 6
+imp 5127 6
+all 5128
+imp 5129 6
+imp 1231 5130
+all 5131
+imp 5132 6
+imp 1227 5133
+imp 5134 6
+imp 5135 6
+imp 29 5136
+imp 5137 6
+imp 5138 6
+all 5139
+imp 5140 6
+imp 5141 6
+all 5142
+imp 5143 6
+imp 1388 5111
+imp 5145 6
+imp 5146 6
+all 5147
+imp 5148 6
+imp 5149 6
+all 5150
+imp 5151 6
+imp 5152 476
+imp 5153 6
+imp 5154 6
+imp 74 5155
+imp 5156 6
+imp 5157 6
+all 5158
+imp 5159 6
+imp 5160 6
+all 5161
+imp 5162 6
+imp 1231 5163
+all 5164
+imp 5165 6
+imp 1375 5166
+imp 5167 6
+imp 5168 6
+imp 29 5169
+imp 5170 6
+imp 5171 6
+all 5172
+imp 5173 6
+imp 5174 6
+all 5175
+imp 5176 6
+* 224 75
+s 5178
+= 57 5179
+imp 5180 6
+all 5181
+imp 5182 6
+* 2 5179
++ 5184 20
+= 1525 5185
+imp 5186 6
+all 5187
+imp 5188 6
+imp 5189 6
+imp 5183 5190
+imp 5191 6
+imp 5192 1470
+imp 5193 6
+imp 5194 6
+all 5195
+imp 5196 6
+imp 5197 6
+all 5198
+imp 5199 6
+imp 5200 690
+imp 5177 5201
+imp 5144 5202
+imp 1212 5203
+imp 9 5204
+all 5205
+all 5206
+all 5207
+all 5208
+= 743 1320
+imp 5210 6
+all 5211
+imp 5212 6
+imp 5213 6
+imp 1318 5214
+imp 5215 6
+imp 5216 445
+imp 5217 6
+imp 5218 6
+imp 1312 5219
+imp 5220 6
+imp 5221 6
+all 5222
+imp 5223 6
+imp 5224 6
+all 5225
+imp 5226 6
+imp 5227 476
+imp 5228 6
+imp 5229 6
+imp 74 5230
+imp 5231 6
+imp 5232 6
+all 5233
+imp 5234 6
+imp 5235 6
+all 5236
+imp 5237 6
+imp 1231 5238
+all 5239
+imp 5240 6
+imp 1227 5241
+imp 5242 6
+imp 5243 6
+imp 29 5244
+imp 5245 6
+imp 5246 6
+all 5247
+imp 5248 6
+imp 5249 6
+all 5250
+imp 5251 6
+imp 1388 5219
+imp 5253 6
+imp 5254 6
+all 5255
+imp 5256 6
+imp 5257 6
+all 5258
+imp 5259 6
+imp 5260 476
+imp 5261 6
+imp 5262 6
+imp 74 5263
+imp 5264 6
+imp 5265 6
+all 5266
+imp 5267 6
+imp 5268 6
+all 5269
+imp 5270 6
+imp 1231 5271
+all 5272
+imp 5273 6
+imp 1375 5274
+imp 5275 6
+imp 5276 6
+imp 29 5277
+imp 5278 6
+imp 5279 6
+all 5280
+imp 5281 6
+imp 5282 6
+all 5283
+imp 5284 6
+= 827 1429
+imp 5286 6
+all 5287
+imp 5288 6
+imp 5289 6
+imp 1427 5290
+imp 5291 6
+imp 5292 1470
+imp 5293 6
+imp 5294 6
+all 5295
+imp 5296 6
+imp 5297 6
+all 5298
+imp 5299 6
+imp 5300 690
+imp 5285 5301
+imp 5252 5302
+imp 1212 5303
+imp 9 5304
+all 5305
+all 5306
+all 5307
+all 5308
+all 5309
+mp 1490 4124 4124
+spec 1489 51 5311
+spec 5310 32 5312
+spec 5209 302 5313
+spec 5093 58 5314
+spec 4920 20 5315
+spec 4649 13 5316
+spec 4403 2 5317
+mp 2722 5318 4124
+mp 287 5319 4124
+mp 2872 5320 4124
+mp 2930 5321 4124
+mp 3022 5322 4124
+intro 5323
+intro 5324
+intro 5325
+intro 5326
+gen 5327
+gen 5328
+gen 5329
+gen 5330
+mp 3030 4129 5331
+spec 2718 20 5332
+spec 2308 13 5333
+spec 1927 2 5334
+mp 1855 5335 4124
+mp 1784 5336 4124
+mp 1610 5337 4124
+intro 5338
+intro 5339
+intro 5340
+intro 5341
+gen 5342
+gen 5343
+gen 5344
+gen 5345
+gen 5346
+gen 5347
+intro 5348
+intro 5349
+intro 5350
+intro 4124
+mp 1491 5351 5352
+intro 5353
+mp 1208 5354 5352"
+run_cmd PeanisMeta.Checked.install ``target ``certificate `FaulTransformColsBalanceEvenLinked.verified
+theorem paProof : target.scoped 0 0 ∧ target.firstOrder ∧ Peanis.Derives .pa [] target :=
+  (Peanis.accept_iff (m := .pa) (p := target)).mp ⟨certificate,verified⟩
+theorem paSound (ρ : Peanis.Env) : Peanis.Holds ρ target :=
+  Peanis.accept_sound verified ρ
+theorem paConsistent : ¬ Peanis.Derives .pa [] .bot := Peanis.consistent .pa
+theorem exportedNegative :
+    (Peanis.negative target).denote Peanis.emptyEnv :=
+  Peanis.export_negative verified Peanis.emptyEnv
+theorem exported (em : ∀ P : Prop, P ∨ ¬P) :
+    (Peanis.translate target).denote Peanis.emptyEnv :=
+  Peanis.export_correct verified Peanis.emptyEnv em
+
+#print axioms verified
+#print axioms paProof
+#print axioms paSound
+#print axioms paConsistent
+#print axioms exportedNegative
+#print axioms exported
+open Lean in
+run_cmd do
+  for n in [ ``verified, ``paProof, ``paSound, ``paConsistent, ``exportedNegative, ``exported] do
+    let deps ← collectAxioms n
+    unless deps.isEmpty do throwError "unexpected axioms {deps}"
+end FaulTransformColsBalanceEvenLinked
