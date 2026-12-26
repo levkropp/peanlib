@@ -584,3 +584,12 @@ additional pinned upstream theory files and 39 new dependency audit lines
 were independently rebuilt over 108 unchanged earlier theorem-source texts.
 The genuine TinyChain constant miss, hit and missing-prior-signature rejection
 are checked. Native evaluator/runtime correspondence remains open.
+
+[M60 dependent application, binder typing and inst memo](refinement-m60-dependent-app/README.md)
+authenticates actual application, argument-check and binder source grammar;
+proves dependent application and context typing with explicit source
+correspondence obligations, unread substitution and the full-key dirty-clear
+memo invariant. The actual TinyChain.second source readback is typed
+compositionally. Nine new stock modules and 62 dependency audits independently
+rebuilt over 122 byte-identical prior source proofs. Native runtime/readback,
+general conversion and complete kernel fidelity remain open.

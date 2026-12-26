@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "Num.castNum_eq_bitwise",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-num-residual",
+      "arithmeticStatement": "Actual finite binary structural bitwise recursion and arithmetic conversion; checked PA binary value, bit, signed pair and cast certificates, no source proofs.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_num_residual_f9da23c486de4bb1",
+      "bridgeFile": "survey/finite-data/num-residual/receipt/GroupedPort.lean",
+      "bridgeSHA256": "f53ad33d306a3b84eb68fad1f4d7a6d1db93711286def238fc8f457c5af89683",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/num-residual-core/receipt/Replay.lean",
+          "sha256": "8df83c46a82f66ed6f888a9dc3173b930fe98b91a72590eee67342b16dee6017",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/num-residual-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/num-residual-core/receipt/task.json",
+        "proof_path": "survey/finite-data/num-residual-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/num-residual-core/receipt/Replay.lean",
+        "task_sha256": "67f67f33e319dbd64fd6a0135b092d40406b64c2e6a37429075b34a3fcb29d4f",
+        "proof_sha256": "b869a78ae6a1ca843180f96fa26a6009ddfd691c4e971a3faf90cfd249bd7faf",
+        "replay_sha256": "8df83c46a82f66ed6f888a9dc3173b930fe98b91a72590eee67342b16dee6017",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_num_residual_f9da23c486de4bb1",
+          "comparison_path": "survey/finite-data/num-residual/receipt/GroupedPort.lean",
+          "comparison_sha256": "f53ad33d306a3b84eb68fad1f4d7a6d1db93711286def238fc8f457c5af89683",
+          "fresh_import_path": "survey/finite-data/num-residual/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "be726f84b4dcc592a2ef952580c8d71acd36b0d20abd76c361ac633a6d75da20",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {f:Num→Num→Num} {g:Bool→Bool→Bool} (p:PosNum→PosNum→Num),g false false=false→f 0 0=0→(∀ n,f 0 (.pos n)=cond (g false true) (.pos n) 0)→(∀ n,f (.pos n) 0=cond (g true false) (.pos n) 0)→(∀ m n,f (.pos m) (.pos n)=p m n)→p 1 1=cond (g true true) 1 0→(∀ b n,p 1 (PosNum.bit b n)=Num.bit (g true b) (cond (g false true) (.pos n) 0))→(∀ a m,p (PosNum.bit a m) 1=Num.bit (g a true) (cond (g true false) (.pos m) 0))→(∀ a b m n,p (PosNum.bit a m) (PosNum.bit b n)=Num.bit (g a b) (p m n))→∀ m n:Num,nVal (f m n)=cleanNatBitwise g (nVal m) (nVal n)",
+          "fresh_import_report_path": "survey/finite-data/num-residual/receipt/ExactImport-num_residual_f9da23c486de4bb1.log",
+          "fresh_import_report_sha256": "68a4888e255d7f7a7c11fef9e5da91d80461fbf8b47fac967e6018974135bdf1"
+        }
+      },
+      "normalizedType": "∀ {f:Num→Num→Num} {g:Bool→Bool→Bool} (p:PosNum→PosNum→Num),g false false=false→f 0 0=0→(∀ n,f 0 (.pos n)=cond (g false true) (.pos n) 0)→(∀ n,f (.pos n) 0=cond (g true false) (.pos n) 0)→(∀ m n,f (.pos m) (.pos n)=p m n)→p 1 1=cond (g true true) 1 0→(∀ b n,p 1 (PosNum.bit b n)=Num.bit (g true b) (cond (g false true) (.pos n) 0))→(∀ a m,p (PosNum.bit a m) 1=Num.bit (g a true) (cond (g true false) (.pos m) 0))→(∀ a b m n,p (PosNum.bit a m) (PosNum.bit b n)=Num.bit (g a b) (p m n))→∀ m n:Num,nVal (f m n)=cleanNatBitwise g (nVal m) (nVal n)"
+    },
+    {
+      "source": "Num.mem_ofZNum'",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-num-residual",
+      "arithmeticStatement": "Actual finite binary structural bitwise recursion and arithmetic conversion; checked PA binary value, bit, signed pair and cast certificates, no source proofs.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_num_residual_8a03988afe30b6c5",
+      "bridgeFile": "survey/finite-data/num-residual/receipt/GroupedPort.lean",
+      "bridgeSHA256": "f53ad33d306a3b84eb68fad1f4d7a6d1db93711286def238fc8f457c5af89683",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/num-residual-core/receipt/Replay.lean",
+          "sha256": "8df83c46a82f66ed6f888a9dc3173b930fe98b91a72590eee67342b16dee6017",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/num-residual-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/num-residual-core/receipt/task.json",
+        "proof_path": "survey/finite-data/num-residual-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/num-residual-core/receipt/Replay.lean",
+        "task_sha256": "67f67f33e319dbd64fd6a0135b092d40406b64c2e6a37429075b34a3fcb29d4f",
+        "proof_sha256": "b869a78ae6a1ca843180f96fa26a6009ddfd691c4e971a3faf90cfd249bd7faf",
+        "replay_sha256": "8df83c46a82f66ed6f888a9dc3173b930fe98b91a72590eee67342b16dee6017",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_num_residual_8a03988afe30b6c5",
+          "comparison_path": "survey/finite-data/num-residual/receipt/GroupedPort.lean",
+          "comparison_sha256": "f53ad33d306a3b84eb68fad1f4d7a6d1db93711286def238fc8f457c5af89683",
+          "fresh_import_path": "survey/finite-data/num-residual/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "3740aae9b29b1b913f3817519f677801a6ce305cd66c72dc3cd71706c35c853c",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "ZNum.zero_add",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-num-residual",
+      "arithmeticStatement": "Actual finite binary structural bitwise recursion and arithmetic conversion; checked PA binary value, bit, signed pair and cast certificates, no source proofs.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_num_residual_2948f8c73e795c1a",
+      "bridgeFile": "survey/finite-data/num-residual/receipt/GroupedPort.lean",
+      "bridgeSHA256": "f53ad33d306a3b84eb68fad1f4d7a6d1db93711286def238fc8f457c5af89683",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/num-residual-core/receipt/Replay.lean",
+          "sha256": "8df83c46a82f66ed6f888a9dc3173b930fe98b91a72590eee67342b16dee6017",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/num-residual-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/num-residual-core/receipt/task.json",
+        "proof_path": "survey/finite-data/num-residual-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/num-residual-core/receipt/Replay.lean",
+        "task_sha256": "67f67f33e319dbd64fd6a0135b092d40406b64c2e6a37429075b34a3fcb29d4f",
+        "proof_sha256": "b869a78ae6a1ca843180f96fa26a6009ddfd691c4e971a3faf90cfd249bd7faf",
+        "replay_sha256": "8df83c46a82f66ed6f888a9dc3173b930fe98b91a72590eee67342b16dee6017",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_num_residual_2948f8c73e795c1a",
+          "comparison_path": "survey/finite-data/num-residual/receipt/GroupedPort.lean",
+          "comparison_sha256": "f53ad33d306a3b84eb68fad1f4d7a6d1db93711286def238fc8f457c5af89683",
+          "fresh_import_path": "survey/finite-data/num-residual/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "3740aae9b29b1b913f3817519f677801a6ce305cd66c72dc3cd71706c35c853c",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "_private.Mathlib.Data.Num.ZNum.0.ZNum.mul_comm",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-num-residual",
+      "arithmeticStatement": "Actual finite binary structural bitwise recursion and arithmetic conversion; checked PA binary value, bit, signed pair and cast certificates, no source proofs.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_num_residual_6a3db2d1a968be16",
+      "bridgeFile": "survey/finite-data/num-residual/receipt/GroupedPort.lean",
+      "bridgeSHA256": "f53ad33d306a3b84eb68fad1f4d7a6d1db93711286def238fc8f457c5af89683",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/num-residual-core/receipt/Replay.lean",
+          "sha256": "8df83c46a82f66ed6f888a9dc3173b930fe98b91a72590eee67342b16dee6017",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/num-residual-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/num-residual-core/receipt/task.json",
+        "proof_path": "survey/finite-data/num-residual-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/num-residual-core/receipt/Replay.lean",
+        "task_sha256": "67f67f33e319dbd64fd6a0135b092d40406b64c2e6a37429075b34a3fcb29d4f",
+        "proof_sha256": "b869a78ae6a1ca843180f96fa26a6009ddfd691c4e971a3faf90cfd249bd7faf",
+        "replay_sha256": "8df83c46a82f66ed6f888a9dc3173b930fe98b91a72590eee67342b16dee6017",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_num_residual_6a3db2d1a968be16",
+          "comparison_path": "survey/finite-data/num-residual/receipt/GroupedPort.lean",
+          "comparison_sha256": "f53ad33d306a3b84eb68fad1f4d7a6d1db93711286def238fc8f457c5af89683",
+          "fresh_import_path": "survey/finite-data/num-residual/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "3740aae9b29b1b913f3817519f677801a6ce305cd66c72dc3cd71706c35c853c",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    }
+  ]
+}
