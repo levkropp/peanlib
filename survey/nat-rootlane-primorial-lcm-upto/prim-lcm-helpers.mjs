@@ -1,0 +1,18 @@
+import './lcm-helpers.mjs';import './primorial-helpers.mjs';
+import {entries,vars,v,s,add,mul,eq,lt,le,neg,and,imp,impl,every,lemma,use,apply,both,left,right,intro,intros,gen,gens,mp,obtain,unpack,via,sym,congr,invoke,induct,spec,have,cases,witness,absurd} from '../../tools/calculus.mjs';
+import {refl,weaken,zero,fromEq,strict,change,posSucc,ne,conflict,plus,posMul,unsucc,trans,eqLE,ltLe,posPred,notLe,notLt,leLt} from '../../tools/order.mjs';
+import {entry as E,divides as dvd,prime as Pr} from '../../tools/sequence.mjs';import {readEntry,sameEntry} from '../../tools/entry.mjs';import {forward,reverse,iff,dvdLE} from '../../tools/divisibility.mjs';import {coprime as C,lcm as LC} from '../../tools/graphs.mjs';import {dividesThrough,selfDvd} from '../../tools/euclid.mjs';import {flipC} from '../../tools/coprime.mjs';
+const [a,b,N,Z,i,j,x,y,X,Y,J,d,c,e,LCM]=vars('primLCMCode primLCMStride primLCMLength primLCMEnd primLCMIndex primLCMMember primLCMX primLCMY primLCMXX primLCMYY primLCMJJ primLCMBound lcmCodeX lcmCodeY lcmActual');
+const step=(i,x,y)=>and(imp(Pr(s(i)),eq(y,mul(x,s(i)))),imp(neg(Pr(s(i))),eq(y,x)));const stepsAt=N=>every([J,X,Y],impl(lt(J,N),E(a,b,J,X),E(a,b,s(J),Y),step(J,X,Y)));const steps=stepsAt(N);const local=(i,x,y)=>invoke([J,X,Y],[lt(J,N),E(a,b,J,X),E(a,b,s(J),Y)],step(J,X,Y),[i,x,y],['hyp','hyp','hyp']);const yes=mp(Pr(s(i)),left(imp(neg(Pr(s(i))),eq(y,x)),local(i,x,y)),'hyp');const no=mp(neg(Pr(s(i))),right(imp(Pr(s(i)),eq(y,mul(x,s(i)))),local(i,x,y)),'hyp');
+const covers=(N,d)=>every([J],impl(lt(0,J),le(J,N),dvd(J,d)));
+const [ii,xx,yy]=vars('prefixIdx prefixX prefixY');const prefix=gens([J,X,Y],intros(3,invoke([ii,xx,yy],[lt(ii,N),E(a,b,ii,xx),E(a,b,s(ii),yy)],step(ii,xx,yy),[J,X,Y],[ltLe(J,i,N,'hyp',weaken(i,N,'hyp')),'hyp','hyp'])));
+const noNewPrime=intro(absurd(conflict(i,s(i),refl(s(i)),forward(dvd(s(i),x),le(s(i),i),apply('scope_primorial_trace_prime',[a,b,i,x,s(i)],['hyp','hyp','hyp',prefix]),'hyp'))));
+const cop=flipC(s(i),x,reverse(C(s(i),x),neg(dvd(s(i),x)),apply('nat_prime_coprime_iff_not_dvd',[s(i),x]),noNewPrime));
+const oldest=invoke([Y],[le(i,N),E(a,b,i,Y)],dvd(Y,d),[x],[weaken(i,N,'hyp'),'hyp']);const newest=invoke([J],[lt(0,J),le(J,N)],dvd(J,d),[s(i)],[posSucc(i),'hyp']);
+const lcmProd=apply('lcm_of_coprime',[x,s(i)],[cop]);const prodDvd=apply('lcm_dvd',[x,s(i),mul(x,s(i)),d],[lcmProd,oldest,newest]);
+const at=i=>every([Y],impl(le(i,N),E(a,b,i,Y),dvd(Y,d)));const base=gen(y,intros(2,change(q=>dvd(q,d),1,y,sym(sameEntry(a,b,0,y,1)),use('one_divides',d))));const adv=gen(y,intros(2,obtain(x,E(a,b,i,x),readEntry(a,b,i),cases(dvd(y,d),Pr(s(i)),change(q=>dvd(q,d),mul(x,s(i)),y,sym(yes),prodDvd),change(q=>dvd(q,d),x,y,sym(no),oldest)))));
+lemma('scope_primorial_interval_dvd',[a,b,N,Z,d],[E(a,b,0,1),E(a,b,N,Z),steps,covers(N,d)],dvd(Z,d),invoke([Y],[le(N,N),E(a,b,N,Y)],dvd(Y,d),[Z],[refl(N),'hyp'],spec(i,at(i),N,induct(i,base,adv))));
+const lcSteps=every([J,X,Y],impl(lt(J,N),E(c,e,J,X),E(c,e,s(J),Y),LC(s(J),X,Y)));
+const cover=gen(j,intros(2,apply('scope_lcmupto_all_dvd',[c,e,N,LCM,j])));lemma('scope_primorial_lcmupto_dvd',[a,b,c,e,N,Z,LCM],[E(a,b,0,1),E(a,b,N,Z),steps,E(c,e,0,1),E(c,e,N,LCM),lcSteps],dvd(Z,LCM),apply('scope_primorial_interval_dvd',[a,b,N,Z,LCM],['hyp','hyp','hyp',cover]));
+const form=id=>{let r=entries.get(id);return every(r.xs,impl(...r.hs,r.goal))};lemma('scope_primorial_lcmupto_bundle',[],[],and(form('beta_append'),form('scope_primorial_lcmupto_dvd')),both(use('beta_append'),use('scope_primorial_lcmupto_dvd')));
+export const helpers=[...entries].filter(([id])=>id.startsWith('scope_lcmupto')||id.startsWith('scope_primorial')).map(([id,r])=>[id,r.formula,r.script]);

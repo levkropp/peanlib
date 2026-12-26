@@ -1,0 +1,3 @@
+# Fermat pseudoprime infinitude: Nat.infinite_setOfPred_pseudoprimes
+
+This full pinned original proposition is independently proved equivalent in stock Lean to the zero-axiom natural coded theorem asserting that every base b ≥ 1 admits pseudoprimes above each natural bound. The complete first-order PA formula is in task.json. An explicit constructive minimum-prime witness bridges the negative first-order existence encoding. Host interpretation uses only the listed and disclosed axioms, with the original source proof excluded transitively through opaque theorem bodies. The exact coverage numerator does not include this result.

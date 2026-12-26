@@ -1,0 +1,13 @@
+import {json,save,pretty} from '../../tools/environment.mjs';import{loadCatalog as defaultCatalog}from'../catalog.mjs';
+const p=json('.work/fin-functions/plans-inits-tails-exact.json')[0],P='Peanlib.PrefixExact.',rows=[];
+const add=(name,binders,host)=>rows.push({...p,name:'List.'+name,binders,normalizedType:null,rawFirst:true,normalizedOnly:false,host:P+host,polymorphic:true,listLengthSupport:true,prefixExactSupport:true});
+add('IsPrefix.take',['α','l','r','h','n'],'prefixTakeRel certificate l r h n');
+add('IsPrefix.drop',['α','l','r','h','n'],'prefixDropRel certificate l r h n');
+add('isPrefix_append_of_length',['α','l','r','s','h'],'prefixAppendIff certificate l r s h');
+add('take_isPrefix_take',['α','l','m','n'],'takePrefixIff certificate l m n');
+add('concat_get_prefix',['α','l','r','h','hl'],'concatPrefix certificate l r h hl');
+add('prefix_append_drop',['α','l','r','h'],'prefixDropAppend certificate l r h');
+add('singleton_infix_iff',['α','a','l'],'singletonInfix certificate a l');
+add('singleton_infix_singleton_iff',['α','a','b'],'singletonInfixSingleton certificate a b');
+add('infix_singleton_iff',['α','l','a'],'infixSingleton certificate l a');
+const catalog=process.env.PEANLIB_CATALOG_MODULE?(await import(process.env.PEANLIB_CATALOG_MODULE)).loadCatalog():defaultCatalog();const ns=new Set();for(const {decls}of catalog.files.values())for(const[n,,k]of decls)if(k==='t')ns.add(n);console.log('uncatalogued',rows.filter(x=>!ns.has(x.name)).map(x=>x.name));save('.work/fin-functions/plans-prefix-exact.json',pretty(rows.filter(x=>ns.has(x.name))));

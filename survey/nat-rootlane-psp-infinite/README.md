@@ -1,0 +1,3 @@
+# Full natural Fermat pseudoprime construction and infinitude
+
+The complete first-order arithmetic unbounded existential is independently replayed with no axioms. Its ordinary constructive exact bridge computes a positive prime witness with factorial-plus-one and least-factor search, and uses the PA-verified full construction, prime-above, bounds, growth, composite base-one witness and divisibility laws. No extraction of an unbounded ordinary existential from double negation, no imported original proof, no generic specialization. Each fresh original-type check uses kernel conversion and opaque-inclusive transitive source exclusion.

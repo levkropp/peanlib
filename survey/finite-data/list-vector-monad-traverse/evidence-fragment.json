@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "List.Vector.mOfFn_pure",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-vector-monad-traverse",
+      "arithmeticStatement": "Actual native finite vector monadic tabulation/map and applicative traverse cons/identity/map laws, with PA checked length, head/tail and finite index correspondence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_mOfFn_pure",
+      "bridgeFile": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedPort.lean",
+      "bridgeSHA256": "a5e1a7ba559c97774fe36775bd898ef117fe0d976ffae5e1b326e464687cec42",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_mOfFn_pure",
+          "comparison_path": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedPort.lean",
+          "comparison_sha256": "a5e1a7ba559c97774fe36775bd898ef117fe0d976ffae5e1b326e464687cec42",
+          "fresh_import_path": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "0877092645a44eadb8e7a1885e81cf7b887aff1b5b3f4e9b70d19ac30318de91",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {m:Type u→Type v} [Monad m] [LawfulMonad m] {α:Type u} {n:Nat} (f:Fin n→α),Peanlib.ScopeListSum.vecMOfFn (m:=m) (fun i=>pure (f i))=pure (Peanlib.ScopeListSum.vecOfFn f)",
+          "fresh_import_report_path": "survey/finite-data/list-vector-monad-traverse/receipt/ExactImport-mOfFn_pure.log",
+          "fresh_import_report_sha256": "c7db8416831f92912cb65c612dfd1c36832faacd1ed39ad0c6d432949d81bb12"
+        }
+      },
+      "normalizedType": "∀ {m:Type u→Type v} [Monad m] [LawfulMonad m] {α:Type u} {n:Nat} (f:Fin n→α),Peanlib.ScopeListSum.vecMOfFn (m:=m) (fun i=>pure (f i))=pure (Peanlib.ScopeListSum.vecOfFn f)"
+    },
+    {
+      "source": "List.Vector.mmap_nil",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-vector-monad-traverse",
+      "arithmeticStatement": "Actual native finite vector monadic tabulation/map and applicative traverse cons/identity/map laws, with PA checked length, head/tail and finite index correspondence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_mmap_nil",
+      "bridgeFile": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedPort.lean",
+      "bridgeSHA256": "a5e1a7ba559c97774fe36775bd898ef117fe0d976ffae5e1b326e464687cec42",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_mmap_nil",
+          "comparison_path": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedPort.lean",
+          "comparison_sha256": "a5e1a7ba559c97774fe36775bd898ef117fe0d976ffae5e1b326e464687cec42",
+          "fresh_import_path": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "b739f60d73698a5d2a638a81e473f2a7ab16abb57d36da50d36f230a37a0f65b",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.Vector.mmap_cons",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-vector-monad-traverse",
+      "arithmeticStatement": "Actual native finite vector monadic tabulation/map and applicative traverse cons/identity/map laws, with PA checked length, head/tail and finite index correspondence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_mmap_cons",
+      "bridgeFile": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedPort.lean",
+      "bridgeSHA256": "a5e1a7ba559c97774fe36775bd898ef117fe0d976ffae5e1b326e464687cec42",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_mmap_cons",
+          "comparison_path": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedPort.lean",
+          "comparison_sha256": "a5e1a7ba559c97774fe36775bd898ef117fe0d976ffae5e1b326e464687cec42",
+          "fresh_import_path": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "b739f60d73698a5d2a638a81e473f2a7ab16abb57d36da50d36f230a37a0f65b",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.Vector.traverse_def",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-vector-monad-traverse",
+      "arithmeticStatement": "Actual native finite vector monadic tabulation/map and applicative traverse cons/identity/map laws, with PA checked length, head/tail and finite index correspondence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_traverse_def",
+      "bridgeFile": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedPort.lean",
+      "bridgeSHA256": "a5e1a7ba559c97774fe36775bd898ef117fe0d976ffae5e1b326e464687cec42",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_traverse_def",
+          "comparison_path": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedPort.lean",
+          "comparison_sha256": "a5e1a7ba559c97774fe36775bd898ef117fe0d976ffae5e1b326e464687cec42",
+          "fresh_import_path": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "b739f60d73698a5d2a638a81e473f2a7ab16abb57d36da50d36f230a37a0f65b",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.Vector.id_traverse",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-vector-monad-traverse",
+      "arithmeticStatement": "Actual native finite vector monadic tabulation/map and applicative traverse cons/identity/map laws, with PA checked length, head/tail and finite index correspondence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_id_traverse",
+      "bridgeFile": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedPort.lean",
+      "bridgeSHA256": "a5e1a7ba559c97774fe36775bd898ef117fe0d976ffae5e1b326e464687cec42",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_id_traverse",
+          "comparison_path": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedPort.lean",
+          "comparison_sha256": "a5e1a7ba559c97774fe36775bd898ef117fe0d976ffae5e1b326e464687cec42",
+          "fresh_import_path": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "b739f60d73698a5d2a638a81e473f2a7ab16abb57d36da50d36f230a37a0f65b",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.Vector.traverse_eq_map_id",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-vector-monad-traverse",
+      "arithmeticStatement": "Actual native finite vector monadic tabulation/map and applicative traverse cons/identity/map laws, with PA checked length, head/tail and finite index correspondence.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_traverse_eq_map_id",
+      "bridgeFile": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedPort.lean",
+      "bridgeSHA256": "a5e1a7ba559c97774fe36775bd898ef117fe0d976ffae5e1b326e464687cec42",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_traverse_eq_map_id",
+          "comparison_path": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedPort.lean",
+          "comparison_sha256": "a5e1a7ba559c97774fe36775bd898ef117fe0d976ffae5e1b326e464687cec42",
+          "fresh_import_path": "survey/finite-data/list-vector-monad-traverse/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "0877092645a44eadb8e7a1885e81cf7b887aff1b5b3f4e9b70d19ac30318de91",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {n:Nat} {α β:Type u} (f:α→β) (x:List.Vector α n),List.Vector.traverse (F:=Id) (fun x=>pure (f x)) x=pure (Peanlib.ScopeListSum.vecMap f x)",
+          "fresh_import_report_path": "survey/finite-data/list-vector-monad-traverse/receipt/ExactImport-traverse_eq_map_id.log",
+          "fresh_import_report_sha256": "ff7b3a46b132486e37abff0678afc50a3e5f5ad82675b7ae4773bf098dd9406d"
+        }
+      },
+      "normalizedType": "∀ {n:Nat} {α β:Type u} (f:α→β) (x:List.Vector α n),List.Vector.traverse (F:=Id) (fun x=>pure (f x)) x=pure (Peanlib.ScopeListSum.vecMap f x)"
+    }
+  ]
+}

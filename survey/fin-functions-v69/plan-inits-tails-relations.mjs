@@ -1,0 +1,12 @@
+import {json,save,pretty} from '../../tools/environment.mjs';import{loadCatalog as defaultCatalog}from'../catalog.mjs';
+const p=json('.work/fin-functions/plans-inits-tails-exact.json')[0],P='Peanlib.InitsTailsRelations.',rows=[];
+const add=(name,binders,host)=>rows.push({...p,name:'List.'+name,binders,normalizedType:null,rawFirst:true,normalizedOnly:false,host:P+host,polymorphic:true,initsRelationsSupport:true});
+add('inits_append',['α','s','t'],'initsAppend certificate s t');
+add('tails_append',['α','s','t'],'tailsAppend certificate s t');
+add('inits_eq_tails',['α','l'],'initsDual certificate l');
+add('tails_eq_inits',['α','l'],'tailsDual certificate l');
+add('inits_reverse',['α','l'],'initsReverse certificate l');
+add('tails_reverse',['α','l'],'tailsReverse certificate l');
+add('map_reverse_inits',['α','l'],'reverseInitsMap certificate l');
+add('map_reverse_tails',['α','l'],'reverseTailsMap certificate l');
+const catalog=process.env.PEANLIB_CATALOG_MODULE?(await import(process.env.PEANLIB_CATALOG_MODULE)).loadCatalog():defaultCatalog();const ns=new Set();for(const {decls}of catalog.files.values())for(const[n,,k]of decls)if(k==='t')ns.add(n);console.log('uncatalogued',rows.filter(x=>!ns.has(x.name)).map(x=>x.name));save('.work/fin-functions/plans-inits-tails-relations.json',pretty(rows.filter(x=>ns.has(x.name))));

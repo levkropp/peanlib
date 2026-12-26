@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "List.Vector.prod_set",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-vector-algebra",
+      "arithmeticStatement": "Native finite vector fold/product and sum split at checked PA index, and synchronized zip multiplication/addition using only supplied monoid laws.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_prod_set",
+      "bridgeFile": "survey/finite-data/list-vector-algebra/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ee068a3ff31d2d70a957f2e3ff82e08aaca05ca3c08d68af242290e48e61976e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_prod_set",
+          "comparison_path": "survey/finite-data/list-vector-algebra/receipt/GroupedPort.lean",
+          "comparison_sha256": "ee068a3ff31d2d70a957f2e3ff82e08aaca05ca3c08d68af242290e48e61976e",
+          "fresh_import_path": "survey/finite-data/list-vector-algebra/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "3ef4b07af9ea2cb1f38ef0300232062d8bce666107bce270b3ed0f3d247fa554",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {n:Nat} [Monoid α] (v:List.Vector α n) (i:Fin n) (a:α),(Peanlib.ScopeListSum.vecSet v i a).toList.prod=(Peanlib.ScopeListSum.vecTake i.val v).toList.prod*a*(Peanlib.ScopeListSum.vecDrop (i.val+1) v).toList.prod",
+          "fresh_import_report_path": "survey/finite-data/list-vector-algebra/receipt/ExactImport-prod_set.log",
+          "fresh_import_report_sha256": "ce959a4258353e24d36e615191f5fe1b7ff7f9401a48fb202989bd87e45a522c"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {n:Nat} [Monoid α] (v:List.Vector α n) (i:Fin n) (a:α),(Peanlib.ScopeListSum.vecSet v i a).toList.prod=(Peanlib.ScopeListSum.vecTake i.val v).toList.prod*a*(Peanlib.ScopeListSum.vecDrop (i.val+1) v).toList.prod"
+    },
+    {
+      "source": "List.Vector.sum_set",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-vector-algebra",
+      "arithmeticStatement": "Native finite vector fold/product and sum split at checked PA index, and synchronized zip multiplication/addition using only supplied monoid laws.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_sum_set",
+      "bridgeFile": "survey/finite-data/list-vector-algebra/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ee068a3ff31d2d70a957f2e3ff82e08aaca05ca3c08d68af242290e48e61976e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_sum_set",
+          "comparison_path": "survey/finite-data/list-vector-algebra/receipt/GroupedPort.lean",
+          "comparison_sha256": "ee068a3ff31d2d70a957f2e3ff82e08aaca05ca3c08d68af242290e48e61976e",
+          "fresh_import_path": "survey/finite-data/list-vector-algebra/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "3ef4b07af9ea2cb1f38ef0300232062d8bce666107bce270b3ed0f3d247fa554",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {n:Nat} [AddMonoid α] (v:List.Vector α n) (i:Fin n) (a:α),(Peanlib.ScopeListSum.vecSet v i a).toList.sum=(Peanlib.ScopeListSum.vecTake i.val v).toList.sum+a+(Peanlib.ScopeListSum.vecDrop (i.val+1) v).toList.sum",
+          "fresh_import_report_path": "survey/finite-data/list-vector-algebra/receipt/ExactImport-sum_set.log",
+          "fresh_import_report_sha256": "4050ad08a034e3ceb1192880a03ce44699696f5f3fe19ea7d745e21903917f60"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {n:Nat} [AddMonoid α] (v:List.Vector α n) (i:Fin n) (a:α),(Peanlib.ScopeListSum.vecSet v i a).toList.sum=(Peanlib.ScopeListSum.vecTake i.val v).toList.sum+a+(Peanlib.ScopeListSum.vecDrop (i.val+1) v).toList.sum"
+    },
+    {
+      "source": "List.Vector.prod_mul_prod_eq_prod_zipWith",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-vector-algebra",
+      "arithmeticStatement": "Native finite vector fold/product and sum split at checked PA index, and synchronized zip multiplication/addition using only supplied monoid laws.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_prod_mul_prod_eq_prod_zipWith",
+      "bridgeFile": "survey/finite-data/list-vector-algebra/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ee068a3ff31d2d70a957f2e3ff82e08aaca05ca3c08d68af242290e48e61976e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_prod_mul_prod_eq_prod_zipWith",
+          "comparison_path": "survey/finite-data/list-vector-algebra/receipt/GroupedPort.lean",
+          "comparison_sha256": "ee068a3ff31d2d70a957f2e3ff82e08aaca05ca3c08d68af242290e48e61976e",
+          "fresh_import_path": "survey/finite-data/list-vector-algebra/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "3ef4b07af9ea2cb1f38ef0300232062d8bce666107bce270b3ed0f3d247fa554",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {n:Nat} [CommMonoid α] (x y:List.Vector α n),x.toList.prod*y.toList.prod=(Peanlib.ScopeListSum.vecMapTwo (·*·) x y).toList.prod",
+          "fresh_import_report_path": "survey/finite-data/list-vector-algebra/receipt/ExactImport-prod_mul_prod_eq_prod_zipWith.log",
+          "fresh_import_report_sha256": "09d799524874128aeb558d0cc1ec9105fcb5ad79a17e996988520d24839e6472"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {n:Nat} [CommMonoid α] (x y:List.Vector α n),x.toList.prod*y.toList.prod=(Peanlib.ScopeListSum.vecMapTwo (·*·) x y).toList.prod"
+    },
+    {
+      "source": "List.Vector.sum_add_sum_eq_sum_zipWith",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-vector-algebra",
+      "arithmeticStatement": "Native finite vector fold/product and sum split at checked PA index, and synchronized zip multiplication/addition using only supplied monoid laws.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_sum_add_sum_eq_sum_zipWith",
+      "bridgeFile": "survey/finite-data/list-vector-algebra/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ee068a3ff31d2d70a957f2e3ff82e08aaca05ca3c08d68af242290e48e61976e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_sum_add_sum_eq_sum_zipWith",
+          "comparison_path": "survey/finite-data/list-vector-algebra/receipt/GroupedPort.lean",
+          "comparison_sha256": "ee068a3ff31d2d70a957f2e3ff82e08aaca05ca3c08d68af242290e48e61976e",
+          "fresh_import_path": "survey/finite-data/list-vector-algebra/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "3ef4b07af9ea2cb1f38ef0300232062d8bce666107bce270b3ed0f3d247fa554",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {n:Nat} [AddCommMonoid α] (x y:List.Vector α n),x.toList.sum+y.toList.sum=(Peanlib.ScopeListSum.vecMapTwo (·+·) x y).toList.sum",
+          "fresh_import_report_path": "survey/finite-data/list-vector-algebra/receipt/ExactImport-sum_add_sum_eq_sum_zipWith.log",
+          "fresh_import_report_sha256": "9ba30d76e3071b312845bd8d086af47aa82b65a0fee4bcc714494a9d530d4cb6"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {n:Nat} [AddCommMonoid α] (x y:List.Vector α n),x.toList.sum+y.toList.sum=(Peanlib.ScopeListSum.vecMapTwo (·+·) x y).toList.sum"
+    }
+  ]
+}
