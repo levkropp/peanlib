@@ -15,7 +15,7 @@ globalThis.PeanlibUI=(()=>{
   const statusHelp={
     matched:'Every indexed theorem in this file has an exact source-type PA proof, with no unresolved theorem slots.',
     partial:'Some indexed theorem slots are verified exactly, but the file is not completely matched.',
-    counterpart:'A PA certificate and standalone Lean replay exist. The original Mathlib type has not yet been matched; this does not count toward exact coverage.',
+    counterpart:'A PA certificate and standalone Lean replay exist; an exact source-type port is still unverified. Some entries also have a separately verified full PA equivalence. This does not count toward exact coverage.',
     ready:'A direct arithmetic translation exists, but its PA proof is still open. A proposed target earns no exact proof credit.',
     nat:'A first-order statement about natural numbers that the current direct grammar does not yet represent. A PA encoding may exist; this is not a proof of impossibility.',
     outside:'The original type needs broader encoding review, for example because it uses other data types, functions or abstract structures. A PA formulation may exist.',

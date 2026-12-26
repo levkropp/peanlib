@@ -67,7 +67,11 @@ async function inspect(h,r){
   }else assert.match(rendered,/axiom-free exact source import/)
  }else{
   assert.match(rendered,/Awaiting match/);assert.match(rendered,/receives no exact coverage credit/)
-  assert.match(rendered,/PA derivation is verified, but this source slot earns no exact coverage credit/)
+  if(h.ctx.Peanlib_header.semantic.some(x=>x.name===r.name)){
+   assert.match(rendered,/Verified PA formulation/)
+   assert.match(rendered,/Host axioms used by the equivalence/)
+   assert.match(rendered,/Original PA proof/)
+  }else assert.match(rendered,/PA derivation is verified, but this source slot earns no exact coverage credit/)
   assert.doesNotMatch(rendered,/Counted in global verified coverage/)
  }
  return rendered

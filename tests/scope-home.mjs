@@ -17,7 +17,7 @@ function harness(useWarm){
   querySelectorAll(){return []},addEventListener(){},createElement(){return makeNode()},
   head:{appendChild(node){
    requests.push(node.src)
-   queueMicrotask(()=>{try{vm.runInContext(src(node.src),ctx);node.onload()}catch(e){if(node.onerror)node.onerror();else throw e}})
+   queueMicrotask(()=>{try{vm.runInContext(src(node.src.split('?')[0]),ctx);node.onload()}catch(e){if(node.onerror)node.onerror();else throw e}})
   }}
  }
  const history={replaceState(_s,_t,hash){location.hash=hash},pushState(_s,_t,hash){location.hash=hash}}
@@ -86,3 +86,17 @@ assert.match(sem.nodes.get('detail').innerHTML,/multiset-semantic-lead\/Replay\.
 assert.match(sem.nodes.get('detail').innerHTML,/does not add exact-port credit/)
 assert.doesNotMatch(sem.nodes.get('detail').innerHTML,/This research lane is an encoding-review classification/)
 console.log('Verified-equivalence filter and full source inspector show separate PA proof evidence and disclosed host axioms.')
+
+// Regression: full verified PA equivalence is visible even when the exact
+// original source type remains unmatched. Never convert semantic credit to exact.
+const mixedNames=['Int.bitwise_or','Int.bitwise_and','Int.bitwise_diff','Int.bitwise_xor'];
+for(const name of mixedNames){
+ if(!sem.ctx.Peanlib_header.semantic.some(r=>r.name===name))continue;
+ sem.nodes.get('state').value='semantic';sem.nodes.get('query').value=name;
+ await sem.ui.search();await sem.ui.inspect();
+ assert.match(sem.nodes.get('detail').innerHTML,/Verified PA equivalence/);
+ assert.match(sem.nodes.get('detail').innerHTML,/Host axioms used by the equivalence/);
+ assert.match(sem.nodes.get('detail').innerHTML,/Quot\.sound/);
+ assert.match(sem.nodes.get('detail').innerHTML,/does not add exact-port credit/);
+ assert.ok(!sem.ctx.Peanlib_header.supplemental.exact.some(r=>r.name===name));
+}

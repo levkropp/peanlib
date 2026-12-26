@@ -59,6 +59,7 @@ for(const button of proof.children){
  button.dispatchEvent(new Evt('focus'));assert.equal(helpNode.textContent,button.dataset.help)
  button.dispatchEvent(new Evt('blur'));assert.equal(helpNode.hidden,true)
 }
+assert.match(proof.children[2].dataset.help,/separately verified full PA equivalence/);
 assert.match(proof.children[4].dataset.help,/PA encoding may exist/);
 assert.match(proof.children[4].dataset.help,/not a proof of impossibility/);
 

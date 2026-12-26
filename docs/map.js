@@ -166,7 +166,8 @@
       const r=semantic.get(name)
       const deps=x=>x.length?x.map(k=>'<code>'+esc(k)+'</code>').join(' · '):'None'
       html+='<h4>Verified PA formulation (separate tier)</h4><p class="small">Stock Lean verified the complete original source proposition in both directions against the axiom-free PA-coded theorem. No original theorem proof was used. This gives a verified representation, not a definitionally exact port.</p><h4>Dependencies of the original type</h4><p class="small">'+deps(r.rawTypeAxioms)+'</p><h4>Host axioms used by the equivalence</h4><p class="small">'+deps(r.semanticEquivalenceAxioms)+'</p><p class="small">The PA certificate and coded target themselves have zero axiom dependencies.</p><div class="links">'+file(r.readmePath,'Interpretation and reproduction')+file(r.recordPath,'Semantic evidence')+file(r.taskPath,'Pinned task')+file(r.proofPath,'PA proof')+file(r.replayPath,'Standalone Lean replay')+file(r.freshLogPath,'Fresh stock audit')+'</div>'
-    }
+      if(supplementaryPending.has(name)){const prior=details.get(name);html+='<h4>Awaiting match · exact source type</h4><p class="small">The earlier PA counterpart remains independently verified. Its exact Mathlib type comparison is still open, so the source receives no exact coverage credit.</p><div class="links">'+file(prior.taskPath,'Original task')+file(prior.proofPath,'Original PA proof')+file(prior.replayPath,'Original Lean replay')+file(prior.evidencePath,'Original evidence')+'</div>'}
+      }
     else if(state==='verified'){
       html+='<div class="statement">'+esc(target.statement)+'</div><p class="small">PA certificate · standalone Lean proof · exact Mathlib type. This comparison uses the unconditional negative export and has zero axiom dependencies.</p>'+
         buttons(target.id)+'<div class="links">'+link('library.html#'+target.id,'Use '+target.id+' →')+file('sources/comparisons.json','Comparison')+'</div>'
@@ -210,7 +211,7 @@
     const d=f.decls.find(r=>r[0]===focus)
     if(d){
       const state=statusOf(d)
-      if((state==='scopeExact'||state==='scopePending')&&!details.has(d[0])){
+      if((state==='scopeExact'||state==='scopePending'||(state==='semantic'&&supplementaryPending.has(d[0])))&&!details.has(d[0])){
         aside.innerHTML='<h3>'+esc(d[0])+'</h3><p class="small">Reading verified source evidence.</p>'
         try{await loadSupplementalDetails(f.key)}catch(e){if(token!==detailRev)return;throw e}
         if(token!==detailRev)return
