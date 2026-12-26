@@ -1,0 +1,5 @@
+# Newton nth-root upper estimate in PA
+
+Actual full PA induction proves the weighted inequality (n+1)c b^n ≤ c^(n+1)+n b^(n+1), without signed subtraction; the crucial step uses 2cb≤c²+b² and natural polynomial cancellation. It proves full positive-exponent floor-root existence by threshold induction, and strict power base monotonicity. With explicit quotient and power graphs, Newton’s update never undershoots the true floor root, for every positive guess b and every exponent n+1. The full actual Mathlib original `Nat.nthRoot.lt_pow_go_succ_aux` was normalized with explicit native Nat primitive operations, fresh typed assignment kernel-checked and opaque-transitive original theorem exclusion, raw source type [propext] and saved proof zero axioms.
+
+Official stock Lean 4.33.1, pinned Mathlib and Peanis V3. To regenerate, copy generator/newton.mjs to isolated .work/nthroot170/newton.mjs in Peanlib and run the pinned checked producer. Canonical Replay is standalone, with no Mathlib. Native comparison imports the existing immutable prior GraphBridge and RatValReplay.
