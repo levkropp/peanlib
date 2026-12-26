@@ -37,6 +37,14 @@
     if (!$('goalMilestone') || !globalThis.Peanlib_header || !globalThis.PeanlibScopeUI) return;
     const s = Peanlib_header.summary;
     const g = PeanlibScopeUI.coverageGoal(s);
+    const verified=s.totalVerified??s.verified;
+    if($('floor') && Number.isSafeInteger(verified) && Number.isSafeInteger(s.total) && s.total>0){
+      const exact=s.globalFloorPercent??s.floorPercent??(Math.floor(verified*10000000/s.total)/100000).toFixed(5);
+      $('floor').textContent=(Math.floor(verified*10000/s.total)/100).toFixed(2);
+      $('floor').setAttribute('title','Full conservative precision: '+exact+'%');
+      if($('preciseCoverage'))$('preciseCoverage').textContent='Full conservative precision: '+exact+'%.';
+    }
+    if($('basis'))$('basis').textContent=(s.totalVerified??s.verified).toLocaleString('en-US')+' of '+s.total.toLocaleString('en-US')+' indexed theorem slots verified';
     $('goalMilestone').textContent = g.target.toLocaleString('en-US')+' verified source slots';
     $('goalPercent').textContent = ((100 * g.progress / g.target).toFixed(1))+'% of milestone';
     $('goalHalf').textContent = Math.ceil(g.target/2).toLocaleString('en-US');
@@ -93,7 +101,10 @@
       b.setAttribute('aria-pressed', String(filter.value === b.dataset.filter)));
     filter.addEventListener('change',sync);
     $('reset')?.addEventListener('click',()=>queueMicrotask(sync));
-    $('semanticFilter')?.addEventListener('click',()=>queueMicrotask(sync));
+    $('semanticFilter')?.addEventListener('click',()=>{
+      queueMicrotask(sync);
+      const target=$('exploreTitle'); target?.focus?.({preventScroll:true}); target?.scrollIntoView?.({block:'start'});
+    });
     window.addEventListener('hashchange',()=>queueMicrotask(sync));
     sync();
   }
