@@ -1,0 +1,3 @@
+import {json,save,pretty} from '../../tools/environment.mjs';
+const p=json('.work/fin-functions/plans-nat-range-exact.json')[0],P='Peanlib.RevzipExact.',names=[['length_revzip','revzipLen'],['unzip_revzip','revzipUnzip'],['revzip_map_fst','revzipFst'],['revzip_map_snd','revzipSnd'],['reverse_revzip','reverseRevzip'],['revzip_swap','swapRevzip']];
+save('.work/fin-functions/plans-revzip-exact.json',pretty(names.map(([name,host])=>({...p,name:'List.'+name,binders:['α','l'],normalizedType:null,normalizedOnly:false,rawFirst:true,polymorphic:true,host:P+host+' certificate l',revzipExactSupport:true}))));

@@ -1,0 +1,11 @@
+import {joint,valuation as V,strip,valAt,helpers as prior} from './valuation-helpers-next.mjs';
+import {entries,vars,v,s,add,mul,eq,lt,le,neg,and,imp,impl,every,all,conj,lemma,use,apply,both,left,right,intro,intros,gen,gens,mp,obtain,unpack,via,sym,congr,invoke,induct,spec,have,cases,witness,absurd} from '../../tools/calculus.mjs';
+import {power as P} from '../../tools/graphs.mjs';import {divides as dvd} from '../../tools/sequence.mjs';import {forward,reverse,iff} from '../../tools/divisibility.mjs';
+const [p,n,e,q,x,k,f,r,X,Y]=vars('p n exp strip pow k exp2 strip2 x y');
+const jointProd=apply('scope_valuation_joint_product',[p,n,e,q,x]);lemma('scope_maxpow_go_spec',[p,n,e,q,x],[lt(1,p),neg(eq(n,0)),joint(p,n,e,q),P(p,e,x)],and(eq(mul(q,x),n),neg(dvd(p,q))),both(via(mul(x,q),'ring',jointProd),apply('scope_valuation_joint_no_dvd',[p,n,e,q])));
+lemma('scope_maxpow_powdvd',[p,n,e,q,x],[joint(p,n,e,q),P(p,e,x)],dvd(x,n),witness(q,jointProd));
+lemma('scope_maxpow_snd',[p,n,q,r],[strip(n,p,q),strip(n,p,r)],eq(q,r),apply('scope_valuation_strip_unique',[n,p,q,r]));
+const powerDiv=(p,n,k)=>{let x=v('power');return all(x,imp(P(p,k,x),dvd(x,n)))};const valLow=(p,n,k)=>valAt(p,n,e=>le(k,e));
+lemma('scope_maxpow_le_of_dvd',[p,n,k],[neg(eq(p,1)),neg(eq(n,0)),powerDiv(p,n,k)],valLow(p,n,k),forward(powerDiv(p,n,k),valLow(p,n,k),apply('scope_valuation_pow_dvd_iff_ne_one',[p,k,n]),'hyp'));
+const ids=['beta_append','scope_maxpow_go_spec','scope_maxpow_powdvd','scope_valuation_pair_base_mul','scope_maxpow_snd','scope_maxpow_le_of_dvd'];const fm=id=>{let r=entries.get(id);return every(r.xs,impl(...r.hs,r.goal))};const pack=xs=>xs.length===1?xs[0]:both(xs[0],pack(xs.slice(1)));lemma('scope_maxpow_remaining_bundle',[],[],conj(...ids.map(fm)),pack(ids.map(x=>use(x))));
+export const helpers=[...entries].filter(([id])=>id.startsWith('scope_valuation')||id.startsWith('scope_maxpow')).map(([id,r])=>[id,r.formula,r.script]);
