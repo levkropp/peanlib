@@ -1,0 +1,698 @@
+[
+  {
+    "source": "Fin.prod_insertNth",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ {M:Type u}[CommMonoid M]{n:Nat}(i:Fin (n+1))(x:M)(p:Fin n→M), finiteProdCF (insertDepCF (A:=fun _=>M) i x p)=x*finiteProdCF p",
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Complete checked PA finite index and shift graph (immutable prior verified receipt), actual native Finset.univ Fin n list-backed fold realization, and full original arbitrary finite-domain function and supplied additive/multiplicative carrier hypotheses. No arbitrary carrier itself PA-coded.",
+    "bridge": "Peanlib.FinInsertFold.exact_prod_insertNth",
+    "bridgeFile": "survey/fin-functions-v168/host/FinInsertFold.lean",
+    "bridgeSHA256": "a76b282a19b6284223dc1b91efdf625690e910cfbdb53b11cd8e4d0f2f09eab9",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v164/host/FinBigOpsMore.lean",
+        "sha256": "07f2a9242c2ff370b153ee310496d86d4799c6ce75db3237eb73bfeb629391d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinInsertFold.exact_prod_insertNth",
+        "comparison_path": "survey/fin-functions-v168/host/FinInsertFold.lean",
+        "comparison_sha256": "a76b282a19b6284223dc1b91efdf625690e910cfbdb53b11cd8e4d0f2f09eab9",
+        "fresh_import_path": "survey/fin-functions-v168/host/GroupInsertFresh.lean",
+        "fresh_import_sha256": "9dbe313549b75b5d82a3e8f8a20600dcaef3bf7fbc37f901f40dac2014ec324c",
+        "fresh_import_report_path": "survey/fin-functions-v168/host/ExactImport-prod_insertNth.log",
+        "fresh_import_report_sha256": "d765c1ac2f46d7d363aa3445c262511df0423a2acd76016d893aba76192b887c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ {M:Type u}[CommMonoid M]{n:Nat}(i:Fin (n+1))(x:M)(p:Fin n→M), finiteProdCF (insertDepCF (A:=fun _=>M) i x p)=x*finiteProdCF p"
+      }
+    }
+  },
+  {
+    "source": "Fin.sum_insertNth",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ {M:Type u}[AddCommMonoid M]{n:Nat}(i:Fin (n+1))(x:M)(p:Fin n→M), finiteSumCF (insertDepCF (A:=fun _=>M) i x p)=x+finiteSumCF p",
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Complete checked PA finite index and shift graph (immutable prior verified receipt), actual native Finset.univ Fin n list-backed fold realization, and full original arbitrary finite-domain function and supplied additive/multiplicative carrier hypotheses. No arbitrary carrier itself PA-coded.",
+    "bridge": "Peanlib.FinInsertFold.exact_sum_insertNth",
+    "bridgeFile": "survey/fin-functions-v168/host/FinInsertFold.lean",
+    "bridgeSHA256": "a76b282a19b6284223dc1b91efdf625690e910cfbdb53b11cd8e4d0f2f09eab9",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v164/host/FinBigOpsMore.lean",
+        "sha256": "07f2a9242c2ff370b153ee310496d86d4799c6ce75db3237eb73bfeb629391d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinInsertFold.exact_sum_insertNth",
+        "comparison_path": "survey/fin-functions-v168/host/FinInsertFold.lean",
+        "comparison_sha256": "a76b282a19b6284223dc1b91efdf625690e910cfbdb53b11cd8e4d0f2f09eab9",
+        "fresh_import_path": "survey/fin-functions-v168/host/GroupInsertFresh.lean",
+        "fresh_import_sha256": "9dbe313549b75b5d82a3e8f8a20600dcaef3bf7fbc37f901f40dac2014ec324c",
+        "fresh_import_report_path": "survey/fin-functions-v168/host/ExactImport-sum_insertNth.log",
+        "fresh_import_report_sha256": "98ce1bee644f6d3c0b420079e5e33845068862346534e1b6208b88cb3a7685c3",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ {M:Type u}[AddCommMonoid M]{n:Nat}(i:Fin (n+1))(x:M)(p:Fin n→M), finiteSumCF (insertDepCF (A:=fun _=>M) i x p)=x+finiteSumCF p"
+      }
+    }
+  },
+  {
+    "source": "_private.Mathlib.Algebra.BigOperators.Fin.0.Fin.prod_insertNth_go",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ {M:Type u}[CommMonoid M] (n i:Nat)(h:i<n+1)(x:M)(p:Fin n→M), finiteProdCF (insertDepCF (A:=fun _=>M) ⟨i,h⟩ x p)=x*finiteProdCF p",
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Complete checked PA finite index and shift graph (immutable prior verified receipt), actual native Finset.univ Fin n list-backed fold realization, and full original arbitrary finite-domain function and supplied additive/multiplicative carrier hypotheses. No arbitrary carrier itself PA-coded.",
+    "bridge": "Peanlib.FinInsertFold.exact_prod_insertNth_go",
+    "bridgeFile": "survey/fin-functions-v168/host/FinInsertFold.lean",
+    "bridgeSHA256": "a76b282a19b6284223dc1b91efdf625690e910cfbdb53b11cd8e4d0f2f09eab9",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v164/host/FinBigOpsMore.lean",
+        "sha256": "07f2a9242c2ff370b153ee310496d86d4799c6ce75db3237eb73bfeb629391d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinInsertFold.exact_prod_insertNth_go",
+        "comparison_path": "survey/fin-functions-v168/host/FinInsertFold.lean",
+        "comparison_sha256": "a76b282a19b6284223dc1b91efdf625690e910cfbdb53b11cd8e4d0f2f09eab9",
+        "fresh_import_path": "survey/fin-functions-v168/host/GroupInsertFresh.lean",
+        "fresh_import_sha256": "9dbe313549b75b5d82a3e8f8a20600dcaef3bf7fbc37f901f40dac2014ec324c",
+        "fresh_import_report_path": "survey/fin-functions-v168/host/ExactImport-prod_insertNth_go.log",
+        "fresh_import_report_sha256": "62802d778e8cce023d8020513bce6006b7882eb62bf67833a42298ac5cf76cd1",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ {M:Type u}[CommMonoid M] (n i:Nat)(h:i<n+1)(x:M)(p:Fin n→M), finiteProdCF (insertDepCF (A:=fun _=>M) ⟨i,h⟩ x p)=x*finiteProdCF p"
+      }
+    }
+  },
+  {
+    "source": "_private.Mathlib.Algebra.BigOperators.Fin.0.Fin.sum_insertNth_go",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ {M:Type u}[AddCommMonoid M] (n i:Nat)(h:i<n+1)(x:M)(p:Fin n→M), finiteSumCF (insertDepCF (A:=fun _=>M) ⟨i,h⟩ x p)=x+finiteSumCF p",
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Complete checked PA finite index and shift graph (immutable prior verified receipt), actual native Finset.univ Fin n list-backed fold realization, and full original arbitrary finite-domain function and supplied additive/multiplicative carrier hypotheses. No arbitrary carrier itself PA-coded.",
+    "bridge": "Peanlib.FinInsertFold.exact_sum_insertNth_go",
+    "bridgeFile": "survey/fin-functions-v168/host/FinInsertFold.lean",
+    "bridgeSHA256": "a76b282a19b6284223dc1b91efdf625690e910cfbdb53b11cd8e4d0f2f09eab9",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v164/host/FinBigOpsMore.lean",
+        "sha256": "07f2a9242c2ff370b153ee310496d86d4799c6ce75db3237eb73bfeb629391d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinInsertFold.exact_sum_insertNth_go",
+        "comparison_path": "survey/fin-functions-v168/host/FinInsertFold.lean",
+        "comparison_sha256": "a76b282a19b6284223dc1b91efdf625690e910cfbdb53b11cd8e4d0f2f09eab9",
+        "fresh_import_path": "survey/fin-functions-v168/host/GroupInsertFresh.lean",
+        "fresh_import_sha256": "9dbe313549b75b5d82a3e8f8a20600dcaef3bf7fbc37f901f40dac2014ec324c",
+        "fresh_import_report_path": "survey/fin-functions-v168/host/ExactImport-sum_insertNth_go.log",
+        "fresh_import_report_sha256": "99f36838c531ded596830c7c7013e6f080f01a292217cdd34c73bd490dc80fa6",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ {M:Type u}[AddCommMonoid M] (n i:Nat)(h:i<n+1)(x:M)(p:Fin n→M), finiteSumCF (insertDepCF (A:=fun _=>M) ⟨i,h⟩ x p)=x+finiteSumCF p"
+      }
+    }
+  },
+  {
+    "source": "Fin.prod_univ_two'",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ {A:Type u}{M:Type v}[CommMonoid M](f:A→M)(a b:A), finiteProdCF (fun i:Fin 2=>f (vTwo a b i))=f a*f b",
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Complete checked PA finite index and shift graph (immutable prior verified receipt), actual native Finset.univ Fin n list-backed fold realization, and full original arbitrary finite-domain function and supplied additive/multiplicative carrier hypotheses. No arbitrary carrier itself PA-coded.",
+    "bridge": "Peanlib.FinInsertFold.exact_prod_univ_two'",
+    "bridgeFile": "survey/fin-functions-v168/host/FinInsertFold.lean",
+    "bridgeSHA256": "a76b282a19b6284223dc1b91efdf625690e910cfbdb53b11cd8e4d0f2f09eab9",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v164/host/FinBigOpsMore.lean",
+        "sha256": "07f2a9242c2ff370b153ee310496d86d4799c6ce75db3237eb73bfeb629391d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinInsertFold.exact_prod_univ_two'",
+        "comparison_path": "survey/fin-functions-v168/host/FinInsertFold.lean",
+        "comparison_sha256": "a76b282a19b6284223dc1b91efdf625690e910cfbdb53b11cd8e4d0f2f09eab9",
+        "fresh_import_path": "survey/fin-functions-v168/host/GroupInsertFresh.lean",
+        "fresh_import_sha256": "9dbe313549b75b5d82a3e8f8a20600dcaef3bf7fbc37f901f40dac2014ec324c",
+        "fresh_import_report_path": "survey/fin-functions-v168/host/ExactImport-prod_univ_two'.log",
+        "fresh_import_report_sha256": "7ec91c2f4317a9d72efaf40fcfb62a1cc1a2d48db52c89a0fab6d64f749b3e89",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ {A:Type u}{M:Type v}[CommMonoid M](f:A→M)(a b:A), finiteProdCF (fun i:Fin 2=>f (vTwo a b i))=f a*f b"
+      }
+    }
+  },
+  {
+    "source": "Fin.sum_univ_two'",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ {A:Type u}{M:Type v}[AddCommMonoid M](f:A→M)(a b:A), finiteSumCF (fun i:Fin 2=>f (vTwo a b i))=f a+f b",
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Complete checked PA finite index and shift graph (immutable prior verified receipt), actual native Finset.univ Fin n list-backed fold realization, and full original arbitrary finite-domain function and supplied additive/multiplicative carrier hypotheses. No arbitrary carrier itself PA-coded.",
+    "bridge": "Peanlib.FinInsertFold.exact_sum_univ_two'",
+    "bridgeFile": "survey/fin-functions-v168/host/FinInsertFold.lean",
+    "bridgeSHA256": "a76b282a19b6284223dc1b91efdf625690e910cfbdb53b11cd8e4d0f2f09eab9",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v164/host/FinBigOpsMore.lean",
+        "sha256": "07f2a9242c2ff370b153ee310496d86d4799c6ce75db3237eb73bfeb629391d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinInsertFold.exact_sum_univ_two'",
+        "comparison_path": "survey/fin-functions-v168/host/FinInsertFold.lean",
+        "comparison_sha256": "a76b282a19b6284223dc1b91efdf625690e910cfbdb53b11cd8e4d0f2f09eab9",
+        "fresh_import_path": "survey/fin-functions-v168/host/GroupInsertFresh.lean",
+        "fresh_import_sha256": "9dbe313549b75b5d82a3e8f8a20600dcaef3bf7fbc37f901f40dac2014ec324c",
+        "fresh_import_report_path": "survey/fin-functions-v168/host/ExactImport-sum_univ_two'.log",
+        "fresh_import_report_sha256": "f9b0a1a1b88d446c76622c8d65e77898c270eefe50d44f7dea060b2ef3212496",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ {A:Type u}{M:Type v}[AddCommMonoid M](f:A→M)(a b:A), finiteSumCF (fun i:Fin 2=>f (vTwo a b i))=f a+f b"
+      }
+    }
+  },
+  {
+    "source": "List.prod_ofFn",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ {M:Type u}[CommMonoid M]{n:Nat}{f:Fin n→M}, (List.ofFn f).foldr (·*·) 1=finiteProdCF f",
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Complete checked PA finite index and shift graph (immutable prior verified receipt), actual native Finset.univ Fin n list-backed fold realization, and full original arbitrary finite-domain function and supplied additive/multiplicative carrier hypotheses. No arbitrary carrier itself PA-coded.",
+    "bridge": "Peanlib.FinInsertFold.exact_List_prod_ofFn",
+    "bridgeFile": "survey/fin-functions-v168/host/FinInsertFold.lean",
+    "bridgeSHA256": "a76b282a19b6284223dc1b91efdf625690e910cfbdb53b11cd8e4d0f2f09eab9",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v164/host/FinBigOpsMore.lean",
+        "sha256": "07f2a9242c2ff370b153ee310496d86d4799c6ce75db3237eb73bfeb629391d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinInsertFold.exact_List_prod_ofFn",
+        "comparison_path": "survey/fin-functions-v168/host/FinInsertFold.lean",
+        "comparison_sha256": "a76b282a19b6284223dc1b91efdf625690e910cfbdb53b11cd8e4d0f2f09eab9",
+        "fresh_import_path": "survey/fin-functions-v168/host/GroupInsertFresh.lean",
+        "fresh_import_sha256": "9dbe313549b75b5d82a3e8f8a20600dcaef3bf7fbc37f901f40dac2014ec324c",
+        "fresh_import_report_path": "survey/fin-functions-v168/host/ExactImport-List_prod_ofFn.log",
+        "fresh_import_report_sha256": "8c0c28a12374500ad1ecca75419f79a38c078f308b365742021a600e5592ca5a",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ {M:Type u}[CommMonoid M]{n:Nat}{f:Fin n→M}, (List.ofFn f).foldr (·*·) 1=finiteProdCF f"
+      }
+    }
+  },
+  {
+    "source": "List.sum_ofFn",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ {M:Type u}[AddCommMonoid M]{n:Nat}{f:Fin n→M}, (List.ofFn f).foldr (·+·) 0=finiteSumCF f",
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Complete checked PA finite index and shift graph (immutable prior verified receipt), actual native Finset.univ Fin n list-backed fold realization, and full original arbitrary finite-domain function and supplied additive/multiplicative carrier hypotheses. No arbitrary carrier itself PA-coded.",
+    "bridge": "Peanlib.FinInsertFold.exact_List_sum_ofFn",
+    "bridgeFile": "survey/fin-functions-v168/host/FinInsertFold.lean",
+    "bridgeSHA256": "a76b282a19b6284223dc1b91efdf625690e910cfbdb53b11cd8e4d0f2f09eab9",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v164/host/FinBigOpsMore.lean",
+        "sha256": "07f2a9242c2ff370b153ee310496d86d4799c6ce75db3237eb73bfeb629391d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinInsertFold.exact_List_sum_ofFn",
+        "comparison_path": "survey/fin-functions-v168/host/FinInsertFold.lean",
+        "comparison_sha256": "a76b282a19b6284223dc1b91efdf625690e910cfbdb53b11cd8e4d0f2f09eab9",
+        "fresh_import_path": "survey/fin-functions-v168/host/GroupInsertFresh.lean",
+        "fresh_import_sha256": "9dbe313549b75b5d82a3e8f8a20600dcaef3bf7fbc37f901f40dac2014ec324c",
+        "fresh_import_report_path": "survey/fin-functions-v168/host/ExactImport-List_sum_ofFn.log",
+        "fresh_import_report_sha256": "f309e9a3e362baaf2c6df36203704a4035d38d849c9c9786482afae1614e1211",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ {M:Type u}[AddCommMonoid M]{n:Nat}{f:Fin n→M}, (List.ofFn f).foldr (·+·) 0=finiteSumCF f"
+      }
+    }
+  }
+]
