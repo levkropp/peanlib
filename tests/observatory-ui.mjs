@@ -27,7 +27,7 @@ vm.runInContext(src('scope-explorer.js'),laneCtx)
 const summary={total:221667,totalVerified:6128,coverageGoalPercent:10,coverageGoalTarget:22167}
 const ctx=vm.createContext({document:{documentElement:root,querySelector:s=>s==='header .nav'?nav:null,getElementById:id=>nodes.get(id),createElement:t=>new Node(t)},
  localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)},
- window:win,Event:Evt,queueMicrotask,PeanlibUI:statusCtx.PeanlibUI,Peanlib_header:{summary},
+ window:win,Event:Evt,queueMicrotask,PeanlibUI:statusCtx.PeanlibUI,Peanlib_header:{summary},PeanlibProofLegendCounts:{matched:107,partial:242,counterpart:2,ready:1,nat:97,outside:7579,other:717},
  PeanlibScopeUI:{d:{lanes:['translated_arithmetic','finite_data_encoding_review']},laneDescription:laneCtx.PeanlibScopeUI.laneDescription,coverageGoal:s=>({verified:s.totalVerified,target:s.coverageGoalTarget,percent:s.coverageGoalPercent,progress:s.totalVerified,remaining:s.coverageGoalTarget-s.totalVerified})}})
 let themeEvents=0; win.addEventListener('peanlib-theme',()=>themeEvents++)
 let detailFocused=0,detailScrolled=0;nodes.get('detail').focus=()=>detailFocused++;nodes.get('detail').scrollIntoView=()=>detailScrolled++;
@@ -45,6 +45,8 @@ assert.equal(root.dataset.theme,'dark');assert.equal(data.get('peanlib-theme'),'
 assert.equal(theme.attrs['aria-label'],'Use light theme');theme.onclick()
 assert.equal(root.dataset.theme,'light');assert.equal(themeEvents,2)
 assert.equal(proof.children.length,7)
+assert.deepEqual(proof.children.map(b=>b.children.at(-1).textContent),['107','242','2','1','97','7,579','717']);
+assert.equal(proof.children[2].children.at(-1).getAttribute('aria-label'),'2 matching files');
 const helpNode=nodes.get('legendHelp'),hintNode=nodes.get('mapHint');
 const desc=nodes.get('legendDescriptions')
 assert.equal(desc.children.length,9)

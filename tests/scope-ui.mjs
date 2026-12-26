@@ -50,6 +50,8 @@ const a=synthetic.byPath.get('A'),b=synthetic.byPath.get('B')
 assert.equal(a.displayVerified,1);assert.equal(a.displayAwaitingMatch,1);assert.equal(a.displayOpen,0);assert.equal(a.proofState,'partial');assert.equal(a.recognized,2)
 assert.equal(b.displayVerified,0);assert.equal(b.displayAwaitingMatch,1);assert.equal(b.proofState,'counterpart');assert.equal(b.outside,1)
 assert.equal(synthetic.exact.size,1);assert.equal(synthetic.pending.size,2)
+assert.equal(JSON.stringify(UI.proofLegendCounts(synthetic.files)),JSON.stringify({matched:0,partial:1,counterpart:2,ready:0,nat:0,outside:1,other:0}));
+for(const [state,count] of Object.entries(UI.proofLegendCounts(live.files)))assert.equal(count,live.files.filter(f=>UI.proofFileAccept(f,state)).length);
 assert.ok(UI.proofFileAccept(a,'verified')&&UI.proofFileAccept(a,'counterpart')&&!UI.proofFileAccept(a,'unproved'))
 assert.ok(UI.proofFileAccept(b,'counterpart')&&UI.proofFileAccept(b,'outside')&&!UI.proofFileAccept(b,'verified'))
 assert.equal(live.files.filter(f=>UI.proofFileAccept(f,'verified')).length,new Set([...ctx.Peanlib_header.files.filter(row=>row[2]>0).map(row=>row[0]),...ctx.Peanlib_header.supplemental.exact.map(r=>r.path)]).size)

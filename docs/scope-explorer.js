@@ -83,4 +83,6 @@ function proofFileAccept(f,kind){
  if(kind==='outside')return f.outside>0;
  return f.proofState===kind;
 }
-globalThis.PeanlibScopeUI={proofOverlay,proofFileAccept,coverageGoal,d,labels,colors,priority,label,color,accepts,counts,dominant,tooltipPosition,statusText,evidenceText,laneDescription};})();
+const proofLegendStates=['matched','partial','counterpart','ready','nat','outside','other'];
+function proofLegendCounts(files){return Object.fromEntries(proofLegendStates.map(state=>[state,files.filter(f=>proofFileAccept(f,state)).length]))}
+globalThis.PeanlibScopeUI={proofOverlay,proofFileAccept,proofLegendCounts,coverageGoal,d,labels,colors,priority,label,color,accepts,counts,dominant,tooltipPosition,statusText,evidenceText,laneDescription};})();

@@ -122,6 +122,11 @@
       button.type = 'button'; button.className = 'legend-filter';
       button.dataset.filter = states[i];
       while (item.firstChild) button.append(item.firstChild);
+      const count=globalThis.PeanlibProofLegendCounts?.[states[i]];
+      if(Number.isSafeInteger(count)){
+        const stat=document.createElement('span');stat.className='legend-count';stat.textContent=count.toLocaleString('en-US');
+        stat.setAttribute('aria-label',stat.textContent+' matching files');button.append(stat);
+      }
       item.replaceWith(button);
       attachHelp(button,'proof-help-'+states[i],globalThis.PeanlibUI?.statusHelp?.[states[i]]);
       button.onclick = () => {

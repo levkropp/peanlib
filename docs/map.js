@@ -4,6 +4,7 @@
   const {summary:s,grouped,lemmas}=Peanlib_header
   const scope=PeanlibScopeUI; if(scope.d.revision!==s.revision)throw Error("Scope revision does not match Mathlib")
   const {files:all,byPath,exact:supplementary,pending:supplementaryPending,semantic}=scope.proofOverlay(Peanlib_header,Peanlib_arithmetic.goals)
+  globalThis.PeanlibProofLegendCounts=scope.proofLegendCounts(all)
   for(const f of all)f.search=norm(f.path+'.lean')
   // New headers carry only status identity plus a version token per group.
   // Old full headers continue to work without a chunk request.
@@ -328,7 +329,7 @@
     $('listView').hidden=view!=='list'||!shown.length
     $('empty').hidden=shown.length>0
     tooltip.hidden=hoverCell.hidden=true
-    $('proofMode').setAttribute('aria-pressed',String(colorMode==='proof'));$('scopeMode').setAttribute('aria-pressed',String(colorMode==='scope'));$('proofLegend').hidden=colorMode!=='proof';$('scopeLegend').hidden=colorMode!=='scope';$('mapHint').textContent=colorMode==='scope'?'Each square is a file; color shows its dominant research lane, not PA expressibility. Select a square to see individual declarations.':'Each square is one file. Select a square or use the arrow keys to inspect its declarations.'
+    $('proofMode').setAttribute('aria-pressed',String(colorMode==='proof'));$('scopeMode').setAttribute('aria-pressed',String(colorMode==='scope'));$('proofLegend').hidden=colorMode!=='proof';$('scopeLegend').hidden=colorMode!=='scope';$('mapHint').textContent=colorMode==='scope'?'Each square is a file; color shows its dominant research lane, not PA expressibility. Select a square to see individual declarations.':'Each square is one file. Legend counts show matching files across Mathlib; categories can overlap. Select a square to inspect its declarations.'
     if(view==='map')draw()
     else if(shown.length)list()
   }

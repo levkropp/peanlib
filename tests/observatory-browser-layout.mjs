@@ -135,6 +135,13 @@ try{
   if(tip.visible)assert.ok(!(box.x>=tip.x&&box.x<=tip.right&&box.y>=tip.y&&box.y<=tip.bottom),'Tooltip covers pointer')
   await screenshot('map-tooltip')
   await evaluate('document.querySelector("#proofLegend").scrollIntoView({block:"center",behavior:"instant"})')
+  const legendCounts=await evaluate('Object.fromEntries([...document.querySelectorAll("#proofLegend button")].map(b=>[b.dataset.filter,Number(b.querySelector(".legend-count").textContent.replaceAll(",",""))]))')
+  assert.deepEqual(legendCounts,await evaluate('PeanlibProofLegendCounts'));
+  for(const [status,count] of Object.entries(legendCounts)){
+    await evaluate('document.querySelector("#proofLegend button[data-filter='+status+']").click()');
+    await until(async()=>await evaluate('document.querySelector("#resultCount").textContent.startsWith('+JSON.stringify(count.toLocaleString('en-US')+' file')+')'),'legend count agrees with filter '+status);
+    await evaluate('document.querySelector("#proofLegend button[data-filter='+status+']").click()');
+  }
   for(const status of ['matched','partial','counterpart','ready','nat','outside','other']){
     const box=await evaluate('(()=>{const b=[...document.querySelectorAll("#proofLegend button")].find(x=>x.dataset.filter==='+JSON.stringify(status)+'),r=b.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,description:b.getAttribute("aria-describedby")}})()')
     assert.ok(box.description,'Missing accessible status description '+status)
@@ -159,6 +166,7 @@ try{
     await open(f,1440,1000); if(f==='landmarks.html') await screenshot('desktop-landmarks')
   }
   await open('index.html',390,844,true)
+  assert.deepEqual(await evaluate('Object.fromEntries([...document.querySelectorAll("#proofLegend button")].map(b=>[b.dataset.filter,Number(b.querySelector(".legend-count").textContent.replaceAll(",",""))]))'),legendCounts);
   await pause(1700)
   const mobileTop=await evaluate('(()=>{const a=document.querySelector(".sublime-hero").getBoundingClientRect(),b=document.querySelector(".quiet-progress").getBoundingClientRect();return {introBottom:a.bottom,coverageTop:b.top}})()')
   assert.ok(mobileTop.coverageTop>=mobileTop.introBottom-1,'Phone summary must stack')
