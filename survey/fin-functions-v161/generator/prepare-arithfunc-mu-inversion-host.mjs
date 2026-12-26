@@ -1,0 +1,7 @@
+import fs from 'node:fs'
+const prior='C:/Users/Med/peanlib/survey/fin-functions-v159/evidence/arithfunc-squarefree-mu/',d='.work/arithfunc-mu-inversion-build/',prev='.work/arithfunc-squarefree-mu-build/'
+const read=p=>fs.readFileSync(p,'utf8').replaceAll('\r\n','\n');fs.mkdirSync(d,{recursive:true})
+const s=read(prior+'Replay.lean'),i=s.lastIndexOf('theorem exportedNegative :'),j=s.indexOf(' :=',i);if(i<0||j<0)throw Error('missing previous formula');const ty=s.slice(i+'theorem exportedNegative :'.length,j);fs.writeFileSync(d+'InversionProjection.lean','import Replay\nnamespace InversionProjection\ntheorem exportedNegative :'+ty+' := by\n  intro reject\n  exact Replay.exportedNegative (fun old _ => old reject)\nend InversionProjection\n#print axioms InversionProjection.exportedNegative\n')
+for(const n of ['PriorProjection','MuProjection','OldProjection','FiniteExact','ArithFactorization','ArithLcm','ArithPrimeFold','ExpansionSupport','ArithExpansion','MuNativeExact','ArithMu']){let s=read(prior+n+'.lean');if(n==='PriorProjection'||n==='MuProjection'){s=s.replace('import Replay','import InversionProjection').replaceAll('Replay.exportedNegative','InversionProjection.exportedNegative')}fs.writeFileSync(d+n+'.lean',s)}
+let rad=read(prev+'ArithMuRad.lean');let tail=rad.indexOf('#print axioms Peanlib.ArithMuRad.actZero');if(tail>=0)rad=rad.slice(0,tail);fs.writeFileSync(d+'ArithMuRad.lean',rad)
+console.log('actual complete prior formal inversion proof projection and native radical support prepared')
