@@ -517,3 +517,13 @@ closure theorem removes the earlier arbitrary level flag input in the logical
 model. All 145 stock audited theorem lines independently reproduced, including
 33 new local results. The concrete runtime's memory, loader and compiled
 execution correspondence, and the full typed kernel semantics remain open.
+
+[M53 canonical byte and theorem target gate](refinement-m53-stock-byte-gate/README.md)
+combines the previous checked logical metadata replay with independently
+verified canonical JSON byte identity and exact structured theorem-name/type/
+value row binding. A genuine 717-byte tiny stock lean4export fixture is matched
+by the stock byte-encoding proof; wrong requested name and swapped type/value
+are rejected. All 183 stock theorem audit lines independently reproduced and
+six archived lexical source hashes match. This demonstrates byte and closure
+binding, not proof typing, axiom-free environment acceptance, native execution
+correspondence or a production speed guarantee.

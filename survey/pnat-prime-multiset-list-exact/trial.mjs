@@ -1,0 +1,1 @@
+import {helpers} from './helpers.mjs';import {prover} from '../../tools/prover.mjs';import {json} from '../../tools/environment.mjs';const w=prover([...json('pa.json'),...helpers]);try{for(const [id,f,d] of helpers){const q=await w.attempt(['pa',f,'?'],d);console.log(id,q.ok,JSON.stringify(q.trial?.issues??q.trial??q).slice(0,1700))}}finally{await w.close()}

@@ -1,0 +1,20 @@
+[
+  {
+    "src": "PrimeMultiset.prod_ofNatList",
+    "key": "natProd",
+    "normalized": true,
+    "sig": "∀ (l:List Nat) (h:∀ p:Nat,p∈l → factorPrime p), (pProd (natConverted l h)).val=nProd l"
+  },
+  {
+    "src": "PrimeMultiset.prod_ofPNatList",
+    "key": "pnatProd",
+    "normalized": true,
+    "sig": "∀ (l:List PNat) (h:∀ p:PNat,p∈l → factorPrime p.val), pProd (pnatConverted l h)=pProd l"
+  },
+  {
+    "src": "PrimeMultiset.mem_ofNatList",
+    "key": "natMem",
+    "normalized": true,
+    "sig": "∀ {p:PNat} {l:List Nat} (h:∀ p:Nat,p∈l → factorPrime p), p∈natConverted l h ↔ p.val∈l"
+  }
+]
