@@ -1,0 +1,936 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "SimpleGraph.Walk.length_takeUntil_le_length",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-find-consequences",
+      "arithmeticStatement": "Actual finite first vertex split minimality, strict/bounded segment length, native subwalk and initial-vertex facts, finite membership iff indexed vertex or concatenation witness. PA first-index successor/ordering, minimum/subtraction and full dependent walk reconstruction.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_40aa03d2170e8602",
+      "bridgeFile": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+      "bridgeSHA256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_40aa03d2170e8602",
+          "comparison_path": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+          "comparison_sha256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+          "fresh_import_path": "survey/finite-data/walk-find-consequences/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "82e47a685bcd473f1d1024e75e8e3fb5584a4be86620b459a30d22e66168dbf0",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} [DecidableEq V] {x a b:V} (p:G.Walk a b) (h:x∈p.support),(takeUntilCF p x h).length≤p.length",
+          "fresh_import_report_path": "survey/finite-data/walk-find-consequences/receipt/ExactImport-walk_index_40aa03d2170e8602.log",
+          "fresh_import_report_sha256": "e9157f3eaac91a884fd4024cac6cb09354d9e2b3912f1c73b151f00a94d35ab4"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} [DecidableEq V] {x a b:V} (p:G.Walk a b) (h:x∈p.support),(takeUntilCF p x h).length≤p.length"
+    },
+    {
+      "source": "SimpleGraph.Walk.length_dropUntil_le_length",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-find-consequences",
+      "arithmeticStatement": "Actual finite first vertex split minimality, strict/bounded segment length, native subwalk and initial-vertex facts, finite membership iff indexed vertex or concatenation witness. PA first-index successor/ordering, minimum/subtraction and full dependent walk reconstruction.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_7c3106c21fcb8faa",
+      "bridgeFile": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+      "bridgeSHA256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_7c3106c21fcb8faa",
+          "comparison_path": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+          "comparison_sha256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+          "fresh_import_path": "survey/finite-data/walk-find-consequences/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "82e47a685bcd473f1d1024e75e8e3fb5584a4be86620b459a30d22e66168dbf0",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} [DecidableEq V] {x a b:V} (p:G.Walk a b) (h:x∈p.support),(dropUntilCF p x h).length≤p.length",
+          "fresh_import_report_path": "survey/finite-data/walk-find-consequences/receipt/ExactImport-walk_index_7c3106c21fcb8faa.log",
+          "fresh_import_report_sha256": "49acf112e64315ea4343d106fa76723e60a7a2de05b8433e1b7cc823a4be92ca"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} [DecidableEq V] {x a b:V} (p:G.Walk a b) (h:x∈p.support),(dropUntilCF p x h).length≤p.length"
+    },
+    {
+      "source": "SimpleGraph.Walk.length_takeUntil_lt_length",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-find-consequences",
+      "arithmeticStatement": "Actual finite first vertex split minimality, strict/bounded segment length, native subwalk and initial-vertex facts, finite membership iff indexed vertex or concatenation witness. PA first-index successor/ordering, minimum/subtraction and full dependent walk reconstruction.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_69517114ce104b7e",
+      "bridgeFile": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+      "bridgeSHA256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_69517114ce104b7e",
+          "comparison_path": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+          "comparison_sha256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+          "fresh_import_path": "survey/finite-data/walk-find-consequences/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "82e47a685bcd473f1d1024e75e8e3fb5584a4be86620b459a30d22e66168dbf0",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} [DecidableEq V] {x a b:V} {p:G.Walk a b} (h:x∈p.support),x≠b→(takeUntilCF p x h).length<p.length",
+          "fresh_import_report_path": "survey/finite-data/walk-find-consequences/receipt/ExactImport-walk_index_69517114ce104b7e.log",
+          "fresh_import_report_sha256": "7fe16bbd50ceac41769d91612102ef1df602036e437fda128af9677308b572b5"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} [DecidableEq V] {x a b:V} {p:G.Walk a b} (h:x∈p.support),x≠b→(takeUntilCF p x h).length<p.length"
+    },
+    {
+      "source": "SimpleGraph.Walk.length_dropUntil_lt_length",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-find-consequences",
+      "arithmeticStatement": "Actual finite first vertex split minimality, strict/bounded segment length, native subwalk and initial-vertex facts, finite membership iff indexed vertex or concatenation witness. PA first-index successor/ordering, minimum/subtraction and full dependent walk reconstruction.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_b7527fe71c9b4a7f",
+      "bridgeFile": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+      "bridgeSHA256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_b7527fe71c9b4a7f",
+          "comparison_path": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+          "comparison_sha256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+          "fresh_import_path": "survey/finite-data/walk-find-consequences/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "82e47a685bcd473f1d1024e75e8e3fb5584a4be86620b459a30d22e66168dbf0",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} [DecidableEq V] {x a b:V} {p:G.Walk a b} (h:x∈p.support),x≠a→(dropUntilCF p x h).length<p.length",
+          "fresh_import_report_path": "survey/finite-data/walk-find-consequences/receipt/ExactImport-walk_index_b7527fe71c9b4a7f.log",
+          "fresh_import_report_sha256": "bb5c8b7f85ce274261285de598c4ad7db168006fcc011d0a215860d29b3344b0"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} [DecidableEq V] {x a b:V} {p:G.Walk a b} (h:x∈p.support),x≠a→(dropUntilCF p x h).length<p.length"
+    },
+    {
+      "source": "SimpleGraph.Walk.getVert_takeUntil",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-find-consequences",
+      "arithmeticStatement": "Actual finite first vertex split minimality, strict/bounded segment length, native subwalk and initial-vertex facts, finite membership iff indexed vertex or concatenation witness. PA first-index successor/ordering, minimum/subtraction and full dependent walk reconstruction.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_8c31cf78ee7263d2",
+      "bridgeFile": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+      "bridgeSHA256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_8c31cf78ee7263d2",
+          "comparison_path": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+          "comparison_sha256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+          "fresh_import_path": "survey/finite-data/walk-find-consequences/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "82e47a685bcd473f1d1024e75e8e3fb5584a4be86620b459a30d22e66168dbf0",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {x:V} [DecidableEq V] {a b:V} {n:Nat} {p:G.Walk a b} (h:x∈p.support),n≤(takeUntilCF p x h).length→(takeUntilCF p x h).getVert n=p.getVert n",
+          "fresh_import_report_path": "survey/finite-data/walk-find-consequences/receipt/ExactImport-walk_index_8c31cf78ee7263d2.log",
+          "fresh_import_report_sha256": "7b5bf9a5cef1a3b9895c67b21d72a7aeecd19ec15254372b45ddb70297ff219f"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {x:V} [DecidableEq V] {a b:V} {n:Nat} {p:G.Walk a b} (h:x∈p.support),n≤(takeUntilCF p x h).length→(takeUntilCF p x h).getVert n=p.getVert n"
+    },
+    {
+      "source": "SimpleGraph.Walk.getVert_length_takeUntil",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-find-consequences",
+      "arithmeticStatement": "Actual finite first vertex split minimality, strict/bounded segment length, native subwalk and initial-vertex facts, finite membership iff indexed vertex or concatenation witness. PA first-index successor/ordering, minimum/subtraction and full dependent walk reconstruction.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_1af879f8d5684c10",
+      "bridgeFile": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+      "bridgeSHA256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_1af879f8d5684c10",
+          "comparison_path": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+          "comparison_sha256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+          "fresh_import_path": "survey/finite-data/walk-find-consequences/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "82e47a685bcd473f1d1024e75e8e3fb5584a4be86620b459a30d22e66168dbf0",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a b x:V} [DecidableEq V] {p:G.Walk a b} (h:x∈p.support),p.getVert (takeUntilCF p x h).length=x",
+          "fresh_import_report_path": "survey/finite-data/walk-find-consequences/receipt/ExactImport-walk_index_1af879f8d5684c10.log",
+          "fresh_import_report_sha256": "a669a9c87d4c447bc42a5fc120523e6de2d12b3329c1d40be2d2a5c009737b1c"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a b x:V} [DecidableEq V] {p:G.Walk a b} (h:x∈p.support),p.getVert (takeUntilCF p x h).length=x"
+    },
+    {
+      "source": "SimpleGraph.Walk.getVert_lt_length_takeUntil_ne",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-find-consequences",
+      "arithmeticStatement": "Actual finite first vertex split minimality, strict/bounded segment length, native subwalk and initial-vertex facts, finite membership iff indexed vertex or concatenation witness. PA first-index successor/ordering, minimum/subtraction and full dependent walk reconstruction.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_c6301f7dd1c90d72",
+      "bridgeFile": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+      "bridgeSHA256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_c6301f7dd1c90d72",
+          "comparison_path": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+          "comparison_sha256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+          "fresh_import_path": "survey/finite-data/walk-find-consequences/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "82e47a685bcd473f1d1024e75e8e3fb5584a4be86620b459a30d22e66168dbf0",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a b x:V} [DecidableEq V] {n:Nat} {p:G.Walk a b} (h:x∈p.support),n<(takeUntilCF p x h).length→p.getVert n≠x",
+          "fresh_import_report_path": "survey/finite-data/walk-find-consequences/receipt/ExactImport-walk_index_c6301f7dd1c90d72.log",
+          "fresh_import_report_sha256": "97196f190ff8f6e89fdd37ce3d581f661827d0fd26a202ee96ce82337edf5907"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a b x:V} [DecidableEq V] {n:Nat} {p:G.Walk a b} (h:x∈p.support),n<(takeUntilCF p x h).length→p.getVert n≠x"
+    },
+    {
+      "source": "SimpleGraph.Walk.getVert_le_length_takeUntil_eq_iff",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-find-consequences",
+      "arithmeticStatement": "Actual finite first vertex split minimality, strict/bounded segment length, native subwalk and initial-vertex facts, finite membership iff indexed vertex or concatenation witness. PA first-index successor/ordering, minimum/subtraction and full dependent walk reconstruction.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_51fbbf24d6197b6c",
+      "bridgeFile": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+      "bridgeSHA256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_51fbbf24d6197b6c",
+          "comparison_path": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+          "comparison_sha256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+          "fresh_import_path": "survey/finite-data/walk-find-consequences/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "82e47a685bcd473f1d1024e75e8e3fb5584a4be86620b459a30d22e66168dbf0",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a b x:V} [DecidableEq V] {n:Nat} {p:G.Walk a b} (h:x∈p.support),n≤(takeUntilCF p x h).length→(p.getVert n=x↔n=(takeUntilCF p x h).length)",
+          "fresh_import_report_path": "survey/finite-data/walk-find-consequences/receipt/ExactImport-walk_index_51fbbf24d6197b6c.log",
+          "fresh_import_report_sha256": "63e3cdad27ce2d8883cf822ea06cabe832d88b3cb76aac2a333fda64e15127cd"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a b x:V} [DecidableEq V] {n:Nat} {p:G.Walk a b} (h:x∈p.support),n≤(takeUntilCF p x h).length→(p.getVert n=x↔n=(takeUntilCF p x h).length)"
+    },
+    {
+      "source": "SimpleGraph.Walk.nil_takeUntil",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-find-consequences",
+      "arithmeticStatement": "Actual finite first vertex split minimality, strict/bounded segment length, native subwalk and initial-vertex facts, finite membership iff indexed vertex or concatenation witness. PA first-index successor/ordering, minimum/subtraction and full dependent walk reconstruction.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_ab13d086b1593707",
+      "bridgeFile": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+      "bridgeSHA256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_ab13d086b1593707",
+          "comparison_path": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+          "comparison_sha256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+          "fresh_import_path": "survey/finite-data/walk-find-consequences/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "82e47a685bcd473f1d1024e75e8e3fb5584a4be86620b459a30d22e66168dbf0",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {b x a:V} [DecidableEq V] (p:G.Walk a b) (h:x∈p.support),(takeUntilCF p x h).Nil↔a=x",
+          "fresh_import_report_path": "survey/finite-data/walk-find-consequences/receipt/ExactImport-walk_index_ab13d086b1593707.log",
+          "fresh_import_report_sha256": "8d32299b3332fd256f112f679bc08dd7ad3b9dc61b9d7592e5dc60ee22601bd4"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {b x a:V} [DecidableEq V] (p:G.Walk a b) (h:x∈p.support),(takeUntilCF p x h).Nil↔a=x"
+    },
+    {
+      "source": "SimpleGraph.Walk.takeUntil_first",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-find-consequences",
+      "arithmeticStatement": "Actual finite first vertex split minimality, strict/bounded segment length, native subwalk and initial-vertex facts, finite membership iff indexed vertex or concatenation witness. PA first-index successor/ordering, minimum/subtraction and full dependent walk reconstruction.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_d72acbb68470b971",
+      "bridgeFile": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+      "bridgeSHA256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_d72acbb68470b971",
+          "comparison_path": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+          "comparison_sha256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+          "fresh_import_path": "survey/finite-data/walk-find-consequences/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "82e47a685bcd473f1d1024e75e8e3fb5584a4be86620b459a30d22e66168dbf0",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {b a:V} [DecidableEq V] (p:G.Walk a b),takeUntilCF p a (startMemPA Replay.exportedNegative p)=Walk.nil",
+          "fresh_import_report_path": "survey/finite-data/walk-find-consequences/receipt/ExactImport-walk_index_d72acbb68470b971.log",
+          "fresh_import_report_sha256": "73eed2e807063bfe2c7c80e3687707ec3079a97006d4a949ab546e158bdc2f4a"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {b a:V} [DecidableEq V] (p:G.Walk a b),takeUntilCF p a (startMemPA Replay.exportedNegative p)=Walk.nil"
+    },
+    {
+      "source": "SimpleGraph.Walk.dropUntil_first",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-find-consequences",
+      "arithmeticStatement": "Actual finite first vertex split minimality, strict/bounded segment length, native subwalk and initial-vertex facts, finite membership iff indexed vertex or concatenation witness. PA first-index successor/ordering, minimum/subtraction and full dependent walk reconstruction.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_f92c7702a98644b9",
+      "bridgeFile": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+      "bridgeSHA256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_f92c7702a98644b9",
+          "comparison_path": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+          "comparison_sha256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+          "fresh_import_path": "survey/finite-data/walk-find-consequences/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "82e47a685bcd473f1d1024e75e8e3fb5584a4be86620b459a30d22e66168dbf0",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {b a:V} [DecidableEq V] (p:G.Walk a b) (h:a∈p.support),dropUntilCF p a h=p",
+          "fresh_import_report_path": "survey/finite-data/walk-find-consequences/receipt/ExactImport-walk_index_f92c7702a98644b9.log",
+          "fresh_import_report_sha256": "49d120a34a2804bf5d199721a0a2bef99e8ee6a29090d538f3f465fcd5345dd3"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {b a:V} [DecidableEq V] (p:G.Walk a b) (h:a∈p.support),dropUntilCF p a h=p"
+    },
+    {
+      "source": "SimpleGraph.Walk.isSubwalk_takeUntil",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-find-consequences",
+      "arithmeticStatement": "Actual finite first vertex split minimality, strict/bounded segment length, native subwalk and initial-vertex facts, finite membership iff indexed vertex or concatenation witness. PA first-index successor/ordering, minimum/subtraction and full dependent walk reconstruction.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_88d768a80c4c7403",
+      "bridgeFile": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+      "bridgeSHA256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_88d768a80c4c7403",
+          "comparison_path": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+          "comparison_sha256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+          "fresh_import_path": "survey/finite-data/walk-find-consequences/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "82e47a685bcd473f1d1024e75e8e3fb5584a4be86620b459a30d22e66168dbf0",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {b x a:V} [DecidableEq V] (p:G.Walk a b) (h:x∈p.support),(takeUntilCF p x h).IsSubwalk p",
+          "fresh_import_report_path": "survey/finite-data/walk-find-consequences/receipt/ExactImport-walk_index_88d768a80c4c7403.log",
+          "fresh_import_report_sha256": "b216ce90ddeb07c2edd69122f504c634c20cbfbf7fe2eaf2820d01c295d3910f"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {b x a:V} [DecidableEq V] (p:G.Walk a b) (h:x∈p.support),(takeUntilCF p x h).IsSubwalk p"
+    },
+    {
+      "source": "SimpleGraph.Walk.isSubwalk_dropUntil",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-find-consequences",
+      "arithmeticStatement": "Actual finite first vertex split minimality, strict/bounded segment length, native subwalk and initial-vertex facts, finite membership iff indexed vertex or concatenation witness. PA first-index successor/ordering, minimum/subtraction and full dependent walk reconstruction.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_f0498f61e6ff8b74",
+      "bridgeFile": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+      "bridgeSHA256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_f0498f61e6ff8b74",
+          "comparison_path": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+          "comparison_sha256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+          "fresh_import_path": "survey/finite-data/walk-find-consequences/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "82e47a685bcd473f1d1024e75e8e3fb5584a4be86620b459a30d22e66168dbf0",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {b x a:V} [DecidableEq V] (p:G.Walk a b) (h:x∈p.support),(dropUntilCF p x h).IsSubwalk p",
+          "fresh_import_report_path": "survey/finite-data/walk-find-consequences/receipt/ExactImport-walk_index_f0498f61e6ff8b74.log",
+          "fresh_import_report_sha256": "00f1fed2e4a4096f78b3d6e64dbed5c8ee7cdfa139c8da0e873512b7d7918ead"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {b x a:V} [DecidableEq V] (p:G.Walk a b) (h:x∈p.support),(dropUntilCF p x h).IsSubwalk p"
+    },
+    {
+      "source": "SimpleGraph.Walk.mem_support_iff_exists_append",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-find-consequences",
+      "arithmeticStatement": "Actual finite first vertex split minimality, strict/bounded segment length, native subwalk and initial-vertex facts, finite membership iff indexed vertex or concatenation witness. PA first-index successor/ordering, minimum/subtraction and full dependent walk reconstruction.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_4f08a314dc3a76a2",
+      "bridgeFile": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+      "bridgeSHA256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_4f08a314dc3a76a2",
+          "comparison_path": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+          "comparison_sha256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+          "fresh_import_path": "survey/finite-data/walk-find-consequences/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "69a2525973ead79d955816618e1d9f562a591e1c5da292985a309d3e83acdfdd",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.mem_support_iff_exists_getVert",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-find-consequences",
+      "arithmeticStatement": "Actual finite first vertex split minimality, strict/bounded segment length, native subwalk and initial-vertex facts, finite membership iff indexed vertex or concatenation witness. PA first-index successor/ordering, minimum/subtraction and full dependent walk reconstruction.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_c9558f15ecfa7ed3",
+      "bridgeFile": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+      "bridgeSHA256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_c9558f15ecfa7ed3",
+          "comparison_path": "survey/finite-data/walk-find-consequences/receipt/GroupedPort.lean",
+          "comparison_sha256": "6acd84db5ec889abece95120b483508ce7d9049ef84e8e52ea44c117a85bbd40",
+          "fresh_import_path": "survey/finite-data/walk-find-consequences/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "69a2525973ead79d955816618e1d9f562a591e1c5da292985a309d3e83acdfdd",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    }
+  ]
+}
