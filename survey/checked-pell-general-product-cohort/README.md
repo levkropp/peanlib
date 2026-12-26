@@ -1,0 +1,5 @@
+# General Pell solution multiplication positivity
+
+The full signed PA product bound handles all signs of d. For d≥0 the product-square norm argument strictly bounds the potentially negative cross term; for d<0 both imaginary coordinates vanish when real coordinates are positive. Positive imaginary product follows the exact elementary signed addition/multiplication law. Full actual original source propositions checked, raw nominal [propext, Quot.sound] disclosed, saved proofs zero and original sources absent opaque-inclusively. Actual new stock V3 direct PA receipt plus independently checked deterministic linked ordinary arithmetic export. The x-coordinate bridge reuses exact earlier published PA Pell x_mul equality, and both use the clean unitary subtype.
+
+Compile after checked-pell-general-invariants-cohort modules, then PellProductReplay, PellProductArithmetic, PellMulPriorReplay, QuadPort_x_mul, PellGeneralProductExact, PellGeneralProductFresh. Canonical new proof and linked projection hashes explicitly recorded.

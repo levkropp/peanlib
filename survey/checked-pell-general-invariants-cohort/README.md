@@ -1,0 +1,5 @@
+# General signed Pell norm-one invariants
+
+All integer parameters d (negative, zero, positive), all signed coordinates x,y, and full unitary subtype hypotheses preserved, with scalar PA canonical signed coordinate equality n² + d−y² = 1 + d+y². Actual PA normal form conversion, negative/positive cases, nonzero coordinates, nonsquare parameter, and trivial solutions. Native Sol whole kernel-defeq to original Pell.Solution₁, stock zero saved theorems, fresh exact typed let raw type audit [propext, Quot.sound] and every original source absent transitively; actual new verified PA arithmetic and previous property certificate reached. No arbitrary-d Pell existence asserted.
+
+Reproduce in an isolated directory with pinned Mathlib and stock Lean 4.33.1: copy host/*.lean plus proof/Replay.lean and proof/Arithmetic.lean; compile PellPriorReplay, QuadDifference, QuadSigned, QuadSemantic, QuadSupport, PellSupport, PellPropertySupport, QuadPort_prop, Replay, Arithmetic, PellGeneralSupport, PellGeneralExact, PellGeneralFresh. The previous source copies have exact public original hashes and token substitution recorded in namespace-isolation.json.
