@@ -1,0 +1,7 @@
+# Full weak Fermat common-unit-multiple reduction, arbitrary exponent
+
+The complete arithmetical formulation has natural FLT equivalent both to weak Nat FLT and weak signed integer FLT. Weak means every nonzero solution has equal magnitudes of all three bases, constructively equivalent to all three being unit multiples of the same element (units exactly magnitude one). The actual PA proof uses positive-coordinate solutions to eliminate the weak signed case, proves equal positive powers cannot satisfy x+y=z, and discharges both reverse weak implications with the full sign-rotation arithmetization. No FLT assumption is proved outright and no arbitrary exponent validity is inferred.
+
+The stock V3 complete canonical proof passes in 43.238 seconds with six zero-axiom audits. The native bridge proves both directions of full weak witness interpretation over Nat and Int, including reconstruction of unit signed multiples. All four bridge direction declarations zero. Full original List.TFAE source fermatLastTheoremWith'_nat_int_tfae is kernel definitionally equal, saved zero, raw source type [propext], independent fresh original source typed assignment and actual PA replay lineage reached (1423 visited). All exact gate source and logs included.
+
+Rebuild pinned published FermatIntEquivSupport (FermatBasicSupport/LucasSupport, FermatFourSupport, signed encoding) and prior IntPrimeSupport with IntUnitSupport and prior xgcd certificates; then FermatWeakReplay, FermatWeakSupport, FermatWeakExact and fresh FermatWeakFresh using stock Lean and pinned Mathlib.

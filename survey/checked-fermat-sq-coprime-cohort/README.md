@@ -1,0 +1,5 @@
+# Signed squares coprimality (two exact source slots)
+
+Actual full PA proof: for all natural magnitudes r,s, if s and r are coprime then r²+s² and r are coprime; if r and s are coprime then r²+s² and r*s are coprime. A prime dividing a component and the sum must divide the other component's square, hence the component itself, a contradiction. A prime dividing the product must divide one component. Complete all natural magnitude and signed native correspondence follows from the checked signed Bezout bridge, native square magnitude and native product magnitude. Both original full Int theorems are exact with no additional premises.
+
+Stock V3 full PA certificate passed 31.497 seconds with all six zero-axiom audits. Separate independent fresh source gates for Int.isCoprime_of_sq_sum and Int.isCoprime_of_sq_sum' pass raw [propext], saved zero, source absent transitive, actual PA lineage reached (1119 dependencies respectively). Rebuild prior Fermat42AuxSupport, signed prime/Int gcd support, pinned Mathlib and historical Peanis stock imports, then the namespaced new replay, support and exact module and both independent fresh files.

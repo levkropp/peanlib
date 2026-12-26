@@ -1,0 +1,11 @@
+import '../../tools/proofs.mjs';import {valuation as V,openVal,openJoint} from '../../survey/nat-valuation-more/valuation-helpers-next.mjs';
+import {entries,vars,v,s,add,mul,eq,lt,le,neg,imp,impl,and,conj,all,every,ex,lemma,use,apply,both,pack,left,right,intro,intros,gen,gens,mp,obtain,obtainAll,unpack,gap,via,sym,congr,invoke,induct,spec,have,cases,witness,witnesses,absurd,rw} from '../../tools/calculus.mjs';import {refl,zero,fromEq,trans,plus,times,cancel,prev,succLe,opposite,conflict,strict,ne,ltLe,leLt,weaken,eqLE,convert,change,notLe,notLt,unsucc,plusLt,timesLt,cancelLt,cancelMulLt,posSucc,posPred,posMul} from '../../tools/order.mjs';import {power as P} from '../../tools/graphs.mjs';import {prime as Pr,divides as D} from '../../tools/sequence.mjs';import {onePower} from '../../tools/power.mjs';import {dividesThrough} from '../../tools/euclid.mjs';import {bound} from '../../tools/prime.mjs';
+const [p,n,e,k,z,u,q,t]=vars('base number val exponent powValue fullPower unit tmp');
+const div= (k,z)=>openVal(p,n,e,q,openJoint(p,n,e,q,u,dividesThrough(z,u,n,apply('power_dvd_of_le',[p,k,e,z,u]),witness(q))));
+lemma('scope_val_power_range',[p,n,e,k,z],[V(p,n,e),le(k,e),P(p,k,z)],D(z,n),div(k,z));
+lemma('scope_val_dvd_of_one_le',[p,n,e],[V(p,n,e),le(1,e)],D(p,n),apply('scope_val_power_range',[p,n,e,1,p],['hyp','hyp',onePower(p)]));
+const nz=intro(conflict(k,0,change(v=>lt(k,v),e,0,invoke([t],[V(p,0,t)],eq(t,0),[e],[change(v=>V(p,v,e),n,0,'hyp','hyp')],use('scope_valuation_val_zero_right',p)),'hyp'),zero(k)));
+const gt=apply('power_strict_exponent',[p,0,s(k),1,z],[bound(p),posSucc(k),use('power_start',p),'hyp']);
+const notOne=intro(mp(eq(1,z),ne(1,z,gt),sym()));
+lemma('scope_val_pow_range_positive',[p,n,e,k,z],[Pr(p),V(p,n,e),lt(k,e),P(p,s(k),z)],conj(D(z,n),neg(eq(n,0)),neg(eq(z,1))),pack(apply('scope_val_power_range',[p,n,e,s(k),z]),nz,notOne));
+const labels=['power_total','scope_val_dvd_of_one_le','scope_val_power_range','scope_val_pow_range_positive']; const f=id=>{let r=entries.get(id);return every(r.xs,impl(...r.hs,r.goal))};lemma('scope_val_range_bundle',[],[],conj(...labels.map(f)),pack(...labels.map(id=>use(id))));export const helpers=[...entries].map(([id,r])=>[id,r.formula,r.script]);
