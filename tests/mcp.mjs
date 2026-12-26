@@ -47,6 +47,12 @@ call('search',{query:'Nat.div2_val',kind:'verified'},r=>{
  assert.equal(r.results[0].name,'Nat.div2_val');assert.equal(r.results[0].sourceCertificate,true)
  assert.equal(r.results[0].canonicalLemma,false);assert.equal(r.results[0].id,undefined)
 })
+call('source_certificate',{name:'Nat.prod_fermatNumber',artifacts:'full'},r=>{
+ assert.equal(r.recordedExactSourceMatch,true)
+ assert.equal(r.peanis,'0635186e36a48abecdb8b6631ecef31db10b353a')
+ assert.equal(JSON.parse(r.artifactText.evidence).verification.producerCommand,'verify-emit-checked')
+ assert.deepEqual(r.sourceMatch.savedTheoremAxioms,[])
+})
 call('source_certificate',{name:'Nat.div2_val',artifacts:'full'},r=>{
  assert.equal(r.recordedExactSourceMatch,true);assert.equal(r.canonicalLibraryMembership,false)
  assert.equal(r.newKernelCheck,false);assert.equal(sha(r.artifactText.replay),r.receipt.sha256.replay)

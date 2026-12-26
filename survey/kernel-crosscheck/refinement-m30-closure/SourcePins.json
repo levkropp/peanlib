@@ -1,0 +1,104 @@
+{
+  "commit": "a4a914958b8daf0f66f02625f6a7455b61d6ac00",
+  "files": {
+    "eval.rs": "d41adbcb208d2424121434117dc50ebf27378fd3cb35859abf3212dc0e51b3d6",
+    "mod.rs": "3ba80f28afd503dde9cf02d12e63d77dfde29217bacb14c363e8b282793c222e",
+    "value.rs": "d8f9a59fa4fe2d9f91a8d5e9765ac02fd6928e5984ec5c196b3b2c8ed4a81848",
+    "locals.rs": "1e24081d1fa7d52ac2ffb96af24472358c82ac18c5e972483a6591005ed095e9"
+  },
+  "blocks": {
+    "read": "cc2957ccdd5e87e282593b1078b54eb4a89cc39acda8a60b84b1a56bfe56b32d",
+    "eval_miss": "4c63a89b692ee33635b4b63971aeed40a34fe291ed34e4195739e9ea5222b6fc",
+    "inst": "48a9db0f82e5c48b853978afd9054706d3ce7e69f635dfcf19e256a900cd03b4",
+    "dom": "3383ee45eb7d50a57a98e568ae9e21774650ff16f356d4170289e8e221fc5254",
+    "env_get": "e5f475cf1a019befea6ab04e920533733b823c35fc7d513f72b4d109f4e3d9b4",
+    "support": "5fdfb26a7528c11ea0c803e2b0382172ab9969939e396f121b447ae93bf19036",
+    "closure": "3d7117d7c864df29ae79598bbf14ebd61c09a7f89ec343a88f2f91bd7e1fb235",
+    "trim": "0de815d8423bb9af32cfbf379d6bf7628279a184c3e94b781b996470212ea785",
+    "sparse": "7beef0e65e4b7189c3ce08a0457337265bcc3280f9c20ec6c85135af66afe0c3",
+    "env_node": "4cdcf4d7ad22d066dce1f06c55eb383430c3160d8a0ef1825eb85aa0df8dd09a",
+    "locals": "b2e5bb8a7e831fa4a55f36df4d3bb0ba63fb580ff5a78639524adaeb74b20c0c"
+  },
+  "checks": {
+    "read": [
+      "self.env_get(env, i)?",
+      "if v == self.w.unread",
+      "return Self::no_term()"
+    ],
+    "eval_miss": [
+      "Shape::BVar(i) => self.read(env, i)?",
+      "Shape::Lam(..)",
+      "self.closure_env(env, e, n)?",
+      "self.intern(Node::new(Tag::Lam, open, e.0, env.0, sub.0, 0))",
+      "Shape::Pi(t, _)",
+      "let d = self.eval(t, env, sub)?",
+      "self.intern(Node::new(Tag::Pi, open, e.0, env.0, sub.0, d.0))"
+    ],
+    "inst": [
+      "c.0 == clo.0 && c.1 == x.0",
+      "if n.tag == Tag::PiTyped",
+      "self.push(EnvId::of_field(n.b), x)?",
+      "self.ex(ExprId(n.a)).binder_body()",
+      "self.eval(body, env, Sub(n.c))?",
+      "self.inst_cache[slot] = (clo.0, x.0, r.0)"
+    ],
+    "dom": [
+      "Tag::Pi | Tag::PiTyped => Ok(V::of_field(n.d))",
+      "self.ex(ExprId(n.a)).binder_type()",
+      "self.eval(t, EnvId::of_field(n.b), Sub(n.c))"
+    ],
+    "env_get": [
+      "if !n.frame",
+      "if k < u32::from(n.depth)",
+      "n.run[(k - 1) as usize]",
+      "k -= u32::from(n.depth)",
+      "e = n.base",
+      "if !n.sparse && k < n.own()",
+      "self.frame_vals.at((n.head.0 + k) as usize)",
+      "if k >= n.len",
+      "self.sparse_get(n, k)",
+      "let (to, past) = n.skip()",
+      "(k - past, to)",
+      "(k - n.own(), n.tail)"
+    ],
+    "support": [
+      "Shape::BVar(i) => 1u64 << i",
+      "Shape::App(f, a) => self.support(f)? | self.support(a)?",
+      "Shape::Lam(t, b) | Shape::Pi(t, b) => self.support(t)? | self.support(b)? >> 1"
+    ],
+    "closure": [
+      "self.trim_node(env, e, n)?",
+      "let open = self.envs[kept.0 as usize].open",
+      "return Ok((kept, self.reads_open(env, e, n)))"
+    ],
+    "trim": [
+      "if n.is_closed()",
+      "return Ok(EnvId::EMPTY)",
+      "self.support_node(e, n)",
+      "self.trim_wide(env, e, k)",
+      "if n0.len == k && mask == full",
+      "ce == env.0 && cm == mask",
+      "if n0.len < k",
+      "let unread = self.w.unread"
+    ],
+    "sparse": [
+      "let at = n.len - 1 - k",
+      "let (w, b) = ((at / 64) as usize, at % 64)",
+      "words[..w].iter().map(|x| x.count_ones()).sum()",
+      "(word & ((1u64 << b) - 1)).count_ones()",
+      "self.frame_vals[(n.head.0 + rank) as usize]",
+      "_ => self.w.unread"
+    ],
+    "env_node": [
+      "self.base.0",
+      "EnvId::of_field(self.run[0].0), self.run[1].0"
+    ],
+    "locals": [
+      "self.all.push(LocalDecl",
+      "self.open.push(x)",
+      "let last = self.open.pop()",
+      "&self.open"
+    ]
+  },
+  "envRun": 6
+}

@@ -1,0 +1,380 @@
+===== read =====
+fn read(&self, env: EnvId, i: u32) -> R<V> {
+        let v = self.env_get(env, i)?;
+        if v == self.w.unread {
+            return Self::no_term();
+        }
+        Ok(v)
+    }
+
+
+===== eval_miss =====
+fn eval_miss(&mut self, e: ExprId, n: &ExprNode, env: EnvId, sub: Sub) -> R<V> {
+        Ok(match n.shape() {
+            Shape::BVar(i) => self.read(env, i)?,
+            Shape::Sort(l) => {
+                let l = self.subst_level(sub, l);
+                self.mk_sort(l)
+            }
+            Shape::Const(c, ls) => {
+                self.ensure_const(c)?;
+                let ls = self.subst_levels(sub, ls);
+                self.mk_const(c, ls)
+            }
+            Shape::App(..) => {
+                // Spines up to `SPINE` arguments in fixed arrays (no bookkeeping per push).
+                const SPINE: usize = 16;
+                let mut args = [ExprId(0); SPINE];
+                // `n` is `e`'s node: the walk reads only the nodes below it.
+                args[0] = n.app_arg();
+                let mut k = 1;
+                let mut f = n.app_fn();
+                loop {
+                    let fnode = self.ex(f);
+                    if fnode.kind() != ExprKind::App {
+                        break;
+                    }
+                    if k == SPINE {
+                        return self.eval_app_wide(e, env, sub);
+                    }
+                    args[k] = fnode.app_arg();
+                    k += 1;
+                    f = fnode.app_fn();
+                }
+                let fv = self.eval(f, env, sub)?;
+                let mut vs = [V::of_field(0); SPINE];
+                for i in 0..k {
+                    vs[i] = self.eval(args[k - 1 - i], env, sub)?;
+                }
+                // spec 014 DEC-21: every application is a value, whatever its head: beta and zeta
+                // reduction happen in weak head normal form, and a head that is no function is the
+                // check's `funExpected`, with the application's term.
+                self.mk_apps(fv, &vs[..k])
+            }
+            Shape::Lam(..) => {
+                let (env, open) = self.closure_env(env, e, n)?;
+                self.intern(Node::new(Tag::Lam, open, e.0, env.0, sub.0, 0))
+            }
+            Shape::Pi(t, _) => {
+                let d = self.eval(t, env, sub)?;
+                let (env, open) = self.closure_env(env, e, n)?;
+                self.intern(Node::new(Tag::Pi, open, e.0, env.0, sub.0, d.0))
+            }
+            Shape::Let(..) => {
+                // spec 014 DEC-21: a `let` stays one, reduced in weak head normal form.
+                let (env, open) = self.closure_env(env, e, n)?;
+                self.intern(Node::new(Tag::Let, open, e.0, env.0, sub.0, 0))
+            }
+            Shape::NatSmall(v) => self.mk_nat_small(v),
+            Shape::NatBig(id) => {
+                let v = self.st.nat(id).clone();
+                self.mk_nat(v)
+            }
+            Shape::Str(s) => {
+                // A string of a theorem value decoded into the overlay is already there.
+                let s = if s.0 & LOCAL_BIT != 0 {
+                    s
+                } else {
+                    self.st.intern_str(self.base.str(s))
+                };
+                self.mk_str(s)
+            }
+            Shape::MData(m, x) => {
+                let (m, v) = (self.metadata(m), self.eval(x, env, sub)?);
+                self.mk_mdata(m, v)
+            }
+            Shape::Proj(i, x) => {
+                let s = self.st.proj_struct(e);
+                self.ensure_const(s)?;
+                let xv = self.eval(x, env, sub)?;
+                // spec 014 DEC-21: a projection stays one, reduced in weak head normal form.
+                self.mk_proj(s, i, xv)
+            }
+            Shape::FVar(_) => return reject("unexpected free variable in a declaration"),
+            Shape::MVar(_) => {
+                return reject("kernel type checker does not support meta variables");
+            }
+        })
+    }
+
+
+===== inst =====
+pub(super) fn inst(&mut self, clo: V, x: V) -> R<V> {
+        stat!(self.insts);
+        let slot = (mix2(u64::from(clo.0), u64::from(x.0)) as usize) & (INST_CACHE - 1);
+        let c = self.inst_cache[slot];
+        if c.0 == clo.0 && c.1 == x.0 {
+            stat!(self.inst_hits);
+            return Ok(V::of_field(c.2));
+        }
+        self.inst_miss(clo, x, slot)
+    }
+
+    #[inline(never)]
+    #[allow(clippy::indexing_slicing)] // slots are hashes masked to the table's size
+    fn inst_miss(&mut self, clo: V, x: V, slot: usize) -> R<V> {
+        let n = self.node(clo);
+        let r = if n.tag == Tag::PiTyped {
+            let mut b = super::bind::Bound::default();
+            b.bind(V::of_field(n.b), x);
+            self.replace(V::of_field(n.c), &mut b)?
+        } else {
+            let env = self.push(EnvId::of_field(n.b), x)?;
+            let body = self.ex(ExprId(n.a)).binder_body();
+            self.eval(body, env, Sub(n.c))?
+        };
+        self.inst_cache[slot] = (clo.0, x.0, r.0);
+        self.dirty[super::D_INST].mark(slot, INST_CACHE);
+        Ok(r)
+    }
+
+
+===== dom =====
+pub(super) fn dom(&mut self, clo: V) -> R<V> {
+        let n = self.node(clo);
+        match n.tag {
+            Tag::Pi | Tag::PiTyped => Ok(V::of_field(n.d)),
+            _ => {
+                let t = self.ex(ExprId(n.a)).binder_type();
+                self.eval(t, EnvId::of_field(n.b), Sub(n.c))
+            }
+        }
+    }
+
+
+===== env_get =====
+fn env_get(&self, env: EnvId, i: u32) -> R<V> {
+        let envs = self.envs.view();
+        let n = envs.get(env);
+        // Every environment refers only to older ones (`push_new` and `frame_at_hashed` make a
+        // new id from existing ones).
+        let older = |e: EnvId| {
+            debug_assert!(e.0 <= env.0);
+            envs.older(e)
+        };
+        let (mut e, mut k) = (env, i);
+        if !n.frame {
+            if k < u32::from(n.depth) {
+                // In the run of nodes: its top node holds its values.
+                return Ok(if k == 0 {
+                    n.head
+                } else {
+                    n.run[(k - 1) as usize]
+                });
+            }
+            // Below the run of nodes: index its frame.
+            k -= u32::from(n.depth);
+            e = n.base;
+        }
+        loop {
+            let n = older(e);
+            if n.frame {
+                if !n.sparse && k < n.own() {
+                    // A frame's own values `head..head + own` were appended to `frame_vals` when
+                    // it was made (sessions clear both together), and `k < own`.
+                    return Ok(self.frame_vals.at((n.head.0 + k) as usize));
+                }
+                if k >= n.len {
+                    return reject("unexpected loose bound variable");
+                }
+                if n.sparse {
+                    return Ok(self.sparse_get(n, k));
+                }
+                // In the rest of a long frame.
+                let (to, past) = n.skip();
+                (k, e) = if k >= past {
+                    (k - past, to)
+                } else {
+                    (k - n.own(), n.tail)
+                };
+                continue;
+            }
+            if n.len == 0 {
+                return reject("unexpected loose bound variable");
+            }
+            if k == 0 {
+                return Ok(n.head);
+            }
+            k -= 1;
+            e = n.tail;
+        }
+    }
+
+
+===== support =====
+fn support_by_parts(&mut self, e: ExprId, n: &ExprNode) -> Option<u64> {
+        Some(match n.shape() {
+            Shape::BVar(i) => 1u64 << i,
+            Shape::App(f, a) => self.support(f)? | self.support(a)?,
+            Shape::Lam(t, b) | Shape::Pi(t, b) => self.support(t)? | self.support(b)? >> 1,
+            Shape::Let(t, v) => {
+                let b = self.st.let_body(e);
+                self.support(t)? | self.support(v)? | self.support(b)? >> 1
+            }
+            Shape::Proj(_, x) | Shape::MData(_, x) => self.support(x)?,
+            _ => 0,
+        })
+    }
+
+
+===== closure =====
+pub(super) fn closure_env(&mut self, env: EnvId, e: ExprId, n: &ExprNode) -> R<(EnvId, bool)> {
+        let kept = self.trim_node(env, e, n)?;
+        let open = self.envs[kept.0 as usize].open;
+        // (With no more than 63 variables, what it keeps is what `e` reads.)
+        if open && kept == env && n.loose_bvar_range() > 63 {
+            return Ok((kept, self.reads_open(env, e, n)));
+        }
+        Ok((kept, open))
+    }
+
+
+===== trim =====
+pub(super) fn trim_node(&mut self, env: EnvId, e: ExprId, n: &ExprNode) -> R<EnvId> {
+        if n.is_closed() {
+            return Ok(EnvId::EMPTY);
+        }
+        let k = n.loose_bvar_range();
+        let Some(mask) = self.support_node(e, n) else {
+            return self.trim_wide(env, e, k);
+        };
+        let full = (1u64 << k) - 1;
+        let n0 = self.envs[env.0 as usize];
+        if n0.len == k && mask == full {
+            return Ok(env);
+        }
+        let slot = (mix2(u64::from(env.0), mask) as usize) & (TRIM_CACHE - 1);
+        let (ce, cm, cr) = self.trim_cache[slot];
+        if ce == env.0 && cm == mask {
+            return Ok(EnvId::of_field(cr));
+        }
+        // The trimmed environment is a frame: one hash-consed node however many slots,
+        // and the one representation of its contents, so closures over equal contents
+        // are one value.
+        if n0.len < k {
+            // A loose variable beyond the environment: keep it so the error surfaces.
+            return Ok(env);
+        }
+        // The values go straight to the frame arena ([`Vk::frame_at_hashed`]), and into their
+        // `frame_hash` as they are pushed: the run's, then those of the frames under it.
+        let start = self.frame_vals.len();
+        let mut h = FrameHasher::new(k);
+        let unread = self.w.unread;
+        let (mut i, mut e) = (0, env);
+        if !n0.frame {
+            for j in 0..u32::from(n0.depth).min(k) {
+                let v = if j == 0 {
+                    n0.head
+                } else {
+                    n0.run[j as usize - 1]
+                };
+                let x = if mask >> j & 1 == 1 { v } else { unread };
+                h.add(x);
+                self.frame_vals.push(x);
+            }
+            i = u32::from(n0.depth).min(k);
+            e = n0.base;
+        }
+        while i < k {
+            let f = self.envs[e.0 as usize];
+            let own = if f.sparse { f.len } else { f.own() }.min(k - i);
+            for j in 0..own {
+                let x = if mask >> (i + j) & 1 == 0 {
+                    unread
+                } else if f.sparse {
+                    self.sparse_get(&f, j)
+                } else {
+                    self.frame_vals[(f.head.0 + j) as usize]
+                };
+                h.add(x);
+                self.frame_vals.push(x);
+            }
+            i += own;
+            e = f.tail;
+        }
+        stat!(self.trim_builds);
+        stat!(self.trim_pushes += k as usize);
+        let out = self.frame_at_hashed(start, h.finish(), EnvId::EMPTY)?;
+        self.trim_cache[slot] = (env.0, mask, out.0);
+        Ok(out)
+    }
+
+
+===== sparse =====
+fn sparse_get(&self, n: &EnvNode, k: u32) -> V {
+        let words = &self.wide_sets[n.base.0 as usize];
+        let at = n.len - 1 - k;
+        let (w, b) = ((at / 64) as usize, at % 64);
+        match words.get(w) {
+            Some(&word) if word >> b & 1 == 1 => {
+                let before: u32 = words[..w].iter().map(|x| x.count_ones()).sum();
+                let rank = before + (word & ((1u64 << b) - 1)).count_ones();
+                self.frame_vals[(n.head.0 + rank) as usize]
+            }
+            _ => self.w.unread,
+        }
+    }
+
+
+===== env_node =====
+pub(crate) struct EnvNode {
+    pub head: V,
+    pub tail: EnvId,
+    pub len: u32,
+    pub base: EnvId,
+    /// A node's values in slots 1 to `depth - 1` of its run (slot 0 is `head`): a lookup in the
+    /// run reads the node it starts at and no other (spec 014 FR56). Unused past the run, and in a
+    /// frame but for [`EnvNode::skip`].
+    pub run: [V; super::ENV_RUN - 1],
+    pub depth: u8,
+    pub open: bool,
+    pub frame: bool,
+    pub sparse: bool,
+}
+
+impl EnvNode {
+    /// How many values a frame that is not sparse holds itself, in its first slots (kept in `base`): all
+    /// of them, or the newest when it goes on in `tail`. (None, of the empty environment.)
+    #[inline(always)]
+    pub fn own(&self) -> u32 {
+        self.base.0
+    }
+
+    /// An older frame that this one, which goes on in `tail`, goes on in too, `tail` itself or one
+    /// further down, and how many slots come before that one's (kept in `run`, which no frame has):
+    /// a lookup takes a logarithm of the frames under it, not each of them.
+    #[inline(always)]
+    pub fn skip(&self) -> (EnvId, u32) {
+        (EnvId::of_field(self.run[0].0), self.run[1].0)
+    }
+}
+
+
+===== locals =====
+pub(super) fn add(&mut self, ty: V, val: V, most: u32) -> New {
+        let i = super::number_below(self.all.len(), most);
+        self.all.push(LocalDecl {
+            ty,
+            val,
+            name: NameId::ANONYMOUS,
+            bi: BinderInfo::Default,
+        });
+        New(i)
+    }
+
+    /// The value `x` made of the variable last added: it is open.
+    pub(super) fn open(&mut self, x: V) {
+        self.open.push(x);
+    }
+
+    /// Closes `x`, the last one open.
+    pub(super) fn close(&mut self, x: V) {
+        let last = self.open.pop();
+        debug_assert_eq!(last, Some(x), "locals close in order");
+    }
+
+    /// The variables not closed yet, innermost last.
+    pub(super) fn opened(&self) -> &[V] {
+        &self.open
+    }
+

@@ -76,3 +76,13 @@ assert.deepEqual(new Set(versions.receipts.map(e=>e.peanis)),new Set([checkedPin
 assert.equal(versions.proofLineageCount,1)
 assert.equal(versions.ambiguousProofLineage,false)
 console.log('Combined stock v0.0.3 receipt preserves original proof bytes, its actual checker pin and separate command provenance; no added source credit.')
+
+const newCombined=loadSourceCertificate('Nat.prod_fermatNumber')
+assert.equal(newCombined.metadata.peanis,combinedPin)
+assert.equal(newCombined.metadata.receipt.receiptSchema,checkedSchema)
+assert.equal(JSON.parse(newCombined.artifactText.evidence).verification.producerCommand,'verify-emit-checked')
+assert.equal(newCombined.metadata.sourceMatch.normalized,true)
+assert.deepEqual(newCombined.metadata.sourceMatch.savedTheoremAxioms,[])
+assert.deepEqual(newCombined.metadata.sourceMatch.additionalPremises,[])
+assert.equal(newCombined.metadata.recordedExactSourceMatch,true)
+console.log('Genuinely new Fermat source theorem exports with official v0.0.3 receipt provenance.')

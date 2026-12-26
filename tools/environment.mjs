@@ -20,11 +20,11 @@ export const line=x=>JSON.stringify(x)+'\n'
 export const pretty=x=>JSON.stringify(x,null,2)+'\n'
 // Historical v0.0.1 pin remains the foundation and provenance of existing receipts.
 export const pin='eeb77c79c5cb80abfa709301af9cc02f0c346081'
-// Optional, explicit stock-only v0.0.2 candidate. It does not change the
+// Optional, explicit stock-only v0.0.2 release. It does not change the
 // legacy checkout, library evidence or default verification route.
-// Public candidate source: levkropp/peanis branch v0.0.2-stock-candidate.
+// Public source: levkropp/peanis release v0.0.2.
 export const checkedPin='5ec2bb3e7d589dc418d246a1c425bdadf5f21fb0'
-// Separate verified stock v0.0.3 candidate, never relabel old receipts.
+// Separate verified stock v0.0.3 release, never relabel old receipts.
 export const combinedPin='0635186e36a48abecdb8b6631ecef31db10b353a'
 export const combinedPeanis=process.env.PEANIS_FAST_ROOT_V3?resolve(process.env.PEANIS_FAST_ROOT_V3):null
 export const fastPeanis=process.env.PEANIS_FAST_ROOT?resolve(process.env.PEANIS_FAST_ROOT):null

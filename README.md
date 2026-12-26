@@ -48,7 +48,7 @@ receipt layout (checked-stock receipts are portable standalone proofs). No
 native CakeML or slean result is authorized by
 this setting.
 
-For the separate stock [v0.0.3 combined candidate](https://github.com/levkropp/peanis/tree/v0.0.3-combined-candidate),
+For the separate stock [v0.0.3 combined release](https://github.com/levkropp/peanis/releases/tag/v0.0.3),
 build exact revision 0635186e36a48abecdb8b6631ecef31db10b353a and set
 PEANIS_FAST_ROOT_V3 while retaining PEANIS_FAST_ROOT for v0.0.2.
 The combined producer reads the task/proof once and returns the same
@@ -59,11 +59,11 @@ verify-emit-checked producer command. Replaying records selects the
 historical version explicitly; an unavailable checker pin fails closed.
 
 <!-- progress:start -->
-**1104 standalone PA library lemmas** · 58 predicate templates · **3191 verified Mathlib source types** (626 canonical + 2565 supplementary exact ports).
+**1104 standalone PA library lemmas** · 58 predicate templates · **3249 verified Mathlib source types** (626 canonical + 2623 supplementary exact ports).
 
-Across the entire pinned tree, 3191 / 202064 possible theorem slots gives a conservative floor of **1.57920%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
+Across the entire pinned tree, 3249 / 202064 possible theorem slots gives a conservative floor of **1.60790%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
 
-**1830** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 1691 supplementary). 5 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
+**1864** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 1725 supplementary). 5 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
 
 **5** separately verified PA semantic equivalents; each has a complete original proposition equivalence and zero-axiom PA target, but is excluded from the exact-port percentage.
 <!-- progress:end -->

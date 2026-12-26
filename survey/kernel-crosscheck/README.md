@@ -368,3 +368,11 @@ against 10.765 s combined, approximately 21.6% producer elapsed savings;
 including independent standalone replay, 29.210 to 26.904 s (7.90%).
 The exact source and report match the historical checker, but the
 recorded producer revision is distinct. No native trust shortcut.
+
+[M30 closure](refinement-m30-closure/README.md) adds general checked
+ordinary binder-environment readback and dependent instantiation.
+The compact actual native source-bound fixture has independently stock
+verified 25 Lam/Pi closures, 24 BVar entries and two instantiation
+observations with both matching creation/instantiation witnesses. This
+strengthens a restricted component model; no whole native checker or
+machine-code soundness theorem is claimed.

@@ -1,0 +1,5 @@
+# Concrete Fermat number basic arithmetic
+
+The PA Fermat graph has two ordinary power traces and a final successor. The bundled certificate proves power totality, the first three values, strict and weak monotonicity, injectivity, lower bound and oddness, the one-step recurrence, square bound needed for natural subtraction, two-step recurrence, and inequality with one. All actual source comparison proofs consume the independent PA export or its immediately audited consequence. The full source-level Fermat function is definitionally equal to the axiom-free nested Nat.pow view. Twelve new exact pinned source theorem slots are freshly checked (strictMono already exists in the ledger and is retained only as a local proof consequence, not new credit); original source type dependencies are explicitly retained, saved declarations zero axioms.
+
+Stock-only checked candidate receipt peanis/checked-pa/v1, Peanis revision 5ec2bb3e7d589dc418d246a1c425bdadf5f21fb0. No slean; this first batch was generated before the V3 opt-in. Scratch drivers expect .work/nat-fermat29; verify.mjs graph.mjs exact.mjs take scope_fermat_basic.
