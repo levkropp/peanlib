@@ -1,0 +1,1372 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "PosNum.cmp_to_nat",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "checked-stock-v3-binary-comparison-bit-branches",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"le\",[\"v\",0],1],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",3],[\"v\",2]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"lt\",1,[\"+\",[\"+\",[\"v\",1],[\"v\",1]],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"all\",[\"all\",[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]],[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.CheckedQuadPort.PosNum_cmp_to_nat",
+      "bridgeFile": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+      "bridgeSHA256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+          "sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryNat.lean",
+          "sha256": "31ffbedb9f423139e1db0928de7b009bd3e60ea384efa41c3e7ba4a2aaae40d0",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryGraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCleanLand.lean",
+          "sha256": "3a7edda37127771c5feffd7a9a23824f3efde291d1050f70bc71f2a7dee8b57f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCmpClean.lean",
+          "sha256": "f965fcfe9867311f05abb55ce97be0099c39cc1cdc59db51fd367624f95c1cc2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/QuadDifference.lean",
+          "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCompareSupport.lean",
+          "sha256": "dcba4ff31995893c714e99d23efed275958a8f55bfc448c36f1f7c3593e7c1a8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/checked-binary-compare-concrete-cohort/evidence/evidence.json",
+        "task_path": "survey/checked-binary-compare-concrete-cohort/evidence/task.json",
+        "proof_path": "survey/checked-binary-compare-concrete-cohort/evidence/proof.json",
+        "replay_path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+        "task_sha256": "0b477bc1e77115317d5302d8391442917e4b35550a334cdf2144a1382f12c144",
+        "proof_sha256": "684e0230b16e9ccfa7db784be0fc1047f309d03cc6fc37b6f4d851d12cd25dd2",
+        "replay_sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CheckedQuadPort.PosNum_cmp_to_nat",
+          "comparison_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+          "comparison_sha256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+          "fresh_import_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac41cf11d32e6521bf2c249885a445acc577b3030b2c1f2f01bd1383625b327f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "\u2200 (a b:PosNum), pSound a b"
+        }
+      },
+      "normalizedType": "\u2200 (a b:PosNum), pSound a b"
+    },
+    {
+      "source": "PosNum.lt_to_nat",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "checked-stock-v3-binary-comparison-bit-branches",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"le\",[\"v\",0],1],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",3],[\"v\",2]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"lt\",1,[\"+\",[\"+\",[\"v\",1],[\"v\",1]],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"all\",[\"all\",[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]],[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.CheckedQuadPort.PosNum_lt_to_nat",
+      "bridgeFile": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+      "bridgeSHA256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+          "sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryNat.lean",
+          "sha256": "31ffbedb9f423139e1db0928de7b009bd3e60ea384efa41c3e7ba4a2aaae40d0",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryGraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCleanLand.lean",
+          "sha256": "3a7edda37127771c5feffd7a9a23824f3efde291d1050f70bc71f2a7dee8b57f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCmpClean.lean",
+          "sha256": "f965fcfe9867311f05abb55ce97be0099c39cc1cdc59db51fd367624f95c1cc2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/QuadDifference.lean",
+          "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCompareSupport.lean",
+          "sha256": "dcba4ff31995893c714e99d23efed275958a8f55bfc448c36f1f7c3593e7c1a8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/checked-binary-compare-concrete-cohort/evidence/evidence.json",
+        "task_path": "survey/checked-binary-compare-concrete-cohort/evidence/task.json",
+        "proof_path": "survey/checked-binary-compare-concrete-cohort/evidence/proof.json",
+        "replay_path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+        "task_sha256": "0b477bc1e77115317d5302d8391442917e4b35550a334cdf2144a1382f12c144",
+        "proof_sha256": "684e0230b16e9ccfa7db784be0fc1047f309d03cc6fc37b6f4d851d12cd25dd2",
+        "replay_sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CheckedQuadPort.PosNum_lt_to_nat",
+          "comparison_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+          "comparison_sha256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+          "fresh_import_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac41cf11d32e6521bf2c249885a445acc577b3030b2c1f2f01bd1383625b327f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "\u2200 {a b:PosNum}, pVal a<pVal b\u2194pLt a b"
+        }
+      },
+      "normalizedType": "\u2200 {a b:PosNum}, pVal a<pVal b\u2194pLt a b"
+    },
+    {
+      "source": "PosNum.le_to_nat",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "checked-stock-v3-binary-comparison-bit-branches",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"le\",[\"v\",0],1],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",3],[\"v\",2]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"lt\",1,[\"+\",[\"+\",[\"v\",1],[\"v\",1]],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"all\",[\"all\",[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]],[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.CheckedQuadPort.PosNum_le_to_nat",
+      "bridgeFile": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+      "bridgeSHA256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+          "sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryNat.lean",
+          "sha256": "31ffbedb9f423139e1db0928de7b009bd3e60ea384efa41c3e7ba4a2aaae40d0",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryGraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCleanLand.lean",
+          "sha256": "3a7edda37127771c5feffd7a9a23824f3efde291d1050f70bc71f2a7dee8b57f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCmpClean.lean",
+          "sha256": "f965fcfe9867311f05abb55ce97be0099c39cc1cdc59db51fd367624f95c1cc2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/QuadDifference.lean",
+          "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCompareSupport.lean",
+          "sha256": "dcba4ff31995893c714e99d23efed275958a8f55bfc448c36f1f7c3593e7c1a8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/checked-binary-compare-concrete-cohort/evidence/evidence.json",
+        "task_path": "survey/checked-binary-compare-concrete-cohort/evidence/task.json",
+        "proof_path": "survey/checked-binary-compare-concrete-cohort/evidence/proof.json",
+        "replay_path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+        "task_sha256": "0b477bc1e77115317d5302d8391442917e4b35550a334cdf2144a1382f12c144",
+        "proof_sha256": "684e0230b16e9ccfa7db784be0fc1047f309d03cc6fc37b6f4d851d12cd25dd2",
+        "replay_sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CheckedQuadPort.PosNum_le_to_nat",
+          "comparison_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+          "comparison_sha256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+          "fresh_import_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac41cf11d32e6521bf2c249885a445acc577b3030b2c1f2f01bd1383625b327f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "\u2200 {a b:PosNum}, pVal a\u2264pVal b\u2194pLe a b"
+        }
+      },
+      "normalizedType": "\u2200 {a b:PosNum}, pVal a\u2264pVal b\u2194pLe a b"
+    },
+    {
+      "source": "PosNum.cmp_swap",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "checked-stock-v3-binary-comparison-bit-branches",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"le\",[\"v\",0],1],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",3],[\"v\",2]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"lt\",1,[\"+\",[\"+\",[\"v\",1],[\"v\",1]],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"all\",[\"all\",[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]],[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.CheckedQuadPort.PosNum_cmp_swap",
+      "bridgeFile": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+      "bridgeSHA256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+          "sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryNat.lean",
+          "sha256": "31ffbedb9f423139e1db0928de7b009bd3e60ea384efa41c3e7ba4a2aaae40d0",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryGraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCleanLand.lean",
+          "sha256": "3a7edda37127771c5feffd7a9a23824f3efde291d1050f70bc71f2a7dee8b57f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCmpClean.lean",
+          "sha256": "f965fcfe9867311f05abb55ce97be0099c39cc1cdc59db51fd367624f95c1cc2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/QuadDifference.lean",
+          "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCompareSupport.lean",
+          "sha256": "dcba4ff31995893c714e99d23efed275958a8f55bfc448c36f1f7c3593e7c1a8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/checked-binary-compare-concrete-cohort/evidence/evidence.json",
+        "task_path": "survey/checked-binary-compare-concrete-cohort/evidence/task.json",
+        "proof_path": "survey/checked-binary-compare-concrete-cohort/evidence/proof.json",
+        "replay_path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+        "task_sha256": "0b477bc1e77115317d5302d8391442917e4b35550a334cdf2144a1382f12c144",
+        "proof_sha256": "684e0230b16e9ccfa7db784be0fc1047f309d03cc6fc37b6f4d851d12cd25dd2",
+        "replay_sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CheckedQuadPort.PosNum_cmp_swap",
+          "comparison_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+          "comparison_sha256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+          "fresh_import_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac41cf11d32e6521bf2c249885a445acc577b3030b2c1f2f01bd1383625b327f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "\u2200 (a b:PosNum), (pCmpClean a b).swap=pCmpClean b a"
+        }
+      },
+      "normalizedType": "\u2200 (a b:PosNum), (pCmpClean a b).swap=pCmpClean b a"
+    },
+    {
+      "source": "PosNum.cmp_eq",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "checked-stock-v3-binary-comparison-bit-branches",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"le\",[\"v\",0],1],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",3],[\"v\",2]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"lt\",1,[\"+\",[\"+\",[\"v\",1],[\"v\",1]],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"all\",[\"all\",[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]],[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.CheckedQuadPort.PosNum_cmp_eq",
+      "bridgeFile": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+      "bridgeSHA256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+          "sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryNat.lean",
+          "sha256": "31ffbedb9f423139e1db0928de7b009bd3e60ea384efa41c3e7ba4a2aaae40d0",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryGraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCleanLand.lean",
+          "sha256": "3a7edda37127771c5feffd7a9a23824f3efde291d1050f70bc71f2a7dee8b57f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCmpClean.lean",
+          "sha256": "f965fcfe9867311f05abb55ce97be0099c39cc1cdc59db51fd367624f95c1cc2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/QuadDifference.lean",
+          "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCompareSupport.lean",
+          "sha256": "dcba4ff31995893c714e99d23efed275958a8f55bfc448c36f1f7c3593e7c1a8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/checked-binary-compare-concrete-cohort/evidence/evidence.json",
+        "task_path": "survey/checked-binary-compare-concrete-cohort/evidence/task.json",
+        "proof_path": "survey/checked-binary-compare-concrete-cohort/evidence/proof.json",
+        "replay_path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+        "task_sha256": "0b477bc1e77115317d5302d8391442917e4b35550a334cdf2144a1382f12c144",
+        "proof_sha256": "684e0230b16e9ccfa7db784be0fc1047f309d03cc6fc37b6f4d851d12cd25dd2",
+        "replay_sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CheckedQuadPort.PosNum_cmp_eq",
+          "comparison_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+          "comparison_sha256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+          "fresh_import_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac41cf11d32e6521bf2c249885a445acc577b3030b2c1f2f01bd1383625b327f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "\u2200 (a b:PosNum), pCmpClean a b=.eq\u2194a=b"
+        }
+      },
+      "normalizedType": "\u2200 (a b:PosNum), pCmpClean a b=.eq\u2194a=b"
+    },
+    {
+      "source": "PosNum.le_iff_cmp",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "checked-stock-v3-binary-comparison-bit-branches",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"le\",[\"v\",0],1],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",3],[\"v\",2]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"lt\",1,[\"+\",[\"+\",[\"v\",1],[\"v\",1]],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"all\",[\"all\",[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]],[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.CheckedQuadPort.PosNum_le_iff_cmp",
+      "bridgeFile": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+      "bridgeSHA256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+          "sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryNat.lean",
+          "sha256": "31ffbedb9f423139e1db0928de7b009bd3e60ea384efa41c3e7ba4a2aaae40d0",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryGraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCleanLand.lean",
+          "sha256": "3a7edda37127771c5feffd7a9a23824f3efde291d1050f70bc71f2a7dee8b57f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCmpClean.lean",
+          "sha256": "f965fcfe9867311f05abb55ce97be0099c39cc1cdc59db51fd367624f95c1cc2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/QuadDifference.lean",
+          "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCompareSupport.lean",
+          "sha256": "dcba4ff31995893c714e99d23efed275958a8f55bfc448c36f1f7c3593e7c1a8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/checked-binary-compare-concrete-cohort/evidence/evidence.json",
+        "task_path": "survey/checked-binary-compare-concrete-cohort/evidence/task.json",
+        "proof_path": "survey/checked-binary-compare-concrete-cohort/evidence/proof.json",
+        "replay_path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+        "task_sha256": "0b477bc1e77115317d5302d8391442917e4b35550a334cdf2144a1382f12c144",
+        "proof_sha256": "684e0230b16e9ccfa7db784be0fc1047f309d03cc6fc37b6f4d851d12cd25dd2",
+        "replay_sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CheckedQuadPort.PosNum_le_iff_cmp",
+          "comparison_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+          "comparison_sha256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+          "fresh_import_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac41cf11d32e6521bf2c249885a445acc577b3030b2c1f2f01bd1383625b327f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "\u2200 {a b:PosNum}, pLe a b\u2194pCmpClean a b\u2260.gt"
+        }
+      },
+      "normalizedType": "\u2200 {a b:PosNum}, pLe a b\u2194pCmpClean a b\u2260.gt"
+    },
+    {
+      "source": "Num.cmp_to_nat",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "checked-stock-v3-binary-comparison-bit-branches",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"le\",[\"v\",0],1],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",3],[\"v\",2]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"lt\",1,[\"+\",[\"+\",[\"v\",1],[\"v\",1]],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"all\",[\"all\",[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]],[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.CheckedQuadPort.Num_cmp_to_nat",
+      "bridgeFile": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+      "bridgeSHA256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+          "sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryNat.lean",
+          "sha256": "31ffbedb9f423139e1db0928de7b009bd3e60ea384efa41c3e7ba4a2aaae40d0",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryGraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCleanLand.lean",
+          "sha256": "3a7edda37127771c5feffd7a9a23824f3efde291d1050f70bc71f2a7dee8b57f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCmpClean.lean",
+          "sha256": "f965fcfe9867311f05abb55ce97be0099c39cc1cdc59db51fd367624f95c1cc2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/QuadDifference.lean",
+          "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCompareSupport.lean",
+          "sha256": "dcba4ff31995893c714e99d23efed275958a8f55bfc448c36f1f7c3593e7c1a8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/checked-binary-compare-concrete-cohort/evidence/evidence.json",
+        "task_path": "survey/checked-binary-compare-concrete-cohort/evidence/task.json",
+        "proof_path": "survey/checked-binary-compare-concrete-cohort/evidence/proof.json",
+        "replay_path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+        "task_sha256": "0b477bc1e77115317d5302d8391442917e4b35550a334cdf2144a1382f12c144",
+        "proof_sha256": "684e0230b16e9ccfa7db784be0fc1047f309d03cc6fc37b6f4d851d12cd25dd2",
+        "replay_sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CheckedQuadPort.Num_cmp_to_nat",
+          "comparison_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+          "comparison_sha256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+          "fresh_import_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac41cf11d32e6521bf2c249885a445acc577b3030b2c1f2f01bd1383625b327f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "\u2200 (a b:Num), nSound a b"
+        }
+      },
+      "normalizedType": "\u2200 (a b:Num), nSound a b"
+    },
+    {
+      "source": "Num.lt_to_nat",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "checked-stock-v3-binary-comparison-bit-branches",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"le\",[\"v\",0],1],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",3],[\"v\",2]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"lt\",1,[\"+\",[\"+\",[\"v\",1],[\"v\",1]],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"all\",[\"all\",[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]],[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.CheckedQuadPort.Num_lt_to_nat",
+      "bridgeFile": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+      "bridgeSHA256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+          "sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryNat.lean",
+          "sha256": "31ffbedb9f423139e1db0928de7b009bd3e60ea384efa41c3e7ba4a2aaae40d0",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryGraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCleanLand.lean",
+          "sha256": "3a7edda37127771c5feffd7a9a23824f3efde291d1050f70bc71f2a7dee8b57f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCmpClean.lean",
+          "sha256": "f965fcfe9867311f05abb55ce97be0099c39cc1cdc59db51fd367624f95c1cc2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/QuadDifference.lean",
+          "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCompareSupport.lean",
+          "sha256": "dcba4ff31995893c714e99d23efed275958a8f55bfc448c36f1f7c3593e7c1a8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/checked-binary-compare-concrete-cohort/evidence/evidence.json",
+        "task_path": "survey/checked-binary-compare-concrete-cohort/evidence/task.json",
+        "proof_path": "survey/checked-binary-compare-concrete-cohort/evidence/proof.json",
+        "replay_path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+        "task_sha256": "0b477bc1e77115317d5302d8391442917e4b35550a334cdf2144a1382f12c144",
+        "proof_sha256": "684e0230b16e9ccfa7db784be0fc1047f309d03cc6fc37b6f4d851d12cd25dd2",
+        "replay_sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CheckedQuadPort.Num_lt_to_nat",
+          "comparison_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+          "comparison_sha256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+          "fresh_import_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac41cf11d32e6521bf2c249885a445acc577b3030b2c1f2f01bd1383625b327f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "\u2200 {a b:Num}, nVal a<nVal b\u2194nLt a b"
+        }
+      },
+      "normalizedType": "\u2200 {a b:Num}, nVal a<nVal b\u2194nLt a b"
+    },
+    {
+      "source": "Num.le_to_nat",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "checked-stock-v3-binary-comparison-bit-branches",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"le\",[\"v\",0],1],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",3],[\"v\",2]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"lt\",1,[\"+\",[\"+\",[\"v\",1],[\"v\",1]],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"all\",[\"all\",[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]],[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.CheckedQuadPort.Num_le_to_nat",
+      "bridgeFile": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+      "bridgeSHA256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+          "sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryNat.lean",
+          "sha256": "31ffbedb9f423139e1db0928de7b009bd3e60ea384efa41c3e7ba4a2aaae40d0",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryGraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCleanLand.lean",
+          "sha256": "3a7edda37127771c5feffd7a9a23824f3efde291d1050f70bc71f2a7dee8b57f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCmpClean.lean",
+          "sha256": "f965fcfe9867311f05abb55ce97be0099c39cc1cdc59db51fd367624f95c1cc2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/QuadDifference.lean",
+          "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCompareSupport.lean",
+          "sha256": "dcba4ff31995893c714e99d23efed275958a8f55bfc448c36f1f7c3593e7c1a8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/checked-binary-compare-concrete-cohort/evidence/evidence.json",
+        "task_path": "survey/checked-binary-compare-concrete-cohort/evidence/task.json",
+        "proof_path": "survey/checked-binary-compare-concrete-cohort/evidence/proof.json",
+        "replay_path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+        "task_sha256": "0b477bc1e77115317d5302d8391442917e4b35550a334cdf2144a1382f12c144",
+        "proof_sha256": "684e0230b16e9ccfa7db784be0fc1047f309d03cc6fc37b6f4d851d12cd25dd2",
+        "replay_sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CheckedQuadPort.Num_le_to_nat",
+          "comparison_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+          "comparison_sha256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+          "fresh_import_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac41cf11d32e6521bf2c249885a445acc577b3030b2c1f2f01bd1383625b327f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "\u2200 {a b:Num}, nVal a\u2264nVal b\u2194nLe a b"
+        }
+      },
+      "normalizedType": "\u2200 {a b:Num}, nVal a\u2264nVal b\u2194nLe a b"
+    },
+    {
+      "source": "Num.cmp_swap",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "checked-stock-v3-binary-comparison-bit-branches",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"le\",[\"v\",0],1],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",3],[\"v\",2]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"lt\",1,[\"+\",[\"+\",[\"v\",1],[\"v\",1]],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"all\",[\"all\",[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]],[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.CheckedQuadPort.Num_cmp_swap",
+      "bridgeFile": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+      "bridgeSHA256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+          "sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryNat.lean",
+          "sha256": "31ffbedb9f423139e1db0928de7b009bd3e60ea384efa41c3e7ba4a2aaae40d0",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryGraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCleanLand.lean",
+          "sha256": "3a7edda37127771c5feffd7a9a23824f3efde291d1050f70bc71f2a7dee8b57f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCmpClean.lean",
+          "sha256": "f965fcfe9867311f05abb55ce97be0099c39cc1cdc59db51fd367624f95c1cc2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/QuadDifference.lean",
+          "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCompareSupport.lean",
+          "sha256": "dcba4ff31995893c714e99d23efed275958a8f55bfc448c36f1f7c3593e7c1a8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/checked-binary-compare-concrete-cohort/evidence/evidence.json",
+        "task_path": "survey/checked-binary-compare-concrete-cohort/evidence/task.json",
+        "proof_path": "survey/checked-binary-compare-concrete-cohort/evidence/proof.json",
+        "replay_path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+        "task_sha256": "0b477bc1e77115317d5302d8391442917e4b35550a334cdf2144a1382f12c144",
+        "proof_sha256": "684e0230b16e9ccfa7db784be0fc1047f309d03cc6fc37b6f4d851d12cd25dd2",
+        "replay_sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CheckedQuadPort.Num_cmp_swap",
+          "comparison_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+          "comparison_sha256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+          "fresh_import_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac41cf11d32e6521bf2c249885a445acc577b3030b2c1f2f01bd1383625b327f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "\u2200 (a b:Num), (nCmpClean a b).swap=nCmpClean b a"
+        }
+      },
+      "normalizedType": "\u2200 (a b:Num), (nCmpClean a b).swap=nCmpClean b a"
+    },
+    {
+      "source": "Num.cmp_eq",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "checked-stock-v3-binary-comparison-bit-branches",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"le\",[\"v\",0],1],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",3],[\"v\",2]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"lt\",1,[\"+\",[\"+\",[\"v\",1],[\"v\",1]],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"all\",[\"all\",[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]],[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.CheckedQuadPort.Num_cmp_eq",
+      "bridgeFile": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+      "bridgeSHA256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+          "sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryNat.lean",
+          "sha256": "31ffbedb9f423139e1db0928de7b009bd3e60ea384efa41c3e7ba4a2aaae40d0",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryGraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCleanLand.lean",
+          "sha256": "3a7edda37127771c5feffd7a9a23824f3efde291d1050f70bc71f2a7dee8b57f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCmpClean.lean",
+          "sha256": "f965fcfe9867311f05abb55ce97be0099c39cc1cdc59db51fd367624f95c1cc2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/QuadDifference.lean",
+          "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCompareSupport.lean",
+          "sha256": "dcba4ff31995893c714e99d23efed275958a8f55bfc448c36f1f7c3593e7c1a8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/checked-binary-compare-concrete-cohort/evidence/evidence.json",
+        "task_path": "survey/checked-binary-compare-concrete-cohort/evidence/task.json",
+        "proof_path": "survey/checked-binary-compare-concrete-cohort/evidence/proof.json",
+        "replay_path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+        "task_sha256": "0b477bc1e77115317d5302d8391442917e4b35550a334cdf2144a1382f12c144",
+        "proof_sha256": "684e0230b16e9ccfa7db784be0fc1047f309d03cc6fc37b6f4d851d12cd25dd2",
+        "replay_sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CheckedQuadPort.Num_cmp_eq",
+          "comparison_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+          "comparison_sha256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+          "fresh_import_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac41cf11d32e6521bf2c249885a445acc577b3030b2c1f2f01bd1383625b327f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "\u2200 (a b:Num), nCmpClean a b=.eq\u2194a=b"
+        }
+      },
+      "normalizedType": "\u2200 (a b:Num), nCmpClean a b=.eq\u2194a=b"
+    },
+    {
+      "source": "Num.le_iff_cmp",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "checked-stock-v3-binary-comparison-bit-branches",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"le\",[\"v\",0],1],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",3],[\"v\",2]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"lt\",1,[\"+\",[\"+\",[\"v\",1],[\"v\",1]],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"all\",[\"all\",[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]],[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.CheckedQuadPort.Num_le_iff_cmp",
+      "bridgeFile": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+      "bridgeSHA256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+          "sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryNat.lean",
+          "sha256": "31ffbedb9f423139e1db0928de7b009bd3e60ea384efa41c3e7ba4a2aaae40d0",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryGraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCleanLand.lean",
+          "sha256": "3a7edda37127771c5feffd7a9a23824f3efde291d1050f70bc71f2a7dee8b57f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCmpClean.lean",
+          "sha256": "f965fcfe9867311f05abb55ce97be0099c39cc1cdc59db51fd367624f95c1cc2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/QuadDifference.lean",
+          "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCompareSupport.lean",
+          "sha256": "dcba4ff31995893c714e99d23efed275958a8f55bfc448c36f1f7c3593e7c1a8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/checked-binary-compare-concrete-cohort/evidence/evidence.json",
+        "task_path": "survey/checked-binary-compare-concrete-cohort/evidence/task.json",
+        "proof_path": "survey/checked-binary-compare-concrete-cohort/evidence/proof.json",
+        "replay_path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+        "task_sha256": "0b477bc1e77115317d5302d8391442917e4b35550a334cdf2144a1382f12c144",
+        "proof_sha256": "684e0230b16e9ccfa7db784be0fc1047f309d03cc6fc37b6f4d851d12cd25dd2",
+        "replay_sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CheckedQuadPort.Num_le_iff_cmp",
+          "comparison_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+          "comparison_sha256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+          "fresh_import_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac41cf11d32e6521bf2c249885a445acc577b3030b2c1f2f01bd1383625b327f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "\u2200 {a b:Num}, nLe a b\u2194nCmpClean a b\u2260.gt"
+        }
+      },
+      "normalizedType": "\u2200 {a b:Num}, nLe a b\u2194nCmpClean a b\u2260.gt"
+    },
+    {
+      "source": "ZNum.cmp_to_int",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "checked-stock-v3-binary-comparison-bit-branches",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"le\",[\"v\",0],1],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",3],[\"v\",2]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"lt\",1,[\"+\",[\"+\",[\"v\",1],[\"v\",1]],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"all\",[\"all\",[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]],[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.CheckedQuadPort.ZNum_cmp_to_int",
+      "bridgeFile": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+      "bridgeSHA256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+          "sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryNat.lean",
+          "sha256": "31ffbedb9f423139e1db0928de7b009bd3e60ea384efa41c3e7ba4a2aaae40d0",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryGraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCleanLand.lean",
+          "sha256": "3a7edda37127771c5feffd7a9a23824f3efde291d1050f70bc71f2a7dee8b57f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCmpClean.lean",
+          "sha256": "f965fcfe9867311f05abb55ce97be0099c39cc1cdc59db51fd367624f95c1cc2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/QuadDifference.lean",
+          "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCompareSupport.lean",
+          "sha256": "dcba4ff31995893c714e99d23efed275958a8f55bfc448c36f1f7c3593e7c1a8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/checked-binary-compare-concrete-cohort/evidence/evidence.json",
+        "task_path": "survey/checked-binary-compare-concrete-cohort/evidence/task.json",
+        "proof_path": "survey/checked-binary-compare-concrete-cohort/evidence/proof.json",
+        "replay_path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+        "task_sha256": "0b477bc1e77115317d5302d8391442917e4b35550a334cdf2144a1382f12c144",
+        "proof_sha256": "684e0230b16e9ccfa7db784be0fc1047f309d03cc6fc37b6f4d851d12cd25dd2",
+        "replay_sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CheckedQuadPort.ZNum_cmp_to_int",
+          "comparison_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+          "comparison_sha256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+          "fresh_import_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac41cf11d32e6521bf2c249885a445acc577b3030b2c1f2f01bd1383625b327f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "\u2200 (a b:ZNum), zSound a b"
+        }
+      },
+      "normalizedType": "\u2200 (a b:ZNum), zSound a b"
+    },
+    {
+      "source": "ZNum.lt_to_int",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "checked-stock-v3-binary-comparison-bit-branches",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"le\",[\"v\",0],1],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",3],[\"v\",2]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"lt\",1,[\"+\",[\"+\",[\"v\",1],[\"v\",1]],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"all\",[\"all\",[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]],[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.CheckedQuadPort.ZNum_lt_to_int",
+      "bridgeFile": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+      "bridgeSHA256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+          "sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryNat.lean",
+          "sha256": "31ffbedb9f423139e1db0928de7b009bd3e60ea384efa41c3e7ba4a2aaae40d0",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryGraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCleanLand.lean",
+          "sha256": "3a7edda37127771c5feffd7a9a23824f3efde291d1050f70bc71f2a7dee8b57f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCmpClean.lean",
+          "sha256": "f965fcfe9867311f05abb55ce97be0099c39cc1cdc59db51fd367624f95c1cc2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/QuadDifference.lean",
+          "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCompareSupport.lean",
+          "sha256": "dcba4ff31995893c714e99d23efed275958a8f55bfc448c36f1f7c3593e7c1a8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/checked-binary-compare-concrete-cohort/evidence/evidence.json",
+        "task_path": "survey/checked-binary-compare-concrete-cohort/evidence/task.json",
+        "proof_path": "survey/checked-binary-compare-concrete-cohort/evidence/proof.json",
+        "replay_path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+        "task_sha256": "0b477bc1e77115317d5302d8391442917e4b35550a334cdf2144a1382f12c144",
+        "proof_sha256": "684e0230b16e9ccfa7db784be0fc1047f309d03cc6fc37b6f4d851d12cd25dd2",
+        "replay_sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CheckedQuadPort.ZNum_lt_to_int",
+          "comparison_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+          "comparison_sha256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+          "fresh_import_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac41cf11d32e6521bf2c249885a445acc577b3030b2c1f2f01bd1383625b327f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "\u2200 {a b:ZNum}, zInt a<zInt b\u2194zLt a b"
+        }
+      },
+      "normalizedType": "\u2200 {a b:ZNum}, zInt a<zInt b\u2194zLt a b"
+    },
+    {
+      "source": "ZNum.le_to_int",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "checked-stock-v3-binary-comparison-bit-branches",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"le\",[\"v\",0],1],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"v\",3],[\"v\",2]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"+\",[\"+\",[\"v\",3],[\"v\",3]],[\"v\",1]],[\"+\",[\"+\",[\"v\",2],[\"v\",2]],[\"v\",0]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"lt\",1,[\"+\",[\"+\",[\"v\",1],[\"v\",1]],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"not\",[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"all\",[\"all\",[\"and\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]]],[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]]]]",
+      "bridge": "Peanlib.CheckedQuadPort.ZNum_le_to_int",
+      "bridgeFile": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+      "bridgeSHA256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+          "sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryNat.lean",
+          "sha256": "31ffbedb9f423139e1db0928de7b009bd3e60ea384efa41c3e7ba4a2aaae40d0",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryGraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCleanLand.lean",
+          "sha256": "3a7edda37127771c5feffd7a9a23824f3efde291d1050f70bc71f2a7dee8b57f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCmpClean.lean",
+          "sha256": "f965fcfe9867311f05abb55ce97be0099c39cc1cdc59db51fd367624f95c1cc2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/QuadDifference.lean",
+          "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-binary-compare-concrete-cohort/evidence/BinaryCompareSupport.lean",
+          "sha256": "dcba4ff31995893c714e99d23efed275958a8f55bfc448c36f1f7c3593e7c1a8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/checked-binary-compare-concrete-cohort/evidence/evidence.json",
+        "task_path": "survey/checked-binary-compare-concrete-cohort/evidence/task.json",
+        "proof_path": "survey/checked-binary-compare-concrete-cohort/evidence/proof.json",
+        "replay_path": "survey/checked-binary-compare-concrete-cohort/evidence/Replay.lean",
+        "task_sha256": "0b477bc1e77115317d5302d8391442917e4b35550a334cdf2144a1382f12c144",
+        "proof_sha256": "684e0230b16e9ccfa7db784be0fc1047f309d03cc6fc37b6f4d851d12cd25dd2",
+        "replay_sha256": "d2fa79e8d3d25f6e9a346f5d44a745b2eb001afaa7592a0bb1fa4362c0bb2974",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CheckedQuadPort.ZNum_le_to_int",
+          "comparison_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedPort.lean",
+          "comparison_sha256": "625cc80248c6abe463ac62d1a7d3a7e5aee32f3b458ab48e66788ce70f0b7cc8",
+          "fresh_import_path": "survey/checked-binary-compare-concrete-cohort/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac41cf11d32e6521bf2c249885a445acc577b3030b2c1f2f01bd1383625b327f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "\u2200 {a b:ZNum}, zInt a\u2264zInt b\u2194zLe a b"
+        }
+      },
+      "normalizedType": "\u2200 {a b:ZNum}, zInt a\u2264zInt b\u2194zLe a b"
+    }
+  ]
+}

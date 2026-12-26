@@ -426,3 +426,12 @@ The stock proof declarations replay the exact source target with zero
 axioms, and fourteen tampered cases reject. The hardened witness
 validation took 643 ms in one research run; this is not a general native
 soundness theorem or comparable end-to-end performance benchmark.
+
+[M37 proof-absent reusable stock witness](refinement-m37-generic/README.md)
+checks two distinct genuine receipts, with 372 and 5,268 successful
+source frames, discarding 266 unsuccessful comparison probes. Both
+independent verifier environments exclude the original candidate proof.
+Three matched runs show the current complete research pipeline slower
+than stock direct checks (median 10.265 vs 1.691 s and 37.033 vs 1.780 s).
+The native trace is only a small part; reusable soundness and compact
+kernel-evaluable checking are still necessary. No production speed claim.

@@ -1,6 +1,8 @@
 import Exact
 import Lean.Util.CollectAxioms
 open Lean Elab Command
+set_option maxHeartbeats 64000000
+set_option maxRecDepth 16384
 run_cmd liftTermElabM do
   let env ← getEnv
   let source := `Nat.mem_smoothNumbers_of_primeFactors_subset
@@ -8,18 +10,19 @@ run_cmd liftTermElabM do
   let some (.thmInfo raw) := env.find? source | throwError "source missing"
   let some (.thmInfo clean) := env.find? proof | throwError "proof missing"
   let mut pending := clean.value.getUsedConstants.toList
-  let mut seen : Array Name := #[]
+  let mut seen : NameSet := {}
   let mut pa := false
   while !pending.isEmpty do
     let c := pending.head!
     pending := pending.tail!
-    if c == source then throwError "source theorem used as proof"
+    if c == source then throwError "source theorem used as proof transitively"
     if c == `Replay.exportedNegative then pa := true
     unless seen.contains c do
-      seen := seen.push c
-      if (`Peanlib).isPrefixOf c then
-        if let some (.thmInfo d) := env.find? c then pending := d.value.getUsedConstants.toList ++ pending
-  unless pa do throwError "PA export missing"
+      seen := seen.insert c
+      if let some decl := env.find? c then
+        let more := decl.type.getUsedConstants.toList ++ ((decl.value? (allowOpaque := true)).map (fun v=>v.getUsedConstants.toList)).getD []
+        pending := more ++ pending
+  unless pa do throwError "PA export missing transitively"
   let deps ← collectAxioms proof
   unless deps.isEmpty do throwError "saved theorem has axioms"
   let mut rawDeps : Array String := #[]

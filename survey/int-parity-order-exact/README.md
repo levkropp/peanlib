@@ -1,0 +1,1 @@
+Two full-domain signed integer parity/order exact source matches. Reuses the published parity PA receipt, verifies raw unchanged source types through independent kernel addDecl. Saved theorem and actual source type axe dependencies empty; all opaque-inclusive transitively source-proof excluded. No new receipt count. All source files and exact independent logs included.
