@@ -1,0 +1,218 @@
+{
+  "coeffTotal": {
+    "path": ".work/bernoulli-coeff-total-legacy-checked",
+    "module": "BernCoeffTotalLinked",
+    "deps": [],
+    "formal": null
+  },
+  "termTotal": {
+    "path": ".work/bernoulli-fold-termTotal-checked",
+    "module": "BernTermTotalLinked",
+    "deps": [
+      "coeffTotal"
+    ],
+    "formal": "BernTermTotalFormal"
+  },
+  "empty": {
+    "path": ".work/bernoulli-fold-empty-checked",
+    "module": "BernEmptyLinked",
+    "deps": [],
+    "formal": null
+  },
+  "snoc": {
+    "path": ".work/bernoulli-fold-snoc-checked",
+    "module": "BernSnocLinked",
+    "deps": [],
+    "formal": null
+  },
+  "foldTotal": {
+    "path": ".work/bernoulli-fold-total-checked",
+    "module": "BernFoldTotalLinked",
+    "deps": [
+      "termTotal",
+      "empty",
+      "snoc"
+    ],
+    "formal": "BernFoldTotalFormal"
+  },
+  "rowTotal": {
+    "path": ".work/bernoulli-trace-rowTotal-checked",
+    "module": "BernRowTotalLinked",
+    "deps": [
+      "foldTotal"
+    ],
+    "formal": "BernRowTotalFormal"
+  },
+  "prefixF": {
+    "path": ".work/bernoulli-fold-prefixF-checked",
+    "module": "BernPrefixFLinked",
+    "deps": [],
+    "formal": null
+  },
+  "sumF": {
+    "path": ".work/bernoulli-fold-sumF-checked",
+    "module": "BernSumFLinked",
+    "deps": [
+      "prefixF"
+    ],
+    "formal": "BernSumFFormal"
+  },
+  "rowF": {
+    "path": ".work/bernoulli-trace-rowF-checked",
+    "module": "BernRowFLinked",
+    "deps": [
+      "sumF"
+    ],
+    "formal": "BernRowFFormal"
+  },
+  "trace": {
+    "path": ".work/bernoulli-trace-trace-legacy-checked",
+    "module": "BernTraceLinked",
+    "deps": [
+      "rowTotal",
+      "rowF"
+    ],
+    "formal": "BernTraceFormal"
+  },
+  "total": {
+    "path": ".work/bernoulli-trace-total-checked",
+    "module": "BernTotalLinked",
+    "deps": [
+      "trace"
+    ],
+    "formal": "BernTotalFormal"
+  },
+  "coeffUnique": {
+    "path": ".work/bernoulli-coeff-unique-checked",
+    "module": "Replay",
+    "deps": [],
+    "formal": null
+  },
+  "termUnique": {
+    "path": ".work/bernoulli-fold-termUnique-checked",
+    "module": "BernTermUniqueLinked",
+    "deps": [
+      "coeffUnique"
+    ],
+    "formal": "BernTermUniqueFormal"
+  },
+  "zero": {
+    "path": ".work/bernoulli-fold-zero-checked",
+    "module": "BernZeroLinked",
+    "deps": [],
+    "formal": null
+  },
+  "peel": {
+    "path": ".work/bernoulli-fold-peel-checked",
+    "module": "BernPeelLinked",
+    "deps": [],
+    "formal": null
+  },
+  "foldUnique": {
+    "path": ".work/bernoulli-fold-unique-checked",
+    "module": "BernFoldUniqueLinked",
+    "deps": [
+      "termUnique",
+      "zero",
+      "peel"
+    ],
+    "formal": "BernFoldUniqueFormal"
+  },
+  "rowUnique": {
+    "path": ".work/bernoulli-trace-rowUnique-checked",
+    "module": "BernRowUniqueLinked",
+    "deps": [
+      "foldUnique"
+    ],
+    "formal": "BernRowUniqueFormal"
+  },
+  "agree": {
+    "path": ".work/bernoulli-trace-agree-checked",
+    "module": "BernAgreeLinked",
+    "deps": [
+      "rowUnique",
+      "rowF"
+    ],
+    "formal": "BernAgreeFormal"
+  },
+  "unique": {
+    "path": ".work/bernoulli-trace-unique-checked",
+    "module": "BernUniqueLinked",
+    "deps": [
+      "agree"
+    ],
+    "formal": "BernUniqueFormal"
+  },
+  "restrict": {
+    "path": ".work/bernoulli-trace-restrict-checked",
+    "module": "BernRestrictLinked",
+    "deps": [],
+    "formal": null
+  },
+  "cell": {
+    "path": ".work/bernoulli-trace-cell-checked",
+    "module": "BernCellLinked",
+    "deps": [
+      "restrict"
+    ],
+    "formal": "BernCellFormal"
+  },
+  "quot": {
+    "path": ".work/bernoulli-coeff-quot-checked",
+    "module": "BernQuotLinked",
+    "deps": [],
+    "formal": null
+  },
+  "scale": {
+    "path": ".work/bernoulli-coeff-scale-checked",
+    "module": "BernScaleLinked",
+    "deps": [
+      "quot"
+    ],
+    "formal": "BernScaleFormal"
+  },
+  "adjacent": {
+    "path": ".work/bernoulli-coeff-adjacent-checked",
+    "module": "BernAdjacentLinked",
+    "deps": [],
+    "formal": null
+  },
+  "ready": {
+    "path": ".work/bernoulli-coeff-ready-legacy-checked",
+    "module": "BernReadyLinked",
+    "deps": [
+      "coeffTotal",
+      "scale",
+      "adjacent"
+    ],
+    "formal": "BernReadyFormal"
+  },
+  "final": {
+    "path": ".work/bernoulli-trace-final-checked",
+    "module": "BernFinalLinked",
+    "deps": [
+      "total",
+      "unique",
+      "cell",
+      "ready"
+    ],
+    "formal": "BernFinalFormal"
+  },
+  "conv": {
+    "path": ".work/bernoulli-convolution-checked",
+    "module": "BernConvLinked",
+    "deps": [
+      "trace"
+    ],
+    "formal": "BernConvFormal"
+  },
+  "terminal": {
+    "path": ".work/bernoulli-convolution-bundle-checked",
+    "module": "BernCombinedLinked",
+    "deps": [
+      "final",
+      "conv"
+    ],
+    "formal": "BernCombinedFormal"
+  }
+}

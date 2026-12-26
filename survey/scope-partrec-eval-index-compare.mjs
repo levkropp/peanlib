@@ -1,0 +1,11 @@
+import {groupedCohort} from './scope-grouped-universe-runner.mjs'
+import {createHash} from 'node:crypto'
+import {read} from '../tools/environment.mjs'
+import {readdirSync} from 'node:fs'
+const inc=f=>read('survey/'+f+'.lean.inc')
+let decoder=inc('ScopePartrecDecode').replace('abbrev Cert := type_of% Replay.exportedNegative\n','').replace(/(abbrev FieldsLaw[^\n]*\n)/,'$1'+inc('ScopePartrecEvalDecoderCert')+'\n')
+const host='import Mathlib.Computability.PartrecCode\nimport Mathlib.Data.Nat.Bitwise\nimport Mathlib.Data.Nat.Bits\nimport Replay\nset_option linter.unusedVariables false\nset_option linter.defProp false\nset_option linter.auxLemma false\nlocal instance (priority := 2000) : HPow Nat Nat Nat := ⟨Nat.pow⟩\n'+inc('ScopeListSums')+'\n'+inc('ScopeListEncodePairBase').replace(/def logSpec[\s\S]*?(?=theorem shiftBound)/,inc('ScopePartrecRootPower'))+'\n'+inc('ScopeListEncodePairView')+'\n'+inc('ScopeListEncodeGraph').split('def leDecodeStepCF')[0]+'\nend Peanlib.ListEncodeGraph\n'+inc('ScopeBinaryEncodingParity').split('namespace Peanlib.ParityExtra')[0]+'\n'+decoder+'\n'+inc('ScopePartrecDecodeInverse')+'\n'+['ScopePartrecEvalNative','ScopePartrecEvalTree','ScopePartrecEvalRows','ScopePartrecEvalGraphDefs','ScopePartrecEvalGraphForward','ScopePartrecEvalProofs','ScopePartrecEvalGraphReverseRules','ScopePartrecEvalReverseNative','ScopePartrecEvalGraphReverse','ScopePartrecEvalMono','ScopePartrecEvalIndex'].map(inc).join('\n')+'\nopen Peanlib.PartrecEval Nat.Partrec.Code\n'
+const c=(source,type,proof)=>['partrec_eval_'+createHash('sha256').update(source).digest('hex').slice(0,16),source,type,'\n  '+proof.replaceAll('\n','\n  ')]
+const cases=[c('_private.Mathlib.Computability.PartrecCode.0.Nat.Partrec.Code.evaln_map','∀ (k:Nat) (a:Nat.Partrec.Code) (n:Nat),((List.range k).rotGetOpt n).bind (fun u=>evalCF k a u)=evalCF k a n','intro k a n\nexact evalIndexPA Replay.exportedNegative k a n')]
+const taskId=readdirSync(process.argv[2]).find(n=>n.startsWith('partrec_eval_'))
+await groupedCohort({stage:process.argv[2],taskId,cohort:'partrec-eval-index',sharedReceipt:'partrec-eval-bound',host,cases,description:'Actual bounded evaluator out-of-range failure from certified PA computation trace guard and finite List.range lookup correspondence.'})

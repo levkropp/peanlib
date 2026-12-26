@@ -1,0 +1,11 @@
+import {groupedCohort} from './scope-grouped-universe-runner.mjs'
+import {createHash} from 'node:crypto'
+import {read} from '../tools/environment.mjs'
+import {readdirSync} from 'node:fs'
+const inc=f=>read('survey/'+f+'.lean.inc')
+let decoder=inc('ScopePartrecDecode').replace('abbrev Cert := type_of% Replay.exportedNegative\n','').replace(/(abbrev FieldsLaw[^\n]*\n)/,'$1'+inc('ScopePartrecEvalDecoderCert')+'\n')
+const host='import Mathlib.Computability.PartrecCode\nimport Mathlib.Data.Nat.Bitwise\nimport Mathlib.Data.Nat.Bits\nimport Replay\nset_option linter.unusedVariables false\nset_option linter.defProp false\nset_option linter.auxLemma false\nlocal instance (priority := 2000) : HPow Nat Nat Nat := ⟨Nat.pow⟩\n'+inc('ScopeListSums')+'\n'+inc('ScopeListEncodePairBase').replace(/def logSpec[\s\S]*?(?=theorem shiftBound)/,inc('ScopePartrecRootPower'))+'\n'+inc('ScopeListEncodePairView')+'\n'+inc('ScopeListEncodeGraph').split('def leDecodeStepCF')[0]+'\nend Peanlib.ListEncodeGraph\n'+inc('ScopeBinaryEncodingParity').split('namespace Peanlib.ParityExtra')[0]+'\n'+decoder+'\n'+inc('ScopePartrecDecodeInverse')+'\n'+['ScopePartrecEvalNative','ScopePartrecEvalTree','ScopePartrecEvalRows','ScopePartrecEvalGraphDefs','ScopePartrecEvalGraphForward','ScopePartrecEvalProofs'].map(inc).join('\n')+'\nopen Peanlib.PartrecEval Nat.Partrec.Code\n'
+const c=(source,type,proof)=>['partrec_eval_'+createHash('sha256').update(source).digest('hex').slice(0,16),source,type,'\n  '+proof.replaceAll('\n','\n  ')]
+const cases=[c('Nat.Partrec.Code.evaln_bound','∀ {k:Nat} {a:Nat.Partrec.Code} {n x:Nat},evalCF k a n=some x→n<k','intro k a n x h\nexact boundPA Replay.exportedNegative h')]
+const taskId=readdirSync(process.argv[2]).find(n=>n.startsWith('partrec_eval_'))
+await groupedCohort({stage:process.argv[2],taskId,cohort:'partrec-eval-bound',host,cases,description:'Full finite successful evaluator execution traces: arithmetic syntax codes and explicit constructor local checks with earlier postorder child records, offset fuel guards, native counterpart well-founded finite tree equivalence, and PA beta-table representation. Actual native evaln clean defeq clone and source input bound follow from PA trace root guard. Full source typed audit.'})
