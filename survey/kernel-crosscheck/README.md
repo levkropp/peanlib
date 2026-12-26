@@ -468,3 +468,17 @@ results) match the independent stock rebuild. Typed WHNF, defeq, local context,
 full recursor/nested inductive validation and executable correspondence remain
 explicitly unproved. These proof packages grant no production authority or PA
 source coverage.
+
+[M47 elimination, binder abstraction and recursor-rule model](refinement-m47-recursor/README.md)
+proves large-elimination and K-target guards, exact local abstraction/opening
+and generated rule closure, arities and type-preservation under explicit typed
+oracle contracts. All 60 audit lines (prior and new) were independently rebuilt.
+[M48 mechanically parsed actual Rust level functions](refinement-m48-parsed-rust-level-arena/README.md)
+consumes the exact pinned Rust function bytes in an executable Lean parser for
+two complete pure level operations. The universal interpreter proofs and
+checked dense ID publication replay establish zero/positive universe semantics
+for every successful returned result. All 23 stock audit lines match the
+independent rebuild. Restricted source-language semantics are formal; actual
+Rust interner, memory layout, publication, compiler and binary correspondence
+remain open. Neither archive authorizes native production checking or adds
+Mathlib source coverage.

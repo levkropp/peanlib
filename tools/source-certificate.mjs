@@ -15,9 +15,30 @@ import {validateComposedCertificate,composedMetadata} from './composed-certifica
 // using the same policy as global coverage. Canonical selection retains the
 // existing audited comparison path. This does not run a new source import
 // or promote a supplementary certificate to the canonical lemma library.
-export function loadSourceCertificate(name){
+export function loadSourceCertificate(name){return loadSourceCertificateInternal(name,null)}
+
+// A single current-ledger snapshot performs the ordinary full supplementary
+// coverage audit for every selected exact source. Only the resulting closure
+// can access the private batch state; callers cannot inject modified metadata.
+// Actual individual receipt bytes and composed proof verification still use
+// their respective strict gates. No persistent cache or proof shortcut.
+export function prepareSourceCertificateBatch(names){
+ assert.ok(Array.isArray(names)&&names.length>0&&new Set(names).size===names.length,'Expected unique exact supplementary source names')
+ const ledgerText=read('sources/scope-evidence.json'),ledger=JSON.parse(ledgerText),requested=new Set(names)
+ const entries=ledger.entries.filter(e=>requested.has(e.source)&&e.sourceKind==='theorem'&&e.paCertificate)
+ assert.equal(entries.length,names.length,'Batch requires unique exact supplementary source records')
+ assert.ok(entries.every(e=>e.paCertificate.exact_import),'Batch contains a source without a recorded exact proof')
+ const audited=supplementalCoverage(loadCatalog(),new Map(),new Map(),{...ledger,entries})
+ assert.equal(audited.exact.length,names.length,'Batch exact source audit incomplete')
+ const context={ledger,entries:new Map(entries.map(e=>[e.source,e])),rows:new Map(audited.exact.map(e=>[e.name,e]))}
+ return Object.freeze({ledgerSHA256:sha(ledgerText),load:name=>{
+  assert.ok(context.entries.has(name),'Source not included in this exact batch')
+  return structuredClone(loadSourceCertificateInternal(name,context))
+ }})
+}
+function loadSourceCertificateInternal(name,batch){
  assert.ok(typeof name==='string'&&name.length>0,'Expected an exact Mathlib source name')
- const ledger=json('sources/scope-evidence.json')
+ const ledger=batch?.ledger??json('sources/scope-evidence.json')
  const canonical=json('sources/comparisons.json').declarations.find(r=>r.name===name)
  let hit,sourceMatch,idx,sourcePath,sourceLine,composition
  if(canonical){
@@ -31,15 +52,19 @@ export function loadSourceCertificate(name){
   idx=createReceiptIndex({canonicalIds:[exact.id],ledger:{...ledger,entries:[]}})
   hit=idx.lookup(read(r.files.task),{expectedSHA256:r.sha256,artifacts:true})
  }else{
-  const records=ledger.entries.filter(e=>e.source===name&&e.sourceKind==='theorem'&&e.paCertificate)
+  const records=batch?[batch.entries.get(name)].filter(Boolean):ledger.entries.filter(e=>e.source===name&&e.sourceKind==='theorem'&&e.paCertificate)
   assert.equal(records.length,1,'No unique verified exact supplementary source comparison for '+name)
   const entry=records[0],c=entry.paCertificate
   composition=validateComposedCertificate(c)
   assert.ok(c.exact_import,'Source has a PA receipt but no recorded exact Mathlib type match: '+name)
-  const selected={...ledger,entries:[entry]},catalog=loadCatalog()
-  const audited=supplementalCoverage(catalog,new Map(),new Map(),selected)
-  assert.equal(audited.exact.length,1,'Supplementary source comparison is not verified')
-  const r=audited.exact[0],e=r.exact
+  const selected={...ledger,entries:[entry]}
+  let r
+  if(batch){r=batch.rows.get(name);assert.ok(r,'Source not verified by this exact batch')}
+  else{
+   const audited=supplementalCoverage(loadCatalog(),new Map(),new Map(),selected)
+   assert.equal(audited.exact.length,1,'Supplementary source comparison is not verified');r=audited.exact[0]
+  }
+  const e=r.exact
   assert.equal(r.name,name)
   sourcePath=r.path;sourceLine=r.line
   sourceMatch={kind:'supplementary',theorem:e.theorem,recordedKernelConversion:true,recordedFreshImport:true,

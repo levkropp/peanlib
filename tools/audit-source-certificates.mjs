@@ -4,7 +4,7 @@ import {resolve} from 'node:path'
 import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads'
 import {json,read,sha,pin,line} from './environment.mjs'
 import {revision} from '../survey/catalog.mjs'
-import {loadSourceCertificate} from './source-certificate.mjs'
+import {loadSourceCertificate,prepareSourceCertificateBatch} from './source-certificate.mjs'
 import {prover} from './prover.mjs'
 import {replayComposedProof} from './composed-certificate.mjs'
 
@@ -110,10 +110,14 @@ export async function audit(options){
  assert.equal(ledger.mathlibRevision,revision);assert.equal(ledger.leanVersion,'4.33.1')
  const {selected,total,nextOffset}=select(options,ledger),sources=[],groups=new Map()
  const exact=exactEntries(ledger),allowed=new Set(exact.map(e=>e.source))
+ const valid=selected.filter(name=>allowed.has(name));let batch=null
+ // If any selected record fails the ordinary shared strict audit, fall back
+ // to independent per-source error reporting without hiding a valid record.
+ if(valid.length)try{batch=prepareSourceCertificateBatch(valid);assert.equal(batch.ledgerSHA256,sha(ledgerText),'Scope ledger changed before batch')}catch{batch=null}
  for(const name of selected){
   try{
    assert.ok(allowed.has(name),'Not an already exact supplementary source')
-   const record=loadSourceCertificate(name)
+   const record=batch?batch.load(name):loadSourceCertificate(name)
    assert.equal(record.metadata.supplemental,true,'Canonical membership not included in supplementary audit')
    sources.push(addReceipt(groups,record))
   }catch(e){sources.push({name,ok:false,host:{status:'not-audited',newKernelCheck:false,newFreshImportCheck:false},error:e.message})}

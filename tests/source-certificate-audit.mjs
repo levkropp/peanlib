@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {json,read,sha,run} from '../tools/environment.mjs'
 import {parseOptions,audit} from '../tools/audit-source-certificates.mjs'
+import {loadSourceCertificate,prepareSourceCertificateBatch} from '../tools/source-certificate.mjs'
 const mode='source-host-records',a='Nat.succPNat_inj',b='Nat.succPNat_injective',normalized='PNat.lt_add_left'
 const options=parseOptions(['--mode',mode,'--name',a,'--name',b,'--name',normalized,'--jobs','2'])
 assert.throws(()=>parseOptions([]),/Explicit audit/)
@@ -10,6 +11,17 @@ assert.throws(()=>parseOptions(['--mode',mode,'--name',a,'--jobs','9']),/Invalid
 assert.throws(()=>parseOptions(['--mode',mode,'--name',a,'--all','--limit','1']),/exactly one/)
 assert.throws(()=>parseOptions(['--mode',mode,'--name',a,'--name',a]),/Repeated selection/)
 const ledgerSHA=sha(read('sources/scope-evidence.json')),r=await audit(options)
+// Shared preparation must return exactly the individually audited source and
+// receipt bytes, including a real normalized and an unconditional composed proof.
+const actualBatch=[a,b,normalized,'Nat.Prime.sq_add_sq']
+const prepared=prepareSourceCertificateBatch(actualBatch)
+assert.equal(prepared.ledgerSHA256,ledgerSHA);assert.ok(Object.isFrozen(prepared))
+for(const n of actualBatch)assert.deepEqual(prepared.load(n),loadSourceCertificate(n))
+assert.throws(()=>prepared.load('Not.Real'),/not included/)
+assert.throws(()=>prepareSourceCertificateBatch([a,a]),/unique/)
+assert.throws(()=>prepareSourceCertificateBatch([a,'Not.Real']),/unique exact/)
+const leaked=prepared.load(a);leaked.metadata.sourceMatch.evidence.theorem='forged'
+assert.deepEqual(prepared.load(a),loadSourceCertificate(a),'Returned metadata must not mutate the private audited batch')
 assert.ok(r.ok);assert.equal(r.scopeLedgerSHA256,ledgerSHA);assert.equal(r.newExactSourceChecks,0)
 assert.equal(r.counts.recordedSourceAudits,3);assert.equal(r.counts.uniquePAProofs,2)
 const aliases=r.receipts.find(q=>q.sources.includes(a))

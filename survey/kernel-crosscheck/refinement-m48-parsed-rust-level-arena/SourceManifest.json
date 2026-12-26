@@ -1,0 +1,52 @@
+{
+  "boundary_functions": {
+    "LevelNode.build": {
+      "byte_end_exclusive": 10274,
+      "byte_start": 8661,
+      "file": "engines/slean-term/src/node.rs",
+      "proof_boundary": "actual memory/readback/publication correspondence still unproved",
+      "rust": "pub fn build(\n        v: LevelView,\n        child: impl Fn(LevelId) -> (u64, u8),\n        name_hash: impl Fn(NameId) -> u64,\n    ) -> LevelNode {\n        let (kind, a, b, hash, flags) = match v {\n            LevelView::Zero => return LevelNode::ZERO,\n            LevelView::Succ(l) => {\n                let (h, f) = child(l);\n                (LevelKind::Succ, l.0, 0, hash::hash1(SEED_LSUCC, h), f)\n            }\n            LevelView::Max(x, y) => {\n                let ((hx, fx), (hy, fy)) = (child(x), child(y));\n                (\n                    LevelKind::Max,\n                    x.0,\n                    y.0,\n                    hash::hash2(SEED_LMAX, hx, hy),\n                    fx | fy,\n                )\n            }\n            LevelView::IMax(x, y) => {\n                let ((hx, fx), (hy, fy)) = (child(x), child(y));\n                (\n                    LevelKind::IMax,\n                    x.0,\n                    y.0,\n                    hash::hash2(SEED_LIMAX, hx, hy),\n                    fx | fy,\n                )\n            }\n            LevelView::Param(n) => (\n                LevelKind::Param,\n                n.0,\n                0,\n                hash::hash1(SEED_LPARAM, name_hash(n)),\n                LEVEL_HAS_PARAM,\n            ),\n            LevelView::MVar(n) => (\n                LevelKind::MVar,\n                n.0,\n                0,\n                hash::hash1(SEED_LMVAR, name_hash(n)),\n                LEVEL_HAS_MVAR,\n            ),\n        };\n        LevelNode {\n            kind,\n            flags,\n            a,\n            b,\n            hash,\n        }\n    }",
+      "sha256": "b29429d5b16e942db98a36964b2c0c604dbd27bbe4dff4f2c00bc74eab4dc9b7"
+    },
+    "LevelNode.view": {
+      "byte_end_exclusive": 8405,
+      "byte_start": 7907,
+      "file": "engines/slean-term/src/node.rs",
+      "proof_boundary": "actual memory/readback/publication correspondence still unproved",
+      "rust": "pub fn view(&self) -> LevelView {\n        match self.kind {\n            LevelKind::Succ => LevelView::Succ(LevelId(self.a)),\n            LevelKind::Max => LevelView::Max(LevelId(self.a), LevelId(self.b)),\n            LevelKind::IMax => LevelView::IMax(LevelId(self.a), LevelId(self.b)),\n            LevelKind::Param => LevelView::Param(NameId(self.a)),\n            LevelKind::MVar => LevelView::MVar(NameId(self.a)),\n            LevelKind::Zero | LevelKind::Hole => LevelView::Zero,\n        }\n    }",
+      "sha256": "728e43106621b9e34c36d91dd9b27e3f6f45d175043c53cbda29ac3c9c90f231"
+    }
+  },
+  "functions": {
+    "is_not_zero": {
+      "byte_end_exclusive": 1487,
+      "byte_start": 1134,
+      "bytes": 353,
+      "file": "engines/slean-kernel/src/level.rs",
+      "rust": "fn is_not_zero(&self, l: LevelId) -> bool {\n        match self.level_view(l) {\n            LevelView::Zero | LevelView::Param(_) | LevelView::MVar(_) => false,\n            LevelView::Succ(_) => true,\n            LevelView::Max(a, b) => self.is_not_zero(a) || self.is_not_zero(b),\n            LevelView::IMax(_, b) => self.is_not_zero(b),\n        }\n    }",
+      "sha256": "6e5569da008ceea432f63e859081a16e6ef3ddd9be14af78b92dc4aa30690b09"
+    },
+    "normalizes_to_zero": {
+      "byte_end_exclusive": 1911,
+      "byte_start": 1530,
+      "bytes": 381,
+      "file": "engines/slean-kernel/src/level.rs",
+      "rust": "fn normalizes_to_zero(&self, l: LevelId) -> bool {\n        match self.level_view(l) {\n            LevelView::Zero => true,\n            LevelView::Param(_) | LevelView::MVar(_) | LevelView::Succ(_) => false,\n            LevelView::Max(a, b) => self.normalizes_to_zero(a) && self.normalizes_to_zero(b),\n            LevelView::IMax(_, b) => self.normalizes_to_zero(b),\n        }\n    }",
+      "sha256": "2d7bd6271ba1fc4689edbb237712f5ea525acfcff64014c464bd8c0733131448"
+    }
+  },
+  "generated_lean_sha256": "bc7ca728818b154d195294f4f627f0f2976ee030cff2911a198453772c5269de",
+  "pin": "a4a914958b8daf0f66f02625f6a7455b61d6ac00",
+  "source_files": {
+    "engines/slean-kernel/src/level.rs": "ee82ecc038be7d57f0013e6087f3d9221a12dde514e0b248fab3833ed489ae86",
+    "engines/slean-term/src/node.rs": "ea946204bef5deb0e4cf844a4a05f82c5166603a30024a74794ed94b83bbd523"
+  },
+  "upstream_proofs": {
+    "proofs/kernel-levels/KernelLevels/Geq.lean": "f070173b9f1c436730099c3341270b4387e0d33a233a51f4545cd137c84fff12",
+    "proofs/kernel-levels/KernelLevels/Model.lean": "ba90f2b7b716fa869a91f04babfafedae4d4c3441bc11cd528e594d029bfb5af",
+    "proofs/kernel-levels/KernelLevels/Order.lean": "d1bf3b4d80d5ab5999470c673bbae8f564bfd6777fa33237cc59e7681e0484f4",
+    "proofs/kernel-levels/KernelLevels/Right.lean": "a47fa37824ec3b4bbaf0e7fb6b996c7c4aa063278e17d6efdaec2351832c5a1e",
+    "proofs/kernel-levels/KernelLevels/Size.lean": "a2d2977363a699f8c29142cb9487922d894d7b633236ea1d26439ea78930fd75",
+    "proofs/kernel-levels/KernelLevels/Value.lean": "c313adf791022a38185581c77720a8a19ab16f233cd07ec2debe30eda3a29c94"
+  }
+}

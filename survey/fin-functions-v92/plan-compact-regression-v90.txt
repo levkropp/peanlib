@@ -1,0 +1,11 @@
+Lossless compact finite-plan serialization regression, official stock proof lane only.
+Actual verified v90 22-row plan:
+legacy pretty JSON bytes: 50032317
+compact pretty JSON bytes: 2280278
+reduction: 95.44%
+expanded JSON SHA256: bbe9a86c78b41811301b1e8c0f3f37c34db366eebdca521725fe1483c1c8f5dc
+all 22 task/ast/proof serialized byte hashes preserved; row order, insertion order,
+independent nested JSON object identity preserved; legacy arrays unchanged.
+Negative tamper tests: 9/9 rejected. No changes to PA replay, Lean version,
+original-source exclusions, source-type equality, or stock fresh kernel gates.
+Run test-plan-compact.mjs with a generated legacy plan-array path to reproduce.

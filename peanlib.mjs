@@ -50,12 +50,12 @@ async function main(){
         if(arg==='--all'&&!all){all=true;continue}
         if(arg==='--source-certificate'&&!sourceName&&!result&&i+1<args.length&&!args[i+1].startsWith('--')){sourceName=args[++i];continue}
         if(arg==='--linear'&&!result&&!sourceName&&i+1<args.length){
-          result=await api.linear(input(args[++i]))
+          result=await api.linear(input(args[++i]),{receiptMode:'legacy'})
           if(!result.ok)return result
           continue
         }
         if(arg==='--draft'&&!result&&!sourceName&&i+2<args.length){
-          result=await api.verify(input(args[++i]),input(args[++i]))
+          result=await api.verify(input(args[++i]),input(args[++i]),{receiptMode:'legacy'})
           if(!result.ok)return result
           continue
         }

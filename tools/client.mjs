@@ -178,6 +178,6 @@ export function client(){
       line(status(progress()))
     return {uri,mimeType:info.mimeType,text}
   }
-  return {call,resource,linear,rewrite,verify:(task,draft)=>engine().verify(task,draft),
+  return {call,resource,linear,rewrite,verify:(task,draft,verificationOptions)=>engine().verify(task,draft,verificationOptions),
     close:async()=>{if(service)await service.close()}}
 }

@@ -1,0 +1,15 @@
+import {groupedCohort} from './scope-grouped-universe-runner.mjs'
+import {createHash} from 'node:crypto'
+import {read} from '../tools/environment.mjs'
+const includes=['ScopeListNodupIndexBase','ScopeListBasicIndexes','ScopeListBasicEndRead','ScopeListBasicReverseBase','ScopeListBasicMembership','ScopeListBasicMap','ScopeListBasicFinal','ScopeListPermBasicRel']
+const host='import Mathlib.Data.List.Permutation\nimport Replay\n'+includes.map(f=>read('survey/'+f+'.lean.inc')).join('\n').replaceAll('rw [if_neg h];exact Nat.le_refl _','rw [if_neg h]').replaceAll('rw [if_pos h];exact Nat.le_refl _','rw [if_pos h]')+'\nuniverse u v w z\n'
+const p=(name,k)=>'  have '+name+' : '+(['VecShift','VecUnshift','VecZero'][k-2])+' := by\n    intro '+(k===4?'n bad':'n i h bad')+'\n    apply Replay.exportedNegative\n'+('    intro _ rest\n    apply rest\n').repeat(k)+'    intro law _\n    exact law '+(k===4?'n bad':'n i h bad')+'\n'
+const pr='  have leUnshift : BasicLEUnshift := by\n    intro n m h bad\n    apply Replay.exportedNegative\n'+('    intro _ rest\n    apply rest\n').repeat(6)+'    intro law _\n    exact law n m h bad\n'+p('shift',2)+p('unshift',3)+p('zero',4)+'  have outside : BasicOutside := by\n    intro n i h bad\n    apply Replay.exportedNegative\n    intro _ rest\n    apply rest\n    intro law _\n    exact law n i h bad\n'
+const c=(source,type,intro,proof)=>['permbasic_rel_'+createHash('sha256').update(source).digest('hex').slice(0,16),source,type,'\n  intro '+intro+'\n'+pr+'  '+proof.replaceAll('\n','\n  ')]
+const cases=[
+c('List.perm_comp_forall₂','∀ {α:Type u} {β:Type v} {R:α→β→Prop} {l t:List α} {g:List β},l.Perm t→List.Forall₂ R t g→Relation.Comp (List.Forall₂ R) List.Perm l g','α β R l t g p h','exact permRelTransportPA shift unshift zero p h'),
+c('List.rel_perm_imp','∀ {α:Type u} {β:Type v} {R:α→β→Prop},Relator.RightUnique R→Relator.LiftFun (List.Forall₂ R) (Relator.LiftFun (List.Forall₂ R) (fun x y=>x→y)) List.Perm List.Perm','α β R h a b hab c d hcd p','exact permRelImpPA shift unshift zero R (fun _ _ _ ha hb=>h ha hb) hab hcd p'),
+c('List.rel_perm','∀ {α:Type u} {β:Type v} {R:α→β→Prop},Relator.BiUnique R→Relator.LiftFun (List.Forall₂ R) (Relator.LiftFun (List.Forall₂ R) (fun x y=>x↔y)) List.Perm List.Perm','α β R h a b hab c d hcd','constructor\n· intro p;exact permRelImpPA shift unshift zero R (fun _ _ _ ha hb=>h.2 ha hb) hab hcd p\n· intro p;exact permRelImpPA shift unshift zero (fun b a=>R a b) (fun _ _ _ ha hb=>h.1 ha hb) (permRelFlipPA shift unshift zero hab) (permRelFlipPA shift unshift zero hcd) p'),
+c('List.map_perm_map_iff','∀ {α:Type u} {β:Type v} {l r:List α} {f:α→β},Function.Injective f→((l.map f).Perm (r.map f)↔l.Perm r)','α β l r f hf','exact permMapIffPA shift unshift zero l r f hf')
+]
+await groupedCohort({stage:process.argv[2],taskId:'scope_list_sort_indexes',cohort:'list-perm-basic-rel',sharedReceipt:'list-sort-insert-core',host,cases,description:'Actual heterogeneous finite ordered relation transport through permutations with PA-indexed reads, reconstruction and functional uniqueness.'})
