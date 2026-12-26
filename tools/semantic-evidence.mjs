@@ -140,6 +140,40 @@ export function validateSemanticAuxiliaryReceipts(m,composition,sourceAudit){
   assert.ok(sourceAudit.includes(a.linked_module+'.exportedNegative')&&sourceAudit.includes(a.linked_module+'.verified'),'Fresh semantic provenance check omits actual auxiliary export/verification '+a.linked_module)
  }
 }
+// Checked-stock native auxiliary receipts are independently bound to
+// canonical task/proof/replay bytes, not just a list of host file hashes.
+export function validateCheckedSemanticAuxiliaryReceipts(m,composition,sourceAudit){
+ if(!Object.hasOwn(m,'checkedSemanticAuxiliaryReceipts'))return
+ const aux=m.checkedSemanticAuxiliaryReceipts
+ assert.ok(composition&&Array.isArray(aux)&&aux.length>0,'Missing checked semantic auxiliary composition')
+ const anchor=composition.index[composition.anchor],anchorText=read(anchor.replay_path),anchorOff=anchorText.indexOf('namespace Replay')
+ assert.ok(anchorOff>0,'Missing checked semantic anchor prelude')
+ const anchorClass=classifyStockPrelude(anchorText.slice(0,anchorOff))
+ assert.equal(anchorClass.kind,'checked','Checked semantic auxiliary anchor must be official checked-stock')
+ const names=new Set((m.semanticAuxiliaryReceipts??[]).map(a=>a.linked_module))
+ for(const a of aux){
+  assert.ok(a&&typeof a.linked_module==='string'&&/^[A-Za-z_][A-Za-z0-9_]*$/.test(a.linked_module)&&!names.has(a.linked_module),'Invalid or repeated checked semantic auxiliary module')
+  names.add(a.linked_module)
+  const evidence=JSON.parse(linkedHash(a.evidence_path,a.evidence_sha256)),task=linkedHash(a.task_path,a.task_sha256),proof=linkedHash(a.proof_path,a.proof_sha256),replay=linkedHash(a.replay_path,a.replay_sha256)
+  assertReceiptRevision(evidence,'Checked semantic auxiliary PA receipt')
+  assert.equal(a.receiptSchema,'peanis/checked-pa/v1');assert.equal(evidence.receiptSchema,a.receiptSchema)
+  assert.equal(evidence.theory,'pa');assert.equal(evidence.peanis,a.checkerRevision)
+  assert.equal(a.producerCommand,'verify-emit-checked');assert.equal(evidence.verification.producerCommand,a.producerCommand)
+  assert.deepEqual([a.task_sha256,a.proof_sha256,a.replay_sha256],[evidence.sha256.task,evidence.sha256.proof,evidence.sha256.replay],'Checked auxiliary receipt lineage mismatch')
+  assert.deepEqual(a.zero_axiom_declarations,evidence.zeroAxiomDeclarations)
+  assert.deepEqual(reportReplay(evidence.id,task,proof,replay,replay,evidence.verification,evidence.standalone),evidence)
+  const off=replay.indexOf('namespace Replay');assert.ok(off>0,'Missing checked auxiliary PA prelude')
+  const ownClass=classifyStockPrelude(replay.slice(0,off))
+  assert.equal(ownClass.kind,'checked')
+  assert.equal(ownClass.preludeSha256,a.sharedPreludeSha256)
+  assert.equal(ownClass.preludeSha256,anchorClass.preludeSha256,'Changed checked auxiliary stock prelude')
+  assert.equal(ownClass.core,anchorClass.core,'Changed checked auxiliary PA core')
+  assert.ok(a.linked_path.endsWith('/'+a.linked_module+'.lean'),'Checked auxiliary linked module name mismatch')
+  assert.equal(linkedHash(a.linked_path,a.linked_sha256),'import Replay\n\n'+replay.slice(off).replace(/\bReplay\b/g,a.linked_module),'Checked auxiliary linked module differs from canonical replay body')
+  assert.equal(linkedHash(a.linked_report_path,a.linked_report_sha256),evidence.standalone.replace(/\bReplay\./g,a.linked_module+'.'),'Checked auxiliary linked zero audit mismatch')
+  assert.ok(sourceAudit.includes(a.linked_module+'.exportedNegative')&&sourceAudit.includes(a.linked_module+'.verified'),'Fresh semantic provenance check omits actual checked auxiliary export/verification '+a.linked_module)
+ }
+}
 export function validateSemanticRecord(catalog,row){
  assert.ok(/^survey\/(?:[A-Za-z0-9_-]+\/)+semantic-evidence\.json$/.test(row.path),'Invalid semantic record path')
  hash(row.path,row.sha256)
@@ -177,6 +211,7 @@ export function validateSemanticRecord(catalog,row){
  const sourceAudit=read(d+'FreshSemantic.lean')
  validateSemanticBridgeFiles(m,sourceAudit)
  validateSemanticAuxiliaryReceipts(m,composition,sourceAudit)
+ validateCheckedSemanticAuxiliaryReceipts(m,composition,sourceAudit)
  assert.ok(sourceAudit.includes('Kernel.isDefEq')&&sourceAudit.includes('Kernel.check')&&sourceAudit.includes('sourceOccurs'),'Missing whole source equivalence kernel check')
  validateOpaqueTraversal(sourceAudit)
  assert.ok(log.includes('fresh raw-to-coded typed assignment accepted; source theorem absent transitively'),'No audited fresh typed assignment and source-proof exclusion')

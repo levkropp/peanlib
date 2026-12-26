@@ -1,0 +1,3 @@
+# Full PA geometric series quotient
+
+Literal original Mathlib Nat.geomSum_eq, all n and base m≥2. The official V3 full unconditional object-language PA proof bundles beta append and universal power-sum fold quotient identity with complete power, sum, subtraction and quotient graph premises. Actual native stock interpretations realize all these graphs for the original scalar terms; clean native List.range folding is independently identified with recursive geometric sum. Source proof is not used, zero axioms, exact fresh raw kernel-defeq typed-let check and opaque proof dependency exclusion. Prior immutable GraphHost/FactorView/PowerView sources recompiled from exact hash-matching public bytes.

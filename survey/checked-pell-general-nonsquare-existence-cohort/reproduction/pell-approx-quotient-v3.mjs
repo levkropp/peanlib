@@ -1,0 +1,11 @@
+import './pell-approx-quotient.mjs'
+import {conditionalRequest} from './pa-conditional.mjs'
+import {entries,request,every,imp,conj,lower} from '../tools/calculus.mjs'
+import {prover,saveResult} from '../tools/prover.mjs'
+import fs from 'node:fs'
+const pool={zero:'pell_norm_zero_component',mod:'pell_norm_components_mod',normmod:'pell_norm_mod',res:'pell_equal_residue_mod',cross:'pell_ratio_cross_mod',raw:'pell_ratio_raw_norm',square:'pell_norm_code_square_magnitude',quotient:'pell_signed_quotient',divided:'pell_ratio_norm_divided',crosszero:'pell_ratio_crosszero_norm',cancel:'pell_nonzero_norm_cancel',nonzero:'pell_cross_y_nonzero',bound:'pell_signed_quotient_bound',nz:'pell_signed_quotient_nonzero',magnorm:'pell_ratio_magnitude_norm',rawbounds:'pell_ratio_raw_bounds',solution:'pell_ratio_bounded_solution'}
+const dep={zero:[],mod:['zero'],normmod:['mod'],res:[],cross:['normmod'],raw:[],square:[],quotient:[],divided:[],crosszero:[],cancel:['zero'],nonzero:['crosszero','cancel'],bound:['zero'],nz:[],magnorm:['square'],rawbounds:[],solution:['res','cross','raw','nonzero','rawbounds','quotient','divided','bound','nz','magnorm']}
+const p=process.argv.find(x=>x.startsWith('--part='))?.split('=')[1]??'ratio',id=pool[p],b=dep[p].map(k=>{const e=entries.get(pool[k]);return {name:k,members:[pool[k]],formula:e.formula}})
+const proof=b.length?conditionalRequest(id,[],b):request(id),task=['pa',proof[1],'?']
+if(process.argv.includes('--emit')){fs.mkdirSync(process.argv[2],{recursive:true});fs.writeFileSync(process.argv[2]+'/task.json',JSON.stringify(task)+'\n');fs.writeFileSync(process.argv[2]+'/proof.json',JSON.stringify(proof)+'\n');console.log(p,JSON.stringify(proof).length);process.exit(0)}
+const worker=prover([]);try{console.log('bytes',JSON.stringify(proof).length);const now=Date.now(),r=process.argv.includes('--trial')?await worker.attempt(task,proof[2]):await worker.verify(task,proof,process.argv.includes('--legacy')?{receiptMode:'legacy'}:{receiptMode:'checked',checkerRevision:'0635186e36a48abecdb8b6631ecef31db10b353a'});if(!r.ok){console.log(JSON.stringify((r.trial.issues??[]).map(({goal,path,reason})=>({goal,path,reason}))));process.exitCode=1}else{if(r.kernel)saveResult(r,process.argv[2]);console.log('accepted',Date.now()-now,r.kernel)}}finally{await worker.close()}

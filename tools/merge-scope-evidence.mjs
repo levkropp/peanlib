@@ -38,6 +38,16 @@ export function prepareSupplementalAppend(catalog,ledger,fragments,canonicalName
  return {merged:{...ledger,entries:[...ledger.entries,...fresh]},added:fresh.map(e=>e.source)}
 }
 
+// Keep one theorem entry per line, so large nested arithmetic formulas do
+// not incur deep pretty-print indentation. JSON structure and proof bytes
+// are unchanged; append-only diffs remain reviewable by source entry.
+export function serializeScopeLedger(ledger){
+ assert.ok(Array.isArray(ledger.entries),'Scope ledger entries must be an array')
+ const fields=Object.entries(ledger).map(([key,value])=>key==='entries'?
+  '  "entries": [\n'+value.map(e=>'    '+JSON.stringify(e)).join(',\n')+'\n  ]':
+  '  '+JSON.stringify(key)+': '+JSON.stringify(value))
+ return '{\n'+fields.join(',\n')+'\n}\n'
+}
 const fragmentPath=x=>typeof x==='string'&&/^survey\/(?:[A-Za-z0-9_-]+\/)+[A-Za-z0-9_-]+\.json$/.test(x)
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const args=process.argv.slice(2),p=[];let write=false,namesPath=null
@@ -57,7 +67,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   assert.equal(sha(readFileSync(here(path))),sha(prior),'Existing ledger changed during candidate check')
   mkdirSync(here('.work'),{recursive:true})
   const temp=here('.work','scope-evidence-append-'+process.pid+'.json')
-  writeFileSync(temp,pretty(merged),{flag:'wx'})
+  writeFileSync(temp,serializeScopeLedger(merged),{flag:'wx'})
   assert.equal(sha(readFileSync(here(path))),sha(prior),'Ledger changed before append')
   renameSync(temp,here(path))
  }

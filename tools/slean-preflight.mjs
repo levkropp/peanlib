@@ -7,6 +7,7 @@ import {resolve,relative,isAbsolute,join} from 'node:path'
 import {performance} from 'node:perf_hooks'
 import {here,root,assertFastPeanis,fastCLI,combinedPin} from './environment.mjs'
 
+const scriptBegin=performance.now()
 const digest=x=>createHash('sha256').update(x).digest('hex')
 const expected={
   win32:'b78976514f1ae6dd8627984b537255c6e075d2d5c5162ab028bc5be54f7f42f2',
@@ -62,5 +63,5 @@ const audit=['Replay.verified','Replay.paProof','Replay.paSound','Replay.paConsi
 const stdout=(result.stdout||'').replaceAll('\r\n','\n')
 const diagnostics=(result.stderr||'')+(result.error?String(result.error):'')
 const passed=result.status===0&&diagnostics.trim()===''&&audit.every(x=>stdout.includes("'"+x+"' does not depend on any axioms"))
-console.log(JSON.stringify({schema:'peanlib-development-preflight-v1',engine:stamp,executableSHA256:official,preflightPassed:passed,countsTowardExactCoverage:false,stockKernelVerified:false,inputs,sourceSHA256:digest(source),seconds,exit:result.status,zeroAxiomMarkers:audit.filter(x=>stdout.includes("'"+x+"' does not depend on any axioms")),scratch:relative(root,dir).replaceAll('\\','/')},null,2))
+console.log(JSON.stringify({schema:'peanlib-development-preflight-v1',engine:stamp,executableSHA256:official,preflightPassed:passed,countsTowardExactCoverage:false,stockKernelVerified:false,inputs,sourceSHA256:digest(source),seconds,leanSeconds:seconds,setupSeconds:(begin-scriptBegin)/1000,preflightTotalSeconds:(performance.now()-scriptBegin)/1000,exit:result.status,zeroAxiomMarkers:audit.filter(x=>stdout.includes("'"+x+"' does not depend on any axioms")),scratch:relative(root,dir).replaceAll('\\','/')},null,2))
 if(!passed){console.error(stdout.slice(-3000));console.error(diagnostics.slice(-3000));process.exitCode=1}

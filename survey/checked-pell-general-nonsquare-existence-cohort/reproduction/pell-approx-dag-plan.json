@@ -1,0 +1,428 @@
+{
+  "dduplicate": {
+    "path": ".work/pell-dirichlet-approx-duplicate-checked",
+    "module": "Replay",
+    "deps": [],
+    "formal": null
+  },
+  "power": {
+    "path": ".work/pell-approx-power-cert-power-checked",
+    "module": "PellApproxPowerLinked",
+    "deps": [],
+    "formal": null
+  },
+  "istrict": {
+    "path": ".work/pell-approx-interval-strict-checked",
+    "module": "PellApproxIstrictLinked",
+    "deps": [],
+    "formal": null
+  },
+  "iunique": {
+    "path": ".work/pell-approx-interval-unique-checked",
+    "module": "PellApproxIuniqueLinked",
+    "deps": [],
+    "formal": null
+  },
+  "cmono": {
+    "path": ".work/pell-approx-collision-mono-checked",
+    "module": "PellApproxCmonoLinked",
+    "deps": [
+      "istrict",
+      "iunique"
+    ],
+    "formal": "PellApproxCmonoFormal"
+  },
+  "itotal": {
+    "path": ".work/pell-approx-interval-total-checked",
+    "module": "PellApproxItotalLinked",
+    "deps": [],
+    "formal": null
+  },
+  "ibase": {
+    "path": ".work/pell-approx-interval-base-checked",
+    "module": "PellApproxIbaseLinked",
+    "deps": [],
+    "formal": null
+  },
+  "icube": {
+    "path": ".work/pell-approx-interval-cube-checked",
+    "module": "PellApproxIcubeLinked",
+    "deps": [],
+    "formal": null
+  },
+  "inext": {
+    "path": ".work/pell-approx-interval-next-checked",
+    "module": "PellApproxInextLinked",
+    "deps": [],
+    "formal": null
+  },
+  "eroot": {
+    "path": ".work/pell-approx-estimate-root-checked",
+    "module": "PellApproxErootLinked",
+    "deps": [],
+    "formal": null
+  },
+  "enear": {
+    "path": ".work/pell-approx-estimate-near-checked",
+    "module": "PellApproxEnearLinked",
+    "deps": [],
+    "formal": null
+  },
+  "ex": {
+    "path": ".work/pell-approx-estimate-x-checked",
+    "module": "PellApproxExLinked",
+    "deps": [],
+    "formal": null
+  },
+  "eforward": {
+    "path": ".work/pell-approx-estimate-forward-checked",
+    "module": "PellApproxEforwardLinked",
+    "deps": [],
+    "formal": null
+  },
+  "ereverse": {
+    "path": ".work/pell-approx-estimate-reverse-checked",
+    "module": "PellApproxEreverseLinked",
+    "deps": [],
+    "formal": null
+  },
+  "euniform": {
+    "path": ".work/pell-approx-estimate-uniform-checked",
+    "module": "PellApproxEuniformLinked",
+    "deps": [],
+    "formal": null
+  },
+  "eerr": {
+    "path": ".work/pell-approx-estimate-err-checked",
+    "module": "PellApproxEerrLinked",
+    "deps": [],
+    "formal": null
+  },
+  "eerrstrict": {
+    "path": ".work/pell-approx-estimate-errstrict-checked",
+    "module": "PellApproxEerrstrictLinked",
+    "deps": [],
+    "formal": null
+  },
+  "esmall": {
+    "path": ".work/pell-approx-estimate-small-checked",
+    "module": "PellApproxEsmallLinked",
+    "deps": [
+      "eerr",
+      "eerrstrict"
+    ],
+    "formal": "PellApproxEsmallFormal"
+  },
+  "eratio": {
+    "path": ".work/pell-approx-estimate-ratio-checked",
+    "module": "PellApproxEratioLinked",
+    "deps": [
+      "esmall"
+    ],
+    "formal": "PellApproxEratioFormal"
+  },
+  "dbucket": {
+    "path": ".work/pell-dirichlet-approx-bucket-checked",
+    "module": "PellApproxDbucketLinked",
+    "deps": [],
+    "formal": null
+  },
+  "dtable": {
+    "path": ".work/pell-dirichlet-approx-table-checked",
+    "module": "PellApproxDtableLinked",
+    "deps": [],
+    "formal": null
+  },
+  "dbucketDup": {
+    "path": ".work/pell-dirichlet-approx-bucketDup-checked",
+    "module": "PellApproxDbucketDupLinked",
+    "deps": [
+      "dduplicate",
+      "dbucket",
+      "dtable"
+    ],
+    "formal": "PellApproxDbucketDupFormal"
+  },
+  "dapprox": {
+    "path": ".work/pell-dirichlet-approx-approx-checked",
+    "module": "PellApproxDapproxLinked",
+    "deps": [
+      "dbucketDup"
+    ],
+    "formal": "PellApproxDapproxFormal"
+  },
+  "rcancel": {
+    "path": ".work/pell-nonsquare-ratio-cancel-checked",
+    "module": "PellApproxRcancelLinked",
+    "deps": [],
+    "formal": null
+  },
+  "rdescent": {
+    "path": ".work/pell-nonsquare-ratio-descent-checked",
+    "module": "PellApproxRdescentLinked",
+    "deps": [
+      "rcancel"
+    ],
+    "formal": "PellApproxRdescentFormal"
+  },
+  "rinduct": {
+    "path": ".work/pell-nonsquare-ratio-induct-checked",
+    "module": "PellApproxRinductLinked",
+    "deps": [
+      "rdescent"
+    ],
+    "formal": "PellApproxRinductFormal"
+  },
+  "rratio": {
+    "path": ".work/pell-nonsquare-ratio-ratio-checked",
+    "module": "PellApproxRratioLinked",
+    "deps": [
+      "rinduct"
+    ],
+    "formal": "PellApproxRratioFormal"
+  },
+  "eunbounded": {
+    "path": ".work/pell-approx-estimate-unbounded-checked",
+    "module": "PellApproxEunboundedLinked",
+    "deps": [
+      "eroot",
+      "enear",
+      "ex",
+      "eforward",
+      "ereverse",
+      "euniform",
+      "eratio",
+      "dapprox",
+      "rratio"
+    ],
+    "formal": "PellApproxEunboundedFormal"
+  },
+  "lnorm": {
+    "path": ".work/pell-approx-label-norm-checked",
+    "module": "PellApproxLnormLinked",
+    "deps": [],
+    "formal": null
+  },
+  "crecord": {
+    "path": ".work/pell-approx-collision-record-checked",
+    "module": "PellApproxCrecordLinked",
+    "deps": [
+      "itotal",
+      "ibase",
+      "icube",
+      "inext",
+      "eunbounded",
+      "lnorm"
+    ],
+    "formal": "PellApproxCrecordFormal"
+  },
+  "ldigit": {
+    "path": ".work/pell-approx-label-digit-checked",
+    "module": "PellApproxLdigitLinked",
+    "deps": [],
+    "formal": null
+  },
+  "lbound": {
+    "path": ".work/pell-approx-label-bound-checked",
+    "module": "PellApproxLboundLinked",
+    "deps": [
+      "ldigit"
+    ],
+    "formal": "PellApproxLboundFormal"
+  },
+  "clabel": {
+    "path": ".work/pell-approx-collision-label-checked",
+    "module": "PellApproxClabelLinked",
+    "deps": [
+      "lbound"
+    ],
+    "formal": "PellApproxClabelFormal"
+  },
+  "ctable": {
+    "path": ".work/pell-approx-collision-table-checked",
+    "module": "PellApproxCtableLinked",
+    "deps": [],
+    "formal": null
+  },
+  "ccollision": {
+    "path": ".work/pell-approx-collision-collision-checked",
+    "module": "PellApproxCcollisionLinked",
+    "deps": [
+      "crecord",
+      "clabel",
+      "ctable",
+      "dduplicate"
+    ],
+    "formal": "PellApproxCcollisionFormal"
+  },
+  "ldigitinj": {
+    "path": ".work/pell-approx-label-digitinj-checked",
+    "module": "PellApproxLdigitinjLinked",
+    "deps": [],
+    "formal": null
+  },
+  "linj": {
+    "path": ".work/pell-approx-label-inj-checked",
+    "module": "PellApproxLinjLinked",
+    "deps": [
+      "ldigitinj"
+    ],
+    "formal": "PellApproxLinjFormal"
+  },
+  "csame": {
+    "path": ".work/pell-approx-collision-same-checked",
+    "module": "PellApproxCsameLinked",
+    "deps": [
+      "cmono",
+      "ccollision",
+      "linj"
+    ],
+    "formal": "PellApproxCsameFormal"
+  },
+  "qres": {
+    "path": ".work/pell-approx-quotient-res-checked",
+    "module": "PellApproxQresLinked",
+    "deps": [],
+    "formal": null
+  },
+  "qzero": {
+    "path": ".work/pell-approx-quotient-zero-checked",
+    "module": "PellApproxQzeroLinked",
+    "deps": [],
+    "formal": null
+  },
+  "qmod": {
+    "path": ".work/pell-approx-quotient-mod-checked",
+    "module": "PellApproxQmodLinked",
+    "deps": [
+      "qzero"
+    ],
+    "formal": "PellApproxQmodFormal"
+  },
+  "qnormmod": {
+    "path": ".work/pell-approx-quotient-normmod-checked",
+    "module": "PellApproxQnormmodLinked",
+    "deps": [
+      "qmod"
+    ],
+    "formal": "PellApproxQnormmodFormal"
+  },
+  "qcross": {
+    "path": ".work/pell-approx-quotient-cross-checked",
+    "module": "PellApproxQcrossLinked",
+    "deps": [
+      "qnormmod"
+    ],
+    "formal": "PellApproxQcrossFormal"
+  },
+  "qraw": {
+    "path": ".work/pell-approx-quotient-raw-checked",
+    "module": "PellApproxQrawLinked",
+    "deps": [],
+    "formal": null
+  },
+  "qcrosszero": {
+    "path": ".work/pell-approx-quotient-crosszero-checked",
+    "module": "PellApproxQcrosszeroLinked",
+    "deps": [],
+    "formal": null
+  },
+  "qcancel": {
+    "path": ".work/pell-approx-quotient-cancel-checked",
+    "module": "PellApproxQcancelLinked",
+    "deps": [
+      "qzero"
+    ],
+    "formal": "PellApproxQcancelFormal"
+  },
+  "qnonzero": {
+    "path": ".work/pell-approx-quotient-nonzero-checked",
+    "module": "PellApproxQnonzeroLinked",
+    "deps": [
+      "qcrosszero",
+      "qcancel"
+    ],
+    "formal": "PellApproxQnonzeroFormal"
+  },
+  "qrawbounds": {
+    "path": ".work/pell-approx-quotient-rawbounds-checked",
+    "module": "PellApproxQrawboundsLinked",
+    "deps": [],
+    "formal": null
+  },
+  "qquotient": {
+    "path": ".work/pell-approx-quotient-quotient-checked",
+    "module": "PellApproxQquotientLinked",
+    "deps": [],
+    "formal": null
+  },
+  "qdivided": {
+    "path": ".work/pell-approx-quotient-divided-checked",
+    "module": "PellApproxQdividedLinked",
+    "deps": [],
+    "formal": null
+  },
+  "qbound": {
+    "path": ".work/pell-approx-quotient-bound-checked",
+    "module": "PellApproxQboundLinked",
+    "deps": [
+      "qzero"
+    ],
+    "formal": "PellApproxQboundFormal"
+  },
+  "qnz": {
+    "path": ".work/pell-approx-quotient-nz-checked",
+    "module": "PellApproxQnzLinked",
+    "deps": [],
+    "formal": null
+  },
+  "qsquare": {
+    "path": ".work/pell-approx-quotient-square-checked",
+    "module": "PellApproxQsquareLinked",
+    "deps": [],
+    "formal": null
+  },
+  "qmagnorm": {
+    "path": ".work/pell-approx-quotient-magnorm-checked",
+    "module": "PellApproxQmagnormLinked",
+    "deps": [
+      "qsquare"
+    ],
+    "formal": "PellApproxQmagnormFormal"
+  },
+  "qsolution": {
+    "path": ".work/pell-approx-quotient-solution-checked",
+    "module": "PellApproxQsolutionLinked",
+    "deps": [
+      "qres",
+      "qcross",
+      "qraw",
+      "qnonzero",
+      "qrawbounds",
+      "qquotient",
+      "qdivided",
+      "qbound",
+      "qnz",
+      "qmagnorm"
+    ],
+    "formal": "PellApproxQsolutionFormal"
+  },
+  "final": {
+    "path": ".work/pell-approx-final-checked",
+    "module": "PellApproxFinalLinked",
+    "deps": [
+      "csame",
+      "qsolution"
+    ],
+    "formal": "PellApproxFinalFormal"
+  },
+  "terminal": {
+    "path": ".work/pell-approx-power-cert-bundle-checked",
+    "module": "PellApproxTerminalLinked",
+    "deps": [
+      "power",
+      "final"
+    ],
+    "formal": "PellNonsquareFormal"
+  }
+}

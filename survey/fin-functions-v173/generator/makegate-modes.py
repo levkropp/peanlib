@@ -1,0 +1,4 @@
+from pathlib import Path
+s=Path('GroupFresh.lean').read_text('utf-8');header=s.split('run_cmd',1)[0];blocks=['run_cmd'+b for b in s.split('run_cmd')[1:]]
+b=blocks[-1].replace('  let .ok _ := Kernel.check env {} (Expr.letE `checked raw.type proofExpr (.bvar 0) false) | throwError "fresh source typed assignment rejected"','  let checked := dst ++ `verifiedRaw\n  unless rawDeps.isEmpty do throwError "unexpected raw dependencies"\n  addDecl (.thmDecl {name := checked, levelParams := raw.levelParams, type := raw.type, value := proofExpr})\n  unless (← collectAxioms checked).isEmpty do throwError "fresh actual raw theorem axioms"')
+Path('FreshRaw.lean').write_text(header+b,'utf-8');Path('FreshNormalized.lean').write_text(header+''.join(blocks[:-1]),'utf-8')

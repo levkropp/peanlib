@@ -1,0 +1,2949 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "Pell.exists_of_not_isSquare",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "normalizedType": "∀ {d:Int}, Int.lt 0 d → ¬CleanSquare d →\n    ∃ x y : Int, Int.pow x 2-d*Int.pow y 2=1 ∧ y≠0",
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "arithmeticStatement": "[\"and\",[\"and\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",6]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",7]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],0],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",5]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",6]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",0],1]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",6]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",7]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",8]]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"s\",[\"v\",6]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",7]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",8]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",4]]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",5]]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",0],[\"*\",[\"v\",1],[\"v\",3]]]]]]]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",0,[\"v\",1]],[\"imp\",[\"all\",[\"not\",[\"=\",[\"v\",2],[\"*\",[\"v\",0],[\"v\",0]]]]],[\"imp\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"+\",[\"*\",4,[\"v\",6]],2],[\"*\",[\"+\",[\"*\",4,[\"v\",6]],2],[\"*\",[\"+\",[\"*\",4,[\"v\",6]],2],[\"+\",[\"*\",4,[\"v\",6]],2]]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],3],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],3]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"s\",[\"*\",[\"+\",[\"*\",4,[\"v\",4]],2],[\"*\",[\"+\",[\"*\",4,[\"v\",4]],2],[\"*\",[\"+\",[\"*\",4,[\"v\",4]],2],[\"+\",[\"*\",4,[\"v\",4]],2]]]]]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"*\",[\"+\",[\"*\",4,[\"v\",5]],2],[\"*\",[\"+\",[\"*\",4,[\"v\",5]],2],[\"*\",[\"+\",[\"*\",4,[\"v\",5]],2],[\"+\",[\"*\",4,[\"v\",5]],2]]]]]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",4]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"+\",[\"*\",4,[\"v\",6]],5]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"+\",[\"*\",4,[\"v\",7]],5]]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",1]]]],[\"v\",4]]]]]]]]]]],[\"ex\",[\"ex\",[\"and\",[\"le\",[\"v\",1],[\"*\",[\"+\",[\"+\",[\"*\",[\"v\",3],[\"v\",3]],[\"*\",2,[\"v\",3]]],2],[\"*\",[\"v\",2],[\"v\",2]]]],[\"and\",[\"le\",[\"v\",0],[\"*\",[\"+\",[\"+\",[\"*\",[\"v\",3],[\"v\",3]],[\"*\",2,[\"v\",3]]],2],[\"*\",[\"v\",2],[\"v\",2]]]],[\"and\",[\"lt\",0,[\"v\",0]],[\"=\",[\"*\",[\"v\",1],[\"v\",1]],[\"+\",[\"*\",[\"v\",3],[\"*\",[\"v\",0],[\"v\",0]]],1]]]]]]]]]]]]]",
+      "encodingRoute": "checked-stock-mixed-closed-pa-general-nonsquare-pell-existence-bounded-dirichlet-collision",
+      "bridge": "Peanlib.PellNonsquareExact.exactPell",
+      "bridgeFile": "survey/checked-pell-general-nonsquare-existence-cohort/native/PellNonsquareExact.lean",
+      "bridgeSHA256": "b46a2fa1f6ac8477aefdecd4efdf542cee81eab5954bd3e4da9862a8518c6ded",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/Replay.lean",
+          "sha256": "5e057de8963b96aeee70974f214596f481756a350feffe8835ce7f75659d9650",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxPowerLinked.lean",
+          "sha256": "7da06fba9ccf53981bd2a8e928e71b911c443505a1dd2e20352e7836b7fefc88",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxIstrictLinked.lean",
+          "sha256": "23c404f5294eb8c5bdfaab18f1bbde9d2e206f2c3d0e25ca0499c9b73a898c1e",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxIuniqueLinked.lean",
+          "sha256": "0351a1f184374344790530313e1272ae434dd669a7d753bdb556e4eff7ec65eb",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxCmonoLinked.lean",
+          "sha256": "314e97316ae7e922248ab97992862befd67b0bfb3e245cfe3e51e8bf9604f0b9",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxItotalLinked.lean",
+          "sha256": "507c6d20a6c041de1fc71f9bef17585cae0ee457387382b1cf414fad51cd91ae",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxIbaseLinked.lean",
+          "sha256": "7cfc8a0a9a012e5b5614719d69dbdbb2baafdfcad4a710bcbb4e0e35044ef5af",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxIcubeLinked.lean",
+          "sha256": "a6581430184fe2c6449c9ea003bb0ab2eceb6e4343b04417733d1c719029a16f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxInextLinked.lean",
+          "sha256": "87d3124da2300d2a395c6cee38e47ed01a87e55fd509b26ba2f51cfd31cb9622",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxErootLinked.lean",
+          "sha256": "2cefd5cb913691be2e06e787354eb7f9c2e66052737d00f564b1b54de69b2eac",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxEnearLinked.lean",
+          "sha256": "97f646d0e6d802561e68a29bee52c9b3ddf90570c40e1a3f7200911ca7cd3e89",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxExLinked.lean",
+          "sha256": "409fc5bf5d3af648fd707a8ce362cb7ee96ea71930effbbf038b1e0a1af97017",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxEforwardLinked.lean",
+          "sha256": "07664f2ade1027898cc06dcccdd5deb6e20ae501284b685530ad84e6f4022924",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxEreverseLinked.lean",
+          "sha256": "89e26e60db89ba7c80f31e081dc648452001abd52dcda18737369b9dc51393ae",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxEuniformLinked.lean",
+          "sha256": "9be0719e259ee080e039d257245310b077b1b02beaf4781132757f70f35dff10",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxEerrLinked.lean",
+          "sha256": "d635ab1a248640a928ed20d6a5ac49ec8a5bf112542032bf174d025aa6c18655",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxEerrstrictLinked.lean",
+          "sha256": "c332c35b4fa3f4c9abb7765f67f419ca7b67a34d0073c426666d3f2acd6b9f36",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxEsmallLinked.lean",
+          "sha256": "182600fc3e6382f6ae1bc2b9e1187e91ef1c906ea1439767ab1466bd1a099326",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxEratioLinked.lean",
+          "sha256": "9af5d2896a6ad5de00d344798770a4ecfca049d127e3265def2d51993c61aa29",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxDbucketLinked.lean",
+          "sha256": "3288567e92685daa57c9952007e172e0770da06491d4da39d4da4788d482870e",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxDtableLinked.lean",
+          "sha256": "0f4a24ebfc36f846e3905d7f14ef9d60790aba2bd4c784b9a41ef7ef5dfcf2dd",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxDbucketDupLinked.lean",
+          "sha256": "fca6c7dd04fa1dc79c955eab0e25f4c6dc833a8db4bfee5dad213038a62093af",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxDapproxLinked.lean",
+          "sha256": "c9b7b0567bedc5f81c4be72c6c52f364b88755533b4decbc7d7e90c45ad4c723",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxRcancelLinked.lean",
+          "sha256": "d7445a0bd53ded9d088b6b4a7afe7aba608e0c8bd89efba4f5e549131abedf83",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxRdescentLinked.lean",
+          "sha256": "6ad71d744800f2539dac52c73b9ac7fc896f87cbb25a7dfce69b30a57d8d28d2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxRinductLinked.lean",
+          "sha256": "7e784de40b741a264969c7b7d20de586783fd0de2150a36975d8fdce0bdf3658",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxRratioLinked.lean",
+          "sha256": "ac3ae3aed340c39b56c32a05699cd1900b7c04c9885f0400143d743475d8bc04",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxEunboundedLinked.lean",
+          "sha256": "ef6d9b4c10e11a5b3e730fde7380442ac8359c3ce40417c7bf9cd62c48c175ea",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxLnormLinked.lean",
+          "sha256": "ba71569213506ff17410b5f45da6cdf3c52897493ad5c3d3fa04ed928eaa5faf",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxCrecordLinked.lean",
+          "sha256": "2bfc7c28a82e8dd02b6ece48461fb15aec3f99b93b8f7b9bb3b922399e8f234c",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxLdigitLinked.lean",
+          "sha256": "7dc91c8462125c1427fa60472f9197038befba07cbe7d2c6fcfa715a4d4a988d",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxLboundLinked.lean",
+          "sha256": "ddaa0956f0284c09e5034f218189584675f4c2dabb9fcdfd99a59e032eb4a91d",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxClabelLinked.lean",
+          "sha256": "e7e4406f1388b64744044ed3dac439ee94a78d12da632acebe7d8fc8e62f48f8",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxCtableLinked.lean",
+          "sha256": "2d252e36894538147407d19b70afc1588f787a38e6ec663976b3d3df40b24286",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxCcollisionLinked.lean",
+          "sha256": "e1646ab908c29f97eddfb6e531517da6f7dfbe0018b3bc7a9ffffc981ec02c13",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxLdigitinjLinked.lean",
+          "sha256": "54c0b671331c7448ce9c8f191f10e4d397ca6bdf34f35d950ee05f7385053a53",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxLinjLinked.lean",
+          "sha256": "548112029b3956c1254000ee555833bf3b6f629b7d58d7764da45f79e8a3b3e4",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxCsameLinked.lean",
+          "sha256": "0ef61519353260732d6fb09932d5fb36f989c69aecf2cf97995c94fcbcdb3735",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQresLinked.lean",
+          "sha256": "161423b9ba9cdca9b10e3e2cb2d6724c626d6387ebcbd44311d20219bc457487",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQzeroLinked.lean",
+          "sha256": "9da476e03de9ee99fb4e377ec208b11bc439c2a486b75c00f183480a07bb32dc",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQmodLinked.lean",
+          "sha256": "0407b82da6cb52690aa42645c4a86c399aea214ca374cca782b65ffafe8f6599",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQnormmodLinked.lean",
+          "sha256": "32c23d5b9f01cec291e94603a929cc01eb892c99034b8c1bb81c2f94297fbf30",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQcrossLinked.lean",
+          "sha256": "8d19d4760b6a38fe5ba751f4765bb804a74e65d361dfc64fd01a33593f2d9198",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQrawLinked.lean",
+          "sha256": "4bfd3d0269b77306d74cb762c2413d22e84bebe02d68306823b62258e89ebd35",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQcrosszeroLinked.lean",
+          "sha256": "da72066dec6e1ff2291b65f7625f69a6f99426e1959faa06250a4287cf2c7da3",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQcancelLinked.lean",
+          "sha256": "1f8bffd5d5992ce071bce5076a46668f9cf821fc07686e732e48ac709ccc5fa0",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQnonzeroLinked.lean",
+          "sha256": "010e897c7511f0ba675212cb2735265cbb247dfad491b5acb3572daadcd952ed",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQrawboundsLinked.lean",
+          "sha256": "edece69dec7ef532987d3aaa67c221101d8e060f11880e75ff6b6909ea75ba4e",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQquotientLinked.lean",
+          "sha256": "1ba7c031fbe0875f3cc4decee3bdbb94383968a58026b0952bdd733c6456043d",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQdividedLinked.lean",
+          "sha256": "8fcf99282e8323cc5684b181b6ba08c5961a2866df056131d339d355fafae0c9",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQboundLinked.lean",
+          "sha256": "3546826d2a63893935b429ccb0de3613f0ac6f504e87587fa5fb747f552a8335",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQnzLinked.lean",
+          "sha256": "8bcaa0300d23ad6103af46709979b24e61bd95d98048a451579695e16405def1",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQsquareLinked.lean",
+          "sha256": "c7792a1016c90448c4649dc283e06e85669a3f88e447cf086753395bfb467b1d",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQmagnormLinked.lean",
+          "sha256": "753b1285ef60dd8c3b0745533be87a30f0679468929949fac9d001f709c258fb",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQsolutionLinked.lean",
+          "sha256": "63c9810fa3204990c115499fb598c7ff7f822f4e994b2630642e4aa9053954bb",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxFinalLinked.lean",
+          "sha256": "effc3eb284da4663dd24f5c3e094cc52fd83b361b156975897b4d889c2873638",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxTerminalLinked.lean",
+          "sha256": "d478b854bba1d440c6d03a0c92958c04e784dfa8d027f40c0688b13b5b401029",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellNonsquareFormal.lean",
+          "sha256": "f9b176eb90e60b7021f7a08c7bd493279ce7d132836f2009c88954e8a442761c",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxCmonoFormal.lean",
+          "sha256": "e83c95fdd8a633f20f0eb61bbaa86d0bcd4fc1fc70923cd6e1bfd7b9bf416b6f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxEsmallFormal.lean",
+          "sha256": "b23eb35353bacda3b4e677b9f653b5bddb77694b69409ccc45b02b65a96c9a36",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxEratioFormal.lean",
+          "sha256": "ddf9b3160ae5e2816f5319948b3040937030c727084922ef8c5a6eea59f8de06",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxDbucketDupFormal.lean",
+          "sha256": "977638c17e8f175cd51f321f694954426e38b2e08ffec1697562b877d435fe09",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxDapproxFormal.lean",
+          "sha256": "401bf4914f6e1e674f0b0e43b21c1b275caf4e82c0764c66de81e676c4b77512",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxRdescentFormal.lean",
+          "sha256": "c3a7b06dd988113c20994042cd13e51397e3d6be0f18a23a80551ac100e11ab2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxRinductFormal.lean",
+          "sha256": "01864710ed36c41573bab92ab42ebc977f4e44ec07884358462bda1ad2e404b1",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxRratioFormal.lean",
+          "sha256": "fc818af6007c982ffba3e6e536a9bed3347410546ee2d1f662ded375e38fd13c",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxEunboundedFormal.lean",
+          "sha256": "13315d5594c700bcd71e288bccbb0e397257209812e3e14306e0e56030da60e5",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxCrecordFormal.lean",
+          "sha256": "3db012bfbea94a68249eeef002774ee3efa160b21bd430989e691584dfa10935",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxLboundFormal.lean",
+          "sha256": "3187eec8855364b3ab01dc2597c73d8799356d5b0bb51cf7e538bd00cb594ef8",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxClabelFormal.lean",
+          "sha256": "505b92b30b81c6cc758e5f5a2c1f6c71f165b18e406f33115c4fdbfb70b762a8",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxCcollisionFormal.lean",
+          "sha256": "de2525cf3a90b366687d3694a6c426e5a1cc669629a6f2d45fed3104baef8223",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxLinjFormal.lean",
+          "sha256": "2ad4ca349c86fb4bbef3cb808f348b59e5b8dd90f834786c94fe71ecc550becf",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxCsameFormal.lean",
+          "sha256": "7e0cdeda01fa151877c7b744e58f49cfbf3579da5e6333b15cac50c23008d4e6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQmodFormal.lean",
+          "sha256": "888d1c48898bc9cdf34c1398b08b84eeef611f7e3eb673ce171d0b1060c1650e",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQnormmodFormal.lean",
+          "sha256": "72fe0541dacbc5ac60ebad23e9f7702da1cc108497c4b0e528c1ed03013c419b",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQcrossFormal.lean",
+          "sha256": "7054cdb681b43ae4e4df351258a662b56453c26461cd4f638a316aa2a6488bda",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQcancelFormal.lean",
+          "sha256": "43dd42bb26cb4a9942d5e28d2f4e2cf12030b9afbf6a46a442db2149e150952a",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQnonzeroFormal.lean",
+          "sha256": "48a1be617d8ed2694e8e09b0cfb6639e7719d829d74e8b3b9bc3b3e51ed6c637",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQboundFormal.lean",
+          "sha256": "8545a609408221804ead43874250e20446fe42b6bb879933323bec1d8c0209db",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQmagnormFormal.lean",
+          "sha256": "a506b42988d551ae2b17b989badcbb222b295edc883f2dbe7a65d89802a12fd2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQsolutionFormal.lean",
+          "sha256": "35fe6416db45f4c4005fcd431169316a6f4bfb5b5170986675ca2186d50ca802",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxFinalFormal.lean",
+          "sha256": "024453f4a83528e65535431baf3229a75c5e700424ad29b93bfc32a8218d31cc",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/LegacyBlockSupport.lean",
+          "sha256": "1b455471f41f2e4b401b49f474286ca34182b2cc0e173f0e5eb2947612dd956d",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-pell-general-nonsquare-existence-cohort/native/PellNonsquareSupport.lean",
+          "sha256": "05ec2996211a8ebb4887d6af002acdb34cd3a9244afb3de9811e6b4ba2f7cd54",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/checked-pell-general-nonsquare-existence-cohort/components/terminal/evidence.json",
+        "task_path": "survey/checked-pell-general-nonsquare-existence-cohort/components/terminal/task.json",
+        "proof_path": "survey/checked-pell-general-nonsquare-existence-cohort/components/terminal/proof.json",
+        "replay_path": "survey/checked-pell-general-nonsquare-existence-cohort/components/terminal/Replay.lean",
+        "task_sha256": "f8ba106ec2436e527080ce63128da8cc5babba5c5552cab1343ebd4f8e83676f",
+        "proof_sha256": "fb2794ef69e189fdc92ea68cb5e0c880f88cc471d202edad260a3f52c63b6fe6",
+        "replay_sha256": "fd181b4a9bc2b1e3a6e65439a77f8477510e5f76454b96c632f11fe58d98d470",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "component_index_path": "survey/checked-pell-general-nonsquare-existence-cohort/component-index.json",
+        "component_index_sha256": "72acb17c206de6ba1fe0b0a7fc9767ba8fae3faf5ab6ff794edecf6e4480bc8c",
+        "composedArithmeticStatement": [
+          "and",
+          [
+            "and",
+            [
+              "all",
+              [
+                "all",
+                [
+                  "ex",
+                  [
+                    "ex",
+                    [
+                      "ex",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "lt",
+                            1,
+                            [
+                              "s",
+                              [
+                                "*",
+                                [
+                                  "s",
+                                  0
+                                ],
+                                [
+                                  "v",
+                                  0
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "ex",
+                            [
+                              "=",
+                              [
+                                "v",
+                                2
+                              ],
+                              [
+                                "+",
+                                [
+                                  "*",
+                                  [
+                                    "v",
+                                    0
+                                  ],
+                                  [
+                                    "s",
+                                    [
+                                      "*",
+                                      [
+                                        "s",
+                                        0
+                                      ],
+                                      [
+                                        "v",
+                                        1
+                                      ]
+                                    ]
+                                  ]
+                                ],
+                                1
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "and",
+                          [
+                            "all",
+                            [
+                              "all",
+                              [
+                                "imp",
+                                [
+                                  "lt",
+                                  [
+                                    "v",
+                                    1
+                                  ],
+                                  [
+                                    "v",
+                                    5
+                                  ]
+                                ],
+                                [
+                                  "imp",
+                                  [
+                                    "and",
+                                    [
+                                      "lt",
+                                      [
+                                        "v",
+                                        0
+                                      ],
+                                      [
+                                        "s",
+                                        [
+                                          "*",
+                                          [
+                                            "s",
+                                            [
+                                              "v",
+                                              1
+                                            ]
+                                          ],
+                                          [
+                                            "v",
+                                            2
+                                          ]
+                                        ]
+                                      ]
+                                    ],
+                                    [
+                                      "ex",
+                                      [
+                                        "=",
+                                        [
+                                          "v",
+                                          4
+                                        ],
+                                        [
+                                          "+",
+                                          [
+                                            "*",
+                                            [
+                                              "v",
+                                              0
+                                            ],
+                                            [
+                                              "s",
+                                              [
+                                                "*",
+                                                [
+                                                  "s",
+                                                  [
+                                                    "v",
+                                                    2
+                                                  ]
+                                                ],
+                                                [
+                                                  "v",
+                                                  3
+                                                ]
+                                              ]
+                                            ]
+                                          ],
+                                          [
+                                            "v",
+                                            1
+                                          ]
+                                        ]
+                                      ]
+                                    ]
+                                  ],
+                                  [
+                                    "and",
+                                    [
+                                      "lt",
+                                      [
+                                        "*",
+                                        [
+                                          "v",
+                                          0
+                                        ],
+                                        [
+                                          "v",
+                                          6
+                                        ]
+                                      ],
+                                      [
+                                        "s",
+                                        [
+                                          "*",
+                                          [
+                                            "s",
+                                            [
+                                              "s",
+                                              [
+                                                "v",
+                                                1
+                                              ]
+                                            ]
+                                          ],
+                                          [
+                                            "v",
+                                            2
+                                          ]
+                                        ]
+                                      ]
+                                    ],
+                                    [
+                                      "ex",
+                                      [
+                                        "=",
+                                        [
+                                          "v",
+                                          4
+                                        ],
+                                        [
+                                          "+",
+                                          [
+                                            "*",
+                                            [
+                                              "v",
+                                              0
+                                            ],
+                                            [
+                                              "s",
+                                              [
+                                                "*",
+                                                [
+                                                  "s",
+                                                  [
+                                                    "s",
+                                                    [
+                                                      "v",
+                                                      2
+                                                    ]
+                                                  ]
+                                                ],
+                                                [
+                                                  "v",
+                                                  3
+                                                ]
+                                              ]
+                                            ]
+                                          ],
+                                          [
+                                            "*",
+                                            [
+                                              "v",
+                                              1
+                                            ],
+                                            [
+                                              "v",
+                                              7
+                                            ]
+                                          ]
+                                        ]
+                                      ]
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "and",
+                            [
+                              "lt",
+                              [
+                                "v",
+                                2
+                              ],
+                              [
+                                "s",
+                                [
+                                  "*",
+                                  [
+                                    "s",
+                                    [
+                                      "v",
+                                      3
+                                    ]
+                                  ],
+                                  [
+                                    "v",
+                                    0
+                                  ]
+                                ]
+                              ]
+                            ],
+                            [
+                              "ex",
+                              [
+                                "=",
+                                [
+                                  "v",
+                                  2
+                                ],
+                                [
+                                  "+",
+                                  [
+                                    "*",
+                                    [
+                                      "v",
+                                      0
+                                    ],
+                                    [
+                                      "s",
+                                      [
+                                        "*",
+                                        [
+                                          "s",
+                                          [
+                                            "v",
+                                            4
+                                          ]
+                                        ],
+                                        [
+                                          "v",
+                                          1
+                                        ]
+                                      ]
+                                    ]
+                                  ],
+                                  [
+                                    "v",
+                                    3
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "and",
+              [
+                "all",
+                [
+                  "all",
+                  [
+                    "imp",
+                    [
+                      "ex",
+                      [
+                        "ex",
+                        [
+                          "and",
+                          [
+                            "and",
+                            [
+                              "lt",
+                              1,
+                              [
+                                "s",
+                                [
+                                  "*",
+                                  [
+                                    "s",
+                                    0
+                                  ],
+                                  [
+                                    "v",
+                                    0
+                                  ]
+                                ]
+                              ]
+                            ],
+                            [
+                              "ex",
+                              [
+                                "=",
+                                [
+                                  "v",
+                                  2
+                                ],
+                                [
+                                  "+",
+                                  [
+                                    "*",
+                                    [
+                                      "v",
+                                      0
+                                    ],
+                                    [
+                                      "s",
+                                      [
+                                        "*",
+                                        [
+                                          "s",
+                                          0
+                                        ],
+                                        [
+                                          "v",
+                                          1
+                                        ]
+                                      ]
+                                    ]
+                                  ],
+                                  1
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "and",
+                            [
+                              "all",
+                              [
+                                "all",
+                                [
+                                  "imp",
+                                  [
+                                    "lt",
+                                    [
+                                      "v",
+                                      1
+                                    ],
+                                    0
+                                  ],
+                                  [
+                                    "imp",
+                                    [
+                                      "and",
+                                      [
+                                        "lt",
+                                        [
+                                          "v",
+                                          0
+                                        ],
+                                        [
+                                          "s",
+                                          [
+                                            "*",
+                                            [
+                                              "s",
+                                              [
+                                                "v",
+                                                1
+                                              ]
+                                            ],
+                                            [
+                                              "v",
+                                              2
+                                            ]
+                                          ]
+                                        ]
+                                      ],
+                                      [
+                                        "ex",
+                                        [
+                                          "=",
+                                          [
+                                            "v",
+                                            4
+                                          ],
+                                          [
+                                            "+",
+                                            [
+                                              "*",
+                                              [
+                                                "v",
+                                                0
+                                              ],
+                                              [
+                                                "s",
+                                                [
+                                                  "*",
+                                                  [
+                                                    "s",
+                                                    [
+                                                      "v",
+                                                      2
+                                                    ]
+                                                  ],
+                                                  [
+                                                    "v",
+                                                    3
+                                                  ]
+                                                ]
+                                              ]
+                                            ],
+                                            [
+                                              "v",
+                                              1
+                                            ]
+                                          ]
+                                        ]
+                                      ]
+                                    ],
+                                    [
+                                      "and",
+                                      [
+                                        "lt",
+                                        [
+                                          "*",
+                                          [
+                                            "v",
+                                            0
+                                          ],
+                                          [
+                                            "v",
+                                            5
+                                          ]
+                                        ],
+                                        [
+                                          "s",
+                                          [
+                                            "*",
+                                            [
+                                              "s",
+                                              [
+                                                "s",
+                                                [
+                                                  "v",
+                                                  1
+                                                ]
+                                              ]
+                                            ],
+                                            [
+                                              "v",
+                                              2
+                                            ]
+                                          ]
+                                        ]
+                                      ],
+                                      [
+                                        "ex",
+                                        [
+                                          "=",
+                                          [
+                                            "v",
+                                            4
+                                          ],
+                                          [
+                                            "+",
+                                            [
+                                              "*",
+                                              [
+                                                "v",
+                                                0
+                                              ],
+                                              [
+                                                "s",
+                                                [
+                                                  "*",
+                                                  [
+                                                    "s",
+                                                    [
+                                                      "s",
+                                                      [
+                                                        "v",
+                                                        2
+                                                      ]
+                                                    ]
+                                                  ],
+                                                  [
+                                                    "v",
+                                                    3
+                                                  ]
+                                                ]
+                                              ]
+                                            ],
+                                            [
+                                              "*",
+                                              [
+                                                "v",
+                                                1
+                                              ],
+                                              [
+                                                "v",
+                                                6
+                                              ]
+                                            ]
+                                          ]
+                                        ]
+                                      ]
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ],
+                            [
+                              "and",
+                              [
+                                "lt",
+                                [
+                                  "v",
+                                  2
+                                ],
+                                [
+                                  "s",
+                                  [
+                                    "*",
+                                    [
+                                      "s",
+                                      0
+                                    ],
+                                    [
+                                      "v",
+                                      0
+                                    ]
+                                  ]
+                                ]
+                              ],
+                              [
+                                "ex",
+                                [
+                                  "=",
+                                  [
+                                    "v",
+                                    2
+                                  ],
+                                  [
+                                    "+",
+                                    [
+                                      "*",
+                                      [
+                                        "v",
+                                        0
+                                      ],
+                                      [
+                                        "s",
+                                        [
+                                          "*",
+                                          [
+                                            "s",
+                                            0
+                                          ],
+                                          [
+                                            "v",
+                                            1
+                                          ]
+                                        ]
+                                      ]
+                                    ],
+                                    [
+                                      "v",
+                                      3
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "=",
+                      [
+                        "v",
+                        0
+                      ],
+                      1
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "all",
+                [
+                  "all",
+                  [
+                    "all",
+                    [
+                      "all",
+                      [
+                        "imp",
+                        [
+                          "ex",
+                          [
+                            "ex",
+                            [
+                              "and",
+                              [
+                                "and",
+                                [
+                                  "lt",
+                                  1,
+                                  [
+                                    "s",
+                                    [
+                                      "*",
+                                      [
+                                        "s",
+                                        0
+                                      ],
+                                      [
+                                        "v",
+                                        0
+                                      ]
+                                    ]
+                                  ]
+                                ],
+                                [
+                                  "ex",
+                                  [
+                                    "=",
+                                    [
+                                      "v",
+                                      2
+                                    ],
+                                    [
+                                      "+",
+                                      [
+                                        "*",
+                                        [
+                                          "v",
+                                          0
+                                        ],
+                                        [
+                                          "s",
+                                          [
+                                            "*",
+                                            [
+                                              "s",
+                                              0
+                                            ],
+                                            [
+                                              "v",
+                                              1
+                                            ]
+                                          ]
+                                        ]
+                                      ],
+                                      1
+                                    ]
+                                  ]
+                                ]
+                              ],
+                              [
+                                "and",
+                                [
+                                  "all",
+                                  [
+                                    "all",
+                                    [
+                                      "imp",
+                                      [
+                                        "lt",
+                                        [
+                                          "v",
+                                          1
+                                        ],
+                                        [
+                                          "v",
+                                          6
+                                        ]
+                                      ],
+                                      [
+                                        "imp",
+                                        [
+                                          "and",
+                                          [
+                                            "lt",
+                                            [
+                                              "v",
+                                              0
+                                            ],
+                                            [
+                                              "s",
+                                              [
+                                                "*",
+                                                [
+                                                  "s",
+                                                  [
+                                                    "v",
+                                                    1
+                                                  ]
+                                                ],
+                                                [
+                                                  "v",
+                                                  2
+                                                ]
+                                              ]
+                                            ]
+                                          ],
+                                          [
+                                            "ex",
+                                            [
+                                              "=",
+                                              [
+                                                "v",
+                                                4
+                                              ],
+                                              [
+                                                "+",
+                                                [
+                                                  "*",
+                                                  [
+                                                    "v",
+                                                    0
+                                                  ],
+                                                  [
+                                                    "s",
+                                                    [
+                                                      "*",
+                                                      [
+                                                        "s",
+                                                        [
+                                                          "v",
+                                                          2
+                                                        ]
+                                                      ],
+                                                      [
+                                                        "v",
+                                                        3
+                                                      ]
+                                                    ]
+                                                  ]
+                                                ],
+                                                [
+                                                  "v",
+                                                  1
+                                                ]
+                                              ]
+                                            ]
+                                          ]
+                                        ],
+                                        [
+                                          "and",
+                                          [
+                                            "lt",
+                                            [
+                                              "*",
+                                              [
+                                                "v",
+                                                0
+                                              ],
+                                              [
+                                                "v",
+                                                7
+                                              ]
+                                            ],
+                                            [
+                                              "s",
+                                              [
+                                                "*",
+                                                [
+                                                  "s",
+                                                  [
+                                                    "s",
+                                                    [
+                                                      "v",
+                                                      1
+                                                    ]
+                                                  ]
+                                                ],
+                                                [
+                                                  "v",
+                                                  2
+                                                ]
+                                              ]
+                                            ]
+                                          ],
+                                          [
+                                            "ex",
+                                            [
+                                              "=",
+                                              [
+                                                "v",
+                                                4
+                                              ],
+                                              [
+                                                "+",
+                                                [
+                                                  "*",
+                                                  [
+                                                    "v",
+                                                    0
+                                                  ],
+                                                  [
+                                                    "s",
+                                                    [
+                                                      "*",
+                                                      [
+                                                        "s",
+                                                        [
+                                                          "s",
+                                                          [
+                                                            "v",
+                                                            2
+                                                          ]
+                                                        ]
+                                                      ],
+                                                      [
+                                                        "v",
+                                                        3
+                                                      ]
+                                                    ]
+                                                  ]
+                                                ],
+                                                [
+                                                  "*",
+                                                  [
+                                                    "v",
+                                                    1
+                                                  ],
+                                                  [
+                                                    "v",
+                                                    8
+                                                  ]
+                                                ]
+                                              ]
+                                            ]
+                                          ]
+                                        ]
+                                      ]
+                                    ]
+                                  ]
+                                ],
+                                [
+                                  "and",
+                                  [
+                                    "lt",
+                                    [
+                                      "v",
+                                      3
+                                    ],
+                                    [
+                                      "s",
+                                      [
+                                        "*",
+                                        [
+                                          "s",
+                                          [
+                                            "v",
+                                            4
+                                          ]
+                                        ],
+                                        [
+                                          "v",
+                                          0
+                                        ]
+                                      ]
+                                    ]
+                                  ],
+                                  [
+                                    "ex",
+                                    [
+                                      "=",
+                                      [
+                                        "v",
+                                        2
+                                      ],
+                                      [
+                                        "+",
+                                        [
+                                          "*",
+                                          [
+                                            "v",
+                                            0
+                                          ],
+                                          [
+                                            "s",
+                                            [
+                                              "*",
+                                              [
+                                                "s",
+                                                [
+                                                  "v",
+                                                  5
+                                                ]
+                                              ],
+                                              [
+                                                "v",
+                                                1
+                                              ]
+                                            ]
+                                          ]
+                                        ],
+                                        [
+                                          "v",
+                                          4
+                                        ]
+                                      ]
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "imp",
+                          [
+                            "ex",
+                            [
+                              "ex",
+                              [
+                                "and",
+                                [
+                                  "and",
+                                  [
+                                    "lt",
+                                    1,
+                                    [
+                                      "s",
+                                      [
+                                        "*",
+                                        [
+                                          "s",
+                                          0
+                                        ],
+                                        [
+                                          "v",
+                                          0
+                                        ]
+                                      ]
+                                    ]
+                                  ],
+                                  [
+                                    "ex",
+                                    [
+                                      "=",
+                                      [
+                                        "v",
+                                        2
+                                      ],
+                                      [
+                                        "+",
+                                        [
+                                          "*",
+                                          [
+                                            "v",
+                                            0
+                                          ],
+                                          [
+                                            "s",
+                                            [
+                                              "*",
+                                              [
+                                                "s",
+                                                0
+                                              ],
+                                              [
+                                                "v",
+                                                1
+                                              ]
+                                            ]
+                                          ]
+                                        ],
+                                        1
+                                      ]
+                                    ]
+                                  ]
+                                ],
+                                [
+                                  "and",
+                                  [
+                                    "all",
+                                    [
+                                      "all",
+                                      [
+                                        "imp",
+                                        [
+                                          "lt",
+                                          [
+                                            "v",
+                                            1
+                                          ],
+                                          [
+                                            "s",
+                                            [
+                                              "v",
+                                              6
+                                            ]
+                                          ]
+                                        ],
+                                        [
+                                          "imp",
+                                          [
+                                            "and",
+                                            [
+                                              "lt",
+                                              [
+                                                "v",
+                                                0
+                                              ],
+                                              [
+                                                "s",
+                                                [
+                                                  "*",
+                                                  [
+                                                    "s",
+                                                    [
+                                                      "v",
+                                                      1
+                                                    ]
+                                                  ],
+                                                  [
+                                                    "v",
+                                                    2
+                                                  ]
+                                                ]
+                                              ]
+                                            ],
+                                            [
+                                              "ex",
+                                              [
+                                                "=",
+                                                [
+                                                  "v",
+                                                  4
+                                                ],
+                                                [
+                                                  "+",
+                                                  [
+                                                    "*",
+                                                    [
+                                                      "v",
+                                                      0
+                                                    ],
+                                                    [
+                                                      "s",
+                                                      [
+                                                        "*",
+                                                        [
+                                                          "s",
+                                                          [
+                                                            "v",
+                                                            2
+                                                          ]
+                                                        ],
+                                                        [
+                                                          "v",
+                                                          3
+                                                        ]
+                                                      ]
+                                                    ]
+                                                  ],
+                                                  [
+                                                    "v",
+                                                    1
+                                                  ]
+                                                ]
+                                              ]
+                                            ]
+                                          ],
+                                          [
+                                            "and",
+                                            [
+                                              "lt",
+                                              [
+                                                "*",
+                                                [
+                                                  "v",
+                                                  0
+                                                ],
+                                                [
+                                                  "v",
+                                                  7
+                                                ]
+                                              ],
+                                              [
+                                                "s",
+                                                [
+                                                  "*",
+                                                  [
+                                                    "s",
+                                                    [
+                                                      "s",
+                                                      [
+                                                        "v",
+                                                        1
+                                                      ]
+                                                    ]
+                                                  ],
+                                                  [
+                                                    "v",
+                                                    2
+                                                  ]
+                                                ]
+                                              ]
+                                            ],
+                                            [
+                                              "ex",
+                                              [
+                                                "=",
+                                                [
+                                                  "v",
+                                                  4
+                                                ],
+                                                [
+                                                  "+",
+                                                  [
+                                                    "*",
+                                                    [
+                                                      "v",
+                                                      0
+                                                    ],
+                                                    [
+                                                      "s",
+                                                      [
+                                                        "*",
+                                                        [
+                                                          "s",
+                                                          [
+                                                            "s",
+                                                            [
+                                                              "v",
+                                                              2
+                                                            ]
+                                                          ]
+                                                        ],
+                                                        [
+                                                          "v",
+                                                          3
+                                                        ]
+                                                      ]
+                                                    ]
+                                                  ],
+                                                  [
+                                                    "*",
+                                                    [
+                                                      "v",
+                                                      1
+                                                    ],
+                                                    [
+                                                      "v",
+                                                      8
+                                                    ]
+                                                  ]
+                                                ]
+                                              ]
+                                            ]
+                                          ]
+                                        ]
+                                      ]
+                                    ]
+                                  ],
+                                  [
+                                    "and",
+                                    [
+                                      "lt",
+                                      [
+                                        "v",
+                                        2
+                                      ],
+                                      [
+                                        "s",
+                                        [
+                                          "*",
+                                          [
+                                            "s",
+                                            [
+                                              "s",
+                                              [
+                                                "v",
+                                                4
+                                              ]
+                                            ]
+                                          ],
+                                          [
+                                            "v",
+                                            0
+                                          ]
+                                        ]
+                                      ]
+                                    ],
+                                    [
+                                      "ex",
+                                      [
+                                        "=",
+                                        [
+                                          "v",
+                                          2
+                                        ],
+                                        [
+                                          "+",
+                                          [
+                                            "*",
+                                            [
+                                              "v",
+                                              0
+                                            ],
+                                            [
+                                              "s",
+                                              [
+                                                "*",
+                                                [
+                                                  "s",
+                                                  [
+                                                    "s",
+                                                    [
+                                                      "v",
+                                                      5
+                                                    ]
+                                                  ]
+                                                ],
+                                                [
+                                                  "v",
+                                                  1
+                                                ]
+                                              ]
+                                            ]
+                                          ],
+                                          [
+                                            "v",
+                                            3
+                                          ]
+                                        ]
+                                      ]
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "=",
+                            [
+                              "v",
+                              0
+                            ],
+                            [
+                              "*",
+                              [
+                                "v",
+                                1
+                              ],
+                              [
+                                "v",
+                                3
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "all",
+            [
+              "all",
+              [
+                "imp",
+                [
+                  "lt",
+                  0,
+                  [
+                    "v",
+                    1
+                  ]
+                ],
+                [
+                  "imp",
+                  [
+                    "all",
+                    [
+                      "not",
+                      [
+                        "=",
+                        [
+                          "v",
+                          2
+                        ],
+                        [
+                          "*",
+                          [
+                            "v",
+                            0
+                          ],
+                          [
+                            "v",
+                            0
+                          ]
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "imp",
+                    [
+                      "ex",
+                      [
+                        "and",
+                        [
+                          "ex",
+                          [
+                            "ex",
+                            [
+                              "and",
+                              [
+                                "and",
+                                [
+                                  "lt",
+                                  1,
+                                  [
+                                    "s",
+                                    [
+                                      "*",
+                                      [
+                                        "s",
+                                        0
+                                      ],
+                                      [
+                                        "v",
+                                        0
+                                      ]
+                                    ]
+                                  ]
+                                ],
+                                [
+                                  "ex",
+                                  [
+                                    "=",
+                                    [
+                                      "v",
+                                      2
+                                    ],
+                                    [
+                                      "+",
+                                      [
+                                        "*",
+                                        [
+                                          "v",
+                                          0
+                                        ],
+                                        [
+                                          "s",
+                                          [
+                                            "*",
+                                            [
+                                              "s",
+                                              0
+                                            ],
+                                            [
+                                              "v",
+                                              1
+                                            ]
+                                          ]
+                                        ]
+                                      ],
+                                      1
+                                    ]
+                                  ]
+                                ]
+                              ],
+                              [
+                                "and",
+                                [
+                                  "all",
+                                  [
+                                    "all",
+                                    [
+                                      "imp",
+                                      [
+                                        "lt",
+                                        [
+                                          "v",
+                                          1
+                                        ],
+                                        [
+                                          "s",
+                                          [
+                                            "*",
+                                            [
+                                              "+",
+                                              [
+                                                "*",
+                                                4,
+                                                [
+                                                  "v",
+                                                  6
+                                                ]
+                                              ],
+                                              2
+                                            ],
+                                            [
+                                              "*",
+                                              [
+                                                "+",
+                                                [
+                                                  "*",
+                                                  4,
+                                                  [
+                                                    "v",
+                                                    6
+                                                  ]
+                                                ],
+                                                2
+                                              ],
+                                              [
+                                                "*",
+                                                [
+                                                  "+",
+                                                  [
+                                                    "*",
+                                                    4,
+                                                    [
+                                                      "v",
+                                                      6
+                                                    ]
+                                                  ],
+                                                  2
+                                                ],
+                                                [
+                                                  "+",
+                                                  [
+                                                    "*",
+                                                    4,
+                                                    [
+                                                      "v",
+                                                      6
+                                                    ]
+                                                  ],
+                                                  2
+                                                ]
+                                              ]
+                                            ]
+                                          ]
+                                        ]
+                                      ],
+                                      [
+                                        "imp",
+                                        [
+                                          "and",
+                                          [
+                                            "lt",
+                                            [
+                                              "v",
+                                              0
+                                            ],
+                                            [
+                                              "s",
+                                              [
+                                                "*",
+                                                [
+                                                  "s",
+                                                  [
+                                                    "v",
+                                                    1
+                                                  ]
+                                                ],
+                                                [
+                                                  "v",
+                                                  2
+                                                ]
+                                              ]
+                                            ]
+                                          ],
+                                          [
+                                            "ex",
+                                            [
+                                              "=",
+                                              [
+                                                "v",
+                                                4
+                                              ],
+                                              [
+                                                "+",
+                                                [
+                                                  "*",
+                                                  [
+                                                    "v",
+                                                    0
+                                                  ],
+                                                  [
+                                                    "s",
+                                                    [
+                                                      "*",
+                                                      [
+                                                        "s",
+                                                        [
+                                                          "v",
+                                                          2
+                                                        ]
+                                                      ],
+                                                      [
+                                                        "v",
+                                                        3
+                                                      ]
+                                                    ]
+                                                  ]
+                                                ],
+                                                [
+                                                  "v",
+                                                  1
+                                                ]
+                                              ]
+                                            ]
+                                          ]
+                                        ],
+                                        [
+                                          "and",
+                                          [
+                                            "lt",
+                                            [
+                                              "*",
+                                              [
+                                                "v",
+                                                0
+                                              ],
+                                              3
+                                            ],
+                                            [
+                                              "s",
+                                              [
+                                                "*",
+                                                [
+                                                  "s",
+                                                  [
+                                                    "s",
+                                                    [
+                                                      "v",
+                                                      1
+                                                    ]
+                                                  ]
+                                                ],
+                                                [
+                                                  "v",
+                                                  2
+                                                ]
+                                              ]
+                                            ]
+                                          ],
+                                          [
+                                            "ex",
+                                            [
+                                              "=",
+                                              [
+                                                "v",
+                                                4
+                                              ],
+                                              [
+                                                "+",
+                                                [
+                                                  "*",
+                                                  [
+                                                    "v",
+                                                    0
+                                                  ],
+                                                  [
+                                                    "s",
+                                                    [
+                                                      "*",
+                                                      [
+                                                        "s",
+                                                        [
+                                                          "s",
+                                                          [
+                                                            "v",
+                                                            2
+                                                          ]
+                                                        ]
+                                                      ],
+                                                      [
+                                                        "v",
+                                                        3
+                                                      ]
+                                                    ]
+                                                  ]
+                                                ],
+                                                [
+                                                  "*",
+                                                  [
+                                                    "v",
+                                                    1
+                                                  ],
+                                                  3
+                                                ]
+                                              ]
+                                            ]
+                                          ]
+                                        ]
+                                      ]
+                                    ]
+                                  ]
+                                ],
+                                [
+                                  "and",
+                                  [
+                                    "lt",
+                                    [
+                                      "v",
+                                      2
+                                    ],
+                                    [
+                                      "s",
+                                      [
+                                        "*",
+                                        [
+                                          "s",
+                                          [
+                                            "s",
+                                            [
+                                              "*",
+                                              [
+                                                "+",
+                                                [
+                                                  "*",
+                                                  4,
+                                                  [
+                                                    "v",
+                                                    4
+                                                  ]
+                                                ],
+                                                2
+                                              ],
+                                              [
+                                                "*",
+                                                [
+                                                  "+",
+                                                  [
+                                                    "*",
+                                                    4,
+                                                    [
+                                                      "v",
+                                                      4
+                                                    ]
+                                                  ],
+                                                  2
+                                                ],
+                                                [
+                                                  "*",
+                                                  [
+                                                    "+",
+                                                    [
+                                                      "*",
+                                                      4,
+                                                      [
+                                                        "v",
+                                                        4
+                                                      ]
+                                                    ],
+                                                    2
+                                                  ],
+                                                  [
+                                                    "+",
+                                                    [
+                                                      "*",
+                                                      4,
+                                                      [
+                                                        "v",
+                                                        4
+                                                      ]
+                                                    ],
+                                                    2
+                                                  ]
+                                                ]
+                                              ]
+                                            ]
+                                          ]
+                                        ],
+                                        [
+                                          "v",
+                                          0
+                                        ]
+                                      ]
+                                    ]
+                                  ],
+                                  [
+                                    "ex",
+                                    [
+                                      "=",
+                                      [
+                                        "v",
+                                        2
+                                      ],
+                                      [
+                                        "+",
+                                        [
+                                          "*",
+                                          [
+                                            "v",
+                                            0
+                                          ],
+                                          [
+                                            "s",
+                                            [
+                                              "*",
+                                              [
+                                                "s",
+                                                [
+                                                  "s",
+                                                  [
+                                                    "*",
+                                                    [
+                                                      "+",
+                                                      [
+                                                        "*",
+                                                        4,
+                                                        [
+                                                          "v",
+                                                          5
+                                                        ]
+                                                      ],
+                                                      2
+                                                    ],
+                                                    [
+                                                      "*",
+                                                      [
+                                                        "+",
+                                                        [
+                                                          "*",
+                                                          4,
+                                                          [
+                                                            "v",
+                                                            5
+                                                          ]
+                                                        ],
+                                                        2
+                                                      ],
+                                                      [
+                                                        "*",
+                                                        [
+                                                          "+",
+                                                          [
+                                                            "*",
+                                                            4,
+                                                            [
+                                                              "v",
+                                                              5
+                                                            ]
+                                                          ],
+                                                          2
+                                                        ],
+                                                        [
+                                                          "+",
+                                                          [
+                                                            "*",
+                                                            4,
+                                                            [
+                                                              "v",
+                                                              5
+                                                            ]
+                                                          ],
+                                                          2
+                                                        ]
+                                                      ]
+                                                    ]
+                                                  ]
+                                                ]
+                                              ],
+                                              [
+                                                "v",
+                                                1
+                                              ]
+                                            ]
+                                          ]
+                                        ],
+                                        [
+                                          "v",
+                                          3
+                                        ]
+                                      ]
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "ex",
+                          [
+                            "ex",
+                            [
+                              "and",
+                              [
+                                "and",
+                                [
+                                  "lt",
+                                  1,
+                                  [
+                                    "s",
+                                    [
+                                      "*",
+                                      [
+                                        "s",
+                                        0
+                                      ],
+                                      [
+                                        "v",
+                                        0
+                                      ]
+                                    ]
+                                  ]
+                                ],
+                                [
+                                  "ex",
+                                  [
+                                    "=",
+                                    [
+                                      "v",
+                                      2
+                                    ],
+                                    [
+                                      "+",
+                                      [
+                                        "*",
+                                        [
+                                          "v",
+                                          0
+                                        ],
+                                        [
+                                          "s",
+                                          [
+                                            "*",
+                                            [
+                                              "s",
+                                              0
+                                            ],
+                                            [
+                                              "v",
+                                              1
+                                            ]
+                                          ]
+                                        ]
+                                      ],
+                                      1
+                                    ]
+                                  ]
+                                ]
+                              ],
+                              [
+                                "and",
+                                [
+                                  "all",
+                                  [
+                                    "all",
+                                    [
+                                      "imp",
+                                      [
+                                        "lt",
+                                        [
+                                          "v",
+                                          1
+                                        ],
+                                        [
+                                          "v",
+                                          4
+                                        ]
+                                      ],
+                                      [
+                                        "imp",
+                                        [
+                                          "and",
+                                          [
+                                            "lt",
+                                            [
+                                              "v",
+                                              0
+                                            ],
+                                            [
+                                              "s",
+                                              [
+                                                "*",
+                                                [
+                                                  "s",
+                                                  [
+                                                    "v",
+                                                    1
+                                                  ]
+                                                ],
+                                                [
+                                                  "v",
+                                                  2
+                                                ]
+                                              ]
+                                            ]
+                                          ],
+                                          [
+                                            "ex",
+                                            [
+                                              "=",
+                                              [
+                                                "v",
+                                                4
+                                              ],
+                                              [
+                                                "+",
+                                                [
+                                                  "*",
+                                                  [
+                                                    "v",
+                                                    0
+                                                  ],
+                                                  [
+                                                    "s",
+                                                    [
+                                                      "*",
+                                                      [
+                                                        "s",
+                                                        [
+                                                          "v",
+                                                          2
+                                                        ]
+                                                      ],
+                                                      [
+                                                        "v",
+                                                        3
+                                                      ]
+                                                    ]
+                                                  ]
+                                                ],
+                                                [
+                                                  "v",
+                                                  1
+                                                ]
+                                              ]
+                                            ]
+                                          ]
+                                        ],
+                                        [
+                                          "and",
+                                          [
+                                            "lt",
+                                            [
+                                              "*",
+                                              [
+                                                "v",
+                                                0
+                                              ],
+                                              [
+                                                "+",
+                                                [
+                                                  "*",
+                                                  4,
+                                                  [
+                                                    "v",
+                                                    6
+                                                  ]
+                                                ],
+                                                5
+                                              ]
+                                            ],
+                                            [
+                                              "s",
+                                              [
+                                                "*",
+                                                [
+                                                  "s",
+                                                  [
+                                                    "s",
+                                                    [
+                                                      "v",
+                                                      1
+                                                    ]
+                                                  ]
+                                                ],
+                                                [
+                                                  "v",
+                                                  2
+                                                ]
+                                              ]
+                                            ]
+                                          ],
+                                          [
+                                            "ex",
+                                            [
+                                              "=",
+                                              [
+                                                "v",
+                                                4
+                                              ],
+                                              [
+                                                "+",
+                                                [
+                                                  "*",
+                                                  [
+                                                    "v",
+                                                    0
+                                                  ],
+                                                  [
+                                                    "s",
+                                                    [
+                                                      "*",
+                                                      [
+                                                        "s",
+                                                        [
+                                                          "s",
+                                                          [
+                                                            "v",
+                                                            2
+                                                          ]
+                                                        ]
+                                                      ],
+                                                      [
+                                                        "v",
+                                                        3
+                                                      ]
+                                                    ]
+                                                  ]
+                                                ],
+                                                [
+                                                  "*",
+                                                  [
+                                                    "v",
+                                                    1
+                                                  ],
+                                                  [
+                                                    "+",
+                                                    [
+                                                      "*",
+                                                      4,
+                                                      [
+                                                        "v",
+                                                        7
+                                                      ]
+                                                    ],
+                                                    5
+                                                  ]
+                                                ]
+                                              ]
+                                            ]
+                                          ]
+                                        ]
+                                      ]
+                                    ]
+                                  ]
+                                ],
+                                [
+                                  "and",
+                                  [
+                                    "lt",
+                                    [
+                                      "v",
+                                      3
+                                    ],
+                                    [
+                                      "s",
+                                      [
+                                        "*",
+                                        [
+                                          "s",
+                                          [
+                                            "v",
+                                            2
+                                          ]
+                                        ],
+                                        [
+                                          "v",
+                                          0
+                                        ]
+                                      ]
+                                    ]
+                                  ],
+                                  [
+                                    "ex",
+                                    [
+                                      "=",
+                                      [
+                                        "v",
+                                        2
+                                      ],
+                                      [
+                                        "+",
+                                        [
+                                          "*",
+                                          [
+                                            "v",
+                                            0
+                                          ],
+                                          [
+                                            "s",
+                                            [
+                                              "*",
+                                              [
+                                                "s",
+                                                [
+                                                  "v",
+                                                  3
+                                                ]
+                                              ],
+                                              [
+                                                "v",
+                                                1
+                                              ]
+                                            ]
+                                          ]
+                                        ],
+                                        [
+                                          "v",
+                                          4
+                                        ]
+                                      ]
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "ex",
+                      [
+                        "ex",
+                        [
+                          "and",
+                          [
+                            "le",
+                            [
+                              "v",
+                              1
+                            ],
+                            [
+                              "*",
+                              [
+                                "+",
+                                [
+                                  "+",
+                                  [
+                                    "*",
+                                    [
+                                      "v",
+                                      3
+                                    ],
+                                    [
+                                      "v",
+                                      3
+                                    ]
+                                  ],
+                                  [
+                                    "*",
+                                    2,
+                                    [
+                                      "v",
+                                      3
+                                    ]
+                                  ]
+                                ],
+                                2
+                              ],
+                              [
+                                "*",
+                                [
+                                  "v",
+                                  2
+                                ],
+                                [
+                                  "v",
+                                  2
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "and",
+                            [
+                              "le",
+                              [
+                                "v",
+                                0
+                              ],
+                              [
+                                "*",
+                                [
+                                  "+",
+                                  [
+                                    "+",
+                                    [
+                                      "*",
+                                      [
+                                        "v",
+                                        3
+                                      ],
+                                      [
+                                        "v",
+                                        3
+                                      ]
+                                    ],
+                                    [
+                                      "*",
+                                      2,
+                                      [
+                                        "v",
+                                        3
+                                      ]
+                                    ]
+                                  ],
+                                  2
+                                ],
+                                [
+                                  "*",
+                                  [
+                                    "v",
+                                    2
+                                  ],
+                                  [
+                                    "v",
+                                    2
+                                  ]
+                                ]
+                              ]
+                            ],
+                            [
+                              "and",
+                              [
+                                "lt",
+                                0,
+                                [
+                                  "v",
+                                  0
+                                ]
+                              ],
+                              [
+                                "=",
+                                [
+                                  "*",
+                                  [
+                                    "v",
+                                    1
+                                  ],
+                                  [
+                                    "v",
+                                    1
+                                  ]
+                                ],
+                                [
+                                  "+",
+                                  [
+                                    "*",
+                                    [
+                                      "v",
+                                      3
+                                    ],
+                                    [
+                                      "*",
+                                      [
+                                        "v",
+                                        0
+                                      ],
+                                      [
+                                        "v",
+                                        0
+                                      ]
+                                    ]
+                                  ],
+                                  1
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "formal_derivation_file": "survey/checked-pell-general-nonsquare-existence-cohort/PellNonsquareFormal.lean",
+        "formal_derivation_sha256": "f9b176eb90e60b7021f7a08c7bd493279ce7d132836f2009c88954e8a442761c",
+        "formal_derivation": "Peanlib.PellNonsquareFormal.fullDerivation",
+        "formal_negative_export": "Peanlib.PellNonsquareFormal.exportedNegative",
+        "formal_derivation_report_path": "survey/checked-pell-general-nonsquare-existence-cohort/PellNonsquareFormal.audit.txt",
+        "formal_derivation_report_sha256": "fac66b3dbbc679e35c7dff7230bcad78ee4a510b308f98561c309fe220b57ebf",
+        "formal_support_files": [
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxCmonoFormal.lean",
+            "sha256": "e83c95fdd8a633f20f0eb61bbaa86d0bcd4fc1fc70923cd6e1bfd7b9bf416b6f"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxEsmallFormal.lean",
+            "sha256": "b23eb35353bacda3b4e677b9f653b5bddb77694b69409ccc45b02b65a96c9a36"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxEratioFormal.lean",
+            "sha256": "ddf9b3160ae5e2816f5319948b3040937030c727084922ef8c5a6eea59f8de06"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxDbucketDupFormal.lean",
+            "sha256": "977638c17e8f175cd51f321f694954426e38b2e08ffec1697562b877d435fe09"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxDapproxFormal.lean",
+            "sha256": "401bf4914f6e1e674f0b0e43b21c1b275caf4e82c0764c66de81e676c4b77512"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxRdescentFormal.lean",
+            "sha256": "c3a7b06dd988113c20994042cd13e51397e3d6be0f18a23a80551ac100e11ab2"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxRinductFormal.lean",
+            "sha256": "01864710ed36c41573bab92ab42ebc977f4e44ec07884358462bda1ad2e404b1"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxRratioFormal.lean",
+            "sha256": "fc818af6007c982ffba3e6e536a9bed3347410546ee2d1f662ded375e38fd13c"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxEunboundedFormal.lean",
+            "sha256": "13315d5594c700bcd71e288bccbb0e397257209812e3e14306e0e56030da60e5"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxCrecordFormal.lean",
+            "sha256": "3db012bfbea94a68249eeef002774ee3efa160b21bd430989e691584dfa10935"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxLboundFormal.lean",
+            "sha256": "3187eec8855364b3ab01dc2597c73d8799356d5b0bb51cf7e538bd00cb594ef8"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxClabelFormal.lean",
+            "sha256": "505b92b30b81c6cc758e5f5a2c1f6c71f165b18e406f33115c4fdbfb70b762a8"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxCcollisionFormal.lean",
+            "sha256": "de2525cf3a90b366687d3694a6c426e5a1cc669629a6f2d45fed3104baef8223"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxLinjFormal.lean",
+            "sha256": "2ad4ca349c86fb4bbef3cb808f348b59e5b8dd90f834786c94fe71ecc550becf"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxCsameFormal.lean",
+            "sha256": "7e0cdeda01fa151877c7b744e58f49cfbf3579da5e6333b15cac50c23008d4e6"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQmodFormal.lean",
+            "sha256": "888d1c48898bc9cdf34c1398b08b84eeef611f7e3eb673ce171d0b1060c1650e"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQnormmodFormal.lean",
+            "sha256": "72fe0541dacbc5ac60ebad23e9f7702da1cc108497c4b0e528c1ed03013c419b"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQcrossFormal.lean",
+            "sha256": "7054cdb681b43ae4e4df351258a662b56453c26461cd4f638a316aa2a6488bda"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQcancelFormal.lean",
+            "sha256": "43dd42bb26cb4a9942d5e28d2f4e2cf12030b9afbf6a46a442db2149e150952a"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQnonzeroFormal.lean",
+            "sha256": "48a1be617d8ed2694e8e09b0cfb6639e7719d829d74e8b3b9bc3b3e51ed6c637"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQboundFormal.lean",
+            "sha256": "8545a609408221804ead43874250e20446fe42b6bb879933323bec1d8c0209db"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQmagnormFormal.lean",
+            "sha256": "a506b42988d551ae2b17b989badcbb222b295edc883f2dbe7a65d89802a12fd2"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxQsolutionFormal.lean",
+            "sha256": "35fe6416db45f4c4005fcd431169316a6f4bfb5b5170986675ca2186d50ca802"
+          },
+          {
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/PellApproxFinalFormal.lean",
+            "sha256": "024453f4a83528e65535431baf3229a75c5e700424ad29b93bfc32a8218d31cc"
+          }
+        ],
+        "compositionPrelude": {
+          "kind": "stock-core-v1",
+          "coreSha256": "b346ecd4fee5fb0135b2b53a899c42d7b95799ab23938b42dd4b5115538da71e",
+          "legacyBlock": {
+            "sourceKey": "ctable",
+            "path": "survey/checked-pell-general-nonsquare-existence-cohort/LegacyBlockSupport.lean",
+            "sha256": "1b455471f41f2e4b401b49f474286ca34182b2cc0e173f0e5eb2947612dd956d",
+            "audit_report_path": "survey/checked-pell-general-nonsquare-existence-cohort/LegacyBlockSupport.audit.txt",
+            "audit_report_sha256": "00f4e2f29ed3edd620deb193eb0a4b45a954704d0a5c83ba0fd16c48235c30aa",
+            "pinned_source_path": "survey/checked-pell-general-nonsquare-existence-cohort/OfficialPinnedReplayBlock.lean",
+            "pinned_source_sha256": "03e3379c04b0ab1b14dbce6705eb627713b33499bd933fdcf3072075b5b3eb21"
+          }
+        },
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PellNonsquareExact.exactPell",
+          "comparison_path": "survey/checked-pell-general-nonsquare-existence-cohort/native/PellNonsquareExact.lean",
+          "comparison_sha256": "b46a2fa1f6ac8477aefdecd4efdf542cee81eab5954bd3e4da9862a8518c6ded",
+          "fresh_import_path": "survey/checked-pell-general-nonsquare-existence-cohort/native/PellNonsquareFresh.lean",
+          "fresh_import_sha256": "43087bd728c606223b11674aadc904fb81c51284e228b3d2c05efe8283dba8b9",
+          "fresh_import_report_path": "survey/checked-pell-general-nonsquare-existence-cohort/native/ExactImportNormalized_exactPell.log",
+          "fresh_import_report_sha256": "c3fa10a1cd237e6f6c0bd0048ebeb137a6a53738527f430bbd2eb85aca0547b5",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "∀ {d:Int}, Int.lt 0 d → ¬CleanSquare d →\n    ∃ x y : Int, Int.pow x 2-d*Int.pow y 2=1 ∧ y≠0",
+          "fresh_check_kind": "kernel_defeq_typed_let"
+        }
+      }
+    }
+  ]
+}

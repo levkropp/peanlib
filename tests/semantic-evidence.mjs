@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {json,read} from '../tools/environment.mjs'
 import {loadCatalog} from '../survey/catalog.mjs'
-import {semanticCoverage,validateSemanticRecord,validateOpaqueTraversal,validateSemanticComposition,validateSemanticBridgeFiles,validateSemanticAuxiliaryReceipts} from '../tools/semantic-evidence.mjs'
+import {semanticCoverage,validateSemanticRecord,validateOpaqueTraversal,validateSemanticComposition,validateSemanticBridgeFiles,validateSemanticAuxiliaryReceipts,validateCheckedSemanticAuxiliaryReceipts} from '../tools/semantic-evidence.mjs'
 validateOpaqueTraversal('(c.value? true).map f')
 validateOpaqueTraversal('(c.value? (allowOpaque := true)).map f')
 assert.throws(()=>validateOpaqueTraversal('c.value?.map f'),/opaque theorem bodies/)
@@ -57,4 +57,16 @@ assert.throws(()=>validateSemanticAuxiliaryReceipts({...jacobiManifest,semanticA
 assert.throws(()=>validateSemanticAuxiliaryReceipts({...jacobiManifest,semanticAuxiliaryReceipts:[...jacobiManifest.semanticAuxiliaryReceipts,jacobiManifest.semanticAuxiliaryReceipts[0]]},jc,jacobiFresh),/Invalid or repeated semantic auxiliary module/)
 assert.throws(()=>validateSemanticAuxiliaryReceipts(jacobiManifest,jc,jacobiFresh.replaceAll('JacobiFactorProductLinked.verified','Missing.verified')),/omits actual auxiliary export/)
 assert.throws(()=>validateSemanticAuxiliaryReceipts({...jacobiManifest,semanticAuxiliaryReceipts:jacobiManifest.semanticAuxiliaryReceipts.map((a,i)=>i?a:{...a,legacyHelper:{...a.legacyHelper,pinned_source_sha256:'0'.repeat(64)}})},jc,jacobiFresh),/Unknown auxiliary official helper source/)
+const order=rows.find(r=>r.name==='LucasLehmer.order_ω')
+assert.ok(order&&!order.countsTowardExactCoverage)
+const orderManifest=json(order.recordPath),orderDir=order.recordPath.replace(/semantic-evidence\.json$/,'')
+const orderFresh=read(orderDir+'FreshSemantic.lean'),orderReceipt=json(orderDir+'evidence.json')
+const orderComposition=validateSemanticComposition(orderManifest,orderReceipt)
+validateCheckedSemanticAuxiliaryReceipts(orderManifest,orderComposition,orderFresh)
+const checkedAux=orderManifest.checkedSemanticAuxiliaryReceipts
+assert.equal(checkedAux.length,2)
+assert.throws(()=>validateCheckedSemanticAuxiliaryReceipts({...orderManifest,checkedSemanticAuxiliaryReceipts:checkedAux.map((a,i)=>i?a:{...a,proof_sha256:'0'.repeat(64)})},orderComposition,orderFresh),/artifact hash differs/)
+assert.throws(()=>validateCheckedSemanticAuxiliaryReceipts({...orderManifest,checkedSemanticAuxiliaryReceipts:[...checkedAux,checkedAux[0]]},orderComposition,orderFresh),/Invalid or repeated checked semantic auxiliary module/)
+assert.throws(()=>validateCheckedSemanticAuxiliaryReceipts({...orderManifest,checkedSemanticAuxiliaryReceipts:checkedAux.map((a,i)=>i?a:{...a,producerCommand:'emit-checked'})},orderComposition,orderFresh),/Expected values to be strictly equal/)
+assert.throws(()=>validateCheckedSemanticAuxiliaryReceipts(orderManifest,orderComposition,orderFresh.replaceAll(checkedAux[0].linked_module+'.verified','Missing.verified')),/omits actual checked auxiliary export/)
 console.log('Verified semantic evidence uses exact original source identities, explicit host dependencies, PA receipts and immutable fresh audit hashes; no exact coverage credit.')
