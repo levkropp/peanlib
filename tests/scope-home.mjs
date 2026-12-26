@@ -66,7 +66,7 @@ assert.equal(count(),overlay.files.filter(f=>proofUI.proofFileAccept(f,'verified
 nodes.get('state').value='counterpart';await ui.search();await ui.inspect()
 assert.equal(count(),overlay.files.filter(f=>proofUI.proofFileAccept(f,'counterpart')).length)
 assert.equal(nodes.get('floor').textContent,s.globalFloorPercent)
-assert.equal(nodes.get('goalMeter').value,Math.min(s.totalVerified,Math.ceil(s.total/20)))
+assert.equal(nodes.get('goalMeter').value,Math.min(s.totalVerified,Math.ceil(s.total/10)))
 const header=src('header.js'),headerWithout=structuredClone(ctx.Peanlib_header)
 delete headerWithout.home
 const oldHeader='globalThis.Peanlib_header='+JSON.stringify(headerWithout)+'\n'

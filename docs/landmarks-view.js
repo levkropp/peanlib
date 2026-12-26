@@ -10,7 +10,7 @@ const LABELS={
  nqthm:{"yes":"Listed NQTHM mechanization","no":"Not listed in NQTHM"},
  externalStatus:{"full-claim":"External full-result claim","partial-claim":"External partial-result claim",unmarked:"Unmarked by external source","not-reported":"Not reported"},
  externalVerification:{"reported-independent-check":"Independent check reported (external)","not-established":"Independent check not established"},
- mathlibStatus:{indexed:"Source declaration indexed","partial-index":"Partial source index",external:"External reference","not-listed-in-pin":"Not listed in pin",core:"Lean core","not-in-pin":"Not in pinned Mathlib"},
+ mathlibStatus:{"archive-unindexed":"Archive source outside v2 index",indexed:"Source declaration indexed","partial-index":"Partial source index",external:"External reference","not-listed-in-pin":"Not listed in pin",core:"Lean core","not-in-pin":"Not in pinned Mathlib"},
  declaration:{exact:"Verified exact source type","semantic-equivalent":"Verified PA semantic equivalence","pa-only":"PA certificate awaiting exact match",defined:"Checked arithmetic definition bridge","grammar-target":"Recognized grammar target",unreviewed:"Not reviewed"}
 };
 const axes=["group","formulation","proof","strength","acl2","nqthm","externalStatus"];

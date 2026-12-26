@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import {json} from './environment.mjs'
 import {sourceLink} from '../survey/catalog.mjs'
+import {validateUnindexedLandmarks} from './unindexed-landmarks.mjs'
 
 const firstOrderEvidence=new Set(['exact','defined','semantic-equivalent'])
 const validFormulation=new Set(['verified','external-formalized','partial','candidate','mathematically-expressible','foundation-schema','unreviewed'])
@@ -37,6 +38,7 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
   }
   assert.equal(top500.rows.filter(r=>r.externalStatus==='full-claim').length,top500.counts.full)
   assert.equal(top500.rows.filter(r=>r.externalVerification==='reported-independent-check').length,top500.counts.independentlyReported)
+  const unindexed=validateUnindexedLandmarks(registry,catalog)
   const exact=new Set([...compared.keys(),...supplemental.exact.map(r=>r.name)])
   const pending=new Set([...translated.keys(),...supplemental.pending.map(r=>r.name)])
   const semantic=new Map((inventory.semantic??[]).map(r=>[r.name,r]))
@@ -59,12 +61,14 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
     assert.ok(row.proof===undefined||['foundation-rule','not-verified'].includes(row.proof),'Only audited data can grant proof')
     assert.ok(row.strength===undefined||['not-established','known-unprovable','not-applicable'].includes(row.strength),'Only audited data can grant PA strength')
     const ext=links(row.externalLinks), eLinks=links(row.evidenceLinks)
+    const independent=unindexed.get(id)
+    if(independent){ext.push({label:"Pinned Archive source (outside v2 index)",url:independent.sourceURL});eLinks.push({label:"Closed first-order PA proof and receipt",url:independent.evidenceURL})}
     const formulationLink=row.formulationLink?links([row.formulationLink])[0]:undefined
     if(row.formulation==='external-formalized')assert.ok(formulationLink,'External formulation requires a specific linked source '+id)
     if(group==='hundred')ext.push({label:'Current Lean 100-theorem entry',url:registry.leanStatusUrl+'#'+id})
     const declarations=names.map(name=>{
       const match=indexed.get(name)
-      if(!match)return {name,kind:id==='74'&&name==='Nat'?'core':'not-indexed',status:'unreviewed'}
+      if(!match)return independent?{name,kind:'not-indexed',status:independent.sourceMatchVerified?'exact':'pa-only',url:independent.sourceURL}:{name,kind:id==='74'&&name==='Nat'?'core':'not-indexed',status:'unreviewed'}
       let status='unreviewed'
       if(match.kind==='theorem'){
         if(exact.has(name))status='exact'
@@ -77,10 +81,10 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
         explorer:'index.html#file='+encodeURIComponent(match.path)+'&name='+encodeURIComponent(name)}
     })
     const mapped=declarations.filter(d=>d.path)
-    const numExact=declarations.filter(d=>d.status==='exact').length
-    const numPending=declarations.filter(d=>d.status==='pa-only').length
-    const numSemantic=declarations.filter(d=>d.status==='semantic-equivalent').length
-    const numDefined=declarations.filter(d=>firstOrderEvidence.has(d.status)).length
+    const numExact=mapped.filter(d=>d.status==='exact').length
+    const numPending=mapped.filter(d=>d.status==='pa-only').length
+    const numSemantic=mapped.filter(d=>d.status==='semantic-equivalent').length
+    const numDefined=mapped.filter(d=>firstOrderEvidence.has(d.status)).length
     const fullyExact=declarations.length>0&&numExact===declarations.length
     const fullyEquivalent=numSemantic>0&&numExact+numSemantic===declarations.length
     let formulation=row.formulation,proof=row.proof??'not-verified',strength=row.strength??'not-established'
@@ -88,6 +92,9 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
       assert.ok(group==='limits'&&eLinks.length&&numExact===0&&numPending===0&&numSemantic===0,
         'Nonprovability requires a separate explicit metatheoretic reference and no conflicting PA evidence '+id)
       proof='unprovable'
+    }else if(independent){
+      assert.ok(numExact===0&&numSemantic===0&&numPending===0,'Unindexed landmark conflicts with indexed PA evidence '+id)
+      formulation='verified';proof='verified';strength='verified-pa'
     }else if(fullyExact){
       formulation='verified';proof='verified';strength='verified-pa'
     }else if(fullyEquivalent){formulation='verified';proof='verified-equivalence';strength='verified-pa-equivalent'}
@@ -95,22 +102,22 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
     else if(numPending>0){formulation='partial';proof='certificate-awaiting-match'}
     else if(numDefined>0)formulation=numDefined===declarations.length?'verified':'partial'
     // A metadata assertion of a verified formulation needs reviewed ledger evidence.
-    if(formulation==='verified')assert.ok(fullyExact||numDefined===declarations.length&&numDefined>0,
+    if(formulation==='verified')assert.ok(independent||fullyExact||numDefined===declarations.length&&numDefined>0,
       'Missing checked formulation evidence '+id)
     if(strength==='known-unprovable')assert.ok(formulation!=='verified'||numDefined>0)
     if(proof==='foundation-rule'){assert.equal(id,'74');strength='not-applicable'}
     assert.ok(validStrength.has(strength))
-    let mathlibStatus=mapped.length?(mapped.length===declarations.length?'indexed':'partial-index'):
+    let mathlibStatus=independent?'archive-unindexed':mapped.length?(mapped.length===declarations.length?'indexed':'partial-index'):
       declarations.some(d=>d.kind==='core')?'core':group==='limits'?'not-in-pin':
       row.externalLinks?.length?'external':'not-listed-in-pin'
     // Generic research-lead notes describe an unverified state, not an immutable claim.
     // Once the linked actual sources are fully audited, derive the note from that same status.
-    const liveNote=note==='Route is a research lead, not a checked equivalence or proof.'
+    const liveNote=independent?independent.description+(independent.sourceMatchVerified?' The complete closed PA derivation and original Archive source types passed independent stock Lean; the Archive source is outside the v2 index. No global coverage credit.':' The closed arithmetic proof passed independent stock Lean; the original Archive source is outside the v2 index and exact source matching remains separate. No global coverage credit.'):note==='Route is a research lead, not a checked equivalence or proof.'
       ? fullyExact?'The linked original source theorem types have verified PA certificates and fresh stock Lean exact checks.'
         : fullyEquivalent?'The linked original propositions have verified PA equivalence and checked arithmetic proof evidence.':note
       :note
     const result={id,group,title,route,formulation,proof,strength,note:liveNote,acl2,nqthm,mathlibStatus,
-      declarations,externalLinks:ext,evidenceLinks:eLinks}
+      declarations,externalLinks:ext,evidenceLinks:eLinks,...(independent?{unindexedPAProof:true,sourceIndexCredit:0,archiveSourceFreshVerified:independent.sourceMatchVerified}:{})}
     if(formulationLink)result.formulationLink=formulationLink
     if(group==='top500'){
       Object.assign(result,{rank:row.rank,problemId:row.problemId,subject:row.subject,externalStatus:row.externalStatus,

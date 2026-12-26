@@ -593,3 +593,17 @@ memo invariant. The actual TinyChain.second source readback is typed
 compositionally. Nine new stock modules and 62 dependency audits independently
 rebuilt over 122 byte-identical prior source proofs. Native runtime/readback,
 general conversion and complete kernel fidelity remain open.
+
+[M61 logical closure substitution and exact readback](refinement-m61-closure-readback/README.md)
+links the admitted partial evaluator to simultaneous substitution, proves
+capture-independent supported mask trimming and exact logical environment
+key invariants. The genuine TinyChain source body readback is checked.
+Nine new modules and 46 new stock audit lines independently rebuilt.
+Native execution/compiler and unrestricted conversion remain open.
+
+[M62 source-shaped eval memo](refinement-m62-eval-memo/README.md) checks
+actual eval cache key/source policy and reachable logical hit/miss semantics,
+closed-environment elision and rejection of absent input. Seven added
+modules and 34 new stock dependency audits independently rebuilt. The
+physical Rust runtime correspondence and full kernel verification are
+separate open requirements.

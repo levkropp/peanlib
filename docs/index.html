@@ -2,28 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark light">
 <title>Peanlib · Mathlib in Peano arithmetic</title>
 <meta name="description" content="Explore PA certificates, standalone Lean proofs and the full pinned Mathlib source inventory.">
 <link rel="icon" href="peanis.svg"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="scope.css">
 <script defer src="header.js"></script><script defer src="arithmetic.js"></script>
 <script defer src="site.js"></script><script defer src="scope-map.js"></script><script defer src="scope-explorer.js"></script><script defer src="map.js"></script>
+<link rel="stylesheet" href="observatory.css">
+<script defer src="observatory.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip navigation</a>
 <header><div class="shell nav">
   <a class="brand" href="./index.html"><img src="peanis.svg" width="36" height="36" alt="">Peanlib</a>
-  <nav aria-label="Main"><a aria-current="page" href="index.html">Coverage</a><a href="landmarks.html">Landmarks</a><a href="library.html">Library</a><a href="guide.html">Guide</a><a href="mcp.html">MCP</a></nav>
+  <nav aria-label="Main"><a aria-current="page" href="index.html">Coverage</a><a href="scope.html">Research</a><a href="landmarks.html">Landmarks</a><a href="library.html">Library</a><a href="guide.html">Guide</a><a href="mcp.html">MCP</a></nav>
   <a class="repo" href="https://github.com/levkropp/peanlib">GitHub <span aria-hidden="true">↗</span></a>
 </div></header>
 <main id="main" class="shell">
-  <section class="intro">
-    <div><div class="eyebrow"><span class="signal"></span> PA proof library</div>
-    <h1>Mathlib in Peano arithmetic</h1>
-    <p>Trace each port to its PA certificate and standalone Lean proof.</p></div>
+  <section class="intro coverage-hero">
+    <div class="hero-enter"><div class="eyebrow"><span class="signal"></span> Proof observatory · Peanlib</div>
+    <h1 class="hero-title">Mathlib in <em>Peano arithmetic.</em></h1>
+    <p>How much mathematics can be reconstructed in first-order arithmetic? Explore independently checked PA certificates, standalone Lean replays and exact source assignments.</p>
+    <div class="hero-kicker"><span class="live-pill">● Pinned source inventory</span><span>Zero-axiom saved proofs</span><span>Open, reproducible evidence</span></div></div>
     <a class="button primary" href="library.html">Browse <span id="lemmaCount"></span> library lemmas <span aria-hidden="true">→</span></a>
   </section>
-  <section class="score" aria-label="Progress across the pinned Mathlib source inventory">
+  <section class="score coverage-dashboard" aria-label="Progress across the pinned Mathlib source inventory">
     <div class="floor">
       <div class="overline">Pinned inventory coverage · lower bound</div>
       <div class="big"><span aria-label="at least">≥</span><strong id="floor">—</strong><span>%</span></div>
@@ -36,27 +39,32 @@
         <div><span><i class="mark ready"></i>Direct targets open</span><strong id="open">—</strong></div>
         <div><span><i class="mark outside"></i>Priority review queue</span><strong id="outside">-</strong></div>
       </div>
-      <div class="metertext"><span>5% indexed coverage goal</span><b id="goalCount"></b></div>
-      <progress id="goalMeter" aria-label="Progress toward 5% indexed verified coverage" value="0" max="1"></progress>
+      <div class="metertext"><span id="goalTargetLabel">Indexed coverage milestone</span><b id="goalCount"></b></div>
+      <progress id="goalMeter" aria-label="Progress toward indexed verified coverage milestone" value="0" max="1"></progress>
+      <div class="goal-rail" aria-hidden="true"><span>0</span><span id="goalHalf"></span><span id="goalMilestone"></span></div>
+      <div class="milestone-subline"><span id="goalPercent"></span><a href="#method">How exact coverage is defined ↗</a></div>
     </div>
   </section>
   <details class="method" id="method"><summary>How is the percentage calculated?</summary>
     <div class="prose">
       <p id="methodCount"></p>
-      <p>PA provability is undecidable in general. Abstract objects may admit several arithmetic encodings. We cannot give an exact total for “everything in Mathlib that PA can prove.” The global numerator combines canonical and supplementary exact verified source types, deduplicated by source name. Counting every indexed theorem slot gives a conservative minimum for the share ported within this named inventory. Percentages round down. The denominator is the versioned named inventory, not an exhaustive count of Mathlib theorem declarations. Historical v1 contained 202,064 indexed theorem slots; v2 contains 221,667 after an <a href="https://github.com/levkropp/peanlib/tree/main/survey/finite-data/catalog-v2-proposal">independent source-range audit</a> of 379 handwritten, 4,797 explicit alias and 14,427 generated additive/dual source declarations. The 5% indexed target is now 11,084 exact source names. Aliases and translations are indexed declaration slots, not additional independent mathematical proofs. Newly indexed names require fresh exact proof verification.</p>
-      <p>The milestone uses the same verified source-type numerator and targets at least 5% of all indexed theorem slots, rounded up to a whole source slot. A well-formed translation earns no proof credit. Every source-indexed theorem slot is classified syntactically: arithmetic targets accepted by the current grammar, first-order Nat statements outside that grammar, statements outside the Nat fragment, or unresolved source-indexed names. A theorem classified as Nat-only may become portable when the grammar or an interpretation grows; the classification does not assert PA unprovability. We do not count declarations outside the source index, including compiler helpers, Lean core and external packages.</p>
+      <p>PA provability is undecidable in general. Abstract objects may admit several arithmetic encodings. We cannot give an exact total for “everything in Mathlib that PA can prove.” The global numerator combines canonical and supplementary exact verified source types, deduplicated by source name. Counting every indexed theorem slot gives a conservative minimum for the share ported within this named inventory. Percentages round down. The denominator is the versioned named inventory, not an exhaustive count of Mathlib theorem declarations. Historical v1 contained 202,064 indexed theorem slots; v2 contains 221,667 after an <a href="https://github.com/levkropp/peanlib/tree/main/survey/finite-data/catalog-v2-proposal">independent source-range audit</a> of 379 handwritten, 4,797 explicit alias and 14,427 generated additive/dual source declarations. The current indexed milestone is calculated from this exact versioned inventory and shown above. Aliases and translations are indexed declaration slots, not additional independent mathematical proofs. Newly indexed names require fresh exact proof verification.</p>
+      <p>The milestone uses the same verified source-type numerator and targets the displayed percentage of all indexed theorem slots, rounded up to a whole source slot. A well-formed translation earns no proof credit. Every source-indexed theorem slot is classified syntactically: arithmetic targets accepted by the current grammar, first-order Nat statements outside that grammar, statements needing a broader PA encoding review, or unresolved source-indexed names. A theorem not accepted by the present direct grammar may admit an arithmetic encoding. These categories describe the current surface types, not expressibility or provability limits. We do not count declarations outside the source index, including compiler helpers, Lean core and external packages.</p>
       <p>A verified port needs an unchanged PA task, successful Peanis verification, a standalone replay, a Lean equivalence for the exported proposition and a proof accepted at the exact original Mathlib type. A file marked “All matched” has a match for every indexed theorem and no unresolved names. Definitions and infrastructure are tracked separately.</p>
       <p>Every proof in Peanlib is PA. An entry awaiting a match already has a PA certificate and a Lean replay. Only a kernel check against the original Mathlib type earns exact credit. This includes definitionally equal, axiom-free types. <a href="guide.html#counterparts">See how conversion works.</a></p>
       <div id="scopeLinks" class="links"></div>
     </div>
   </details>
 
-  <section class="paper scope-teaser" aria-label="Research scope audit"><div><div class="overline">New scope audit · pinned Mathlib</div><h3><span id="scopePriorityTotal">—</span> prioritized theorem slots</h3><p id="scopeOverview">Separate arithmetic research lanes from verified PA proofs.</p></div><a class="button primary" href="scope.html">Explore research scope →</a></section>
-  <section class="paper scope-teaser" aria-label="Verified semantic equivalents"><div><div class="overline">Separate verified equivalence tier</div><h3><span id="semanticCount">-</span> PA equivalents</h3><p>Complete original source propositions proved equivalent to axiom-free PA formulations. Host axioms are explicitly reported; these do not add to exact coverage.</p></div><button class="button" id="semanticFilter" type="button">Explore equivalents →</button></section>
-  <section class="paper scope-teaser" aria-label="Landmark theorem tracker"><div><div class="overline">100 famous theorems · Top 500 problems · logical limits</div><h3>Landmark theorems in PA</h3><p>Track arithmetic formulations, verified PA proofs and known logical strength independently of global source coverage.</p></div><a class="button" href="landmarks.html">Explore landmarks ↗</a></section>
+  <div class="dashboard-cards" aria-label="Explore distinct evidence tiers">
+    <section class="paper dashboard-card" aria-label="Research scope audit"><div><div class="card-icon" aria-hidden="true">⌘</div><div class="overline">01 · Encoding review</div><h3><span id="scopePriorityTotal">—</span> priority leads</h3><p id="scopeOverview">Separate arithmetic research lanes from verified PA proofs.</p></div><a class="button" href="scope.html">Explore research scope →</a></section>
+    <section class="paper dashboard-card semantic-card" aria-label="Verified semantic equivalents"><div><div class="card-icon" aria-hidden="true">↔</div><div class="overline">02 · Separate equivalence tier</div><h3><span id="semanticCount">—</span> PA equivalents</h3><p>Verified full source propositions equivalent to PA formulations. Host axioms are disclosed; this tier does not add to exact coverage.</p></div><button class="button" id="semanticFilter" type="button">Explore equivalents →</button></section>
+    <section class="paper dashboard-card landmark-card-link" aria-label="Landmark theorem tracker"><div><div class="card-icon" aria-hidden="true">✳</div><div class="overline">03 · Landmark tracker</div><h3>The big theorems</h3><p>Track 100 famous theorems, Top 500 problems and logical limits. Formulation, proof and known strength are tracked independently.</p></div><a class="button" href="landmarks.html">Explore landmarks →</a></section>
+  </div>
+  <section class="paper history-panel" aria-labelledby="historyTitle"><div class="history-head"><div><h3 id="historyTitle">Verified coverage milestones</h3><p>Published exact-source snapshots, plus the live inventory count.</p></div><a class="small" href="https://github.com/levkropp/peanlib/commits/main/">Repository history ↗</a></div><div id="coverageHistory" class="history-bars"></div><p class="history-note">Counts are verified indexed source names, not independent mathematical results. Earlier inventory versions used different denominators; the bars compare counts, not percentages.</p></section>
   <section class="explore" aria-labelledby="exploreTitle">
-    <div class="sectionTitle"><h2 id="exploreTitle">Source explorer</h2><a class="pin" id="pin"></a></div>
-    <div class="controls">
+    <div class="sectionTitle"><div><div class="eyebrow">04 · Full source map</div><h2 id="exploreTitle">Explore Mathlib</h2><p>Every indexed file. Click, search, filter or inspect its proof evidence.</p></div><a class="pin" id="pin"></a></div>
+    <div class="controls explorer-controls">
       <label class="search"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M12 12l5.5 5.5"/></svg>
         <input id="query" type="search" aria-label="Search all Mathlib file paths and declarations" autocomplete="off" placeholder="Find a file or theorem, e.g. Nat.dist"><kbd>/</kbd>
       </label>
@@ -64,8 +72,8 @@
       <select id="state" aria-label="File status">
         <option value="">All statuses</option><option value="verified">Has verified ports</option><option value="semantic">Has verified PA equivalents</option><option value="arithmetic">Has direct grammar targets</option>
         <option value="counterpart">Awaiting exact comparison</option><option value="unproved">Has unproved targets</option>
-        <option value="ready">Open targets only</option><option value="nat">Grammar: has Nat outside grammar</option>
-        <option value="outside">Grammar: has outside Nat fragment</option>
+        <option value="ready">Open targets only</option><option value="nat">Nat encoding extension needed</option>
+        <option value="outside">Broader encoding review needed</option>
         <option value="matched">All matched</option><option value="partial">Partial</option><option value="other">No theorem slots</option>
       </select>
       <select id="scopeLane" aria-label="Research lane"><option value="">All research lanes</option><option value="priority">First expansion queue</option></select>
@@ -87,10 +95,10 @@
           </div>
           <div class="legend" id="proofLegend">
             <span><i class="mark matched"></i>All matched</span><span><i class="mark partial"></i>Partial</span>
-            <span><i class="mark counterpart"></i>Awaiting match</span><span><i class="mark ready"></i>Awaiting proof</span><span><i class="mark nat"></i>Nat outside grammar</span><span><i class="mark outside"></i>Outside Nat fragment</span>
+            <span><i class="mark counterpart"></i>Awaiting match</span><span><i class="mark ready"></i>Awaiting proof</span><span><i class="mark nat"></i>Nat grammar gap</span><span><i class="mark outside"></i>Broader encoding review</span>
             <span><i class="mark other"></i>No theorem slots</span>
           </div>
-          <div class="legend" id="scopeLegend" hidden></div><p class="hint" id="mapHint">Each square is one file. Select a square or use the arrow keys to inspect its declarations.</p>
+          <div class="legend" id="scopeLegend" hidden></div><p class="hint" id="mapHint">Each square is a source file. Select it, use arrow keys, or filter by the legend. Color describes current evidence, not what PA can express.</p>
         </div>
         <div id="listView" hidden><div id="results" class="stack"></div><div id="pager" class="pager"></div></div>
         <div class="empty" id="empty" hidden>No files match. Try a broader search or reset the filters.</div>

@@ -58,13 +58,15 @@
   set('goalCount',goal.remaining?fmt(goal.remaining)+' more exact ports':'Goal reached')
   $('goalMeter').max=goal.target
   $('goalMeter').value=goal.progress
-  $('goalMeter').setAttribute('aria-valuetext',fmt(goal.verified)+' verified of '+fmt(goal.target)+' for the 5% coverage goal')
+  const milestonePercent=goal.percent??Math.round(100*goal.target/s.total)
+  if($('goalTargetLabel'))set('goalTargetLabel',milestonePercent+'% indexed coverage milestone')
+  $('goalMeter').setAttribute('aria-valuetext',fmt(goal.verified)+' verified of '+fmt(goal.target)+' for the '+milestonePercent+'% coverage goal')
   set('pin','Mathlib @ '+s.revision.slice(0,8)+' ↗')
   $('pin').href='https://github.com/leanprover-community/mathlib4/tree/'+s.revision+'/Mathlib'
   set('methodCount','We scanned all '+fmt(s.files)+' Mathlib source files in this revision. The pinned inventory denominator includes '+fmt(s.theorems)+
     ' named theorems and '+fmt(s.unresolved)+' unresolved names. Every theorem slot is classified syntactically: '+fmt(s.recognized)+
-    ' arithmetic targets accepted by the current grammar, '+fmt(s.nat)+' first-order statements about Nat outside that grammar, and '+fmt(s.outside)+
-    ' statements outside the Nat fragment. '+fmt(s.otherDeclarations)+' other declarations are available in the explorer. '+fmt(s.verified)+
+    ' arithmetic targets accepted by the current grammar, '+fmt(s.nat)+' first-order Nat statements requiring a grammar extension, and '+fmt(s.outside)+
+    ' statements requiring broader encoding review. '+fmt(s.otherDeclarations)+' other declarations are available in the explorer. '+fmt(s.verified)+
     ' canonical source matches use '+fmt(s.distinctStatements)+' distinct pinned PA formulas; '+fmt(s.supplementalExact??0)+' supplementary exact ports also count toward the combined pinned inventory lower bound. Filters never change the totals.')
   $('scopeLinks').innerHTML=file('sources/mathlib.json','Source inventory')+file('survey/Scan.lean','Signature scanner')+
     file('sources/targets.json','Target hashes')+file('sources/counterparts.json','PA translations')+file('sources/type-dependencies.json','Type audits')+file('sources/comparisons.json','Comparison record')+link('guide.html#evidence','Replay the checks')
@@ -191,7 +193,7 @@
     }else{
       const explanation={open:'This statement has an arithmetic translation. The translation is a proposed goal. It has no verified port here.',
         nat:'This is a first-order statement about Nat outside the current arithmetic translation grammar. See the research evidence above for independently verified encodings, certificates or exact imports.',
-        outside:'This theorem lies outside the first-order Nat fragment: its type involves another data type, a higher-order object, typeclasses or functions.',
+        outside:'The original type is not in the current direct first-order Nat grammar. It may involve other data types, higher-order objects, typeclasses or functions; an arithmetic encoding may still exist. This is not a judgment of PA unprovability.',
         unknown:'The source index contains this name, but the compiled declaration kind was unresolved. It remains in the denominator.',
         definition:'This declaration is available for context. Only theorem slots count toward coverage.'}
       html+='<p class="small">'+explanation[state]+'</p>'
@@ -231,7 +233,7 @@
     const order={verified:0,scopeExact:0,semantic:1,counterpart:1,scopePending:1,open:2,nat:3,outside:4,unknown:5,definition:6}
     const ordered=[...sourceNames].sort((a,b)=>order[statusOf(a)]-order[statusOf(b)]||a[1]-b[1])
     const counts=fmt(f.displayVerified)+' / '+fmt(f.total)+' exact source types ('+fmt(f.verified)+' canonical + '+fmt(f.supplemental)+' supplementary) · '+fmt(f.displayAwaitingMatch)+' awaiting exact comparison · '+fmt(f.displayOpen)+' direct targets awaiting proof'+(f.semanticCount?' · '+fmt(f.semanticCount)+' verified PA equivalents (separate)':'')
-    const grammar=fmt(f.recognized)+' direct grammar · '+fmt(f.nat)+' Nat outside grammar · '+fmt(f.outside)+' outside Nat fragment'+(f.unknown?' · '+fmt(f.unknown)+' unresolved':'')
+    const grammar=fmt(f.recognized)+' direct grammar · '+fmt(f.nat)+' Nat grammar gap · '+fmt(f.outside)+' broader encoding review'+(f.unknown?' · '+fmt(f.unknown)+' unresolved':'')
     aside.innerHTML='<div class="crumbs"><span>'+esc(['Mathlib',...parts].join(' / '))+'</span>'+badge(f.proofState)+'</div>'+
       '<h3>'+esc(name)+'.lean</h3><p class="small">'+counts+'</p><p class="small"><b>Original grammar inventory:</b> '+grammar+' (includes ports verified through additional encodings).</p><div class="scope-inspector"><h4>Research lanes in this file</h4><p class="small">'+scope.counts(f.path,true).map(([i,n])=>esc(scope.label(i))+' · '+fmt(n)).join('  |  ')+'</p></div><div class="links">'+link(source(f.path),'View source ↗')+
       '<a href="'+esc(pathLink(f))+'">Permalink</a></div>'+
@@ -255,13 +257,16 @@
 
   const canvas=$('map'),tooltip=$('tooltip'),box=$('drawing'),hoverCell=$('hoverCell')
   const scopeColor=f=>scope.color(scope.dominant(f.path,$('scopeLane').value))
-  const colors={matched:'#109f71',partial:'#eb9e37',ready:'#7465ed',counterpart:'#2180b5',nat:'#9a86d6',outside:'#c6ccdb',other:'#e8ebf1'}
+  const colorVars={matched:'--ok',partial:'--partial',ready:'--open',counterpart:'--proof-blue',nat:'--proof-violet',outside:'--todo',other:'--other'}
+  const fallbackColors={matched:'#109f71',partial:'#eb9e37',ready:'#7465ed',counterpart:'#2180b5',nat:'#9a86d6',outside:'#c6ccdb',other:'#e8ebf1'}
   let cols=0,step=0,pad=3
   function draw(){
     if(view!=='map'||!shown.length)return
     const width=Math.floor(box.clientWidth)
     if(!width)return
     const ratio=Math.max(1,window.devicePixelRatio||1)
+    const palette=typeof getComputedStyle==='function'?getComputedStyle(document.documentElement):null
+    const colors=Object.fromEntries(Object.entries(colorVars).map(([k,v])=>[k,palette?.getPropertyValue(v).trim()||fallbackColors[k]]))
     const ideal=Math.min(430,Math.max(238,width*.54))
     const interior=width-2*pad
     step=Math.max(3,Math.min(30,Math.floor(Math.sqrt(interior*ideal/shown.length))))
@@ -280,8 +285,8 @@
     const i=shown.indexOf(active)
     if(i>=0){
       const x=pad+(i%cols)*step,y=pad+Math.floor(i/cols)*step
-      ctx.strokeStyle='#131831';ctx.lineWidth=2;ctx.strokeRect(x-2,y-2,side+4,side+4)
-      ctx.strokeStyle='white';ctx.lineWidth=1;ctx.strokeRect(x-.5,y-.5,side+1,side+1)
+      ctx.strokeStyle=palette?.getPropertyValue('--paper').trim()||'#131831';ctx.lineWidth=2;ctx.strokeRect(x-2,y-2,side+4,side+4)
+      ctx.strokeStyle=palette?.getPropertyValue('--ink').trim()||'white';ctx.lineWidth=1;ctx.strokeRect(x-.5,y-.5,side+1,side+1)
       canvas.setAttribute('aria-label','Selected '+active.path+'.lean, file '+(i+1)+' of '+shown.length+'. Use arrow keys to select another file or switch to list view.')
     }
   }
@@ -309,6 +314,7 @@
     if(Object.hasOwn(dest,e.key)){e.preventDefault();route(shown[Math.min(shown.length-1,Math.max(0,dest[e.key]))])}
   }
   new ResizeObserver(draw).observe(box)
+  window.addEventListener?.('peanlib-theme',draw)
   function list(){
     const subset=shown.slice(at*size,at*size+size)
     $('results').innerHTML=subset.map((f,i)=>{

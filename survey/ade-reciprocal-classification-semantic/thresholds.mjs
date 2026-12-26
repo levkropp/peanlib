@@ -1,0 +1,10 @@
+import '../../tools/proofs.mjs';import {entries,vars,v,s,add,mul,eq,lt,le,neg,imp,impl,and,conj,all,every,gen,gens,intro,intros,mp,both,lemma,use,apply,have,via,sym,obtain,gap,witness,cases,absurd} from '../../tools/calculus.mjs';import {refl,zero,trans,fromEq,strict,eqLE,notLt,unsucc,conflict,change} from '../../tools/order.mjs';import {either} from '../../tools/sequence.mjs';
+const [p,q,r,x,y,z,t]=vars('adeP adeQ adeR adeX adeY adeZ adeT');const prod=(p,q,r)=>mul(mul(p,q),r),sum=(p,q,r)=>add(add(mul(p,q),mul(p,r)),mul(q,r));const H=(p,q,r)=>lt(prod(p,q,r),sum(p,q,r)),LR=(p,q,r)=>le(sum(p,q,r),prod(p,q,r));
+const diff3=add(add(mul(3,add(add(x,y),z)),mul(2,add(add(mul(x,y),mul(x,z)),mul(y,z)))),mul(mul(x,y),z));
+const low3=gap(x,3,p,gap(y,3,q,gap(z,3,r,change(t=>LR(t,q,r),add(3,x),p,'hyp',change(t=>LR(add(3,x),t,r),add(3,y),q,'hyp',change(t=>LR(add(3,x),add(3,y),t),add(3,z),r,'hyp',witness(diff3,'ring')))),trans(3,q,r,trans(3,p,q,notLt(p,3),'hyp'),'hyp')),trans(3,p,q,notLt(p,3),'hyp')),notLt(p,3));
+lemma('scope_ade_lt_three',[p,q,r],[le(p,q),le(q,r),H(p,q,r)],lt(p,3),['dne',intro(conflict(prod(p,q,r),sum(p,q,r),'hyp',low3))]);
+const diff4=add(add(mul(2,y),mul(2,z)),mul(y,z));const low4=gap(y,4,q,gap(z,4,r,change(t=>LR(2,t,r),add(4,y),q,'hyp',change(t=>LR(2,add(4,y),t),add(4,z),r,'hyp',witness(diff4,'ring'))),trans(4,q,r,notLt(q,4),'hyp')),notLt(q,4));
+lemma('scope_ade_lt_four',[q,r],[le(q,r),H(2,q,r)],lt(q,4),['dne',intro(conflict(prod(2,q,r),sum(2,q,r),'hyp',low4))]);
+const low6=gap(z,6,r,change(t=>LR(2,3,t),add(6,z),r,'hyp',witness(z,'ring')),notLt(r,6));
+lemma('scope_ade_lt_six',[r],[H(2,3,r)],lt(r,6),['dne',intro(conflict(prod(2,3,r),sum(2,3,r),'hyp',low6))]);
+const labels=['scope_ade_lt_three','scope_ade_lt_four','scope_ade_lt_six'];const F=id=>{let x=entries.get(id);return every(x.xs,impl(...x.hs,x.goal))};lemma('scope_ade_bundle',[],[],conj(...labels.map(F)),labels.map(x=>use(x)).reduceRight((b,a)=>both(a,b)));export const helpers=[...entries].map(([id,r])=>[id,r.formula,r.script]);

@@ -1,0 +1,34 @@
+import {helpers as prior} from './thresholds.mjs';import {entries,vars,v,s,add,mul,eq,lt,le,neg,imp,impl,and,conj,all,every,exists,ex,gen,gens,intro,intros,mp,both,pack,lemma,use,apply,have,via,sym,obtain,obtainAll,gap,witness,witnesses,cases,absurd,unpack} from '../../tools/calculus.mjs';
+import {refl,zero,trans,fromEq,strict,eqLE,notLt,unsucc,conflict,change,opposite} from '../../tools/order.mjs';import {either} from '../../tools/sequence.mjs';import {iff} from '../../tools/divisibility.mjs';
+const [p,q,r,a,b,c,x,y,z]=vars('adeSP adeSQ adeSR adeSA adeSB adeSC adeSX adeSY adeSZ');
+const prod=(a,b,c)=>mul(mul(a,b),c),sum=(a,b,c)=>add(add(mul(a,b),mul(a,c)),mul(b,c)),H=(a,b,c)=>lt(prod(a,b,c),sum(a,b,c));
+const orList=xs=>xs.reduceRight((b,a)=>either(a,b));const orAt=(xs,j,proof)=>xs.length===1?proof:j===0?intro(absurd(mp(xs[0],'hyp',proof))):intro(orAt(xs.slice(1),j-1,proof));
+const orEliminate=(xs,goal,branches,proof='hyp')=>xs.length===1?have(xs[0],proof,branches[0]):cases(goal,xs[0],branches[0],have(orList(xs.slice(1)),mp(neg(xs[0]),proof,'hyp'),orEliminate(xs.slice(1),goal,branches.slice(1),'hyp')));
+const patternParts=(a,b,c)=>[eq(a,1),and(eq(a,2),eq(b,2)),...([3,4,5].map(k=>conj(eq(a,2),eq(b,3),eq(c,k))))];const Pat=(a,b,c)=>orList(patternParts(a,b,c));
+const ps=patternParts(a,b,c),chosen=(i,p)=>orAt(ps,i,p);const noEqFlip=(x,k)=>intro(mp(eq(x,k),'hyp',sym()));
+const a2=eqLE(a,2,unsucc(a,2,apply('scope_ade_lt_three',[a,b,c])),strict(1,a,'hyp',noEqFlip(a,1)));
+const bGe2=change(t=>le(t,b),a,2,'hyp','hyp'),h2=change(t=>H(t,b,c),a,2,'hyp','hyp');
+const b3=eqLE(b,3,unsucc(b,3,apply('scope_ade_lt_four',[b,c],['hyp',h2])),strict(2,b,bGe2,noEqFlip(b,2)));
+const cGe3=change(t=>le(t,c),b,3,'hyp','hyp'),h23=change(t=>H(2,t,c),b,3,'hyp',h2);const cUpper=unsucc(c,5,apply('scope_ade_lt_six',[c],[h23]));
+const cGe4=strict(3,c,cGe3,noEqFlip(c,3)),cGe5=strict(4,c,cGe4,noEqFlip(c,4)),c5=eqLE(c,5,cUpper,cGe5);
+const cBranch=cases(Pat(a,b,c),eq(c,3),chosen(2,pack('hyp','hyp','hyp')),cases(Pat(a,b,c),eq(c,4),chosen(3,pack('hyp','hyp','hyp')),chosen(4,pack('hyp','hyp',c5))));
+const bBranch=cases(Pat(a,b,c),eq(b,2),chosen(1,both('hyp','hyp')),have(eq(b,3),b3,cBranch));
+lemma('scope_ade_sorted_pattern',[a,b,c],[lt(0,a),lt(0,b),lt(0,c),le(a,b),le(b,c),H(a,b,c)],Pat(a,b,c),cases(Pat(a,b,c),eq(a,1),chosen(0,'hyp'),have(eq(a,2),a2,bBranch)));
+// Pattern implies the reciprocal inequality with no order assumption.
+const first1=change(t=>H(t,b,c),1,a,sym(),gap(x,1,b,change(t=>H(1,t,c),add(1,x),b,'hyp',witness(add(x,c),'ring')),'hyp'));
+const wrapCase=(k,proof)=>change(t=>H(t,b,c),2,a,sym(),change(t=>H(2,t,c),k===2?2:3,b,sym(),k===2?proof:change(t=>H(2,3,t),k,c,sym(),proof)));
+const others=[unpack([eq(a,2),eq(b,2)],'hyp',wrapCase(2,witness(3,'ring'))),...[3,4,5].map((k,i)=>unpack([eq(a,2),eq(b,3),eq(c,k)],'hyp',wrapCase(k,witness(2-i,'ring'))))];
+lemma('scope_ade_pattern_imp',[a,b,c],[lt(0,a),lt(0,b),lt(0,c),Pat(a,b,c)],H(a,b,c),orEliminate(ps,H(a,b,c),[first1,...others]));
+// Six permutations, represented by explicit equality conjunctions, enumerate the multiset class.
+const perms=arr=>[[arr[0],arr[1],arr[2]],[arr[0],arr[2],arr[1]],[arr[1],arr[0],arr[2]],[arr[1],arr[2],arr[0]],[arr[2],arr[0],arr[1]],[arr[2],arr[1],arr[0]]];
+const pp=[p,q,r],abc=[a,b,c];const permTerms=(p,q,r,a,b,c)=>perms([a,b,c]).map(t=>conj(eq(p,t[0]),eq(q,t[1]),eq(r,t[2])));const Perm=(p,q,r,a,b,c)=>orList(permTerms(p,q,r,a,b,c));const Adm=(p,q,r)=>exists([a,b,c],and(Perm(p,q,r,a,b,c),Pat(a,b,c)));
+const Hperm=(from,to,proof)=>change(t=>lt(prod(...to),t),sum(...from),sum(...to),'ring',change(t=>lt(t,sum(...from)),prod(...from),prod(...to),'ring',proof));
+const branch=(u,v,w,uv,vw)=>{let arr=[u,v,w],forms=permTerms(p,q,r,...arr),index=perms(arr).findIndex(t=>t.every((x,i)=>x===pp[i]));let permutation=orAt(forms,index,pack('rfl','rfl','rfl'));let pattern=apply('scope_ade_sorted_pattern',arr,['hyp','hyp','hyp',uv,vw,Hperm(pp,arr,'hyp')]);return witnesses(arr,both(permutation,pattern))};
+const npq=opposite(p,q),nqr=opposite(q,r),npr=opposite(p,r),nqq=opposite(q,r);
+const sorted=cases(Adm(p,q,r),le(p,q),cases(Adm(p,q,r),le(q,r),branch(p,q,r,'hyp','hyp'),cases(Adm(p,q,r),le(p,r),branch(p,r,q,'hyp',nqr),branch(r,p,q,npr,'hyp'))),cases(Adm(p,q,r),le(p,r),branch(q,p,r,npq,'hyp'),cases(Adm(p,q,r),le(q,r),branch(q,r,p,'hyp',npr),branch(r,q,p,nqr,npq))));
+lemma('scope_ade_classification_forward',[p,q,r],[lt(0,p),lt(0,q),lt(0,r),H(p,q,r)],Adm(p,q,r),sorted);
+const unperm=[...perms(abc)].map(arr=>{let f=pp.map((o,i)=>eq(o,arr[i])),back=abc.map(t=>pp[arr.indexOf(t)]),positives=abc.map((t,i)=>change(v=>lt(0,v),back[i],t,'hyp','hyp'));let h=apply('scope_ade_pattern_imp',abc,[...positives,'hyp']);let hBack=change(t=>H(back[0],back[1],t),c,back[2],sym(),change(t=>H(back[0],t,c),b,back[1],sym(),change(t=>H(t,b,c),a,back[0],sym(),h)));return unpack(f,'hyp',Hperm(back,pp,hBack));});
+const permProof=orEliminate(permTerms(p,q,r,a,b,c),H(p,q,r),unperm);
+lemma('scope_ade_classification_reverse',[p,q,r],[lt(0,p),lt(0,q),lt(0,r),Adm(p,q,r)],H(p,q,r),obtainAll([a,b,c],and(Perm(p,q,r,a,b,c),Pat(a,b,c)),'hyp',unpack([Perm(p,q,r,a,b,c),Pat(a,b,c)],'hyp',permProof)));
+lemma('scope_ade_classification',[p,q,r],[lt(0,p),lt(0,q),lt(0,r)],iff(H(p,q,r),Adm(p,q,r)),both(intro(apply('scope_ade_classification_forward',[p,q,r])),intro(apply('scope_ade_classification_reverse',[p,q,r]))));
+export const helpers=[...entries].map(([id,r])=>[id,r.formula,r.script]);

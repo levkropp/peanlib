@@ -1,0 +1,66 @@
+[
+  {
+    "source": "Nat.exists_dvd_pow_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "full-arbitrary-exponent-PA-prime-divisor-graph-and-finite-prime-set-membership",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ {n k:Nat},n≠0→k≠0→((∃ m:Nat,n∣Nat.pow k m) ↔ ∀ {p:Nat},p∈(cleanPrimeFactorsList n).dedup→p∈(cleanPrimeFactorsList k).dedup)",
+    "arithmeticStatement": "PA prime factor list reconstruction and membership/divisibility witnesses, with constructive bounded multiplicity product induction, powers preserve base divisibility and prime occurrence in every repeated product; exact radical power divisibility and prime-set inclusion. See the immutable task and standalone negative PA export for the exact arithmetic formula.",
+    "bridge": "Peanlib.ScopeListSum.existsPowIff",
+    "bridgeFile": "survey/nat-exists-divisor-power-exact/ExistsPowExact.lean",
+    "bridgeSHA256": "45fcde526a8063fa4972c6a4b5940e3a1a3c7ad739cd6dfea298e0c3d340f988",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/prime-set-power-bound/scope_prime_set_power_bound_iff/FiniteExact.lean",
+        "sha256": "727c7d4ab370b0753dc2d2ba26bee8e69bca6bf8398c6ecdaec9bca2623a99fb",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/prime-set-power-bound/scope_prime_set_power_bound_iff/evidence.json",
+      "task_sha256": "f16ee3390d6d44f93e64bb3cf83baa979fb3a9e0679eec4889cfe59ee41da5b2",
+      "proof_sha256": "fc03fbb754be12b46758dea9730a0efd46ee018614cce5611d3661ec028b4792",
+      "replay_sha256": "de1534e5e298a14805c9c24fb337d3bc8c09f9810b27d32f82a63bee607ef63d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ScopeListSum.existsPowIff",
+        "comparison_path": "survey/nat-exists-divisor-power-exact/ExistsPowExact.lean",
+        "comparison_sha256": "45fcde526a8063fa4972c6a4b5940e3a1a3c7ad739cd6dfea298e0c3d340f988",
+        "fresh_import_path": "survey/nat-exists-divisor-power-exact/Check_existsPow.lean",
+        "fresh_import_sha256": "7f1f9a26b6b1a24a5297ef2ff8237f1bc006fed2c1faadfbccfe66b9061cb5a8",
+        "fresh_import_report_path": "survey/nat-exists-divisor-power-exact/Check_existsPow.log",
+        "fresh_import_report_sha256": "eb94f59cbc5ea509aed1a4fa91fbd3dfe89fa89fc12c98e80cc2e61944d373f8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {n k:Nat},n≠0→k≠0→((∃ m:Nat,n∣Nat.pow k m) ↔ ∀ {p:Nat},p∈(cleanPrimeFactorsList n).dedup→p∈(cleanPrimeFactorsList k).dedup)"
+      }
+    }
+  }
+]

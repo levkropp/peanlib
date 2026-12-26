@@ -86,3 +86,13 @@ assert.ok(read('docs/index.html').includes('landmarks.html'))
 assert.ok(read('docs/scope.html').includes('landmarks.html'))
 console.log('Pinned 100 landmarks, audited live status, automatic transitions, separated PA limits and external ACL2 leads all verified.')
 
+
+const ee=get(live,'70')
+assert.equal(ee.formulation,'verified');assert.equal(ee.proof,'verified');assert.equal(ee.strength,'verified-pa')
+assert.equal(ee.mathlibStatus,'archive-unindexed');assert.equal(ee.sourceIndexCredit,0)
+assert.equal(ee.archiveSourceFreshVerified,true);assert.equal(ee.unindexedPAProof,true)
+assert.ok(ee.evidenceLinks.some(x=>x.url.includes('euclid-euler-pa-landmark')))
+assert.ok(ee.externalLinks.some(x=>x.url.includes('Archive/Wiedijk100Theorems/PerfectNumbers.lean')))
+assert.equal(ee.declarations[0].status,'exact')
+assert.match(ee.note,/No global coverage credit/)
+assert.equal(get(fromEmpty,'70').proof,'verified','Standalone PA landmark evidence is separate from source coverage')

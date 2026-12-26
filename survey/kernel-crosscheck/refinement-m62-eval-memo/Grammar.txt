@@ -1,0 +1,95 @@
+useRust
+pub(super) fn const_use(&mut self, c: NameId, ls: LevelsId, infer_only: bool) -> R<()> {
+ let d = self.get(c)?;
+ let nls = self.st.levels(ls).len();
+ if d.cval().level_params.len() != nls { return reject(format!("incorrect number of universe levels parameters for '{}', #{} expected, #{nls} provided", self.name_str(c), d.cval().level_params.len(), )); }
+ if !infer_only { let partial = matches!(d, ConstantInfo::Defn(x) if x.safety == DefinitionSafety::Partial);
+ if d.is_unsafe() || partial || !self.block_defs.is_empty() { self.restricted_use(c, d.is_unsafe(), partial)?; }
+ let levels: smallvec::SmallVec<[LevelId; 4]> = smallvec::SmallVec::from_slice(self.st.levels(ls));
+ for l in levels { self.check_level(l)?; } }
+ Ok(())
+}
+restrictedRust
+fn restricted_use(&mut self, c: NameId, is_unsafe: bool, partial: bool) -> R<()> {
+ if is_unsafe && self.safety != DefinitionSafety::Unsafe { return reject(format!("invalid declaration, it uses unsafe declaration '{}'",self.name_str(c))); }
+ if partial && self.safety == DefinitionSafety::Safe { return reject(format!("invalid declaration, safe declaration must not contain partial declaration '{}'",self.name_str(c))); }
+ if is_unsafe || partial || self.block_defs.contains(&c) { self.mode_uses += 1; }
+ Ok(())
+}
+unsafeRust
+pub fn is_unsafe(&self) -> bool {
+ match self { ConstantInfo::Axiom(v) => v.is_unsafe, ConstantInfo::Defn(v) => v.safety == DefinitionSafety::Unsafe,
+ ConstantInfo::Thm(_) | ConstantInfo::Quot(_) => false,
+ ConstantInfo::Opaque(v) => v.is_unsafe, ConstantInfo::Induct(v) => v.is_unsafe,
+ ConstantInfo::Ctor(v) => v.is_unsafe, ConstantInfo::Rec(v) => v.is_unsafe, }
+}
+constTypeRust
+pub(super) fn const_type(&mut self, c: NameId, ls: LevelsId) -> R<V> {
+ if let Some(&t) = self.const_ty.get(&(c, ls)) { return Ok(t); }
+ let d = self.get(c)?;
+ let sub = self.mk_sub(c, &d.cval().level_params, ls)?;
+ let t = self.eval(d.cval().ty, EnvId::EMPTY, sub)?;
+ self.const_ty.insert((c, ls), t);
+ Ok(t)
+}
+subRust
+fn mk_sub(&mut self,c:NameId,params:&[NameId],values:LevelsId)-> R<Sub> {
+ let nls=self.st.levels(values).len();
+ if params.len()!=nls {return reject(format!("incorrect number of universe levels parameters for '{}', #{} expected, #{nls} provided",self.name_str(c),params.len(),));}
+ if params.is_empty(){return Ok(Sub::ID);}
+ let ps=match self.lparams.get(&c){Some(&ps)=>ps,None=>{
+ let ps:SmallVec<[LevelId;4]>=params.iter().map(|&p|self.st.mk_param(p)).collect();
+ let ps=self.st.intern_levels(&ps);
+ self.lparams.insert(c,ps);
+ ps
+ }};
+ let e=SubEntry{params:ps,values};
+ if let Some(&s)=self.sub_index.get(&e){return Ok(Sub(s));}
+ let s=self.number(self.sub_args.len())?;
+ let vs=SmallVec::from_slice(self.st.levels(values));
+ self.sub_args.push((SmallVec::from_slice(params),vs));
+ self.sub_index.insert(e,s);
+ Ok(Sub(s))
+}
+substRust
+fn subst_level(&mut self,sub:Sub,l:LevelId)->LevelId {
+ if sub==Sub::ID || !self.st.level(l).has_param(){return l;}
+ if let LevelView::Param(p)=self.st.level_view(l){
+ let (ps,vs)=&self.sub_args[sub.0 as usize];
+ debug_assert_eq!(ps.len(),vs.len());
+ return ps.iter().position(|&q|q==p).and_then(|i|vs.get(i).copied()).unwrap_or(l);
+ }
+ if let Some(&r)=self.sub_level.get(&(sub.0,l)){return r;}
+ let (ps,vs)=self.sub_args[sub.0 as usize].clone();
+ let r=crate::level::LevelOps::instantiate_level(&mut self.st,l,&ps,&vs,false);
+ self.sub_level.insert((sub.0,l),r);
+ r
+}
+multipleRust
+fn subst_levels(&mut self,sub:Sub,ls:LevelsId)->LevelsId {
+ if sub==Sub::ID || ls==LevelsId::EMPTY{return ls;}
+ if let Some(&r)=self.sub_levels.get(&(sub.0,ls)){return r;}
+ let old:SmallVec<[LevelId;4]>=SmallVec::from_slice(self.st.levels(ls));
+ let new:SmallVec<[LevelId;4]>=old.iter().map(|&l|self.subst_level(sub,l)).collect();
+ let r=self.st.intern_levels(&new);
+ self.sub_levels.insert((sub.0,ls),r);
+ r
+}
+instantiateRust
+fn instantiate_level(&mut self,l:LevelId,ps:&[NameId],ls:&[LevelId],meta:bool,)->LevelId {
+ let n=*self.level(l);
+ if !n.has_param(){return l;}
+ match n.view(){
+ LevelView::Param(p)=>match ps.iter().position(|&q|q==p){Some(i) if i<ls.len()=>ls[i],_=>l,},
+ LevelView::Succ(a)=>{let a2=self.instantiate_level(a,ps,ls,meta);if a2==a{l}else{self.mk_succ(a2)}}
+ LevelView::Max(a,b)=>{
+ let (a2,b2)=(self.instantiate_level(a,ps,ls,meta),self.instantiate_level(b,ps,ls,meta),);
+ if meta{self.mk_level_max_prime(a2,b2)}else if a2==a && b2==b && !self.names_one_of(l,ps){l}else{self.mk_max_simp(a2,b2)}
+ }
+ LevelView::IMax(a,b)=>{
+ let (a2,b2)=(self.instantiate_level(a,ps,ls,meta),self.instantiate_level(b,ps,ls,meta),);
+ if meta{self.mk_level_imax_prime(a2,b2)}else if a2==a && b2==b && !self.names_one_of(l,ps){l}else{self.mk_imax_simp(a2,b2)}
+ }
+ LevelView::Zero | LevelView::MVar(_)=>l,
+ }
+}

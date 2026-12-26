@@ -1,0 +1,120 @@
+'use strict';
+(() => {
+  const root = document.documentElement;
+  const getStored = () => { try { return localStorage.getItem('peanlib-theme') } catch { return null } }
+  const setStored = value => { try { localStorage.setItem('peanlib-theme', value) } catch {} }
+  const theme = getStored();
+  if (theme === 'light' || theme === 'dark') {
+    root.dataset.theme = theme;
+    window.dispatchEvent(new Event('peanlib-theme'));
+  }
+  const nav = document.querySelector('header .nav');
+  if (nav) {
+    const button = document.createElement('button');
+    button.className = 'theme-toggle';
+    button.type = 'button';
+    const draw = () => {
+      const light = root.dataset.theme === 'light';
+      button.innerHTML = light
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.5A8.9 8.9 0 019.5 3.3 9 9 0 1020.7 14.5Z"/></svg>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>';
+      button.title = button.ariaLabel = light ? 'Use dark theme' : 'Use light theme';
+      button.setAttribute('aria-label',button.title);
+      button.setAttribute('aria-pressed',String(light));
+    };
+    button.onclick = () => {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      setStored(root.dataset.theme);
+      draw();
+      // The canvas reads the current visual palette; redraw without reloading data.
+      window.dispatchEvent(new Event('peanlib-theme'));
+    };
+    draw(); nav.append(button);
+  }
+  const $ = id => document.getElementById(id);
+  const updateMilestone = () => {
+    // Derived from the same immutable header count and existing scope goal.
+    if (!$('goalMilestone') || !globalThis.Peanlib_header || !globalThis.PeanlibScopeUI) return;
+    const s = Peanlib_header.summary;
+    const g = PeanlibScopeUI.coverageGoal(s);
+    $('goalMilestone').textContent = g.target.toLocaleString('en-US')+' verified source slots';
+    $('goalPercent').textContent = ((100 * g.progress / g.target).toFixed(1))+'% of milestone';
+    $('goalHalf').textContent = Math.ceil(g.target/2).toLocaleString('en-US');
+  };
+  updateMilestone();
+  const history = $('coverageHistory');
+  if (history && globalThis.Peanlib_header) {
+    // Audited published release snapshots. Exact source counts only; no interpolated dates or fabricated values.
+    // Live count is read from the same generated header as the headline.
+    const rows = [
+      ['2834d54',631,'Initial source milestone'],
+      ['b91b39ca5f9b213b4d26a87e3821d659a4225627',1286,'1,286 verified'],
+      ['6ae4dd23',5003,'5,003 verified'],
+      ['2f185de930b80d295c52569e64cbf5800277d5d3',6128,'6,128 verified']
+    ];
+    const s = Peanlib_header.summary;
+    const current = s.totalVerified ?? s.verified;
+    const observed = rows.filter(row => row[1] <= current);
+    const max = Math.max(1,current);
+    for (const [commit,count,label] of observed) {
+      const row = document.createElement('div'); row.className = 'history-row';
+      const a = document.createElement('a'); a.href = 'https://github.com/levkropp/peanlib/tree/'+commit;
+      a.textContent = commit.slice(0,8); a.title = label+' · source at published commit';
+      const track = document.createElement('div'); track.className='history-track'; track.setAttribute('aria-hidden','true');
+      const fill = document.createElement('div'); fill.className='history-fill'; fill.style.width=(100*count/max)+'%';track.append(fill);
+      const n = document.createElement('strong'); n.textContent = count.toLocaleString('en-US');row.append(a,track,n);history.append(row);
+    }
+    if (!observed.length || observed.at(-1)[1] !== current) {
+      const row = document.createElement('div'); row.className='history-row';
+      const a = document.createElement('span'); a.textContent='Current release'; a.className='small';
+      const track=document.createElement('div');track.className='history-track';track.setAttribute('aria-hidden','true');
+      const fill=document.createElement('div');fill.className='history-fill';fill.style.width='100%';track.append(fill);
+      const n=document.createElement('strong');n.textContent=current.toLocaleString('en-US');row.append(a,track,n);history.append(row);
+    }
+  }
+  const filter = $('state');
+  const controls = $('proofLegend');
+  if (filter && controls) {
+    const states = ['matched','partial','counterpart','ready','nat','outside','other'];
+    [...controls.children].forEach((item,i) => {
+      if (!states[i]) return;
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'legend-filter';
+      button.dataset.filter = states[i];
+      while (item.firstChild) button.append(item.firstChild);
+      item.replaceWith(button);
+      button.onclick = () => {
+        filter.value = filter.value === states[i] ? '' : states[i];
+        filter.dispatchEvent(new Event('change',{bubbles:true}));
+        sync();
+      };
+    });
+    const sync = () => controls.querySelectorAll('button').forEach(b =>
+      b.setAttribute('aria-pressed', String(filter.value === b.dataset.filter)));
+    filter.addEventListener('change',sync);
+    $('reset')?.addEventListener('click',()=>queueMicrotask(sync));
+    $('semanticFilter')?.addEventListener('click',()=>queueMicrotask(sync));
+    window.addEventListener('hashchange',()=>queueMicrotask(sync));
+    sync();
+  }
+  const laneSelect=$('scopeLane'), laneLegend=$('scopeLegend');
+  if(laneSelect && laneLegend && globalThis.PeanlibScopeUI) {
+    const lanes=PeanlibScopeUI.d?.lanes??[];
+    [...laneLegend.children].forEach((item,i)=>{
+      if(!lanes[i])return;
+      const button=document.createElement('button');button.type='button';button.className='legend-filter';button.dataset.lane=lanes[i];
+      while(item.firstChild)button.append(item.firstChild);
+      item.replaceWith(button);
+      button.onclick=()=>{
+        laneSelect.value=laneSelect.value===lanes[i]?'':lanes[i];
+        laneSelect.dispatchEvent(new Event('change',{bubbles:true}));syncLanes();
+      };
+    });
+    const syncLanes=()=>laneLegend.querySelectorAll('button').forEach(b=>
+      b.setAttribute('aria-pressed',String(laneSelect.value===b.dataset.lane)));
+    laneSelect.addEventListener('change',syncLanes);
+    $('reset')?.addEventListener('click',()=>queueMicrotask(syncLanes));
+    window.addEventListener('hashchange',()=>queueMicrotask(syncLanes));
+    syncLanes();
+  }
+})();

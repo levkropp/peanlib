@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "List.pairwise_mergeSort'",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-mergesort-full",
+      "arithmeticStatement": "Actual native mergeSort whole-function kernel-defeq clean implementation with exact alternating splitAt and finite fuel induction, PA indexed relation proof, permutation and antisymmetric uniqueness.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_ms_pairwise",
+      "bridgeFile": "survey/finite-data/list-mergesort-full/receipt/GroupedPort.lean",
+      "bridgeSHA256": "90dc0accf9a35b244ee3e19a028548de463ad079b8aedb94f3bbd18c39f9ae6b",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_ms_pairwise",
+          "comparison_path": "survey/finite-data/list-mergesort-full/receipt/GroupedPort.lean",
+          "comparison_sha256": "90dc0accf9a35b244ee3e19a028548de463ad079b8aedb94f3bbd18c39f9ae6b",
+          "fresh_import_path": "survey/finite-data/list-mergesort-full/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "e53062940c22852dd768592aa3b96bb230e17026a2a36f229db3896215953dea",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} (r:α → α → Prop) [DecidableRel r] [Std.Total r] [IsTrans α r] (l:List α),List.Pairwise r (mergeSortCFFun l (fun a b=>decide (r a b)))",
+          "fresh_import_report_path": "survey/finite-data/list-mergesort-full/receipt/ExactImport-ms_pairwise.log",
+          "fresh_import_report_sha256": "ed3bf07c0572dd1b8d59821c0782685925603c62dc6f7d4c315cde0b6b209894"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} (r:α → α → Prop) [DecidableRel r] [Std.Total r] [IsTrans α r] (l:List α),List.Pairwise r (mergeSortCFFun l (fun a b=>decide (r a b)))"
+    },
+    {
+      "source": "List.mergeSort_eq_self",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-mergesort-full",
+      "arithmeticStatement": "Actual native mergeSort whole-function kernel-defeq clean implementation with exact alternating splitAt and finite fuel induction, PA indexed relation proof, permutation and antisymmetric uniqueness.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_ms_self",
+      "bridgeFile": "survey/finite-data/list-mergesort-full/receipt/GroupedPort.lean",
+      "bridgeSHA256": "90dc0accf9a35b244ee3e19a028548de463ad079b8aedb94f3bbd18c39f9ae6b",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_ms_self",
+          "comparison_path": "survey/finite-data/list-mergesort-full/receipt/GroupedPort.lean",
+          "comparison_sha256": "90dc0accf9a35b244ee3e19a028548de463ad079b8aedb94f3bbd18c39f9ae6b",
+          "fresh_import_path": "survey/finite-data/list-mergesort-full/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "e53062940c22852dd768592aa3b96bb230e17026a2a36f229db3896215953dea",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} (r:α → α → Prop) [DecidableRel r] [Std.Total r] [IsTrans α r] [Std.Antisymm r] {l:List α},List.Pairwise r l → mergeSortCFFun l (fun a b=>decide (r a b))=l",
+          "fresh_import_report_path": "survey/finite-data/list-mergesort-full/receipt/ExactImport-ms_self.log",
+          "fresh_import_report_sha256": "7b76952f3cac5bf125adcbed6a865142e14e67057d6ac55cd2516b20f9d52dfa"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} (r:α → α → Prop) [DecidableRel r] [Std.Total r] [IsTrans α r] [Std.Antisymm r] {l:List α},List.Pairwise r l → mergeSortCFFun l (fun a b=>decide (r a b))=l"
+    },
+    {
+      "source": "List.mergeSort_eq_insertionSort",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-mergesort-full",
+      "arithmeticStatement": "Actual native mergeSort whole-function kernel-defeq clean implementation with exact alternating splitAt and finite fuel induction, PA indexed relation proof, permutation and antisymmetric uniqueness.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_ms_insertion",
+      "bridgeFile": "survey/finite-data/list-mergesort-full/receipt/GroupedPort.lean",
+      "bridgeSHA256": "90dc0accf9a35b244ee3e19a028548de463ad079b8aedb94f3bbd18c39f9ae6b",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_ms_insertion",
+          "comparison_path": "survey/finite-data/list-mergesort-full/receipt/GroupedPort.lean",
+          "comparison_sha256": "90dc0accf9a35b244ee3e19a028548de463ad079b8aedb94f3bbd18c39f9ae6b",
+          "fresh_import_path": "survey/finite-data/list-mergesort-full/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "e53062940c22852dd768592aa3b96bb230e17026a2a36f229db3896215953dea",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} (r:α → α → Prop) [DecidableRel r] [Std.Total r] [IsTrans α r] [Std.Antisymm r] (l:List α),mergeSortCFFun l (fun a b=>decide (r a b))=List.insertionSort r l",
+          "fresh_import_report_path": "survey/finite-data/list-mergesort-full/receipt/ExactImport-ms_insertion.log",
+          "fresh_import_report_sha256": "9c6c431b98d3f6cb95704ea57674af3434fd3070adefb4ce2ae3bebbdbd335d1"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} (r:α → α → Prop) [DecidableRel r] [Std.Total r] [IsTrans α r] [Std.Antisymm r] (l:List α),mergeSortCFFun l (fun a b=>decide (r a b))=List.insertionSort r l"
+    },
+    {
+      "source": "List.sortedLE_mergeSort",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-mergesort-full",
+      "arithmeticStatement": "Actual native mergeSort whole-function kernel-defeq clean implementation with exact alternating splitAt and finite fuel induction, PA indexed relation proof, permutation and antisymmetric uniqueness.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_LE_sort_mergesort",
+      "bridgeFile": "survey/finite-data/list-mergesort-full/receipt/GroupedPort.lean",
+      "bridgeSHA256": "90dc0accf9a35b244ee3e19a028548de463ad079b8aedb94f3bbd18c39f9ae6b",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_LE_sort_mergesort",
+          "comparison_path": "survey/finite-data/list-mergesort-full/receipt/GroupedPort.lean",
+          "comparison_sha256": "90dc0accf9a35b244ee3e19a028548de463ad079b8aedb94f3bbd18c39f9ae6b",
+          "fresh_import_path": "survey/finite-data/list-mergesort-full/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "e53062940c22852dd768592aa3b96bb230e17026a2a36f229db3896215953dea",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [g:LinearOrder α],@Peanlib.ScopeListSum.sortLECF α (Peanlib.ScopeListSum.sortLinearPreorder g) (Peanlib.ScopeListSum.msLinearLE g l)",
+          "fresh_import_report_path": "survey/finite-data/list-mergesort-full/receipt/ExactImport-LE_sort_mergesort.log",
+          "fresh_import_report_sha256": "d98d440859990ed270cec02a2846c88dd72d77e7818414d27ec6aca4b4a7de02"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [g:LinearOrder α],@Peanlib.ScopeListSum.sortLECF α (Peanlib.ScopeListSum.sortLinearPreorder g) (Peanlib.ScopeListSum.msLinearLE g l)"
+    },
+    {
+      "source": "List.sortedGE_mergeSort",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-mergesort-full",
+      "arithmeticStatement": "Actual native mergeSort whole-function kernel-defeq clean implementation with exact alternating splitAt and finite fuel induction, PA indexed relation proof, permutation and antisymmetric uniqueness.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_GE_sort_mergesort",
+      "bridgeFile": "survey/finite-data/list-mergesort-full/receipt/GroupedPort.lean",
+      "bridgeSHA256": "90dc0accf9a35b244ee3e19a028548de463ad079b8aedb94f3bbd18c39f9ae6b",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_GE_sort_mergesort",
+          "comparison_path": "survey/finite-data/list-mergesort-full/receipt/GroupedPort.lean",
+          "comparison_sha256": "90dc0accf9a35b244ee3e19a028548de463ad079b8aedb94f3bbd18c39f9ae6b",
+          "fresh_import_path": "survey/finite-data/list-mergesort-full/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "e53062940c22852dd768592aa3b96bb230e17026a2a36f229db3896215953dea",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {l:List α} [g:LinearOrder α],@Peanlib.ScopeListSum.sortGECF α (Peanlib.ScopeListSum.sortLinearPreorder g) (Peanlib.ScopeListSum.msLinearGE g l)",
+          "fresh_import_report_path": "survey/finite-data/list-mergesort-full/receipt/ExactImport-GE_sort_mergesort.log",
+          "fresh_import_report_sha256": "21036d73f73c01285cbd15efdd765c578e5b7ec23cb645a487e7d656a0e7cce4"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {l:List α} [g:LinearOrder α],@Peanlib.ScopeListSum.sortGECF α (Peanlib.ScopeListSum.sortLinearPreorder g) (Peanlib.ScopeListSum.msLinearGE g l)"
+    }
+  ]
+}
