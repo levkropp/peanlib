@@ -1,0 +1,18 @@
+import {json,save,pretty} from '../../tools/environment.mjs';import{loadCatalog as defaultCatalog}from'../catalog.mjs';
+const p=json('.work/fin-functions/plans-forall2-map-exact.json')[0],M='Peanlib.Forall2FoldExact.',rows=[];
+const add=(name,binders,host)=>rows.push({...p,name:'List.'+name,binders,normalizedType:null,rawFirst:true,normalizedOnly:false,host:M+host,polymorphic:true,forall2FoldSupport:true});
+const b=['α','β','R'],u=['α','β','γ','δ','R','S'];
+add('rel_mem',[...b,'hr','a','b','hab','l','r','h'],'memRel certificate R hr hab l r h');
+add('rel_append',[...b,'l','r','h','s','t','g'],'appendRel certificate R l r h s t g');
+add('rel_flatten',[...b,'l','r','h'],'flattenRel certificate R l r h');
+add('rel_flatMap',[...u,'l','r','h','f','g','hf'],'flatMapRel certificate R S l r h f g hf');
+add('rel_foldl',[...u,'f','g','hf','x','y','hxy','l','r','h'],'foldLeft certificate R S f g hf x y hxy l r h');
+add('rel_foldr',[...u,'f','g','hf','x','y','hxy','l','r','h'],'foldRight certificate R S f g hf x y hxy l r h');
+add('rel_filter',[...b,'p','q','hpq','l','r','h'],'filterRel certificate R p q hpq l r h');
+add('rel_filterMap',[...u,'f','g','hf','l','r','h'],'filterMapRel certificate R S f g hf l r h');
+add('sublistForall₂_iff',[...b,'l','r'],'sublistIff certificate R l r');
+add('Sublist.sublistForall₂',['α','R','l','r','h','inst'],'sublistRefl certificate R l r h');
+add('tail_sublistForall₂_self',['α','R','inst','l'],'tailSublist certificate R l');
+add('sublistForall₂_map_left_iff',['α','β','γ','R','f','l','r'],'subMapLeft certificate R f l r');
+add('sublistForall₂_map_right_iff',['α','β','γ','R','f','l','r'],'subMapRight certificate R f l r');
+const catalog=process.env.PEANLIB_CATALOG_MODULE?(await import(process.env.PEANLIB_CATALOG_MODULE)).loadCatalog():defaultCatalog();const ns=new Set();for(const {decls}of catalog.files.values())for(const[n,,k]of decls)if(k==='t')ns.add(n);console.log('uncatalogued',rows.filter(x=>!ns.has(x.name)).map(x=>x.name));save('.work/fin-functions/plans-forall2-fold-exact.json',pretty(rows.filter(x=>ns.has(x.name))));
