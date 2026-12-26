@@ -575,3 +575,12 @@ The eight new modules and 54 additional audit lines were independently
 rebuilt with 100 byte-identical prior proof texts. Logical u32 offset depth
 is bounded. The native sort, readback, evaluator and compiler correspondence
 remain open; this is not production checker approval.
+
+[M59 typed Const inference and exact universe substitution](refinement-m59-stock-typed-const/README.md)
+links actual named theorem signatures, parsed constant-use safety, full
+universe substitution and the exact logical constant-type memo contract with
+the independent Lean4Lean HasType derivation. Eleven new modules, three
+additional pinned upstream theory files and 39 new dependency audit lines
+were independently rebuilt over 108 unchanged earlier theorem-source texts.
+The genuine TinyChain constant miss, hit and missing-prior-signature rejection
+are checked. Native evaluator/runtime correspondence remains open.

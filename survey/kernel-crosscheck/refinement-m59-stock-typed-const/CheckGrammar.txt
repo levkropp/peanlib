@@ -1,0 +1,64 @@
+tagOf
+pub(crate) fn of_check(scoped: bool,uparams: LevelsId)->CheckedTag{CheckedTag(if scoped{uparams.0}else{LevelsId::EMPTY.0})}
+tagQuery
+pub(crate) fn of_query()->CheckedTag{CheckedTag::QUERY}
+tagAnswers
+pub(crate) fn answers(self,query:bool,uparams:LevelsId)->Option<bool>{
+ if self==CheckedTag::UNCHECKED{None}
+ else if self==CheckedTag::QUERY{query.then_some(false)}
+ else if self.0==LevelsId::EMPTY.0{Some(false)}
+ else{(self.0==uparams.0).then_some(true)}
+}
+tagReplace
+pub(crate) fn replaces(self,old:CheckedTag)->bool{self!=CheckedTag::QUERY || old==CheckedTag::UNCHECKED}
+checkV
+pub(super) fn check_v(&mut self,v:V)->R<V>{
+ stat!(self.infers);let k=self.key(v)?;
+ match self.checked_before(k){Some(t)=>Ok(t),None=>self.check_v_miss(v,k),}
+}
+checkedBefore
+fn checked_before(&mut self,k:V)->Option<V>{
+ let m=*self.memo(k);let scoped=m.checked.answers(self.query,self.uparams)?;
+ if scoped{self.scoped+=1;}Some(m.checked_ty)
+}
+checkMiss
+fn check_v_miss(&mut self,v:V,k:V)->R<V>{
+ stat!(self.infer_misses);self.count_step()?;self.guard()?;self.refuse_loose(v)?;
+ let marks=(self.scoped,self.mode_uses);let t=self.check_node(v)?;self.keep_check(k,t,marks);Ok(t)
+}
+keepCheck
+fn keep_check(&mut self,k:V,t:V,(mark,mode_mark):(u64,u64)){
+ if self.mode_uses==mode_mark{let tag=self.checked_tag(mark);let mm=self.memo_mut(k);
+ if tag.replaces(mm.checked){(mm.checked_ty,mm.checked)=(t,tag);}}
+}
+checkedTag
+fn checked_tag(&self,mark:u64)->CheckedTag{
+ if self.query{CheckedTag::of_query()}else{CheckedTag::of_check(self.scoped!=mark,self.uparams)}
+}
+unchecked
+pub(crate) const UNCHECKED:CheckedTag=CheckedTag(u32::MAX);
+query
+const QUERY:CheckedTag=CheckedTag(u32::MAX-1);
+clearMemo
+self.memo.clear();
+checkNode
+fn check_node(&mut self,v:V)->R<V>{
+ let n=self.node(v);
+ match n.tag{
+ Tag::Sort=>{self.check_level(LevelId(n.a))?;let l1=self.st.mk_succ(LevelId(n.a));Ok(self.mk_sort(l1))}
+ Tag::Const=>{let(c,ls)=(NameId(n.a),LevelsId(n.b));self.const_use(c,ls,false)?;self.const_type(c,ls)}
+ Tag::Nat=>{self.check_nat_size(crate::limits::WORD_NAT_BYTES)?;self.lit_type(true,false)}
+ Tag::NatBig=>{self.check_nat_size(crate::limits::nat_bytes(self.big(n.a)))?;self.lit_type(true,false)}
+ Tag::Str=>self.lit_type(false,false),
+ Tag::FVar=>self.local_type(v),
+ Tag::App=>self.check_app_v(v),
+ Tag::Lam=>self.lambda_type(v,false),
+ Tag::Pi=>self.pi_type(v,false),
+ Tag::Let=>self.let_type(v,false),
+ Tag::Proj=>{self.ensure_const(NameId(n.a))?;let xt=self.check_v(V::of_field(n.c))?;self.proj_type(v,xt)}
+ Tag::MData=>self.check_v(V::of_field(n.c)),
+ Tag::PiTyped | Tag::LetTyped=> self.type_of(v),
+ Tag::Expansion=>self.expansion_type(v,false),
+ Tag::Unread=>Self::no_term(),
+ }
+}
