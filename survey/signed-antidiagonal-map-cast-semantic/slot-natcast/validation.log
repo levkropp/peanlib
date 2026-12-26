@@ -1,0 +1,14 @@
+Int.divisorsAntidiag_natCast : ∀ (n : ℕ),
+  (↑n).divisorsAntidiag =
+    (Finset.map (Nat.castEmbedding.prodMap Nat.castEmbedding) n.divisorsAntidiagonal).disjUnion
+      (Finset.map
+        ((Nat.castEmbedding.trans (Equiv.toEmbedding (Equiv.neg ℤ))).prodMap
+          (Nat.castEmbedding.trans (Equiv.toEmbedding (Equiv.neg ℤ))))
+        n.divisorsAntidiagonal)
+      ⋯
+[["propext","Quot.sound","Classical.choice"],[["propext","Classical.choice","Quot.sound"],[]]]
+fresh raw-to-coded typed assignment accepted; source theorem absent transitively
+'Peanlib.ScopeListSum.rawToNatCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peanlib.ScopeListSum.codedToNatCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peanlib.ScopeListSum.wholeNatCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peanlib.ScopeListSum.codedNatCast' does not depend on any axioms

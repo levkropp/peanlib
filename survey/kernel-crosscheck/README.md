@@ -409,3 +409,20 @@ equalities and fourteen rejected mutations via modular stock proof terms.
 In a prior genuine PA trace these recursor families account for
 35,784 of 41,984 ordinary iota events; that is a workload statistic, not
 coverage or a speed guarantee. Whole native acceptance remains unproved.
+
+[M35 genuine Peanlib conversion roots](refinement-m35-genuine/README.md)
+uses a committed `product_no_zero_right` certificate, independently bound
+stock source and exact native trace. Twelve delta and seven iota events
+are independently checked; two of fifty successful conversion roots are
+proved by explicit stock equality witnesses, including a changed major
+via primitive projection. All 372 observed frames are closed-context,
+which makes a bounded whole-target witness plausible. This is not a
+whole-target native soundness or performance guarantee.
+
+[M36 whole genuine closed receipt witness](refinement-m36-whole/README.md)
+independently verifies all 372 authenticated native source frames for
+`product_no_zero_right`, with exact original type and proof readback.
+The stock proof declarations replay the exact source target with zero
+axioms, and fourteen tampered cases reject. The hardened witness
+validation took 643 ms in one research run; this is not a general native
+soundness theorem or comparable end-to-end performance benchmark.

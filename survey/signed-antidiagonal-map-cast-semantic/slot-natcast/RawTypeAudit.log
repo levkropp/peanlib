@@ -1,0 +1,8 @@
+Int.divisorsAntidiag_natCast : ∀ (n : ℕ),
+  (↑n).divisorsAntidiag =
+    (Finset.map (Nat.castEmbedding.prodMap Nat.castEmbedding) n.divisorsAntidiagonal).disjUnion
+      (Finset.map
+        ((Nat.castEmbedding.trans (Equiv.toEmbedding (Equiv.neg ℤ))).prodMap
+          (Nat.castEmbedding.trans (Equiv.toEmbedding (Equiv.neg ℤ))))
+        n.divisorsAntidiagonal)
+      ⋯

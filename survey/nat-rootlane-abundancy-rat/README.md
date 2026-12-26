@@ -1,0 +1,3 @@
+# Rational abundancyIndex
+
+The full original Nat abundancyIndex rational comparison source types kernel-defeq to the clean divisor-sum and actual Rat cast/division computations. A single independent V3 standalone PA bundle proves the cross-gcd normalization product certificate, prior finite divisor sum scaling, and exact cross-order cancellation over positive natural denominators. Native stock proof interprets the a priori computed rational values via their exact normalized numerator/denominator scaling. The n=0 abundance index edge is handled directly. Both source theorem types freshly compare and retain raw [propext,Classical.choice,Quot.sound]; normalized saved proof zero axioms.

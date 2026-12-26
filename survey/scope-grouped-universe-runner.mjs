@@ -1,0 +1,83 @@
+import {readFileSync,writeFileSync,copyFileSync,mkdirSync,existsSync} from 'node:fs'
+import {join,resolve,relative,delimiter} from 'node:path'
+import assert from 'node:assert/strict'
+import {sha,run,pretty,read,here,json} from '../tools/environment.mjs'
+import {expectedLog} from '../tools/records.mjs'
+import {loadCatalog} from './catalog.mjs'
+import {checkout,environment} from './workspace.mjs'
+import {supplementalCoverage} from '../tools/scope-coverage.mjs'
+
+// A common immutable stock PA receipt and compiled producer, with separate
+// raw and normalized fresh import groups. Every entry gets its own source
+// theorem check, actual type dependency list and zero-axiom theorem report.
+export async function groupedCohort({stage,taskId,cohort,host,cases,description}){
+ const root=here(),out=here('survey','finite-data',cohort),dest=join(out,'receipt'),batch=join(resolve(stage),'batch-group')
+ mkdirSync(dest,{recursive:true});mkdirSync(batch,{recursive:true})
+ const selected=cases.filter(([key])=>process.argv.length<4||process.argv.slice(3).includes(key));assert.ok(selected.length)
+ const proofOf=key=>'Peanlib.ScopeListSum.scopeExact_'+key,proofs=selected.map(([key])=>proofOf(key))
+ for(const f of ['task.json','proof.json','Replay.lean','evidence.json','Arithmetic.lean','arithmetic.json'])if(existsSync(join(stage,taskId,f)))copyFileSync(join(stage,taskId,f),join(batch,f))
+ const comparison=host+'\nnamespace Peanlib.ScopeListSum\n'+selected.map(([key,source,type,body])=>'theorem scopeExact_'+key+' : '+type+' := by'+body+'\n').join('\n')+'\nend Peanlib.ScopeListSum\n'+proofs.map(p=>'#print axioms '+p+'\n').join('')
+ writeFileSync(join(batch,'GroupedPort.lean'),comparison)
+ const stock={...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''},mathlib=environment(checkout(),false),env={...mathlib,LEAN_PATH:batch+delimiter+mathlib.LEAN_PATH}
+ const lean=(args,e)=>run('lean',args,{cwd:batch,env:e})
+ // Recompile the current immutable source with current stock Lean, never trust a pre-existing cache.
+ lean(['--root=.','-o','Replay.olean','Replay.lean'],stock)
+ assert.equal(lean(['--root=.','-o','GroupedPort.olean','GroupedPort.lean'],env),expectedLog(proofs))
+ const head='import GroupedPort\nimport Lean.Util.CollectAxioms\nopen Lean Meta Elab Command\nset_option linter.unusedVariables false\n'
+ function auditBlock([key,source,type,body],mode,deps){const proof=proofOf(key);return `run_cmd liftTermElabM do
+  let env ← getEnv
+  let source := \`${source}
+  let proof := \`${proof}
+  let some (.thmInfo raw) := env.find? source | throwError "actual source missing"
+  let some (.thmInfo clean) := env.find? proof | throwError "saved theorem missing"
+  if clean.value.getUsedConstants.contains source then throwError "actual source proof used"
+  unless clean.value.getUsedConstants.contains \`Replay.exportedNegative do throwError "negative PA export missing"
+  unless (← collectAxioms proof).isEmpty do throwError "saved theorem axiom dependency"
+  let mut rawDeps : Array String := #[]
+  for c in raw.type.getUsedConstants do
+    for ax in ← collectAxioms c do
+      unless rawDeps.contains ax.toString do rawDeps := rawDeps.push ax.toString
+  unless raw.levelParams.length == clean.levelParams.length do throwError "actual universe arity mismatch"
+  let lev := raw.levelParams.map Level.param
+  let proofExpr := mkConst proof lev
+  let cleanType := clean.type.instantiateLevelParams clean.levelParams lev
+  let .ok true := Kernel.isDefEq env {} raw.type cleanType | throwError "actual raw type mismatch"
+`+(mode==='probe'?'':`  unless rawDeps == #[${deps.map(x=>JSON.stringify(x)).join(',')}] do throwError "actual source dependency mismatch"
+`)+(mode==='raw'?`  let checked := \`Peanlib.ScopeListSum.freshRaw_${key}
+  addDecl (.thmDecl {name := checked, levelParams := raw.levelParams, type := raw.type, value := proofExpr})
+  unless (← collectAxioms checked).isEmpty do throwError "actual raw theorem axiom dependency"
+`:mode==='normalized'?`  let assignment := Expr.letE \`checked raw.type proofExpr (.bvar 0) false
+  let .ok _ := Kernel.check env {} assignment | throwError "actual raw typed assignment rejected"
+`:'')+`  IO.println (toJson rawDeps).compress
+#print axioms ${proof}
+`}
+ const probe=head+selected.map(c=>auditBlock(c,'probe',[])).join('\n');writeFileSync(join(batch,'TypeProbe.lean'),probe)
+ // The probe classifies modes; no exact credit from it. Both mode-specific
+ // fresh files are separately executed, never mixing a typed-let and raw declaration.
+ const probeLog=lean(['TypeProbe.lean'],env),probeLines=probeLog.trimEnd().split('\n');assert.equal(probeLines.length,selected.length*2)
+ const deps=new Map(selected.map((c,i)=>{assert.equal(probeLines[2*i+1]+'\n',expectedLog([proofOf(c[0])]));return[c[0],JSON.parse(probeLines[2*i])]}))
+ const freshMeta=new Map()
+ for(const mode of ['raw','normalized']){
+  const group=selected.filter(c=>(deps.get(c[0]).length?'normalized':'raw')===mode);if(!group.length)continue
+  const name=mode==='raw'?'GroupedFreshRaw.lean':'GroupedFreshNormalized.lean'
+  const fresh=head+group.map(c=>auditBlock(c,mode,deps.get(c[0]))).join('\n');writeFileSync(join(batch,name),fresh)
+  const actual=lean([name],env),expected=group.map(c=>JSON.stringify(deps.get(c[0]))+'\n'+expectedLog([proofOf(c[0])])).join('');assert.equal(actual,expected)
+  copyFileSync(join(batch,name),join(dest,name));writeFileSync(join(dest,name+'.log'),actual)
+  const actualLines=actual.trimEnd().split('\n');assert.equal(actualLines.length,2*group.length)
+  for(const [i,c] of group.entries()){const key=c[0],proof=proofOf(key),report=actualLines.slice(2*i,2*i+2).join('\n')+'\n';assert.equal(report,JSON.stringify(deps.get(key))+'\n'+expectedLog([proof]));const reportName='ExactImport-'+key+'.log';if(mode==='normalized')writeFileSync(join(dest,reportName),report);freshMeta.set(key,{mode,name,reportName,fresh,report})}
+ }
+ for(const f of ['task.json','proof.json','Replay.lean','evidence.json','GroupedPort.lean','Arithmetic.lean','arithmetic.json'])if(existsSync(join(batch,f)))copyFileSync(join(batch,f),join(dest,f))
+ const rec=JSON.parse(readFileSync(join(dest,'evidence.json'),'utf8')),rel=f=>relative(root,join(dest,f)).replaceAll('\\','/'),catalogue=loadCatalog()
+ const entries=selected.map(([key,source,type])=>{
+  const proof=proofOf(key),rawDeps=deps.get(key),meta=freshMeta.get(key),normalized=meta.mode==='normalized'
+  const matches=[...catalogue.files.values()].flatMap(x=>x.decls.filter(z=>z[0]===source&&z[2]==='t'));assert.equal(matches.length,1,source)
+  const exactImport={theorem:proof,comparison_path:rel('GroupedPort.lean'),comparison_sha256:sha(comparison),fresh_import_path:rel(meta.name),fresh_import_sha256:sha(meta.fresh),kernel:true,fresh_import:true,axioms:[],additional_premises:[],normalized,source_type_axioms:rawDeps,fresh_check_kind:normalized?'kernel_defeq_typed_let':'raw_source_declaration'}
+  const entry={source,sourceKind:'theorem',normalized,mathlibTypeAxioms:rawDeps,encodingRoute:'finite-data-'+cohort,arithmeticStatement:description,bridge:proof,bridgeFile:rel('GroupedPort.lean'),bridgeSHA256:sha(comparison),bridgeKernelChecked:true,bridgeAxioms:[],bridgeDependencies:[{path:rel('Replay.lean'),sha256:rec.sha256.replay,axioms:[]}],paCertificate:{evidence_path:rel('evidence.json'),task_path:rel('task.json'),proof_path:rel('proof.json'),replay_path:rel('Replay.lean'),task_sha256:rec.sha256.task,proof_sha256:rec.sha256.proof,replay_sha256:rec.sha256.replay,zero_axiom_declarations:rec.zeroAxiomDeclarations,kernel:true,standalone:true,exact_comparison_status:'scope_exact_import_verified',exact_comparison_test_axioms:[],exact_import:exactImport}}
+  if(normalized){entry.normalizedType=type;Object.assign(exactImport,{normalized_type:type,fresh_import_report_path:rel(meta.reportName),fresh_import_report_sha256:sha(meta.report)})}
+  console.log(source+' exact grouped; source dependencies '+JSON.stringify(rawDeps));return entry
+ })
+ const ledger=json('sources/scope-evidence.json'),empty=new Map(),base=supplementalCoverage(catalogue,empty,empty,ledger),existing=new Map(ledger.entries.map(e=>[e.source,e]))
+ const fresh=entries.filter(e=>{const prev=existing.get(e.source);if(!prev)return true;assert.deepEqual(prev,e);return false}),merged=supplementalCoverage(catalogue,empty,empty,{...ledger,entries:[...ledger.entries,...fresh]});assert.equal(merged.exact.length,base.exact.length+fresh.length);assert.deepEqual(merged.pending,base.pending)
+ writeFileSync(join(out,'evidence-fragment.json'),pretty({schemaVersion:ledger.schemaVersion,mathlibRevision:ledger.mathlibRevision,leanVersion:ledger.leanVersion,entries}))
+ console.log(`${entries.length} exact shared receipt sources passed (${fresh.length} new)`)
+}

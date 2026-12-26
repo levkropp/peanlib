@@ -1,0 +1,3 @@
+@Int.divisorsAntidiag_neg : ∀ {z : ℤ},
+  (-z).divisorsAntidiag =
+    Finset.map ((Function.Embedding.refl ℤ).prodMap (Equiv.toEmbedding (Equiv.neg ℤ))) z.divisorsAntidiag

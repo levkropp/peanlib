@@ -1,0 +1,57 @@
+[
+  [
+    "Nat.mem_smoothNumbers_iff_forall_le",
+    "bounded",
+    "∀ {n m:Nat}, CleanSmooth n m ↔ m≠0 ∧ ∀ p≤m, factorPrime p → p∣m → p<n"
+  ],
+  [
+    "Nat.mem_smoothNumbers'",
+    "unbounded",
+    "∀ {n m:Nat}, CleanSmooth n m ↔ ∀ p, factorPrime p → p∣m → p<n"
+  ],
+  [
+    "Nat.ne_zero_of_mem_smoothNumbers",
+    "nonzero",
+    "∀ {n m:Nat}, CleanSmooth n m → m≠0"
+  ],
+  [
+    "Nat.mem_smoothNumbers_of_dvd",
+    "divisor",
+    "∀ {n m k:Nat}, CleanSmooth n m → k∣m → CleanSmooth n k"
+  ],
+  [
+    "Nat.mul_mem_smoothNumbers",
+    "product",
+    "∀ {m1 m2 n:Nat}, CleanSmooth n m1 → CleanSmooth n m2 → CleanSmooth n (m1*m2)"
+  ],
+  [
+    "Nat.mem_smoothNumbers_of_lt",
+    "ltMem",
+    "∀ {m n:Nat}, 0<m → m<n → CleanSmooth n m"
+  ],
+  [
+    "Nat.smoothNumbers_mono",
+    "mono",
+    "∀ {N M:Nat}, N≤M → ∀ {m:Nat}, CleanSmooth N m → CleanSmooth M m"
+  ],
+  [
+    "Nat.smoothNumbers_compl",
+    "compl",
+    "∀ (N:Nat) {m:Nat}, (¬CleanSmooth N m ∧ m≠0) → N≤m"
+  ],
+  [
+    "Nat.pow_mul_mem_smoothNumbers",
+    "powMul",
+    "∀ {p n:Nat}, p≠0 → ∀ e:Nat, CleanSmooth p n → CleanSmooth (p+1) (Nat.pow p e*n)"
+  ],
+  [
+    "Nat.Prime.smoothNumbers_coprime",
+    "primeCoprime",
+    "∀ {p n:Nat}, factorPrime p → CleanSmooth p n → Nat.Coprime p n"
+  ],
+  [
+    "Nat.prod_mem_smoothNumbers",
+    "filteredProduct",
+    "∀ (n N:Nat), CleanSmooth N (prodNat (filteredFactors n N))"
+  ]
+]

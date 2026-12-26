@@ -1,0 +1,10 @@
+import {json,save,pretty,sha,line} from '../../tools/environment.mjs';
+import fs from 'node:fs';
+const p=json('.work/fin-functions/plans-choose-shape.json')[0];
+save('.work/fin-functions/plans-sym2.json',pretty([{...p,name:'List.length_sym2',binders:['α','l'],normalizedType:null,host:'Peanlib.ListSym2Card.symLength certificate l',sym2Support:true,rawFirst:true,polymorphic:true}]));
+const q=json('.work/fin-functions/plans-sum.json')[0];
+save('.work/fin-functions/plans-ico-length.json',pretty([{...q,name:'List.Ico.length',binders:['n','m'],normalizedType:null,host:'Peanlib.ListIcoLength.icoLength certificate n m',unitShapeSupport:true,icoLengthSupport:true,rawFirst:true,polymorphic:false}]));
+const prior='C:/Users/Med/peanlib/survey/finite-data/filters/scope_ico_inter_separate';
+const task=JSON.parse(fs.readFileSync(prior+'/task.json','utf8')),proof=JSON.parse(fs.readFileSync(prior+'/proof.json','utf8'))[2];
+const known=new Map(json('pa.json').map(e=>[e[0],e[1]])); if(proof[0]==='library') proof[1]=proof[1].filter(e=>{if(!known.has(e[0]))return true;if(JSON.stringify(e[1])!==JSON.stringify(known.get(e[0])))throw Error('conflicting '+e[0]);return false});
+save('.work/fin-functions/plans-ico-bag.json',pretty([{name:'List.Ico.bagInter_consecutive',task,ast:task[1],proof,id:'icobag_'+sha(line(task)).slice(0,16),binders:['n','m','l'],normalizedType:'∀ n m l:Nat, @Peanlib.ListBagClean.bagCF Nat instBEqOfDecidableEq (List.Ico n m) (List.Ico m l)=[]',host:'Peanlib.ListIcoBag.bagConsecutive certificate n m l',icoBagSupport:true,rawBoth:true,polymorphic:false}]));
