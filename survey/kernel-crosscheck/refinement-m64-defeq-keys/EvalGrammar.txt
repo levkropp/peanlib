@@ -1,0 +1,126 @@
+readRust
+fn read(&self,env:EnvId,i:u32)->R<V>{
+let v=self.env_get(env,i)?;
+if v==self.w.unread{return Self::no_term();}
+Ok(v)
+}
+evalRust
+pub(super) fn eval(&mut self,e:ExprId,env:EnvId,sub:Sub)->R<V>{
+let n=self.ex(e);self.eval_node(e,&n,env,sub)
+}
+pushRust
+fn push(&mut self,env:EnvId,v:V)->R<EnvId>{
+stat!(self.pushes);
+let h32=(mix2(u64::from(v.0),u64::from(env.0))>>32) as u32;
+let envs=&self.envs;
+match self.env_index.find_or_vacant(h32,|id|{
+let n=&envs[id as usize];n.head==v&&n.tail==env&&!n.frame
+}){
+Ok(id)=>Ok(EnvId::of_field(id)),
+Err(slot)=>self.push_new(env,v,h32,slot),
+}
+}
+frameRust
+fn mk_frame(&mut self,vals:&[V],tail:EnvId)->R<EnvId>{
+let start=self.frame_vals.len();
+self.frame_vals.extend(vals.iter().rev().copied());
+let h32=frame_hash(&self.frame_vals[start..]);
+self.frame_at_hashed(start,h32,tail)
+}
+closureRust
+pub(super) fn closure_env(&mut self,env:EnvId,e:ExprId,n:&ExprNode)->R<(EnvId,bool)>{
+let kept=self.trim_node(env,e,n)?;
+let open=self.envs[kept.0 as usize].open;
+if open&&kept==env&&n.loose_bvar_range()>63{
+return Ok((kept,self.reads_open(env,e,n)));
+}
+Ok((kept,open))
+}
+getRust
+fn env_get(&self,env:EnvId,i:u32)->R<V>{
+let envs=self.envs.view();
+let n=envs.get(env);
+let older=|e:EnvId|{
+debug_assert!(e.0<=env.0);envs.older(e)
+};
+let(mut e,mut k)=(env,i);
+if !n.frame{
+if k<u32::from(n.depth){
+return Ok(if k==0{n.head}else{n.run[(k-1) as usize]});
+}
+k-=u32::from(n.depth);
+e=n.base;
+}
+loop{
+let n=older(e);
+if n.frame{
+if !n.sparse&&k<n.own(){
+return Ok(self.frame_vals.at((n.head.0+k) as usize));
+}
+if k>=n.len{return reject("unexpected loose bound variable");}
+if n.sparse{return Ok(self.sparse_get(n,k));}
+let(to,past)=n.skip();
+(k,e)=if k>=past{(k-past,to)}else{(k-n.own(),n.tail)};
+continue;
+}
+if n.len==0{return reject("unexpected loose bound variable");}
+if k==0{return Ok(n.head);}
+k-=1;
+e=n.tail;
+}
+}
+missRust
+fn eval_miss(&mut self,e:ExprId,n:&ExprNode,env:EnvId,sub:Sub)->R<V>{
+Ok(match n.shape(){
+Shape::BVar(i)=>self.read(env,i)?,
+Shape::Sort(l)=>{let l=self.subst_level(sub,l);self.mk_sort(l)}
+Shape::Const(c,ls)=>{self.ensure_const(c)?;let ls=self.subst_levels(sub,ls);self.mk_const(c,ls)}
+Shape::App(..)=>{
+const SPINE:usize=16;
+let mut args=[ExprId(0);SPINE];
+args[0]=n.app_arg();
+let mut k=1;
+let mut f=n.app_fn();
+loop{
+let fnode=self.ex(f);
+if fnode.kind()!=ExprKind::App{break;}
+if k==SPINE{return self.eval_app_wide(e,env,sub);}
+args[k]=fnode.app_arg();
+k+=1;
+f=fnode.app_fn();
+}
+let fv=self.eval(f,env,sub)?;
+let mut vs=[V::of_field(0);SPINE];
+for i in 0..k{vs[i]=self.eval(args[k-1-i],env,sub)?;}
+self.mk_apps(fv,&vs[..k])
+}
+Shape::Lam(..)=>{let(env,open)=self.closure_env(env,e,n)?;self.intern(Node::new(Tag::Lam,open,e.0,env.0,sub.0,0))}
+Shape::Pi(t,_)=>{let d=self.eval(t,env,sub)?;let(env,open)=self.closure_env(env,e,n)?;self.intern(Node::new(Tag::Pi,open,e.0,env.0,sub.0,d.0))}
+Shape::Let(..)=>{let(env,open)=self.closure_env(env,e,n)?;self.intern(Node::new(Tag::Let,open,e.0,env.0,sub.0,0))}
+Shape::NatSmall(v)=>self.mk_nat_small(v),
+Shape::NatBig(id)=>{let v=self.st.nat(id).clone();self.mk_nat(v)}
+Shape::Str(s)=>{
+let s=if s.0&LOCAL_BIT!=0{s}else{self.st.intern_str(self.base.str(s))};
+self.mk_str(s)
+}
+Shape::MData(m,x)=>{let(m,v)=(self.metadata(m),self.eval(x,env,sub)?);self.mk_mdata(m,v)}
+Shape::Proj(i,x)=>{let s=self.st.proj_struct(e);self.ensure_const(s)?;let xv=self.eval(x,env,sub)?;self.mk_proj(s,i,xv)}
+Shape::FVar(_)=>return reject("unexpected free variable in a declaration"),
+Shape::MVar(_)=>{return reject("kernel type checker does not support meta variables");}
+})
+}
+wideRust
+fn eval_app_wide(&mut self,e:ExprId,env:EnvId,sub:Sub)->R<V>{
+let mut args:SmallVec<[ExprId;WIDE]>=SmallVec::new();
+let mut f=e;
+loop{
+let fnode=self.ex(f);
+if fnode.kind()!=ExprKind::App{break;}
+args.push(fnode.app_arg());
+f=fnode.app_fn();
+}
+let fv=self.eval(f,env,sub)?;
+let mut vs:SmallVec<[V;WIDE]>=SmallVec::with_capacity(args.len());
+for &a in args.iter().rev(){vs.push(self.eval(a,env,sub)?);}
+Ok(self.mk_apps(fv,&vs))
+}

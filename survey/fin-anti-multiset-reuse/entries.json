@@ -1,0 +1,134 @@
+[
+  {
+    "source": "Multiset.Nat.antidiagonal_zero",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-data-explicit-quotient-representative-index-graph",
+    "arithmeticStatement": "(∀ n0 : Nat, (∀ n1 : Nat, ((n0 < 1) → ((((n0 ≤ 0) → ((n0 + n1) = 0)) ∧ ((0 ≤ n0) → (n1 = 0))) → ((n0 = 0) ∧ (n1 = 0))))))",
+    "bridge": "Peanlib.MultiAntiExact.exactZero",
+    "bridgeFile": "survey/fin-anti-multiset-reuse/scope_anti_zero/MultiAnti.lean",
+    "bridgeSHA256": "7a72b7429645ceff0cb5a6fbd25bad2ef4f60fc8bb0cd5f4678e665daf6a5f9b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "mathlibTypeAxioms": [
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "((List.Nat.antidiagonal 0):Multiset (Nat×Nat))=([(0,0)]:List (Nat×Nat))",
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/antidiagonal/scope_anti_zero/Arithmetic.lean",
+        "sha256": "9f75c8f327ed7057f4aee55a0fee48b0fd53fa813ef3c233937d6bc70f774ed4",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/antidiagonal/scope_anti_zero/FiniteExact.lean",
+        "sha256": "3de40fba695de542f5d85e8c17a02ac644d4e41cb9dc99b5cca0bb4bcc3f1580",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/antidiagonal/scope_anti_zero/evidence.json",
+      "task_sha256": "d9f4c4a8651aa7ef6cc316dda40191ddc0b5714cad2cd00f6bc2bd69211cd1e1",
+      "proof_sha256": "9231435fccc5b8988db378d950fa3e6141c93171d8fa56ca63e366e3c140fed3",
+      "replay_sha256": "8e85c27318a1a8e509ac606e9fd43772f2ab2ef1bed8402322f8b589b36bfca6",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.MultiAntiExact.exactZero",
+        "comparison_path": "survey/fin-anti-multiset-reuse/scope_anti_zero/MultiAnti.lean",
+        "comparison_sha256": "7a72b7429645ceff0cb5a6fbd25bad2ef4f60fc8bb0cd5f4678e665daf6a5f9b",
+        "fresh_import_path": "survey/fin-anti-multiset-reuse/scope_anti_zero/FreshMulti.lean",
+        "fresh_import_sha256": "ca869acb484fe0d3315f4f0ed82fbb583744996690a75f248d8ea901aa2006f1",
+        "fresh_import_report_path": "survey/fin-anti-multiset-reuse/scope_anti_zero/FreshMulti.log",
+        "fresh_import_report_sha256": "ca8339c8fdd68d13c5162217b17825e9194f7df336a6ed735f616f655e439dc8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "normalized_type": "((List.Nat.antidiagonal 0):Multiset (Nat×Nat))=([(0,0)]:List (Nat×Nat))",
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  {
+    "source": "Multiset.Nat.antidiagonal_succ",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-data-explicit-quotient-representative-index-graph",
+    "arithmeticStatement": "(∀ n0 : Nat, (∀ n1 : Nat, (∀ n2 : Nat, (∀ n3 : Nat, ((∀ n4 : Nat, ((((0 ≤ (Nat.succ n0)) → ((0 + n4) = (Nat.succ n0))) ∧ (((Nat.succ n0) ≤ 0) → (n4 = 0))) → (n4 = (Nat.succ n0)))) ∧ ((n1 < (Nat.succ n0)) → ((((n1 ≤ n0) → ((n1 + n2) = n0)) ∧ ((n0 ≤ n1) → (n2 = 0))) → (((((Nat.succ n1) ≤ (Nat.succ n0)) → (((Nat.succ n1) + n3) = (Nat.succ n0))) ∧ (((Nat.succ n0) ≤ (Nat.succ n1)) → (n3 = 0))) → (n3 = n2)))))))))",
+    "bridge": "Peanlib.MultiAntiExact.exactSucc",
+    "bridgeFile": "survey/fin-anti-multiset-reuse/scope_anti_succ/MultiAnti.lean",
+    "bridgeSHA256": "226671be6ff09a5d2f1b6b36b0217e37970dafa42ee0db601edb94772db66cce",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "mathlibTypeAxioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {n:Nat}, ((List.Nat.antidiagonal (n+1)):Multiset (Nat×Nat))=((0,n+1)::(List.Nat.antidiagonal n).map (Prod.map Nat.succ id):List (Nat×Nat))",
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/antidiagonal/scope_anti_succ/Arithmetic.lean",
+        "sha256": "977dcc824661a22eeec4a220e7de872b113e18d7584db2fb83b4324b5ca6a991",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/antidiagonal/scope_anti_succ/FiniteExact.lean",
+        "sha256": "6764b0cd68afbe5ecc114f527f76bda38ebfe0e9ce160785da6ed9113d8e5a20",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/antidiagonal/scope_anti_succ/evidence.json",
+      "task_sha256": "6cfd4d534252d9ac933f9f883007ef6162c94a12f41e2ab90b810670c33cd371",
+      "proof_sha256": "adc8fea890d56d90c5831d089a75127a578340ef53a4f0eeab56e7a516c4d91b",
+      "replay_sha256": "cb461002d0927e4eb88b9980744f9086c65d76abe79c383fdee0ca62a1fcc5f5",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.MultiAntiExact.exactSucc",
+        "comparison_path": "survey/fin-anti-multiset-reuse/scope_anti_succ/MultiAnti.lean",
+        "comparison_sha256": "226671be6ff09a5d2f1b6b36b0217e37970dafa42ee0db601edb94772db66cce",
+        "fresh_import_path": "survey/fin-anti-multiset-reuse/scope_anti_succ/FreshMulti.lean",
+        "fresh_import_sha256": "03f64ea29c738adec734ede531f6cec2c774165623820459bceb866dd83a4a8b",
+        "fresh_import_report_path": "survey/fin-anti-multiset-reuse/scope_anti_succ/FreshMulti.log",
+        "fresh_import_report_sha256": "8169b16de3f578cd59118e2a2eb7453939cbcac98d2bdd9ccdcbd1240a6360a3",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "normalized_type": "∀ {n:Nat}, ((List.Nat.antidiagonal (n+1)):Multiset (Nat×Nat))=((0,n+1)::(List.Nat.antidiagonal n).map (Prod.map Nat.succ id):List (Nat×Nat))",
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  }
+]

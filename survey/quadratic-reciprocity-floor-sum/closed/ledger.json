@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "ZMod.sum_mul_div_add_sum_mul_div_eq_mul",
+      "sourceKind": "theorem",
+      "encodingRoute": "prime-rectangle-floor-sums-closed-first-order-pa-graph",
+      "arithmeticStatement": "For every natural prime p and q not divisible by p, there exist L=floor(p/2), M=floor(q/2), and complete beta-coded finite floor sums X=sum_{i=1..L} floor(i*q/p) and Y=sum_{j=1..M} floor(j*p/q), with X+Y=L*M. Both quotient existence and all finite trace totality are proven inside this single closed PA certificate. Exact computational Lean interpretation of the Mathlib finite interval sums and ZMod nonzero cast.",
+      "bridge": "Peanlib.QR.sum_mul_div_add_sum_mul_div_eq_mul",
+      "bridgeFile": "survey/quadratic-reciprocity-floor-sum/closed/QRClosedExact.lean",
+      "bridgeSHA256": "2f25c0f27ced5d8bf162630e54f5eb4deb177373560a59ed9ca0721ad6b65da3",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/euclid-euler-pa-landmark/native/KummerValReplay.lean",
+          "sha256": "810f5882a12ef8393be43bcbd91f3ad6b30a4efbcb9b99b88490e54fb28e4b75",
+          "axioms": []
+        },
+        {
+          "path": "survey/euclid-euler-pa-landmark/native/KummerValBridge.lean",
+          "sha256": "c8c9f2cfbc560e7c20ec435054b75c54978154ee3a09d32c712b85828f4ecf30",
+          "axioms": []
+        },
+        {
+          "path": "survey/euclid-euler-pa-landmark/native/KummerValExact.lean",
+          "sha256": "8a559ce09c5bc89ac4aa7d7f1aed67cb38054c64b02758f91143541e091ce3e4",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-floor-sum/closed/QRHostLogic.lean",
+          "sha256": "7a3a343a2b8d4249fc32205876f3f04c5dd9ab065ecf52ed9d82d2c03bc523ce",
+          "axioms": []
+        }
+      ],
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalized": true,
+      "normalizedType": "∀ (p q : Nat) [hp : Fact (cleanPrime p)] (h : zcast p q ≠ zzero p), floorPrefix p q (p/2) + floorPrefix q p (q/2) = p/2*(q/2)",
+      "paCertificate": {
+        "evidence_path": "survey/quadratic-reciprocity-floor-sum/closed/graph-scope_qr_floor_closed_identity/evidence.json",
+        "task_sha256": "70a0ecf107fbf47112517e2da168574f5e0c5fcdc0714743c2b812770449e729",
+        "proof_sha256": "946a78e74b4f250d07c50fe1c723e0b8aaa1fee2ad424bc16325517c6a3cbc73",
+        "replay_sha256": "35db8164940701ebc3942ec783e8ff2cb7552f76bcdaadf61884bc7f1a07c0d2",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.QR.sum_mul_div_add_sum_mul_div_eq_mul",
+          "comparison_path": "survey/quadratic-reciprocity-floor-sum/closed/QRClosedExact.lean",
+          "comparison_sha256": "2f25c0f27ced5d8bf162630e54f5eb4deb177373560a59ed9ca0721ad6b65da3",
+          "fresh_import_path": "survey/quadratic-reciprocity-floor-sum/closed/QRClosedFresh.lean",
+          "fresh_import_sha256": "76a15bc1cb147aaef11c76a9cecc86b2265fdd4b5a2cba963ea01a355213e7a1",
+          "fresh_import_report_path": "survey/quadratic-reciprocity-floor-sum/closed/QRClosedFresh.log",
+          "fresh_import_report_sha256": "a7df436bed122fdea25975bcc21806d7fc82ad41e8f2284a9a3c6055f3c2e609",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ (p q : Nat) [hp : Fact (cleanPrime p)] (h : zcast p q ≠ zzero p), floorPrefix p q (p/2) + floorPrefix q p (q/2) = p/2*(q/2)"
+        }
+      }
+    }
+  ]
+}

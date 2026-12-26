@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "List.Pi.forall_rel_cons_ext",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-pi-exact",
+      "arithmeticStatement": "Actual dependent finite indexed function cons pointwise relation transport; native Multiset.Pi.cons choice-free kernel-defeq List membership clone, PA indexed head/tail membership.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_list_pi_exact_21872e8790579075",
+      "bridgeFile": "survey/finite-data/list-pi-exact/receipt/GroupedPort.lean",
+      "bridgeSHA256": "d8feb69612a3bfebb9c16c726fab1e0f7b53a08204ebbf99276c73d8b5898820",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_list_pi_exact_21872e8790579075",
+          "comparison_path": "survey/finite-data/list-pi-exact/receipt/GroupedPort.lean",
+          "comparison_sha256": "d8feb69612a3bfebb9c16c726fab1e0f7b53a08204ebbf99276c73d8b5898820",
+          "fresh_import_path": "survey/finite-data/list-pi-exact/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "bba3cc29cc24c310281ce80c8d3ec5cd5176e892921671aad5eab2e89d71b5d3",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {ι:Type u} [DecidableEq ι] {α:ι → Sort v} {i:ι} {l:List ι} {r:⦃i:ι⦄ → α i → α i → Prop} {a₁ a₂:α i} {f₁ f₂:∀ j∈l,α j},r a₁ a₂ → (∀ j (hj:j∈l),r (f₁ j hj) (f₂ j hj)) → ∀ j (hj:j∈i::l),r (piConsCF i l a₁ f₁ j hj) (piConsCF i l a₂ f₂ j hj)",
+          "fresh_import_report_path": "survey/finite-data/list-pi-exact/receipt/ExactImport-list_pi_exact_21872e8790579075.log",
+          "fresh_import_report_sha256": "5255c952cfc94aadc31b4df03961fe6505a322360c89ad3ccd63fd67612e0e57"
+        }
+      },
+      "normalizedType": "∀ {ι:Type u} [DecidableEq ι] {α:ι → Sort v} {i:ι} {l:List ι} {r:⦃i:ι⦄ → α i → α i → Prop} {a₁ a₂:α i} {f₁ f₂:∀ j∈l,α j},r a₁ a₂ → (∀ j (hj:j∈l),r (f₁ j hj) (f₂ j hj)) → ∀ j (hj:j∈i::l),r (piConsCF i l a₁ f₁ j hj) (piConsCF i l a₂ f₂ j hj)"
+    }
+  ]
+}

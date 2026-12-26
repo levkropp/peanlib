@@ -1,0 +1,84 @@
+homeRust
+fn home(&self,h:u32)->usize{
+((u64::from(h).wrapping_mul(0x9e37_79b9_7f4a_7c15)>>32) as usize)&self.mask
+}
+getRust
+pub(crate) fn get(&self,k:&K)->Option<&V>{
+let h=k.hash32();let mut i=self.home(h);
+loop{
+let s=&self.slots[i];
+if s.0==0{return None;}
+if s.0==h&&s.1==*k{return Some(&s.2);}
+i=(i+1)&self.mask;
+}
+}
+insertRust
+pub(crate) fn insert(&mut self,k:K,v:V){
+if (self.len+1)*2>self.slots.len(){
+if self.slots.len()>=self.most{self.empty();}else{self.grow();}
+}
+let h=k.hash32();let mut i=self.home(h);
+loop{
+let s=&mut self.slots[i];
+if s.0==0{
+*s=(h,k,v);self.len+=1;
+if self.tracked{self.note_filled(i);}
+return;
+}
+if s.0==h&&s.1==k{s.2=v;return;}
+i=(i+1)&self.mask;
+}
+}
+noteRust
+fn note_filled(&mut self,i:usize){
+if self.filled.len()<self.slots.len()/8{
+self.filled.push(i as u32);
+}else{self.tracked=false;}
+}
+clearRust
+fn clear_slots(&mut self){
+if self.tracked{
+for &i in &self.filled{self.slots[i as usize]=(0,K::default(),V::default());}
+}else{self.slots.fill((0,K::default(),V::default()));}
+self.filled.clear();
+self.tracked=tracks(self.slots.len());
+self.len=0;
+}
+emptyRust
+fn empty(&mut self){self.clear_slots();}
+growRust
+fn grow(&mut self){
+let old=std::mem::take(&mut self.slots);
+let size=old.len()*2;
+self.slots=vec![(0,K::default(),V::default());size];
+self.mask=size-1;
+self.filled.clear();
+self.tracked=false;
+for s in old{
+if s.0!=0{
+let mut i=self.home(s.0);
+while self.slots[i].0!=0{i=(i+1)&self.mask;}
+self.slots[i]=s;
+}
+}
+}
+resetRust
+pub(crate) fn reset(&mut self,keep:usize){
+let size=size_for(keep);
+if self.slots.len()>size{
+self.slots=vec![(0,K::default(),V::default());size];
+self.mask=size-1;
+self.filled.clear();
+self.tracked=tracks(size);
+}else if self.len>0||!self.tracked{
+self.clear_slots();
+}
+self.len=0;
+}
+tracksRust
+fn tracks(size:usize)->bool{size<=1<<32}
+tripleRust
+fn hash32(&self)->u32{
+let h=mix2(u64::from(self.0)|(u64::from(self.1)<<32),u64::from(self.2),);
+((h>>32) as u32)|1
+}

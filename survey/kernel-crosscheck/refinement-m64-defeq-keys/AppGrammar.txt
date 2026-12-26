@@ -1,0 +1,180 @@
+appRust
+fn check_app_v(&mut self,v:V)->R<V>{
+ if self.shown(){return self.check_app_shown(v);}
+ let(h,k)=self.head(v);let args=self.args(v);let len=k as usize;
+ let mut ft=self.check_v(h)?;let mut i=0;
+ while i<len{
+ let Some(p)=self.ensure_pi(ft)? else{let app=self.mk_apps(h,&args[..=i]);return self.fun_expected(app);};
+ let pn=self.node(p);
+ if pn.tag!=Tag::Pi{
+ let mut b=super::bind::Bound::default();let mut p=p;
+ loop{
+ let pn=self.node(p);
+ let(a,d)=(args[i],self.replace(V::of_field(pn.d),&mut b)?);
+ if !self.check_arg_v(a,d)?{let p=self.replace(p,&mut b)?;return self.app_mismatch_v(h,&args,i,FnType::Value(p));}
+ b.bind(V::of_field(pn.b),a);i+=1;let t=V::of_field(pn.c);
+ if i<len && self.tag(t)==Tag::PiTyped{p=t;continue;}
+ ft=self.replace(t,&mut b)?;break;
+ }
+ continue;
+ }
+ let(mut tenv,s)=(EnvId::of_field(pn.b),Sub(pn.c));let mut tn_id=ExprId(pn.a);let mut tn=self.ex(tn_id);let mut d=V::of_field(pn.d);
+ loop{
+ let a=args[i];
+ if !self.check_arg_v(a,d)?{let fty=FnType::Term(tn_id,tenv,s);return self.app_mismatch_v(h,&args,i,fty);}
+ let body=tn.binder_body();let bn=self.ex(body);
+ let x=match self.reads_binder_quickly(body,&bn){Reads::No=>self.w.unread,Reads::Yes|Reads::Maybe=>a,};
+ tenv=self.push(tenv,x)?;i+=1;
+ if i<len && bn.kind()==ExprKind::Pi{tn=bn;tn_id=body;d=self.eval(bn.binder_type(),tenv,s)?;continue;}
+ ft=self.eval_node(body,&bn,tenv,s)?;break;
+ }
+ }
+ Ok(ft)
+}
+shownRust
+fn check_app_shown(&mut self,v:V)->R<V>{
+ let(h,_)=self.head(v);let args=self.args(v);let marks=(self.scoped,self.mode_uses);
+ let mut parts=vec![h];
+ for &a in &args{let f=self.mk_app(parts[parts.len()-1],a);parts.push(f);}
+ let(mut i,mut ft)=(args.len(),None);
+ while i>1 && ft.is_none(){i-=1;let k=self.key(parts[i])?;ft=self.checked_before(k);}
+ let(mut i,mut ft)=match ft{Some(t)=>(i,t),None=>(0,self.check_v(h)?),};
+ while i<args.len(){
+ let Some(p)=self.ensure_pi(ft)? else{return self.fun_expected(parts[i+1]);};
+ let d=self.dom(p)?;
+ if !self.check_arg_v(args[i],d)?{return self.app_mismatch_v(h,&args,i,FnType::Value(p));}
+ ft=self.inst(p,args[i])?;i+=1;
+ if i<args.len(){let k=self.key(parts[i])?;self.keep_check(k,ft,marks);}
+ }
+ Ok(ft)
+}
+argRust
+fn check_arg_v(&mut self,a:V,d:V)->R<bool>{
+ let at=self.check_v(a)?;
+ if at==d{return Ok(true);}
+ if !self.is_eager_reduce_v(a){return self.def_eq(at,d);}
+ let saved=std::mem::replace(&mut self.eager,true);
+ let r=self.def_eq(at,d);self.eager=saved;r
+}
+eagerRust
+fn is_eager_reduce_v(&self,v:V)->bool{matches!(self.const_head(v),Some((c,_,2)) if c==self.names.eager_reduce)}
+ensurePiRust
+pub(super) fn ensure_pi(&mut self,t:V)->R<Option<V>>{
+ if matches!(self.tag(t),Tag::Pi|Tag::PiTyped){return Ok(Some(t));}
+ let w=self.whnf(t)?;
+ Ok(matches!(self.tag(w),Tag::Pi|Tag::PiTyped).then_some(w))
+}
+readQuickRust
+pub(super) fn reads_binder_quickly(&mut self,body:ExprId,bn:&ExprNode)->Reads{
+ let mask=match(bn.support_mask(),bn.loose_bvar_range()){
+ (Some(m),_)=>u64::from(m),
+ (None,k @ (0|1))=>u64::from(k),
+ _=>match self.support(body){Some(m)=>m,None=>return Reads::Maybe,},
+ };
+ if mask & 1 !=0{Reads::Yes}else{Reads::No}
+}
+instRust
+pub(super) fn inst(&mut self,clo:V,x:V)->R<V>{
+ stat!(self.insts);
+ let slot=(mix2(u64::from(clo.0),u64::from(x.0)) as usize)&(INST_CACHE-1);
+ let c=self.inst_cache[slot];
+ if c.0==clo.0 && c.1==x.0{stat!(self.inst_hits);return Ok(V::of_field(c.2));}
+ self.inst_miss(clo,x,slot)
+}
+instMissRust
+fn inst_miss(&mut self,clo:V,x:V,slot:usize)->R<V>{
+ let n=self.node(clo);
+ let r=if n.tag==Tag::PiTyped{
+ let mut b=super::bind::Bound::default();b.bind(V::of_field(n.b),x);
+ self.replace(V::of_field(n.c),&mut b)?
+ }else{
+ let env=self.push(EnvId::of_field(n.b),x)?;
+ let body=self.ex(ExprId(n.a)).binder_body();
+ self.eval(body,env,Sub(n.c))?
+ };
+ self.inst_cache[slot]=(clo.0,x.0,r.0);self.dirty[super::D_INST].mark(slot,INST_CACHE);
+ Ok(r)
+}
+openBinderRust
+pub(super) fn open_binder_var(&mut self,e:ExprId,d:V)->V{
+ let b=self.ex(e).binder_body();let bn=self.ex(b);
+ if !self.holes_off && self.reads_binder_quickly(b,&bn)==Reads::No{return self.w.unread;}
+ let x=self.open_local(d,V::NONE);self.note_binder(x,e);x
+}
+lambdaRust
+pub(super) fn lambda_type(&mut self,v:V,infer_only:bool)->R<V>{
+ let mut chain:SmallVec<[(ExprId,V,V);8]>=SmallVec::new();
+ let r=self.lambda_type_in(v,infer_only,&mut chain);let unread=self.w.unread;
+ for &(_,x,_) in chain.iter().rev(){if x!=unread{self.close(x);}}
+ let t=self.cheap_beta(r?)?;self.bind_pi(&chain,t)
+}
+lambdaInRust
+fn lambda_type_in(&mut self,v:V,infer_only:bool,chain:&mut SmallVec<[(ExprId,V,V);8]>,)->R<V>{
+ let n=self.node(v);let(mut e,mut env,sub)=(ExprId(n.a),EnvId::of_field(n.b),Sub(n.c));
+ while let Shape::Lam(t,b)=self.ex(e).shape(){
+ let d=self.eval(t,env,sub)?;
+ if !infer_only{let s=self.check_v(d)?;if self.ensure_sort(s)?.is_none(){return self.type_expected(d);}}
+ let x=self.open_binder_var(e,d);chain.push((e,x,d));env=self.push(env,x)?;e=b;
+ }
+ let body=self.eval(e,env,sub)?;
+ if infer_only{self.type_of(body)}else{self.check_v(body)}
+}
+piRust
+pub(super) fn pi_type(&mut self,v:V,infer_only:bool)->R<V>{
+ let mut vars:SmallVec<[V;8]>=SmallVec::new();let mut sorts:SmallVec<[LevelId;8]>=SmallVec::new();
+ let r=self.pi_type_in(v,infer_only,&mut vars,&mut sorts);
+ let unread=self.w.unread;
+ for &x in vars.iter().rev(){if x!=unread{self.close(x);}}
+ let mut l=r?;
+ for &u in sorts.iter().rev(){l=crate::level::LevelOps::mk_imax_simp(&mut self.st,u,l);}
+ Ok(self.mk_sort(l))
+}
+piInRust
+fn pi_type_in(&mut self,mut v:V,infer_only:bool,vars:&mut SmallVec<[V;8]>,sorts:&mut SmallVec<[LevelId;8]>,)->R<LevelId>{
+ loop{
+ let n=self.node(v);match n.tag{
+ Tag::Pi=>{
+ let(mut e,mut env,sub)=(ExprId(n.a),EnvId::of_field(n.b),Sub(n.c));
+ while let Shape::Pi(t,b)=self.ex(e).shape(){self.count_step()?;let d=self.eval(t,env,sub)?;sorts.push(self.level_of(d,infer_only)?);
+ let x=self.open_binder_var(e,d);vars.push(x);env=self.push(env,x)?;e=b;}
+ v=self.eval(e,env,sub)?;
+ }
+ Tag::PiTyped=>{
+ let mut b=Bound::default();
+ while self.tag(v)==Tag::PiTyped{self.count_step()?;let n=self.node(v);let d=self.replace(V::of_field(n.d),&mut b)?;
+ sorts.push(self.level_of(d,infer_only)?);let y=V::of_field(n.b);
+ if !y.is_none() || self.holes_off{let x=self.open_binder_var(ExprId(n.a),d);vars.push(x);b.bind(y,x);}
+ v=V::of_field(n.c);
+ }
+ v=self.replace(v,&mut b)?;
+ }
+ _=>return self.level_of(v,infer_only),
+ }
+ }
+}
+levelOfRust
+fn level_of(&mut self,t:V,infer_only:bool)->R<LevelId>{
+ let s=if infer_only{self.type_of(t)?}else{self.check_v(t)?};
+ match self.ensure_sort(s)?{Some(u)=>Ok(u),None=>self.type_expected(t),}
+}
+localTypeRust
+pub(super) fn local_type(&self,v:V)->R<V>{
+ let t=self.lctx[self.node(v).a as usize].ty;
+ if t.is_none(){let kind=self.stranger(v).unwrap_or(Stranger::FreeVar);return reject(kind.refusal());}
+ Ok(t)
+}
+dirtyMark
+pub(crate) fn mark(&mut self,slot:usize,len:usize){
+ if !self.full{if self.slots.len()<len/4{self.slots.push(slot as u32);}else{self.full=true;}}
+}
+dirtyClear
+fn clear<T>(&mut self,table:&mut [T],empty:impl Fn(&mut T)){
+ if self.full{table.iter_mut().for_each(empty);}else{for &s in &self.slots{empty(&mut table[s as usize]);}}
+ self.slots.clear();self.full=false;
+}
+instSlots
+pub(super) const INST_CACHE:usize=1<<13;
+instInit
+inst_cache:table((u32::MAX,0,0)),
+instClear
+self.dirty[D_INST].clear(&mut self.inst_cache[..],|e|e.0=u32::MAX);

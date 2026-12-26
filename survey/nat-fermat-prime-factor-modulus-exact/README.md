@@ -1,0 +1,3 @@
+# Fermat-type prime divisors
+
+The closed PA target proves total finite power traces and the full arithmetic theorem for any natural base, index and odd prime: if the prime divides a^(2^n)+1 then its predecessor is a multiple of 2^(n+1). The proof uses actual binomial Fermat little theorem, a least positive period, and the prime-power divisor characterization. The doubled period holds by the signed alternative identity, and the half period is excluded because an odd prime cannot divide two. Native stock interpretation uses independently checked power graph and primality bridges. The fresh original pinned Mathlib type is kernel-defeq and the saved proof has zero axioms, with opaque-inclusive original theorem absence and actual PA proof transitive reachability.

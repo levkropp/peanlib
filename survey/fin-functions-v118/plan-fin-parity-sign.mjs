@@ -1,0 +1,4 @@
+import {loadPlan,saveCompactPlan} from './plan-compact.mjs';
+const p=loadPlan('.work/fin-functions/plans-fin-parity-exact.json').find(r=>r.name==='Fin.even_succAbove_add_predAbove'),Q='Peanlib.FinParityExact.',P='Peanlib.FinParitySignExact.';
+const rows=[{...p,name:'Fin.neg_one_pow_succAbove_add_predAbove',binders:['n','R','inst','instNeg','i','j'],host:P+'deletionSign certificate i j',normalizedType:`∀ {n:Nat} {R:Type u} [Monoid R] [HasDistribNeg R] (i:Fin (n+1)) (j:Fin n), (-1:R)^((${Q}succAboveCF i j).val+(${Q}predAboveCF j i).val) = -((-1:R)^(i.val+j.val))`,normalizedOnly:true,rawFirst:false,polymorphic:true,paritySignSupport:true}];
+const compact=saveCompactPlan('.work/fin-functions/plans-fin-parity-sign.json',rows);console.log(p.id,compact.expandedSHA256,rows.length);

@@ -1,0 +1,49 @@
+openSlotRust
+fn open_slot(e:ExprId,env:EnvId,sub:Sub)->usize{
+let h=mix2(u64::from(e.0)|(u64::from(sub.0)<<32),u64::from(env.0));
+(h as usize)&(EVAL_OPEN-1)
+}
+nodeRust
+pub(super) fn eval_node(&mut self,e:ExprId,n:&ExprNode,env:EnvId,sub:Sub)->R<V>{
+if n.kind()==ExprKind::BVar{return self.read(env,n.raw_a());}
+let env=if n.is_closed(){EnvId::EMPTY}else{env};
+stat!(self.evals);
+stat!(self.evals_by_kind[(n.kind() as usize).min(15)]);
+let slot=if env==EnvId::EMPTY{
+let slot=(e.0 as usize)&(EVAL_CLOSED-1);
+let c=self.eval_closed[slot];
+if c.0==e.0&&c.1==sub.0{return Ok(V::of_field(c.2));}
+slot
+}else{
+let slot=open_slot(e,env,sub);
+let c=self.eval_open[slot];
+if c.0==e.0&&c.1==env.0&&c.2==sub.0{return Ok(V::of_field(c.3));}
+slot
+};
+self.eval_slow(e,n,env,sub,slot)
+}
+slowRust
+fn eval_slow(&mut self,e:ExprId,n:&ExprNode,env:EnvId,sub:Sub,slot:usize)->R<V>{
+if env==EnvId::EMPTY&&let Some(&v)=self.eval_memo.get(&(e.0,env.0,sub.0)){
+self.eval_closed[slot]=(e.0,sub.0,v.0);
+self.dirty[super::D_EVAL_CLOSED].mark(slot,EVAL_CLOSED);
+return Ok(v);
+}
+stat!(self.eval_misses);
+stat!(self.misses_by_kind[(n.kind() as usize).min(15)]);
+self.guard()?;
+let v=self.eval_miss(e,n,env,sub)?;
+if env==EnvId::EMPTY{
+self.eval_memo.insert((e.0,env.0,sub.0),v);
+self.eval_closed[slot]=(e.0,sub.0,v.0);
+self.dirty[super::D_EVAL_CLOSED].mark(slot,EVAL_CLOSED);
+}else{
+self.eval_open[slot]=(e.0,env.0,sub.0,v.0);
+self.dirty[super::D_EVAL_OPEN].mark(slot,EVAL_OPEN);
+}
+Ok(v)
+}
+openConstRust
+pub(super) const EVAL_OPEN: usize=1<<14;
+closedConstRust
+pub(super) const EVAL_CLOSED: usize=1<<15;

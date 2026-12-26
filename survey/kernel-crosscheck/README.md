@@ -607,3 +607,21 @@ closed-environment elision and rejection of absent input. Seven added
 modules and 34 new stock dependency audits independently rebuilt. The
 physical Rust runtime correspondence and full kernel verification are
 separate open requirements.
+
+[M63 physical memo map model](refinement-m63-physical-memo/README.md) binds
+actual map source and logical probing, insertion, growth and reachable
+cache behavior. Ten added official stock Lean modules and 50 dependency
+audit lines independently rebuilt; physical allocator/native readback
+and compiler correspondence remain open.
+
+[M64 typed structural comparison and full memo keys](refinement-m64-defeq-keys/README.md)
+connects source-shaped comparison and exact full-key memo behavior.
+Eleven new modules and 54 stock dependency audit lines independently
+rebuilt, cumulative 687. This does not verify unrestricted native defeq.
+
+[M65 source core proof irrelevance and typed transport](refinement-m65-typed-core/README.md)
+adds restricted source-path proof irrelevance, beta/application/binder
+transport and genuine TinyChain proof-type fixtures. Nine new modules and
+52 dependency audit lines independently rebuilt, cumulative 739. General
+native execution, complete conversion/inductive checking, and executable
+correspondence remain unproved. Stock Lean remains the production verifier.
