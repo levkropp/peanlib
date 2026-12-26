@@ -1,0 +1,7 @@
+# Prime divisibility of signed Fermat power triples
+
+Actual full PA theorem: for prime magnitude p, arbitrary exponent n, natural magnitudes a,b,c, exact power graph values, parity and normalized signed power coordinates, if p divides a and b and all three signed powers sum to zero, then p divides c. The zero exponent is contradicted by three positive ones. For positive exponents, p divides both first two power magnitudes, hence both their coordinates. The balanced signed sum forces p to divide the third magnitude, and prime-divisor power induction yields p|c. This covers all signs and zero bases.
+
+Official stock V3 full PA replay passed 59.566 seconds, all six audited declarations zero. The exact original source dvd_c_of_prime_of_dvd_a_of_dvd_b_of_FLT is kernel definitionally equal to the clean native theorem; raw dependency propext, saved zero. Independent fresh raw typed assignment passed, source theorem absent transitively and PA export reached, 1450 declarations visited.
+
+Rebuild the existing published FermatIntEquivSupport (including FermatBasicSupport/LucasSupport, FermatFourSupport, signed encoding), IntPrimeSupport (including exact prior signed/xgcd certificate receipts) with pinned Mathlib and stock historical Peanis paths, then FermatPrimeDvdReplay, FermatPrimeDvdSupport, FermatPrimeDvdExact, and fresh FermatPrimeDvdFresh. The actual prior support source paths/hashes are in the evidence row. The complete new canonical certificate has no assumed arithmetic premise.

@@ -1,0 +1,3 @@
+# Exact Eisenstein lemma auxiliary
+
+The original statement `ZMod.eisenstein_lemma_aux` is rebuilt at its original complete finite-count and floor-sum form. Its arithmetic content is derived from the already independently checked PA Eisenstein receipt and explicit finite natural graph interpretation. The decisive `EisensteinFresh.lean` audit imports the actual pinned Mathlib original and checks the whole type by kernel definitional equality, the typed assignment, zero saved proof axioms, and opaque-inclusive source exclusion and certificate provenance. The canonical arithmetic proof is reused, not counted again as an independent proof; the verified original theorem slot receives exact source coverage.
