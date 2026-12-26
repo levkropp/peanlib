@@ -1,6 +1,8 @@
 import ClosedFinsetCardSemantic
 import Lean.Util.CollectAxioms
 open Lean Elab Command
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
 partial def sourceOccurs (env:Environment) (src:Name) (todo:List Name) (seen:NameSet:={}) : Bool :=
   match todo with
   | []=>false
@@ -10,7 +12,7 @@ partial def sourceOccurs (env:Environment) (src:Name) (todo:List Name) (seen:Nam
     else
       let next:=match env.find? n with
         | none=>[]
-        | some c=> c.type.getUsedConstants.toList ++ (c.value?.map (fun v=>v.getUsedConstants.toList)).getD []
+        | some c=> c.type.getUsedConstants.toList ++ ((c.value? true).map (fun v=>v.getUsedConstants.toList)).getD []
       sourceOccurs env src (next++rest) (seen.insert n)
 run_cmd liftTermElabM do
   let env ← getEnv
@@ -26,7 +28,7 @@ run_cmd liftTermElabM do
   let equivType:=mkApp2 (mkConst ``Iff) rawTy (mkConst `Peanlib.FinsetCardSemantic.CodedCard)
   let .ok true := Kernel.isDefEq env {} equivType eqTy | throwError "raw equivalence type mismatch"
   let .ok _ := Kernel.check env {} (Expr.letE `checked equivType (mkConst eqName lev) (.bvar 0) false) | throwError "raw equivalence typed assignment rejected"
-  if sourceOccurs env src eq.value.getUsedConstants.toList then throwError "source proof occurs transitively"
+  if sourceOccurs env src (eq.type.getUsedConstants.toList ++ eq.value.getUsedConstants.toList) then throwError "source proof occurs transitively"
   let mut rawDeps : Array String := #[]
   for c in raw.type.getUsedConstants do
     for ax in ← collectAxioms c do

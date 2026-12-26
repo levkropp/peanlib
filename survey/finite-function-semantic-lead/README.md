@@ -39,3 +39,6 @@ With stock Lean 4.33.1 and Mathlib pinned to 0df444a360eaa60ab8c11dca51a86af6929
 ```
 
 The script checks artifact SHA256 hashes and pin; runs the standalone PA replay without Mathlib imports; independently checks the actual raw source type; compiles clean realization and interpretation files; and imports the equivalence afresh for full kernel and transitive-source-proof checks. Metadata and checker evidence include exact PA task/proof/replay hashes and the full arithmetic formula. The frozen PA proof files are independently reproducible. The generators use relative Peanlib tools paths from their original survey/fin-functions location and write plans under .work/fin-functions; when regenerating, use that original location or adjust imports. The current generator expects the existing plan-sum.mjs to have generated .work/fin-functions/plans-sum.json first. Use stock Lean/Peanis, not slean.
+
+
+The independent fresh source-exclusion traversal explicitly includes stored theorem and opaque values via Lean ConstantInfo.value? true, rather than the default definition-only accessor. It also traverses both the equivalence type and proof expression.

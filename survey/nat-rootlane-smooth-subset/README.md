@@ -1,0 +1,3 @@
+# Concrete Nat smooth-number subset graph
+
+The existing independently replayed full PA prime-factor divisor graph is interpreted through a new kernel-definitional clean `primesBelow` filter and clean deduplicated prime factor list membership. This establishes the complete unmodified pinned concrete source subset propositions (not arbitrary native Finset carriers). The forward proof consumes the PA least-prime-factor graph to establish prime membership, and the reverse proof consumes the PA prime-divisor occurrence graph to establish the actual universal bound. Fresh kernel exact checks retain all raw source dependencies.

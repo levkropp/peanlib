@@ -36,3 +36,6 @@ Run on a stock Lean environment with Mathlib pinned to 0df444a360eaa60ab8c11dca5
 ```
 
 The script first checks SHA256 hashes, pinned revision, and Lean version; runs Replay without Mathlib imports; independently audits the original raw source type; compiles the minimal clean bridge modules; and performs fresh equivalence checks. The PA proof JSON and generator are included for independent Peanis checking. Use the existing stock Peanis checker, not slean. The generator uses the Peanlib tools folder relative to its original survey location; copy it under survey/fin-functions or adjust relative module paths when regenerating. The frozen task/proof/Replay are independently reproducible without regenerating planner syntax.
+
+
+The independent fresh source-exclusion traversal explicitly includes stored theorem and opaque values via Lean ConstantInfo.value? true, rather than the default definition-only accessor. It also traverses both the equivalence type and proof expression.

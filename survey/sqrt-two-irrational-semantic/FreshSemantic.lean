@@ -10,7 +10,7 @@ partial def sourceOccurs (env:Environment) (src:Name) (todo:List Name) (seen:Nam
     else
       let next := match env.find? n with
         | none => []
-        | some c => c.type.getUsedConstants.toList ++ (c.value?.map (fun v=>v.getUsedConstants.toList)).getD []
+        | some c => c.type.getUsedConstants.toList ++ ((c.value? (allowOpaque := true)).map (fun v=>v.getUsedConstants.toList)).getD []
       sourceOccurs env src (next++rest) (seen.insert n)
 run_cmd liftTermElabM do
   let env ← getEnv

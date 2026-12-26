@@ -9,7 +9,7 @@ const mathlib=environment(checkout(),false),stock={...process.env,LEAN_PATH:'',L
 const lean=(args,env)=>run('lean',args,{cwd:dir,env})
 const host='import Mathlib.Data.Nat.Choose.Multinomial\nimport Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.Nat.Squarefree\nimport Mathlib.Data.Nat.Factorization.Basic\nimport Replay\n'+read('survey/ScopeListSums.lean.inc')+'\n'+read('survey/ScopeListFoldMore.lean.inc')+'\n'+read('survey/ScopeHorner.lean.inc')+'\n'+read('survey/ScopeFactorScalarGateway.lean.inc')+'\n'+read('survey/ScopeFactorialRange.lean.inc')+'\n'+read('survey/ScopeMultinomialDigitDecrease.lean.inc')+'\n'+read('survey/ScopeNatBitwise.lean.inc')+'\n'+read('survey/ScopeMultinomialRead.lean.inc')+'\n'+read('survey/ScopeMultinomialList.lean.inc')+'\n'+read('survey/ScopeMultinomialMultiset.lean.inc')+'\n'+read('survey/ScopeMultinomialCodedSemantic.lean.inc')
 writeFileSync(join(dir,'MultinomialSemantic.lean'),host)
-if(!existsSync(join(dir,'Replay.olean')))lean(['--root=.','-o','Replay.olean','Replay.lean'],stock)
+lean(['--root=.','-o','Replay.olean','Replay.lean'],stock)
 const validation=lean(['--root=.','-o','MultinomialSemantic.olean','MultinomialSemantic.lean'],env)
 console.log(validation)
 
@@ -25,7 +25,7 @@ partial def sourceOccurs (env:Environment) (src:Name) (todo:List Name) (seen:Nam
     else
       let next := match env.find? n with
         | none => []
-        | some c => c.type.getUsedConstants.toList ++ (c.value?.map (fun v=>v.getUsedConstants.toList)).getD []
+        | some c => c.type.getUsedConstants.toList ++ ((c.value? (allowOpaque := true)).map (fun v=>v.getUsedConstants.toList)).getD []
       sourceOccurs env src (next++rest) (seen.insert n)
 run_cmd liftTermElabM do
   let env ← getEnv
@@ -50,6 +50,8 @@ run_cmd liftTermElabM do
   IO.println "fresh raw-to-coded typed assignment accepted; source theorem absent transitively"
 #print axioms Peanlib.ScopeListSum.closedSemanticEquivalence
 #print axioms Peanlib.ScopeListSum.codedTarget
+#print axioms Peanlib.ScopeListSum.rawToCoded
+#print axioms Peanlib.ScopeListSum.codedToRaw
 `.replaceAll('\\`','`')
 writeFileSync(join(dir,'FreshSemantic.lean'),fresh)
 const freshLog=lean(['FreshSemantic.lean'],env)

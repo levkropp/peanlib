@@ -15,6 +15,14 @@ const depSet=(xs,label)=>{
  assert.ok(Array.isArray(xs)&&new Set(xs).size===xs.length&&xs.every(x=>hostAxioms.has(x)),label+' has unknown or duplicate host axioms')
  return [...xs].sort()
 }
+// The proof search must include theorem/opaque values. Lean's default
+// ConstantInfo.value? skips opaque bodies, so a direct name check is not
+// adequate for a claimed transitive source-proof exclusion.
+export function validateOpaqueTraversal(sourceAudit){
+ assert.match(sourceAudit,/value\?\s*(?:true\b|\(\s*allowOpaque\s*:=\s*true\s*\))/u,
+  'Semantic source-proof exclusion must traverse opaque theorem bodies')
+ assert.ok(!/value\?\s*\.map\b/u.test(sourceAudit),'Semantic source-proof exclusion uses default opaque-skipping value?')
+}
 function axiomLog(log,name){
  assert.match(name,/^[A-Za-z0-9_'.]+$/)
  const prefix="'"+name+"' ",singles=log.split('\n').filter(x=>x.startsWith(prefix))
@@ -48,7 +56,7 @@ export function validateSemanticRecord(catalog,row){
  assert.ok(m.file_sha256&&typeof m.file_sha256==='object'&&!Array.isArray(m.file_sha256))
  const required=['task.json','proof.json','Replay.lean','evidence.json','README.md','FreshSemantic.lean','RawTypeAudit.lean']
  for(const f of required)assert.ok(Object.hasOwn(m.file_sha256,f),'Missing semantic proof artifact '+f)
- for(const [f,h] of Object.entries(m.file_sha256)){assert.ok(safeLeaf(f),'Invalid semantic artifact path');hash(d+f,h)}
+ for(const [f,h] of Object.entries(m.file_sha256)){assert.ok(safeLeaf(f)&&!/[.](?:olean|ilean|exe|dll|so|o|zip|pdb|obj|bundle)$/iu.test(f),'Invalid or compiled semantic artifact path');hash(d+f,h)}
  assert.ok(safeLeaf(m.validationLogPath),'Invalid semantic validation log path')
  hash(d+m.validationLogPath,m.validationLogSha256)
  const task=read(d+'task.json'),proof=read(d+'proof.json'),src=read(d+'Replay.lean'),receipt=json(d+'evidence.json')
@@ -64,6 +72,7 @@ export function validateSemanticRecord(catalog,row){
  assert.ok(log.split('\n').some(x=>x.startsWith('@'+m.source+' :')||x.startsWith(m.source+' :')),'No separately audited original source type')
  const sourceAudit=read(d+'FreshSemantic.lean')
  assert.ok(sourceAudit.includes('Kernel.isDefEq')&&sourceAudit.includes('Kernel.check')&&sourceAudit.includes('sourceOccurs'),'Missing whole source equivalence kernel check')
+ validateOpaqueTraversal(sourceAudit)
  assert.ok(log.includes('fresh raw-to-coded typed assignment accepted; source theorem absent transitively'),'No audited fresh typed assignment and source-proof exclusion')
  assert.deepEqual(axiomLog(log,m.semanticEquivalence),equivDeps)
  assert.deepEqual(axiomLog(log,m.codedTargetProjection),[])

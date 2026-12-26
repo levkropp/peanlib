@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict'
 import {json} from '../tools/environment.mjs'
 import {loadCatalog} from '../survey/catalog.mjs'
-import {semanticCoverage,validateSemanticRecord} from '../tools/semantic-evidence.mjs'
+import {semanticCoverage,validateSemanticRecord,validateOpaqueTraversal} from '../tools/semantic-evidence.mjs'
+validateOpaqueTraversal('(c.value? true).map f')
+validateOpaqueTraversal('(c.value? (allowOpaque := true)).map f')
+assert.throws(()=>validateOpaqueTraversal('c.value?.map f'),/opaque theorem bodies/)
+assert.throws(()=>validateOpaqueTraversal('(c.value? true).map f; c.value?.map g'),/opaque-skipping/)
 const catalog=loadCatalog(),manifest=json('sources/semantic-evidence.json')
 const rows=semanticCoverage(catalog,new Set(),manifest)
 for(const name of ['Fin.accumulate_injective','Nat.ModEq.multisetSum_zero','Finset.card_le_card'])assert.ok(rows.some(r=>r.name===name),name)
