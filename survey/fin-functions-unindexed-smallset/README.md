@@ -1,0 +1,3 @@
+# Zero-credit unindexed original source proof packet
+
+These are actual stock-Lean original declarations at the pinned revision, absent from the current source catalog. The three handwritten theorems and one generated alias are separately retained, with **zero** exact or semantic coverage increment. Each fresh type comparison used the explicit module, native source type, `Kernel.isDefEq`, typed-let `Kernel.check`, empty clean proof axioms, and opaque-inclusive transitive original-source proof exclusion. `RawTypeProbe.log` is an independently repeated probe. No row is to be merged until the pinned catalogue is repaired and all indexed eligibility checks are re-run.

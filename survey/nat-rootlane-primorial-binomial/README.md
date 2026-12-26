@@ -1,0 +1,3 @@
+# Concrete primorial binomial bounds
+
+The complete PA proof combines prime-filtered product recurrence, prime-square criterion and squarefree induction, arbitrary finite suffix product split and a new general strong induction on squarefree number prime covers. Each prime dividing the suffix between m and m+n exceeds m when n≤m and divides the PA binomial coefficient by its factorial graph. Their squarefree product divides the coefficient, giving both actual original primorial divisibility and inequality. The stock native choose graph witness is definitionally the pinned `Nat.choose`, and both full exact source types go through opaque-inclusive transitive original-proof exclusion and PA reachability.
