@@ -1,1 +1,6 @@
 New actual standalone PA certificate for quotient of sum with bounded remainders: if remainder sum<d no carry, otherwise exactly one carry. The complete finite Ico carry cardinality/sum identity is proved by native list induction using that checked PA law, clean powers/quotient and subtraction readback, with actual full original Mathlib source type kernel-defeq and independent fresh typed-let. Saved proof zero axioms, exact original raw type dependencies and opaque-inclusive source exclusion checked. Primary new V3 standalone receipt included; the namespace-isolated KummerCarryReplay and KummerCarryArithmetic files are mechanically renamed copies (Peanis->KummerCarryKernel, PeanisMeta->KummerCarryMeta, Peanlib->KummerCarry, Replay->KummerCarryReplay) so they coexist with the prior zero-axiom Legendre stack and independently compile under stock Lean. Current exact-mode validator passes.
+
+Additional independently checked full PA graph evidence for this same source
+slot is archived in [nat-kummer-aux-full-graph](../nat-kummer-aux-full-graph/README.md).
+It proves the entire finite quotient-sum/carry-count graph and does not earn a
+second exact-source slot. The original receipt is retained unchanged.

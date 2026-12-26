@@ -1,0 +1,102 @@
+[
+  {
+    "src": "PNat.XgcdType.reduce_a",
+    "key": "reduceA",
+    "normalized": false
+  },
+  {
+    "src": "PNat.XgcdType.reduce_b",
+    "key": "reduceB",
+    "normalized": false
+  },
+  {
+    "src": "PNat.XgcdType.reduce_isReduced",
+    "key": "reduced",
+    "normalized": false
+  },
+  {
+    "src": "PNat.XgcdType.reduce_isReduced'",
+    "key": "reducedPrime",
+    "normalized": false
+  },
+  {
+    "src": "PNat.XgcdType.reduce_isSpecial",
+    "key": "special",
+    "normalized": false
+  },
+  {
+    "src": "PNat.XgcdType.reduce_isSpecial'",
+    "key": "specialPrime",
+    "normalized": true,
+    "sig": "∀ (u:U) (h:u.IsSpecial), pmul u.reduce.w u.reduce.z=Nat.succPNat (u.reduce.x*u.reduce.y)"
+  },
+  {
+    "src": "PNat.XgcdType.reduce_v",
+    "key": "vector",
+    "normalized": false
+  },
+  {
+    "src": "PNat.gcdA'_coe",
+    "key": "aCoe",
+    "normalized": false
+  },
+  {
+    "src": "PNat.gcdB'_coe",
+    "key": "bCoe",
+    "normalized": false
+  },
+  {
+    "src": "PNat.gcd_props",
+    "key": "gcdProps",
+    "normalized": true,
+    "sig": "∀ (a b:PNat), (let d := a.gcdD b\n    let w := a.gcdW b\n    let x := a.gcdX b\n    let y := a.gcdY b\n    let z := a.gcdZ b\n    let a' := a.gcdA' b\n    let b' := a.gcdB' b\n    pmul w z = Nat.succPNat (x*y) ∧ a = pmul a' d ∧ b = pmul b' d ∧ pmul z a' = Nat.succPNat (x*b'.val) ∧ pmul w b' = Nat.succPNat (y*a'.val) ∧ z.val*a.val=x*b.val+d.val ∧ w.val*b.val=y*a.val+d.val)"
+  },
+  {
+    "src": "PNat.gcd_eq",
+    "key": "gcdEq",
+    "normalized": true,
+    "sig": "∀ (a b:PNat), a.gcdD b=pgcd a b"
+  },
+  {
+    "src": "PNat.gcd_det_eq",
+    "key": "gcdDet",
+    "normalized": true,
+    "sig": "∀ (a b:PNat), pmul (a.gcdW b) (a.gcdZ b)=Nat.succPNat (a.gcdX b*a.gcdY b)"
+  },
+  {
+    "src": "PNat.gcd_a_eq",
+    "key": "gcdAEq",
+    "normalized": true,
+    "sig": "∀ (a b:PNat), a=pmul (a.gcdA' b) (pgcd a b)"
+  },
+  {
+    "src": "PNat.gcd_b_eq",
+    "key": "gcdBEq",
+    "normalized": true,
+    "sig": "∀ (a b:PNat), b=pmul (a.gcdB' b) (pgcd a b)"
+  },
+  {
+    "src": "PNat.gcd_rel_left'",
+    "key": "gcdRelLeftPrime",
+    "normalized": true,
+    "sig": "∀ (a b:PNat), pmul (a.gcdZ b) (a.gcdA' b)=Nat.succPNat (a.gcdX b*(a.gcdB' b).val)"
+  },
+  {
+    "src": "PNat.gcd_rel_right'",
+    "key": "gcdRelRightPrime",
+    "normalized": true,
+    "sig": "∀ (a b:PNat), pmul (a.gcdW b) (a.gcdB' b)=Nat.succPNat (a.gcdY b*(a.gcdA' b).val)"
+  },
+  {
+    "src": "PNat.gcd_rel_left",
+    "key": "gcdRelLeft",
+    "normalized": true,
+    "sig": "∀ (a b:PNat), (a.gcdZ b).val*a.val=a.gcdX b*b.val+(pgcd a b).val"
+  },
+  {
+    "src": "PNat.gcd_rel_right",
+    "key": "gcdRelRight",
+    "normalized": true,
+    "sig": "∀ (a b:PNat), (a.gcdW b).val*b.val=a.gcdY b*a.val+(pgcd a b).val"
+  }
+]

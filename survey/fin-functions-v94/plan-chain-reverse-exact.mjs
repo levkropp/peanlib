@@ -1,0 +1,10 @@
+import {json,save,pretty} from '../../tools/environment.mjs';import{loadCatalog as defaultCatalog}from'../catalog.mjs';
+const p=json('.work/fin-functions/plans-chain-slice-exact.json')[0],M='Peanlib.ChainReverseExact.',rows=[];
+const add=(name,binders,host,normalizedType=null)=>rows.push({...p,name:'List.'+name,binders,normalizedType,rawFirst:!normalizedType,normalizedOnly:!!normalizedType,host:M+host,polymorphic:true,chainReverseSupport:true});
+add('isChain_iff_forall_rel_of_append_cons_cons',['α','R','l'],'adjacentIff certificate R l');
+add('isChain_isInfix',['α','l'],'adjacentInfix certificate l');
+add('isChain_reverse',['α','R','l'],'reverseIff certificate R l');
+add('IsChain.append_overlap',['α','R','l','m','r','h1','h2','hn'],'appendOverlap certificate R l m r h1 h2 hn');
+add('IsChain.iterate_eq_of_apply_eq',['α','f','l','h','i','hi'],'iterateIndex certificate f l h i hi','∀ {α:Type u} {f:α→α} {l:List α},l.IsChain (fun x y=>f x=y)→∀ (i:Nat) (hi:i<l.length),Nat.iterate f i (l.get ⟨0,Nat.lt_of_le_of_lt (Nat.zero_le i) hi⟩)=l.get ⟨i,hi⟩');
+add('isChain_flatten',['α','R','L','hn'],'flattenChain certificate R L hn');
+const catalog=process.env.PEANLIB_CATALOG_MODULE?(await import(process.env.PEANLIB_CATALOG_MODULE)).loadCatalog():defaultCatalog();const ns=new Set();for(const {decls}of catalog.files.values())for(const[n,,k]of decls)if(k==='t')ns.add(n);console.log('uncatalogued',rows.filter(x=>!ns.has(x.name)).map(x=>x.name));save('.work/fin-functions/plans-chain-reverse-exact.json',pretty(rows.filter(x=>ns.has(x.name))));

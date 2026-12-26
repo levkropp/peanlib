@@ -491,3 +491,11 @@ closure soundness for every successfully reached checked logical row. All 54
 stock audit lines independently reproduced, including 24 new local results.
 Actual native row construction, memory and compiled execution remain open;
 this is not authority to substitute slean for stock Lean.
+
+[M50 parsed application and binder builders](refinement-m50-parsed-rust-builders/README.md)
+parses six more actual pinned function byte spans, including application and
+binder metadata construction and all relevant word-range/support helpers.
+Source-parsed branches compose with the previous closure guard through arbitrary
+logical sparse publication replay. All 69 audit lines independently match stock
+Lean, including 15 new results. Other shape disjunctions, actual runtime memory,
+compiled source equivalence and full kernel safety remain separate obligations.
