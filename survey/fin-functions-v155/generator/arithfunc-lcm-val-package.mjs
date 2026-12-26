@@ -1,0 +1,30 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import assert from 'node:assert/strict'
+import {sha} from 'file:///C:/Users/Med/peanlib/tools/environment.mjs'
+import {normalizedTypeForDeclaration,auditExactMode} from 'file:///C:/Users/Med/peanlib/tools/scope-coverage.mjs'
+const root='C:/Users/Med/peanlib',work='.work/arithfunc-lcm-val-build/',checked='.work/arithfunc-lcm-val-result/',release='.work/fin-functions-release-v155',base='survey/fin-functions-v155/',receiptRel=base+'evidence/arithfunc-lcm-val/'
+const out=p=>path.join(release,p),read=p=>fs.readFileSync(p,'utf8').replaceAll('\r\n','\n'),json=p=>JSON.parse(read(p)),write=(p,data)=>{fs.mkdirSync(path.dirname(out(p)),{recursive:true});fs.writeFileSync(out(p),data)},copy=(p,src)=>write(p,read(src)),hf=p=>sha(read(out(p))),dep=p=>({path:p,sha256:hf(p),axioms:[]})
+const modules=['OldProjection','FiniteExact','ArithFactorization']
+const rows=[['lcm_apply_mul_gcd_apply','exactLcmGcd'],['map_gcd','exactMapGcd'],['map_lcm','exactMapLcm'],['prod_primeFactors','exactSquarefreeFold']]
+for(const f of ['task.json','proof.json','evidence.json','Replay.lean'])copy(receiptRel+f,checked+f)
+for(const f of [...modules,'ArithLcm']){copy(receiptRel+f+'.lean',work+f+'.lean');copy(receiptRel+f+'.log',work+f+'.log')}
+copy(receiptRel+'Replay.log',work+'Replay.log')
+for(const f of ['arithfunc-lcm-val-plan.mjs','arithfunc-lcm-val-verify.mjs','prepare-arithfunc-lcm-host.mjs','prepare-arithfunc-lcm-full-host.mjs','arithfunc-lcm-val-package.mjs'])copy(base+'generator/'+f,'survey/fin-functions/'+f)
+const r=json(out(receiptRel+'evidence.json')),task=json(out(receiptRel+'task.json'))
+assert.ok(r.standalone)
+for(const k of ['task','proof','replay'])assert.equal(r.sha256[k],hf(receiptRel+(k==='replay'?'Replay.lean':k+'.json')))
+const bridge=receiptRel+'ArithLcm.lean',cmp=read(out(bridge))
+const existing=new Set([...json(root+'/sources/scope-evidence.json').entries.filter(e=>e.sourceKind==='theorem'&&e.paCertificate?.exact_import).map(e=>e.source),...json(root+'/sources/comparisons.json').declarations.map(e=>e.name)])
+const entries=[]
+for(const [name,short]of rows){
+ const source='ArithmeticFunction.IsMultiplicative.'+name;assert.ok(!existing.has(source),'already credited '+source)
+ const theorem='Peanlib.ArithLcm.'+short,fresh=receiptRel+'Fresh_'+short+'.lean',log=receiptRel+'Fresh_'+short+'.log'
+ copy(fresh,work+'Fresh_'+short+'.lean');copy(log,work+'Fresh_'+short+'.log')
+ const report=read(out(log)),raw=JSON.parse(report.split('\n')[0]),ft=read(out(fresh)),ty=normalizedTypeForDeclaration(cmp,theorem);assert.ok(report.includes(`'${theorem}' does not depend on any axioms\n`))
+ const c={evidence_path:receiptRel+'evidence.json',task_path:receiptRel+'task.json',proof_path:receiptRel+'proof.json',replay_path:receiptRel+'Replay.lean',task_sha256:r.sha256.task,proof_sha256:r.sha256.proof,replay_sha256:r.sha256.replay,zero_axiom_declarations:r.zeroAxiomDeclarations,kernel:true,standalone:true,exact_comparison_status:'scope_exact_import_verified',exact_comparison_test_axioms:[],exact_import:{theorem,comparison_path:bridge,comparison_sha256:hf(bridge),fresh_import_path:fresh,fresh_import_sha256:hf(fresh),fresh_import_report_path:log,fresh_import_report_sha256:hf(log),kernel:true,fresh_import:true,axioms:[],additional_premises:[],normalized:true,fresh_check_kind:'kernel_defeq_typed_let',source_type_axioms:raw,normalized_type:ty}}
+ const e={source,sourceKind:'theorem',normalized:true,mathlibTypeAxioms:raw,normalizedType:ty,encodingRoute:'full-combined-PA-factorization-prime-occurrence-and-gcd-lcm-valuation-minmax-common-prime-index-native-generic-multiplicative-fold',arithmeticStatement:JSON.stringify(task[1]),bridge:theorem,bridgeFile:bridge,bridgeSHA256:hf(bridge),bridgeKernelChecked:true,bridgeAxioms:[],bridgeDependencies:modules.map(n=>dep(receiptRel+n+'.lean')),paCertificate:c};auditExactMode(e,cmp,ft,report);entries.push(e)
+}
+write(base+'entries.json',JSON.stringify(entries,null,2)+'\n');write('ledger.json',JSON.stringify({mathlibRevision:'0df444a360eaa60ab8c11dca51a86af692955474',leanVersion:'4.33.1',entries},null,2)+'\n')
+write(base+'README.md',`# Full generic multiplicative lcm/gcd identity and consequences\n\nFour complete literal original Mathlib source theorems, retaining all arbitrary universe and algebra structures and full original function/hypothesis quantifiers. No arbitrary carrier itself claimed PA-coded. Actual unconditional PA formula is the conjunction of the entire earlier prime-factorization/divisor-occurrence/valuation graph and a new full universal scalar prime valuation gcd/lcm min/max theorem (both order branches, positive source inputs, all exact graph arguments). The planner deterministically prefixes disjoint linked library names of the existing immutable old proof and new valuation proof (builtin refs unchanged) and builds the checked conjunction directly, no external hypotheses. Official pinned stock combined V3 actual kernel+standalone checks and independent stock replay all six public declarations zero axioms. OldProjection is a literal formal extraction of the original full closed negative formula from this new checked conjunction, and previous host factorization source is deterministically adapted to use this projection only, not any original source theorem. The zero-axiom host proof derives generic f-fold multiplicativity over distinct prime power blocks, then extends every one of x,y,gcd,lcm to a common deduplicated finite prime list using the PA count/exponent-zero law and f(1)=1. The new checked min/max law yields the pointwise product equality, and the supplied native monoid axioms aggregate and specialize to the generic group division corollaries. The fourth source squarefree factor fold extracts the full PA exponent-one theorem, not an arbitrary special case. Fresh exact original full types checked via stock Lean Kernel.isDefEq and typed-let, with raw type axioms reported and opaque-inclusive source theorem proof exclusion.\n`)
+console.log('PASS exact raw stock multiplicative gcd/lcm/minmax',entries.length,'sha',hf(base+'entries.json'))
