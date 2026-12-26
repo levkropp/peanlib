@@ -50,6 +50,12 @@
     $('goalHalf').textContent = Math.ceil(g.target/2).toLocaleString('en-US');
   };
   updateMilestone();
+  // Deliberate jump only. Browsing or hovering the map never causes this.
+  $('detailJump')?.addEventListener('click', () => {
+    const detail = $('detail');
+    detail?.focus?.({preventScroll:true});
+    detail?.scrollIntoView?.({block:'start'});
+  });
   const history = $('coverageHistory');
   if (history && globalThis.Peanlib_header) {
     // Audited published release snapshots. Exact source counts only; no interpolated dates or fabricated values.

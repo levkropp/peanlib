@@ -21,9 +21,8 @@
 <main id="main" class="shell sublime-main">
   <section class="intro coverage-hero sublime-hero" aria-labelledby="heroTitle">
     <div class="hero-enter">
-      <div class="eyebrow hero-eyebrow">An open project in first-order arithmetic</div>
-      <h1 id="heroTitle" class="hero-title">Mathematics from<br><em>Peano arithmetic.</em></h1>
-      <p>Rebuilding Mathlib, theorem by theorem. Every exact port is a proof in PA, with a certificate you can inspect and a Lean proof you can replay.</p>
+      <h1 id="heroTitle" class="hero-title">Mathematics from Peano arithmetic.</h1>
+      <p>Mathlib theorem by theorem, with PA certificates and independently replayable Lean proofs.</p>
       <div class="hero-actions"><a class="hero-link" href="#exploreTitle">Explore the source map <span aria-hidden="true">↓</span></a><a class="subtle-link" href="library.html">Browse <span id="lemmaCount"></span> library lemmas <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
@@ -72,7 +71,7 @@
     <div class="workspace">
       <div class="panel visual">
         <div class="paneltop">
-          <h3 id="resultCount" aria-live="polite"></h3>
+          <div class="map-status"><h3 id="resultCount" aria-live="polite"></h3><button class="detail-jump" id="detailJump" type="button" aria-controls="detail">Selected source <span aria-hidden="true">↓</span></button></div>
           <div class="scope-map-toggles"><div class="switch" role="group" aria-label="Color by"><button id="proofMode" aria-pressed="true">Proof status</button><button id="scopeMode" aria-pressed="false">Research lane</button></div>
           <div class="switch" role="group" aria-label="View">
             <button id="tiles" aria-pressed="true">Map</button><button id="rows" aria-pressed="false">List</button>
@@ -88,12 +87,12 @@
             <span><i class="mark counterpart"></i>Awaiting match</span><span><i class="mark ready"></i>Awaiting proof</span><span><i class="mark nat"></i>Nat grammar gap</span><span><i class="mark outside"></i>Broader encoding review</span>
             <span><i class="mark other"></i>No theorem slots</span>
           </div>
-          <div class="legend" id="scopeLegend" hidden></div><p class="hint" id="mapHint">One square per source file. Select it to inspect its declarations; use the arrow keys or legend filters to navigate.</p>
+          <div class="legend" id="scopeLegend" hidden></div><p class="hint" id="mapHint">One square per file. Select a file to read its declarations below.</p>
         </div>
         <div id="listView" hidden><div id="results" class="stack"></div><div id="pager" class="pager"></div></div>
         <div class="empty" id="empty" hidden>No files match. Try a broader search or reset the filters.</div>
       </div>
-      <aside class="panel inspector" id="detail" aria-label="Selected source" aria-live="polite"></aside>
+      <aside class="panel inspector" id="detail" aria-label="Selected source" aria-live="polite" tabindex="-1"></aside>
     </div>
   </section>
   <section class="quiet-explore" aria-label="Further exploration">

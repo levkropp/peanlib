@@ -281,3 +281,74 @@ footer{margin-top:30px}
 :root[data-theme="light"] .quiet-link-list>button{background:transparent;border:0;border-top:1px solid var(--rule);color:var(--ink)}
 :root[data-theme="light"] .quiet-link-list>button:hover{background:transparent;color:var(--accent)}
 @media(prefers-reduced-motion:reduce){.sublime-hero *,.quiet-progress,.quiet-track progress::-webkit-progress-value,.quiet-track progress::-moz-progress-bar{animation:none!important;transition:none!important}}
+
+/* Austere full-width source atlas. One column on desktop, tablet AND phone.
+   The selected-file inspector is below the full map, not a side panel. */
+body::before{display:none}
+header{background:transparent;border-bottom:1px solid var(--rule)}
+.nav{min-height:60px}
+.nav nav a{font-weight:470}
+.nav .brand{font-size:19px;font-weight:600}
+.nav .repo,.nav .theme-toggle{font-weight:450}
+.sublime-main{width:min(1480px,calc(100% - 84px))}
+.sublime-hero{padding:clamp(53px,7vw,94px) 0 clamp(36px,4.4vw,58px)}
+.sublime-hero .hero-eyebrow{font-size:10px;font-weight:400;letter-spacing:.125em;margin-bottom:19px}
+.sublime-hero h1{font-size:clamp(49px,5.25vw,78px);font-weight:400;letter-spacing:-.045em;line-height:1.04;margin-bottom:20px}
+.sublime-hero p{font-size:clamp(14px,1.16vw,16px);font-weight:400;line-height:1.65}
+.hero-actions{margin-top:24px;gap:17px 24px}
+.hero-link,.subtle-link{font-weight:500}
+.quiet-progress{padding:19px 0}
+.quiet-progress-intro .overline,.quiet-track .metertext{font-weight:400}
+.quiet-progress .big{font-size:clamp(34px,3.8vw,49px);font-weight:400}
+.quiet-progress .big strong{font-weight:450}
+.quiet-track .metertext b{font-weight:510}
+.sublime-main .method{margin-bottom:clamp(38px,4vw,58px)}
+.sublime-main .workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:25px;align-items:start}
+.sublime-main .workspace>.panel{min-width:0;width:100%;max-width:100%;padding:0;background:transparent;box-shadow:none;border:0;border-radius:0}
+.sublime-main .workspace>.inspector{padding-top:25px;margin-top:2px;border-top:1px solid var(--rule);scroll-margin-top:22px}
+.sublime-main .inspector h2,.sublime-main .inspector h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;font-size:clamp(21px,2.4vw,30px)}
+.sublime-main .inspector h4{font-weight:530}
+.sublime-main .inspector .small{max-width:90ch}
+.sublime-main .inspector .statement{max-width:110ch}
+.sublime-main .inspector .stack{max-height:420px}
+.sublime-main .paneltop{margin:0 0 9px;gap:10px;flex-wrap:wrap}
+.map-status{display:flex;align-items:center;flex-wrap:wrap;gap:9px 15px;min-width:0}
+.sublime-main .paneltop h3{font-size:14px;font-weight:510;letter-spacing:0}
+.sublime-main .detail-jump{margin:0;padding:3px 0;min-height:26px;font-size:12px;font-weight:470;background:transparent;border:0;border-radius:0;color:var(--muted);text-decoration:none}
+.sublime-main .detail-jump:hover{color:var(--accent);background:transparent}
+.sublime-main .detail-jump span{display:inline-block;transition:transform .18s ease}
+.sublime-main .detail-jump:hover span{transform:translateY(2px)}
+.sublime-main .drawing{background:var(--paper);border-radius:0}
+.sublime-main #map{border-radius:0;max-width:100%}
+.sublime-main .controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;align-items:center;gap:7px;margin-bottom:13px}
+.sublime-main .controls .search{grid-column:auto;min-width:0}
+.sublime-main .controls select{max-width:220px;min-width:0;font-weight:430}
+.sublime-main .controls button{font-weight:470}
+.sublime-main .search,.sublime-main .controls select,.sublime-main .controls button{background:transparent;border-color:var(--rule);border-radius:5px}
+.sublime-main .switch{background:transparent;border:1px solid var(--rule);border-radius:5px;padding:2px}
+.sublime-main .switch button{border:0;border-radius:3px;min-height:27px;font-weight:450;padding:4px 10px}
+.sublime-main .switch button[aria-pressed=true]{background:var(--hover);box-shadow:none;font-weight:520}
+.sublime-main .legend{padding-top:10px}
+.sublime-main .legend button.legend-filter{font-size:11px;font-weight:430}
+.sublime-main .hint{margin-top:9px;padding-top:0;border:0;font-size:11px;color:var(--faint)}
+.sublime-main .scope-inspector{background:transparent;border-radius:4px}
+.sublime-main .row,.sublime-main .item{font-weight:430}
+.sublime-main .row.selected strong{font-weight:520}
+.sublime-main .tag{font-weight:480}
+.quiet-explore{margin-top:clamp(47px,5.5vw,75px)}
+.quiet-link-list b{font-weight:520}
+.quiet-link-list>a>span:last-child,.quiet-link-list>button>span:last-child{font-size:16px}
+:root[data-theme="light"] .sublime-main .detail-jump{background:transparent;border:0;color:#4c6268}
+:root[data-theme="light"] .sublime-main .detail-jump:hover{background:transparent;color:#075e45}
+@media(max-width:1100px){.sublime-main{width:calc(100% - 44px)}.sublime-main .controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto}.sublime-main .controls .search{grid-column:1/-1}.sublime-main .controls select{width:100%;max-width:none}}
+@media(max-width:850px){.sublime-main{width:calc(100% - 34px)}.sublime-main .workspace{grid-template-columns:minmax(0,1fr);gap:20px}.sublime-main .paneltop{align-items:center}.sublime-main .scope-map-toggles{max-width:100%;flex-wrap:wrap}.sublime-main .inspector .stack{max-height:380px}}
+@media(max-width:620px){.sublime-main{width:calc(100% - 26px)}.sublime-hero{padding:49px 0 37px}.sublime-hero h1{font-size:clamp(41px,10.8vw,62px);line-height:1.03;margin-bottom:16px}.sublime-hero .hero-eyebrow{font-size:9px;margin-bottom:18px}.sublime-hero p{font-size:14px}.hero-actions{gap:9px 16px;margin-top:20px}.quiet-progress{padding:17px 0}.sublime-main .workspace{gap:18px}.sublime-main .workspace>.inspector{padding-top:17px}.sublime-main .controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sublime-main .controls .search,.sublime-main .controls button{grid-column:1/-1}.sublime-main .controls select{width:100%;max-width:none}.sublime-main .paneltop{gap:9px}.sublime-main .switch button{padding-inline:8px}.sublime-main .paneltop h3{font-size:13px}.map-status{gap:9px}.sublime-main .detail-jump{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.sublime-main .detail-jump span{transition:none}}
+/* Put the atlas, rather than marketing copy, near the top at wide and tablet sizes. */
+.sublime-hero{padding:clamp(43px,5vw,70px) 0 33px}
+.sublime-hero .hero-enter{max-width:1050px}
+.sublime-hero h1{font-size:clamp(38px,4.65vw,66px);line-height:1.09;letter-spacing:-.04em;text-wrap:balance;max-width:1050px;margin:0 auto 16px}
+.sublime-hero p{font-size:16px;max-width:64ch;text-wrap:balance}
+.hero-actions{margin-top:18px}
+.sublime-main .method{margin-bottom:34px}
+@media(max-width:620px){.sublime-hero{padding:42px 0 27px}.sublime-hero h1{font-size:clamp(34px,9.6vw,49px);margin-bottom:14px}.sublime-hero p{font-size:14px}.hero-actions{margin-top:15px}.sublime-main .method{margin-bottom:29px}}

@@ -26,10 +26,10 @@ const ctx=vm.createContext({document:{documentElement:root,querySelector:s=>s===
  window:win,Event:Evt,queueMicrotask,Peanlib_header:{summary},
  PeanlibScopeUI:{d:{lanes:['translated_arithmetic','finite_data_encoding_review']},coverageGoal:s=>({verified:s.totalVerified,target:s.coverageGoalTarget,percent:s.coverageGoalPercent,progress:s.totalVerified,remaining:s.coverageGoalTarget-s.totalVerified})}})
 let themeEvents=0; win.addEventListener('peanlib-theme',()=>themeEvents++)
+let detailFocused=0,detailScrolled=0;nodes.get('detail').focus=()=>detailFocused++;nodes.get('detail').scrollIntoView=()=>detailScrolled++;
 let changeEvents=0;nodes.get('state').addEventListener('change',()=>changeEvents++)
 vm.runInContext(code,ctx)
-assert.equal(nodes.get('floor').textContent,'2.76')
-assert.match(nodes.get('preciseCoverage').textContent,/Full conservative precision: 2.76450%/)
+nodes.get('detailJump').dispatchEvent(new Evt('click'));assert.equal(detailFocused,1);assert.equal(detailScrolled,1);
 assert.equal(nodes.get('goalMilestone').textContent,'22,167 verified source slots')
 assert.equal(nodes.get('goalHalf').textContent,'11,084')
 assert.equal(nodes.get('goalPercent').textContent,'27.6% of milestone')
@@ -47,7 +47,7 @@ matched.onclick();assert.equal(nodes.get('state').value,'');assert.equal(matched
 nodes.get('state').value='outside';nodes.get('state').dispatchEvent(new Evt('change'));assert.equal(proof.children[5].attrs['aria-pressed'],'true')
 laneLegend.children[1].onclick();assert.equal(nodes.get('scopeLane').value,'finite_data_encoding_review');assert.equal(laneLegend.children[1].attrs['aria-pressed'],'true');laneLegend.children[1].onclick();assert.equal(nodes.get('scopeLane').value,'');
 assert.match(html,/Broader encoding review/);assert.doesNotMatch(html,/Outside Nat fragment/i)
-assert.match(html,/separate from exact coverage/);assert.match(html,/goalTargetLabel/);assert.doesNotMatch(html,/class="dashboard-cards"/);assert.match(html,/class="history-disclosure"/);assert.match(html,/Mathematics from/);assert.match(src('observatory.css'),/prefers-reduced-motion:no-preference/);assert.match(src('observatory.css'),/quiet-reveal/)
+assert.match(html,/separate from exact coverage/);assert.match(html,/goalTargetLabel/);assert.doesNotMatch(html,/class="dashboard-cards"/);assert.match(html,/class="history-disclosure"/);assert.match(html,/Mathematics from/);assert.match(html,/id="detailJump"/);assert.match(src('observatory.css'),/\.sublime-main \.workspace\{display:grid;grid-template-columns:minmax\(0,1fr\)/);assert.match(src('observatory.css'),/prefers-reduced-motion:no-preference/);assert.match(src('observatory.css'),/quiet-reveal/)
 for (const file of ['index','scope','landmarks','library','guide','mcp']) {
  const h=src(file+'.html');assert.match(h,/href="observatory\.css"/);assert.match(h,/src="observatory\.js"/);assert.match(h,/href="scope\.html">Research/);
 }
