@@ -1,0 +1,3 @@
+# Concrete Nat primorial exponential bounds
+
+Full independently replayed PA strong induction uses the nontrivial even-index prime-filtered product stability and midpoint binomial bound, with power graph addition and positivity, to establish primorial n < 4^n for every positive n. The combined certificate also includes squarefree/product split/binomial-divisibility graph proofs and yields the nonstrict every-n bound including zero. This large proof was independently verified via the established legacy stock Lean checker (pin eeb77c79...), not the optional v0.0.3 route. Native PA power witness and product/binomial graph interpretation are zero axiom, both complete pinned source types fresh-check with full opaque-inclusive original proof exclusion and PA reachability.

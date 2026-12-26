@@ -1,0 +1,13 @@
+import {json,save,pretty} from '../../tools/environment.mjs';import{loadCatalog}from'../catalog.mjs';
+const p=json('.work/fin-functions/plans-replicate-exact.json')[0],P='Peanlib.PaddedTakeExact.',rows=[];
+const add=(name,binders,host)=>rows.push({...p,name:'List.'+name,binders,normalizedType:null,rawFirst:true,normalizedOnly:false,host:P+host,polymorphic:true,paddedTakeSupport:true});
+add('takeI_length',['α','inst','n','l'],'takeILen certificate n l');
+add('takeI_nil',['α','inst','n'],'takeINil certificate n');
+add('takeI_eq_take',['α','inst','n','l','h'],'takeIEq certificate n l h');
+add('takeI_left',['α','inst','l','r'],'takeILeft certificate l r');
+add("takeI_left'",['α','inst','l','r','n','h'],'takeILeftEq certificate l r n h');
+add('takeD_length',['α','n','l','a'],'takeDLen certificate n l a');
+add('takeD_eq_take',['α','n','l','a','h'],'takeDEq certificate n l a h');
+add('takeD_left',['α','l','r','a'],'takeDLeft certificate l r a');
+add("takeD_left'",['α','l','r','n','a','h'],'takeDLeftEq certificate l r n a h');
+const ns=new Set();for(const {decls}of loadCatalog().files.values())for(const[n,,k]of decls)if(k==='t')ns.add(n);console.log('uncatalogued',rows.filter(x=>!ns.has(x.name)).map(x=>x.name));save('.work/fin-functions/plans-padded-take-exact.json',pretty(rows.filter(x=>ns.has(x.name))));

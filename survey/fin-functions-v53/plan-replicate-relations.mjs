@@ -1,0 +1,10 @@
+import {json,save,pretty} from '../../tools/environment.mjs';import{loadCatalog}from'../catalog.mjs';
+const p=json('.work/fin-functions/plans-replicate-exact.json')[0],P='Peanlib.ReplicateRelations.',rows=[];
+const add=(name,binders,typ,host)=>rows.push({...p,name:'List.'+name,binders,normalizedType:typ,rawFirst:!typ,normalizedOnly:!!typ,host:P+host,replicateRelationsSupport:true});
+add('pairwise_replicate_of_refl',['α','R','a','n','inst'],null,'pairwiseRefl certificate R a n');
+add('isChain_replicate_of_rel',['α','r','n','a','h'],null,'chainRep certificate r n a h');
+add('isChain_eq_iff_eq_replicate',['α','l'],null,'chainEq certificate l');
+add('isChain_cons_eq_iff_eq_replicate',['α','a','l'],null,'chainCons certificate a l');
+add('sortedLE_replicate',['α','inst','a','n'],'∀ {α:Type u} [Preorder α] {a:α} (n:Nat),∀ ⦃i j:Fin (List.replicate n a).length⦄,i.val≤j.val→(List.replicate n a).get i≤(List.replicate n a).get j','sortedRep certificate a n');
+add('getLast_replicate_succ',['α','n','a'],'∀ {α:Type u} (n:Nat) (a:α), (List.replicate (n+1) a).getLast (fun e=>nomatch e)=a','lastRep certificate n a (fun e=>nomatch e)');
+const ns=new Set();for(const {decls}of loadCatalog().files.values())for(const[n,,k]of decls)if(k==='t')ns.add(n);console.log('uncatalogued',rows.filter(x=>!ns.has(x.name)).map(x=>x.name));save('.work/fin-functions/plans-replicate-relations.json',pretty(rows.filter(x=>ns.has(x.name))));

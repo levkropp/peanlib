@@ -1,0 +1,3 @@
+# Concrete Fermat probable prime and pseudoprime arithmetic
+
+Full independently accepted PA power, truncated-subtraction, divisibility and modular congruence graph reasoning proves probable prime coprimality with positive base and n, the modular equivalence for all n including zero, and all composite numbers are pseudoprimes to base one. Four complete pinned original source theorem types are normalized through clean stock natural arithmetic and prime predicates, source-type dependencies [propext] preserved and saved proofs zero. Every fresh guard traverses opaque proof bodies and confirms original source exclusion and PA export reachability.

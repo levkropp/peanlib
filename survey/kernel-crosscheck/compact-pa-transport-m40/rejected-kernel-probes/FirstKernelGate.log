@@ -1,0 +1,15 @@
+FirstKernelGate.lean:6:124: error: Tactic `decide` failed for proposition
+  BoundPA.nativeGate FirstTraceData.data FirstBound.nativeName FirstBound.exactFormula = true
+because its `Decidable` instance
+  instDecidableEqBool (BoundPA.nativeGate FirstTraceData.data FirstBound.nativeName FirstBound.exactFormula) true
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `decEq`, `instDecidableAnd`, `instDecidableEqBitVec`, `instDecidableEqBool`, `instDecidableEqFin`, `instDecidableEqList`, `instDecidableEqNat`, `instDecidableEqString`, `instDecidableEqUInt8`, `instDecidableOr`, `BitVec.decEq`, `Bool.decEq`, `List.hasDecEq`, `List.instDecidableEqNil`, `Nat.decEq`, `Nat.decLe`, `Nat.decLt`, `Option.instDecidableEq`, `String.decEq`, `UInt8.decEq`, and `WholeSource.instDecidableEqMode`, reduction got stuck at the `Decidable` instance
+  match BoundPA.nativeGate FirstTraceData.data FirstBound.nativeName FirstBound.exactFormula, true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+'FirstKernelGate.exactNativeGate' depends on axioms: [propext, sorryAx, Quot.sound]
+FirstKernelGate.lean:8:8: error: (kernel) excessive memory consumption detected
+'FirstKernelGate.exactAccepted' depends on axioms: [propext, exactAccepted, Quot.sound]
