@@ -1,0 +1,26 @@
+import '../../tools/proofs.mjs';
+import {factorization as F,facAt} from '../../survey/nat-factorization-range-product-exact/factorization-helpers.mjs';
+import {entries,vars,v,s,add,mul,eq,lt,le,neg,imp,impl,and,conj,all,every,ex,lemma,use,apply,both,pack,left,right,intro,intros,gen,gens,mp,obtain,obtainAll,unpack,gap,via,sym,congr,invoke,induct,spec,have,cases,witness,witnesses,absurd,rw} from '../../tools/calculus.mjs';
+import {refl,zero,fromEq,trans,plus,times,cancel,prev,succLe,opposite,conflict,strict,ne,ltLe,leLt,weaken,eqLE,convert,change,notLe,notLt,unsucc,plusLt,timesLt,cancelLt,cancelMulLt,posSucc,posPred,posMul} from '../../tools/order.mjs';
+import {power as P,gcd as G} from '../../tools/graphs.mjs';
+import {prime as Pr,divides as D} from '../../tools/sequence.mjs';
+import {readPower} from '../../tools/recursion.mjs';
+import {forward} from '../../tools/divisibility.mjs';
+import {dividesThrough} from '../../tools/euclid.mjs';
+const [a,b,g,p,x,y,z,t,w,u,h,k,j,e,f]=vars('left right gcd prime valLeft valRight valGcd threshold power fullPower otherPower commonDivisor j e f');
+const common=all(k,impl(D(k,a),D(k,b),D(k,g)));
+const gda=left(and(D(g,b),common));
+const gdb=left(common,right(D(g,a)));
+const gcdGreat=(w,ha,hb)=>invoke([k],[D(k,a),D(k,b)],D(k,g),[w],[ha,hb],right(D(g,b),right(D(g,a))));
+const leFact=(a,b,x,y,d)=>invoke([e,f],[F(a,p,e),F(b,p,f)],le(e,f),[x,y],['hyp','hyp'],apply('scope_factorization_le_of_dvd',[p,a,b],[d,'hyp','hyp']));
+const leftLe=leFact(g,a,z,x,gda),rightLe=leFact(g,b,z,y,gdb);
+const factPow=(n,v,h)=>invoke([e,f],[F(n,p,e),P(p,e,f)],D(f,n),[v,h],['hyp','hyp'],use('scope_factorization_power_dvd',n,p));
+const powDvd=(n,v,h)=>readPower(p,v,h,
+  dividesThrough(w,h,n,apply('power_dvd_of_le',[p,t,v,w,h],['hyp','hyp','hyp']),factPow(n,v,h)));
+const wda=powDvd(a,x,u),wdb=powDvd(b,y,h);
+const gpow=gen(w,intro(gcdGreat(w,wda,wdb)));
+const low=facAt(g,p,e=>le(t,e)),wd=all(w,imp(P(p,t,w),D(w,g)));
+const geT=invoke([e],[F(g,p,e)],le(t,e),[z],['hyp'],forward(wd,low,apply('scope_factorization_pow_dvd_iff_le',[p,t,g]),gpow));
+const result=pack(leftLe,rightLe,gen(t,intros(2,geT)));
+lemma('scope_pnat_factor_gcd_min',[a,b,g,p,x,y,z],[neg(eq(a,0)),neg(eq(b,0)),neg(eq(g,0)),Pr(p),G(a,b,g),F(a,p,x),F(b,p,y),F(g,p,z)],conj(le(z,x),le(z,y),all(t,impl(le(t,x),le(t,y),le(t,z)))),result);
+export const helpers=[...entries].map(([k,r])=>[k,r.formula,r.script]);

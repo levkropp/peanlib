@@ -1,0 +1,35 @@
+import {helpers as prior} from './choose-carries-helpers.mjs';
+import {factorization as V,readFactor as readV} from '../../survey/nat-factorization-range-product-exact/factorization-helpers.mjs';
+import {entries,vars,v,s,add,mul,eq,lt,le,neg,imp,impl,and,conj,all,every,ex,gens,gen,intro,intros,mp,both,left,right,unpack,obtain,witness,via,sym,lemma,apply,use,have,invoke,spec,rw,cases,absurd,induct,congr} from '../../tools/calculus.mjs';
+import {refl,zero,change,convert,ltLe,leLt,posSucc,strict,notLt,notLe,ne,conflict,fromEq,trans} from '../../tools/order.mjs';
+import {divides as dvd,prime as Pr} from '../../tools/sequence.mjs';
+import {bound,nonzero} from '../../tools/prime.mjs';
+import {choose as C,power as P} from '../../tools/graphs.mjs';
+import {samePower} from '../../tools/recursion.mjs';
+import {firstChoose,lastChoose,outside} from '../../tools/choose.mjs';
+import {forward,reverse,pos,iff,dvdLE} from '../../tools/divisibility.mjs';
+
+const [p,r,n,k,x,e,g,w,i,j,z,u]=vars('dpP dpR dpN dpK dpX dpE dpG dpW dpI dpJ dpZ dpU');
+const cond=and(neg(eq(k,0)),neg(eq(k,n)));
+const goal=dvd(p,x);
+const kEq0=change(t=>C(n,t,x),k,0,'hyp','hyp');
+const kEqN=change(t=>C(n,t,x),k,n,'hyp','hyp');
+const notDvdOne=proof=>mp(dvd(p,1),apply('nat_prime_not_dvd_one',[p]),change(t=>dvd(p,t),x,1,proof,'hyp'));
+const nonzeroK=intro(notDvdOne(firstChoose(n,x,kEq0)));
+const nonN=intro(notDvdOne(lastChoose(n,x,kEqN)));
+const direct=both(nonzeroK,nonN);
+
+const kNz=left(neg(eq(k,n)));
+const kNe=right(neg(eq(k,0)));
+const smallK=strict(k,n,'hyp',kNe);
+const powBound=gen(w,intro(change(t=>le(k,t),n,w,samePower(p,r,n,w,'hyp','hyp'),'hyp')));
+const primePowEq=invoke([i,j,z,u],[P(p,r,i),C(i,k,j),V(j,p,z),V(k,p,u)],eq(add(z,u),r),[n,x,e,g],['hyp','hyp','hyp','hyp'],apply('scope_choose_factorization_prime_pow_add',[p,r,k],['hyp',powBound,kNz]));
+const exponentEq=via(add(e,g),sym(primePowEq),add(0,g),congr(i,add(i,g),e,0,'hyp'),'ring');
+const actualDvd=invoke([i,j],[V(k,p,i),P(p,i,j)],dvd(j,k),[g,n],['hyp',change(t=>P(p,t,n),r,g,exponentEq,'hyp')],apply('scope_factorization_power_dvd',[k,p]));
+const eNonzero=intro(conflict(k,n,smallK,dvdLE(n,k,actualDvd,kNz)));
+const proofSmall=apply('scope_factorization_dvd_of_nonzero',[x,p],[gen(e,intro(readV(k,p,g,eNonzero)))]);
+const proofBig=change(t=>dvd(p,t),0,x,sym(outside(n,k,x,notLe(k,n,'hyp'),'hyp')),use('divides_zero',p));
+const inverse=cases(goal,le(k,n),proofSmall,proofBig);
+lemma('scope_choose_pow_dvd_iff',[p,r,n,k,x],[Pr(p),P(p,r,n),C(n,k,x)],iff(goal,cond),both(intro(direct),intro(inverse)));
+const A=entries.get('beta_append'),B=entries.get('scope_choose_pow_dvd_iff');lemma('scope_choose_pow_dvd_bundle',[],[],and(every(A.xs,impl(...A.hs,A.goal)),every(B.xs,impl(...B.hs,B.goal))),both(use('beta_append'),use('scope_choose_pow_dvd_iff')));
+export const helpers=[...prior,...[...entries].filter(([name])=>name.startsWith('scope_choose_pow_dvd_')).map(([id,row])=>[id,row.formula,row.script])];

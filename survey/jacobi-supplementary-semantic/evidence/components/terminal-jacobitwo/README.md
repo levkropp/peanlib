@@ -1,0 +1,3 @@
+# Supplementary arithmetic character law: jacobiSym.at_two
+
+The same exact 12-component unconditional PA composition proves the three prime character laws and complete finite factor-product extension to all positive odd denominators. The negative-one row uses Euler's criterion and predecessor parity; the two and negative-two rows use the exact verified PA prime supplement theorems. All 16 pairs of odd residues modulo eight are checked for each character and the fold extends over arbitrary finite prime arrays. The native target is zero-axiom; original Mathlib type and exact two-way semantic equivalence have their disclosed host dependency audit. This is semantic equivalence only, no exact coverage credit, and six source variants reuse the same PA proof.
