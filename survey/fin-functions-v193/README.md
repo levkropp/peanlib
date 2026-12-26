@@ -1,0 +1,3 @@
+# Full signed finite interval folds
+
+All eight original source signatures, arbitrary supplied carrier and all signed endpoints. Native signed interval enumeration defeq to finite Nat range with signed offset; clean coordinate arithmetic and actual PA certified finite range induction/selector transport establish endpoint decomposition, telescoping and even symmetry. Supplied arbitrary monoid/group fields are used explicitly; arbitrary carrier itself is not PA-coded. Full unchanged raw stock source defeq/typed-let, zero native proof axioms, opaque-inclusive source exclusion, and immutable PA receipt reach. Requires v189, v191 and v192 frozen dependencies copied first.

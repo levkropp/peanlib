@@ -1,0 +1,3 @@
+# Complete native finite range semiring/ring identities
+
+Two full original Mathlib source signatures, all natural dimensions and arbitrary supplied ring/semiring. Actual PA-certified finite range induction, explicit supplied carrier distributivity, direct clean natural cast and truncated subtraction cases. The product theorem covers both the case of all nonnegative differences and the zero factor when the finite range crosses the bound. No arbitrary carrier itself PA-coded. Native proof axioms zero, full unchanged raw fresh stock defeq and typed-let, PA reach, opaque-inclusive source exclusion. Requires previously frozen v189 and v191.

@@ -1,0 +1,48 @@
+import '../../tools/proofs.mjs';
+import '../../tools/ascending.mjs';
+import '../../tools/norm-num.mjs';
+import '../../tools/squares.mjs';
+import {vars,v,s,add,mul,eq,lt,le,neg,imp,impl,and,conj,all,every,ex,exists,gen,gens,intro,intros,pack,both,left,right,unpack,obtain,obtainAll,witness,witnesses,via,sym,lemma,apply,use,have,spec,invoke,induct,absurd,congr,request,entries,cases,mp} from '../../tools/calculus.mjs';
+import {change,ne,posSucc,fromEq,refl,trans,weaken,strict,succLe,convert} from '../../tools/order.mjs';
+import {divides as D} from '../../tools/sequence.mjs';
+import {sub as Sub,quotient as Q,remainder as R,gcd as G,lcm as L,sqrt as S,log as Log,clog as Clog,factorial as F,ascFactorial as A,descFactorial as Df,power as P} from '../../tools/graphs.mjs';
+import {forward,reverse} from '../../tools/divisibility.mjs';
+import {samePower} from '../../tools/recursion.mjs';
+import {readFact} from '../../tools/recursion.mjs';
+import {prover,saveResult,installReplayArtifacts} from '../../tools/prover.mjs';
+const [a,b,x,y,c,z,k,p,t]=vars('source1 source2 witness1 witness2 result difference exponent power temp');
+const Succ=(a,c)=>eq(s(a),c);
+const two=(name,G)=>lemma('norm_reflect_'+name,[a,b,x,y,c],[eq(a,x),eq(b,y),G(x,y,c)],G(a,b,c),change(t=>G(t,b,c),x,a,sym(),change(t=>G(x,t,c),y,b,sym(),'hyp')));
+const one=(name,G)=>lemma('norm_reflect_'+name,[a,x,c],[eq(a,x),G(x,c)],G(a,c),change(t=>G(t,c),x,a,sym(),'hyp'));
+one('succ',Succ);two('sub',Sub);two('mod',R);two('div',Q);two('gcd',G);two('lcm',L);one('sqrt',S);two('log',Log);two('clog',Clog);two('asc',A);
+const remAt=(c)=>change(t=>R(t,a,c),y,b,sym(),change(t=>R(y,t,c),x,a,sym(),'hyp'));
+lemma('norm_reflect_dvd_true',[a,b,x,y],[eq(a,x),eq(b,y),R(y,x,0)],D(a,b),forward(eq(0,0),D(a,b),apply('remainder_eq_zero_iff_dvd',[b,a,0],[remAt(0)]),'rfl'));
+lemma('norm_reflect_dvd_false',[a,b,x,y,c],[eq(a,x),eq(b,y),R(y,x,s(c))],neg(D(a,b)),intro(mp(eq(s(c),0),intro(mp(eq(0,s(c)),ne(0,s(c),posSucc(c)),sym())),reverse(eq(s(c),0),D(a,b),apply('remainder_eq_zero_iff_dvd',[b,a,s(c)],[remAt(s(c))]),'hyp'))));
+const ascAtActual=change(t=>A(1,t,c),x,a,sym(),'hyp');
+const factFrom=readFact(a,z,change(t=>F(a,t),z,c,sym(apply('nat_one_asc_factorial',[a,c,z],[ascAtActual,'hyp'])),'hyp'));
+lemma('norm_reflect_factorial',[a,x,c],[eq(a,x),A(1,x,c)],F(a,c),factFrom);
+// Use the checked exact ascending/descending graph identity by witness transport.
+const viaDesc=readDescBefore();
+function readDescBefore(){return change(t=>Df(t,b,c),x,a,sym(),change(t=>Df(x,t,c),y,b,sym(),change(t=>Df(t,y,c),add(z,y),x,sym(),change(t=>Df(add(z,y),y,t),p,c,apply('nat_add_desc_factorial_eq_asc_factorial',[z,y,p,c]),'hyp'))));}
+const descProof=obtain(p,Df(add(z,y),y,p),use('desc_factorial_total',add(z,y),y),viaDesc);
+lemma('norm_reflect_desc',[a,x,b,y,z,c],[eq(a,x),eq(b,y),eq(x,add(z,y)),A(add(z,1),y,c)],Df(a,b,c),descProof);
+const descZero=obtain(p,Df(a,b,p),use('desc_factorial_total',a,b),have(lt(a,b),change(t=>lt(a,t),add(add(z,x),1),b,via(y,sym(),sym()),change(t=>lt(t,add(add(z,x),1)),x,a,sym(),witness(z,'ring'))),change(t=>Df(a,b,t),p,0,apply('desc_factorial_empty',[a,b,p]),'hyp')));
+lemma('norm_reflect_desc_zero',[a,x,b,y,z],[eq(a,x),eq(b,y),eq(y,add(add(z,x),1))],Df(a,b,0),descZero);
+const Square=a=>{const r=v('square root');return ex(r,eq(mul(r,r),a))};
+lemma('norm_reflect_square',[a,x,b],[eq(a,x),eq(mul(b,b),x)],Square(a),witness(b,via(x,'hyp',sym())));
+const belowSq=change(t=>lt(mul(b,b),t),x,a,sym(),change(t=>lt(t,x),c,mul(b,b),sym(),'hyp'));
+const aboveSq=change(t=>lt(t,mul(add(b,1),add(b,1))),x,a,sym(),convert(s(x),mul(add(b,1),add(b,1)),s(x),s(add(c,mul(2,b))),succLe(x,add(c,mul(2,b)),'hyp'),'ring',via(s(add(mul(b,b),mul(2,b))),congr(t,s(add(t,mul(2,b))),c,mul(b,b),sym()),'ring')));
+lemma('norm_reflect_not_square',[a,x,b,c],[eq(a,x),eq(mul(b,b),c),lt(c,x),le(x,add(c,mul(2,b)))],neg(Square(a)),apply('nat_not_exists_sq',[b,a],[belowSq,aboveSq]));
+const powZeroR=(m)=>change(t=>R(t,m,z),p,1,apply('norm_pow_zero',[a,p]),'hyp');
+const remWitness=(m,r,q,ltProof)=>apply('division_remainder',[1,m,q,r],[both(ltProof,'ring')]);
+lemma('norm_reflect_powmod_zero_zero',[a,p,z],[P(a,0,p),R(p,0,z)],eq(z,1),apply('remainder_zero_divisor',[1,z],[powZeroR(0)]));
+lemma('norm_reflect_powmod_zero_one',[a,p,z],[P(a,0,p),R(p,1,z)],eq(z,0),apply('remainder_unique',[1,1,z,0],[powZeroR(1),remWitness(1,0,1,posSucc(0))]));
+lemma('norm_reflect_powmod_zero_big',[a,b,p,z],[P(a,0,p),R(p,s(s(b)),z)],eq(z,1),apply('remainder_unique',[1,s(s(b)),z,1],[powZeroR(s(s(b))),remWitness(s(s(b)),1,0,witness(b,'ring'))]));
+lemma('norm_reflect_powmod_one',[a,b,p,z],[P(a,1,p),R(p,b,z)],R(a,b,z),change(t=>R(t,b,z),p,a,apply('norm_pow_one',[a,p]),'hyp'));
+const whole=id=>{const t=entries.get(id);return every(t.xs,impl(...t.hs,t.goal))};
+const basic=['power_total','norm_reflect_succ','norm_reflect_sub','norm_reflect_mod','norm_reflect_div','norm_reflect_gcd','norm_reflect_lcm','norm_reflect_sqrt','norm_reflect_log','norm_reflect_clog','norm_reflect_dvd_true','norm_reflect_dvd_false','norm_reflect_square','norm_reflect_not_square','norm_reflect_powmod_zero_zero','norm_reflect_powmod_zero_one','norm_reflect_powmod_zero_big','norm_reflect_powmod_one'];
+const factor=['factorial_total','norm_reflect_asc','norm_reflect_factorial','norm_reflect_desc','norm_reflect_desc_zero'];
+const part=process.env.PART??'basic';const ids=part==='factor'?factor:basic;
+lemma('scope_nat_normnum_bundle',[],[],conj(...ids.map(whole)),pack(...ids.map(x=>use(x))));
+const proof=request('scope_nat_normnum_bundle'),task=['pa',proof[1],'?'];console.log('bytes',JSON.stringify(proof).length);
+const worker=prover([]);try{if(process.env.TRIAL){const r=await worker.trials(task,[proof[2]]);console.log(JSON.stringify(r.results.map(x=>({ok:x.ok,issues:x.issues?.slice(0,6).map(({reason,path,goal,claim})=>({reason,path,goal,claim}))}))));}else{const r=await worker.verify(task,proof,{receiptMode:'auto',retainArtifacts:true});if(r.ok){saveResult(r,'.work/nat-normnum174/'+part+'-receipt');console.log('retained',installReplayArtifacts(r,'.work/nat-normnum174/'+part+'-receipt'));console.log('stock',r.evidence.sha256.task)}else{console.log(r.trial?.issues?.slice(0,4));process.exitCode=1}}}finally{await worker.close()}
