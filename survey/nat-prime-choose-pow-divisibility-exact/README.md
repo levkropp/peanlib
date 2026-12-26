@@ -1,0 +1,5 @@
+# Prime-power binomial divisibility
+
+PA proves the unrestricted concrete prime-power row source: for every natural prime p, exponent r, and k, p divides choose(p^r,k) iff k is neither zero nor p^r. For 0<k<p^r the original prime-power valuation identity e+g=r plus absence of p divisibility would force the full p^r to divide k, contradicting the actual PA divisor bound. The beyond-row case uses the certified zero rule for binomial coefficients, and endpoints use the certified one rules and nondivisibility of one by primes. A complete beta append law is bundled for actual stock power and choose graph witnesses. Exact source proof uses this unconditional PA output and zero-axiom clean native arithmetic; full raw original type and opaque-inclusive source exclusion are independently checked.
+
+Generator regeneration needs the previous .work/nat-roots13 and .work/nat-factorization11 planner helper families, which are published in their respective source survey packets; immutable standalone proof and source replay require no planner regeneration.

@@ -1,0 +1,236 @@
+[
+  {
+    "source": "Nat.Prime.pow_dvd_factorial_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "factorial-divisibility-from-checked-PA-Legendre-valuation-and-power-divisibility",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ {p n r b:Nat} (hp:cleanPrime p) (hbn:DigitLenPA.Compare.floorLog p n<b), Nat.pow p r ∣ cleanFac n ↔ r≤cleanIcoSum p n b",
+    "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"prime\",[\"v\",2]],[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"num\",\"0\"]]],[\"iff\",[\"dvd\",[\"pow\",[\"v\",2],[\"v\",0]],[\"v\",1]],[\"le\",[\"v\",0],[\"valuation\",[\"v\",2],[\"v\",1]]]]]]]]]",
+    "bridge": "Peanlib.FactorialDvdExact.factorialDvd",
+    "bridgeFile": "survey/nat-factorial-divisibility-legendre-exact/Exact.lean",
+    "bridgeSHA256": "c73dbf658f93e5f68e97e154c960c7fa3ad31bd52f7bb5ca857b4baebd2cd9bb",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/nat-valuation-more/evidence/struct_290af7cd6acd747d/GraphBridge.lean",
+        "sha256": "ed027518db0d20bff3534f8fa9231ef7f25f0238e03e2cf03e36717824981a22",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-valuation-more/evidence/struct_290af7cd6acd747d/ExtraExactNormalized.lean",
+        "sha256": "46793d03c958c69861fac008dc66cc303556452d4839bc0e479091ae67bb5123",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-valuation-more/evidence/struct_290af7cd6acd747d/Replay.lean",
+        "sha256": "74391b639c9e965a2c863a99d91a318178b756a84642c0d79b19b6d87c0e7a6a",
+        "axioms": []
+      },
+      {
+        "path": "survey/padic-valuation-dvd-aliases/PadicDvdReplay.lean",
+        "sha256": "d4d6a07c910e018310e286e9583030e4dbc79d1c70c640141a6cc48c40279359",
+        "axioms": []
+      },
+      {
+        "path": "survey/padic-valuation-dvd-aliases/PadicDvdBridge.lean",
+        "sha256": "903df1290cd7d3841e8d252d7b87f35a93fcdc34d2276fc1509f28c025a38c72",
+        "axioms": []
+      },
+      {
+        "path": "survey/padic-valuation-dvd-aliases/PadicDvdExact.lean",
+        "sha256": "466bdcfd9897d7ed91c8f564994eb5e923ccc76633ebf08d2e617092cc75f752",
+        "axioms": []
+      },
+      {
+        "path": "survey/digits-quotient-telescope-exact/ExactDigitTelescope.lean",
+        "sha256": "b45d1e578c91881f31c6a2deba6cc0744f13e17ff9cb0a96580b7c5f1f4faea0",
+        "axioms": []
+      },
+      {
+        "path": "survey/digits-quotient-telescope-exact/Replay.lean",
+        "sha256": "43af006591a190b8278e34dd3bbb7bf2503ed0345c64a1755e6057a3fdaff522",
+        "axioms": []
+      },
+      {
+        "path": "survey/digits-quotient-telescope-exact/TelescopeSupport.lean",
+        "sha256": "7f58c6a83c57c6db36b1a39d060e8cb5e01ca6926d47f00cedf58360fb214384",
+        "axioms": []
+      },
+      {
+        "path": "survey/digits-quotient-telescope-exact/ExactDigitTelescopeBase.lean",
+        "sha256": "4e0f3b63fe7bf82d2f341c856ce21e3121ccbf6fc001055cf69e5028921f0d20",
+        "axioms": []
+      },
+      {
+        "path": "survey/digits-quotient-telescope-exact/DigitLenPAReplay.lean",
+        "sha256": "d1c12c1d83f3ab344c0a541f6ab34502312eaa8b8f62561d2008b609f271b134",
+        "axioms": []
+      },
+      {
+        "path": "survey/digits-quotient-telescope-exact/DigitLenPABridge.lean",
+        "sha256": "2445674ef95d5da945749f098d72a35c979b8969f693fd0d5218bc937330cb2a",
+        "axioms": []
+      },
+      {
+        "path": "survey/digits-quotient-telescope-exact/DigitLenPAExact.lean",
+        "sha256": "f758cf7771a9ae809d9a9b8bc1d07d841de2401370c649d5c31bee14bf3385f4",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-digits-length/evidence/scope_dl_log/Exact.lean",
+        "sha256": "53716fa283a2a1f00fd4a344b00e17416299af91f18da0505728bff2384824d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-digits-length/evidence/scope_dl_log/GraphBridge.lean",
+        "sha256": "27e778ceb74f842d7e0374d73040185f2a5942e43c35482d5c03d1c4e66ddc49",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-rootlane-digits-length/evidence/scope_dl_log/Replay.lean",
+        "sha256": "b78913ced661a907ff8b1505c7ce43571d495cd6c6bb8a929e300884c86f0be4",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-fifth/evidence/struct_ccc67e13547f1a48/ExtraExactNormalized.lean",
+        "sha256": "6e5a9777b6fa9d60cf9bfc3ce381536ea7907225e8435d74e84b86e8888c3876",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-fifth/evidence/struct_ccc67e13547f1a48/GraphBridge.lean",
+        "sha256": "7f700db1e824074f1f77a8daf68266079c70bd38e8e62297fc27a418f9179376",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-fifth/evidence/struct_ccc67e13547f1a48/Replay.lean",
+        "sha256": "11118d9805b7ee805e790ddcfedce35bc6f82357fbbcdf268adc7726c0bf6317",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-fifth/evidence/struct_5050058f82f0d762/ExtraExactNormalized.lean",
+        "sha256": "31a79b804f95e762d75b0b7f9fcc922043d1c9e2f684e2be7a3079b0632d88ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-fifth/evidence/struct_5050058f82f0d762/GraphBridge.lean",
+        "sha256": "62530a5d501e0596a8484038092ed4b0541eb435e3984b3a8a68c8ea7ee5bea7",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-fifth/evidence/struct_5050058f82f0d762/Replay.lean",
+        "sha256": "204f4930d6b192fe81b43ae61799eae906d8506a6cc97c99b3094308675b4ab6",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-valuation/evidence/struct_15df6f7ab4d59a14/ExtraExactNormalized_f8671f04.lean",
+        "sha256": "039ed85bb2224e45fb59f6ab69d70c49378989a5b744f80a474229e3b8211838",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-valuation/evidence/struct_15df6f7ab4d59a14/GraphBridge.lean",
+        "sha256": "3acd9c61c0e74ea2267d1ab034e3e92279cbecac819fadf7bb8de52abf070bd9",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-valuation/evidence/struct_15df6f7ab4d59a14/Replay.lean",
+        "sha256": "ba6369128308eb9ebfa0c5d7bfa72cb28daf16740d6aa342d9907b2c5bfd3673",
+        "axioms": []
+      },
+      {
+        "path": "survey/legendre-valuation-exact/ValMulPAReplay.lean",
+        "sha256": "d32c005a1f959f6e70907003e287a5d173f376a77431070be8dea140ebce20ee",
+        "axioms": []
+      },
+      {
+        "path": "survey/legendre-valuation-exact/ValMulPABridge.lean",
+        "sha256": "2e43f8c7548c818500b058f74c00b7a43cadccfbff7644360b1c942c5591e17e",
+        "axioms": []
+      },
+      {
+        "path": "survey/legendre-valuation-exact/ValMulPAExact.lean",
+        "sha256": "b4bb8b3a82da8dd635f1477329a31262a79d1744198693b3a09f4790f8ad360d",
+        "axioms": []
+      },
+      {
+        "path": "survey/legendre-valuation-exact/ValDivPAReplay.lean",
+        "sha256": "a2b068535ebd88dc9cab0d84242787a4e0a3d7c02eb6949c6f925a21253cdd55",
+        "axioms": []
+      },
+      {
+        "path": "survey/legendre-valuation-exact/ValDivPABridge.lean",
+        "sha256": "182a3052ba9081b2370fb396b7f524d541b30f9c3a3a3ca1ab49d616526032b9",
+        "axioms": []
+      },
+      {
+        "path": "survey/legendre-valuation-exact/ValDivPAExact.lean",
+        "sha256": "079076f316d482e91fc8bef95e04cfd54f7b42e3fa9a8c8028e8ddecc3bc9de8",
+        "axioms": []
+      },
+      {
+        "path": "survey/legendre-valuation-exact/ValOnePAReplay.lean",
+        "sha256": "7133568b97f3d81c137e78a27596f756996a9fc63e942459130e6331ab5a0bd8",
+        "axioms": []
+      },
+      {
+        "path": "survey/legendre-valuation-exact/ValOnePABridge.lean",
+        "sha256": "867ab1e1cbcc9aba36556fde9dce627237304dc238d1b09b0c36834bf55d6f0e",
+        "axioms": []
+      },
+      {
+        "path": "survey/legendre-valuation-exact/ValOnePAExact.lean",
+        "sha256": "c5541b48500e92f1c9d50f8e04cb7855a5a294860cfe875165837ccc3bdbecb9",
+        "axioms": []
+      },
+      {
+        "path": "survey/legendre-valuation-exact/ExactLegendre.lean",
+        "sha256": "5f024439bef3998916974a26f634c6e5fb1982f95a8356b1b894562d49faf4b0",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/nat-valuation-more/evidence/struct_290af7cd6acd747d/evidence.json",
+      "task_sha256": "290af7cd6acd747df408f3bc021977e4e2d443f4969082f6f6e61b9c5901b1f1",
+      "proof_sha256": "af1d381f3be3194af4dc2dc856b775d9b9e5472b8f61054426bbbbd3cd4d9284",
+      "replay_sha256": "74391b639c9e965a2c863a99d91a318178b756a84642c0d79b19b6d87c0e7a6a",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FactorialDvdExact.factorialDvd",
+        "comparison_path": "survey/nat-factorial-divisibility-legendre-exact/Exact.lean",
+        "comparison_sha256": "c73dbf658f93e5f68e97e154c960c7fa3ad31bd52f7bb5ca857b4baebd2cd9bb",
+        "fresh_import_path": "survey/nat-factorial-divisibility-legendre-exact/Check_factorialDvd.lean",
+        "fresh_import_sha256": "faa65b94ad28efe059f66597bc02d56e6feb42106deefe17eb56322b7c028017",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {p n r b:Nat} (hp:cleanPrime p) (hbn:DigitLenPA.Compare.floorLog p n<b), Nat.pow p r ∣ cleanFac n ↔ r≤cleanIcoSum p n b",
+        "fresh_import_report_path": "survey/nat-factorial-divisibility-legendre-exact/Check_factorialDvd.log",
+        "fresh_import_report_sha256": "66abf3744e80bb9c0abe07a3a42a511a9497a875b704b05b017d9954e48003e0"
+      }
+    }
+  }
+]
