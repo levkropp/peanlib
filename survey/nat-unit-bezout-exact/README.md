@@ -1,0 +1,5 @@
+# Natural multiplicative/additive units and semiring Bezout in PA
+
+The actual PA derivation proves both coordinates of a multiplicative inverse in Nat equal 1 and both additive inverse coordinates equal 0. It proves the full first-order existential characterizations of each unit predicate in both directions. It also proves the full natural semiring Bezout condition (∃ x,y, x*m+y*n=1) iff m=1 or n=1, not the different gcd notion of Nat.Coprime. The native zero-axiom bridge retains the original nominal Units/AddUnits structure and clean computational Nat (additive) monoid data, and the complete PNat subtype coercions. Six distinct full original declarations checked with opaque source theorem exclusion and fresh original typed assignment, raw source dependencies disclosed separately.
+
+Official stock Lean 4.33.1, Peanis V3 checked producer, pinned Mathlib. Reproduce using generator/units.mjs copied into .work/nat-units171, standalone Replay and native Host with immutable prior GraphBridge/RatValReplay.

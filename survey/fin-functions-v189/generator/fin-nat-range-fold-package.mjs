@@ -1,0 +1,25 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
+import {sha} from 'file:///C:/Users/Med/peanlib/tools/environment.mjs';
+import {normalizedTypeForDeclaration,auditExactMode} from 'file:///C:/Users/Med/peanlib/tools/scope-coverage.mjs';
+const root='C:/Users/Med/peanlib',build='.work/fin-bigops-build/',release='.work/fin-functions-release-v189/',base='survey/fin-functions-v189/',receipt='survey/finite-data/list-sort-insert-core/receipt/';
+const read=p=>fs.readFileSync(p,'utf8').replaceAll('\r\n','\n'),json=p=>JSON.parse(read(p)),out=p=>path.join(release,p),write=(p,data)=>{fs.mkdirSync(path.dirname(out(p)),{recursive:true});fs.writeFileSync(out(p),data)},copy=(p,src)=>write(p,read(src)),hf=p=>sha(read(out(p))),pr=p=>path.join(root,p);
+assert.ok(!fs.existsSync(release+'ledger.json'),'immutable packet already exists');const r=json(pr(receipt+'evidence.json'));
+for(const [field,file] of [['task','task.json'],['proof','proof.json'],['replay','Replay.lean']]) assert.equal(sha(read(pr(receipt+file))),r.sha256[field]);
+assert.equal(sha(read(build+'Replay.lean')),r.sha256.replay);
+const old=new Set([...json(root+'/sources/scope-evidence.json').entries.filter(e=>e.sourceKind==='theorem'&&e.paCertificate?.exact_import).map(e=>e.source),...json(root+'/sources/comparisons.json').declarations.map(e=>e.name)]);
+const bridge=base+'host/FinNatRangeFold.lean',fresh=base+'host/GroupNatRangeFresh.lean';
+for(const f of ['FinNatRangeFold.lean','GroupNatRangeFresh.lean','natrangegate.log'])copy(base+'host/'+f,build+f);
+const deps=[{path:receipt+'Replay.lean',sha256:r.sha256.replay,axioms:[]},...['MatrixSupport.lean','ReflectionSupport.lean','FinBigOps.lean'].map(n=>{const p=`survey/fin-functions-v${n==='FinPartialFold.lean'?167:163}/host/`+n;assert.equal(sha(read(build+n)),sha(read(pr(p))));return {path:p,sha256:sha(read(pr(p))),axioms:[]}})];
+const cmp=read(out(bridge)),ft=read(out(fresh)),logs=read(build+'natrangegate.log').split('\n').filter(Boolean),names=['prod_range','sum_range'],entries=[];assert.equal(logs.length,names.length*2);
+for(const [i,n] of names.entries()){
+ const source='Finset.'+n,theorem='Peanlib.FinNatRangeFold.exact_'+n;assert.ok(!old.has(source),'duplicate '+source);
+ const raw=JSON.parse(logs[2*i]),report=logs[2*i]+'\n'+logs[2*i+1]+'\n';assert.deepEqual(raw,['propext','Quot.sound','Classical.choice']);assert.equal(logs[2*i+1],`'${theorem}' does not depend on any axioms`);
+ const log=base+'host/ExactImport-'+n+'.log';write(log,report);const ty=normalizedTypeForDeclaration(cmp,theorem);
+ const exact={theorem,comparison_path:bridge,comparison_sha256:hf(bridge),fresh_import_path:fresh,fresh_import_sha256:hf(fresh),kernel:true,fresh_import:true,axioms:[],additional_premises:[],normalized:true,fresh_check_kind:'kernel_defeq_typed_let',source_type_axioms:raw,normalized_type:ty,fresh_import_report_path:log,fresh_import_report_sha256:hf(log)};
+ const c={evidence_path:receipt+'evidence.json',task_path:receipt+'task.json',proof_path:receipt+'proof.json',replay_path:receipt+'Replay.lean',task_sha256:r.sha256.task,proof_sha256:r.sha256.proof,replay_sha256:r.sha256.replay,zero_axiom_declarations:r.zeroAxiomDeclarations,kernel:true,standalone:true,exact_comparison_status:'scope_exact_import_verified',exact_comparison_test_axioms:[],exact_import:exact};
+ const e={source,sourceKind:'theorem',normalized:true,mathlibTypeAxioms:raw,normalizedType:ty,encodingRoute:'PA-finite-index-graph-native-generic-fold',arithmeticStatement:'Complete PA-certified finite prefix/index recurrence (unchanged shared stock receipt). Full original arbitrary commutative monoid and Nat-valued index function. Complete finite range-to-Fin list representation via exact native range recurrence and PA-checked indexed append transport. No arbitrary carrier itself PA-coded.',bridge:theorem,bridgeFile:bridge,bridgeSHA256:hf(bridge),bridgeKernelChecked:true,bridgeAxioms:[],bridgeDependencies:deps,paCertificate:c};auditExactMode(e,cmp,ft,report);entries.push(e);
+}
+copy(base+'generator/fin-nat-range-fold-package.mjs','survey/fin-functions/fin-nat-range-fold-package.mjs');
+write(base+'entries.json',JSON.stringify(entries,null,2)+'\n');write('ledger.json',JSON.stringify({mathlibRevision:'0df444a360eaa60ab8c11dca51a86af692955474',leanVersion:'4.33.1',entries},null,2)+'\n');
+write(base+'README.md',`# Finset range and finite-domain fold equivalence\n\nTwo full actual original Mathlib theorem types, arbitrary natural dimension and arbitrary supplied commutative multiplicative/additive monoid, no specialization. Native clean List.range recurrence and complete PA-certified finite enumeration/read/append transport yield exactly the same finite fold over all Fin indices. Actual source raw type axioms are explicitly listed; normalized proofs zero, independently fresh full Kernel.isDefEq and typed-let, opaque source exclusion and actual immutable PA receipt reach. No arbitrary carrier itself PA-coded.\n`);
+console.log('PASS',entries.length,hf(base+'entries.json'));

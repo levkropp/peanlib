@@ -1,0 +1,558 @@
+{
+  "bern_coeffTotal": {
+    "path": ".work/bernoulli-coeff-total-legacy-checked",
+    "module": "BernCoeffTotalLinked",
+    "deps": [],
+    "formal": null
+  },
+  "bern_termTotal": {
+    "path": ".work/bernoulli-fold-termTotal-checked",
+    "module": "BernTermTotalLinked",
+    "deps": [
+      "bern_coeffTotal"
+    ],
+    "formal": "BernTermTotalFormal"
+  },
+  "bern_empty": {
+    "path": ".work/bernoulli-fold-empty-checked",
+    "module": "BernEmptyLinked",
+    "deps": [],
+    "formal": null
+  },
+  "bern_snoc": {
+    "path": ".work/bernoulli-fold-snoc-checked",
+    "module": "BernSnocLinked",
+    "deps": [],
+    "formal": null
+  },
+  "bern_foldTotal": {
+    "path": ".work/bernoulli-fold-total-checked",
+    "module": "BernFoldTotalLinked",
+    "deps": [
+      "bern_termTotal",
+      "bern_empty",
+      "bern_snoc"
+    ],
+    "formal": "BernFoldTotalFormal"
+  },
+  "bern_rowTotal": {
+    "path": ".work/bernoulli-trace-rowTotal-checked",
+    "module": "BernRowTotalLinked",
+    "deps": [
+      "bern_foldTotal"
+    ],
+    "formal": "BernRowTotalFormal"
+  },
+  "bern_prefixF": {
+    "path": ".work/bernoulli-fold-prefixF-checked",
+    "module": "BernPrefixFLinked",
+    "deps": [],
+    "formal": null
+  },
+  "bern_sumF": {
+    "path": ".work/bernoulli-fold-sumF-checked",
+    "module": "BernSumFLinked",
+    "deps": [
+      "bern_prefixF"
+    ],
+    "formal": "BernSumFFormal"
+  },
+  "bern_rowF": {
+    "path": ".work/bernoulli-trace-rowF-checked",
+    "module": "BernRowFLinked",
+    "deps": [
+      "bern_sumF"
+    ],
+    "formal": "BernRowFFormal"
+  },
+  "bern_trace": {
+    "path": ".work/bernoulli-trace-trace-legacy-checked",
+    "module": "BernTraceLinked",
+    "deps": [
+      "bern_rowTotal",
+      "bern_rowF"
+    ],
+    "formal": "BernTraceFormal"
+  },
+  "bern_total": {
+    "path": ".work/bernoulli-trace-total-checked",
+    "module": "BernTotalLinked",
+    "deps": [
+      "bern_trace"
+    ],
+    "formal": "BernTotalFormal"
+  },
+  "bern_coeffUnique": {
+    "path": ".work/bernoulli-coeff-unique-checked",
+    "module": "Replay",
+    "deps": [],
+    "formal": null
+  },
+  "bern_termUnique": {
+    "path": ".work/bernoulli-fold-termUnique-checked",
+    "module": "BernTermUniqueLinked",
+    "deps": [
+      "bern_coeffUnique"
+    ],
+    "formal": "BernTermUniqueFormal"
+  },
+  "bern_zero": {
+    "path": ".work/bernoulli-fold-zero-checked",
+    "module": "BernZeroLinked",
+    "deps": [],
+    "formal": null
+  },
+  "bern_peel": {
+    "path": ".work/bernoulli-fold-peel-checked",
+    "module": "BernPeelLinked",
+    "deps": [],
+    "formal": null
+  },
+  "bern_foldUnique": {
+    "path": ".work/bernoulli-fold-unique-checked",
+    "module": "BernFoldUniqueLinked",
+    "deps": [
+      "bern_termUnique",
+      "bern_zero",
+      "bern_peel"
+    ],
+    "formal": "BernFoldUniqueFormal"
+  },
+  "bern_rowUnique": {
+    "path": ".work/bernoulli-trace-rowUnique-checked",
+    "module": "BernRowUniqueLinked",
+    "deps": [
+      "bern_foldUnique"
+    ],
+    "formal": "BernRowUniqueFormal"
+  },
+  "bern_agree": {
+    "path": ".work/bernoulli-trace-agree-checked",
+    "module": "BernAgreeLinked",
+    "deps": [
+      "bern_rowUnique",
+      "bern_rowF"
+    ],
+    "formal": "BernAgreeFormal"
+  },
+  "bern_unique": {
+    "path": ".work/bernoulli-trace-unique-checked",
+    "module": "BernUniqueLinked",
+    "deps": [
+      "bern_agree"
+    ],
+    "formal": "BernUniqueFormal"
+  },
+  "bern_restrict": {
+    "path": ".work/bernoulli-trace-restrict-checked",
+    "module": "BernRestrictLinked",
+    "deps": [],
+    "formal": null
+  },
+  "bern_cell": {
+    "path": ".work/bernoulli-trace-cell-checked",
+    "module": "BernCellLinked",
+    "deps": [
+      "bern_restrict"
+    ],
+    "formal": "BernCellFormal"
+  },
+  "bern_quot": {
+    "path": ".work/bernoulli-coeff-quot-checked",
+    "module": "BernQuotLinked",
+    "deps": [],
+    "formal": null
+  },
+  "bern_scale": {
+    "path": ".work/bernoulli-coeff-scale-checked",
+    "module": "BernScaleLinked",
+    "deps": [
+      "bern_quot"
+    ],
+    "formal": "BernScaleFormal"
+  },
+  "bern_adjacent": {
+    "path": ".work/bernoulli-coeff-adjacent-checked",
+    "module": "BernAdjacentLinked",
+    "deps": [],
+    "formal": null
+  },
+  "bern_ready": {
+    "path": ".work/bernoulli-coeff-ready-legacy-checked",
+    "module": "BernReadyLinked",
+    "deps": [
+      "bern_coeffTotal",
+      "bern_scale",
+      "bern_adjacent"
+    ],
+    "formal": "BernReadyFormal"
+  },
+  "bern_final": {
+    "path": ".work/bernoulli-trace-final-checked",
+    "module": "BernFinalLinked",
+    "deps": [
+      "bern_total",
+      "bern_unique",
+      "bern_cell",
+      "bern_ready"
+    ],
+    "formal": "BernFinalFormal"
+  },
+  "faulhaber_wterm_total": {
+    "path": ".work/faulhaber-weight-total-legacy-checked",
+    "module": "FaulWtermTotalLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_base_total": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_base_total",
+    "module": "FaulBaseTotalLinked",
+    "deps": [
+      "faulhaber_wterm_total"
+    ],
+    "formal": "FaulBaseTotalFormal"
+  },
+  "faulhaber_wterm_value": {
+    "path": ".work/faulhaber-weight-value-checked",
+    "module": "FaulWtermValueLinked",
+    "deps": [
+      "bern_quot"
+    ],
+    "formal": "FaulWtermValueFormal"
+  },
+  "faulhaber_uniform_cell": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_uniform_cell",
+    "module": "FaulUniformCellLinked",
+    "deps": [
+      "faulhaber_wterm_value"
+    ],
+    "formal": "FaulUniformCellFormal"
+  },
+  "faulhaber_uniform_transport": {
+    "path": ".work/faulhaber-uniform-transport-checked",
+    "module": "FaulUniformTransportLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_uniform_sum_eq": {
+    "path": ".work/faulhaber-uniform-sum-checked",
+    "module": "FaulUniformSumEqLinked",
+    "deps": [
+      "faulhaber_uniform_cell",
+      "faulhaber_uniform_transport"
+    ],
+    "formal": "FaulUniformSumEqFormal"
+  },
+  "faulhaber_weight_scale_cell": {
+    "path": ".work/faulhaber-weight-cell-legacy-checked",
+    "module": "FaulWeightScaleCellLinked",
+    "deps": [
+      "faulhaber_wterm_value",
+      "bern_scale"
+    ],
+    "formal": "FaulWeightScaleCellFormal"
+  },
+  "faulhaber_weight_last": {
+    "path": ".work/faulhaber-weight-last-legacy-checked",
+    "module": "FaulWeightLastLinked",
+    "deps": [
+      "faulhaber_wterm_value"
+    ],
+    "formal": "FaulWeightLastFormal"
+  },
+  "faulhaber_weight_scale_fold": {
+    "path": ".work/faulhaber-weight-fold-checked",
+    "module": "FaulWeightScaleFoldLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_weighted_convolution": {
+    "path": ".work/faulhaber-weight-conv-checked",
+    "module": "FaulWeightedConvolutionLinked",
+    "deps": [
+      "faulhaber_weight_scale_cell",
+      "faulhaber_weight_last",
+      "faulhaber_weight_scale_fold"
+    ],
+    "formal": "FaulWeightedConvolutionFormal"
+  },
+  "faulhaber_uniform_convolution_step": {
+    "path": ".work/faulhaber-uniform-step-legacy-checked",
+    "module": "FaulUniformConvolutionStepLinked",
+    "deps": [
+      "faulhaber_uniform_sum_eq",
+      "faulhaber_weighted_convolution"
+    ],
+    "formal": "FaulUniformConvolutionStepFormal"
+  },
+  "faulhaber_uniform_convolution": {
+    "path": ".work/faulhaber-uniform-conv-checked",
+    "module": "FaulUniformConvolutionLinked",
+    "deps": [
+      "faulhaber_uniform_convolution_step"
+    ],
+    "formal": "FaulUniformConvolutionFormal"
+  },
+  "faulhaber_uniform_bundle_total": {
+    "path": ".work/faulhaber-uniform-full-checked",
+    "module": "FaulUniformBundleTotalLinked",
+    "deps": [
+      "faulhaber_base_total",
+      "faulhaber_uniform_convolution",
+      "bern_trace"
+    ],
+    "formal": "FaulUniformBundleTotalFormal"
+  },
+  "faulhaber_polyterm_total": {
+    "path": ".work/faulhaber-telescope-total-legacy-checked",
+    "module": "FaulPolytermTotalLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_poly_total": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_poly_total",
+    "module": "FaulPolyTotalLinked",
+    "deps": [
+      "faulhaber_polyterm_total"
+    ],
+    "formal": "FaulPolyTotalFormal"
+  },
+  "faulhaber_positive_powers_total": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_positive_powers_total",
+    "module": "FaulPositivePowersTotalLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_polyterm_zero": {
+    "path": ".work/faulhaber-telescope-term0-checked",
+    "module": "FaulPolytermZeroLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_polynomial_zero": {
+    "path": ".work/faulhaber-telescope-zero-checked",
+    "module": "FaulPolynomialZeroLinked",
+    "deps": [
+      "faulhaber_polyterm_zero"
+    ],
+    "formal": "FaulPolynomialZeroFormal"
+  },
+  "faulhaber_positive_telescope": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_positive_telescope",
+    "module": "FaulPositiveTelescopeLinked",
+    "deps": [
+      "faulhaber_polynomial_zero"
+    ],
+    "formal": "FaulPositiveTelescopeFormal"
+  },
+  "faulhaber_pm_rows_total": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_pm_rows_total",
+    "module": "FaulPmRowsTotalLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_pm_cols_total": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_pm_cols_total",
+    "module": "FaulPmColsTotalLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_pm_rows_difference_fold": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_pm_rows_difference_fold",
+    "module": "FaulPmRowsDifferenceFoldLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_bin_sum_total": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_bin_sum_total",
+    "module": "FaulBinSumTotalLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_pm_row_total": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_pm_row_total",
+    "module": "FaulPmRowTotalLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_polyterm_value": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_polyterm_value",
+    "module": "FaulPolytermValueLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_bin_prefix_power": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_bin_prefix_power",
+    "module": "FaulBinPrefixPowerLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_pm_row_value": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_pm_row_value",
+    "module": "FaulPmRowValueLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_pm_row_tail": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_pm_row_tail",
+    "module": "FaulPmRowTailLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_pm_row_difference": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_pm_row_difference",
+    "module": "FaulPmRowDifferenceLinked",
+    "deps": [
+      "faulhaber_bin_sum_total",
+      "faulhaber_pm_row_total",
+      "faulhaber_polyterm_value",
+      "faulhaber_bin_prefix_power",
+      "faulhaber_pm_row_value",
+      "faulhaber_pm_row_tail"
+    ],
+    "formal": "FaulPmRowDifferenceFormal"
+  },
+  "faulhaber_pm_rows_difference": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_pm_rows_difference",
+    "module": "FaulPmRowsDifferenceLinked",
+    "deps": [
+      "faulhaber_pm_rows_difference_fold",
+      "faulhaber_pm_row_difference"
+    ],
+    "formal": "FaulPmRowsDifferenceFormal"
+  },
+  "faulhaber_pm_rows_zero": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_pm_rows_zero",
+    "module": "FaulPmRowsZeroLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_pm_zeroheight": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_pm_zeroheight",
+    "module": "FaulPmZeroheightLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_pm_rows_peel": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_pm_rows_peel",
+    "module": "FaulPmRowsPeelLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_pm_extend": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_pm_extend",
+    "module": "FaulPmExtendLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_pm_fubini": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_pm_fubini",
+    "module": "FaulPmFubiniLinked",
+    "deps": [
+      "faulhaber_pm_rows_zero",
+      "faulhaber_pm_zeroheight",
+      "faulhaber_pm_rows_peel",
+      "faulhaber_pm_cols_total",
+      "faulhaber_pm_extend"
+    ],
+    "formal": "FaulPmFubiniFormal"
+  },
+  "faulhaber_positive_cols_fold": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_positive_cols_fold",
+    "module": "FaulPositiveColsFoldLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_uniform_total": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_uniform_total",
+    "module": "FaulUniformTotalLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_pm_col_total": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_pm_col_total",
+    "module": "FaulPmColTotalLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_pm_col_tail": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_pm_col_tail",
+    "module": "FaulPmColTailLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_pm_col_value": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_pm_col_value",
+    "module": "FaulPmColValueLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_positive_col_difference": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_positive_col_difference",
+    "module": "FaulPositiveColDifferenceLinked",
+    "deps": [
+      "faulhaber_uniform_total",
+      "faulhaber_pm_col_total",
+      "faulhaber_pm_col_tail",
+      "faulhaber_pm_col_value"
+    ],
+    "formal": "FaulPositiveColDifferenceFormal"
+  },
+  "faulhaber_bin_sum_power": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_bin_sum_power",
+    "module": "FaulBinSumPowerLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_positive_cols_difference": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_positive_cols_difference",
+    "module": "FaulPositiveColsDifferenceLinked",
+    "deps": [
+      "faulhaber_bin_sum_total",
+      "faulhaber_positive_cols_fold",
+      "faulhaber_positive_col_difference",
+      "faulhaber_bin_sum_power"
+    ],
+    "formal": "FaulPositiveColsDifferenceFormal"
+  },
+  "faulhaber_positive_discrete_difference": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_positive_discrete_difference",
+    "module": "FaulPositiveDiscreteDifferenceLinked",
+    "deps": [
+      "faulhaber_pm_rows_total",
+      "faulhaber_pm_cols_total",
+      "faulhaber_pm_rows_difference",
+      "faulhaber_pm_fubini",
+      "faulhaber_positive_cols_difference"
+    ],
+    "formal": "FaulPositiveDiscreteDifferenceFormal"
+  },
+  "faulhaber_uniform_conv_project": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_uniform_conv_project",
+    "module": "FaulUniformConvProjectLinked",
+    "deps": [],
+    "formal": null
+  },
+  "faulhaber_positive_full": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_positive_full",
+    "module": "FaulPositiveFullLinked",
+    "deps": [
+      "faulhaber_uniform_bundle_total",
+      "faulhaber_poly_total",
+      "faulhaber_positive_powers_total",
+      "faulhaber_positive_telescope",
+      "faulhaber_positive_discrete_difference",
+      "faulhaber_uniform_conv_project"
+    ],
+    "formal": "FaulPositiveFullFormal"
+  },
+  "faulhaber_complete_positive": {
+    "path": ".work/faulhaber-auto-checked/faulhaber_complete_positive",
+    "module": "FaulCompletePositiveLinked",
+    "deps": [
+      "bern_final",
+      "faulhaber_positive_full"
+    ],
+    "formal": "FaulCompletePositiveFormal"
+  }
+}

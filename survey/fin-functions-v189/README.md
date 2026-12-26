@@ -1,0 +1,3 @@
+# Finset range and finite-domain fold equivalence
+
+Two full actual original Mathlib theorem types, arbitrary natural dimension and arbitrary supplied commutative multiplicative/additive monoid, no specialization. Native clean List.range recurrence and complete PA-certified finite enumeration/read/append transport yield exactly the same finite fold over all Fin indices. Actual source raw type axioms are explicitly listed; normalized proofs zero, independently fresh full Kernel.isDefEq and typed-let, opaque source exclusion and actual immutable PA receipt reach. No arbitrary carrier itself PA-coded.
