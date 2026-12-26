@@ -1,0 +1,3 @@
+# Concrete Nat abundance, deficiency and perfection
+
+Full source theorem types are definitionally equal to existing clean finite proper-divisor sum computations. Independently checked first-order PA classification trichotomy, zero edge and positivity laws, and additive equivalence of abundance with total divisor sum. Native finite list projection and proper-divisor append use previously established zero-axiom realizations, including the PA self-divisor law. Thirteen source comparisons freshly check the untouched pinned original type; raw dependencies (propext, Classical.choice, Quot.sound) are preserved separately, with saved normalized stock proof zero axioms.

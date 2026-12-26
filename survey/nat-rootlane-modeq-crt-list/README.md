@@ -1,0 +1,3 @@
+# Arbitrary concrete List Nat CRT congruence
+
+The full independently checked first-order PA proof uses beta-coded finite sequence and product traces. Induction shows each prefix product is coprime to each remaining pairwise-coprime input, and separately shows congruence modulo the prefix product iff congruence modulo every prefix entry. The native stock interpretation constructs both finite traces from the independently proven beta_append law, converts membership and actual Fin.get values, and interprets the PA conclusion. Source has empty raw type dependency list, therefore the unchanged raw exact theorem and fresh assignment are saved and independently verified zero axioms. No specialization of generic list-map CRT source slots.

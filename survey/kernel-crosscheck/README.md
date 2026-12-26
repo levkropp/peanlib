@@ -393,3 +393,19 @@ stock proof establishes the exact source root equality and rejects five
 tampered cases. The rest of the native theorem trace and general native
 acceptance remain unproved; the carry trace identifies ordinary recursor
 and iota reduction as remaining high-value targets. No production credit.
+
+[M33 restricted typed recursor iota](refinement-m33-iota/README.md)
+checks the actual native Nat.rec successor and zero reductions, composes
+six observed conversion frames and proves their exact source root
+equality in ordinary stock Lean. Seven tampered cases reject. This does
+not verify the rest of the native trace or the machine checker; actual
+PA receipt profiles identify Form.rec and Term.rec as the next useful
+restricted targets. No production credit.
+
+[M34 restricted Term/Form recursor replay](refinement-m34-formterm/README.md)
+checks all eleven stock recursor equations at their exact rule types,
+seven actual native iota events, two independently proved conversion-root
+equalities and fourteen rejected mutations via modular stock proof terms.
+In a prior genuine PA trace these recursor families account for
+35,784 of 41,984 ordinary iota events; that is a workload statistic, not
+coverage or a speed guarantee. Whole native acceptance remains unproved.
