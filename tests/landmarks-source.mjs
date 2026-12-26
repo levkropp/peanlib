@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import vm from 'node:vm'
-import {read,json} from '../tools/environment.mjs'
+import {read,json,here,sha} from '../tools/environment.mjs'
+import {readFileSync} from 'node:fs'
+import {validateConstructionLandmarks} from '../tools/construction-landmarks.mjs'
 import {loadCatalog} from '../survey/catalog.mjs'
 import {buildLandmarks} from '../tools/landmarks.mjs'
 
@@ -123,3 +125,28 @@ assert.ok(triangle.evidenceLinks.some(x=>x.url.includes('inverse-triangle-sum-pa
 assert.ok(triangle.externalLinks.some(x=>x.url.includes('Archive/Wiedijk100Theorems/InverseTriangleSum.lean')))
 assert.match(triangle.note,/No global coverage credit/)
 assert.equal(get(fromEmpty,'42').proof,'verified-equivalence')
+
+// A complete PA bijection with a checked forward proof of the original
+// cardinality theorem is a verified mathematical construction, not an exact
+// source type or a claimed biconditional with a particular enumeration.
+const cw=get(live,'3')
+assert.equal(cw.formulation,'verified-construction')
+assert.equal(cw.proof,'verified-construction')
+assert.equal(cw.strength,'verified-pa-construction')
+assert.equal(cw.sourceProofVerified,true)
+assert.equal(cw.sourceEquivalenceVerified,false)
+assert.equal(cw.sourceIndexCredit,0)
+assert.equal(cw.constructionPAProof,true)
+const cardinal=cw.declarations.find(d=>d.name==='Cardinal.mkRat')
+assert.equal(cardinal.status,'construction-proof')
+assert.deepEqual(new Set(cardinal.sourceProofAxioms),new Set(['propext','Classical.choice','Quot.sound']))
+assert.equal(cw.declarations.find(d=>d.name==='Rat.instDenumerable').status,'unreviewed')
+assert.equal(cw.declarations.some(d=>['exact','semantic-equivalent'].includes(d.status)),false)
+assert.equal(live.summary.constructionVerified,1)
+assert.equal(get(fromEmpty,'3').proof,'verified-construction')
+assert.equal(json('sources/scope-evidence.json').entries.some(e=>e.source==='Cardinal.mkRat'),false)
+const constructionRegistry=json('sources/landmark-construction-evidence.json'),sourceRegistry=json('sources/landmarks.json'),record=constructionRegistry.entries[0],catalog3=loadCatalog();
+const original=JSON.parse(read(record.candidate_path));
+const tamper=(fn)=>{const c=structuredClone(original);fn(c);const bytes=Buffer.from(JSON.stringify(c));const reg=structuredClone(constructionRegistry);reg.entries[0].candidate_sha256=sha(bytes);assert.throws(()=>validateConstructionLandmarks(sourceRegistry,catalog3,reg,{readBytes:p=>p===record.candidate_path?bytes:readFileSync(here(p))}))}
+tamper(c=>c.sourceIndexCredit=1);tamper(c=>c.countsTowardExactCoverage=true);tamper(c=>c.sourceEquivalenceVerified=true);tamper(c=>c.paComponents.pop());tamper(c=>c.paComponents[0].targetFormula=['bot']);tamper(c=>c.sourceGate.opaqueInclusiveSourceExclusion=false);tamper(c=>c.sourceGate.proofAxioms=[]);tamper(c=>c.sourceOrigin.gitBlobSHA1='0'.repeat(40));tamper(c=>c.sourceGate.stockEnumerationExclusion.pop());tamper(c=>c.sourceProofVerified=false);tamper(c=>c.sourceGate.actualPARoots.pop());
+console.log('Complete Calkin-Wilf forward construction audited separately; no exact/equivalence credit, original stock enumeration and theorem excluded.')

@@ -18,8 +18,8 @@ const [reportFlag,report,...extra]=process.argv.slice(2);
 assert.ok(reportFlag==='--report'&&typeof report==='string'&&/^\.work\/[A-Za-z0-9_-]+\.json$/.test(report)&&!extra.length,
   'Usage: node tools/release-regressions.mjs --report .work/unique-release-name.json');
 const files=['sources/scope-evidence.json','sources/semantic-evidence.json','sources/mathlib.json',
-  'sources/comparisons.json','sources/landmarks.json','sources/top500.json','pa.json',
-  'docs/header.js','docs/index.html','docs/map.js','README.md'];
+  'sources/comparisons.json','sources/landmarks.json','sources/top500.json','sources/unindexed-landmark-evidence.json','sources/landmark-construction-evidence.json','pa.json',
+  'docs/header.js','docs/index.html','docs/map.js','docs/landmarks.js','docs/landmarks-view.js','tools/construction-landmarks.mjs','README.md'];
 const snapshot=()=>Object.fromEntries(files.map(path=>[path,sha(readFileSync(here(path)))]));
 const before=snapshot(),start=performance.now(),outcomes=[];
 mkdirSync(here('.work'),{recursive:true});

@@ -1,0 +1,3 @@
+# Full list cast finite-fold transport
+
+Complete arbitrary original Nat list inputs and supplied additive monoid-with-one/semiring. Actual PA range and indexed finite-table certificates justify complete List.ofFn representation, map and append induction; direct natural cast and supplied group-operation laws give native sum and product transport. Unchanged complete original source signatures; sum raw propext and normalized typed-let, product actual empty raw dependencies and fresh raw declaration, both zero native proof axioms and opaque exclusion. Arbitrary carrier itself not PA-coded. Requires v189, v191 and v194 prior frozen dependencies.

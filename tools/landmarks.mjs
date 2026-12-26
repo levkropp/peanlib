@@ -4,10 +4,11 @@ import assert from 'node:assert/strict'
 import {json} from './environment.mjs'
 import {sourceLink} from '../survey/catalog.mjs'
 import {validateUnindexedLandmarks} from './unindexed-landmarks.mjs'
+import {validateConstructionLandmarks} from './construction-landmarks.mjs'
 
 const firstOrderEvidence=new Set(['exact','defined','semantic-equivalent'])
-const validFormulation=new Set(['verified','external-formalized','partial','candidate','mathematically-expressible','foundation-schema','unreviewed'])
-const validStrength=new Set(['verified-pa','verified-pa-equivalent','not-established','known-unprovable','not-applicable'])
+const validFormulation=new Set(['verified','verified-construction','external-formalized','partial','candidate','mathematically-expressible','foundation-schema','unreviewed'])
+const validStrength=new Set(['verified-pa','verified-pa-equivalent','verified-pa-construction','not-established','known-unprovable','not-applicable'])
 const validGroups=new Set(['hundred','top500','limits'])
 const safeLink=s=>typeof s==='string'&&s.startsWith('https://')
 const links=items=>(items??[]).map(x=>{
@@ -39,6 +40,7 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
   assert.equal(top500.rows.filter(r=>r.externalStatus==='full-claim').length,top500.counts.full)
   assert.equal(top500.rows.filter(r=>r.externalVerification==='reported-independent-check').length,top500.counts.independentlyReported)
   const unindexed=validateUnindexedLandmarks(registry,catalog)
+  const constructions=validateConstructionLandmarks(registry,catalog)
   const exact=new Set([...compared.keys(),...supplemental.exact.map(r=>r.name)])
   const pending=new Set([...translated.keys(),...supplemental.pending.map(r=>r.name)])
   const semantic=new Map((inventory.semantic??[]).map(r=>[r.name,r]))
@@ -61,7 +63,9 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
     assert.ok(row.proof===undefined||['foundation-rule','not-verified'].includes(row.proof),'Only audited data can grant proof')
     assert.ok(row.strength===undefined||['not-established','known-unprovable','not-applicable'].includes(row.strength),'Only audited data can grant PA strength')
     const ext=links(row.externalLinks), eLinks=links(row.evidenceLinks)
-    const independent=unindexed.get(id)
+    const independent=unindexed.get(id),construction=constructions.get(id)
+    assert.ok(!independent||!construction,'Conflicting independent landmark evidence')
+    if(construction){ext.push({label:'Pinned original cardinality theorem',url:construction.sourceURL});eLinks.push({label:'Verified PA enumeration and native forward proof',url:construction.evidenceURL})}
     if(independent){ext.push({label:"Pinned Archive source (outside v2 index)",url:independent.sourceURL});eLinks.push({label:"Closed first-order PA proof and receipt",url:independent.evidenceURL})}
     const formulationLink=row.formulationLink?links([row.formulationLink])[0]:undefined
     if(row.formulation==='external-formalized')assert.ok(formulationLink,'External formulation requires a specific linked source '+id)
@@ -76,8 +80,10 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
         else if(pending.has(name))status='pa-only'
         else if(all.has(name))status='grammar-target'
       }else if(recordedDefinitions.has(name))status='defined'
+      if(construction?.source===name){assert.ok(!exact.has(name)&&!semantic.has(name)&&!pending.has(name),'Forward construction conflicts with another indexed evidence tier');status='construction-proof'}
       return {...match,status,url:sourceLink(match.path,match.line),
         ...(status==='semantic-equivalent'?{semanticEquivalenceAxioms:semantic.get(name).semanticEquivalenceAxioms}:{}),
+        ...(status==='construction-proof'?{sourceProofAxioms:construction.proofAxioms,sourceEquivalenceVerified:false}:{}),
         explorer:'index.html#file='+encodeURIComponent(match.path)+'&name='+encodeURIComponent(name)}
     })
     const mapped=declarations.filter(d=>d.path)
@@ -92,6 +98,9 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
       assert.ok(group==='limits'&&eLinks.length&&numExact===0&&numPending===0&&numSemantic===0,
         'Nonprovability requires a separate explicit metatheoretic reference and no conflicting PA evidence '+id)
       proof='unprovable'
+    }else if(construction){
+      assert.ok(numExact===0&&numSemantic===0&&numPending===0,'Construction landmark conflicts with an indexed exact/equivalence proof')
+      formulation='verified-construction';proof='verified-construction';strength='verified-pa-construction'
     }else if(independent){
       assert.ok(numExact===0&&numSemantic===0&&numPending===0,'Unindexed landmark conflicts with indexed PA evidence '+id)
       formulation='verified';proof=independent.sourceSemanticVerified?'verified-equivalence':'verified';strength=independent.sourceSemanticVerified?'verified-pa-equivalent':'verified-pa'
@@ -102,6 +111,7 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
     else if(numPending>0){formulation='partial';proof='certificate-awaiting-match'}
     else if(numDefined>0)formulation=numDefined===declarations.length?'verified':'partial'
     // A metadata assertion of a verified formulation needs reviewed ledger evidence.
+    if(formulation==='verified-construction')assert.ok(construction,'Missing checked construction proof '+id)
     if(formulation==='verified')assert.ok(independent||fullyExact||numDefined===declarations.length&&numDefined>0,
       'Missing checked formulation evidence '+id)
     if(strength==='known-unprovable')assert.ok(formulation!=='verified'||numDefined>0)
@@ -112,13 +122,13 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
       row.externalLinks?.length?'external':'not-listed-in-pin'
     // Generic research-lead notes describe an unverified state, not an immutable claim.
     // Once the linked actual sources are fully audited, derive the note from that same status.
-    const liveNote=independent?independent.description+(independent.sourceMatchVerified?' The complete closed PA derivation and original Archive source types passed independent stock Lean; the Archive source is outside the v2 index. No global coverage credit.':independent.sourceSemanticVerified?' The complete closed PA derivation and original Archive semantic equivalence passed stock Lean; host axioms are disclosed separately. The Archive is not indexed. No global coverage credit.':' The closed arithmetic proof passed independent stock Lean; the original Archive source is outside the v2 index and exact source matching remains separate. No global coverage credit.'):note==='Route is a research lead, not a checked equivalence or proof.'
+    const liveNote=construction?construction.description+' The original Mathlib cardinality proof was independently stock-checked; the host proof axioms are disclosed separately. The original instance is context, not a claim of matching Mathlib’s stock enumeration order.':independent?independent.description+(independent.sourceMatchVerified?' The complete closed PA derivation and original Archive source types passed independent stock Lean; the Archive source is outside the v2 index. No global coverage credit.':independent.sourceSemanticVerified?' The complete closed PA derivation and original Archive semantic equivalence passed stock Lean; host axioms are disclosed separately. The Archive is not indexed. No global coverage credit.':' The closed arithmetic proof passed independent stock Lean; the original Archive source is outside the v2 index and exact source matching remains separate. No global coverage credit.'):note==='Route is a research lead, not a checked equivalence or proof.'
       ? fullyExact?'The linked original source theorem types have verified PA certificates and fresh stock Lean exact checks.'
         : fullyEquivalent?'The linked original propositions have verified PA equivalence and checked arithmetic proof evidence.'
         : numExact+numSemantic>0?`Verified PA proof evidence is available for ${numExact+numSemantic} of ${declarations.length} linked source statements. The remaining statements still need review or proof.`:note
       :note
     const result={id,group,title,route,formulation,proof,strength,note:liveNote,acl2,nqthm,mathlibStatus,
-      declarations,externalLinks:ext,evidenceLinks:eLinks,...(independent?{unindexedPAProof:true,sourceIndexCredit:0,archiveSourceFreshVerified:independent.sourceMatchVerified,archiveSourceSemanticVerified:independent.sourceSemanticVerified}:{})}
+      declarations,externalLinks:ext,evidenceLinks:eLinks,...(construction?{sourceProofVerified:true,sourceEquivalenceVerified:false,sourceIndexCredit:0,constructionPAProof:true}:{}),...(independent?{unindexedPAProof:true,sourceIndexCredit:0,archiveSourceFreshVerified:independent.sourceMatchVerified,archiveSourceSemanticVerified:independent.sourceSemanticVerified}:{})}
     if(formulationLink)result.formulationLink=formulationLink
     if(group==='top500'){
       Object.assign(result,{rank:row.rank,problemId:row.problemId,subject:row.subject,externalStatus:row.externalStatus,
@@ -142,7 +152,7 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
     acl2Source:registry.acl2Source,acl2LogicUrl:registry.acl2LogicUrl,rows,
     summary:{total:rows.length,hundred:hundredRows.length,top500:count('group','top500'),limits:count('group','limits'),
       indexed:count('mathlibStatus','indexed',hundredRows),partialIndex:count('mathlibStatus','partial-index',hundredRows),
-      verified:count('proof','verified',hundredRows),semanticVerified:count('proof','verified-equivalence',hundredRows),partial:count('proof','partial',hundredRows),
+      verified:count('proof','verified',hundredRows),semanticVerified:count('proof','verified-equivalence',hundredRows),constructionVerified:count('proof','verified-construction',hundredRows),partial:count('proof','partial',hundredRows),
       formulated:count('formulation','verified',hundredRows),knownUnprovable:count('strength','known-unprovable'),
       acl2:hundredRows.filter(r=>r.acl2).length,nqthm:hundredRows.filter(r=>r.nqthm).length}}
 }

@@ -1,0 +1,180 @@
+[
+  {
+    "source": "Nat.cast_list_sum",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {R:Type u}[AddMonoidWithOne R](s:List Nat), ((s.foldr Nat.add 0:Nat):R)=(s.map (fun n:Nat=>(n:R))).foldr (·+·) 0",
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Full original arbitrary supplied additive monoid-with-one or semiring, arbitrary finite list of natural numbers. Complete PA-certified indexed enumeration and snoc recursion, finite map transport, actual native natural cast preservation and supplied associativity laws. Arbitrary carrier itself not PA-coded.",
+    "bridge": "Peanlib.CastListFold.exact_cast_list_sum",
+    "bridgeFile": "survey/fin-functions-v195/host/CastListFold.lean",
+    "bridgeSHA256": "af32bef021fc45767f4e9bdcc622fe647782916fb84f79c1604b7b8caf6f6ab6",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v189/host/FinNatRangeFold.lean",
+        "sha256": "5743679d283445dfa895942d2000d23f88eea893d372e6811eb77f59ed9834c2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v191/host/FinsetRangeLaws.lean",
+        "sha256": "a502f49fcf1fb977e1952cb25ce249aac01df465fcd0fb17d7268e693e3b92b2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v194/host/RingRangeFold.lean",
+        "sha256": "8a0b5b2a57f9a1620821e7940544d66397540ba5ff5c7cf29ef84967e770ee9d",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CastListFold.exact_cast_list_sum",
+        "comparison_path": "survey/fin-functions-v195/host/CastListFold.lean",
+        "comparison_sha256": "af32bef021fc45767f4e9bdcc622fe647782916fb84f79c1604b7b8caf6f6ab6",
+        "fresh_import_path": "survey/fin-functions-v195/host/GroupCastListFreshNorm.lean",
+        "fresh_import_sha256": "4f778e228c685d80a59118f6e5e09d6a65ee98df57c73843550c18ee22557997",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {R:Type u}[AddMonoidWithOne R](s:List Nat), ((s.foldr Nat.add 0:Nat):R)=(s.map (fun n:Nat=>(n:R))).foldr (·+·) 0",
+        "fresh_import_report_path": "survey/fin-functions-v195/host/ExactImport-cast_list_sum.log",
+        "fresh_import_report_sha256": "a5b6bb0d7c57d251086a09a35e15dc40c2833128f5c20eb13d3db39ad003abbc"
+      }
+    }
+  },
+  {
+    "source": "Nat.cast_list_prod",
+    "sourceKind": "theorem",
+    "normalized": false,
+    "mathlibTypeAxioms": [],
+    "encodingRoute": "PA-finite-index-graph-native-generic-fold",
+    "arithmeticStatement": "Full original arbitrary supplied additive monoid-with-one or semiring, arbitrary finite list of natural numbers. Complete PA-certified indexed enumeration and snoc recursion, finite map transport, actual native natural cast preservation and supplied associativity laws. Arbitrary carrier itself not PA-coded.",
+    "bridge": "Peanlib.CastListFold.exact_cast_list_prod",
+    "bridgeFile": "survey/fin-functions-v195/host/CastListFold.lean",
+    "bridgeSHA256": "af32bef021fc45767f4e9bdcc622fe647782916fb84f79c1604b7b8caf6f6ab6",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/MatrixSupport.lean",
+        "sha256": "fe4ae9cbf13d08e4bf16e68a6ab5194ae15fc6f9f5f358d38c3c5cf6dde0d011",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/ReflectionSupport.lean",
+        "sha256": "3e8d341b139cbb7c9483e7928d444d3c5489f4f94b58a74143d394e10243306e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v163/host/FinBigOps.lean",
+        "sha256": "a86409bc7059d041a56e1b98f2e5de9c1ded211adcfff92dd1e69bf674585c7b",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v189/host/FinNatRangeFold.lean",
+        "sha256": "5743679d283445dfa895942d2000d23f88eea893d372e6811eb77f59ed9834c2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v191/host/FinsetRangeLaws.lean",
+        "sha256": "a502f49fcf1fb977e1952cb25ce249aac01df465fcd0fb17d7268e693e3b92b2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v194/host/RingRangeFold.lean",
+        "sha256": "8a0b5b2a57f9a1620821e7940544d66397540ba5ff5c7cf29ef84967e770ee9d",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CastListFold.exact_cast_list_prod",
+        "comparison_path": "survey/fin-functions-v195/host/CastListFold.lean",
+        "comparison_sha256": "af32bef021fc45767f4e9bdcc622fe647782916fb84f79c1604b7b8caf6f6ab6",
+        "fresh_import_path": "survey/fin-functions-v195/host/GroupCastListFreshRaw.lean",
+        "fresh_import_sha256": "3bf262ce8b98fb602e7d6364722f4d06ea66ab1c55d5f8688239f3f6d7c7d338",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "fresh_check_kind": "raw_source_declaration",
+        "source_type_axioms": []
+      }
+    }
+  }
+]
