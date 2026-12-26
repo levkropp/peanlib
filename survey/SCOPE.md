@@ -396,3 +396,14 @@ to the unrestricted first-order PA theorem that no natural square equals
 2. The PA proof and coded target are axiom-free. This semantic proof
 changes the landmark's formulation/proof status, not the exact source
 coverage percentage.
+
+A newly checked encoding boundary is arbitrary native Finset data: the
+stock Finset carrier itself has a proof-bearing Nodup field whose
+dependencies include propext and Quot.sound. A clean scalar projection
+alone does not make a full original theorem over an arbitrary Finset
+binder definitionally equal to a new clean carrier. Such source types
+are a semantic-equivalence research frontier (for example, finite
+cardinality via explicit coded representatives), not evidence of PA
+unprovability. Scalar Multiset-to-Nat quotient lifts are instead sometimes
+definitionally normalizable and can earn exact credit after the actual
+source kernel gate.

@@ -1,0 +1,11 @@
+import PellModularSupport
+import Lean.Util.CollectAxioms
+open Lean Meta Elab Command
+run_cmd liftTermElabM do
+  for name in [`Pell.yn_modEq_a_sub_one,`Pell.yn_modEq_two,`Pell.xy_modEq_of_modEq] do
+    let c ← getConstInfo name
+    let mut ax : Array Name := #[]
+    for d in c.type.getUsedConstants do
+      for a in ← collectAxioms d do
+        unless ax.contains a do ax := ax.push a
+    logInfo m!"RAW_TYPE {name}: {ax}"

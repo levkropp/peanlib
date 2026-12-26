@@ -1,0 +1,3 @@
+# Fermat prime-plus exponent
+
+A first-order PA proof of the power-of-two exponent condition for `Nat.pow_of_pow_add_prime` uses strong bounded induction to decompose a nonzero exponent into an odd factor times a power of two, finite coded power recurrences and a divisibility argument. The stock Lean host interprets the bounded witness using a clean finite decision procedure; it does not invoke the Mathlib theorem being ported. Explicit source type dependencies and exact fresh typed assignment are audited. The optional v0.0.3 producer independently checked the serialized PA proof and emitted standalone stock Lean replay.

@@ -1,0 +1,5 @@
+# Prime power-minus-one and Mersenne exponent primality
+
+The PA proof treats the actual full original natural domains. Prime a^n−1 with n≠1 forces n≥2 and a≥2. The prior checked general PA power-difference divisibility argument then gives a−1 dividing a^n−1; strict power growth and primality force a=2. For every divisor d of n, the prior PA power-sub-one divisibility recurrence gives a^d−1 dividing a^n−1; strict growth/exponent injectivity and primality force d=1 or d=n. Thus n is prime. Mersenne exponent primality is the actual full source consequence, including exclusion of n=1. The normalized native irreducibility Monoid retains the actual stock computational fields and has zero axiom proofs, with explicit original source dependency arrays.
+
+New opted-in V3 stock producer peanis/checked-pa/v1, revision 0635186e36a48abecdb8b6631ecef31db10b353a, producerCommand verify-emit-checked; all six standalone zero-axiom declarations. No slean. Scratch drivers expect .work/nat-mersenne-prime33; verify.mjs/graph.mjs/exact.mjs take scope_mersenne_prime_bundle, and the published survey/nat-power-difference helper is reused.
