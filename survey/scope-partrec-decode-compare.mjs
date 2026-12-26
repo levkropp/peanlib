@@ -1,0 +1,9 @@
+import {groupedCohort} from './scope-grouped-universe-runner.mjs'
+import {createHash} from 'node:crypto'
+import {read} from '../tools/environment.mjs'
+import {readdirSync} from 'node:fs'
+const host='import Mathlib.Computability.PartrecCode\nimport Mathlib.Data.Nat.Bitwise\nimport Mathlib.Data.Nat.Bits\nimport Replay\nset_option linter.unusedVariables false\nlocal instance (priority := 2000) : HPow Nat Nat Nat := ⟨Nat.pow⟩\n'+read('survey/ScopeListEncodePairBase.lean.inc').replace(/def logSpec[\s\S]*?(?=theorem shiftBound)/,read('survey/ScopePartrecRootPower.lean.inc'))+'\n'+read('survey/ScopeListEncodePairView.lean.inc')+'\n'+read('survey/ScopeListEncodeGraph.lean.inc').split('def leDecodeStepCF')[0]+'\nend Peanlib.ListEncodeGraph\n'+read('survey/ScopeBinaryEncodingParity.lean.inc').split('namespace Peanlib.ParityExtra')[0]+'\n'+read('survey/ScopePartrecDecode.lean.inc')+'\nopen Peanlib.PartrecDecode Nat.Partrec.Code\n'
+const source='_private.Mathlib.Computability.PartrecCode.0.Nat.Partrec.Code.encode_ofNatCode'
+const cases=[['partrec_decode_'+createHash('sha256').update(source).digest('hex').slice(0,16),source,'∀ n:Nat,encodeCode (decodeCF Replay.exportedNegative n)=n','\n  intro n\n  exact encodeDecodePA Replay.exportedNegative n']]
+const taskId=readdirSync(process.argv[2]).find(n=>n.startsWith('partrec_decode_')&&!n.includes('dag'))
+await groupedCohort({stage:process.argv[2],taskId,cohort:'partrec-decode',host,cases,description:'Unrestricted PA finite acyclic decoder frame DAG existence, arbitrary tag payload and child bounds, exact tag reconstruction and square-shell pairing inverse. Native well-founded finite syntax decoder is normalized to a zero-axiom recursor, and encoded decoded syntax recovered by fuel induction using checked PA fields. Full original private source gate.'})

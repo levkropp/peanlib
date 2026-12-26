@@ -1,0 +1,3 @@
+# Exact finite equivalence cardinality
+
+Full original `Fin.equiv_iff_eq`, with every dimension including zero and every equivalence witness. The existing immutable PA finite function injection size receipt is independently stock replayed; its clean beta table host proofs yield both size inequalities from the actual total native equivalence and its inverse. Native equality supplies the converse actual identity equivalence. Original full raw type has empty axiom dependencies and is independently re-declared unchanged with stock kernel `addDecl`, opaque-inclusive original source proof exclusion and actual replay reach. No arbitrary carrier specialization.

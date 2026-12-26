@@ -114,7 +114,8 @@ export function buildLandmarks(inventory,registry=json('sources/landmarks.json')
     // Once the linked actual sources are fully audited, derive the note from that same status.
     const liveNote=independent?independent.description+(independent.sourceMatchVerified?' The complete closed PA derivation and original Archive source types passed independent stock Lean; the Archive source is outside the v2 index. No global coverage credit.':' The closed arithmetic proof passed independent stock Lean; the original Archive source is outside the v2 index and exact source matching remains separate. No global coverage credit.'):note==='Route is a research lead, not a checked equivalence or proof.'
       ? fullyExact?'The linked original source theorem types have verified PA certificates and fresh stock Lean exact checks.'
-        : fullyEquivalent?'The linked original propositions have verified PA equivalence and checked arithmetic proof evidence.':note
+        : fullyEquivalent?'The linked original propositions have verified PA equivalence and checked arithmetic proof evidence.'
+        : numExact+numSemantic>0?`Verified PA proof evidence is available for ${numExact+numSemantic} of ${declarations.length} linked source statements. The remaining statements still need review or proof.`:note
       :note
     const result={id,group,title,route,formulation,proof,strength,note:liveNote,acl2,nqthm,mathlibStatus,
       declarations,externalLinks:ext,evidenceLinks:eLinks,...(independent?{unindexedPAProof:true,sourceIndexCredit:0,archiveSourceFreshVerified:independent.sourceMatchVerified}:{})}

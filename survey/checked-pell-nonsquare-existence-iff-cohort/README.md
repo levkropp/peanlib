@@ -1,0 +1,3 @@
+# Complete positive-parameter Pell existence iff nonsquare
+
+The prior complete closed PA existence proof for arbitrary positive nonsquare parameter is combined with a genuine PA proof of the reverse implication: if the parameter is a positive square, a nonzero imaginary coordinate forces consecutive squares to differ by more than one, contradicting the norm-one equality. The native bridge gives the full original signed integer statement, using only constructor square magnitudes and exact integer subtraction, no source theorem reuse. All 59 actual PA components are reachable from the closed formal derivation, with the original full source type independently kernel-checked and saved theorem zero axioms.

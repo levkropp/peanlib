@@ -1,0 +1,3 @@
+# Exact finite upper intervals at zero
+
+Both source-exact full arbitrary supplied commutative additive/multiplicative carrier Fin folds for all n including zero. The native Fin (n+1) locally finite top instance reduces to actual List.range prime 1 n mapped into the dependent Fin domain, and full interval fold is identified with the original finite tail function through PA-certified native index transport and dependent proof-irrelevant constructors. Both actual original raw type dependencies propext, Quot.sound and Classical.choice disclosed; normalized host proofs no axioms, full fresh kernel typed-let and opaque-inclusive source exclusion, PA replay reach. Not a PA encoding of an arbitrary monoid.
