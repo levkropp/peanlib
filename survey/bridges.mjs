@@ -161,16 +161,16 @@ export function pureModule(rows){
 // Private Lean names contain a numeric component. Quoted dot notation
 // would look up a different name. Preserve the exact constructor sequence.
 export function sourceName(name){
-  // Keep every existing canonical name's emitted spelling unchanged. Lean
-  // identifiers can also contain ! or ?; for these use explicit Name string
-  // constructors just as for private/numeric components. Never interpolate
-  // punctuation-bearing identifiers directly into generated Lean syntax.
-  const plain=/^[A-Za-z_][A-Za-z0-9_.'₀-₉]*$/u.test(name)
+  // Keep every existing canonical ASCII name's emitted spelling unchanged.
+  // Unicode letters and subscript digits, as in Mathlib's χ₄, and !/?
+  // are handled only by explicit Name string constructors, never as raw
+  // generated Lean syntax. Numeric private-name components stay numeric.
+  const plain=/^[A-Za-z_][A-Za-z0-9_.'0-9]*$/u.test(name)
   const parts=name.split('.')
-  if(!plain){
-    const ident=/^[A-Za-z_][A-Za-z0-9_'₀-₉!?]*$/u
-    assert.ok(/[!?]/.test(name)&&ident.test(parts[0])&&parts.slice(1).every(s=>ident.test(s)||/^\d+$/.test(s)),'Unsupported Lean source identifier '+name)
-  }
+  const ident=/^[\p{L}_][\p{L}\p{M}0-9\u2080-\u2089_'!?]*$/u
+  const number=/^\d+$/u
+  assert.ok(ident.test(parts[0])&&parts.slice(1).every(s=>ident.test(s)||number.test(s)),
+    'Unsupported Lean source identifier '+name)
   if(plain&&!/\.\d+\.|[₀-₉]/u.test(name))return '``'+name
   return parts.reduce((p,s)=>/^\d+$/.test(s)?
     '(Lean.Name.mkNum '+p+' '+s+')':'(Lean.Name.mkStr '+p+' '+JSON.stringify(s)+')',

@@ -376,3 +376,12 @@ verified 25 Lam/Pi closures, 24 BVar entries and two instantiation
 observations with both matching creation/instantiation witnesses. This
 strengthens a restricted component model; no whole native checker or
 machine-code soundness theorem is claimed.
+
+[M31 typed trace composition](refinement-m31-typing/README.md) verifies
+all 23 actual source-bound native dependent typing/conversion frames
+for one concrete stock-exported theorem, with seven independently
+checked auxiliary annotations. The final ordinary stock theorem proves
+the exact authenticated declaration header and proof typing in the
+independent model. General native success, unsupported reduction rules,
+source-observer fidelity and machine-code correctness are not proved.
+This is a fail-closed model milestone, not production proof credit.

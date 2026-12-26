@@ -1,0 +1,6 @@
+import {json,save,pretty,sha,line} from '../../tools/environment.mjs';
+const p=json('.work/fin-functions/tuple-index-base.json'),q=json('.work/fin-gcd6/plans-composition-compact.json').find(e=>e.name==='Fin.rev_succAbove');
+const ast=['and',p.ast,q.ast],task=['pa',ast,'?'],proof=['both',p.proof,q.proof],P='Peanlib.FinTupleInsert.';
+save('.work/fin-functions/plans-tuple-insert-rev.json',pretty([{name:'Fin.insertNth_rev',task,ast,proof,id:'tuplerev_'+sha(line(task)).slice(0,16),binders:['n','α','i','a','f','j'],normalizedType:'∀ {n:Nat} {α:Sort u} (i:Fin (n+1)) (a:α) (f:Fin n→α) (j:Fin (n+1)), @'+P+'insertCF n (fun _=>α) i a f j.rev=@'+P+'insertCF n (fun _=>α) i.rev a (f∘Fin.rev) j',host:'Peanlib.FinTupleInsertRev.insertReverse certificate i a f j',normalizedOnly:true,polymorphic:true,tupleIndexSupport:true,tupleInsertSupport:true,tupleInsertRevSupport:true}]));
+const r=json('.work/fin-gcd6/plans-modrev.json')[0],R='Peanlib.FinTupleRepeat.';
+save('.work/fin-functions/plans-tuple-repeat.json',pretty([{name:'Fin.repeat_rev',task:r.task,ast:r.ast,proof:r.proof,id:'tuplerepeat_'+sha(line(r.task)).slice(0,16),binders:['m','n','α','a','k'],normalizedType:'∀ {m n:Nat} {α:Sort u} (a:Fin n→α) (k:Fin (m*n)), '+R+'repeatCF m a k.rev='+R+'repeatCF m (a∘Fin.rev) k',host:R+'repeatReverse certificate a k',normalizedOnly:true,polymorphic:true,tupleRepeatSupport:true}]));

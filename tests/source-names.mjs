@@ -12,9 +12,17 @@ assert.equal(sourceName('Namespace!.item?'),'(Lean.Name.mkStr (Lean.Name.mkStr L
 assert.equal(sourceName('Fin.find_mem_find?_decide'),'(Lean.Name.mkStr (Lean.Name.mkStr Lean.Name.anonymous "Fin") "find_mem_find?_decide")')
 assert.equal(sourceName('Nat.foo!?'),'(Lean.Name.mkStr (Lean.Name.mkStr Lean.Name.anonymous "Nat") "foo!?")')
 assert.equal(sourceName('Nat.foo!bar'),'(Lean.Name.mkStr (Lean.Name.mkStr Lean.Name.anonymous "Nat") "foo!bar")')
+assert.equal(sourceName('ZMod.isQuadratic_χ₄'),'(Lean.Name.mkStr (Lean.Name.mkStr Lean.Name.anonymous "ZMod") "isQuadratic_χ₄")')
+assert.equal(sourceName('χ₈_odd?'),'(Lean.Name.mkStr Lean.Name.anonymous "χ₈_odd?")')
+assert.equal(sourceName('Internal.2.χ₈'),'(Lean.Name.mkStr (Lean.Name.mkNum (Lean.Name.mkStr Lean.Name.anonymous "Internal") 2) "χ₈")')
+for(const invalid of ['ZMod.χ₄;run_cmd','ZMod.χ₄"','ZMod.χ₄\\','ZMod.χ₄\n','ZMod.χ₄\u2028','ZMod..χ₄','ZMod.₄bad','Nat..foo','ZMod.χ₄\u202e']){
+ assert.throws(()=>sourceName(invalid),/Unsupported Lean source identifier/)
+}
 for(const invalid of ['Nat.foo!;run_cmd','Nat.foo! extra','Nat..foo!','Nat.foo?"','Nat.foo!\naxiom','Nat.foo!.(malicious)','Nat.3x!']){
  assert.throws(()=>sourceName(invalid),/Unsupported Lean source identifier/)
 }
 const code=codeForTypes(new Map([['Nat.ofDigits_mod_eq_head!',{name:'Nat.ofDigits_mod_eq_head!',path:'Data/Nat/Digits/Lemmas'}]]))
 assert.ok(code.includes(sourceName('Nat.ofDigits_mod_eq_head!')))
-console.log('Lean source-name quoting preserves existing canonical spellings, safely handles !/? inside names, and rejects injected identifiers.')
+const unicodeCode=codeForTypes(new Map([['ZMod.isQuadratic_χ₄',{name:'ZMod.isQuadratic_χ₄',path:'NumberTheory/LegendreSymbol/ZModChar'}]]))
+assert.ok(unicodeCode.includes(sourceName('ZMod.isQuadratic_χ₄')))
+console.log('Lean source-name quoting preserves existing canonical spellings, safely handles Unicode letters, subscript digits, and !/? inside names, and rejects injected identifiers.')

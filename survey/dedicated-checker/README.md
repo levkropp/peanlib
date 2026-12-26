@@ -131,3 +131,17 @@ throughput gain was demonstrated. Hence the stock proof producer and
 proof reuse remain the practical acceleration priorities; the dedicated
 checker research is valuable for independent verification, not an
 assumed performance win.
+
+## Verified application I/O source checkpoint
+
+The [actual TextIO source proof](cakeml-textio-source-proof/TEXTIO_CHECKPOINT.md)
+now gives a checked characteristic-formula theorem for the real CakeML
+`pa_main` closure, including modeled stdin consumption and exact stdout
+record; the actual application declaration AST and official logical compiler
+input serialization are also bound. Eight ordinary HOL4 theorem reloads
+passed with zero extra axioms or hypotheses. This closes the earlier
+application-function I/O source boundary, not the whole-program FFI,
+installation, compiler-output or native machine-byte boundaries. It does
+not retroactively certify the previously benchmarked executable. Production
+uses the official stock Lean v0.0.3 producer and independent Lean replay;
+no source coverage credit is awarded for alternate checker research.

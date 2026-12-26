@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "padicValInt.mul",
+      "sourceKind": "theorem",
+      "encodingRoute": "signed-rational-valuation-magnitude-lift-checked-pa-graph",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ {p : Nat} [_hp : Fact (Peanlib.MathlibView.prime p)] {a b : Int}, a ≠ 0 → b ≠ 0 → I p (a*b) = I p a + I p b",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"prime\",[\"v\",2]],[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"num\",\"0\"]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],[\"num\",\"0\"]]],[\"=\",[\"valuation\",[\"v\",2],[\"*\",[\"v\",1],[\"v\",0]]],[\"+\",[\"valuation\",[\"v\",2],[\"v\",1]],[\"valuation\",[\"v\",2],[\"v\",0]]]]]]]]]]",
+      "bridge": "Peanlib.RatValuation.p_padicValInt_mul_8bd6635a",
+      "bridgeFile": "survey/rat-valuation-reuse-third/evidence/reuse_ced4eeb44ea4d232/Exact_p_padicValInt_mul_8bd6635a.lean",
+      "bridgeSHA256": "164740d5acff76661bdb43449769336d83da3016d50f3b6ea692221a07ed3961",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-valuation-more/evidence/struct_ced4eeb44ea4d232/GraphBridge.lean",
+          "sha256": "82d4767d663367b80570511b644dfecd606d14bea48dbb7aa46b7c7547872072",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-valuation-reuse-third/evidence/reuse_ced4eeb44ea4d232/RatValSupport.lean",
+          "sha256": "1afd4bb6058c8d47de508663f4b5e632f9ebaf4550c18bd4024d90e720dc7e8e",
+          "axioms": []
+        }
+      ],
+      "graphSupport": [
+        {
+          "id": "power_total",
+          "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+          "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/nat-valuation-more/evidence/struct_ced4eeb44ea4d232/evidence.json",
+        "task_sha256": "ced4eeb44ea4d2324015c763dc2d5abd88369b36c0e3f720ebd68dcb5556ae37",
+        "proof_sha256": "ffede439e083e26f060338e7e822bcf1db2455a3048565de3d2206ab4b77a65e",
+        "replay_sha256": "8d74eb1c0be3064141b97ed48604bd4e90c590a43160a9327365e5db800b262f",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.RatValuation.p_padicValInt_mul_8bd6635a",
+          "comparison_path": "survey/rat-valuation-reuse-third/evidence/reuse_ced4eeb44ea4d232/Exact_p_padicValInt_mul_8bd6635a.lean",
+          "comparison_sha256": "164740d5acff76661bdb43449769336d83da3016d50f3b6ea692221a07ed3961",
+          "fresh_import_path": "survey/rat-valuation-reuse-third/evidence/reuse_ced4eeb44ea4d232/Fresh_p_padicValInt_mul_8bd6635a.lean",
+          "fresh_import_sha256": "e23b557b941ab9ec6d461f36ae6812bd5bb6681f718e1bbb0591d2409382c509",
+          "fresh_import_report_path": "survey/rat-valuation-reuse-third/evidence/reuse_ced4eeb44ea4d232/Fresh_p_padicValInt_mul_8bd6635a.lean.log",
+          "fresh_import_report_sha256": "cb21356803629b87a33323ed3572b066c4f556d4d467dad94b69be4b9fd671c2",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ {p : Nat} [_hp : Fact (Peanlib.MathlibView.prime p)] {a b : Int}, a ≠ 0 → b ≠ 0 → I p (a*b) = I p a + I p b",
+          "fresh_check_kind": "kernel_defeq_typed_let"
+        }
+      },
+      "reusedPAAnchor": "padicValNat.mul"
+    },
+    {
+      "source": "padicValInt_mul_eq_succ",
+      "sourceKind": "theorem",
+      "encodingRoute": "signed-rational-valuation-magnitude-lift-checked-pa-graph",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ {p : Nat} [_hp : Fact (Peanlib.MathlibView.prime p)] (a : Int), a ≠ 0 → I p (a * Int.ofNat p) = I p a + 1",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"lt\",[\"num\",\"1\"],[\"v\",1]],[\"imp\",[\"not\",[\"=\",[\"v\",0],[\"num\",\"0\"]]],[\"=\",[\"valuation\",[\"v\",1],[\"*\",[\"v\",1],[\"v\",0]]],[\"+\",[\"valuation\",[\"v\",1],[\"v\",0]],[\"num\",\"1\"]]]]]]]",
+      "bridge": "Peanlib.RatValuation.p_padicValInt_mul_eq_succ_d20988c7",
+      "bridgeFile": "survey/rat-valuation-reuse-third/evidence/reuse_df29bc86d9b002b8/Exact_p_padicValInt_mul_eq_succ_d20988c7.lean",
+      "bridgeSHA256": "6eec5ad16452c19c6ead9af0f93c91974f3cea61518f0eb64751c2f136299021",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-valuation/evidence/struct_df29bc86d9b002b8/GraphBridge.lean",
+          "sha256": "42ca79b89485ef2e5de6144269486c6a08d1ad89604e06fe921b7a3e1994c618",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-valuation-reuse-third/evidence/reuse_df29bc86d9b002b8/RatValSupport.lean",
+          "sha256": "1afd4bb6058c8d47de508663f4b5e632f9ebaf4550c18bd4024d90e720dc7e8e",
+          "axioms": []
+        }
+      ],
+      "graphSupport": [
+        {
+          "id": "power_total",
+          "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+          "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/nat-valuation/evidence/struct_df29bc86d9b002b8/evidence.json",
+        "task_sha256": "df29bc86d9b002b86ba771be14d1105f98e4fff59d4281e5d4746f968e65b3db",
+        "proof_sha256": "dda83db428f7f510de59adcc1e8e9945ffc5757968526b2a4fe4dc2babdc4bbe",
+        "replay_sha256": "1972504434782eabaf5d5945cd4ef879ac125366d9583589c485844fef83e9e8",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.RatValuation.p_padicValInt_mul_eq_succ_d20988c7",
+          "comparison_path": "survey/rat-valuation-reuse-third/evidence/reuse_df29bc86d9b002b8/Exact_p_padicValInt_mul_eq_succ_d20988c7.lean",
+          "comparison_sha256": "6eec5ad16452c19c6ead9af0f93c91974f3cea61518f0eb64751c2f136299021",
+          "fresh_import_path": "survey/rat-valuation-reuse-third/evidence/reuse_df29bc86d9b002b8/Fresh_p_padicValInt_mul_eq_succ_d20988c7.lean",
+          "fresh_import_sha256": "c7f858aae5348e07eed79bdc309ade15f6f67e17c082bf66a928f8d8cb768e2f",
+          "fresh_import_report_path": "survey/rat-valuation-reuse-third/evidence/reuse_df29bc86d9b002b8/Fresh_p_padicValInt_mul_eq_succ_d20988c7.lean.log",
+          "fresh_import_report_sha256": "59669944a4f77545a5105f2bef5200374566483de5c50cacd53caab18d47176b",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ {p : Nat} [_hp : Fact (Peanlib.MathlibView.prime p)] (a : Int), a ≠ 0 → I p (a * Int.ofNat p) = I p a + 1",
+          "fresh_check_kind": "kernel_defeq_typed_let"
+        }
+      },
+      "reusedPAAnchor": "padicValNat_base_mul"
+    },
+    {
+      "source": "padicValInt_self",
+      "sourceKind": "theorem",
+      "encodingRoute": "signed-rational-valuation-magnitude-lift-checked-pa-graph",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ {p : Nat} [_hp : Fact (Peanlib.MathlibView.prime p)], I p (Int.ofNat p) = 1",
+      "arithmeticStatement": "[\"all\",[\"imp\",[\"prime\",[\"v\",0]],[\"=\",[\"valuation\",[\"v\",0],[\"v\",0]],[\"num\",\"1\"]]]]",
+      "bridge": "Peanlib.RatValuation.p_padicValInt_self_4f033fe9",
+      "bridgeFile": "survey/rat-valuation-reuse-third/evidence/reuse_03a48eb64a3da2ec/Exact_p_padicValInt_self_4f033fe9.lean",
+      "bridgeSHA256": "ba6111335eb4a4a1586fc62f8705f6dd595808e7f90c05151398df938d3f8544",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-scalar-val-bound/evidence/struct_03a48eb64a3da2ec/GraphBridge.lean",
+          "sha256": "af04511f129c7c88e60552f63cc2bfc6b89bf7e6349abc42f3d266650c756f52",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-valuation-reuse-third/evidence/reuse_03a48eb64a3da2ec/RatValSupport.lean",
+          "sha256": "1afd4bb6058c8d47de508663f4b5e632f9ebaf4550c18bd4024d90e720dc7e8e",
+          "axioms": []
+        }
+      ],
+      "graphSupport": [
+        {
+          "id": "power_total",
+          "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+          "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/nat-scalar-val-bound/evidence/struct_03a48eb64a3da2ec/evidence.json",
+        "task_sha256": "03a48eb64a3da2ecb53c80c3bee73b042bc3388f74cad5aa336469ba52a70e23",
+        "proof_sha256": "5c3231570ee3dcdcf0812697c6c58dc5652128179c33daa0bffa58803d5f5505",
+        "replay_sha256": "eda9d870eb8f8648cb9d67a7633894ee7aced767707624902c94b958d9b1ec4f",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.RatValuation.p_padicValInt_self_4f033fe9",
+          "comparison_path": "survey/rat-valuation-reuse-third/evidence/reuse_03a48eb64a3da2ec/Exact_p_padicValInt_self_4f033fe9.lean",
+          "comparison_sha256": "ba6111335eb4a4a1586fc62f8705f6dd595808e7f90c05151398df938d3f8544",
+          "fresh_import_path": "survey/rat-valuation-reuse-third/evidence/reuse_03a48eb64a3da2ec/Fresh_p_padicValInt_self_4f033fe9.lean",
+          "fresh_import_sha256": "7d02cf9f252675ce0655575038f285bf95239f6ebe345ee598986aa1a122dcbc",
+          "fresh_import_report_path": "survey/rat-valuation-reuse-third/evidence/reuse_03a48eb64a3da2ec/Fresh_p_padicValInt_self_4f033fe9.lean.log",
+          "fresh_import_report_sha256": "b9c42a95dd8f325d45dcdbc92dd525214942f145155e7b6782238fee478c3fd6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ {p : Nat} [_hp : Fact (Peanlib.MathlibView.prime p)], I p (Int.ofNat p) = 1",
+          "fresh_check_kind": "kernel_defeq_typed_let"
+        }
+      },
+      "reusedPAAnchor": "padicValNat_self"
+    },
+    {
+      "source": "padicValInt_dvd_iff",
+      "sourceKind": "theorem",
+      "encodingRoute": "signed-rational-valuation-magnitude-lift-checked-pa-graph",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ {p : Nat} [_hp : Fact (Peanlib.MathlibView.prime p)] (n : Nat) (a : Int), (Int.pow (Int.ofNat p) n) ∣ a ↔ a=0 ∨ n≤I p a",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"prime\",[\"v\",2]],[\"iff\",[\"dvd\",[\"pow\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"or\",[\"=\",[\"v\",0],[\"num\",\"0\"]],[\"le\",[\"v\",1],[\"valuation\",[\"v\",2],[\"v\",0]]]]]]]]]",
+      "bridge": "Peanlib.RatValuation.p_padicValInt_dvd_iff_dd957b7e",
+      "bridgeFile": "survey/rat-valuation-reuse-third/evidence/reuse_72d083f240408114/Exact_p_padicValInt_dvd_iff_dd957b7e.lean",
+      "bridgeSHA256": "21e0e065cffadd6b4c23d9053fdd4db67991a8cf708c390e680935224cbee6d7",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-scalar-val-bound/evidence/struct_72d083f240408114/GraphBridge.lean",
+          "sha256": "ece7c361ee1a09e7cce8c92a9f09a6825815d23450500604ebc11d97250261d3",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-valuation-reuse-third/evidence/reuse_72d083f240408114/RatValSupport.lean",
+          "sha256": "1afd4bb6058c8d47de508663f4b5e632f9ebaf4550c18bd4024d90e720dc7e8e",
+          "axioms": []
+        }
+      ],
+      "graphSupport": [
+        {
+          "id": "power_total",
+          "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+          "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/nat-scalar-val-bound/evidence/struct_72d083f240408114/evidence.json",
+        "task_sha256": "72d083f2404081145b1aacd478279323ddab1d6126d1473c698f678e50248a6f",
+        "proof_sha256": "6e117a967966f9f3ba4bd0a0a4c59182371a90e5336f80e4f75422fbad87f3cc",
+        "replay_sha256": "b2355e29d41f4139a56715f65ddc3e3d5aafe96e1d670c5fb60f8b2123b40c07",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.RatValuation.p_padicValInt_dvd_iff_dd957b7e",
+          "comparison_path": "survey/rat-valuation-reuse-third/evidence/reuse_72d083f240408114/Exact_p_padicValInt_dvd_iff_dd957b7e.lean",
+          "comparison_sha256": "21e0e065cffadd6b4c23d9053fdd4db67991a8cf708c390e680935224cbee6d7",
+          "fresh_import_path": "survey/rat-valuation-reuse-third/evidence/reuse_72d083f240408114/Fresh_p_padicValInt_dvd_iff_dd957b7e.lean",
+          "fresh_import_sha256": "162fc36f85bf545d97aaa618344e5ddd055b50b0e3cfa23fd4c6a5ef816e5cb0",
+          "fresh_import_report_path": "survey/rat-valuation-reuse-third/evidence/reuse_72d083f240408114/Fresh_p_padicValInt_dvd_iff_dd957b7e.lean.log",
+          "fresh_import_report_sha256": "facd3cddd8f5f1c4d0488df9a654bce072374d2f8d96a008577705e5ab66550e",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ {p : Nat} [_hp : Fact (Peanlib.MathlibView.prime p)] (n : Nat) (a : Int), (Int.pow (Int.ofNat p) n) ∣ a ↔ a=0 ∨ n≤I p a",
+          "fresh_check_kind": "kernel_defeq_typed_let"
+        }
+      },
+      "reusedPAAnchor": "padicValNat_dvd_iff"
+    },
+    {
+      "source": "padicValInt_dvd_iff_of_ne_one",
+      "sourceKind": "theorem",
+      "encodingRoute": "signed-rational-valuation-magnitude-lift-checked-pa-graph",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ {p : Nat}, p≠1 → ∀ (n : Nat) (a : Int), (Int.pow (Int.ofNat p) n) ∣ a ↔ a=0 ∨ n≤I p a",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",2],[\"num\",\"1\"]]],[\"iff\",[\"dvd\",[\"pow\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"or\",[\"=\",[\"v\",0],[\"num\",\"0\"]],[\"le\",[\"v\",1],[\"valuation\",[\"v\",2],[\"v\",0]]]]]]]]]",
+      "bridge": "Peanlib.RatValuation.p_padicValInt_dvd_iff_of_ne_one_71e38d74",
+      "bridgeFile": "survey/rat-valuation-reuse-third/evidence/reuse_d730493b7b724eb9/Exact_p_padicValInt_dvd_iff_of_ne_one_71e38d74.lean",
+      "bridgeSHA256": "647de07dc99a359b3116b4cf7d7a6389396caa1798c6cdfc1066900b810071ca",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-scalar-val-bound/evidence/struct_d730493b7b724eb9/GraphBridge.lean",
+          "sha256": "ad3471a4643308e9854577a391b9914cbdf5761f56a9d3426ed0b27010724402",
+          "axioms": []
+        },
+        {
+          "path": "survey/rat-valuation-reuse-third/evidence/reuse_d730493b7b724eb9/RatValSupport.lean",
+          "sha256": "1afd4bb6058c8d47de508663f4b5e632f9ebaf4550c18bd4024d90e720dc7e8e",
+          "axioms": []
+        }
+      ],
+      "graphSupport": [
+        {
+          "id": "power_total",
+          "task": "b216573703f1d0cee5c079d166f196812dd84422a5eb2199f00806d91b29b0b7",
+          "replay": "24ed5cdee10e2a6027cd71291667f18f2092c20390f0da6675b573825f1f85cf"
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/nat-scalar-val-bound/evidence/struct_d730493b7b724eb9/evidence.json",
+        "task_sha256": "d730493b7b724eb9f65e9570501e97f675cd1602881f44bb9a976bfd15322e97",
+        "proof_sha256": "3152f40b9600bf4b10d8534fd9e0b25479d229d3a0b2fc47e13fd049f4fb6528",
+        "replay_sha256": "ab491b7fbd2b339428126c5d273feffd4dc766b32f8529e29e475ef43d8ef745",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.RatValuation.p_padicValInt_dvd_iff_of_ne_one_71e38d74",
+          "comparison_path": "survey/rat-valuation-reuse-third/evidence/reuse_d730493b7b724eb9/Exact_p_padicValInt_dvd_iff_of_ne_one_71e38d74.lean",
+          "comparison_sha256": "647de07dc99a359b3116b4cf7d7a6389396caa1798c6cdfc1066900b810071ca",
+          "fresh_import_path": "survey/rat-valuation-reuse-third/evidence/reuse_d730493b7b724eb9/Fresh_p_padicValInt_dvd_iff_of_ne_one_71e38d74.lean",
+          "fresh_import_sha256": "e55d371eca81c100c7ae5fd3bce41d1d3e63bd40791c84fdcb555cdca65d0c1a",
+          "fresh_import_report_path": "survey/rat-valuation-reuse-third/evidence/reuse_d730493b7b724eb9/Fresh_p_padicValInt_dvd_iff_of_ne_one_71e38d74.lean.log",
+          "fresh_import_report_sha256": "f09aee1371a0265fd082bb23dc9e1262d8008b90098d4728c6c040a8b9a23208",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ {p : Nat}, p≠1 → ∀ (n : Nat) (a : Int), (Int.pow (Int.ofNat p) n) ∣ a ↔ a=0 ∨ n≤I p a",
+          "fresh_check_kind": "kernel_defeq_typed_let"
+        }
+      },
+      "reusedPAAnchor": "padicValNat_dvd_iff_of_ne_one"
+    }
+  ]
+}

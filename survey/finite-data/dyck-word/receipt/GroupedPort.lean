@@ -1,0 +1,735 @@
+import Mathlib.Combinatorics.Enumerative.DyckWord
+import Mathlib.Data.List.Basic
+import Replay
+namespace Peanlib.ScopeListSum
+
+abbrev NEx (P : Nat → Prop) := (∀ x, P x → False) → False
+abbrev NPair (P Q : Prop) := (P → Q → False) → False
+abbrev NLe (x y : Nat) := NEx (fun k => x+k=y)
+abbrev NLt (x y : Nat) := NLe x.succ y
+abbrev modulus (b i : Nat) := (i.succ*b).succ
+abbrev Cell (a b i x : Nat) := NPair (NLt x (modulus b i)) (NEx fun q => a=q*modulus b i+x)
+abbrev Table (a b n : Nat) (f : Nat → Nat) := ∀ i, NLt i n → Cell a b i (f i)
+abbrev AppendLaw := ∀ a b n y : Nat, NEx fun c => NEx fun d => NPair (Cell c d n y)
+    (∀ i x, NLt i n → Cell a b i x → Cell c d i x)
+
+theorem nLeIff (x y : Nat) : NLe x y ↔ x≤y := by
+  constructor
+  · intro h
+    exact Decidable.byContradiction (fun no => h (fun _ e => no (Nat.le.intro e)))
+  · intro h no
+    let ⟨k,e⟩ := Nat.le.dest h
+    exact no k e
+
+theorem nLtIff (x y : Nat) : NLt x y ↔ x<y := nLeIff _ _
+
+theorem undo (x z : Nat) : x+z-x=z := by
+  induction x with
+  | zero => exact Nat.zero_add z
+  | succ x ih => exact (congrArg (fun a => a-x.succ) (Nat.succ_add x z)).trans ((Nat.succ_sub_succ (x+z) x).trans ih)
+
+theorem readSub {a b z : Nat} (h : a+z=b) : z=b-a := (undo a z).symm.trans (congrArg (fun w => w-a) h)
+
+theorem smaller {m a b r s : Nat} (hlt : a < b) (h : r < m) : m*a+r < m*b+s :=
+  Nat.lt_of_lt_of_le (Nat.add_lt_add_left h (m*a))
+    (Nat.le_trans (Nat.mul_le_mul_left m hlt) (Nat.le_add_right _ _))
+
+theorem splitUnique {m a b r s : Nat} (hr : r<m) (hs : s<m) (he : m*a+r=m*b+s) : a=b ∧ r=s := by
+  have e : a=b := by
+    apply Nat.le_antisymm
+    · exact Nat.le_of_not_gt (fun h => Nat.not_lt_of_ge (Nat.le_of_eq he) (smaller h hs))
+    · exact Nat.le_of_not_gt (fun h => Nat.not_lt_of_ge (Nat.le_of_eq he.symm) (smaller h hr))
+  subst b
+  exact ⟨rfl,(readSub he).trans (undo _ _)⟩
+
+theorem cellUnique {a b i x y : Nat} (p : Cell a b i x) (q : Cell a b i y) : x=y := by
+  apply Decidable.byContradiction
+  intro ne
+  apply p
+  intro hx ex
+  apply q
+  intro hy ey
+  apply ex
+  intro u eu
+  apply ey
+  intro v ev
+  have e : modulus b i*u+x=modulus b i*v+y := by
+    rw [Nat.mul_comm (modulus b i) u,Nat.mul_comm (modulus b i) v]
+    exact eu.symm.trans ev
+  exact ne (splitUnique ((nLtIff _ _).mp hx) ((nLtIff _ _).mp hy) e).2
+
+-- This is a double-negative existential, not a choice of a witness code.
+-- The only extension primitive is the separately certified PA append law
+-- bundled into the unconditional negative export of every scope target.
+theorem tableExists (append : AppendLaw) (f : Nat → Nat) (n : Nat) :
+    NEx fun a => NEx fun b => Table a b n f := by
+  induction n with
+  | zero =>
+    intro no
+    apply no 0
+    intro no'
+    apply no' 0
+    intro i hi
+    exact False.elim (Nat.not_lt_zero _ ((nLtIff _ _).mp hi))
+  | succ n ih =>
+    intro no
+    apply ih
+    intro a ax
+    apply ax
+    intro b old
+    apply append a b n (f n)
+    intro c cx
+    apply cx
+    intro d both
+    apply both
+    intro last keep
+    apply no c
+    intro no'
+    apply no' d
+    intro i hi
+    by_cases e : i=n
+    · exact e.symm ▸ last
+    · have hi' : i<n := Nat.lt_of_le_of_ne (Nat.le_of_lt_succ ((nLtIff _ _).mp hi)) e
+      have live : NLt i n := (nLtIff _ _).mpr hi'
+      exact keep i (f i) live (old i live)
+
+def readNat : List Nat → Nat → Nat
+  | [], _ => 0
+  | x::_, 0 => x
+  | _::l, i+1 => readNat l i
+
+theorem readNatMem (l : List Nat) (i : Nat) (h : i<l.length) : readNat l i ∈ l := by
+  induction l generalizing i with
+  | nil => exact False.elim (Nat.not_lt_zero _ h)
+  | cons a l ih =>
+    cases i with
+    | zero => exact .head l
+    | succ i => exact .tail a (ih i (Nat.lt_of_succ_lt_succ h))
+
+def scan (l : List Nat) (v : Nat) : Nat → Nat
+  | 0 => v
+  | i+1 => scan l v i + readNat l i
+
+theorem scanCons (a : Nat) (l : List Nat) (v i : Nat) : scan (a::l) v (i+1) = scan l (v+a) i := by
+  induction i with
+  | zero => rfl
+  | succ i ih => exact congrArg (fun t => t+readNat l i) ih
+
+def sumNat (l : List Nat) : Nat := l.foldr Nat.add 0
+
+theorem scanEnd (l : List Nat) (v : Nat) : scan l v l.length = v+sumNat l := by
+  induction l generalizing v with
+  | nil => rfl
+  | cons a l ih => exact (scanCons a l v l.length).trans ((ih (v+a)).trans (Nat.add_assoc v a (sumNat l)))
+
+def constScan (a : Nat) : Nat → Nat
+  | 0 => 0
+  | i+1 => constScan a i+a
+
+theorem constScanEnd (a n : Nat) : constScan a n=sumNat (List.replicate n a) := by
+  induction n with
+  | zero => rfl
+  | succ n ih => exact (congrArg (fun t => t+a) ih).trans (Nat.add_comm _ _)
+end Peanlib.ScopeListSum
+
+
+
+namespace Peanlib.ScopeListSum
+
+abbrev OffsetStep (a b c d n : Nat) := ∀ i x y, NLt i n → Cell a b i x → Cell c d i y →
+  NEx fun p => NPair (Cell a b (i+1) (x+p)) (Cell c d (i+1) (y+p))
+
+theorem withOffsetTables (append : AppendLaw) (l : List Nat) (h : Nat)
+    (k : ∀ a b c d, Cell a b 0 h → Cell c d 0 0 → Cell a b l.length (scan l h l.length) →
+      Cell c d l.length (scan l 0 l.length) → OffsetStep a b c d l.length → False) : False := by
+  apply tableExists append (scan l h) (l.length+1)
+  intro a na
+  apply na
+  intro b st
+  apply tableExists append (scan l 0) (l.length+1)
+  intro c nc
+  apply nc
+  intro d tt
+  have first : Cell a b 0 h := st 0 ((nLtIff _ _).mpr (Nat.zero_lt_succ _))
+  have first' : Cell c d 0 0 := tt 0 ((nLtIff _ _).mpr (Nat.zero_lt_succ _))
+  have last := st l.length ((nLtIff _ _).mpr (Nat.lt_succ_self _))
+  have last' := tt l.length ((nLtIff _ _).mpr (Nat.lt_succ_self _))
+  have step : OffsetStep a b c d l.length := by
+    intro i x y hi hx hy
+    have live := (nLtIff _ _).mp hi
+    have e := cellUnique hx (st i ((nLtIff _ _).mpr (Nat.lt_trans live (Nat.lt_succ_self _))))
+    have f := cellUnique hy (tt i ((nLtIff _ _).mpr (Nat.lt_trans live (Nat.lt_succ_self _))))
+    cases e
+    cases f
+    intro no
+    apply no (readNat l i)
+    intro reject
+    exact reject (st (i+1) ((nLtIff _ _).mpr (Nat.succ_lt_succ live))) (tt (i+1) ((nLtIff _ _).mpr (Nat.succ_lt_succ live)))
+  exact k a b c d first first' last last' step
+
+def headNat (l : List Nat) : Nat := @List.headI Nat ⟨0⟩ l
+
+theorem subZero {x y : Nat} (h : x≤y) : x-y=0 := by
+  induction x generalizing y with
+  | zero => exact Nat.zero_sub _
+  | succ x ih =>
+    cases y with
+    | zero => exact False.elim (Nat.not_succ_le_zero _ h)
+    | succ y => exact (Nat.succ_sub_succ x y).trans (ih (Nat.le_of_succ_le_succ h))
+
+theorem addSub {x y : Nat} (h : x≤y) : x+(y-x)=y := by
+  obtain ⟨z,e⟩ := Nat.le.dest h
+  exact (congrArg (fun v => x+v) (readSub e)).symm.trans e
+
+theorem subRead (x y z : Nat) (h : NPair (NLe y x → y+z=x) (NLe x y → z=0)) : z=x-y := by
+  apply Decidable.byContradiction
+  intro bad
+  apply h
+  intro lo hi
+  cases Nat.le_total y x with
+  | inl e => exact bad (readSub (lo ((nLeIff _ _).mpr e)))
+  | inr e => exact bad ((hi ((nLeIff _ _).mpr e)).trans (subZero e).symm)
+
+-- These division facts are proved directly from the pinned core recursion,
+-- not its extensionality-bearing convenience lemmas.
+theorem splitFuel (m : Nat) (hm : 0<m) (fuel n : Nat) (hn : n<fuel) :
+    m * Nat.div.go m hm fuel n hn + Nat.modCore.go m hm fuel n hn = n := by
+  induction fuel generalizing n with
+  | zero => exact False.elim (Nat.not_lt_zero _ hn)
+  | succ k ih =>
+    rw [Nat.div.go,Nat.modCore.go]
+    by_cases h : m≤n
+    · rw [dif_pos h,dif_pos h,Nat.mul_succ,Nat.add_comm (_ * _),Nat.add_assoc]
+      exact (congrArg (fun r => m+r) (ih _ (Nat.div_rec_fuel_lemma hm h hn))).trans (addSub h)
+    · rw [dif_neg h,dif_neg h]; exact Nat.zero_add _
+
+theorem splitCore {m : Nat} (hm : 0<m) (n : Nat) : m*(n/m)+Nat.modCore n m=n := by
+  change m*Nat.div n m+Nat.modCore n m=n
+  unfold Nat.div Nat.modCore
+  rw [dif_pos hm,dif_pos hm]
+  exact splitFuel m hm _ n _
+
+theorem remSmall {m n : Nat} (h : n<m) : Nat.modCore n m=n := by
+  have hm : 0<m := Nat.lt_of_le_of_lt (Nat.zero_le n) h
+  unfold Nat.modCore
+  rw [dif_pos hm,Nat.modCore.go,dif_neg (Nat.not_le_of_lt h)]
+
+theorem splitNat {m : Nat} (hm : 0<m) (n : Nat) : m*(n/m)+n%m=n := by
+  have e : n%m=Nat.modCore n m := by
+    cases n with
+    | zero => exact (remSmall hm).symm
+    | succ n =>
+      change (if m≤n.succ then Nat.modCore n.succ m else n.succ)=_
+      by_cases h : m≤n.succ
+      · exact if_pos h
+      · exact (if_neg h).trans (remSmall (Nat.lt_of_not_ge h)).symm
+  exact (congrArg (fun r => m*(n/m)+r) e).trans (splitCore hm n)
+
+theorem remZero (n : Nat) : n%0=n := by
+  cases n with
+  | zero => rfl
+  | succ n =>
+    change (if 0≤n.succ then Nat.modCore n.succ 0 else n.succ)=n.succ
+    unfold Nat.modCore
+    rw [if_pos (Nat.zero_le _),dif_neg (Nat.not_lt_zero _)]
+
+abbrev RGraph (n m r : Nat) := NPair (m=0 → r=n) (NLt 0 m → NPair (NLt r m) (NEx fun q => n=m*q+r))
+
+theorem remGraph (n m : Nat) : RGraph n m (n%m) := by
+  intro no
+  apply no
+  · intro e; cases e; exact remZero n
+  · intro h reject
+    have hp := (nLtIff _ _).mp h
+    apply reject ((nLtIff _ _).mpr (Nat.mod_lt n hp))
+    intro none
+    exact none (n/m) (splitNat hp n).symm
+
+theorem mapLen {α : Type u} {β : Type v} (f : α → β) (l : List α) : (l.map f).length=l.length := by
+  induction l with
+  | nil => rfl
+  | cons a l ih => exact congrArg Nat.succ ih
+
+theorem readMap (f : Nat → Nat) (l : List Nat) (i : Nat) (h : i<l.length) :
+    readNat (l.map f) i=f (readNat l i) := by
+  induction l generalizing i with
+  | nil => exact False.elim (Nat.not_lt_zero _ h)
+  | cons a l ih =>
+    cases i with
+    | zero => rfl
+    | succ i => exact ih i (Nat.lt_of_succ_lt_succ h)
+
+def foldScan (op : Nat → Nat → Nat) (l : List Nat) (v : Nat) : Nat → Nat
+  | 0 => v
+  | i+1 => op (foldScan op l v i) (readNat l i)
+
+theorem foldScanCons (op : Nat → Nat → Nat) (a : Nat) (l : List Nat) (v i : Nat) :
+    foldScan op (a::l) v (i+1)=foldScan op l (op v a) i := by
+  induction i with
+  | zero => rfl
+  | succ i ih => exact congrArg (fun t => op t (readNat l i)) ih
+
+theorem foldEndAdd (l : List Nat) (v : Nat) : foldScan Nat.add l v l.length=v+sumNat l := by
+  induction l generalizing v with
+  | nil => rfl
+  | cons a l ih => exact (foldScanCons Nat.add a l v l.length).trans ((ih (v+a)).trans (Nat.add_assoc v a (sumNat l)))
+
+def prodNat (l : List Nat) : Nat := l.foldr Nat.mul 1
+
+theorem mulAssoc (a b c : Nat) : a*b*c=a*(b*c) := by
+  induction c with
+  | zero => rfl
+  | succ c ih => rw [Nat.mul_succ,Nat.mul_succ b,Nat.mul_add,ih]
+
+theorem foldEndMul (l : List Nat) (v : Nat) : foldScan Nat.mul l v l.length=v*prodNat l := by
+  induction l generalizing v with
+  | nil => exact (Nat.mul_one v).symm
+  | cons a l ih => exact (foldScanCons Nat.mul a l v l.length).trans ((ih (v*a)).trans (mulAssoc v a (prodNat l)))
+
+abbrev ModStep (op : Nat → Nat → Nat) (a b c d n m : Nat) := ∀ i x y, NLt i n → Cell a b i x → Cell c d i y →
+    NEx fun p => NEx fun q => NPair (RGraph p m q) (NPair (Cell a b (i+1) (op x p)) (Cell c d (i+1) (op y q)))
+
+theorem withModTables (append : AppendLaw) (op : Nat → Nat → Nat) (l : List Nat) (v m : Nat)
+    (k : ∀ a b c d, Cell a b 0 v → Cell c d 0 v → Cell a b l.length (foldScan op l v l.length) →
+      Cell c d l.length (foldScan op (l.map (·%m)) v l.length) → ModStep op a b c d l.length m → False) : False := by
+  let f := fun x : Nat => x%m
+  let r := l.map f
+  apply tableExists append (foldScan op l v) (l.length+1)
+  intro a na
+  apply na
+  intro b st
+  apply tableExists append (foldScan op r v) (l.length+1)
+  intro c nc
+  apply nc
+  intro d tt
+  have first : Cell a b 0 v := st 0 ((nLtIff _ _).mpr (Nat.zero_lt_succ _))
+  have first' : Cell c d 0 v := tt 0 ((nLtIff _ _).mpr (Nat.zero_lt_succ _))
+  have last := st l.length ((nLtIff _ _).mpr (Nat.lt_succ_self _))
+  have last' := tt l.length ((nLtIff _ _).mpr (Nat.lt_succ_self _))
+  have step : ModStep op a b c d l.length m := by
+    intro i x y hi hx hy
+    have live := (nLtIff _ _).mp hi
+    have e := cellUnique hx (st i ((nLtIff _ _).mpr (Nat.lt_trans live (Nat.lt_succ_self _))))
+    have g := cellUnique hy (tt i ((nLtIff _ _).mpr (Nat.lt_trans live (Nat.lt_succ_self _))))
+    cases e
+    cases g
+    intro no
+    apply no (readNat l i)
+    intro none
+    apply none ((readNat l i)%m)
+    intro deny
+    apply deny (remGraph (readNat l i) m)
+    intro reject
+    have hi' : NLt (i+1) (l.length+1) := (nLtIff _ _).mpr (Nat.succ_lt_succ live)
+    apply reject (st (i+1) hi')
+    have er : readNat r i = readNat l i % m := readMap f l i live
+    rw [← er]
+    exact tt (i+1) hi'
+  exact k a b c d first first' last last' step
+end Peanlib.ScopeListSum
+
+
+
+namespace Peanlib.ScopeListSum
+open DyckStep
+
+def dyckFlag (s a:DyckStep) : Nat := DyckStep.casesOn s (DyckStep.casesOn a 1 0) (DyckStep.casesOn a 0 1)
+
+def dyckCount (s:DyckStep) : List DyckStep→Nat
+ | []=>0
+ | a::l=>dyckCount s l+dyckFlag s a
+
+theorem dyckCountGo (s:DyckStep) (l:List DyckStep) (acc:Nat) : List.countP.go (fun a=>a==s) l acc=dyckCount s l+acc := by
+  induction l generalizing acc with
+  | nil => exact (Nat.zero_add _).symm
+  | cons a l ih =>
+    cases a <;> cases s
+    · exact (ih (acc+1)).trans ((congrArg (dyckCount U l+·) (Nat.add_comm acc 1)).trans (Nat.add_assoc _ _ _).symm)
+    · exact ih acc
+    · exact ih acc
+    · exact (ih (acc+1)).trans ((congrArg (dyckCount D l+·) (Nat.add_comm acc 1)).trans (Nat.add_assoc _ _ _).symm)
+
+theorem dyckCountEq (s:DyckStep) (l:List DyckStep) : l.count s=dyckCount s l := (dyckCountGo s l 0).trans (Nat.add_zero _)
+
+theorem dyckCountCons (s a : DyckStep) (l:List DyckStep) : (a::l).count s=l.count s+dyckFlag s a := by
+  rw [dyckCountEq,dyckCountEq]
+  rfl
+
+def dyckRead : List DyckStep→Nat→DyckStep
+ | [],_=>D
+ | a::_,0=>a
+ | _::l,i+1=>dyckRead l i
+
+theorem dyckCountPrefixStep (s:DyckStep) (l:List DyckStep) (i:Nat) (hi:i<l.length) :
+    (l.take (i+1)).count s=(l.take i).count s+dyckFlag s (dyckRead l i) := by
+  induction l generalizing i with
+  | nil => exact False.elim (Nat.not_lt_zero _ hi)
+  | cons a l ih =>
+    cases i with
+    | zero => exact dyckCountCons s a []
+    | succ i =>
+      change (a::l.take (i+1)).count s=(a::l.take i).count s+dyckFlag s (dyckRead l i)
+      rw [dyckCountCons,dyckCountCons,ih i (Nat.lt_of_succ_lt_succ hi)]
+      rw [Nat.add_assoc,Nat.add_assoc,Nat.add_comm (dyckFlag s a) (dyckFlag s (dyckRead l i))]
+
+theorem dyckTakeFull (l:List DyckStep) : l.take l.length=l := by
+  induction l with
+  | nil => rfl
+  | cons a l ih => exact congrArg (List.cons a) ih
+
+abbrev dyckBit (l:List DyckStep) (i:Nat) := dyckFlag U (dyckRead l i)
+abbrev dyckUp (l:List DyckStep) (i:Nat) := (l.take i).count U
+abbrev dyckDown (l:List DyckStep) (i:Nat) := (l.take i).count D
+
+theorem dyckBitBound (l:List DyckStep) (i:Nat) : dyckBit l i≤1 := by
+  unfold dyckBit
+  cases dyckRead l i with
+  | U => exact Nat.le_refl _
+  | D => exact Nat.zero_le _
+
+theorem dyckBitIsU (a:DyckStep) (h:dyckFlag U a=1) : a=U := by cases a with | U=>rfl | D=>cases h
+
+theorem dyckBitIsD (a:DyckStep) (h:dyckFlag U a=0) : a=D := by cases a with | U=>cases h | D=>rfl
+
+theorem dyckReadHead (l:List DyckStep) (h:l≠[]) : dyckRead l 0=l.head h := by cases l with | nil=>exact False.elim (h rfl) | cons a l=>rfl
+
+theorem dyckReadLast (l:List DyckStep) (h:l≠[]) : dyckRead l (l.length-1)=l.getLast h := by
+  induction l with
+  | nil => exact False.elim (h rfl)
+  | cons a l ih =>
+    cases l with
+    | nil => rfl
+    | cons b l => exact ih (fun h=>nomatch h)
+
+abbrev DyckInitU (c d:Nat) := Cell c d 0 0
+abbrev DyckInitD (e f:Nat) := Cell e f 0 0
+abbrev DyckBitBound (a b L:Nat) := ∀ i x,NLt i L→Cell a b i x→NLe x 1
+abbrev DyckStep0 (a b c d e f L:Nat) := ∀ i u v,NLt i L→Cell a b i 0→Cell c d i u→Cell e f i v→NPair (Cell c d (i+1) u) (Cell e f (i+1) (v+1))
+abbrev DyckStep1 (a b c d e f L:Nat) := ∀ i u v,NLt i L→Cell a b i 1→Cell c d i u→Cell e f i v→NPair (Cell c d (i+1) (u+1)) (Cell e f (i+1) v)
+abbrev DyckPrefix (c d e f L:Nat) := ∀ i u v,NLe i L→Cell c d i u→Cell e f i v→NLe v u
+abbrev DyckFinal (c d e f L:Nat) := ∀ u v,Cell c d L u→Cell e f L v→u=v
+abbrev DyckBitLaw := ∀ x,NLe x 1→(x=0→False)→x=1
+abbrev DyckLengthLaw := ∀ a b c d e f L u v,DyckInitU c d→DyckInitD e f→DyckBitBound a b L→DyckStep0 a b c d e f L→DyckStep1 a b c d e f L→DyckFinal c d e f L→Cell c d L u→Cell e f L v→2*u=L
+abbrev DyckEqualLaw := ∀ c d e f L u v,DyckFinal c d e f L→Cell c d L u→Cell e f L v→u=v
+abbrev DyckHeadLaw := ∀ a b c d e f L x,DyckInitU c d→DyckInitD e f→DyckBitBound a b L→DyckStep0 a b c d e f L→DyckStep1 a b c d e f L→DyckPrefix c d e f L→NLt 0 L→Cell a b 0 x→x=1
+abbrev DyckLastLaw := ∀ a b c d e f L i x,DyckInitU c d→DyckInitD e f→DyckBitBound a b L→DyckStep0 a b c d e f L→DyckStep1 a b c d e f L→DyckPrefix c d e f L→DyckFinal c d e f L→i+1=L→Cell a b i x→x=0
+abbrev DyckBitCells (a b:Nat) (p:DyckWord) := ∀ i,NLt i p.toList.length→Cell a b i (dyckBit p.toList i)
+abbrev DyckUpCells (c d:Nat) (p:DyckWord) := ∀ i,NLe i p.toList.length→Cell c d i (dyckUp p.toList i)
+abbrev DyckDownCells (e f:Nat) (p:DyckWord) := ∀ i,NLe i p.toList.length→Cell e f i (dyckDown p.toList i)
+
+theorem dyckWordWitness (app:AppendLaw) (p:DyckWord) (no:∀ a b c d e f,
+    DyckInitU c d→DyckInitD e f→DyckBitBound a b p.toList.length→DyckStep0 a b c d e f p.toList.length→DyckStep1 a b c d e f p.toList.length→DyckPrefix c d e f p.toList.length→DyckFinal c d e f p.toList.length→DyckBitCells a b p→DyckUpCells c d p→DyckDownCells e f p→False) : False := by
+  let L:=p.toList.length
+  apply tableExists app (dyckBit p.toList) L
+  intro a na; apply na; intro b bits
+  apply tableExists app (dyckUp p.toList) (L+1)
+  intro c nc; apply nc; intro d ups
+  apply tableExists app (dyckDown p.toList) (L+1)
+  intro e ne; apply ne; intro f downs
+  have uc : DyckUpCells c d p := fun i hi=>ups i ((nLtIff _ _).mpr (Nat.lt_succ_of_le ((nLeIff _ _).mp hi)))
+  have dc : DyckDownCells e f p := fun i hi=>downs i ((nLtIff _ _).mpr (Nat.lt_succ_of_le ((nLeIff _ _).mp hi)))
+  have u0 : DyckInitU c d := uc 0 ((nLeIff _ _).mpr (Nat.zero_le _))
+  have d0 : DyckInitD e f := dc 0 ((nLeIff _ _).mpr (Nat.zero_le _))
+  have bound : DyckBitBound a b L := by
+    intro i x hi hx
+    exact Eq.mpr (congrArg (fun t=>NLe t 1) (cellUnique hx (bits i hi))) ((nLeIff _ _).mpr (dyckBitBound p.toList i))
+  have step0 : DyckStep0 a b c d e f L := by
+    intro i u v hi hb hu hv no'
+    have h := (nLtIff _ _).mp hi
+    have b := (cellUnique hb (bits i hi)).symm
+    have bd := dyckBitIsD _ b
+    have eu := cellUnique hu (uc i ((nLeIff _ _).mpr (Nat.le_of_lt h)))
+    have ed := cellUnique hv (dc i ((nLeIff _ _).mpr (Nat.le_of_lt h)))
+    have up := dyckCountPrefixStep U p.toList i h
+    have down := dyckCountPrefixStep D p.toList i h
+    change dyckUp p.toList (i+1)=dyckUp p.toList i+dyckFlag U (dyckRead p.toList i) at up
+    change dyckDown p.toList (i+1)=dyckDown p.toList i+dyckFlag D (dyckRead p.toList i) at down
+    rw [bd,← eu] at up
+    rw [bd,← ed] at down
+    exact no' (Eq.mp (congrArg (Cell c d (i+1)) up) (uc (i+1) hi)) (Eq.mp (congrArg (Cell e f (i+1)) down) (dc (i+1) hi))
+  have step1 : DyckStep1 a b c d e f L := by
+    intro i u v hi hb hu hv no'
+    have h := (nLtIff _ _).mp hi
+    have b := (cellUnique hb (bits i hi)).symm
+    have bu := dyckBitIsU _ b
+    have eu := cellUnique hu (uc i ((nLeIff _ _).mpr (Nat.le_of_lt h)))
+    have ed := cellUnique hv (dc i ((nLeIff _ _).mpr (Nat.le_of_lt h)))
+    have up := dyckCountPrefixStep U p.toList i h
+    have down := dyckCountPrefixStep D p.toList i h
+    change dyckUp p.toList (i+1)=dyckUp p.toList i+dyckFlag U (dyckRead p.toList i) at up
+    change dyckDown p.toList (i+1)=dyckDown p.toList i+dyckFlag D (dyckRead p.toList i) at down
+    rw [bu,← eu] at up
+    rw [bu,← ed] at down
+    exact no' (Eq.mp (congrArg (Cell c d (i+1)) up) (uc (i+1) hi)) (Eq.mp (congrArg (Cell e f (i+1)) down) (dc (i+1) hi))
+  have pfx : DyckPrefix c d e f L := by
+    intro i u v hi hu hv
+    rw [cellUnique hu (uc i hi),cellUnique hv (dc i hi)]
+    exact (nLeIff _ _).mpr (p.count_D_le_count_U i)
+  have final : DyckFinal c d e f L := by
+    intro u v hu hv
+    have hl := (nLeIff _ _).mpr (Nat.le_refl L)
+    have ex := cellUnique hu (uc L hl)
+    have ey := cellUnique hv (dc L hl)
+    unfold dyckUp at ex; unfold dyckDown at ey
+    rw [dyckTakeFull] at ex ey
+    exact ex.trans (p.count_U_eq_count_D.trans ey.symm)
+  exact no a b c d e f u0 d0 bound step0 step1 pfx final bits uc dc
+
+theorem dyckStepDichotomy (law:DyckBitLaw) (s:DyckStep) : s=U∨s=D := by
+  let : Decidable (s=D) := match s with | U=>isFalse (fun h=>DyckStep.noConfusion h) | D=>isTrue rfl
+  by_cases h:s=D
+  · exact Or.inr h
+  · have hb : dyckFlag U s≤1 := by cases s with | U=>exact Nat.le_refl _ | D=>exact Nat.zero_le _
+    exact Or.inl (dyckBitIsU _ (law _ ((nLeIff _ _).mpr hb) (fun e=>h (dyckBitIsD _ e))))
+
+theorem dyckLengthValue (app:AppendLaw) (law:DyckLengthLaw) (p:DyckWord) : 2*p.semilength=p.toList.length := by
+  apply Decidable.byContradiction; intro bad
+  apply dyckWordWitness app p
+  intro a b c d e f u0 d0 bound step0 step1 pfx final bits ups downs
+  let L:=p.toList.length
+  have leL := (nLeIff L L).mpr (Nat.le_refl _)
+  have up:=ups L leL
+  have down:=downs L leL
+  unfold dyckUp at up; unfold dyckDown at down
+  rw [dyckTakeFull] at up down
+  exact bad (law a b c d e f L _ _ u0 d0 bound step0 step1 final up down)
+
+theorem dyckEqualValue (app:AppendLaw) (law:DyckEqualLaw) (p:DyckWord) : p.semilength=p.toList.count D := by
+  apply Decidable.byContradiction; intro bad
+  apply dyckWordWitness app p
+  intro a b c d e f u0 d0 bound step0 step1 pfx final bits ups downs
+  let L:=p.toList.length
+  have leL := (nLeIff L L).mpr (Nat.le_refl _)
+  have up:=ups L leL
+  have down:=downs L leL
+  unfold dyckUp at up; unfold dyckDown at down
+  rw [dyckTakeFull] at up down
+  exact bad (law c d e f L _ _ final up down)
+
+theorem dyckHeadValue (app:AppendLaw) (law:DyckHeadLaw) (p:DyckWord) (h:p.toList≠[]) : p.toList.head h=U := by
+  have pos : 0<p.toList.length := by cases hl:p.toList with | nil=>exact False.elim (h hl) | cons a l=>exact Nat.zero_lt_succ _
+  have e : dyckBit p.toList 0=1 := by
+    apply Decidable.byContradiction; intro bad
+    apply dyckWordWitness app p
+    intro a b c d e f u0 d0 bound step0 step1 pfx final bits ups downs
+    have hp := (nLtIff _ _).mpr pos
+    exact bad (law a b c d e f p.toList.length _ u0 d0 bound step0 step1 pfx hp (bits 0 hp))
+  exact (dyckReadHead p.toList h).symm.trans (dyckBitIsU _ e)
+
+theorem dyckLastValue (app:AppendLaw) (law:DyckLastLaw) (p:DyckWord) (h:p.toList≠[]) : p.toList.getLast h=D := by
+  have pos : 0<p.toList.length := by cases hl:p.toList with | nil=>exact False.elim (h hl) | cons a l=>exact Nat.zero_lt_succ _
+  have he : p.toList.length-1+1=p.toList.length := (Nat.add_comm _ _).trans (addSub pos)
+  have e : dyckBit p.toList (p.toList.length-1)=0 := by
+    apply Decidable.byContradiction; intro bad
+    apply dyckWordWitness app p
+    intro a b c d e f u0 d0 bound step0 step1 pfx final bits ups downs
+    have hp := (nLtIff _ _).mpr (Eq.mp (congrArg (Nat.lt (p.toList.length-1)) he) (Nat.lt_succ_self _))
+    exact bad (law a b c d e f p.toList.length _ _ u0 d0 bound step0 step1 pfx final he (bits _ hp))
+  exact (dyckReadLast p.toList h).symm.trans (dyckBitIsD _ e)
+def cleanDyckZero : DyckWord := ⟨[],rfl,fun i=>by cases i <;> exact Nat.le_refl 0⟩
+
+theorem dyckLengthZero (app:AppendLaw) (law:DyckLengthLaw) (p:DyckWord) (h:p.toList.length=0) : p.semilength=0 := by
+  have e := (dyckLengthValue app law p).trans h
+  cases hs:p.semilength with
+  | zero => rfl
+  | succ n =>
+    have pos := Nat.mul_pos (Nat.zero_lt_succ 1) (Nat.zero_lt_succ n)
+    rw [hs] at e
+    exact False.elim (Nat.ne_of_gt pos e)
+
+theorem dyckSemiZeroValue (app:AppendLaw) (law:DyckLengthLaw) : cleanDyckZero.semilength=0 := dyckLengthZero app law cleanDyckZero rfl
+
+theorem dyckNilValue (app:AppendLaw) (law:DyckLengthLaw) (p:DyckWord) : p.toList=[] ↔ p=cleanDyckZero := by
+  constructor
+  · intro h
+    have e := dyckLengthZero app law p (congrArg List.length h)
+    have len := (dyckLengthValue app law p).symm.trans ((congrArg (2*·) e).trans (Nat.mul_zero _))
+    cases p with
+    | mk l hu hd =>
+      cases l with
+      | nil => rfl
+      | cons a l => exact False.elim (Nat.noConfusion len)
+  · intro e; cases e; rfl
+
+theorem dyckNeNilValue (app:AppendLaw) (law:DyckLengthLaw) (p:DyckWord) : p.toList≠[] ↔ p≠cleanDyckZero := ⟨fun h e=>h ((dyckNilValue app law p).mpr e),fun h e=>h ((dyckNilValue app law p).mp e)⟩
+theorem dyckListExt (p q:DyckWord) (h:p.toList=q.toList) : p=q := by
+  cases p with
+  | mk l hu hd =>
+    cases q with
+    | mk r vu vd => cases h; rfl
+
+def dyckStepDecEq (a b:DyckStep) : Decidable (a=b) := by
+  cases a <;> cases b
+  · exact isTrue rfl
+  · exact isFalse (fun e=>DyckStep.noConfusion e)
+  · exact isFalse (fun e=>DyckStep.noConfusion e)
+  · exact isTrue rfl
+
+def dyckListEqDec : (l r : List DyckStep)→Decidable (l=r)
+ | [], []=>isTrue rfl
+ | [], _::_=>isFalse (fun e=>nomatch e)
+ | _::_, []=>isFalse (fun e=>nomatch e)
+ | a::l,b::r=>match dyckStepDecEq a b,dyckListEqDec l r with
+   | isTrue h,isTrue t=>isTrue (by cases h; cases t; rfl)
+   | isFalse h,_=>isFalse (fun e=>h (List.cons.inj e).1)
+   | _,isFalse h=>isFalse (fun e=>h (List.cons.inj e).2)
+
+def dyckEqDec (p q:DyckWord) : Decidable (p=q) := match dyckListEqDec p.toList q.toList with
+ | isTrue h=>isTrue (dyckListExt p q h)
+ | isFalse h=>isFalse (fun e=>h (congrArg DyckWord.toList e))
+end Peanlib.ScopeListSum
+
+namespace Peanlib.ScopeListSum
+theorem scopeExact_dichotomy : ∀ s:DyckStep,s=DyckStep.U∨s=DyckStep.D := by
+  intro s
+  let : Decidable (s=DyckStep.U∨s=DyckStep.D) := @instDecidableOr _ _ (dyckStepDecEq s DyckStep.U) (dyckStepDecEq s DyckStep.D)
+  apply Decidable.byContradiction
+  intro bad
+  apply Replay.exportedNegative
+  intro app rest
+  apply rest
+  intro length rest
+  apply rest
+  intro equal rest
+  apply rest
+  intro head rest
+  apply rest
+  intro last bit
+  exact bad (dyckStepDichotomy bit s)
+
+theorem scopeExact_head : ∀ (p:DyckWord) (h:p.toList≠[]),p.toList.head h=DyckStep.U := by
+  intro p h
+  apply Decidable.byContradiction
+  intro bad
+  apply Replay.exportedNegative
+  intro app rest
+  apply rest
+  intro length rest
+  apply rest
+  intro equal rest
+  apply rest
+  intro head rest
+  apply rest
+  intro last bit
+  exact bad (dyckHeadValue app head p h)
+
+theorem scopeExact_last : ∀ (p:DyckWord) (h:p.toList≠[]),p.toList.getLast h=DyckStep.D := by
+  intro p h
+  apply Decidable.byContradiction
+  intro bad
+  apply Replay.exportedNegative
+  intro app rest
+  apply rest
+  intro length rest
+  apply rest
+  intro equal rest
+  apply rest
+  intro head rest
+  apply rest
+  intro last bit
+  exact bad (dyckLastValue app last p h)
+
+theorem scopeExact_semieq : ∀ p:DyckWord,p.semilength=p.toList.count DyckStep.D := by
+  intro p
+  apply Decidable.byContradiction
+  intro bad
+  apply Replay.exportedNegative
+  intro app rest
+  apply rest
+  intro length rest
+  apply rest
+  intro equal rest
+  apply rest
+  intro head rest
+  apply rest
+  intro last bit
+  exact bad (dyckEqualValue app equal p)
+
+theorem scopeExact_length : ∀ p:DyckWord,2*p.semilength=p.toList.length := by
+  intro p
+  apply Decidable.byContradiction
+  intro bad
+  apply Replay.exportedNegative
+  intro app rest
+  apply rest
+  intro length rest
+  apply rest
+  intro equal rest
+  apply rest
+  intro head rest
+  apply rest
+  intro last bit
+  exact bad (dyckLengthValue app length p)
+
+theorem scopeExact_zero : Peanlib.ScopeListSum.cleanDyckZero.semilength=0 := by
+  apply Decidable.byContradiction
+  intro bad
+  apply Replay.exportedNegative
+  intro app rest
+  apply rest
+  intro length rest
+  apply rest
+  intro equal rest
+  apply rest
+  intro head rest
+  apply rest
+  intro last bit
+  exact bad (dyckSemiZeroValue app length)
+
+theorem scopeExact_nil : ∀ {p:DyckWord},p.toList=[]↔p=Peanlib.ScopeListSum.cleanDyckZero := by
+  intro p
+  constructor
+  · intro h
+    let : Decidable (p=cleanDyckZero) := dyckEqDec p cleanDyckZero
+    apply Decidable.byContradiction
+    intro bad
+    apply Replay.exportedNegative
+    intro app rest
+    apply rest
+    intro length rest
+    apply rest
+    intro equal rest
+    apply rest
+    intro head rest
+    apply rest
+    intro last bit
+    exact bad ((dyckNilValue app length p).mp h)
+  · intro h; cases h; rfl
+
+theorem scopeExact_ne_nil : ∀ {p:DyckWord},p.toList≠[]↔p≠Peanlib.ScopeListSum.cleanDyckZero := by
+  intro p
+  constructor
+  · intro h e
+    apply Replay.exportedNegative
+    intro app rest
+    apply rest
+    intro length rest
+    apply rest
+    intro equal rest
+    apply rest
+    intro head rest
+    apply rest
+    intro last bit
+    exact h ((dyckNilValue app length p).mpr e)
+  · intro h e
+    apply Replay.exportedNegative
+    intro app rest
+    apply rest
+    intro length rest
+    apply rest
+    intro equal rest
+    apply rest
+    intro head rest
+    apply rest
+    intro last bit
+    exact h ((dyckNilValue app length p).mp e)
+
+end Peanlib.ScopeListSum
+#print axioms Peanlib.ScopeListSum.scopeExact_dichotomy
+#print axioms Peanlib.ScopeListSum.scopeExact_head
+#print axioms Peanlib.ScopeListSum.scopeExact_last
+#print axioms Peanlib.ScopeListSum.scopeExact_semieq
+#print axioms Peanlib.ScopeListSum.scopeExact_length
+#print axioms Peanlib.ScopeListSum.scopeExact_zero
+#print axioms Peanlib.ScopeListSum.scopeExact_nil
+#print axioms Peanlib.ScopeListSum.scopeExact_ne_nil

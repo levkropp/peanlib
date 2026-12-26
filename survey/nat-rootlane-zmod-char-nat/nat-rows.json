@@ -1,0 +1,52 @@
+[
+  [
+    "ZMod.isQuadratic_χ₄",
+    "char4Quadratic",
+    "∀ a : ZMod 4, char4 a=0 ∨ char4 a=1 ∨ char4 a=-1"
+  ],
+  [
+    "ZMod.χ₄_nat_mod_four",
+    "char4NatMod",
+    "∀ n : Nat, char4 (castN 4 n (by decide)) = char4 (castN 4 (n%4) (by decide))"
+  ],
+  [
+    "ZMod.χ₄_nat_eq_if_mod_four",
+    "char4NatIf",
+    "∀ n : Nat, char4 (castN 4 n (by decide)) = if n%2=0 then 0 else if n%4=1 then 1 else -1"
+  ],
+  [
+    "ZMod.χ₄_nat_one_mod_four",
+    "char4Nat1",
+    "∀ {n:Nat}, n%4=1 → char4 (castN 4 n (by decide))=1"
+  ],
+  [
+    "ZMod.χ₄_nat_three_mod_four",
+    "char4Nat3",
+    "∀ {n:Nat}, n%4=3 → char4 (castN 4 n (by decide))=-1"
+  ],
+  [
+    "ZMod.isQuadratic_χ₈",
+    "char8Quadratic",
+    "∀ a : ZMod 8, char8 a=0 ∨ char8 a=1 ∨ char8 a=-1"
+  ],
+  [
+    "ZMod.χ₈_nat_mod_eight",
+    "char8NatMod",
+    "∀ n : Nat, char8 (castN 8 n (by decide)) = char8 (castN 8 (n%8) (by decide))"
+  ],
+  [
+    "ZMod.χ₈_nat_eq_if_mod_eight",
+    "char8NatIf",
+    "∀ n : Nat, char8 (castN 8 n (by decide)) = if n%2=0 then 0 else if n%8=1 ∨ n%8=7 then 1 else -1"
+  ],
+  [
+    "ZMod.isQuadratic_χ₈'",
+    "char8pQuadratic",
+    "∀ a : ZMod 8, char8p a=0 ∨ char8p a=1 ∨ char8p a=-1"
+  ],
+  [
+    "ZMod.χ₈'_nat_eq_if_mod_eight",
+    "char8pNatIf",
+    "∀ n : Nat, char8p (castN 8 n (by decide)) = if n%2=0 then 0 else if n%8=1 ∨ n%8=3 then 1 else -1"
+  ]
+]
