@@ -1,0 +1,1041 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "List.Vector.mapAccumr_mapAccumr",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-vector-fusion",
+      "arithmeticStatement": "Finite state-machine fusion and elimination for actual vector right accumulator semantics; PA checked finite index/length domain and native list recursion preserve both states and exact output.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_fuse_unary",
+      "bridgeFile": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+      "bridgeSHA256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_fuse_unary",
+          "comparison_path": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+          "comparison_sha256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+          "fresh_import_path": "survey/finite-data/list-vector-fusion/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "859a0ab6cb66305fbd928eebce275a80c1eef2a4465ced07537137da37cb36ac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ₁:Type z} {σ₂:Type h} {n:Nat} {s₁:σ₁} {s₂:σ₂} (xs:List.Vector α n) (f₁:β→σ₁→σ₁×γ) (f₂:α→σ₂→σ₂×β),Peanlib.ScopeListSum.vecAccum f₁ (Peanlib.ScopeListSum.vecAccum f₂ xs s₂).2 s₁=let m:=Peanlib.ScopeListSum.vecAccum (fun x s=>let r₂:=f₂ x s.2;let r₁:=f₁ r₂.2 s.1;((r₁.1,r₂.1),r₁.2)) xs (s₁,s₂);(m.1.1,m.2)",
+          "fresh_import_report_path": "survey/finite-data/list-vector-fusion/receipt/ExactImport-fuse_unary.log",
+          "fresh_import_report_sha256": "00bb361c89e4467074c440b8fa73220da5fb0db780cf0fd3ea7045f1455c243a"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ₁:Type z} {σ₂:Type h} {n:Nat} {s₁:σ₁} {s₂:σ₂} (xs:List.Vector α n) (f₁:β→σ₁→σ₁×γ) (f₂:α→σ₂→σ₂×β),Peanlib.ScopeListSum.vecAccum f₁ (Peanlib.ScopeListSum.vecAccum f₂ xs s₂).2 s₁=let m:=Peanlib.ScopeListSum.vecAccum (fun x s=>let r₂:=f₂ x s.2;let r₁:=f₁ r₂.2 s.1;((r₁.1,r₂.1),r₁.2)) xs (s₁,s₂);(m.1.1,m.2)"
+    },
+    {
+      "source": "List.Vector.mapAccumr_map",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-vector-fusion",
+      "arithmeticStatement": "Finite state-machine fusion and elimination for actual vector right accumulator semantics; PA checked finite index/length domain and native list recursion preserve both states and exact output.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_accum_before_map",
+      "bridgeFile": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+      "bridgeSHA256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_accum_before_map",
+          "comparison_path": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+          "comparison_sha256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+          "fresh_import_path": "survey/finite-data/list-vector-fusion/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "859a0ab6cb66305fbd928eebce275a80c1eef2a4465ced07537137da37cb36ac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} (xs:List.Vector α n) (f₁:β→σ→σ×γ) {s:σ} (f₂:α→β),Peanlib.ScopeListSum.vecAccum f₁ (Peanlib.ScopeListSum.vecMap f₂ xs) s=Peanlib.ScopeListSum.vecAccum (fun x t=>f₁ (f₂ x) t) xs s",
+          "fresh_import_report_path": "survey/finite-data/list-vector-fusion/receipt/ExactImport-accum_before_map.log",
+          "fresh_import_report_sha256": "d7872e82eebb3a61477d28c57dadca7f933c229cb98f91bacac8f543e83f1d60"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} (xs:List.Vector α n) (f₁:β→σ→σ×γ) {s:σ} (f₂:α→β),Peanlib.ScopeListSum.vecAccum f₁ (Peanlib.ScopeListSum.vecMap f₂ xs) s=Peanlib.ScopeListSum.vecAccum (fun x t=>f₁ (f₂ x) t) xs s"
+    },
+    {
+      "source": "List.Vector.map_mapAccumr",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-vector-fusion",
+      "arithmeticStatement": "Finite state-machine fusion and elimination for actual vector right accumulator semantics; PA checked finite index/length domain and native list recursion preserve both states and exact output.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_map_after_accum",
+      "bridgeFile": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+      "bridgeSHA256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_map_after_accum",
+          "comparison_path": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+          "comparison_sha256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+          "fresh_import_path": "survey/finite-data/list-vector-fusion/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "859a0ab6cb66305fbd928eebce275a80c1eef2a4465ced07537137da37cb36ac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} (xs:List.Vector α n) (f₂:α→σ→σ×β) {s:σ} (f₁:β→γ),Peanlib.ScopeListSum.vecMap f₁ (Peanlib.ScopeListSum.vecAccum f₂ xs s).2=(Peanlib.ScopeListSum.vecAccum (fun x t=>let r:=f₂ x t;(r.1,f₁ r.2)) xs s).2",
+          "fresh_import_report_path": "survey/finite-data/list-vector-fusion/receipt/ExactImport-map_after_accum.log",
+          "fresh_import_report_sha256": "1f54aae605a0a3771f35e97177e46178b1d0c3b4c5e42527009dae4a69617c14"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} (xs:List.Vector α n) (f₂:α→σ→σ×β) {s:σ} (f₁:β→γ),Peanlib.ScopeListSum.vecMap f₁ (Peanlib.ScopeListSum.vecAccum f₂ xs s).2=(Peanlib.ScopeListSum.vecAccum (fun x t=>let r:=f₂ x t;(r.1,f₁ r.2)) xs s).2"
+    },
+    {
+      "source": "List.Vector.mapAccumr₂_mapAccumr_left",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-fusion",
+      "arithmeticStatement": "Finite state-machine fusion and elimination for actual vector right accumulator semantics; PA checked finite index/length domain and native list recursion preserve both states and exact output.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_fuse_Left",
+      "bridgeFile": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+      "bridgeSHA256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_fuse_Left",
+          "comparison_path": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+          "comparison_sha256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+          "fresh_import_path": "survey/finite-data/list-vector-fusion/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "859a0ab6cb66305fbd928eebce275a80c1eef2a4465ced07537137da37cb36ac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {ζ:Type z} {σ₁:Type h} {σ₂:Type j} {n:Nat} {s₁:σ₁} {s₂:σ₂} (xs:List.Vector α n) (ys:List.Vector β n) (f₁:γ→β→σ₁→σ₁×ζ) (f₂:α→σ₂→σ₂×γ),Peanlib.ScopeListSum.vecAccumTwo f₁ (Peanlib.ScopeListSum.vecAccum f₂ xs s₂).2 ys s₁=let m:=Peanlib.ScopeListSum.vecAccumTwo (fun x y s=>let r₂:=f₂ x s.2;let r₁:=f₁ r₂.2 y s.1;((r₁.1,r₂.1),r₁.2)) xs ys (s₁,s₂);(m.1.1,m.2)",
+          "fresh_import_report_path": "survey/finite-data/list-vector-fusion/receipt/ExactImport-fuse_Left.log",
+          "fresh_import_report_sha256": "442161dab4767ad2a9598f48933f6f8276ababf0e16a234cfadae65b89fea001"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {ζ:Type z} {σ₁:Type h} {σ₂:Type j} {n:Nat} {s₁:σ₁} {s₂:σ₂} (xs:List.Vector α n) (ys:List.Vector β n) (f₁:γ→β→σ₁→σ₁×ζ) (f₂:α→σ₂→σ₂×γ),Peanlib.ScopeListSum.vecAccumTwo f₁ (Peanlib.ScopeListSum.vecAccum f₂ xs s₂).2 ys s₁=let m:=Peanlib.ScopeListSum.vecAccumTwo (fun x y s=>let r₂:=f₂ x s.2;let r₁:=f₁ r₂.2 y s.1;((r₁.1,r₂.1),r₁.2)) xs ys (s₁,s₂);(m.1.1,m.2)"
+    },
+    {
+      "source": "List.Vector.mapAccumr₂_mapAccumr_right",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-fusion",
+      "arithmeticStatement": "Finite state-machine fusion and elimination for actual vector right accumulator semantics; PA checked finite index/length domain and native list recursion preserve both states and exact output.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_fuse_Right",
+      "bridgeFile": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+      "bridgeSHA256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_fuse_Right",
+          "comparison_path": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+          "comparison_sha256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+          "fresh_import_path": "survey/finite-data/list-vector-fusion/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "859a0ab6cb66305fbd928eebce275a80c1eef2a4465ced07537137da37cb36ac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {ζ:Type z} {σ₁:Type h} {σ₂:Type j} {n:Nat} {s₁:σ₁} {s₂:σ₂} (xs:List.Vector α n) (ys:List.Vector β n) (f₁:α→γ→σ₁→σ₁×ζ) (f₂:β→σ₂→σ₂×γ),Peanlib.ScopeListSum.vecAccumTwo f₁ xs (Peanlib.ScopeListSum.vecAccum f₂ ys s₂).2 s₁=let m:=Peanlib.ScopeListSum.vecAccumTwo (fun x y s=>let r₂:=f₂ y s.2;let r₁:=f₁ x r₂.2 s.1;((r₁.1,r₂.1),r₁.2)) xs ys (s₁,s₂);(m.1.1,m.2)",
+          "fresh_import_report_path": "survey/finite-data/list-vector-fusion/receipt/ExactImport-fuse_Right.log",
+          "fresh_import_report_sha256": "189fc57eaced8d3bdf7d5da53c7dc02dd62a90690df150c37e82dfe8071e110c"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {ζ:Type z} {σ₁:Type h} {σ₂:Type j} {n:Nat} {s₁:σ₁} {s₂:σ₂} (xs:List.Vector α n) (ys:List.Vector β n) (f₁:α→γ→σ₁→σ₁×ζ) (f₂:β→σ₂→σ₂×γ),Peanlib.ScopeListSum.vecAccumTwo f₁ xs (Peanlib.ScopeListSum.vecAccum f₂ ys s₂).2 s₁=let m:=Peanlib.ScopeListSum.vecAccumTwo (fun x y s=>let r₂:=f₂ y s.2;let r₁:=f₁ x r₂.2 s.1;((r₁.1,r₂.1),r₁.2)) xs ys (s₁,s₂);(m.1.1,m.2)"
+    },
+    {
+      "source": "List.Vector.mapAccumr_mapAccumr₂",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-fusion",
+      "arithmeticStatement": "Finite state-machine fusion and elimination for actual vector right accumulator semantics; PA checked finite index/length domain and native list recursion preserve both states and exact output.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_fuse_InnerTwo",
+      "bridgeFile": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+      "bridgeSHA256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_fuse_InnerTwo",
+          "comparison_path": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+          "comparison_sha256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+          "fresh_import_path": "survey/finite-data/list-vector-fusion/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "859a0ab6cb66305fbd928eebce275a80c1eef2a4465ced07537137da37cb36ac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {ζ:Type z} {σ₁:Type h} {σ₂:Type j} {n:Nat} {s₁:σ₁} {s₂:σ₂} (xs:List.Vector α n) (ys:List.Vector β n) (f₁:γ→σ₁→σ₁×ζ) (f₂:α→β→σ₂→σ₂×γ),Peanlib.ScopeListSum.vecAccum f₁ (Peanlib.ScopeListSum.vecAccumTwo f₂ xs ys s₂).2 s₁=let m:=Peanlib.ScopeListSum.vecAccumTwo (fun x y s=>let r₂:=f₂ x y s.2;let r₁:=f₁ r₂.2 s.1;((r₁.1,r₂.1),r₁.2)) xs ys (s₁,s₂);(m.1.1,m.2)",
+          "fresh_import_report_path": "survey/finite-data/list-vector-fusion/receipt/ExactImport-fuse_InnerTwo.log",
+          "fresh_import_report_sha256": "ae27d71e1fa509da963550dd25984564db0fd0f6e4997f6f0cf0e3b39529fa3d"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {ζ:Type z} {σ₁:Type h} {σ₂:Type j} {n:Nat} {s₁:σ₁} {s₂:σ₂} (xs:List.Vector α n) (ys:List.Vector β n) (f₁:γ→σ₁→σ₁×ζ) (f₂:α→β→σ₂→σ₂×γ),Peanlib.ScopeListSum.vecAccum f₁ (Peanlib.ScopeListSum.vecAccumTwo f₂ xs ys s₂).2 s₁=let m:=Peanlib.ScopeListSum.vecAccumTwo (fun x y s=>let r₂:=f₂ x y s.2;let r₁:=f₁ r₂.2 s.1;((r₁.1,r₂.1),r₁.2)) xs ys (s₁,s₂);(m.1.1,m.2)"
+    },
+    {
+      "source": "List.Vector.mapAccumr₂_mapAccumr₂_left_left",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-fusion",
+      "arithmeticStatement": "Finite state-machine fusion and elimination for actual vector right accumulator semantics; PA checked finite index/length domain and native list recursion preserve both states and exact output.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_fuse_TwoLL",
+      "bridgeFile": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+      "bridgeSHA256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_fuse_TwoLL",
+          "comparison_path": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+          "comparison_sha256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+          "fresh_import_path": "survey/finite-data/list-vector-fusion/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "859a0ab6cb66305fbd928eebce275a80c1eef2a4465ced07537137da37cb36ac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ₁:Type z} {σ₂:Type h} {ζ:Type j} {n:Nat} {s₁:σ₁} {s₂:σ₂} (xs:List.Vector α n) (ys:List.Vector β n) (f₁:γ→α→σ₁→σ₁×ζ) (f₂:α→β→σ₂→σ₂×γ),Peanlib.ScopeListSum.vecAccumTwo f₁ (Peanlib.ScopeListSum.vecAccumTwo f₂ xs ys s₂).2 xs s₁=let m:=Peanlib.ScopeListSum.vecAccumTwo (fun x y (s₁,s₂)=>let r₂:=f₂ x y s₂;let r₁:=f₁ r₂.2 x s₁;((r₁.1,r₂.1),r₁.2)) xs ys (s₁,s₂);(m.1.1,m.2)",
+          "fresh_import_report_path": "survey/finite-data/list-vector-fusion/receipt/ExactImport-fuse_TwoLL.log",
+          "fresh_import_report_sha256": "69b60eb1e7572286547949a9fd324a1340d04e92362ee97beeb8bd8c3a557797"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ₁:Type z} {σ₂:Type h} {ζ:Type j} {n:Nat} {s₁:σ₁} {s₂:σ₂} (xs:List.Vector α n) (ys:List.Vector β n) (f₁:γ→α→σ₁→σ₁×ζ) (f₂:α→β→σ₂→σ₂×γ),Peanlib.ScopeListSum.vecAccumTwo f₁ (Peanlib.ScopeListSum.vecAccumTwo f₂ xs ys s₂).2 xs s₁=let m:=Peanlib.ScopeListSum.vecAccumTwo (fun x y (s₁,s₂)=>let r₂:=f₂ x y s₂;let r₁:=f₁ r₂.2 x s₁;((r₁.1,r₂.1),r₁.2)) xs ys (s₁,s₂);(m.1.1,m.2)"
+    },
+    {
+      "source": "List.Vector.mapAccumr₂_mapAccumr₂_left_right",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-fusion",
+      "arithmeticStatement": "Finite state-machine fusion and elimination for actual vector right accumulator semantics; PA checked finite index/length domain and native list recursion preserve both states and exact output.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_fuse_TwoLR",
+      "bridgeFile": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+      "bridgeSHA256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_fuse_TwoLR",
+          "comparison_path": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+          "comparison_sha256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+          "fresh_import_path": "survey/finite-data/list-vector-fusion/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "859a0ab6cb66305fbd928eebce275a80c1eef2a4465ced07537137da37cb36ac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ₁:Type z} {σ₂:Type h} {ζ:Type j} {n:Nat} {s₁:σ₁} {s₂:σ₂} (xs:List.Vector α n) (ys:List.Vector β n) (f₁:γ→β→σ₁→σ₁×ζ) (f₂:α→β→σ₂→σ₂×γ),Peanlib.ScopeListSum.vecAccumTwo f₁ (Peanlib.ScopeListSum.vecAccumTwo f₂ xs ys s₂).2 ys s₁=let m:=Peanlib.ScopeListSum.vecAccumTwo (fun x y (s₁,s₂)=>let r₂:=f₂ x y s₂;let r₁:=f₁ r₂.2 y s₁;((r₁.1,r₂.1),r₁.2)) xs ys (s₁,s₂);(m.1.1,m.2)",
+          "fresh_import_report_path": "survey/finite-data/list-vector-fusion/receipt/ExactImport-fuse_TwoLR.log",
+          "fresh_import_report_sha256": "8f63a4c098d70d98574d0881548bc0530d677c98cd9efd01db651b2dd234d151"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ₁:Type z} {σ₂:Type h} {ζ:Type j} {n:Nat} {s₁:σ₁} {s₂:σ₂} (xs:List.Vector α n) (ys:List.Vector β n) (f₁:γ→β→σ₁→σ₁×ζ) (f₂:α→β→σ₂→σ₂×γ),Peanlib.ScopeListSum.vecAccumTwo f₁ (Peanlib.ScopeListSum.vecAccumTwo f₂ xs ys s₂).2 ys s₁=let m:=Peanlib.ScopeListSum.vecAccumTwo (fun x y (s₁,s₂)=>let r₂:=f₂ x y s₂;let r₁:=f₁ r₂.2 y s₁;((r₁.1,r₂.1),r₁.2)) xs ys (s₁,s₂);(m.1.1,m.2)"
+    },
+    {
+      "source": "List.Vector.mapAccumr₂_mapAccumr₂_right_left",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-fusion",
+      "arithmeticStatement": "Finite state-machine fusion and elimination for actual vector right accumulator semantics; PA checked finite index/length domain and native list recursion preserve both states and exact output.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_fuse_TwoRL",
+      "bridgeFile": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+      "bridgeSHA256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_fuse_TwoRL",
+          "comparison_path": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+          "comparison_sha256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+          "fresh_import_path": "survey/finite-data/list-vector-fusion/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "859a0ab6cb66305fbd928eebce275a80c1eef2a4465ced07537137da37cb36ac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ₁:Type z} {σ₂:Type h} {ζ:Type j} {n:Nat} {s₁:σ₁} {s₂:σ₂} (xs:List.Vector α n) (ys:List.Vector β n) (f₁:α→γ→σ₁→σ₁×ζ) (f₂:α→β→σ₂→σ₂×γ),Peanlib.ScopeListSum.vecAccumTwo f₁ xs (Peanlib.ScopeListSum.vecAccumTwo f₂ xs ys s₂).2 s₁=let m:=Peanlib.ScopeListSum.vecAccumTwo (fun x y (s₁,s₂)=>let r₂:=f₂ x y s₂;let r₁:=f₁ x r₂.2 s₁;((r₁.1,r₂.1),r₁.2)) xs ys (s₁,s₂);(m.1.1,m.2)",
+          "fresh_import_report_path": "survey/finite-data/list-vector-fusion/receipt/ExactImport-fuse_TwoRL.log",
+          "fresh_import_report_sha256": "24a8680ebfd600feba27fc2adbbad7e26a77f1268ee4171c8e7d5f1d4381938b"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ₁:Type z} {σ₂:Type h} {ζ:Type j} {n:Nat} {s₁:σ₁} {s₂:σ₂} (xs:List.Vector α n) (ys:List.Vector β n) (f₁:α→γ→σ₁→σ₁×ζ) (f₂:α→β→σ₂→σ₂×γ),Peanlib.ScopeListSum.vecAccumTwo f₁ xs (Peanlib.ScopeListSum.vecAccumTwo f₂ xs ys s₂).2 s₁=let m:=Peanlib.ScopeListSum.vecAccumTwo (fun x y (s₁,s₂)=>let r₂:=f₂ x y s₂;let r₁:=f₁ x r₂.2 s₁;((r₁.1,r₂.1),r₁.2)) xs ys (s₁,s₂);(m.1.1,m.2)"
+    },
+    {
+      "source": "List.Vector.mapAccumr₂_mapAccumr₂_right_right",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-fusion",
+      "arithmeticStatement": "Finite state-machine fusion and elimination for actual vector right accumulator semantics; PA checked finite index/length domain and native list recursion preserve both states and exact output.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_fuse_TwoRR",
+      "bridgeFile": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+      "bridgeSHA256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_fuse_TwoRR",
+          "comparison_path": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+          "comparison_sha256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+          "fresh_import_path": "survey/finite-data/list-vector-fusion/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "859a0ab6cb66305fbd928eebce275a80c1eef2a4465ced07537137da37cb36ac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ₁:Type z} {σ₂:Type h} {ζ:Type j} {n:Nat} {s₁:σ₁} {s₂:σ₂} (xs:List.Vector α n) (ys:List.Vector β n) (f₁:β→γ→σ₁→σ₁×ζ) (f₂:α→β→σ₂→σ₂×γ),Peanlib.ScopeListSum.vecAccumTwo f₁ ys (Peanlib.ScopeListSum.vecAccumTwo f₂ xs ys s₂).2 s₁=let m:=Peanlib.ScopeListSum.vecAccumTwo (fun x y (s₁,s₂)=>let r₂:=f₂ x y s₂;let r₁:=f₁ y r₂.2 s₁;((r₁.1,r₂.1),r₁.2)) xs ys (s₁,s₂);(m.1.1,m.2)",
+          "fresh_import_report_path": "survey/finite-data/list-vector-fusion/receipt/ExactImport-fuse_TwoRR.log",
+          "fresh_import_report_sha256": "cf0c90df6e4839a0be21af4ff2815c53b8559debbb22d0debe62e86b801df4ed"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ₁:Type z} {σ₂:Type h} {ζ:Type j} {n:Nat} {s₁:σ₁} {s₂:σ₂} (xs:List.Vector α n) (ys:List.Vector β n) (f₁:β→γ→σ₁→σ₁×ζ) (f₂:α→β→σ₂→σ₂×γ),Peanlib.ScopeListSum.vecAccumTwo f₁ ys (Peanlib.ScopeListSum.vecAccumTwo f₂ xs ys s₂).2 s₁=let m:=Peanlib.ScopeListSum.vecAccumTwo (fun x y (s₁,s₂)=>let r₂:=f₂ x y s₂;let r₁:=f₁ y r₂.2 s₁;((r₁.1,r₂.1),r₁.2)) xs ys (s₁,s₂);(m.1.1,m.2)"
+    },
+    {
+      "source": "List.Vector.mapAccumr₂_unused_input_left",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-fusion",
+      "arithmeticStatement": "Finite state-machine fusion and elimination for actual vector right accumulator semantics; PA checked finite index/length domain and native list recursion preserve both states and exact output.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_ignore_left",
+      "bridgeFile": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+      "bridgeSHA256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_ignore_left",
+          "comparison_path": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+          "comparison_sha256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+          "fresh_import_path": "survey/finite-data/list-vector-fusion/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "859a0ab6cb66305fbd928eebce275a80c1eef2a4465ced07537137da37cb36ac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} {s:σ} {xs:List.Vector α n} {ys:List.Vector β n} (f:α→β→σ→σ×γ) (g:β→σ→σ×γ),(∀ a b s,f a b s=g b s)→Peanlib.ScopeListSum.vecAccumTwo f xs ys s=Peanlib.ScopeListSum.vecAccum g ys s",
+          "fresh_import_report_path": "survey/finite-data/list-vector-fusion/receipt/ExactImport-ignore_left.log",
+          "fresh_import_report_sha256": "ab5f296669e46b9f336c8015a79f828971a457018c5d821f122c2a811ca7ea0b"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} {s:σ} {xs:List.Vector α n} {ys:List.Vector β n} (f:α→β→σ→σ×γ) (g:β→σ→σ×γ),(∀ a b s,f a b s=g b s)→Peanlib.ScopeListSum.vecAccumTwo f xs ys s=Peanlib.ScopeListSum.vecAccum g ys s"
+    },
+    {
+      "source": "List.Vector.mapAccumr₂_unused_input_right",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-fusion",
+      "arithmeticStatement": "Finite state-machine fusion and elimination for actual vector right accumulator semantics; PA checked finite index/length domain and native list recursion preserve both states and exact output.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_ignore_right",
+      "bridgeFile": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+      "bridgeSHA256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_ignore_right",
+          "comparison_path": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+          "comparison_sha256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+          "fresh_import_path": "survey/finite-data/list-vector-fusion/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "859a0ab6cb66305fbd928eebce275a80c1eef2a4465ced07537137da37cb36ac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} {s:σ} {xs:List.Vector α n} {ys:List.Vector β n} (f:α→β→σ→σ×γ) (g:α→σ→σ×γ),(∀ a b s,f a b s=g a s)→Peanlib.ScopeListSum.vecAccumTwo f xs ys s=Peanlib.ScopeListSum.vecAccum g xs s",
+          "fresh_import_report_path": "survey/finite-data/list-vector-fusion/receipt/ExactImport-ignore_right.log",
+          "fresh_import_report_sha256": "5b0929369732ce46ad6b80c6f69a90d59aa086e1a3055ddd054a77de6205734b"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} {s:σ} {xs:List.Vector α n} {ys:List.Vector β n} (f:α→β→σ→σ×γ) (g:α→σ→σ×γ),(∀ a b s,f a b s=g a s)→Peanlib.ScopeListSum.vecAccumTwo f xs ys s=Peanlib.ScopeListSum.vecAccum g xs s"
+    },
+    {
+      "source": "List.Vector.map₂_comm",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-fusion",
+      "arithmeticStatement": "Finite state-machine fusion and elimination for actual vector right accumulator semantics; PA checked finite index/length domain and native list recursion preserve both states and exact output.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_map2_comm",
+      "bridgeFile": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+      "bridgeSHA256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_map2_comm",
+          "comparison_path": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+          "comparison_sha256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+          "fresh_import_path": "survey/finite-data/list-vector-fusion/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "859a0ab6cb66305fbd928eebce275a80c1eef2a4465ced07537137da37cb36ac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {n:Nat} (xs ys:List.Vector α n) (f:α→α→β),(∀ a b,f a b=f b a)→Peanlib.ScopeListSum.vecMapTwo f xs ys=Peanlib.ScopeListSum.vecMapTwo f ys xs",
+          "fresh_import_report_path": "survey/finite-data/list-vector-fusion/receipt/ExactImport-map2_comm.log",
+          "fresh_import_report_sha256": "a319e18c21d2117a80f083a0d71fc8af6bcfaaa68259457892b13ea0eeb75039"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {n:Nat} (xs ys:List.Vector α n) (f:α→α→β),(∀ a b,f a b=f b a)→Peanlib.ScopeListSum.vecMapTwo f xs ys=Peanlib.ScopeListSum.vecMapTwo f ys xs"
+    },
+    {
+      "source": "List.Vector.mapAccumr₂_comm",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-fusion",
+      "arithmeticStatement": "Finite state-machine fusion and elimination for actual vector right accumulator semantics; PA checked finite index/length domain and native list recursion preserve both states and exact output.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_accum2_comm",
+      "bridgeFile": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+      "bridgeSHA256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_accum2_comm",
+          "comparison_path": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+          "comparison_sha256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+          "fresh_import_path": "survey/finite-data/list-vector-fusion/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "859a0ab6cb66305fbd928eebce275a80c1eef2a4465ced07537137da37cb36ac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {σ:Type w} {n:Nat} {s:σ} (xs ys:List.Vector α n) (f:α→α→σ→σ×β),(∀ a b s,f a b s=f b a s)→Peanlib.ScopeListSum.vecAccumTwo f xs ys s=Peanlib.ScopeListSum.vecAccumTwo f ys xs s",
+          "fresh_import_report_path": "survey/finite-data/list-vector-fusion/receipt/ExactImport-accum2_comm.log",
+          "fresh_import_report_sha256": "eb34be7ee8d02c429c53930df744ec2bb9f754560ca190a5937db9547ae75e7a"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {σ:Type w} {n:Nat} {s:σ} (xs ys:List.Vector α n) (f:α→α→σ→σ×β),(∀ a b s,f a b s=f b a s)→Peanlib.ScopeListSum.vecAccumTwo f xs ys s=Peanlib.ScopeListSum.vecAccumTwo f ys xs s"
+    },
+    {
+      "source": "List.Vector.map₂_flip",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-fusion",
+      "arithmeticStatement": "Finite state-machine fusion and elimination for actual vector right accumulator semantics; PA checked finite index/length domain and native list recursion preserve both states and exact output.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_map2_flip",
+      "bridgeFile": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+      "bridgeSHA256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_map2_flip",
+          "comparison_path": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+          "comparison_sha256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+          "fresh_import_path": "survey/finite-data/list-vector-fusion/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "859a0ab6cb66305fbd928eebce275a80c1eef2a4465ced07537137da37cb36ac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {n:Nat} (xs:List.Vector α n) (ys:List.Vector β n) (f:α→β→γ),Peanlib.ScopeListSum.vecMapTwo f xs ys=Peanlib.ScopeListSum.vecMapTwo (fun b a=>f a b) ys xs",
+          "fresh_import_report_path": "survey/finite-data/list-vector-fusion/receipt/ExactImport-map2_flip.log",
+          "fresh_import_report_sha256": "66ed1d874c3e5cefbf6222185681e2dd89b7b6644e0d99523658bc01f4c249a2"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {n:Nat} (xs:List.Vector α n) (ys:List.Vector β n) (f:α→β→γ),Peanlib.ScopeListSum.vecMapTwo f xs ys=Peanlib.ScopeListSum.vecMapTwo (fun b a=>f a b) ys xs"
+    },
+    {
+      "source": "List.Vector.mapAccumr₂_flip",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-fusion",
+      "arithmeticStatement": "Finite state-machine fusion and elimination for actual vector right accumulator semantics; PA checked finite index/length domain and native list recursion preserve both states and exact output.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_accum2_flip",
+      "bridgeFile": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+      "bridgeSHA256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_accum2_flip",
+          "comparison_path": "survey/finite-data/list-vector-fusion/receipt/GroupedPort.lean",
+          "comparison_sha256": "da4c3136563fd3ab712c85e54fdd5aebfd9cd79a7914e48da92af947ed7a9119",
+          "fresh_import_path": "survey/finite-data/list-vector-fusion/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "859a0ab6cb66305fbd928eebce275a80c1eef2a4465ced07537137da37cb36ac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} {s:σ} (xs:List.Vector α n) (ys:List.Vector β n) (f:α→β→σ→σ×γ),Peanlib.ScopeListSum.vecAccumTwo f xs ys s=Peanlib.ScopeListSum.vecAccumTwo (fun b a=>f a b) ys xs s",
+          "fresh_import_report_path": "survey/finite-data/list-vector-fusion/receipt/ExactImport-accum2_flip.log",
+          "fresh_import_report_sha256": "1c904fd19ef6a412cffc881d864e7f8508f1bcec6aedde1ff812fc250163117e"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} {s:σ} (xs:List.Vector α n) (ys:List.Vector β n) (f:α→β→σ→σ×γ),Peanlib.ScopeListSum.vecAccumTwo f xs ys s=Peanlib.ScopeListSum.vecAccumTwo (fun b a=>f a b) ys xs s"
+    }
+  ]
+}

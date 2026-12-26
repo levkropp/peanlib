@@ -1,0 +1,36 @@
+'Peanlib.SignedFLT.zmod_flt' does not depend on any axioms
+'Peanlib.SignedFLT.zmod_flt_one' does not depend on any axioms
+'Peanlib.SignedFLT.int_flt' does not depend on any axioms
+'Peanlib.SignedFLT.int_flt_dvd' does not depend on any axioms
+'Peanlib.SignedFLT.zmod_flt_iter' does not depend on any axioms
+'Peanlib.SignedFLT.int_flt_one' does not depend on any axioms
+'Peanlib.SignedFLT.int_flt_one_dvd' does not depend on any axioms
+'Peanlib.SignedFLT.zmod_flt_cond' does not depend on any axioms
+'Peanlib.SignedFLT.int_flt_period' does not depend on any axioms
+EXACT_OK ZMod.pow_card Peanlib.SignedFLT.zmod_flt RAW_DEPS [propext, Quot.sound, Classical.choice]
+NORMALIZED_TYPE ZMod.pow_card ∀ {p : ℕ} [hp : Fact (Peanlib.ScopeListSum.factorPrime p)] (a : ZMod p),
+  Peanlib.ZModInt.zpow p p a = a
+EXACT_OK ZMod.pow_card_sub_one_eq_one Peanlib.SignedFLT.zmod_flt_one RAW_DEPS [propext, Quot.sound, Classical.choice]
+NORMALIZED_TYPE ZMod.pow_card_sub_one_eq_one ∀ {p : ℕ} [hp : Fact (Peanlib.ScopeListSum.factorPrime p)] {a : ZMod p},
+  a ≠ Peanlib.ZModBridge.zzero p → Peanlib.ZModInt.zpow p (p - 1) a = Peanlib.ZModBridge.zone p
+EXACT_OK ZMod.pow_card_sub_one Peanlib.SignedFLT.zmod_flt_cond RAW_DEPS [propext, Quot.sound, Classical.choice]
+NORMALIZED_TYPE ZMod.pow_card_sub_one ∀ {p : ℕ} [hp : Fact (Peanlib.ScopeListSum.factorPrime p)] (a : ZMod p),
+  Peanlib.ZModInt.zpow p (p - 1) a =
+    if a ≠ Peanlib.ZModBridge.zzero p then Peanlib.ZModBridge.zone p else Peanlib.ZModBridge.zzero p
+EXACT_OK ZMod.pow_card_pow Peanlib.SignedFLT.zmod_flt_iter RAW_DEPS [propext, Quot.sound, Classical.choice]
+NORMALIZED_TYPE ZMod.pow_card_pow ∀ {p : ℕ} [hp : Fact (Peanlib.ScopeListSum.factorPrime p)] {n : ℕ} (a : ZMod p),
+  Peanlib.ZModInt.zpow p (p.pow n) a = a
+EXACT_OK Int.ModEq.pow_prime_eq_self Peanlib.SignedFLT.int_flt RAW_DEPS [propext]
+NORMALIZED_TYPE Int.ModEq.pow_prime_eq_self ∀ {p : ℕ},
+  Peanlib.ScopeListSum.factorPrime p → ∀ (a : ℤ), a.pow p ≡ a [ZMOD ↑p]
+EXACT_OK Int.prime_dvd_pow_self_sub Peanlib.SignedFLT.int_flt_dvd RAW_DEPS [propext]
+NORMALIZED_TYPE Int.prime_dvd_pow_self_sub ∀ {p : ℕ}, Peanlib.ScopeListSum.factorPrime p → ∀ (a : ℤ), ↑p ∣ a.pow p - a
+EXACT_OK Int.ModEq.pow_card_sub_one_eq_one Peanlib.SignedFLT.int_flt_one RAW_DEPS [propext]
+NORMALIZED_TYPE Int.ModEq.pow_card_sub_one_eq_one ∀ {p : ℕ},
+  Peanlib.ScopeListSum.factorPrime p → ∀ {a : ℤ}, (∃ u v, u * a + v * ↑p = 1) → a.pow (p - 1) ≡ 1 [ZMOD ↑p]
+EXACT_OK Int.ModEq.pow_eq_pow Peanlib.SignedFLT.int_flt_period RAW_DEPS [propext]
+NORMALIZED_TYPE Int.ModEq.pow_eq_pow ∀ {p x y : ℕ},
+  Peanlib.ScopeListSum.factorPrime p → p - 1 ∣ x - y → y ≤ x → 0 < y → ∀ (a : ℤ), a.pow x ≡ a.pow y [ZMOD ↑p]
+EXACT_OK Int.prime_dvd_pow_sub_one Peanlib.SignedFLT.int_flt_one_dvd RAW_DEPS [propext]
+NORMALIZED_TYPE Int.prime_dvd_pow_sub_one ∀ {p : ℕ},
+  Peanlib.ScopeListSum.factorPrime p → ∀ {a : ℤ}, (∃ u v, u * a + v * ↑p = 1) → ↑p ∣ a.pow (p - 1) - 1

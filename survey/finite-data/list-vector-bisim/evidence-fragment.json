@@ -1,0 +1,903 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "List.Vector.mapAccumr_bisim",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-vector-bisim",
+      "arithmeticStatement": "Native arbitrary-universe finite right accumulator bisimulation and state reduction over exact original source signatures, realized through PA finite vector index extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_bisim",
+      "bridgeFile": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+      "bridgeSHA256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_bisim",
+          "comparison_path": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+          "comparison_sha256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+          "fresh_import_path": "survey/finite-data/list-vector-bisim/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "68ede8a7d2670fdf84405032471a8098305e0df6d2c65343952c4cf4f41bd20f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {σ₁:Type w} {σ₂:Type z} {n:Nat} {xs:List.Vector α n} {f₁:α→σ₁→σ₁×β} {f₂:α→σ₂→σ₂×β} {s₁:σ₁} {s₂:σ₂} (R:σ₁→σ₂→Prop),R s₁ s₂→(∀ {s:σ₁} {q:σ₂} (a:α),R s q→R (f₁ a s).1 (f₂ a q).1∧(f₁ a s).2=(f₂ a q).2)→R (Peanlib.ScopeListSum.vecAccum f₁ xs s₁).1 (Peanlib.ScopeListSum.vecAccum f₂ xs s₂).1∧(Peanlib.ScopeListSum.vecAccum f₁ xs s₁).2=(Peanlib.ScopeListSum.vecAccum f₂ xs s₂).2",
+          "fresh_import_report_path": "survey/finite-data/list-vector-bisim/receipt/ExactImport-bisim.log",
+          "fresh_import_report_sha256": "c0d50cb8efc5e5df21985f32b7c15c1cd7f41f1396dd7a15e627c57e60291a60"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {σ₁:Type w} {σ₂:Type z} {n:Nat} {xs:List.Vector α n} {f₁:α→σ₁→σ₁×β} {f₂:α→σ₂→σ₂×β} {s₁:σ₁} {s₂:σ₂} (R:σ₁→σ₂→Prop),R s₁ s₂→(∀ {s:σ₁} {q:σ₂} (a:α),R s q→R (f₁ a s).1 (f₂ a q).1∧(f₁ a s).2=(f₂ a q).2)→R (Peanlib.ScopeListSum.vecAccum f₁ xs s₁).1 (Peanlib.ScopeListSum.vecAccum f₂ xs s₂).1∧(Peanlib.ScopeListSum.vecAccum f₁ xs s₁).2=(Peanlib.ScopeListSum.vecAccum f₂ xs s₂).2"
+    },
+    {
+      "source": "List.Vector.mapAccumr_bisim_tail",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-vector-bisim",
+      "arithmeticStatement": "Native arbitrary-universe finite right accumulator bisimulation and state reduction over exact original source signatures, realized through PA finite vector index extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_bisim_tail",
+      "bridgeFile": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+      "bridgeSHA256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_bisim_tail",
+          "comparison_path": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+          "comparison_sha256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+          "fresh_import_path": "survey/finite-data/list-vector-bisim/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "68ede8a7d2670fdf84405032471a8098305e0df6d2c65343952c4cf4f41bd20f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {σ₁:Type w} {σ₂:Type z} {n:Nat} {xs:List.Vector α n} {f₁:α→σ₁→σ₁×β} {f₂:α→σ₂→σ₂×β} {s₁:σ₁} {s₂:σ₂}, (∃ R:σ₁→σ₂→Prop,R s₁ s₂∧∀ {s:σ₁} {q:σ₂} (a:α),R s q→R (f₁ a s).1 (f₂ a q).1∧(f₁ a s).2=(f₂ a q).2)→(Peanlib.ScopeListSum.vecAccum f₁ xs s₁).2=(Peanlib.ScopeListSum.vecAccum f₂ xs s₂).2",
+          "fresh_import_report_path": "survey/finite-data/list-vector-bisim/receipt/ExactImport-bisim_tail.log",
+          "fresh_import_report_sha256": "f1749cbd2f3404031c1ad32ada8a4431112d082ec8a074732e4e3dd914b22e0c"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {σ₁:Type w} {σ₂:Type z} {n:Nat} {xs:List.Vector α n} {f₁:α→σ₁→σ₁×β} {f₂:α→σ₂→σ₂×β} {s₁:σ₁} {s₂:σ₂}, (∃ R:σ₁→σ₂→Prop,R s₁ s₂∧∀ {s:σ₁} {q:σ₂} (a:α),R s q→R (f₁ a s).1 (f₂ a q).1∧(f₁ a s).2=(f₂ a q).2)→(Peanlib.ScopeListSum.vecAccum f₁ xs s₁).2=(Peanlib.ScopeListSum.vecAccum f₂ xs s₂).2"
+    },
+    {
+      "source": "List.Vector.mapAccumr₂_bisim",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-bisim",
+      "arithmeticStatement": "Native arbitrary-universe finite right accumulator bisimulation and state reduction over exact original source signatures, realized through PA finite vector index extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_bisim2",
+      "bridgeFile": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+      "bridgeSHA256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_bisim2",
+          "comparison_path": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+          "comparison_sha256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+          "fresh_import_path": "survey/finite-data/list-vector-bisim/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "68ede8a7d2670fdf84405032471a8098305e0df6d2c65343952c4cf4f41bd20f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ₁:Type z} {σ₂:Type h} {n:Nat} {xs:List.Vector α n} {ys:List.Vector β n} {f₁:α→β→σ₁→σ₁×γ} {f₂:α→β→σ₂→σ₂×γ} {s₁:σ₁} {s₂:σ₂} (R:σ₁→σ₂→Prop),R s₁ s₂→(∀ {s:σ₁} {q:σ₂} (a:α) (b:β),R s q→R (f₁ a b s).1 (f₂ a b q).1∧(f₁ a b s).2=(f₂ a b q).2)→R (Peanlib.ScopeListSum.vecAccumTwo f₁ xs ys s₁).1 (Peanlib.ScopeListSum.vecAccumTwo f₂ xs ys s₂).1∧(Peanlib.ScopeListSum.vecAccumTwo f₁ xs ys s₁).2=(Peanlib.ScopeListSum.vecAccumTwo f₂ xs ys s₂).2",
+          "fresh_import_report_path": "survey/finite-data/list-vector-bisim/receipt/ExactImport-bisim2.log",
+          "fresh_import_report_sha256": "195c8da7b0ecc45ac2c06b8b9756c767b845fe87bdaa93e0e94c9af5d9186dde"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ₁:Type z} {σ₂:Type h} {n:Nat} {xs:List.Vector α n} {ys:List.Vector β n} {f₁:α→β→σ₁→σ₁×γ} {f₂:α→β→σ₂→σ₂×γ} {s₁:σ₁} {s₂:σ₂} (R:σ₁→σ₂→Prop),R s₁ s₂→(∀ {s:σ₁} {q:σ₂} (a:α) (b:β),R s q→R (f₁ a b s).1 (f₂ a b q).1∧(f₁ a b s).2=(f₂ a b q).2)→R (Peanlib.ScopeListSum.vecAccumTwo f₁ xs ys s₁).1 (Peanlib.ScopeListSum.vecAccumTwo f₂ xs ys s₂).1∧(Peanlib.ScopeListSum.vecAccumTwo f₁ xs ys s₁).2=(Peanlib.ScopeListSum.vecAccumTwo f₂ xs ys s₂).2"
+    },
+    {
+      "source": "List.Vector.mapAccumr₂_bisim_tail",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-bisim",
+      "arithmeticStatement": "Native arbitrary-universe finite right accumulator bisimulation and state reduction over exact original source signatures, realized through PA finite vector index extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_bisim2_tail",
+      "bridgeFile": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+      "bridgeSHA256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_bisim2_tail",
+          "comparison_path": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+          "comparison_sha256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+          "fresh_import_path": "survey/finite-data/list-vector-bisim/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "68ede8a7d2670fdf84405032471a8098305e0df6d2c65343952c4cf4f41bd20f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ₁:Type z} {σ₂:Type h} {n:Nat} {xs:List.Vector α n} {ys:List.Vector β n} {f₁:α→β→σ₁→σ₁×γ} {f₂:α→β→σ₂→σ₂×γ} {s₁:σ₁} {s₂:σ₂}, (∃ R:σ₁→σ₂→Prop,R s₁ s₂∧∀ {s:σ₁} {q:σ₂} (a:α) (b:β),R s q→R (f₁ a b s).1 (f₂ a b q).1∧(f₁ a b s).2=(f₂ a b q).2)→(Peanlib.ScopeListSum.vecAccumTwo f₁ xs ys s₁).2=(Peanlib.ScopeListSum.vecAccumTwo f₂ xs ys s₂).2",
+          "fresh_import_report_path": "survey/finite-data/list-vector-bisim/receipt/ExactImport-bisim2_tail.log",
+          "fresh_import_report_sha256": "65ae75ed4485d1309057f39878740345d0bbd7df3c99e09e3b11b6acfff73528"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ₁:Type z} {σ₂:Type h} {n:Nat} {xs:List.Vector α n} {ys:List.Vector β n} {f₁:α→β→σ₁→σ₁×γ} {f₂:α→β→σ₂→σ₂×γ} {s₁:σ₁} {s₂:σ₂}, (∃ R:σ₁→σ₂→Prop,R s₁ s₂∧∀ {s:σ₁} {q:σ₂} (a:α) (b:β),R s q→R (f₁ a b s).1 (f₂ a b q).1∧(f₁ a b s).2=(f₂ a b q).2)→(Peanlib.ScopeListSum.vecAccumTwo f₁ xs ys s₁).2=(Peanlib.ScopeListSum.vecAccumTwo f₂ xs ys s₂).2"
+    },
+    {
+      "source": "List.Vector.map_eq_mapAccumr",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-vector-bisim",
+      "arithmeticStatement": "Native arbitrary-universe finite right accumulator bisimulation and state reduction over exact original source signatures, realized through PA finite vector index extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_map_eq_accum",
+      "bridgeFile": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+      "bridgeSHA256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_map_eq_accum",
+          "comparison_path": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+          "comparison_sha256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+          "fresh_import_path": "survey/finite-data/list-vector-bisim/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "68ede8a7d2670fdf84405032471a8098305e0df6d2c65343952c4cf4f41bd20f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {n:Nat} {xs:List.Vector α n} {f:α→β},Peanlib.ScopeListSum.vecMap f xs=(Peanlib.ScopeListSum.vecAccum (fun x (_:Unit)=>((),f x)) xs ()).2",
+          "fresh_import_report_path": "survey/finite-data/list-vector-bisim/receipt/ExactImport-map_eq_accum.log",
+          "fresh_import_report_sha256": "1c19c6dd8ea948b1fae25ccbaabdb98f7dcb5df63af4e3103f9a1a21a5f05eca"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {n:Nat} {xs:List.Vector α n} {f:α→β},Peanlib.ScopeListSum.vecMap f xs=(Peanlib.ScopeListSum.vecAccum (fun x (_:Unit)=>((),f x)) xs ()).2"
+    },
+    {
+      "source": "List.Vector.mapAccumr_eq_map",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-vector-bisim",
+      "arithmeticStatement": "Native arbitrary-universe finite right accumulator bisimulation and state reduction over exact original source signatures, realized through PA finite vector index extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_accum_eq_map",
+      "bridgeFile": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+      "bridgeSHA256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_accum_eq_map",
+          "comparison_path": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+          "comparison_sha256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+          "fresh_import_path": "survey/finite-data/list-vector-bisim/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "68ede8a7d2670fdf84405032471a8098305e0df6d2c65343952c4cf4f41bd20f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {σ:Type w} {n:Nat} {xs:List.Vector α n} {f:α→σ→σ×β} {s₀:σ} (S:σ→Prop),S s₀→(∀ a s,S s→S (f a s).1)→(∀ a s t,S s→S t→(f a s).2=(f a t).2)→(Peanlib.ScopeListSum.vecAccum f xs s₀).2=Peanlib.ScopeListSum.vecMap (fun x=>(f x s₀).2) xs",
+          "fresh_import_report_path": "survey/finite-data/list-vector-bisim/receipt/ExactImport-accum_eq_map.log",
+          "fresh_import_report_sha256": "af5e3a7029e69dd1b6dedbe55faf41b2ef12a24a75a0ee631f3a37e3f673dcbd"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {σ:Type w} {n:Nat} {xs:List.Vector α n} {f:α→σ→σ×β} {s₀:σ} (S:σ→Prop),S s₀→(∀ a s,S s→S (f a s).1)→(∀ a s t,S s→S t→(f a s).2=(f a t).2)→(Peanlib.ScopeListSum.vecAccum f xs s₀).2=Peanlib.ScopeListSum.vecMap (fun x=>(f x s₀).2) xs"
+    },
+    {
+      "source": "List.Vector.map₂_eq_mapAccumr₂",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-bisim",
+      "arithmeticStatement": "Native arbitrary-universe finite right accumulator bisimulation and state reduction over exact original source signatures, realized through PA finite vector index extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_map2_eq_accum2",
+      "bridgeFile": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+      "bridgeSHA256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_map2_eq_accum2",
+          "comparison_path": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+          "comparison_sha256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+          "fresh_import_path": "survey/finite-data/list-vector-bisim/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "68ede8a7d2670fdf84405032471a8098305e0df6d2c65343952c4cf4f41bd20f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {n:Nat} {xs:List.Vector α n} {ys:List.Vector β n} {f:α→β→γ},Peanlib.ScopeListSum.vecMapTwo f xs ys=(Peanlib.ScopeListSum.vecAccumTwo (fun x y (_:Unit)=>((),f x y)) xs ys ()).2",
+          "fresh_import_report_path": "survey/finite-data/list-vector-bisim/receipt/ExactImport-map2_eq_accum2.log",
+          "fresh_import_report_sha256": "0c19c50e6a1cc0b2ffa9d57a5af5796b0bf56233564ee4e97196c629b53f54a4"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {n:Nat} {xs:List.Vector α n} {ys:List.Vector β n} {f:α→β→γ},Peanlib.ScopeListSum.vecMapTwo f xs ys=(Peanlib.ScopeListSum.vecAccumTwo (fun x y (_:Unit)=>((),f x y)) xs ys ()).2"
+    },
+    {
+      "source": "List.Vector.mapAccumr₂_eq_map₂",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-bisim",
+      "arithmeticStatement": "Native arbitrary-universe finite right accumulator bisimulation and state reduction over exact original source signatures, realized through PA finite vector index extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_accum2_eq_map2",
+      "bridgeFile": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+      "bridgeSHA256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_accum2_eq_map2",
+          "comparison_path": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+          "comparison_sha256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+          "fresh_import_path": "survey/finite-data/list-vector-bisim/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "68ede8a7d2670fdf84405032471a8098305e0df6d2c65343952c4cf4f41bd20f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} {xs:List.Vector α n} {ys:List.Vector β n} {f:α→β→σ→σ×γ} {s₀:σ} (S:σ→Prop),S s₀→(∀ a b s,S s→S (f a b s).1)→(∀ a b s t,S s→S t→(f a b s).2=(f a b t).2)→(Peanlib.ScopeListSum.vecAccumTwo f xs ys s₀).2=Peanlib.ScopeListSum.vecMapTwo (fun x y=>(f x y s₀).2) xs ys",
+          "fresh_import_report_path": "survey/finite-data/list-vector-bisim/receipt/ExactImport-accum2_eq_map2.log",
+          "fresh_import_report_sha256": "dca2a894bae7fbdbe66a1dc58e8f10fee7a9647353ee47a6e7367b5d2e8f3eb2"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} {xs:List.Vector α n} {ys:List.Vector β n} {f:α→β→σ→σ×γ} {s₀:σ} (S:σ→Prop),S s₀→(∀ a b s,S s→S (f a b s).1)→(∀ a b s t,S s→S t→(f a b s).2=(f a b t).2)→(Peanlib.ScopeListSum.vecAccumTwo f xs ys s₀).2=Peanlib.ScopeListSum.vecMapTwo (fun x y=>(f x y s₀).2) xs ys"
+    },
+    {
+      "source": "List.Vector.mapAccumr_eq_map_of_constant_state",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-vector-bisim",
+      "arithmeticStatement": "Native arbitrary-universe finite right accumulator bisimulation and state reduction over exact original source signatures, realized through PA finite vector index extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_accum_const",
+      "bridgeFile": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+      "bridgeSHA256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_accum_const",
+          "comparison_path": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+          "comparison_sha256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+          "fresh_import_path": "survey/finite-data/list-vector-bisim/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "68ede8a7d2670fdf84405032471a8098305e0df6d2c65343952c4cf4f41bd20f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {σ:Type w} {n:Nat} {xs:List.Vector α n} (f:α→σ→σ×β) (s:σ),(∀ a,(f a s).1=s)→Peanlib.ScopeListSum.vecAccum f xs s=(s,Peanlib.ScopeListSum.vecMap (fun x=>(f x s).2) xs)",
+          "fresh_import_report_path": "survey/finite-data/list-vector-bisim/receipt/ExactImport-accum_const.log",
+          "fresh_import_report_sha256": "d01d3f34174e5ea7046165c465925003f37551c7fda109fa767ddff423694176"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {σ:Type w} {n:Nat} {xs:List.Vector α n} (f:α→σ→σ×β) (s:σ),(∀ a,(f a s).1=s)→Peanlib.ScopeListSum.vecAccum f xs s=(s,Peanlib.ScopeListSum.vecMap (fun x=>(f x s).2) xs)"
+    },
+    {
+      "source": "List.Vector.mapAccumr₂_eq_map₂_of_constant_state",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-bisim",
+      "arithmeticStatement": "Native arbitrary-universe finite right accumulator bisimulation and state reduction over exact original source signatures, realized through PA finite vector index extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_accum2_const",
+      "bridgeFile": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+      "bridgeSHA256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_accum2_const",
+          "comparison_path": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+          "comparison_sha256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+          "fresh_import_path": "survey/finite-data/list-vector-bisim/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "68ede8a7d2670fdf84405032471a8098305e0df6d2c65343952c4cf4f41bd20f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} {xs:List.Vector α n} {ys:List.Vector β n} (f:α→β→σ→σ×γ) (s:σ),(∀ a b,(f a b s).1=s)→Peanlib.ScopeListSum.vecAccumTwo f xs ys s=(s,Peanlib.ScopeListSum.vecMapTwo (fun x y=>(f x y s).2) xs ys)",
+          "fresh_import_report_path": "survey/finite-data/list-vector-bisim/receipt/ExactImport-accum2_const.log",
+          "fresh_import_report_sha256": "aeda09cdf25ed62a167641f9fea4b5fda85e9ffc1a5ad1d4cbc251a9b818e77c"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} {xs:List.Vector α n} {ys:List.Vector β n} (f:α→β→σ→σ×γ) (s:σ),(∀ a b,(f a b s).1=s)→Peanlib.ScopeListSum.vecAccumTwo f xs ys s=(s,Peanlib.ScopeListSum.vecMapTwo (fun x y=>(f x y s).2) xs ys)"
+    },
+    {
+      "source": "List.Vector.mapAccumr_eq_map_of_unused_state",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-vector-bisim",
+      "arithmeticStatement": "Native arbitrary-universe finite right accumulator bisimulation and state reduction over exact original source signatures, realized through PA finite vector index extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_accum_unused",
+      "bridgeFile": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+      "bridgeSHA256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_accum_unused",
+          "comparison_path": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+          "comparison_sha256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+          "fresh_import_path": "survey/finite-data/list-vector-bisim/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "68ede8a7d2670fdf84405032471a8098305e0df6d2c65343952c4cf4f41bd20f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {σ:Type w} {n:Nat} {xs:List.Vector α n} (f:α→σ→σ×β) (g:α→β) (s:σ),(∀ a s,(f a s).2=g a)→(Peanlib.ScopeListSum.vecAccum f xs s).2=Peanlib.ScopeListSum.vecMap g xs",
+          "fresh_import_report_path": "survey/finite-data/list-vector-bisim/receipt/ExactImport-accum_unused.log",
+          "fresh_import_report_sha256": "5c3f149c974ecca422cb8c135d7918fdee62daa03c89a2cdb48c6c85ba0299b5"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {σ:Type w} {n:Nat} {xs:List.Vector α n} (f:α→σ→σ×β) (g:α→β) (s:σ),(∀ a s,(f a s).2=g a)→(Peanlib.ScopeListSum.vecAccum f xs s).2=Peanlib.ScopeListSum.vecMap g xs"
+    },
+    {
+      "source": "List.Vector.mapAccumr₂_eq_map₂_of_unused_state",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-bisim",
+      "arithmeticStatement": "Native arbitrary-universe finite right accumulator bisimulation and state reduction over exact original source signatures, realized through PA finite vector index extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_accum2_unused",
+      "bridgeFile": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+      "bridgeSHA256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_accum2_unused",
+          "comparison_path": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+          "comparison_sha256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+          "fresh_import_path": "survey/finite-data/list-vector-bisim/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "68ede8a7d2670fdf84405032471a8098305e0df6d2c65343952c4cf4f41bd20f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} {xs:List.Vector α n} {ys:List.Vector β n} (f:α→β→σ→σ×γ) (g:α→β→γ) (s:σ),(∀ a b s,(f a b s).2=g a b)→(Peanlib.ScopeListSum.vecAccumTwo f xs ys s).2=Peanlib.ScopeListSum.vecMapTwo (fun x y=>(f x y s).2) xs ys",
+          "fresh_import_report_path": "survey/finite-data/list-vector-bisim/receipt/ExactImport-accum2_unused.log",
+          "fresh_import_report_sha256": "c865685063124798a267fcc75241d1440c28dc5bd6dd2d1cdb15070e642e42bb"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} {xs:List.Vector α n} {ys:List.Vector β n} (f:α→β→σ→σ×γ) (g:α→β→γ) (s:σ),(∀ a b s,(f a b s).2=g a b)→(Peanlib.ScopeListSum.vecAccumTwo f xs ys s).2=Peanlib.ScopeListSum.vecMapTwo (fun x y=>(f x y s).2) xs ys"
+    },
+    {
+      "source": "List.Vector.mapAccumr_redundant_pair",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-vector-bisim",
+      "arithmeticStatement": "Native arbitrary-universe finite right accumulator bisimulation and state reduction over exact original source signatures, realized through PA finite vector index extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_accum_redundant",
+      "bridgeFile": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+      "bridgeSHA256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_accum_redundant",
+          "comparison_path": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+          "comparison_sha256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+          "fresh_import_path": "survey/finite-data/list-vector-bisim/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "68ede8a7d2670fdf84405032471a8098305e0df6d2c65343952c4cf4f41bd20f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {σ:Type w} {n:Nat} {s:σ} {xs:List.Vector α n} (f:α→(σ×σ)→(σ×σ)×β),(∀ x s,(f x (s,s)).1.1=(f x (s,s)).1.2)→(Peanlib.ScopeListSum.vecAccum f xs (s,s)).2=(Peanlib.ScopeListSum.vecAccum (fun x t=>((f x (t,t)).1.1,(f x (t,t)).2)) xs s).2",
+          "fresh_import_report_path": "survey/finite-data/list-vector-bisim/receipt/ExactImport-accum_redundant.log",
+          "fresh_import_report_sha256": "87854637623f3dd00d5398e87039a47d7b253a7623f8b237f00934c10b5cf730"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {σ:Type w} {n:Nat} {s:σ} {xs:List.Vector α n} (f:α→(σ×σ)→(σ×σ)×β),(∀ x s,(f x (s,s)).1.1=(f x (s,s)).1.2)→(Peanlib.ScopeListSum.vecAccum f xs (s,s)).2=(Peanlib.ScopeListSum.vecAccum (fun x t=>((f x (t,t)).1.1,(f x (t,t)).2)) xs s).2"
+    },
+    {
+      "source": "List.Vector.mapAccumr₂_redundant_pair",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-list-vector-bisim",
+      "arithmeticStatement": "Native arbitrary-universe finite right accumulator bisimulation and state reduction over exact original source signatures, realized through PA finite vector index extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_accum2_redundant",
+      "bridgeFile": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+      "bridgeSHA256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+          "sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-vector-indexes/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-vector-indexes/receipt/task.json",
+        "proof_path": "survey/finite-data/list-vector-indexes/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-vector-indexes/receipt/Replay.lean",
+        "task_sha256": "a1c95dbe0da2ae9020fade20cd4e35cd8e69960d70ec740a4e2fe42904f79fc1",
+        "proof_sha256": "433d6647d019ac85d1db0e2d4dcf283a98c67b40f065980946f16b12268379d7",
+        "replay_sha256": "3704d74322a50d104f22bf2db2961443184d5094ec8cd498033d233f1c929643",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_accum2_redundant",
+          "comparison_path": "survey/finite-data/list-vector-bisim/receipt/GroupedPort.lean",
+          "comparison_sha256": "57c442d49edaefd9b62d719f84dddd5db7709f4cad1897d61df68b7d0df08763",
+          "fresh_import_path": "survey/finite-data/list-vector-bisim/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "68ede8a7d2670fdf84405032471a8098305e0df6d2c65343952c4cf4f41bd20f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} {s:σ} {xs:List.Vector α n} {ys:List.Vector β n} (f:α→β→(σ×σ)→(σ×σ)×γ),(∀ x y s,(f x y (s,s)).1.1=(f x y (s,s)).1.2)→(Peanlib.ScopeListSum.vecAccumTwo f xs ys (s,s)).2=(Peanlib.ScopeListSum.vecAccumTwo (fun x y t=>((f x y (t,t)).1.1,(f x y (t,t)).2)) xs ys s).2",
+          "fresh_import_report_path": "survey/finite-data/list-vector-bisim/receipt/ExactImport-accum2_redundant.log",
+          "fresh_import_report_sha256": "12715c6b6e3099f40a172d96fb5b9209e12c07949354058bebdf44230f516f15"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {β:Type v} {γ:Type w} {σ:Type z} {n:Nat} {s:σ} {xs:List.Vector α n} {ys:List.Vector β n} (f:α→β→(σ×σ)→(σ×σ)×γ),(∀ x y s,(f x y (s,s)).1.1=(f x y (s,s)).1.2)→(Peanlib.ScopeListSum.vecAccumTwo f xs ys (s,s)).2=(Peanlib.ScopeListSum.vecAccumTwo (fun x y t=>((f x y (t,t)).1.1,(f x y (t,t)).2)) xs ys s).2"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "Nat.digit_sum_le",
+      "sourceKind": "theorem",
+      "encodingRoute": "full-nat-digit-horner-PA-composition",
+      "arithmeticStatement": "PA quotient/remainder graph and the kernel-definitional normalized well-founded digits recursion; see the immutable task and negative PA export for the exact arithmetic formula.",
+      "bridge": "Peanlib.DigitArithmeticExact.digit_sum_le",
+      "bridgeFile": "survey/digit-horner-source-composition/ExactDigitArithmetic.lean",
+      "bridgeSHA256": "b3f17f167bff8d2a1fed80e352f4d3a850003e62fd9693ebf2f32277a94c9158",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/digits/scope_digits_inverse/evidence.json",
+        "task_sha256": "dd780955f160181a336cc8f80ae80fa96961f4149bad490a173f006c86d6c663",
+        "proof_sha256": "6cbe98016f37f70d4d47200181d71ad788d2ebdb86d3360bdfb3598fe0c13ee3",
+        "replay_sha256": "2ecf1a562422a091d07fec4db59ef5c42adce5f47327668a2b0a4f90ef1f66d9",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.DigitArithmeticExact.digit_sum_le",
+          "comparison_path": "survey/digit-horner-source-composition/ExactDigitArithmetic.lean",
+          "comparison_sha256": "b3f17f167bff8d2a1fed80e352f4d3a850003e62fd9693ebf2f32277a94c9158",
+          "fresh_import_path": "survey/digit-horner-source-composition/Fresh_digit_sum_le.lean",
+          "fresh_import_sha256": "851121541971bf2a1b8be260e6087f98a24aa4dfc35427d2baf2b8a89be3de1e",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ (p n:Nat), sumNat (cleanDigits p n)≤n",
+          "fresh_import_report_path": "survey/digit-horner-source-composition/Fresh_digit_sum_le.log",
+          "fresh_import_report_sha256": "5594918ae2361946170d372dca7cde86d29a0272e31917aafb22c0703557331a"
+        }
+      },
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ (p n:Nat), sumNat (cleanDigits p n)≤n",
+      "bridgeDependencies": [
+        {
+          "path": "survey/digit-horner-source-composition/DigitSharedReplay.lean",
+          "sha256": "515a1eaf23d830c3068c330903da576d8e0df7ec1a00f46a533b558d19373e19",
+          "axioms": []
+        },
+        {
+          "path": "survey/digit-horner-source-composition/DigitInverseReplay.lean",
+          "sha256": "a9406f2ca5e4fee9ccf61e72c1f0da5c7c8194d2a252c0c67aac8d2b7b63e3f3",
+          "axioms": []
+        },
+        {
+          "path": "survey/digit-horner-source-composition/DigitHornerBoundReplay.lean",
+          "sha256": "dada3dbc5456eb7320229b52b99f9f8172a9790bf59df07572b54e73d9e220ec",
+          "axioms": []
+        },
+        {
+          "path": "survey/digit-horner-source-composition/DigitHornerAppendReplay.lean",
+          "sha256": "32f98099420c0bec38a6c795be1905c325c222ecd6a0c292b1e0ce7b6b16d6c0",
+          "axioms": []
+        },
+        {
+          "path": "survey/digit-horner-source-composition/DigitCombinedSupport.lean",
+          "sha256": "895ca7bcd8ef5d2af927aed5fca56f108f25982337731930bee31b0d8b00add9",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_inverse/FiniteExact.lean",
+          "sha256": "53c435af89dcd62d89e8a65e268333d798d1cf9a77ca57e6b9efd93f2b043fdf",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_inverse/Replay.lean",
+          "sha256": "2ecf1a562422a091d07fec4db59ef5c42adce5f47327668a2b0a4f90ef1f66d9",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/horner/scope_horner_sum_bound/FiniteExact.lean",
+          "sha256": "5b13671bf5627659b7bd5e8801199e34a0383be8c1bd0fb66bf866e986b03eb3",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/horner/scope_horner_sum_bound/Replay.lean",
+          "sha256": "4d99bb27d44297f735870224c6f5124e52683ef3a4012444084dab2fa4006c99",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/horner/scope_horner_append/FiniteExact.lean",
+          "sha256": "741888be9bd7aa7e9e96b23983c6d7b615c15091a45633437bb7231985178738",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/horner/scope_horner_append/Replay.lean",
+          "sha256": "b60ee9fed203972982867b4e0d40092977b8f570fa7aa52087d0c454dcb2e81e",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "Nat.ofDigits_cons",
+      "sourceKind": "theorem",
+      "encodingRoute": "full-nat-digit-horner-PA-composition",
+      "arithmeticStatement": "Finite PA Horner accumulator trace law with bundled beta_append totality; see the immutable task and negative PA export for the exact arithmetic formula.",
+      "bridge": "Peanlib.DigitArithmeticExact.ofDigits_cons",
+      "bridgeFile": "survey/digit-horner-source-composition/ExactDigitArithmetic.lean",
+      "bridgeSHA256": "b3f17f167bff8d2a1fed80e352f4d3a850003e62fd9693ebf2f32277a94c9158",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/horner/scope_horner_append/evidence.json",
+        "task_sha256": "136c8088208bce2baae62453290a011acfeabc43a589a3058adbd76f6dae2284",
+        "proof_sha256": "ef96f9f542675f465da5479ae66fe3db009f3422da32ccb1e448cbd4d020d04b",
+        "replay_sha256": "b60ee9fed203972982867b4e0d40092977b8f570fa7aa52087d0c454dcb2e81e",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.DigitArithmeticExact.ofDigits_cons",
+          "comparison_path": "survey/digit-horner-source-composition/ExactDigitArithmetic.lean",
+          "comparison_sha256": "b3f17f167bff8d2a1fed80e352f4d3a850003e62fd9693ebf2f32277a94c9158",
+          "fresh_import_path": "survey/digit-horner-source-composition/Fresh_ofDigits_cons.lean",
+          "fresh_import_sha256": "930169dc6036dc9e57e50bbd916426221be4c417c736db5ab2f2f12ed6b40bce",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "∀ {b hd:Nat} {tl : List Nat}, hornerNat b (hd::tl)=hd+b*hornerNat b tl",
+          "fresh_import_report_path": "survey/digit-horner-source-composition/Fresh_ofDigits_cons.log",
+          "fresh_import_report_sha256": "f99fa89f14b8a9f30ea06d130b81545da9f9ad00f86d174acf7133d9daece0b4"
+        }
+      },
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "normalizedType": "∀ {b hd:Nat} {tl : List Nat}, hornerNat b (hd::tl)=hd+b*hornerNat b tl",
+      "bridgeDependencies": [
+        {
+          "path": "survey/digit-horner-source-composition/DigitSharedReplay.lean",
+          "sha256": "515a1eaf23d830c3068c330903da576d8e0df7ec1a00f46a533b558d19373e19",
+          "axioms": []
+        },
+        {
+          "path": "survey/digit-horner-source-composition/DigitInverseReplay.lean",
+          "sha256": "a9406f2ca5e4fee9ccf61e72c1f0da5c7c8194d2a252c0c67aac8d2b7b63e3f3",
+          "axioms": []
+        },
+        {
+          "path": "survey/digit-horner-source-composition/DigitHornerBoundReplay.lean",
+          "sha256": "dada3dbc5456eb7320229b52b99f9f8172a9790bf59df07572b54e73d9e220ec",
+          "axioms": []
+        },
+        {
+          "path": "survey/digit-horner-source-composition/DigitHornerAppendReplay.lean",
+          "sha256": "32f98099420c0bec38a6c795be1905c325c222ecd6a0c292b1e0ce7b6b16d6c0",
+          "axioms": []
+        },
+        {
+          "path": "survey/digit-horner-source-composition/DigitCombinedSupport.lean",
+          "sha256": "895ca7bcd8ef5d2af927aed5fca56f108f25982337731930bee31b0d8b00add9",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_inverse/FiniteExact.lean",
+          "sha256": "53c435af89dcd62d89e8a65e268333d798d1cf9a77ca57e6b9efd93f2b043fdf",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_inverse/Replay.lean",
+          "sha256": "2ecf1a562422a091d07fec4db59ef5c42adce5f47327668a2b0a4f90ef1f66d9",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/horner/scope_horner_sum_bound/FiniteExact.lean",
+          "sha256": "5b13671bf5627659b7bd5e8801199e34a0383be8c1bd0fb66bf866e986b03eb3",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/horner/scope_horner_sum_bound/Replay.lean",
+          "sha256": "4d99bb27d44297f735870224c6f5124e52683ef3a4012444084dab2fa4006c99",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/horner/scope_horner_append/FiniteExact.lean",
+          "sha256": "741888be9bd7aa7e9e96b23983c6d7b615c15091a45633437bb7231985178738",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/horner/scope_horner_append/Replay.lean",
+          "sha256": "b60ee9fed203972982867b4e0d40092977b8f570fa7aa52087d0c454dcb2e81e",
+          "axioms": []
+        }
+      ]
+    }
+  ]
+}
