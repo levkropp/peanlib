@@ -1,0 +1,3 @@
+# Full finite residue characteristic
+
+Actual original Fin.charP with arbitrary n and original NeZero n; no prime or fixed-dimension specialization. Native complete AddMonoidWithOne instance rebuilt from actual Fin.ofNat, Fin.add, exact nsmulRec, native quotient-remainder arithmetic and proof-irrelevant algebraic fields. Whole clean instance kernel-defeq to raw original Fin instance, not just pointwise operations. Actual PA zero congruence iff divisibility from complete v183 certificate proves characteristic n. Independent fresh stock full original typed-let, raw [propext, Quot.sound], native proof zero, opaque original exclusion and replay reach. Reuse exact immutable v183 certificate and PrimeCharPA source first.

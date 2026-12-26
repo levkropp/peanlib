@@ -1,0 +1,2 @@
+import fs from 'node:fs';import 'file:///C:/Users/Med/peanlib/tools/proofs.mjs';import {request} from 'file:///C:/Users/Med/peanlib/tools/calculus.mjs';
+const proof=request('nat_not_prime_iff_exists_mul_eq');fs.mkdirSync('.work/charzero-prime-plan',{recursive:true});fs.writeFileSync('.work/charzero-prime-plan/plan.json',JSON.stringify(proof));console.log('full composite factor smaller PA graph',JSON.stringify(proof).length);
