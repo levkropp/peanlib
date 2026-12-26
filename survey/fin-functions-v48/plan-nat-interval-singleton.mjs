@@ -1,0 +1,3 @@
+import {json,save,pretty} from '../../tools/environment.mjs';
+const p=json('.work/fin-functions/plans-nat-interval-exact.json')[0],P='Peanlib.NatIntervalSingleton.';
+save('.work/fin-functions/plans-nat-interval-singleton.json',pretty([{...p,name:'Nat.mem_Ioc_succ',binders:['a','b'],normalizedType:'∀ {a b:Nat},a∈'+P+'interval b↔a=b+1',host:P+'memEq certificate a b',natIntervalSingletonSupport:true},{...p,name:"Nat.mem_Ioc_succ'",binders:['b','a'],normalizedType:'∀ {b:Nat} (a:'+P+'intervalSubtype b),a=⟨b+1,('+P+'memEq Replay.exportedNegative (b+1) b).mpr rfl⟩',host:P+'uniqueSubtype certificate b a',natIntervalSingletonSupport:true}]))

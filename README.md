@@ -59,11 +59,11 @@ verify-emit-checked producer command. Replaying records selects the
 historical version explicitly; an unavailable checker pin fails closed.
 
 <!-- progress:start -->
-**1104 standalone PA library lemmas** · 58 predicate templates · **3775 verified Mathlib source types** (626 canonical + 3149 supplementary exact ports).
+**1104 standalone PA library lemmas** · 58 predicate templates · **3870 verified Mathlib source types** (626 canonical + 3244 supplementary exact ports).
 
-Across the entire pinned tree, 3775 / 202064 possible theorem slots gives a conservative floor of **1.86821%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
+Within the frozen pinned source inventory, 3870 / 202064 indexed possible theorem slots gives a conservative floor of **1.91523%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 630 arithmetic targets. Every source-indexed theorem slot is classified: 580 are first-order statements about Nat outside the current grammar, 200848 lie outside the Nat fragment, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
 
-**2234** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 2095 supplementary). 5 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
+**2295** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 2156 supplementary). 5 PA translations await exact comparison. 4 recognized targets await a PA proof. Only exact matches count toward the percentage.
 
 **32** separately verified PA semantic equivalents; each has a complete original proposition equivalence and zero-axiom PA target, but is excluded from the exact-port percentage.
 <!-- progress:end -->
@@ -303,11 +303,11 @@ LEAN_PATH=PrimeKit lean examples/Eleven.lean
 
 In PowerShell use `$env:LEAN_PATH = (Resolve-Path PrimeKit).Path` and then `lean examples/Eleven.lean`. The generated `PrimeKit/Replay.lean` also works on its own. Lean checks both `elevenChecked`, which records the PA result, and `elevenDivides`, which uses ordinary divisibility on natural numbers. Neither requires a classical argument or a Mathlib import.
 
-## Whole-Mathlib coverage
+## Pinned Mathlib source inventory coverage
 
 The [inventory](sources/mathlib.json) covers all 8,311 tracked source files under `Mathlib/` at [0df444a3](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib). We intersect source positions in the compiler’s `.ilean` files with declaration kinds and elaborated theorem signatures. The [scanner](survey/Scan.lean) never uses theorem bodies. The catalog retains file paths, Git blobs, direct imports, declaration names and source lines.
 
-There is no general decision procedure for PA provability, and abstract statements do not come with unique encodings. The exact PA-portable denominator is unknown. Our conservative floor counts every source-indexed theorem and unresolved name as a possible target. It is confined to this named inventory. The website tracks a 5% global coverage milestone derived from this same combined numerator and the complete indexed theorem denominator. The arithmetic-grammar counts are retained for research triage, not presented as an alternative coverage percentage. This coverage does not measure proof effort or the proportion of a particular research project completed.
+There is no general decision procedure for PA provability, and abstract statements do not come with unique encodings. The exact PA-portable denominator is unknown. Our conservative floor counts every source-indexed theorem and unresolved name as a possible target. It is confined to this named inventory. The website tracks a 5% indexed coverage milestone derived from this combined numerator and the frozen indexed theorem denominator. Our [independently reproduced omission audit](survey/finite-data/ilean-reference-omissions-review/README.md) found source theorems absent from the compiler location index, so the current denominator is not an exhaustive Mathlib census. A versioned correction is under review; unindexed proofs are not yet credited. The arithmetic-grammar counts are retained for research triage, not presented as an alternative coverage percentage. This coverage does not measure proof effort or the proportion of a particular research project completed.
 
 [Proposed targets](sources/targets.json) are closed PA formulas accepted with a single proof hole. For each nonprimitive operation the [translator](survey/translate.mjs) introduces a graph result local to the atom. Some graph definitions remain proposals. The grammar omits many arithmetic encodings. Every non-recognized source-indexed theorem slot is classified by the scanner: `nat` means a first-order statement about natural numbers outside the current grammar, and `outside` means its type involves another data type, a higher-order object, typeclasses or functions. Unresolved source-indexed names remain a small separate class. This explains the inventory grammar, not PA provability.
 

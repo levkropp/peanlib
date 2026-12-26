@@ -1,0 +1,179 @@
+{
+  "results": [
+    {
+      "fixture": "checked-odd-square-cohort",
+      "sourceCount": 3,
+      "result": [
+        {
+          "directory": "<research-root>\\grouped-tool-tests\\audit-PhDREQ",
+          "baselineDirectory": "<research-root>\\grouped-tool-tests\\stock-group-s9Dfpg",
+          "mode": "grouped",
+          "portSeconds": 6.660491300000001,
+          "portSHA256": "61515aa9c791982af099a34d63de7f0170cd51ac61ac1d67ef0f760bd8d26c43",
+          "fresh": [
+            {
+              "mode": "normalized",
+              "s": 6.329328099999999,
+              "sourceSHA256": "3306db3bbd6a9af28ebe59bf1f8e96764d43709c8480c7c0af7544cb5c5b00bb",
+              "cases": [
+                {
+                  "source": "Int.eight_dvd_sq_sub_one_of_odd",
+                  "proof": "Peanlib.CheckedOddSquarePort.int_eight_dvd",
+                  "rawDeps": [
+                    "propext"
+                  ]
+                },
+                {
+                  "source": "Int.sq_mod_four_eq_one_of_odd",
+                  "proof": "Peanlib.CheckedOddSquarePort.int_sq_mod_four",
+                  "rawDeps": [
+                    "propext"
+                  ]
+                },
+                {
+                  "source": "Nat.eight_dvd_sq_sub_one_of_odd",
+                  "proof": "Peanlib.CheckedOddSquarePort.nat_eight_dvd",
+                  "rawDeps": [
+                    "propext"
+                  ]
+                }
+              ]
+            }
+          ],
+          "wallSeconds": 13.065024700000002,
+          "baselineStages": {
+            "Replay": 7.1282722,
+            "OddSquareSupport": 6.4042034
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "checked-quadratic-pell-second-recurrence-cohort",
+      "sourceCount": 6,
+      "result": [
+        {
+          "directory": "<research-root>\\grouped-tool-tests\\audit-1WTzwq",
+          "baselineDirectory": "<research-root>\\grouped-tool-tests\\stock-group-Ieauix",
+          "mode": "grouped",
+          "portSeconds": 7.937624100000001,
+          "portSHA256": "0d8d3db7a081719559be78d39c626a4021c2513702644e1d98c832593be472a6",
+          "fresh": [
+            {
+              "mode": "raw",
+              "s": 7.771941300000006,
+              "sourceSHA256": "7bea4610b02b0d414038274871c3efceda29c1cf997d0cf203db326196b8c6d4",
+              "cases": [
+                {
+                  "source": "Pell.xy_succ_succ",
+                  "proof": "Peanlib.CheckedQuadPort.xy_succ_succ",
+                  "rawDeps": []
+                },
+                {
+                  "source": "Pell.xn_succ_succ",
+                  "proof": "Peanlib.CheckedQuadPort.xn_succ_succ",
+                  "rawDeps": []
+                },
+                {
+                  "source": "Pell.yn_succ_succ",
+                  "proof": "Peanlib.CheckedQuadPort.yn_succ_succ",
+                  "rawDeps": []
+                },
+                {
+                  "source": "Pell.xz_succ_succ",
+                  "proof": "Peanlib.CheckedQuadPort.xz_succ_succ",
+                  "rawDeps": []
+                },
+                {
+                  "source": "Pell.yz_succ_succ",
+                  "proof": "Peanlib.CheckedQuadPort.yz_succ_succ",
+                  "rawDeps": []
+                }
+              ]
+            },
+            {
+              "mode": "normalized",
+              "s": 10.344381600000007,
+              "sourceSHA256": "4a942f2267ad82b19197dbabf21b30220d0967129ffbeea0099f24a6a30f6690",
+              "cases": [
+                {
+                  "source": "Pell.pellZd_succ_succ",
+                  "proof": "Peanlib.CheckedQuadPort.pellZd_succ_succ",
+                  "rawDeps": [
+                    "propext"
+                  ]
+                }
+              ]
+            }
+          ],
+          "wallSeconds": 26.217266499999997,
+          "baselineStages": {
+            "Replay": 13.9302543,
+            "PellGraphHost": 1.1040305000000008,
+            "PellRecurrenceSupport": 7.0777012000000035,
+            "QuadDifference": 0.8190013999999938,
+            "PellSecondSupport": 7.696403299999998
+          }
+        }
+      ]
+    }
+  ],
+  "rejects": [
+    {
+      "label": "checked-odd-square-cohort: repeated source",
+      "error": "Duplicate source"
+    },
+    {
+      "label": "checked-odd-square-cohort: repeated proof",
+      "error": "Duplicate saved proof"
+    },
+    {
+      "label": "checked-odd-square-cohort: source identity mismatch",
+      "error": "Case selection does not match authoritative sources and types"
+    },
+    {
+      "label": "checked-odd-square-cohort: source module mismatch",
+      "error": "Case selection does not match authoritative sources and types"
+    },
+    {
+      "label": "checked-odd-square-cohort: raw/normalized mismatch",
+      "error": "Invalid raw/normalized mode"
+    },
+    {
+      "label": "checked-odd-square-cohort: body bytes changed",
+      "error": "Authorized theorem source block changed"
+    },
+    {
+      "label": "checked-odd-square-cohort: actual wrong source module rejected by fresh stock kernel",
+      "error": "'Peanlib.CheckedOddSquarePort.int_eight_dvd' does not depend on any axioms"
+    },
+    {
+      "label": "checked-quadratic-pell-second-recurrence-cohort: repeated source",
+      "error": "Duplicate source"
+    },
+    {
+      "label": "checked-quadratic-pell-second-recurrence-cohort: repeated proof",
+      "error": "Duplicate saved proof"
+    },
+    {
+      "label": "checked-quadratic-pell-second-recurrence-cohort: source identity mismatch",
+      "error": "Case selection does not match authoritative sources and types"
+    },
+    {
+      "label": "checked-quadratic-pell-second-recurrence-cohort: source module mismatch",
+      "error": "Case selection does not match authoritative sources and types"
+    },
+    {
+      "label": "checked-quadratic-pell-second-recurrence-cohort: raw/normalized mismatch",
+      "error": "Invalid raw/normalized mode"
+    },
+    {
+      "label": "checked-quadratic-pell-second-recurrence-cohort: body bytes changed",
+      "error": "Authorized theorem source block changed"
+    },
+    {
+      "label": "checked-quadratic-pell-second-recurrence-cohort: actual wrong source module rejected by fresh stock kernel",
+      "error": "'Peanlib.CheckedQuadPort.xy_succ_succ' does not depend on any axioms"
+    }
+  ]
+}

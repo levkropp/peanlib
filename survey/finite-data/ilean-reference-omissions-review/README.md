@@ -1,0 +1,9 @@
+# Pinned inventory omission review (noncredit)
+The published inventory joins compiler theorem signatures to location metadata by iterating only the .ilean decls map. Some exact user-defined named theorem declarations are absent from decls even though the same .ilean references map includes a definition range with full owner module/name, and the environment scanner recognizes the actual theorem constant.
+
+The diagnostic requires the original pinned compiler-produced declarations.ndjson (survey/Scan.lean), pinned Mathlib build and Peanlib catalogue. It deduplicates globally against the existing entire catalogue, only accepts compiler theorem constants associated with a same-module reference definition, and records distinct exact full names and 1-based source lines. Four-element reference ranges pointing exactly at the source identifier after a theorem or lemma keyword are direct handwritten candidates. Five-element ranges identify generated translations at source attribute locations; they are separated from handwritten candidates. Alias/export candidates require an exact matching reference token and an anchored alias/export command with optional attributes/modifiers. These are separately reviewable declaration slots, not necessarily new mathematical content. A limited previous-line keyword pass searches for split multiline declarations. Private named theorems are flagged, not silently excluded: the original inventory already includes private theorem slots. All categories are candidate review, not coverage or an updated denominator.
+
+Run:
+`python audit.py C:/Users/Med/peanlib/.work/declarations.ndjson C:/Users/Med/landau-windows/lean/.lake/packages/mathlib C:/Users/Med/peanlib candidate-report.json`
+
+The two omitted List.Rotate source names independently pass actual zero-axiom proof and fresh raw typed verification in list-rotate-unindexed; no exact credit.

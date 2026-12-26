@@ -1,0 +1,3 @@
+# Concrete primorial offset prime-product split
+
+A new independently checked PA paired beta-coded accumulator induction compares a prime-filtered product beginning at an arbitrary offset m and its suffix product beginning at one. This gives the full original `primorial_add` interval product identity. At offset zero the same PA graph proves the scalar identity with the independently normalized primesLE product, not a reflexive host shortcut: both trace existence and recurrence plus the PA split theorem are consumed in the saved proof. Both actual original source types are fresh kernel checked with full opaque-inclusive proof exclusion and PA reachability.

@@ -114,7 +114,7 @@ export function inventory(){
 export function status({summary}){
   return {theory:'pa',peanis:pin,scope:'All source-indexed theorem declarations in pinned Mathlib plus unresolved names',
     ...summary,exactPAProvableDenominator:null,
-    note:'The global lower bound divides deduplicated canonical and supplemental exact ports by all potential theorem slots. Canonical grammar counts are retained for research. Verified semantic equivalents are counted separately and never enter the exact lower bound. Combined pending counts exclude any source already proved at its exact Lean type; the direct-open count excludes all PA certificates. Each slot is classified syntactically as arithmetic, nat or outside; these classes describe the inventory grammar, not PA provability.'}
+    note:'The pinned inventory lower bound divides deduplicated canonical and supplemental exact ports by all indexed possible theorem slots. This is not an exhaustive census of Mathlib theorem declarations; the source index omission audit is tracked separately. Canonical grammar counts are retained for research. Verified semantic equivalents are counted separately and never enter the exact lower bound. Combined pending counts exclude any source already proved at its exact Lean type; the direct-open count excludes all PA certificates. Each slot is classified syntactically as arithmetic, nat or outside; these classes describe the inventory grammar, not PA provability.'}
 }
 
 export function lookup(data,name){
@@ -239,7 +239,7 @@ export function pages(write=false){
     '<!-- progress:start -->',
     '**'+data.header.lemmas+' standalone PA library lemmas** · '+data.library.definitions.length+' predicate templates · **'+s.totalVerified+' verified Mathlib source types** ('+s.verified+' canonical + '+s.supplementalExact+' supplementary exact ports).',
     '',
-    'Across the entire pinned tree, '+s.totalVerified+' / '+s.total+' possible theorem slots gives a conservative floor of **'+s.globalFloorPercent+'%**. The canonical grammar has '+s.verified+' exact matches ('+s.distinctStatements+' distinct pinned formulas). The scanner recognizes '+s.recognized+' arithmetic targets. Every source-indexed theorem slot is classified: '+s.nat+' are first-order statements about Nat outside the current grammar, '+s.outside+' lie outside the Nat fragment, and '+s.unresolved+' names remain unresolved. Classification describes the current inventory grammar, not PA provability.',
+    'Within the frozen pinned source inventory, '+s.totalVerified+' / '+s.total+' indexed possible theorem slots gives a conservative floor of **'+s.globalFloorPercent+'%**. The canonical grammar has '+s.verified+' exact matches ('+s.distinctStatements+' distinct pinned formulas). The scanner recognizes '+s.recognized+' arithmetic targets. Every source-indexed theorem slot is classified: '+s.nat+' are first-order statements about Nat outside the current grammar, '+s.outside+' lie outside the Nat fragment, and '+s.unresolved+' names remain unresolved. Classification describes the current inventory grammar, not PA provability.',
     '',
     '**'+s.totalNormalized+'** verified source ports use axiom-free normalized theorems at definitionally equal original types ('+s.normalized+' canonical + '+s.supplementalNormalized+' supplementary). '+s.totalAwaitingMatch+' PA translations await exact comparison. '+s.totalDirectAwaitingProof+' recognized targets await a PA proof. Only exact matches count toward the percentage.',
     '',

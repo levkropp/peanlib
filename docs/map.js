@@ -46,7 +46,7 @@
   const set=(id,v)=>{$(id).textContent=v}
   set('lemmaCount',fmt(lemmas))
   set('floor',s.globalFloorPercent??s.floorPercent)
-  set('basis',fmt(s.totalVerified??s.verified)+' verified source types / '+fmt(s.total)+' theorem slots · '+fmt(s.verified)+' canonical + '+fmt(s.supplementalExact??0)+' supplementary')
+  set('basis',fmt(s.totalVerified??s.verified)+' verified source types / '+fmt(s.total)+' indexed theorem slots · '+fmt(s.verified)+' canonical + '+fmt(s.supplementalExact??0)+' supplementary')
   set('verified',fmt(s.totalVerified??s.verified))
   set('paOnly',fmt(s.totalAwaitingMatch??s.paOnly))
   set('open',fmt(s.totalDirectAwaitingProof??s.awaitingProof))
@@ -61,11 +61,11 @@
   $('goalMeter').setAttribute('aria-valuetext',fmt(goal.verified)+' verified of '+fmt(goal.target)+' for the 5% coverage goal')
   set('pin','Mathlib @ '+s.revision.slice(0,8)+' ↗')
   $('pin').href='https://github.com/leanprover-community/mathlib4/tree/'+s.revision+'/Mathlib'
-  set('methodCount','We scanned all '+fmt(s.files)+' Mathlib source files in this revision. The global denominator includes '+fmt(s.theorems)+
+  set('methodCount','We scanned all '+fmt(s.files)+' Mathlib source files in this revision. The pinned inventory denominator includes '+fmt(s.theorems)+
     ' named theorems and '+fmt(s.unresolved)+' unresolved names. Every theorem slot is classified syntactically: '+fmt(s.recognized)+
     ' arithmetic targets accepted by the current grammar, '+fmt(s.nat)+' first-order statements about Nat outside that grammar, and '+fmt(s.outside)+
     ' statements outside the Nat fragment. '+fmt(s.otherDeclarations)+' other declarations are available in the explorer. '+fmt(s.verified)+
-    ' canonical source matches use '+fmt(s.distinctStatements)+' distinct pinned PA formulas; '+fmt(s.supplementalExact??0)+' supplementary exact ports also count toward the combined global lower bound. Filters never change the totals.')
+    ' canonical source matches use '+fmt(s.distinctStatements)+' distinct pinned PA formulas; '+fmt(s.supplementalExact??0)+' supplementary exact ports also count toward the combined pinned inventory lower bound. Filters never change the totals.')
   $('scopeLinks').innerHTML=file('sources/mathlib.json','Source inventory')+file('survey/Scan.lean','Signature scanner')+
     file('sources/targets.json','Target hashes')+file('sources/counterparts.json','PA translations')+file('sources/type-dependencies.json','Type audits')+file('sources/comparisons.json','Comparison record')+link('guide.html#evidence','Replay the checks')
   for(const key of Object.keys(grouped).sort())$('area').add(new Option(key+' ('+fmt(grouped[key])+')',key))

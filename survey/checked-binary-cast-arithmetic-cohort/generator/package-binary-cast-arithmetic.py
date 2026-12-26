@@ -1,0 +1,46 @@
+from pathlib import Path
+import json,sys,hashlib,shutil,subprocess,re
+w=Path(__file__).resolve().parent; base=w.parent; batch=sys.argv[1]; dest=base/f'quad-{batch}-package'; folder=f'survey/checked-{batch}-cohort/evidence'; d=dest/folder; d.mkdir(parents=True,exist_ok=True)
+source=base/('pell-power-diophantine-exact' if batch=='pell-power-diophantine-complete' else f'{batch}-exact'); pa=base/'binary-cast-arithmetic-checked'; modules={'binary-cast-arithmetic':['BinaryNat','BinaryGraphHost','BinaryCleanLand','BinaryDivSupport','QuadDifference','BinaryCmpClean','BinaryCompareSupport','BinarySizeView','BinaryGcdSizeSupport','BinaryCastArithmeticSupport'],'binary-gcd-size':['BinaryNat','BinaryGraphHost','BinaryCleanLand','BinaryDivSupport','QuadDifference','BinaryCmpClean','BinaryCompareSupport','BinarySizeView','BinaryGcdSizeSupport'],'binary-compare-concrete':['BinaryNat','BinaryGraphHost','BinaryCleanLand','BinaryCmpClean','QuadDifference','BinaryCompareSupport'],'binary-div-concrete':['BinaryNat','BinaryGraphHost','BinaryCleanLand','BinaryDivSupport'],'pell-power-diophantine-complete':['PellGraphHost','PellRecurrenceSupport','QuadDifference','PellSolutionSupport','PellPowerDifferenceSupport','PellPowerBoundSupport','PellPowerDiophantineSupport'],'pell-matiyasevic':['PellGraphHost','PellRecurrenceSupport','QuadDifference','PellSolutionSupport','PellPowerDifferenceSupport','PellPowerBoundSupport','PellPowerDiophantineSupport','PellMatiyasevicSupport'],'pell-power-difference':['PellGraphHost','PellRecurrenceSupport','QuadDifference','PellSolutionSupport','PellPowerDifferenceSupport'],'pell-power-bound':['PellGraphHost','PellRecurrenceSupport','QuadDifference','PellSolutionSupport','PellPowerDifferenceSupport','PellPowerBoundSupport'],'pell-index-classifier':['PellGraphHost','PellRecurrenceSupport','PellClassifierSupport'],'pell-solution-complete':['PellGraphHost','PellRecurrenceSupport','PellSolutionSupport'],'pell-modular':['PellGraphHost','PellRecurrenceSupport','PellModularSupport'],'pell-polynomial':['QuadDifference','QuadSigned','QuadSemantic','QuadSupport','PellPolynomialSupport'],'pell-parameter':['PellGraphHost','PellRecurrenceSupport','QuadDifference','PellParameterSupport']}[batch]; rows=json.loads((source/'proposals.json').read_text()); result=[]
+for s in 'evidence.json task.json proof.json Replay.lean Arithmetic.lean arithmetic.json'.split():
+ if (pa/s).exists():shutil.copy2(pa/s,d/s)
+for s in [m+ext for m in modules for ext in ['.lean','.audit.txt']]+['GroupedPort.lean','GroupedPort.audit.txt','GroupedPort.time.txt']:
+ if (source/s).exists():shutil.copy2(source/s,d/s)
+for s in source.glob('GroupedFresh*.lean'):
+ shutil.copy2(s,d/s.name);shutil.copy2(s.with_suffix('.audit.txt'),d/s.with_suffix('.audit.txt').name);shutil.copy2(s.with_suffix('.time.txt'),d/s.with_suffix('.time.txt').name)
+for s in ['RawTypeAudit.lean','RawTypeAudit.txt','candidate-standalone.log']:shutil.copy2(source/s,d/s)
+root=base.parent.parent/'peanlib-public'; assert subprocess.run(['git','-C',str(root),'fetch','--quiet','origin','main']).returncode==0
+read=lambda s:json.loads(subprocess.check_output(['git','-C',str(root),'show','origin/main:'+s]))
+ports=dict(read('sources/ports.json')); existing={x['source'] for x in read('sources/scope-evidence.json')['entries']}|set(ports)
+sha=lambda p:hashlib.sha256((dest/p).read_bytes()).hexdigest()
+p=lambda n:folder+'/'+n
+r=json.loads((d/'evidence.json').read_text()); assert (d/'candidate-standalone.log').read_text()==r['standalone']
+statement=json.dumps(json.loads((d/'task.json').read_text())[1],separators=(',',':'))
+for row in rows:
+ name=row['source']; a=row['alias']; deps=row['rawDeps']; norm=bool(deps); typ=row['type']; level=0
+ for i,ch in enumerate(typ):
+  if ch in '({[':level+=1
+  elif ch in ')}]':level-=1
+  elif ch==':' and level==0:break
+ bind,body=typ[:i].strip(),typ[i+1:].strip(); normalized=('∀ '+bind+', '+body) if bind else body
+ if name in existing: print('duplicate',name);continue
+ c=f'QuadPort_{a}.lean';f=f'QuadFresh_{a}.lean'; expected=('normalized exact zero-axiom: ' if norm else 'raw exact zero-axiom: ')+name
+ if 'exact zero-axiom: '+name not in (source/'GroupedPort.audit.txt').read_text():print('comparison failed',name);continue
+ group='GroupedFreshNormalized' if norm else 'GroupedFreshRaw'
+ if not (source/(group+'.audit.txt')).exists() or expected not in (source/(group+'.audit.txt')).read_text():print('fresh failed',name);continue
+ for s in [c,f]:shutil.copy2(source/s,d/s)
+ cmp=p('GroupedPort.lean'); fresh=p(group+'.lean'); bridge=f'Peanlib.CheckedQuadPort.{a}'
+ ex=dict(theorem=bridge,comparison_path=cmp,comparison_sha256=sha(cmp),fresh_import_path=fresh,fresh_import_sha256=sha(fresh),kernel=True,fresh_import=True,axioms=[],additional_premises=[],normalized=norm,fresh_check_kind='kernel_defeq_typed_let' if norm else 'raw_source_declaration',source_type_axioms=deps)
+ if norm:ex['normalized_type']=normalized
+ cert=dict(evidence_path=p('evidence.json'),task_path=p('task.json'),proof_path=p('proof.json'),replay_path=p('Replay.lean'),task_sha256=sha(p('task.json')),proof_sha256=sha(p('proof.json')),replay_sha256=sha(p('Replay.lean')),zero_axiom_declarations=r['zeroAxiomDeclarations'],kernel=True,standalone=True,exact_comparison_status='scope_exact_import_verified',exact_comparison_test_axioms=[],exact_import=ex)
+ entry=dict(source=name,sourceKind='theorem',normalized=norm,mathlibTypeAxioms=deps,encodingRoute='checked-stock-v3-binary-cast-arithmetic',arithmeticStatement=statement,bridge=bridge,bridgeFile=cmp,bridgeSHA256=sha(cmp),bridgeKernelChecked=True,bridgeAxioms=[],bridgeDependencies=[dict(path=p(x+'.lean'),sha256=sha(p(x+'.lean')),axioms=[]) for x in ['Replay']+modules],paCertificate=cert)
+ if norm:entry['normalizedType']=normalized
+ result.append(entry)
+(dest/'scope-evidence-fragment.json').write_text(json.dumps(dict(schemaVersion=1,mathlibRevision='0df444a360eaa60ab8c11dca51a86af692955474',leanVersion='4.33.1',entries=result),indent=2)+'\n')
+readme=f'''# Exact natural and signed binary arithmetic and conversion cohort
+{len(result)} unique exact source theorems, pinned Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 and official stock Lean 4.33.1, V3 PA checked pin 0635186e36a48abecdb8b6631ecef31db10b353a. Thirty-eight PA graph clauses include binary carry/add/multiplication algebra, bit division, signed subtraction, comparison, Euclidean division and gcd. Structural proofs consume the actual PA successor/add/mul branch equations; the entire original Num.ofNat' and ZNum.ofInt' recursive conversions are kernel-definitionally equal to zero-axiom clean implementations, with Nat low bit and fuel bound verified by exact recursion. IntCast is separately normalized according to its true negative branch. Full round trips and inverse integer/natural representation, arbitrary signed divisibility via witness conversion, and signed multiplication are checked. Not a generic-reflexivity mapping. Sources with raw propext, Classical.choice and/or Quot.sound dependencies have zero-axiom kernel-definitionally exact normalized theorems and independent typed-let imports, not falsely declared raw zero-axiom. V3 verify/emit 54.946s, 184981 proof bytes.
+
+Rebuild Replay.lean with empty LEAN_PATH and LEAN_SRC_PATH, then support in order {', '.join(modules)}, then GroupedPort in pinned Mathlib path and cohort dir. GroupedFreshRaw and GroupedFreshNormalized are independently run fresh stock Lean audit processes. The exact actual executed group paths are the ledger artifacts; alternate per-source files are included for inspection. Generator included.
+'''
+(dest/folder.rsplit('/',1)[0]/'README.md').write_text(readme)
+print('packaged',len(result),[r['source'] for r in result])
