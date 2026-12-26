@@ -1,0 +1,7 @@
+# Strict Lucas–Lehmer residue-order bound in PA
+
+The original `LucasLehmer.order_ineq` is proved on the full pinned source domain with the strict bound `2^(p+2) < (q(p+2))^2`, where the actual bundled `q` is the minimum factor of the Mersenne number. The saved proof has zero axioms; the native spelling's complete raw type dependency array is recorded in the fresh audit.
+
+The independently checked stronger PA finite-injection theorem uses the norm-one trace invariant to rule out the zero coordinate pair. An injective finite β-coded list of orbit states therefore admits the shifted coding `q*b+a−1` into the range of size `q²−1`; PA proves this bound with no group/cardinality host theorem. The previously checked complete half-period and least-period PA graph proofs are discharged via actual `Derives.app`. The native bridge obtains the exact minimum factor's primality and divisor witness from the existing independently checked PA least-factor search and obtains the zero Lucas trace from the actual native recurrence graph. The fresh original comparison checks whole raw type kernel-defeq, an unmodified typed-let, opaque-transitive source exclusion and actual PA proof component reachability.
+
+The source-only component index, canonical task/proof/replay artifacts, formal derivation and exact comparison are reproducible with stock Lean 4.33.1 and the pinned Mathlib revision. Earlier public canonical half/order proofs are referenced rather than duplicated; generators preserve their original isolated scratch-relative layout. No compiled object is distributed.

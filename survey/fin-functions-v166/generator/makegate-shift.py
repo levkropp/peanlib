@@ -1,0 +1,8 @@
+from pathlib import Path
+import re,json
+s=Path('FinIntervalShift.lean').read_text('utf-8');names=re.findall(r'theorem exact_([^ ]+) ',s)
+template=Path('../anti-divisor-fold-build/Fresh_exactAntiProd.lean').read_text('utf-8');header,body=template.split('run_cmd',1);header=header.replace('import AntidiagonalDivisorFoldExact','import FinIntervalShift\nimport Mathlib.Algebra.BigOperators.Fin');body='run_cmd'+body
+out=header
+for n in names:
+ out+=body.replace('Nat.prod_divisorsAntidiagonal','Fin.'+n).replace('Peanlib.AntidiagonalDivisorFold.exactAntiProd','Peanlib.FinIntervalShift.exact_'+n)+'\n'
+Path('GroupShiftFresh.lean').write_text(out,'utf-8');Path('shift-candidates.json').write_text(json.dumps(names),'utf-8');print(len(names))
