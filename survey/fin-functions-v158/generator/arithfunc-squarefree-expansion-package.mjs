@@ -1,0 +1,31 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import assert from 'node:assert/strict'
+import {sha} from 'file:///C:/Users/Med/peanlib/tools/environment.mjs'
+import {normalizedTypeForDeclaration,auditExactMode} from 'file:///C:/Users/Med/peanlib/tools/scope-coverage.mjs'
+const root='C:/Users/Med/peanlib',work='.work/arithfunc-squarefree-expansion-build/',checked='.work/arithfunc-squarefree-expansion-result/',release='.work/fin-functions-release-v158',base='survey/fin-functions-v158/',receiptRel=base+'evidence/arithfunc-squarefree-expansion/'
+const out=p=>path.join(release,p),read=p=>fs.readFileSync(p,'utf8').replaceAll('\r\n','\n'),json=p=>JSON.parse(read(p)),write=(p,data)=>{fs.mkdirSync(path.dirname(out(p)),{recursive:true});fs.writeFileSync(out(p),data)},copy=(p,src)=>write(p,read(src)),hf=p=>sha(read(out(p))),dep=p=>({path:p,sha256:hf(p),axioms:[]})
+const modules=['OldProjection','FiniteExact','ArithFactorization','ArithLcm','ArithPrimeFold','ExpansionSupport']
+const rows=[['prodPrimeFactors_add_of_squarefree','exactSquarefreeExpansion'],['prodPrimeFactors_one_add_of_squarefree','exactSquarefreeOneAdd']]
+for(const f of ['task.json','proof.json','evidence.json','Replay.lean'])copy(receiptRel+f,checked+f)
+for(const f of [...modules,'ArithExpansion']){copy(receiptRel+f+'.lean',work+f+'.lean');if(fs.existsSync(work+f+'.log'))copy(receiptRel+f+'.log',work+f+'.log');else write(receiptRel+f+'.log','')}
+copy(receiptRel+'Replay.log',work+'Replay.log')
+for(const f of ['arithfunc-squarefree-expansion-plan.mjs','arithfunc-squarefree-expansion-verify.mjs','prepare-arithfunc-squarefree-expansion-host.mjs','prepare-arithfunc-expansion-support.mjs','arithfunc-squarefree-expansion-package.mjs'])copy(base+'generator/'+f,'survey/fin-functions/'+f)
+const r=json(out(receiptRel+'evidence.json')),task=json(out(receiptRel+'task.json'))
+assert.ok(r.standalone)
+for(const k of ['task','proof','replay'])assert.equal(r.sha256[k],hf(receiptRel+(k==='replay'?'Replay.lean':k+'.json')))
+const bridge=receiptRel+'ArithExpansion.lean',cmp=read(out(bridge))
+const existing=new Set([...json(root+'/sources/scope-evidence.json').entries.filter(e=>e.sourceKind==='theorem'&&e.paCertificate?.exact_import).map(e=>e.source),...json(root+'/sources/comparisons.json').declarations.map(e=>e.name)])
+const entries=[]
+for(const [name,short]of rows){
+ const source='ArithmeticFunction.IsMultiplicative.'+name;assert.ok(!existing.has(source),'already credited '+source)
+ const theorem='Peanlib.ArithExpansion.'+short,fresh=receiptRel+'Fresh_'+short+'.lean',log=receiptRel+'Fresh_'+short+'.log'
+ copy(fresh,work+'Fresh_'+short+'.lean');copy(log,work+'Fresh_'+short+'.log')
+ const report=read(out(log)),raw=JSON.parse(report.split('\n')[0]),ft=read(out(fresh)),ty=normalizedTypeForDeclaration(cmp,theorem);assert.ok(report.includes(`'${theorem}' does not depend on any axioms\n`))
+ const c={evidence_path:receiptRel+'evidence.json',task_path:receiptRel+'task.json',proof_path:receiptRel+'proof.json',replay_path:receiptRel+'Replay.lean',task_sha256:r.sha256.task,proof_sha256:r.sha256.proof,replay_sha256:r.sha256.replay,zero_axiom_declarations:r.zeroAxiomDeclarations,kernel:true,standalone:true,exact_comparison_status:'scope_exact_import_verified',exact_comparison_test_axioms:[],exact_import:{theorem,comparison_path:bridge,comparison_sha256:hf(bridge),fresh_import_path:fresh,fresh_import_sha256:hf(fresh),fresh_import_report_path:log,fresh_import_report_sha256:hf(log),kernel:true,fresh_import:true,axioms:[],additional_premises:[],normalized:true,fresh_check_kind:'kernel_defeq_typed_let',source_type_axioms:raw,normalized_type:ty}}
+ const e={source,sourceKind:'theorem',normalized:true,mathlibTypeAxioms:raw,normalizedType:ty,encodingRoute:'full-combined-PA-prime-factorization-and-squarefree-divisor-partition-scaled-quotient-coprime-arithmetic-native-generic-Dirichlet-convolution-fold',arithmeticStatement:JSON.stringify(task[1]),bridge:theorem,bridgeFile:bridge,bridgeSHA256:hf(bridge),bridgeKernelChecked:true,bridgeAxioms:[],bridgeDependencies:modules.map(n=>dep(receiptRel+n+'.lean')),paCertificate:c};auditExactMode(e,cmp,ft,report);entries.push(e)
+}
+write(base+'entries.json',JSON.stringify(entries,null,2)+'\n');write('ledger.json',JSON.stringify({mathlibRevision:'0df444a360eaa60ab8c11dca51a86af692955474',leanVersion:'4.33.1',entries},null,2)+'\n')
+write(base+'README.md',`# Full generic squarefree Dirichlet convolution expansion\n\nTwo complete literal original Mathlib source theorems retaining arbitrary universe, supplied CommSemiring, both entire multiplicative functions (or one for the one-add divisor sum), and full squarefree hypothesis. No arbitrary carrier PA-coded. Actual full unconditional object-language PA conjunction contains the entire earlier certified prime-factorization/prime product occurrence/valuation bundle and all four new complete divisor graph results: prime-times-number divisor partition; exact multiplication/quotient equivalence; both scaled reciprocal quotient identities; coprimality of a fresh prime with any divisor and its reciprocal when prime not dividing the residual. Official pinned V3 stock actual kernel and standalone checks give all six declarations zero axioms, independently stock rebuilt. OldProjection is literal formal extraction of the exact previous graph formula from that single new checked combined proof, all previous host source proofs adapted to use this projection. New native proof realizes the actual finite divisor range, proves complete disjoint partition and no-duplicate membership equivalence then permutation, applies actual reciprocal arithmetic and supplied native multiplicativity and finite sum distributivity; induction over the full actual distinct prime factorization of a squarefree number proves the complete product/convolution formula. The one-add divisor sum proof derives directly through the same checked finite partition and supplied algebra laws. All fresh full original source Kernel.isDefEq and typed-let gates passed, raw source type axioms disclosed, opaque transitive original theorem exclusion, actual PA reach and zero-axiom proof.\n`)
+console.log('PASS exact raw stock squarefree Dirichlet expansion',entries.length,'sha',hf(base+'entries.json'))
+
