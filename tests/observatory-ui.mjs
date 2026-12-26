@@ -40,10 +40,10 @@ assert.equal(nodes.get('goalPercent').textContent,'27.6% of milestone')
 assert.equal(nodes.get('coverageHistory').children.length,4)
 assert.equal(nodes.get('coverageHistory').children.at(-1).children.at(-1).textContent,'6,128')
 assert.equal(nav.children.length,1)
-const theme=nav.children[0];assert.equal(theme.attrs['aria-label'],'Use light theme');theme.onclick()
-assert.equal(root.dataset.theme,'light');assert.equal(data.get('peanlib-theme'),'light');assert.equal(themeEvents,1)
-assert.equal(theme.attrs['aria-label'],'Use dark theme');theme.onclick()
-assert.equal(root.dataset.theme,'dark');assert.equal(themeEvents,2)
+const theme=nav.children[0];assert.equal(root.dataset.theme,'light');assert.equal(theme.attrs['aria-label'],'Use dark theme');theme.onclick()
+assert.equal(root.dataset.theme,'dark');assert.equal(data.get('peanlib-theme'),'dark');assert.equal(themeEvents,1)
+assert.equal(theme.attrs['aria-label'],'Use light theme');theme.onclick()
+assert.equal(root.dataset.theme,'light');assert.equal(themeEvents,2)
 assert.equal(proof.children.length,7)
 const helpNode=nodes.get('legendHelp'),hintNode=nodes.get('mapHint');
 const desc=nodes.get('legendDescriptions')
@@ -66,7 +66,7 @@ matched.onclick();assert.equal(nodes.get('state').value,'');assert.equal(matched
 nodes.get('state').value='outside';nodes.get('state').dispatchEvent(new Evt('change'));assert.equal(proof.children[5].attrs['aria-pressed'],'true')
 laneLegend.children[1].onclick();assert.equal(nodes.get('scopeLane').value,'finite_data_encoding_review');assert.equal(laneLegend.children[1].attrs['aria-pressed'],'true');laneLegend.children[1].onclick();assert.equal(nodes.get('scopeLane').value,'');
 assert.match(html,/Broader encoding review/);assert.match(html,/Nat translation needed/);assert.doesNotMatch(html,/Nat grammar gap/);assert.doesNotMatch(html,/Outside Nat fragment/i)
-assert.match(html,/separate from exact coverage/);assert.match(html,/goalTargetLabel/);assert.doesNotMatch(html,/class="dashboard-cards"/);assert.match(html,/class="history-disclosure"/);assert.match(html,/Mathematics from/);assert.match(html,/class="top-summary"/);assert.doesNotMatch(html,/id="method"|About this coverage figure/);assert.match(src('observatory.css'),/\.top-summary\{grid-template-columns:minmax\(0,1\.25fr\) minmax\(0,\.75fr\)/);assert.match(html,/id="detailJump"/);assert.match(src('observatory.css'),/\.sublime-main \.workspace\{display:grid;grid-template-columns:minmax\(0,1fr\)/);assert.match(src('observatory.css'),/prefers-reduced-motion:no-preference/);assert.match(src('observatory.css'),/quiet-reveal/)
+assert.match(html,/separate from exact coverage/);assert.match(html,/goalTargetLabel/);assert.doesNotMatch(html,/class="dashboard-cards"/);assert.match(html,/class="history-disclosure"/);assert.match(html,/Mathlib in Peano arithmetic/);assert.match(html,/class="top-summary"/);assert.doesNotMatch(html,/id="method"|About this coverage figure/);assert.match(src('observatory.css'),/\.top-summary\{grid-template-columns:minmax\(0,1\.25fr\) minmax\(0,\.75fr\)/);assert.match(html,/id="detailJump"/);assert.match(src('observatory.css'),/\.sublime-main \.workspace\{display:grid;grid-template-columns:minmax\(0,1fr\)/);assert.match(src('observatory.css'),/prefers-reduced-motion:no-preference/);assert.match(src('observatory.css'),/quiet-reveal/)
 for (const file of ['index','scope','landmarks','library','guide','mcp']) {
  const h=src(file+'.html');assert.match(h,/href="observatory\.css"/);assert.match(h,/src="observatory\.js"/);assert.match(h,/href="scope\.html">Research/);
 }

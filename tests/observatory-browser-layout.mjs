@@ -112,11 +112,19 @@ try{
   assert.ok((await evaluate('document.querySelector("#goalTargetLabel").textContent')).includes(String(await evaluate('Peanlib_header.summary.coverageGoalPercent'))+'%'))
   assert.equal(await evaluate('document.querySelector("#goalMeter").max'),await evaluate('Peanlib_header.summary.coverageGoalTarget'))
   assert.equal(await evaluate('document.querySelectorAll("details[open]").length'),0)
-  await screenshot('home-dark')
-  await evaluate('document.querySelector(".theme-toggle").click()')
-  await pause(200)
+  assert.equal(await evaluate('document.documentElement.dataset.theme'),'light','fresh browser defaults to light')
+  assert.match(await evaluate('document.querySelector("#heroTitle").textContent'),/Mathlib in Peano arithmetic/)
   await screenshot('home-light')
   await evaluate('document.querySelector(".theme-toggle").click()')
+  assert.equal(await evaluate('document.documentElement.dataset.theme'),'dark')
+  await pause(200)
+  await screenshot('home-dark')
+  await open('scope.html',1440,1000)
+  assert.equal(await evaluate('document.documentElement.dataset.theme'),'dark','explicit dark preference persists across pages')
+  await evaluate('document.querySelector(".theme-toggle").click()')
+  await open('index.html',1440,1000)
+  assert.equal(await evaluate('document.documentElement.dataset.theme'),'light')
+
   await evaluate('document.querySelector("#exploreTitle").scrollIntoView({block:"start",behavior:"instant"})')
   await pause(500)
   await screenshot('map-dark')
@@ -163,7 +171,7 @@ try{
   await open('scope.html',390,844,true)
   await open('index.html',320,740,true)
   assert.deepEqual(errors,[],'Browser JS errors')
-  console.log('Quiet Peanlib browser PASS: goal, two-column summary, no disclosure, themes, all seven hover and keyboard-help tooltips, legend, search, all six pages, mobile.');
+  console.log('Quiet Peanlib browser PASS: goal, two-column summary, no disclosure, light default and persisted dark option, all seven hover and keyboard-help tooltips, legend, search, all six pages, mobile.');
   console.log('Screenshots:',artifacts);
 }finally{
   if(cdp)cdp.close()

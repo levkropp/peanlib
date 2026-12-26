@@ -4,10 +4,8 @@
   const getStored = () => { try { return localStorage.getItem('peanlib-theme') } catch { return null } }
   const setStored = value => { try { localStorage.setItem('peanlib-theme', value) } catch {} }
   const theme = getStored();
-  if (theme === 'light' || theme === 'dark') {
-    root.dataset.theme = theme;
-    window.dispatchEvent(new Event('peanlib-theme'));
-  }
+  root.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+  if (theme === 'dark') window.dispatchEvent(new Event('peanlib-theme'));
   const nav = document.querySelector('header .nav');
   if (nav) {
     const button = document.createElement('button');
