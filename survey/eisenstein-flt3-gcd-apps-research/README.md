@@ -1,0 +1,3 @@
+# Research-only Eisenstein all-code GCD applications
+
+Actual official stock V3 PA Euclidean, norm, normalized GCD/Bézout, coprime cancellation and conditional application receipts. Exact shared PA core with deterministic linked source namespaces. Actual independent stock composition proves the unconditional all-code GCD transport, Bezout scaling by a unit and coprime multiplicative closure; prior GCD formal derivation is imported as hash-bound support. Validation uses exact full discharged PA target, five reachable receipts, stock zero-axiom audit. No original Mathlib source credit and no claim of full FLT exponent three.

@@ -1,0 +1,17 @@
+import '../../tools/proofs.mjs';import {entries,vars,v,s,add,mul,eq,lt,le,neg,impl,and,conj,every,all,intro,mp,both,left,right,lemma,apply,use,request,sym,via,obtain,witness,ex,have,congr} from '../../tools/calculus.mjs';import {plusLt,ltLe,convert,times,refl,weaken,change} from '../../tools/order.mjs';import {power as Pow,quotient as Q,division as Div} from '../../tools/graphs.mjs';import {samePower} from '../../tools/recursion.mjs';import {openQ} from '../../tools/division.mjs';
+const [n,d,q,z,r,t,a,k,x,y,b,c,u]=vars('input divisor quotient second remainder secondRest base exponent output1 output2 power1 power2 temp');
+const rem=add(mul(d,t),r);const remBound=ltLe(add(r,mul(d,t)),add(d,mul(d,t)),mul(d,2),plusLt(r,d,mul(d,t),mul(d,t),'hyp',refl(mul(d,t))),convert(add(d,mul(d,t)),mul(d,2),mul(d,s(t)),mul(d,2),times(d,d,s(t),2,refl(d),'hyp'),'ring','ring'));
+const bound=change(v=>lt(v,mul(d,2)),add(r,mul(d,t)),rem,'ring',remBound);
+const equ=via(add(mul(d,add(mul(2,z),t)),r),'ring',add(mul(d,q),r),congr(u,add(mul(d,u),r),add(mul(2,z),t),q),'hyp');
+lemma('scope_binary_quotient_comp',[n,d,q,z],[lt(0,d),Q(n,d,q),Q(q,2,z)],Q(n,mul(d,2),z),openQ(n,d,q,r,openQ(q,2,z,t,apply('division_quotient',[n,mul(d,2),z,rem],[both(bound,equ)]),witness(1,'ring')),'hyp'));
+const SL=(a,k,x)=>{const p=v('leftPower');return ex(p,and(Pow(2,k,p),eq(x,mul(a,p))))};const SR=(a,k,x)=>{const p=v('rightPower');return ex(p,and(Pow(2,k,p),Q(a,p,x)))};
+const lp=left(eq(x,mul(a,b))),rp=left(eq(y,mul(a,c)));
+lemma('scope_binary_shift_left_graph',[a,k,x,y],[SL(a,k,x),SL(a,k,y)],eq(x,y),obtain(b,and(Pow(2,k,b),eq(x,mul(a,b))),'hyp',obtain(c,and(Pow(2,k,c),eq(y,mul(a,c))),'hyp',via(mul(a,b),right(Pow(2,k,b)),mul(a,c),congr(u,mul(a,u),b,c,samePower(2,k,b,c,lp,rp)),sym(right(Pow(2,k,c)))))));
+const lq=left(Q(a,b,x)),rq=left(Q(a,c,y));
+lemma('scope_binary_shift_right_graph',[a,k,x,y],[SR(a,k,x),SR(a,k,y)],eq(x,y),obtain(b,and(Pow(2,k,b),Q(a,b,x)),'hyp',obtain(c,and(Pow(2,k,c),Q(a,c,y)),'hyp',apply('quotient_unique',[a,b,x,y],[right(Pow(2,k,b)),change(v=>Q(a,v,y),c,b,sym(samePower(2,k,b,c,lq,rq)),right(Pow(2,k,c)))]))));
+lemma('scope_binary_half_even',[a],[],Q(add(a,a),2,a),apply('division_quotient',[add(a,a),2,a,0],[both(witness(1,'ring'),'ring')]));
+lemma('scope_binary_half_odd',[a],[],Q(add(add(a,a),1),2,a),apply('division_quotient',[add(add(a,a),1),2,a,1],[both(refl(2),'ring')]));
+const ids=['power_total','scope_binary_quotient_comp','scope_binary_shift_left_graph','scope_binary_shift_right_graph','scope_binary_half_even','scope_binary_half_odd'];const F=id=>{const r=entries.get(id);return every(r.xs,impl(...r.hs,r.goal))};function pack(xs){return xs.length===1?xs[0]:both(xs[0],pack(xs.slice(1)))};
+lemma('scope_binary_shift_alias_bundle',[],[],conj(...ids.map(F)),pack(ids.map(x=>use(x))));
+import{prover,saveResult,installReplayArtifacts}from '../../tools/prover.mjs';import fs from 'node:fs';import path from 'node:path';const worker=prover([]);try{const proof=request('scope_binary_shift_alias_bundle'),task=[...proof.slice(0,2),'?'];const r=await worker.verify(task,proof,{retainArtifacts:true});if(!r.ok){console.log(JSON.stringify(r.trial.issues.map(i=>({reason:i.reason,path:i.path,goal:i.goal}))).slice(0,4000));process.exitCode=1}else{const o=path.resolve('.work/binary-shift-alias133/evidence/scope_binary_shift_alias_bundle');fs.mkdirSync(path.dirname(o),{recursive:true});saveResult(r,o);installReplayArtifacts(r,o);console.log('VERIFIED',o)}}finally{await worker.close()}
+

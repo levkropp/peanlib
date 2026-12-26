@@ -1,0 +1,3 @@
+# Research-only Eisenstein unconditional coprime cube-factor extraction
+
+Actual official stock V3 PA nine-component proof DAG, all shared canonical PA kernel definitions and deterministic linked source. The final unconditional signed-coordinate theorem says a nonzero coprime factor of a cube has an explicit cube graph representation multiplied by a unit, with accompanying square/cube graph factor and coprime transport laws. Every component and each prior formal support has actual all-zero stock proof audit; final kernel Derives.app discharges five exact premise formulas. No original Mathlib source-slot credit and no claim of complete FLT exponent three. Strict component-index and composed-certificate supplied.
