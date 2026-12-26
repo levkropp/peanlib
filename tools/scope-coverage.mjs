@@ -196,7 +196,7 @@ export function supplementalCoverage(catalog,compared,translated,ledger=json('so
     assertReceiptRevision(receipt,name);assert.equal(receipt.theory,'pa');assert.equal(receipt.sha256.task,c.task_sha256);assert.equal(receipt.sha256.proof,c.proof_sha256);assert.equal(receipt.sha256.replay,c.replay_sha256)
     const composition=validateComposedCertificate(c,{cache:compositions})
     const e=c.exact_import
-    const row={name,...sourceNames.get(name),task:receipt.sha256.task,taskPath,proofPath,replayPath,evidencePath:c.evidence_path,exact:e??null}
+    const row={name,...sourceNames.get(name),task:receipt.sha256.task,taskPath,proofPath,replayPath,evidencePath:c.evidence_path,exact:e??null,...(composition?{composedProof:{componentCount:composition.ordered.length,formalDerivationPath:composition.formalDerivationPath}}:{})}
     if(composition)assert.ok(e,'Composed certificate requires recorded exact source proof '+name)
     if(e){
       const reportPath=freshReportPath(e,name)

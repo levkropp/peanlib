@@ -35,6 +35,10 @@
       <p>With Lean 4.33.1 installed, run this from the Peanlib root. The file contains the calculus, the checker, its soundness proof, the task and the certificate. It imports only stock Lean.</p>
       <div class="sample"><pre><code>lean replays/nat_dist_triangle_inequality.lean</code></pre><button type="button" class="copy">Copy</button></div>
       <p>Look for six declarations with zero axiom dependencies. To recheck the complete set with Node.js 22 or later, run <code>node tools/verify.mjs --standalone</code>. These replays work offline without Mathlib, npm packages or a Peanis executable.</p>
+      <h3 id="source-replay">Replay a complete source derivation</h3>
+      <p>For a composed exact source proof, the terminal-step replay checks a conditional final step, not the whole theorem. With the pinned checker set up, run the full PA replay from the Peanlib root using the original Mathlib theorem name:</p>
+      <div class="sample"><pre><code>node tools/audit-source-certificates.mjs --mode pa-replay --name Nat.exists_prime_lt_and_le_two_mul</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>Replace the name with the selected theorem's exact source name. The auditor checks every component and the complete unconditional PA derivation in stock Lean. This is a full PA replay, not a new comparison of the original Mathlib type; that fresh import check is a separate artifact.</p>
     </section>
     <section class="paper" id="setup"><h2>Build the pinned checker</h2>
       <p>Use a clean sibling checkout of <a href="https://github.com/levkropp/peanis/tree/eeb77c79c5cb80abfa709301af9cc02f0c346081">Peanis v0.0.1</a>. If it is elsewhere, set <code>PEANIS_ROOT</code> to its absolute path.</p>

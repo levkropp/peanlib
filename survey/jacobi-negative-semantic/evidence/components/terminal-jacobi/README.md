@@ -1,0 +1,3 @@
+# Complete signed negative numerator law: jacobiSym.neg
+
+The exact 15-component unconditional PA composition combines the previously checked supplementary −1 character law with full signed multiplication. A negative numerator is represented by exchanging the two natural components of its signed pair; the resulting modular sign product is linked to the complete original theorem domain. The native targets and their signed-pair transformations have zero Lean axioms. Both original semantic equivalences use the same exact PA derivation and disclose separate host axioms. No global exact coverage credit.

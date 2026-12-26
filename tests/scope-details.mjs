@@ -16,7 +16,10 @@ const normalized=full.exact.find(r=>r.exact.normalized&&r.exact.fresh_import_rep
 const direct=full.exact.find(r=>!r.exact.normalized&&r.path.startsWith('Data/'))
 const pending=full.pending[0]
 assert.ok(normalized&&direct,'Expected representative normalized and direct receipts')
-const selected=[direct,normalized,...(pending?[pending]:[])]
+const composed=full.exact.find(r=>r.name==='Nat.exists_prime_lt_and_le_two_mul')
+assert.ok(composed?.composedProof?.componentCount===13,'Verified composed Bertrand metadata missing')
+assert.ok(!direct.composedProof,'Ordinary proof mislabeled as composition')
+const selected=[direct,normalized,composed,...(pending?[pending]:[])]
 function harness({legacy=false,stale=false,offline=false}={}){
  const requests=[],makeNode=()=>({style:{},value:'',innerHTML:'',textContent:'',clientWidth:0,hidden:false,
   setAttribute(k,v){this[k]=v},add(){},querySelectorAll(){return []},addEventListener(){},scrollIntoView(){}})
@@ -53,6 +56,7 @@ async function inspect(h,r){
   if(r.exact.fresh_import_report_path)assert.ok(rendered.includes(r.exact.fresh_import_report_path),'Missing recorded fresh audit report')
   assert.ok(rendered.includes('Supplementary exact'))
   assert.match(rendered,/This exact source theorem counts toward global verified coverage/)
+  if(r.composedProof){assert.match(rendered,/Terminal-step replay/);assert.match(rendered,/Replay the full PA derivation/);assert.match(rendered,/guide.html#source-replay/);assert.match(rendered,/conditional final step/);assert.ok(rendered.includes(String(r.composedProof.componentCount)+' components'))}else{assert.doesNotMatch(rendered,/Terminal-step replay|Replay the full PA derivation/)}
   assert.doesNotMatch(rendered,/does not grant PA proof credit|not PA proof credit|Proposed encoding:/)
   if(r.exact.normalized){
    assert.match(rendered,/Dependencies of the original Mathlib type/)
