@@ -1,0 +1,32 @@
+import {loadPlan,saveCompactPlan} from './plan-compact.mjs';
+const p=loadPlan('.work/fin-functions/plans-list-lattice-exact.json')[0],D='Peanlib.ListDedupExact.',M='Peanlib.ListDedupCount.decMemCF',rows=[];
+function add(n,b,h,t=null,ns=D){rows.push({...p,name:'List.'+n,binders:b,host:ns+h,normalizedType:t,normalizedOnly:false,rawFirst:true,polymorphic:true,subpermCountSupport:true,listDedupExactSupport:true})}
+function expr(n,b,h){add(n,b,h,null,'')}
+add('dedup_nil',['α','inst'],'dedupEmpty certificate');
+for(const [n,h] of [["dedup_cons_of_mem'",'consMemDedup'],["dedup_cons_of_notMem'",'consNotDedup'],['dedup_cons_of_mem','consMem'],['dedup_cons_of_notMem','consNot']])add(n,['α','inst','a','l','h'],h+' certificate a l h');
+add('mem_dedup',['α','inst','a','l'],'memPA certificate a l');
+const base='∀ {α:Type u} [DecidableEq α] (a:α) (l:List α), (a::l).dedup=';
+add("dedup_cons'",['α','inst','a','l'],'consIfDedup certificate a l',base+'@ite (List α) (a∈l.dedup) ('+M+' a l.dedup) l.dedup (a::l.dedup)');
+add('dedup_cons',['α','inst','a','l'],'consIf certificate a l',base+'@ite (List α) (a∈l) ('+M+' a l) l.dedup (a::l.dedup)');
+add('dedup_sublist',['α','inst','l'],'sublist certificate l');
+expr('dedup_subset',['α','inst','l'],'fun {a} h=>('+D+'memPA certificate a l).mp h');
+expr('subset_dedup',['α','inst','l'],'fun {a} h=>('+D+'memPA certificate a l).mpr h');
+add('nodup_dedup',['α','inst','l'],'nodupPA certificate l');
+const hbase='∀ {α:Type u} [DecidableEq α] [Inhabited α] (l:List α), ';
+add('headI_dedup',['α','inst','inh','l'],'headIFormula certificate l',hbase+'l.dedup.headI=@ite α (l.headI∈l.tail) ('+M+' l.headI l.tail) l.tail.dedup.headI l.headI');
+add('tail_dedup',['α','inst','inh','l'],'tailFormula certificate l',hbase+'l.dedup.tail=@ite (List α) (l.headI∈l.tail) ('+M+' l.headI l.tail) l.tail.dedup.tail l.tail.dedup');
+add('dedup_eq_self',['α','inst','l'],'selfIff certificate l');
+add('dedup_eq_cons',['α','inst','l','a','r'],'eqConsIff certificate l a r');
+add('dedup_eq_nil',['α','inst','l'],'nilIff certificate l');
+expr('Nodup.dedup',['α','inst','l','h'],'('+D+'selfIff certificate l).mpr h');
+add('dedup_idem',['α','inst','l'],'idem certificate l');
+add('dedup_append',['α','inst','l','r'],'appendEq certificate l r');
+add('dedup_map_of_injective',['α','β','inst','inst2','f','hf','l'],'mapInjective certificate f hf l');
+add('Subset.dedup_append_right',['α','inst','l','r','h'],'appendSubset certificate l r h');
+add('Disjoint.union_eq',['α','inst','l','r','h'],'disjointUnion certificate l r h');
+add('Disjoint.dedup_append',['α','inst','l','r','h'],'disjointAppend certificate l r h');
+add('replicate_dedup',['α','inst','a','n','h'],'replicateDedup certificate a n h');
+add('Perm.dedup',['α','inst','l','r','h'],'permDedup certificate h');
+add('duplicate_iff_two_le_count',['α','l','a','inst'],'duplicateCount certificate a l');
+const c=saveCompactPlan('.work/fin-functions/plans-list-dedup-exact.json',rows);
+console.log('compact plan rows',rows.length,'expanded SHA',c.expandedSHA256);

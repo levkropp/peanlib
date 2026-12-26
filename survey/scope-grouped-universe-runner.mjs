@@ -9,6 +9,16 @@ import {supplementalCoverage} from '../tools/scope-coverage.mjs'
 import {validateSupplementalAppend} from './supplemental-append-audit.mjs'
 import {planTypeProbe,observedProbeLog,parseObservedDeps} from './type-probe-plan.mjs'
 
+// Private numeric path segments require Name.num rather than syntax quotation.
+// Match the catalog spelling in the actual fresh kernel check before lookup.
+export function auditedSourceRef(source){
+ const parts=source.split('.'), i=parts.findIndex(p=>/^\d+$/.test(p))
+ if(i<0)return {expression:'`'+source,guard:''}
+ assert.ok(i>0,'Numeric source name must have a namespace')
+ let expression='`'+parts.slice(0,i).join('.')
+ for(const segment of parts.slice(i)) expression=/^\d+$/.test(segment)?'(Name.num '+expression+' '+segment+')':'(Name.str '+expression+' '+JSON.stringify(segment)+')'
+ return {expression,guard:'  unless source.toString == '+JSON.stringify(source)+' do throwError "actual numeric source name mismatch"\n'}
+}
 // A common immutable stock PA receipt and compiled producer, with separate
 // raw and normalized fresh import groups. Every entry gets its own source
 // theorem check, actual type dependency list and zero-axiom theorem report.
@@ -36,10 +46,11 @@ export async function groupedCohort({stage,taskId,cohort,host,cases,description,
         | some c => c.type.getUsedConstants.toList ++ ((c.value? (allowOpaque := true)).map (fun v=>v.getUsedConstants.toList)).getD []
       peanlibSourceOccurs env src (next++rest) (seen.insert n)
 `
- function auditBlock([key,source,type,body],mode,deps){const proof=proofOf(key);return `run_cmd liftTermElabM do
+
+ function auditBlock([key,source,type,body],mode,deps){const proof=proofOf(key),ref=auditedSourceRef(source);return `run_cmd liftTermElabM do
   let env ← getEnv
-  let source := \`${source}
-  let proof := \`${proof}
+  let source := ${ref.expression}
+${ref.guard}  let proof := \`${proof}
   let some (.thmInfo raw) := env.find? source | throwError "actual source missing"
   let some (.thmInfo clean) := env.find? proof | throwError "saved theorem missing"
   if clean.value.getUsedConstants.contains source then throwError "actual source proof used"

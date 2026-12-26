@@ -1,0 +1,315 @@
+{
+  "boundary_functions_reviewed_not_parsed": {
+    "ExprNode.build_app": {
+      "byte_end_exclusive": 34932,
+      "byte_start": 34597,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "fn build_app(f: ExprId, a: ExprId, env: &impl NodeEnv) -> ExprNode {\n        let (nf, na) = (&env.e(f), &env.e(a));\n        let flags = nf.flags() | na.flags();\n        let lbr = nf.wider(na);\n        let sup = nf.support_for_parent() | na.support_for_parent();\n        Self::make(ExprKind::App, false, f.0, a.0, flags, lbr, sup)\n    }",
+      "sha256": "afcbb512faff375ab36b70d267b5de79679f517c93c36303c79d82a5101c9fac"
+    },
+    "ExprNode.build_binder": {
+      "byte_end_exclusive": 34464,
+      "byte_start": 34018,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "fn build_binder(\n        kind: ExprKind,\n        t: ExprId,\n        b: ExprId,\n        env: &impl NodeEnv,\n    ) -> ExprNode {\n        let (nt, nb) = (&env.e(t), &env.e(b));\n        let flags = nt.flags() | nb.flags();\n        let lbr = nt.loose_bvar_range().max(lbr_under(nb.loose_bvar_range()));\n        let sup = nt.support_for_parent() | support_under(nb.support_for_parent());\n        Self::make(kind, false, t.0, b.0, flags, lbr, sup)\n    }",
+      "sha256": "130244021c4449370ceb8b3c1a38aec28d40a5b073a287269dd4fa6327c95597"
+    },
+    "ExprNode.build_other": {
+      "byte_end_exclusive": 33826,
+      "byte_start": 30432,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "fn build_other(v: ExprView, env: &impl NodeEnv) -> (ExprNode, Cold) {\n        let none = Cold::default();\n        match v {\n            ExprView::BVar(i) => {\n                let lbr = i.saturating_add(1);\n                let sup = if i < SUPPORT_MAX_RANGE {\n                    1 << i\n                } else {\n                    SUPPORT_NONE\n                };\n                (Self::make(ExprKind::BVar, false, i, 0, 0, lbr, sup), none)\n            }\n            ExprView::FVar(f) => {\n                let own = f.0 & crate::FOREIGN_FVAR == 0;\n                let flags = HAS_FVAR | if own { HAS_OWN_FVAR } else { 0 };\n                (Self::make(ExprKind::FVar, false, f.0, 0, flags, 0, 0), none)\n            }\n            ExprView::MVar(m) => (\n                Self::make(ExprKind::MVar, false, m.0, 0, HAS_EXPR_MVAR, 0, 0),\n                none,\n            ),\n            ExprView::Sort(l) => {\n                let flags = level_flags_to_expr(env.level_info(l).1);\n                (Self::make(ExprKind::Sort, false, l.0, 0, flags, 0, 0), none)\n            }\n            ExprView::Const(c, ls) => {\n                let flags = level_flags_to_expr(env.levels_info(ls).1);\n                (\n                    Self::make(ExprKind::Const, false, c.0, ls.0, flags, 0, 0),\n                    none,\n                )\n            }\n            ExprView::App(f, a) => (Self::build_app(f, a, env), none),\n            ExprView::Lam(x, t, b, bi) => (\n                Self::build_binder(ExprKind::Lam, t, b, env),\n                Cold::binder(x, bi),\n            ),\n            ExprView::Pi(x, t, b, bi) => (\n                Self::build_binder(ExprKind::Pi, t, b, env),\n                Cold::binder(x, bi),\n            ),\n            ExprView::Let(x, t, val, b, nondep) => {\n                let (nt, nv, nb) = (&env.e(t), &env.e(val), &env.e(b));\n                let flags = nt.flags() | nv.flags() | nb.flags();\n                let lbr = nt.wider(nv).max(lbr_under(nb.loose_bvar_range()));\n                let n = Self::make(ExprKind::Let, nondep, t.0, val.0, flags, lbr, SUPPORT_NONE);\n                (n, Cold::let_(x, b))\n            }\n            ExprView::Nat(crate::NatValue::Small(v)) => (\n                Self::make(ExprKind::NatLit, false, v as u32, (v >> 32) as u32, 0, 0, 0),\n                none,\n            ),\n            ExprView::Nat(crate::NatValue::Big(id)) => {\n                (Self::make(ExprKind::NatLit, true, id.0, 0, 0, 0, 0), none)\n            }\n            ExprView::Str(s) => (Self::make(ExprKind::StrLit, false, s.0, 0, 0, 0, 0), none),\n            ExprView::MData(m, e) => {\n                let ne = &env.e(e);\n                let n = Self::make(\n                    ExprKind::MData,\n                    false,\n                    m.0,\n                    e.0,\n                    ne.flags(),\n                    ne.loose_bvar_range(),\n                    ne.support_for_parent(),\n                );\n                (n, none)\n            }\n            ExprView::Proj(s, i, e) => {\n                let ne = &env.e(e);\n                let n = Self::make(\n                    ExprKind::Proj,\n                    false,\n                    i,\n                    e.0,\n                    ne.flags(),\n                    ne.loose_bvar_range(),\n                    ne.support_for_parent(),\n                );\n                (n, Cold::proj(s))\n            }\n        }\n    }",
+      "sha256": "58b2d2289d70ce40a8a6276ede1a17c77cd10517dd8211679f451748b1c3a8fd"
+    },
+    "bulk.build_ids_with": {
+      "byte_end_exclusive": 23511,
+      "byte_start": 19355,
+      "file": "engines/slean-term/src/bulk.rs",
+      "rust": "fn build_ids_with<const READY: bool>(\n        &self,\n        ids: impl Iterator<Item = u32>,\n        hi: u32,\n        block: Option<(*const ExprNode, usize)>,\n        ready: u32,\n        left: &mut Left,\n    ) -> Result<(), String> {\n        let env = Env(&self.data);\n        let mut leaves = Vec::new();\n        // The cold fields of a `let` (its body, a child) and of a projection, written by the\n        // writers before the ids were published.\n        let colds = self\n            .data\n            .bulk_colds\n            .read()\n            .unwrap_or_else(|p| p.into_inner());\n        let cold = |id: u32| colds.get(&id).copied().unwrap_or_default();\n        if let Some((base, _)) = block {\n            // One contiguous block (`Store::reserve_exprs`): nodes are read and written\n            // in place, and children are read directly. (Prefetching the children of a node\n            // a little ahead cost 2.3 G instructions on Mathlib's export for no measured\n            // time: the builder keeps up with the parsers.)\n            let flat = FlatEnv { env, base };\n            let base = base.cast_mut();\n            for id in ids {\n                debug_assert!(id < hi, \"expression {id} is past the range\");\n                // SAFETY: `id < hi`, inside the block. Its writers are done (the Acquire\n                // load of `bulk_build_check`), and until `bulk_index_exprs_and_publish` only\n                // the thread building its range reads and writes it; its children are read\n                // once built (after the Acquire loads of the built bound, or this thread's\n                // own writes).\n                let raw = unsafe { *base.add(id as usize) };\n                let kind = raw.kind();\n                // An application (nine nodes in ten) and a binder (one in eight) are built\n                // without a view in between.\n                let node = if kind == ExprKind::App || kind == ExprKind::Lam || kind == ExprKind::Pi\n                {\n                    if raw.a.max(raw.b) >= id {\n                        return Err(format!(\"expression {id} refers to a later expression\"));\n                    }\n                    if READY && (left.waits_now(raw.a, ready) || left.waits_now(raw.b, ready)) {\n                        left.leave(id);\n                        continue;\n                    }\n                    if kind == ExprKind::App {\n                        ExprNode::build_app(ExprId(raw.a), ExprId(raw.b), &flat)\n                    } else {\n                        ExprNode::build_binder(kind, ExprId(raw.a), ExprId(raw.b), &flat)\n                    }\n                } else {\n                    // Any other node (one in twenty) out of line, so that the loop's registers\n                    // stay the applications' and binders'.\n                    match build_other::<READY>(id, &cold, &flat, &mut leaves, left, ready)? {\n                        Some(node) => node,\n                        None => continue,\n                    }\n                };\n                // SAFETY: as above.\n                unsafe { base.add(id as usize).write(node) };\n            }\n        } else {\n            for id in ids {\n                let Some(&raw) = self.data.exprs.try_get(id) else {\n                    return Err(format!(\"expression {id} is missing\"));\n                };\n                let c = if raw.has_cold() {\n                    cold(id)\n                } else {\n                    Cold::default()\n                };\n                let (kids, n) = kids_of(&raw, c, id)?;\n                if READY && kids[..n].iter().any(|&k| left.waits_now(k, ready)) {\n                    left.leave(id);\n                    continue;\n                }\n                if raw.kind().is_leaf() {\n                    leaves.push(id);\n                }\n                let node = ExprNode::build(raw.view(c), &env).0;\n                self.data.exprs.write(id, node);\n            }\n        }\n        if !leaves.is_empty() {\n            self.data\n                .bulk_leaves\n                .lock()\n                .unwrap_or_else(|p| p.into_inner())\n                .extend(leaves);\n        }\n        Ok(())\n    }",
+      "sha256": "b7e25160817f79f527206ad4cc2bad533d8a347852a7a8684574b9256b8f3274"
+    },
+    "bulk.kids_of": {
+      "byte_end_exclusive": 47291,
+      "byte_start": 46689,
+      "file": "engines/slean-term/src/bulk.rs",
+      "rust": "fn kids_of(raw: &ExprNode, cold: Cold, id: u32) -> Result<([u32; 3], usize), String> {\n    let (kids, n): ([u32; 3], usize) = match raw.kind() {\n        ExprKind::Hole => return Err(format!(\"expression {id} is missing\")),\n        ExprKind::App | ExprKind::Lam | ExprKind::Pi => ([raw.a, raw.b, 0], 2),\n        ExprKind::Let => ([raw.a, raw.b, cold.y], 3),\n        ExprKind::Proj | ExprKind::MData => ([raw.b, 0, 0], 1),\n        _ => ([0, 0, 0], 0),\n    };\n    if kids[..n].iter().any(|&k| k >= id) {\n        return Err(format!(\"expression {id} refers to a later expression\"));\n    }\n    Ok((kids, n))\n}",
+      "sha256": "e775f96a530613034ad9ec070037cef8bbd579a40ceab14f796dd105a4220824"
+    },
+    "reject": {
+      "byte_end_exclusive": 11396,
+      "byte_start": 11279,
+      "file": "engines/slean-kernel/src/error.rs",
+      "rust": "fn reject<T>(msg: impl Into<String>) -> R<T> {\n    Err(Box::new(KernelError::Reject(Exception::Other(msg.into()))))\n}",
+      "sha256": "e6f49e887b0131f073fc1bf40da9241eb154c97517e65311f28d2422a30d5377"
+    },
+    "reject_as": {
+      "byte_end_exclusive": 11542,
+      "byte_start": 11432,
+      "file": "engines/slean-kernel/src/error.rs",
+      "rust": "fn reject_as<T>(r: Rejection) -> R<T> {\n    Err(Box::new(KernelError::Reject(Exception::Held(Box::new(r)))))\n}",
+      "sha256": "732a26ffc9d0469c02a681730c96e69fecf97274f8214bb4e8e4b8c604a2b65b"
+    }
+  },
+  "build_other_complete_bytes": {
+    "bytes": 3394,
+    "end_exclusive": 33826,
+    "sha256": "58b2d2289d70ce40a8a6276ede1a17c77cd10517dd8211679f451748b1c3a8fd",
+    "start": 30432
+  },
+  "constants": {
+    "BITS_EXTRA": 16,
+    "FOREIGN_FVAR": 2147483648,
+    "HAS_EXPR_MVAR": 2,
+    "HAS_FVAR": 1,
+    "HAS_LEVEL_MVAR": 4,
+    "HAS_LEVEL_PARAM": 8,
+    "HAS_OWN_FVAR": 32,
+    "LARGE_RANGE": 2147483648,
+    "LBR_LARGE": 65535,
+    "LEVEL_HAS_MVAR": 2,
+    "LEVEL_HAS_PARAM": 1,
+    "SUPPORT_MAX_RANGE": 31,
+    "SUPPORT_NONE": 4294967295
+  },
+  "functions": {
+    "appRust": {
+      "byte_end_exclusive": 31848,
+      "byte_start": 31777,
+      "bytes": 71,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "ExprView::App(f, a) => (Self::build_app(f, a, env), none),\n            ",
+      "sha256": "c6826302d170ff14c1de0aed85eb446b20e046f93ba819099f8f1be15532b4e8"
+    },
+    "binderRust": {
+      "byte_end_exclusive": 34464,
+      "byte_start": 34018,
+      "bytes": 446,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "fn build_binder(\n        kind: ExprKind,\n        t: ExprId,\n        b: ExprId,\n        env: &impl NodeEnv,\n    ) -> ExprNode {\n        let (nt, nb) = (&env.e(t), &env.e(b));\n        let flags = nt.flags() | nb.flags();\n        let lbr = nt.loose_bvar_range().max(lbr_under(nb.loose_bvar_range()));\n        let sup = nt.support_for_parent() | support_under(nb.support_for_parent());\n        Self::make(kind, false, t.0, b.0, flags, lbr, sup)\n    }",
+      "sha256": "130244021c4449370ceb8b3c1a38aec28d40a5b073a287269dd4fa6327c95597"
+    },
+    "bvarRust": {
+      "byte_end_exclusive": 30898,
+      "byte_start": 30568,
+      "bytes": 330,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "ExprView::BVar(i) => {\n                let lbr = i.saturating_add(1);\n                let sup = if i < SUPPORT_MAX_RANGE {\n                    1 << i\n                } else {\n                    SUPPORT_NONE\n                };\n                (Self::make(ExprKind::BVar, false, i, 0, 0, lbr, sup), none)\n            }\n            ",
+      "sha256": "7ae5fbc80f3b7246eda47ede7173d01bced763cc6f9d3742b411768cbb3c51b4"
+    },
+    "checkRust": {
+      "byte_end_exclusive": 4264,
+      "byte_start": 3569,
+      "bytes": 695,
+      "file": "engines/slean-kernel/src/nbe/decl.rs",
+      "rust": "fn check_closed(&self, n: NameId, e: ExprId) -> R<()> {\n        if e == ExprId::NONE {\n            return reject(format!(\n                \"declaration '{}' is missing a required expression\",\n                self.name_str(n)\n            ));\n        }\n        let node = self.ex(e);\n        if node.has_mvar() {\n            return reject_as(Rejection::closed(Detail::DeclHasMVars(n, e)));\n        }\n        if node.has_fvar() {\n            return reject_as(Rejection::closed(Detail::DeclHasFVars(n, e)));\n        }\n        // The first thing `infer_type_core` asks of it.\n        if node.loose_bvar_range() > 0 {\n            return reject(super::terms::LOOSE_BVARS);\n        }\n        Ok(())\n    }",
+      "sha256": "3e6e592e47ca7c584670fd5a484d82925366dc09143275709e1e61b25d8da222"
+    },
+    "constRust": {
+      "byte_end_exclusive": 31777,
+      "byte_start": 31509,
+      "bytes": 268,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "ExprView::Const(c, ls) => {\n                let flags = level_flags_to_expr(env.levels_info(ls).1);\n                (\n                    Self::make(ExprKind::Const, false, c.0, ls.0, flags, 0, 0),\n                    none,\n                )\n            }\n            ",
+      "sha256": "514b8cadf345f5b6a02713fe0b3fff126ec2b7739eca5aca75ccc9e52c444b7a"
+    },
+    "dispatchRust": {
+      "byte_end_exclusive": 30358,
+      "byte_start": 30135,
+      "bytes": 223,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "fn build(v: ExprView, env: &impl NodeEnv) -> (ExprNode, Cold) {\n        match v {\n            ExprView::App(f, a) => (Self::build_app(f, a, env), Cold::default()),\n            _ => Self::build_other(v, env),\n        }\n    }",
+      "sha256": "c3a04770970413094f1f28f9c6895034e4efd1970cb6d486500df4f37aa70f9f"
+    },
+    "flagsRust": {
+      "byte_end_exclusive": 23384,
+      "byte_start": 23314,
+      "bytes": 70,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "fn flags(&self) -> u8 {\n        self.bits & (0xF | HAS_OWN_FVAR)\n    }",
+      "sha256": "970fbf2237517490326718b1fd6a6e74a4bb0f2bc2c8db186d6867f304e72c0a"
+    },
+    "fvarRust": {
+      "byte_end_exclusive": 31159,
+      "byte_start": 30898,
+      "bytes": 261,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "ExprView::FVar(f) => {\n                let own = f.0 & crate::FOREIGN_FVAR == 0;\n                let flags = HAS_FVAR | if own { HAS_OWN_FVAR } else { 0 };\n                (Self::make(ExprKind::FVar, false, f.0, 0, flags, 0, 0), none)\n            }\n            ",
+      "sha256": "e7d28b45930a2f33dc765bfee7d21cff89e58bfc58a2509e7f99d033f31b1c5b"
+    },
+    "hasFvarRust": {
+      "byte_end_exclusive": 23533,
+      "byte_start": 23462,
+      "bytes": 71,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "fn has_fvar(&self) -> bool {\n        self.flags() & HAS_FVAR != 0\n    }",
+      "sha256": "3eb6aac922c64840447f9e40e3c81da9a9cdac02358ab8dddf3914bc7cef916e"
+    },
+    "hasMvarRust": {
+      "byte_end_exclusive": 24265,
+      "byte_start": 24170,
+      "bytes": 95,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "fn has_mvar(&self) -> bool {\n        self.flags() & (HAS_EXPR_MVAR | HAS_LEVEL_MVAR) != 0\n    }",
+      "sha256": "96b122d0a8c135cbcac896ac459c551ff5083040df37393551e0174c19688dd6"
+    },
+    "lamRust": {
+      "byte_end_exclusive": 32006,
+      "byte_start": 31848,
+      "bytes": 158,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "ExprView::Lam(x, t, b, bi) => (\n                Self::build_binder(ExprKind::Lam, t, b, env),\n                Cold::binder(x, bi),\n            ),\n            ",
+      "sha256": "6a25cd07e44f1c02cd68ac7e3464cde9d63f3a73be9ac7662e623ba957bf38c5"
+    },
+    "letRust": {
+      "byte_end_exclusive": 32580,
+      "byte_start": 32162,
+      "bytes": 418,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "ExprView::Let(x, t, val, b, nondep) => {\n                let (nt, nv, nb) = (&env.e(t), &env.e(val), &env.e(b));\n                let flags = nt.flags() | nv.flags() | nb.flags();\n                let lbr = nt.wider(nv).max(lbr_under(nb.loose_bvar_range()));\n                let n = Self::make(ExprKind::Let, nondep, t.0, val.0, flags, lbr, SUPPORT_NONE);\n                (n, Cold::let_(x, b))\n            }\n            ",
+      "sha256": "ad774b2ccd93c6133e90c5373c31eaefa6f664f465cf591b1044edb677598ce2"
+    },
+    "levelFlagsRust": {
+      "byte_end_exclusive": 20405,
+      "byte_start": 20203,
+      "bytes": 202,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "fn level_flags_to_expr(f: u8) -> u8 {\n    let mut r = 0;\n    if f & LEVEL_HAS_PARAM != 0 {\n        r |= HAS_LEVEL_PARAM;\n    }\n    if f & LEVEL_HAS_MVAR != 0 {\n        r |= HAS_LEVEL_MVAR;\n    }\n    r\n}",
+      "sha256": "9496b0ac9a51b92fb1d27e78f7918398a62bec133c818d1cda0f3af0fb192186"
+    },
+    "makeRust": {
+      "byte_end_exclusive": 18156,
+      "byte_start": 17295,
+      "bytes": 861,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "fn make(\n        kind: ExprKind,\n        extra: bool,\n        a: u32,\n        b: u32,\n        flags: u8,\n        lbr: u32,\n        sup: u32,\n    ) -> ExprNode {\n        let sup = if lbr >= u32::from(LBR_LARGE) {\n            if lbr < LARGE_RANGE {\n                LARGE_RANGE | lbr\n            } else {\n                SUPPORT_NONE\n            }\n        } else if kind == ExprKind::Let {\n            SUPPORT_NONE\n        } else if lbr == 0 {\n            // A closed term reads no variable, whatever its children keep.\n            0\n        } else if lbr <= SUPPORT_MAX_RANGE {\n            sup\n        } else {\n            SUPPORT_NONE\n        };\n        ExprNode {\n            kind,\n            bits: flags | if extra { BITS_EXTRA } else { 0 },\n            lbr: lbr.min(u32::from(LBR_LARGE)) as u16,\n            a,\n            b,\n            sup,\n        }\n    }",
+      "sha256": "900ceca0d63d73b8820a0e2393a71b60c8c56a740a3cb7f90f8b561642740137"
+    },
+    "mdataRust": {
+      "byte_end_exclusive": 33411,
+      "byte_start": 33007,
+      "bytes": 404,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "ExprView::MData(m, e) => {\n                let ne = &env.e(e);\n                let n = Self::make(\n                    ExprKind::MData,\n                    false,\n                    m.0,\n                    e.0,\n                    ne.flags(),\n                    ne.loose_bvar_range(),\n                    ne.support_for_parent(),\n                );\n                (n, none)\n            }\n            ",
+      "sha256": "20a5abf2dadf04763d0ebaa7b13c4b03930d203f6e375d87ba0b360bdc87d742"
+    },
+    "mvarRust": {
+      "byte_end_exclusive": 31311,
+      "byte_start": 31159,
+      "bytes": 152,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "ExprView::MVar(m) => (\n                Self::make(ExprKind::MVar, false, m.0, 0, HAS_EXPR_MVAR, 0, 0),\n                none,\n            ),\n            ",
+      "sha256": "740a89db2b9547a9247e37ca434636f1691a44e10b2c1c78f7d97dd6d998d8fd"
+    },
+    "natBigRust": {
+      "byte_end_exclusive": 32913,
+      "byte_start": 32765,
+      "bytes": 148,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "ExprView::Nat(crate::NatValue::Big(id)) => {\n                (Self::make(ExprKind::NatLit, true, id.0, 0, 0, 0, 0), none)\n            }\n            ",
+      "sha256": "c975326420f0af1870e9ca08e79c0e79ee8f536c7e3c8efecf7b3fb017337292"
+    },
+    "natSmallRust": {
+      "byte_end_exclusive": 32765,
+      "byte_start": 32580,
+      "bytes": 185,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "ExprView::Nat(crate::NatValue::Small(v)) => (\n                Self::make(ExprKind::NatLit, false, v as u32, (v >> 32) as u32, 0, 0, 0),\n                none,\n            ),\n            ",
+      "sha256": "82c977f2e668eeeffe194a3c9f5d89ec1979ac92a1a904bab09c3972a294f403"
+    },
+    "parentRust": {
+      "byte_end_exclusive": 17097,
+      "byte_start": 17005,
+      "bytes": 92,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "fn support_for_parent(&self) -> u32 {\n        if self.lbr == 0 { 0 } else { self.sup }\n    }",
+      "sha256": "1e5cac293f9293e7accda9893a3fe56316b4e187f3ce450434d77ad7aafbaee6"
+    },
+    "piRust": {
+      "byte_end_exclusive": 32162,
+      "byte_start": 32006,
+      "bytes": 156,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "ExprView::Pi(x, t, b, bi) => (\n                Self::build_binder(ExprKind::Pi, t, b, env),\n                Cold::binder(x, bi),\n            ),\n            ",
+      "sha256": "8a40e4da698b22af0bc78781236121bb3be42e73bf8618ef82270b313a2f42bc"
+    },
+    "prefixRust": {
+      "byte_end_exclusive": 30568,
+      "byte_start": 30432,
+      "bytes": 136,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "fn build_other(v: ExprView, env: &impl NodeEnv) -> (ExprNode, Cold) {\n        let none = Cold::default();\n        match v {\n            ",
+      "sha256": "90e98c389d23ed0b76e2705cd37e577db20e237eede269b06e5f60caa0c0125e"
+    },
+    "projRust": {
+      "byte_end_exclusive": 33826,
+      "byte_start": 33411,
+      "bytes": 415,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "ExprView::Proj(s, i, e) => {\n                let ne = &env.e(e);\n                let n = Self::make(\n                    ExprKind::Proj,\n                    false,\n                    i,\n                    e.0,\n                    ne.flags(),\n                    ne.loose_bvar_range(),\n                    ne.support_for_parent(),\n                );\n                (n, Cold::proj(s))\n            }\n        }\n    }",
+      "sha256": "0d7edefcba37501194a1085344e6271f9d376028651fd773d76a26b87c7cfe8c"
+    },
+    "rangeRust": {
+      "byte_end_exclusive": 22842,
+      "byte_start": 22605,
+      "bytes": 237,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "fn loose_bvar_range(&self) -> u32 {\n        if self.lbr != LBR_LARGE {\n            u32::from(self.lbr)\n        } else if self.sup != SUPPORT_NONE {\n            self.sup & !LARGE_RANGE\n        } else {\n            u32::MAX\n        }\n    }",
+      "sha256": "1881ac0f20b7bf31ad58b7f0c4a2b2ef1760ea1248f336004fcc4380f0382640"
+    },
+    "sortRust": {
+      "byte_end_exclusive": 31509,
+      "byte_start": 31311,
+      "bytes": 198,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "ExprView::Sort(l) => {\n                let flags = level_flags_to_expr(env.level_info(l).1);\n                (Self::make(ExprKind::Sort, false, l.0, 0, flags, 0, 0), none)\n            }\n            ",
+      "sha256": "4e710daabf4c4f1615c6e4b8c1b3bf837b0214d99cb48b8aee84845d6cb518e8"
+    },
+    "strRust": {
+      "byte_end_exclusive": 33007,
+      "byte_start": 32913,
+      "bytes": 94,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "ExprView::Str(s) => (Self::make(ExprKind::StrLit, false, s.0, 0, 0, 0, 0), none),\n            ",
+      "sha256": "65e39f010acabc9a754c18c8e8f4e9da14ec26141e0fd3004501eb02cbd82805"
+    },
+    "supUnderRust": {
+      "byte_end_exclusive": 15623,
+      "byte_start": 15541,
+      "bytes": 82,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "fn support_under(x: u32) -> u32 {\n    if x == SUPPORT_NONE { x } else { x >> 1 }\n}",
+      "sha256": "d7a1848f2f172515123978838b37c953d27eb5ff2e82401ccf14c67c32d3d55e"
+    },
+    "underRust": {
+      "byte_end_exclusive": 15456,
+      "byte_start": 15345,
+      "bytes": 111,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "fn lbr_under(k: u32) -> u32 {\n    if k == u32::MAX {\n        k\n    } else {\n        k.saturating_sub(1)\n    }\n}",
+      "sha256": "8834bf2b0285ce949d5970f516a8e0b3b6e15271c5e7eeca8eb1263340bbdf9b"
+    },
+    "widerRust": {
+      "byte_end_exclusive": 16857,
+      "byte_start": 16660,
+      "bytes": 197,
+      "file": "engines/slean-term/src/node.rs",
+      "rust": "fn wider(&self, o: &ExprNode) -> u32 {\n        match self.lbr.max(o.lbr) {\n            LBR_LARGE => self.loose_bvar_range().max(o.loose_bvar_range()),\n            k => u32::from(k),\n        }\n    }",
+      "sha256": "6e9147a6df0b7b69b31dbf7315de8a9c27e4c7730723f36a998c4678991b880a"
+    }
+  },
+  "generated_lean_sha256": {
+    "ExactBuild.lean": "fe8d14cc4f27c3522db9282a8df8b62916a9de65c630237cd2bf9d62512e1192",
+    "ExactClosed.lean": "645c297f8284cb3660cb009adc046cae2999e343a340b65a2149804483c153d4",
+    "ExactDispatch.lean": "018738189b3c3c8354c9ed67e5406e31b12e86448afa4e24f27ba4a62e65d471",
+    "ExactOther.lean": "855361018f533e412c7c88d9d40db299904033ff75aa4a44b387518e59d4edc0",
+    "ExactWords.lean": "ef41e0242f27656b571e27e865ac8113e3c938cd152775e7c3f80d15aaa71647"
+  },
+  "pin": "a4a914958b8daf0f66f02625f6a7455b61d6ac00",
+  "source_files": {
+    "engines/slean-kernel/src/error.rs": "50011a6a16d85bf48f5b08a181dcfb7c9145661ec55c25461f8f2fe7ae98368d",
+    "engines/slean-kernel/src/nbe/decl.rs": "2a5be9e17d56036d4dbf70d6e02df4041d73336553bb1df29742c8e8ad0c8393",
+    "engines/slean-term/src/bulk.rs": "2769db2e6ed95df9a5884f0abed82399c304e81955b96c88df395bc702d7e5dd",
+    "engines/slean-term/src/ids.rs": "b48f446b3e497835105db3b07df4e35cb9c55b82bed93c6b60bf6a7fd7d17dc1",
+    "engines/slean-term/src/node.rs": "ea946204bef5deb0e4cf844a4a05f82c5166603a30024a74794ed94b83bbd523"
+  }
+}

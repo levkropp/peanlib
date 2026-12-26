@@ -1,0 +1,2 @@
+import fs from 'fs';import {run,here,read} from '../../tools/environment.mjs';
+const p='.work/binary-cast-extra83/',d=here(p);for(let row of JSON.parse(read(p+'rows.json'))){try{let f='Check_'+row.key+'.lean',report=run('lean',[f],{cwd:d,env:process.env});fs.writeFileSync(d+'/'+f.replace('.lean','.log'),report);console.log('EXACT',row.src,report.trim().split('\n')[0])}catch(e){console.log('MISS',row.src,String(e).slice(-800));process.exitCode=1}}

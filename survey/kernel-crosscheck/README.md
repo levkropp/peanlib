@@ -499,3 +499,12 @@ Source-parsed branches compose with the previous closure guard through arbitrary
 logical sparse publication replay. All 69 audit lines independently match stock
 Lean, including 15 new results. Other shape disjunctions, actual runtime memory,
 compiled source equivalence and full kernel safety remain separate obligations.
+
+[M51 all parsed expression-shape builders](refinement-m51-parsed-all-shape-metadata/README.md)
+checks the pinned complete build_other source and dispatcher as contiguous
+actual byte spans with parsed branch metadata. The universal theorem composes
+all source-shape local pack formulas, actual parsed helper calls and closure
+guard through checked sparse publication from all holes, including the
+private representation-bit projection. All 103 stock audit lines match an
+independent rebuild (34 new local results). Actual native ID/level-table
+readback, allocation/concurrency and compiler correspondence remain open.

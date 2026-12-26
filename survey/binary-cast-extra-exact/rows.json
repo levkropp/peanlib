@@ -1,0 +1,61 @@
+[
+  {
+    "src": "PosNum.to_nat_to_int",
+    "key": "pNatInt",
+    "normalized": true,
+    "sig": "∀ (a : PosNum), Int.ofNat (pVal a)=pInt a"
+  },
+  {
+    "src": "Num.to_nat_to_int",
+    "key": "nNatInt",
+    "normalized": true,
+    "sig": "∀ (a : Num), Int.ofNat (nVal a)=@castNum Int ⟨Int.ofNat 1⟩ ⟨Int.add⟩ ⟨Int.ofNat 0⟩ a"
+  },
+  {
+    "src": "PosNum.sub'_one",
+    "key": "pSubOne",
+    "normalized": false
+  },
+  {
+    "src": "PosNum.one_sub'",
+    "key": "pOneSub",
+    "normalized": false
+  },
+  {
+    "src": "ZNum.bit0_of_bit0",
+    "key": "zBit0",
+    "normalized": false
+  },
+  {
+    "src": "ZNum.bit1_of_bit1",
+    "key": "zBit1",
+    "normalized": false
+  },
+  {
+    "src": "ZNum.add_zero",
+    "key": "zAddZero",
+    "normalized": false
+  },
+  {
+    "src": "ZNum.add_one",
+    "key": "zAddOne",
+    "normalized": false
+  },
+  {
+    "src": "PosNum.cast_to_znum",
+    "key": "pCastZEq",
+    "normalized": false
+  },
+  {
+    "src": "ZNum.ofInt'_eq",
+    "key": "ofIntEq",
+    "normalized": true,
+    "sig": "∀ (a:Int), ofIntClean a=intCastClean a"
+  },
+  {
+    "src": "ZNum.of_nat_toZNumNeg",
+    "key": "negToZ",
+    "normalized": true,
+    "sig": "∀ (n:Nat), (ofNatClean n).toZNumNeg=ZNum.zNeg (intCastClean (Int.ofNat n))"
+  }
+]
