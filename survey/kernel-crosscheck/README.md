@@ -659,3 +659,57 @@ Fifteen new modules and 70 dependency audit lines independently rebuilt, 1,037
 cumulative source-model audits (through M69: complete clean replay; M70/M71:
 independent new-module replay). No source Quot.sound credit and no complete
 native-kernel or executable correspondence claim.
+
+[M72–M75 completed quotient-selection and restricted reduction model](refinement-m75-quot-primitive/README.md)
+adds [spine selection](refinement-m72-quot-select-complete/README.md),
+[typed cold head normalization](refinement-m73-quot-major-whnf/README.md),
+[dependent transport](refinement-m74-quot-major-transport/README.md), and
+concrete independently checked quotient reductions. Forty-seven additional
+source-model statements are recorded with stock dependency audit logs.
+
+[M76–M78 segmented representations and slot-level correspondence](refinement-m78-idtable/README.md)
+adds [segmented arena selection](refinement-m76-quot-arena/README.md),
+[representation-preserving append](refinement-m77-quot-alloc/README.md), and
+restricted exact lookup/intern/growth correspondence. Sixty-seven further
+source-model statements were audited with official stock Lean, cumulative
+1,151. Their standard metatheory assumptions are disclosed; this is not a
+full native executable verification.
+
+[M79 paired-word storage representation](refinement-m79-paired-word-storage/README.md)
+adds fourteen independently replayed statements connecting bounded contiguous
+word-array reads and writes to the abstract slot representation, including
+exact bounded probe equality under a capacity-closed index advance, plus
+lossless encode/read roundtrip and write/re-encoding correspondence. One
+probe correspondence theorem is axiom-free; the remaining source-model
+proofs disclose their standard metatheory dependencies. Cumulative 1,165
+audited source-model statements. The actual native Rust execution and
+compiled executable refinement, complete unrestricted kernel conversion
+and validation, and the full no-axiom target boundary still remain open.
+Stock Lean remains the sole production verification gate.
+
+## Native verification gate
+
+The production switch requires a different claim from the incremental
+source-model results above. For a pinned slean build, every successful
+check of a specific Peanis artifact must imply that the same artifact and
+original target were accepted by a formally sound checking semantics, with
+its complete declaration dependencies satisfying the intended no-axiom
+policy. Rejected valid artifacts are permitted for this soundness direction.
+
+The proof must link the real input decoder and executable operations to the
+abstract representation, then link every used inference and reduction to
+the independently specified typing and equality judgments. The proof must
+cover the actual runtime representation and trusted compilation boundary,
+not merely a hand-translated pure model or matching benchmark outputs. The
+current model lemmas are reusable toward this obligation, but they do not
+yet discharge it.
+
+The [Lean4Lean project](https://arxiv.org/abs/2403.14064) provides an independent
+declarative reference for many of these relations. The
+[official external-kernel overview](https://lean-lang.org/doc/reference/latest/External-Kernels/)
+also records the formal soundness result for con-leche. Neither result by
+itself verifies slean’s distinct native implementation. Aeneas’s
+[documented Rust translation scope](https://github.com/AeneasVerif/aeneas)
+is a possible method for safe sequential Rust fragments, not a turnkey
+proof of all native runtime behavior. These are reference approaches, not
+new production dependencies or authorization to switch verifiers.
