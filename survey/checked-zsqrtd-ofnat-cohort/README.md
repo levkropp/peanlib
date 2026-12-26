@@ -1,0 +1,7 @@
+# Natural-literal coordinates in signed quadratic integers
+
+Two complete original Mathlib source statements, `Zsqrtd.re_ofNat` and `Zsqrtd.im_ofNat`, under the original `n.AtLeastTwo` instance binder. The PA task and previously checked signed-coordinate interpretation in `../checked-quadratic-projection-structured-cohort/evidence/` are reused unchanged; the new source-specific saved proofs use `Replay.exportedNegative` directly and then decode the signed coordinate equality. The full original raw statement, including the instance binder, passes Lean `Kernel.isDefEq` and a fresh `Kernel.check` typed-let assignment. Both saved proofs have no axiom dependencies; the unchanged original Mathlib raw types depend on `propext`.
+
+The fresh checks recursively traverse declaration types and bodies, including opaque theorem bodies, require `Replay.exportedNegative`, `Replay.verified`, `Replay.certificate`, and `Replay.target`, and reject any use of the source theorem. The `canonical.txt` files are the actual independent raw-dependency/zero-axiom reports. The `audit.txt` files record a prior run of the same checked predicates with verbose traversal diagnostics. No new certificate or prior theorem source is reconstructed; one previously checked canonical PA receipt serves both exact source slots.
+
+Run `node survey/checked-zsqrtd-ofnat-cohort/verify.mjs` from the repository root with the pinned Mathlib workspace and Lean 4.33.1, as in the other proof cohorts.
