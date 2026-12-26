@@ -695,6 +695,14 @@ hashes are pinned; previously verified declarations are not counted twice.
 Cumulative 1,170 audited source-model statements. The native execution and
 trusted compilation correspondence remains open; production remains stock.
 
+[M81 paired rehash refinement](refinement-m81-paired-rehash/README.md)
+adds five checked mathematical theorems connecting actual prior modeled
+rehash and growth definitions to the explicit paired-word array, including
+empty-pair handling, complete finite reinsertion, representation and exact
+new word count. Cumulative 1,175 audited source-model statements. Actual
+Rust allocation/runtime/compiler and full acceptance soundness remain open;
+production stays stock Lean.
+
 ## Native verification gate
 
 The production switch requires a different claim from the incremental

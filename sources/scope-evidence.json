@@ -550837,6 +550837,1247 @@
         }
       },
       "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} [DecidableEq V] {x a b:V} (p:G.Walk a b) (h:x∈p.support),dCount x (takeUntilCF p x h).support=1"
+    },
+    {
+      "source": "SimpleGraph.Walk.support_rotate",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-rotate",
+      "arithmeticStatement": "Actual native finite closed walk rotation at first-hit vertex. PA modulo selection and checked finite split/concatenation give full native cyclic support/dart/edge list witnesses, length and membership invariance, no quotient swaps.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_12f7b92bc9aac875",
+      "bridgeFile": "survey/finite-data/walk-rotate/receipt/GroupedPort.lean",
+      "bridgeSHA256": "9703b67ab9add9c3cec303a56adf7a97f6ca013b2cae44e495dbcabba634586e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-rotate/receipt/Replay.lean",
+          "sha256": "f7e1197b748d876828ea31ee970156470e016fc97dfccdfef36b4ed309e8e8be",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-rotate/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-rotate/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-rotate/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-rotate/receipt/Replay.lean",
+        "task_sha256": "9c725b63fdc5f3ffb164f2509de78ee43e04a297ab150a267f66adead040bf95",
+        "proof_sha256": "27b093052f093fd30f6bc1bf32932c1088bb21d803a3e46f857612c755f458f7",
+        "replay_sha256": "f7e1197b748d876828ea31ee970156470e016fc97dfccdfef36b4ed309e8e8be",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_12f7b92bc9aac875",
+          "comparison_path": "survey/finite-data/walk-rotate/receipt/GroupedPort.lean",
+          "comparison_sha256": "9703b67ab9add9c3cec303a56adf7a97f6ca013b2cae44e495dbcabba634586e",
+          "fresh_import_path": "survey/finite-data/walk-rotate/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "0f7f9acc607ea1c30428cfa5a7831e11d4faf9a41838cc6e391fbe0a209dab7c",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a:V} [DecidableEq V] (p:G.Walk a a) (x:V) (h:x∈p.support),(rotateCF p x h).support.tail.IsRotated p.support.tail",
+          "fresh_import_report_path": "survey/finite-data/walk-rotate/receipt/ExactImport-walk_index_12f7b92bc9aac875.log",
+          "fresh_import_report_sha256": "833b3d6b3bc0527a8065613519c57ddcb426de5786a1faff12cd3040b114fbf1"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a:V} [DecidableEq V] (p:G.Walk a a) (x:V) (h:x∈p.support),(rotateCF p x h).support.tail.IsRotated p.support.tail"
+    },
+    {
+      "source": "SimpleGraph.Walk.mem_support_rotate_iff",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-rotate",
+      "arithmeticStatement": "Actual native finite closed walk rotation at first-hit vertex. PA modulo selection and checked finite split/concatenation give full native cyclic support/dart/edge list witnesses, length and membership invariance, no quotient swaps.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_acd13c4d81b20d64",
+      "bridgeFile": "survey/finite-data/walk-rotate/receipt/GroupedPort.lean",
+      "bridgeSHA256": "9703b67ab9add9c3cec303a56adf7a97f6ca013b2cae44e495dbcabba634586e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-rotate/receipt/Replay.lean",
+          "sha256": "f7e1197b748d876828ea31ee970156470e016fc97dfccdfef36b4ed309e8e8be",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-rotate/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-rotate/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-rotate/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-rotate/receipt/Replay.lean",
+        "task_sha256": "9c725b63fdc5f3ffb164f2509de78ee43e04a297ab150a267f66adead040bf95",
+        "proof_sha256": "27b093052f093fd30f6bc1bf32932c1088bb21d803a3e46f857612c755f458f7",
+        "replay_sha256": "f7e1197b748d876828ea31ee970156470e016fc97dfccdfef36b4ed309e8e8be",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_acd13c4d81b20d64",
+          "comparison_path": "survey/finite-data/walk-rotate/receipt/GroupedPort.lean",
+          "comparison_sha256": "9703b67ab9add9c3cec303a56adf7a97f6ca013b2cae44e495dbcabba634586e",
+          "fresh_import_path": "survey/finite-data/walk-rotate/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "0f7f9acc607ea1c30428cfa5a7831e11d4faf9a41838cc6e391fbe0a209dab7c",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a y:V} [DecidableEq V] (p:G.Walk a a) (x:V) (h:x∈p.support),y∈(rotateCF p x h).support↔y∈p.support",
+          "fresh_import_report_path": "survey/finite-data/walk-rotate/receipt/ExactImport-walk_index_acd13c4d81b20d64.log",
+          "fresh_import_report_sha256": "889c776f66f5c9f3bcd10df3923dba4572727a8603b17c811e4cc93f4cc4b694"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a y:V} [DecidableEq V] (p:G.Walk a a) (x:V) (h:x∈p.support),y∈(rotateCF p x h).support↔y∈p.support"
+    },
+    {
+      "source": "SimpleGraph.Walk.rotate_darts",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-rotate",
+      "arithmeticStatement": "Actual native finite closed walk rotation at first-hit vertex. PA modulo selection and checked finite split/concatenation give full native cyclic support/dart/edge list witnesses, length and membership invariance, no quotient swaps.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_adcdac0e2c9247e1",
+      "bridgeFile": "survey/finite-data/walk-rotate/receipt/GroupedPort.lean",
+      "bridgeSHA256": "9703b67ab9add9c3cec303a56adf7a97f6ca013b2cae44e495dbcabba634586e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-rotate/receipt/Replay.lean",
+          "sha256": "f7e1197b748d876828ea31ee970156470e016fc97dfccdfef36b4ed309e8e8be",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-rotate/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-rotate/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-rotate/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-rotate/receipt/Replay.lean",
+        "task_sha256": "9c725b63fdc5f3ffb164f2509de78ee43e04a297ab150a267f66adead040bf95",
+        "proof_sha256": "27b093052f093fd30f6bc1bf32932c1088bb21d803a3e46f857612c755f458f7",
+        "replay_sha256": "f7e1197b748d876828ea31ee970156470e016fc97dfccdfef36b4ed309e8e8be",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_adcdac0e2c9247e1",
+          "comparison_path": "survey/finite-data/walk-rotate/receipt/GroupedPort.lean",
+          "comparison_sha256": "9703b67ab9add9c3cec303a56adf7a97f6ca013b2cae44e495dbcabba634586e",
+          "fresh_import_path": "survey/finite-data/walk-rotate/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "0f7f9acc607ea1c30428cfa5a7831e11d4faf9a41838cc6e391fbe0a209dab7c",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a:V} [DecidableEq V] (p:G.Walk a a) (x:V) (h:x∈p.support),(rotateCF p x h).darts.IsRotated p.darts",
+          "fresh_import_report_path": "survey/finite-data/walk-rotate/receipt/ExactImport-walk_index_adcdac0e2c9247e1.log",
+          "fresh_import_report_sha256": "c4c61abd50ea8f9c198bb896179bb8785b5335485f0d240605e5f1ad312cad37"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a:V} [DecidableEq V] (p:G.Walk a a) (x:V) (h:x∈p.support),(rotateCF p x h).darts.IsRotated p.darts"
+    },
+    {
+      "source": "SimpleGraph.Walk.rotate_edges",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-rotate",
+      "arithmeticStatement": "Actual native finite closed walk rotation at first-hit vertex. PA modulo selection and checked finite split/concatenation give full native cyclic support/dart/edge list witnesses, length and membership invariance, no quotient swaps.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_f581751861c1e54a",
+      "bridgeFile": "survey/finite-data/walk-rotate/receipt/GroupedPort.lean",
+      "bridgeSHA256": "9703b67ab9add9c3cec303a56adf7a97f6ca013b2cae44e495dbcabba634586e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-rotate/receipt/Replay.lean",
+          "sha256": "f7e1197b748d876828ea31ee970156470e016fc97dfccdfef36b4ed309e8e8be",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-rotate/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-rotate/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-rotate/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-rotate/receipt/Replay.lean",
+        "task_sha256": "9c725b63fdc5f3ffb164f2509de78ee43e04a297ab150a267f66adead040bf95",
+        "proof_sha256": "27b093052f093fd30f6bc1bf32932c1088bb21d803a3e46f857612c755f458f7",
+        "replay_sha256": "f7e1197b748d876828ea31ee970156470e016fc97dfccdfef36b4ed309e8e8be",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_f581751861c1e54a",
+          "comparison_path": "survey/finite-data/walk-rotate/receipt/GroupedPort.lean",
+          "comparison_sha256": "9703b67ab9add9c3cec303a56adf7a97f6ca013b2cae44e495dbcabba634586e",
+          "fresh_import_path": "survey/finite-data/walk-rotate/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "0f7f9acc607ea1c30428cfa5a7831e11d4faf9a41838cc6e391fbe0a209dab7c",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a:V} [DecidableEq V] (p:G.Walk a a) (x:V) (h:x∈p.support),(rotateCF p x h).edges.IsRotated p.edges",
+          "fresh_import_report_path": "survey/finite-data/walk-rotate/receipt/ExactImport-walk_index_f581751861c1e54a.log",
+          "fresh_import_report_sha256": "ae82736755ca3b25a97253033ed91eaf5e10d2f1f4f262f0b9a8007ecd520c07"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a:V} [DecidableEq V] (p:G.Walk a a) (x:V) (h:x∈p.support),(rotateCF p x h).edges.IsRotated p.edges"
+    },
+    {
+      "source": "SimpleGraph.Walk.length_rotate",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-rotate",
+      "arithmeticStatement": "Actual native finite closed walk rotation at first-hit vertex. PA modulo selection and checked finite split/concatenation give full native cyclic support/dart/edge list witnesses, length and membership invariance, no quotient swaps.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_8f928972fdae9621",
+      "bridgeFile": "survey/finite-data/walk-rotate/receipt/GroupedPort.lean",
+      "bridgeSHA256": "9703b67ab9add9c3cec303a56adf7a97f6ca013b2cae44e495dbcabba634586e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-rotate/receipt/Replay.lean",
+          "sha256": "f7e1197b748d876828ea31ee970156470e016fc97dfccdfef36b4ed309e8e8be",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-rotate/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-rotate/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-rotate/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-rotate/receipt/Replay.lean",
+        "task_sha256": "9c725b63fdc5f3ffb164f2509de78ee43e04a297ab150a267f66adead040bf95",
+        "proof_sha256": "27b093052f093fd30f6bc1bf32932c1088bb21d803a3e46f857612c755f458f7",
+        "replay_sha256": "f7e1197b748d876828ea31ee970156470e016fc97dfccdfef36b4ed309e8e8be",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_8f928972fdae9621",
+          "comparison_path": "survey/finite-data/walk-rotate/receipt/GroupedPort.lean",
+          "comparison_sha256": "9703b67ab9add9c3cec303a56adf7a97f6ca013b2cae44e495dbcabba634586e",
+          "fresh_import_path": "survey/finite-data/walk-rotate/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "0f7f9acc607ea1c30428cfa5a7831e11d4faf9a41838cc6e391fbe0a209dab7c",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a:V} [DecidableEq V] (p:G.Walk a a) (x:V) (h:x∈p.support),(rotateCF p x h).length=p.length",
+          "fresh_import_report_path": "survey/finite-data/walk-rotate/receipt/ExactImport-walk_index_8f928972fdae9621.log",
+          "fresh_import_report_sha256": "309d43ef4da0a74336fc11d126e8fd922a8a946d3fe02e172ccc444f4c1a0a5a"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a:V} [DecidableEq V] (p:G.Walk a a) (x:V) (h:x∈p.support),(rotateCF p x h).length=p.length"
+    },
+    {
+      "source": "SimpleGraph.Walk.nil_rotate",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-rotate",
+      "arithmeticStatement": "Actual native finite closed walk rotation at first-hit vertex. PA modulo selection and checked finite split/concatenation give full native cyclic support/dart/edge list witnesses, length and membership invariance, no quotient swaps.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_069d4c810ae5a08f",
+      "bridgeFile": "survey/finite-data/walk-rotate/receipt/GroupedPort.lean",
+      "bridgeSHA256": "9703b67ab9add9c3cec303a56adf7a97f6ca013b2cae44e495dbcabba634586e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-rotate/receipt/Replay.lean",
+          "sha256": "f7e1197b748d876828ea31ee970156470e016fc97dfccdfef36b4ed309e8e8be",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-rotate/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-rotate/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-rotate/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-rotate/receipt/Replay.lean",
+        "task_sha256": "9c725b63fdc5f3ffb164f2509de78ee43e04a297ab150a267f66adead040bf95",
+        "proof_sha256": "27b093052f093fd30f6bc1bf32932c1088bb21d803a3e46f857612c755f458f7",
+        "replay_sha256": "f7e1197b748d876828ea31ee970156470e016fc97dfccdfef36b4ed309e8e8be",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_069d4c810ae5a08f",
+          "comparison_path": "survey/finite-data/walk-rotate/receipt/GroupedPort.lean",
+          "comparison_sha256": "9703b67ab9add9c3cec303a56adf7a97f6ca013b2cae44e495dbcabba634586e",
+          "fresh_import_path": "survey/finite-data/walk-rotate/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "0f7f9acc607ea1c30428cfa5a7831e11d4faf9a41838cc6e391fbe0a209dab7c",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a x:V} [DecidableEq V] {p:G.Walk a a} (h:x∈p.support),(rotateCF p x h).Nil↔p.Nil",
+          "fresh_import_report_path": "survey/finite-data/walk-rotate/receipt/ExactImport-walk_index_069d4c810ae5a08f.log",
+          "fresh_import_report_sha256": "8654b07dcd4a5acbbddd5dcde671bd27b48512c019e70c271b4d7f45cc3f216b"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a x:V} [DecidableEq V] {p:G.Walk a a} (h:x∈p.support),(rotateCF p x h).Nil↔p.Nil"
+    },
+    {
+      "source": "SimpleGraph.Walk.rotate_eq_nil",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-rotate",
+      "arithmeticStatement": "Actual native finite closed walk rotation at first-hit vertex. PA modulo selection and checked finite split/concatenation give full native cyclic support/dart/edge list witnesses, length and membership invariance, no quotient swaps.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_7ef03a3f0870dc63",
+      "bridgeFile": "survey/finite-data/walk-rotate/receipt/GroupedPort.lean",
+      "bridgeSHA256": "9703b67ab9add9c3cec303a56adf7a97f6ca013b2cae44e495dbcabba634586e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-rotate/receipt/Replay.lean",
+          "sha256": "f7e1197b748d876828ea31ee970156470e016fc97dfccdfef36b4ed309e8e8be",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-rotate/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-rotate/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-rotate/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-rotate/receipt/Replay.lean",
+        "task_sha256": "9c725b63fdc5f3ffb164f2509de78ee43e04a297ab150a267f66adead040bf95",
+        "proof_sha256": "27b093052f093fd30f6bc1bf32932c1088bb21d803a3e46f857612c755f458f7",
+        "replay_sha256": "f7e1197b748d876828ea31ee970156470e016fc97dfccdfef36b4ed309e8e8be",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_7ef03a3f0870dc63",
+          "comparison_path": "survey/finite-data/walk-rotate/receipt/GroupedPort.lean",
+          "comparison_sha256": "9703b67ab9add9c3cec303a56adf7a97f6ca013b2cae44e495dbcabba634586e",
+          "fresh_import_path": "survey/finite-data/walk-rotate/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "0f7f9acc607ea1c30428cfa5a7831e11d4faf9a41838cc6e391fbe0a209dab7c",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a x:V} [DecidableEq V] {p:G.Walk a a} (h:x∈p.support),rotateCF p x h=Walk.nil↔p=Walk.nil",
+          "fresh_import_report_path": "survey/finite-data/walk-rotate/receipt/ExactImport-walk_index_7ef03a3f0870dc63.log",
+          "fresh_import_report_sha256": "f32dc33fa1bd7d9dde9eb3c76b177981d8d0ddd478b477e047043909957766f0"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a x:V} [DecidableEq V] {p:G.Walk a a} (h:x∈p.support),rotateCF p x h=Walk.nil↔p=Walk.nil"
+    },
+    {
+      "source": "SimpleGraph.Walk.takeUntil_append_of_mem_left",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-find-compose",
+      "arithmeticStatement": "Full native finite first-hit prefix composition, append preservation, next vertex, and strict earlier first-hit exclusion. Constructive finite matching, PA first-hit index bounds, prefix read and length ordering.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_6f387f0ffd98bee8",
+      "bridgeFile": "survey/finite-data/walk-find-compose/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ed09823b3cb4e4f6025d6d8a34f924d587b67f034a6a798c8442fe69750aeca5",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_6f387f0ffd98bee8",
+          "comparison_path": "survey/finite-data/walk-find-compose/receipt/GroupedPort.lean",
+          "comparison_sha256": "ed09823b3cb4e4f6025d6d8a34f924d587b67f034a6a798c8442fe69750aeca5",
+          "fresh_import_path": "survey/finite-data/walk-find-compose/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "e21c14f2b8d7760c146cce44c139664bced28e3c994fe3d01b567d4b16d9941e",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {b d a:V} [inst:DecidableEq V] {x:V} (p:G.Walk a b) (q:G.Walk b d) (h:x∈p.support),takeUntilCF (p.append q) x (memAppendLeftCF Replay.exportedNegative p q h)=takeUntilCF p x h",
+          "fresh_import_report_path": "survey/finite-data/walk-find-compose/receipt/ExactImport-walk_index_6f387f0ffd98bee8.log",
+          "fresh_import_report_sha256": "8b5154d5cc66ccfea4d1e0c2cc0f3ecc1924656d15568a39557549e6b7d20d17"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {b d a:V} [inst:DecidableEq V] {x:V} (p:G.Walk a b) (q:G.Walk b d) (h:x∈p.support),takeUntilCF (p.append q) x (memAppendLeftCF Replay.exportedNegative p q h)=takeUntilCF p x h"
+    },
+    {
+      "source": "SimpleGraph.Walk.snd_takeUntil",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-find-compose",
+      "arithmeticStatement": "Full native finite first-hit prefix composition, append preservation, next vertex, and strict earlier first-hit exclusion. Constructive finite matching, PA first-hit index bounds, prefix read and length ordering.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_185d99b64e307a55",
+      "bridgeFile": "survey/finite-data/walk-find-compose/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ed09823b3cb4e4f6025d6d8a34f924d587b67f034a6a798c8442fe69750aeca5",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_185d99b64e307a55",
+          "comparison_path": "survey/finite-data/walk-find-compose/receipt/GroupedPort.lean",
+          "comparison_sha256": "ed09823b3cb4e4f6025d6d8a34f924d587b67f034a6a798c8442fe69750aeca5",
+          "fresh_import_path": "survey/finite-data/walk-find-compose/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "e21c14f2b8d7760c146cce44c139664bced28e3c994fe3d01b567d4b16d9941e",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {b x a:V} [DecidableEq V], x≠a → ∀ (p:G.Walk a b) (h:x∈p.support),(takeUntilCF p x h).snd=p.snd",
+          "fresh_import_report_path": "survey/finite-data/walk-find-compose/receipt/ExactImport-walk_index_185d99b64e307a55.log",
+          "fresh_import_report_sha256": "00d4c255214ffc15b1e0a8c793de6565474ee45923fd194b7f3ed97d7a2698b1"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {b x a:V} [DecidableEq V], x≠a → ∀ (p:G.Walk a b) (h:x∈p.support),(takeUntilCF p x h).snd=p.snd"
+    },
+    {
+      "source": "SimpleGraph.Walk.takeUntil_takeUntil",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-walk-find-compose",
+      "arithmeticStatement": "Full native finite first-hit prefix composition, append preservation, next vertex, and strict earlier first-hit exclusion. Constructive finite matching, PA first-hit index bounds, prefix read and length ordering.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_bf5fce2edc1f0e16",
+      "bridgeFile": "survey/finite-data/walk-find-compose/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ed09823b3cb4e4f6025d6d8a34f924d587b67f034a6a798c8442fe69750aeca5",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_bf5fce2edc1f0e16",
+          "comparison_path": "survey/finite-data/walk-find-compose/receipt/GroupedPort.lean",
+          "comparison_sha256": "ed09823b3cb4e4f6025d6d8a34f924d587b67f034a6a798c8442fe69750aeca5",
+          "fresh_import_path": "survey/finite-data/walk-find-compose/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "e21c14f2b8d7760c146cce44c139664bced28e3c994fe3d01b567d4b16d9941e",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {b a:V} [DecidableEq V] {w x:V} (p:G.Walk a b) (h:w∈p.support) (hx:x∈(takeUntilCF p w h).support),takeUntilCF (takeUntilCF p w h) x hx=takeUntilCF p x (memTakeSubsetCF Replay.exportedNegative p h hx)",
+          "fresh_import_report_path": "survey/finite-data/walk-find-compose/receipt/ExactImport-walk_index_bf5fce2edc1f0e16.log",
+          "fresh_import_report_sha256": "5968d4ba090370a160011f92b4b7e079875aebc3ea3401d35684aac4e8909d64"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {b a:V} [DecidableEq V] {w x:V} (p:G.Walk a b) (h:w∈p.support) (hx:x∈(takeUntilCF p w h).support),takeUntilCF (takeUntilCF p w h) x hx=takeUntilCF p x (memTakeSubsetCF Replay.exportedNegative p h hx)"
+    },
+    {
+      "source": "SimpleGraph.Walk.notMem_support_takeUntil_support_takeUntil_subset",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-walk-find-compose",
+      "arithmeticStatement": "Full native finite first-hit prefix composition, append preservation, next vertex, and strict earlier first-hit exclusion. Constructive finite matching, PA first-hit index bounds, prefix read and length ordering.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_b4a6c6afbbfabec0",
+      "bridgeFile": "survey/finite-data/walk-find-compose/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ed09823b3cb4e4f6025d6d8a34f924d587b67f034a6a798c8442fe69750aeca5",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-find/receipt/Replay.lean",
+          "sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-find/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-find/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-find/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-find/receipt/Replay.lean",
+        "task_sha256": "7d1e29357160d48528baa407ab8755189e190a61ee9775e619bf2d728d42f95f",
+        "proof_sha256": "969e72409274d98ca732c6662d9b8d3f1eae7b7581245845814b66f005980e33",
+        "replay_sha256": "25ceac86dbbeba56197ab3d9ed7328fd1760afd31f0526d1dbbe8af4f13c3231",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_b4a6c6afbbfabec0",
+          "comparison_path": "survey/finite-data/walk-find-compose/receipt/GroupedPort.lean",
+          "comparison_sha256": "ed09823b3cb4e4f6025d6d8a34f924d587b67f034a6a798c8442fe69750aeca5",
+          "fresh_import_path": "survey/finite-data/walk-find-compose/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "e21c14f2b8d7760c146cce44c139664bced28e3c994fe3d01b567d4b16d9941e",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {b w a:V} [DecidableEq V] {p:G.Walk a b} {x:V},x≠w → ∀ (h:w∈p.support) (hx:x∈(takeUntilCF p w h).support),w∉(takeUntilCF p x (memTakeSubsetCF Replay.exportedNegative p h hx)).support",
+          "fresh_import_report_path": "survey/finite-data/walk-find-compose/receipt/ExactImport-walk_index_b4a6c6afbbfabec0.log",
+          "fresh_import_report_sha256": "9f54b7f4c4a8f212f29361f48af741cd80c08ae2572d91cb3f7b504ad60835cb"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {b w a:V} [DecidableEq V] {p:G.Walk a b} {x:V},x≠w → ∀ (h:w∈p.support) (hx:x∈(takeUntilCF p w h).support),w∉(takeUntilCF p x (memTakeSubsetCF Replay.exportedNegative p h hx)).support"
+    },
+    {
+      "source": "SimpleGraph.Walk.length_ofSupport",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-walk-construct",
+      "arithmeticStatement": "Native finite walk construction from a nonempty chain list; exact arithmetic length through PA tally and predecessor subtraction, clean dependent recursion and kernel normalization of native constructors.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_388a1013664d0868",
+      "bridgeFile": "survey/finite-data/walk-construct/receipt/GroupedPort.lean",
+      "bridgeSHA256": "159e4b914ea2a771556fc989af49ef0f4877f221cbfbe2a705df0652bfb9796c",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_388a1013664d0868",
+          "comparison_path": "survey/finite-data/walk-construct/receipt/GroupedPort.lean",
+          "comparison_sha256": "159e4b914ea2a771556fc989af49ef0f4877f221cbfbe2a705df0652bfb9796c",
+          "fresh_import_path": "survey/finite-data/walk-construct/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "bd2c387187cc14ac14b0541cdb8911673c43eb3ff9632f1aa23a106f74c01347",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {l:List V} (hne:l≠[]) (hc:List.IsChain G.Adj l),(ofSupportCF l hne hc).length=l.length-1",
+          "fresh_import_report_path": "survey/finite-data/walk-construct/receipt/ExactImport-walk_index_388a1013664d0868.log",
+          "fresh_import_report_sha256": "8ab34f056bc6698962683faf2c64fefaf638be802987db8398c0e5906e6b7d0a"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {l:List V} (hne:l≠[]) (hc:List.IsChain G.Adj l),(ofSupportCF l hne hc).length=l.length-1"
+    },
+    {
+      "source": "SimpleGraph.Walk.length_ofDarts",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-walk-construct",
+      "arithmeticStatement": "Native finite walk construction from a nonempty chain list; exact arithmetic length through PA tally and predecessor subtraction, clean dependent recursion and kernel normalization of native constructors.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_301b396c8daede20",
+      "bridgeFile": "survey/finite-data/walk-construct/receipt/GroupedPort.lean",
+      "bridgeSHA256": "159e4b914ea2a771556fc989af49ef0f4877f221cbfbe2a705df0652bfb9796c",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_301b396c8daede20",
+          "comparison_path": "survey/finite-data/walk-construct/receipt/GroupedPort.lean",
+          "comparison_sha256": "159e4b914ea2a771556fc989af49ef0f4877f221cbfbe2a705df0652bfb9796c",
+          "fresh_import_path": "survey/finite-data/walk-construct/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "bd2c387187cc14ac14b0541cdb8911673c43eb3ff9632f1aa23a106f74c01347",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {l:List G.Dart} (hne:l≠[]) (hc:List.IsChain G.DartAdj l),(ofDartsCF l hne hc).length=l.length",
+          "fresh_import_report_path": "survey/finite-data/walk-construct/receipt/ExactImport-walk_index_301b396c8daede20.log",
+          "fresh_import_report_sha256": "7aad4b8a47fa51b8c97c1008add011c08dba695a0f8fc95b1e4f420299bc8aa6"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {l:List G.Dart} (hne:l≠[]) (hc:List.IsChain G.DartAdj l),(ofDartsCF l hne hc).length=l.length"
+    },
+    {
+      "source": "SimpleGraph.Walk.support_ofSupport",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-walk-construct-index",
+      "arithmeticStatement": "Complete native finite list reconstruction by separately certified PA walk length tally and dependent per-index read, then finite list extensional equality. Edge map observes exactly the reconstructed oriented darts.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_b24366751ca010e3",
+      "bridgeFile": "survey/finite-data/walk-construct-index/receipt/GroupedPort.lean",
+      "bridgeSHA256": "5469b96a2715992a303ef0b9cf73f081a602c5395dd5dc8e3f320091aff583fb",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_b24366751ca010e3",
+          "comparison_path": "survey/finite-data/walk-construct-index/receipt/GroupedPort.lean",
+          "comparison_sha256": "5469b96a2715992a303ef0b9cf73f081a602c5395dd5dc8e3f320091aff583fb",
+          "fresh_import_path": "survey/finite-data/walk-construct-index/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "95e346d5c1f6926ef17b094904d5b81bac0f63dcd39ab3661b171a8eaa0edc81",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {l:List V} (hne:l≠[]) (hc:List.IsChain G.Adj l),(ofSupportCF l hne hc).support=l",
+          "fresh_import_report_path": "survey/finite-data/walk-construct-index/receipt/ExactImport-walk_index_b24366751ca010e3.log",
+          "fresh_import_report_sha256": "c88c0b4b9a7c7a25bfe3c1d0394d9e989a2343ca4a0b067f4e0b46cc90167b25"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {l:List V} (hne:l≠[]) (hc:List.IsChain G.Adj l),(ofSupportCF l hne hc).support=l"
+    },
+    {
+      "source": "SimpleGraph.Walk.darts_ofDarts",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-walk-construct-index",
+      "arithmeticStatement": "Complete native finite list reconstruction by separately certified PA walk length tally and dependent per-index read, then finite list extensional equality. Edge map observes exactly the reconstructed oriented darts.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_787e0717dbaaf490",
+      "bridgeFile": "survey/finite-data/walk-construct-index/receipt/GroupedPort.lean",
+      "bridgeSHA256": "5469b96a2715992a303ef0b9cf73f081a602c5395dd5dc8e3f320091aff583fb",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_787e0717dbaaf490",
+          "comparison_path": "survey/finite-data/walk-construct-index/receipt/GroupedPort.lean",
+          "comparison_sha256": "5469b96a2715992a303ef0b9cf73f081a602c5395dd5dc8e3f320091aff583fb",
+          "fresh_import_path": "survey/finite-data/walk-construct-index/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "95e346d5c1f6926ef17b094904d5b81bac0f63dcd39ab3661b171a8eaa0edc81",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {l:List G.Dart} (hne:l≠[]) (hc:List.IsChain G.DartAdj l),(ofDartsCF l hne hc).darts=l",
+          "fresh_import_report_path": "survey/finite-data/walk-construct-index/receipt/ExactImport-walk_index_787e0717dbaaf490.log",
+          "fresh_import_report_sha256": "aebd99a6bbedead6ea9af00feb88b0e44ac819474ee6417a4dda4b18aeea6691"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {l:List G.Dart} (hne:l≠[]) (hc:List.IsChain G.DartAdj l),(ofDartsCF l hne hc).darts=l"
+    },
+    {
+      "source": "SimpleGraph.Walk.edges_ofDarts",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-walk-construct-index",
+      "arithmeticStatement": "Complete native finite list reconstruction by separately certified PA walk length tally and dependent per-index read, then finite list extensional equality. Edge map observes exactly the reconstructed oriented darts.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_ab8d4759aa682421",
+      "bridgeFile": "survey/finite-data/walk-construct-index/receipt/GroupedPort.lean",
+      "bridgeSHA256": "5469b96a2715992a303ef0b9cf73f081a602c5395dd5dc8e3f320091aff583fb",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_ab8d4759aa682421",
+          "comparison_path": "survey/finite-data/walk-construct-index/receipt/GroupedPort.lean",
+          "comparison_sha256": "5469b96a2715992a303ef0b9cf73f081a602c5395dd5dc8e3f320091aff583fb",
+          "fresh_import_path": "survey/finite-data/walk-construct-index/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "95e346d5c1f6926ef17b094904d5b81bac0f63dcd39ab3661b171a8eaa0edc81",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {l:List G.Dart} (hne:l≠[]) (hc:List.IsChain G.DartAdj l),(ofDartsCF l hne hc).edges=l.map Dart.edge",
+          "fresh_import_report_path": "survey/finite-data/walk-construct-index/receipt/ExactImport-walk_index_ab8d4759aa682421.log",
+          "fresh_import_report_sha256": "6cd43a753ccbd5dfd0cfbc2a5710f0693c9761788929e3290e2ab4b2b41606fd"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {l:List G.Dart} (hne:l≠[]) (hc:List.IsChain G.DartAdj l),(ofDartsCF l hne hc).edges=l.map Dart.edge"
+    },
+    {
+      "source": "Int.fermatNumber_eq_fermatNumber_sq_sub_two_mul_fermatNumber_sub_one_sq",
+      "sourceKind": "theorem",
+      "encodingRoute": "natural-nested-power-fermat-graph-exact-signed-ordered-subtraction-transport",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "normalizedType": "∀ n : Nat, Int.ofNat (fermatVal (n+2))=Int.sub (Int.pow (Int.ofNat (fermatVal (n+1))) 2) (Int.mul (Int.ofNat 2) (Int.pow (Int.sub (Int.ofNat (fermatVal n)) (Int.ofNat 1)) 2))",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",6]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",7]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]]]]],[\"and\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],0],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",2],[\"s\",[\"v\",0]]]]]]],[\"=\",[\"v\",0],3]]],[\"and\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],1],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",1],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",1],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",2],[\"s\",[\"v\",0]]]]]]],[\"=\",[\"v\",0],5]]],[\"and\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],2],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",2],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",2],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",2],[\"s\",[\"v\",0]]]]]]],[\"=\",[\"v\",0],17]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",9]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"v\",7]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",8]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",3],[\"s\",[\"v\",0]]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",8]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"v\",6]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",7]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",2],[\"s\",[\"v\",0]]]]]]],[\"lt\",[\"v\",1],[\"v\",0]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",3],[\"v\",2]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",9]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"v\",7]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",8]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",3],[\"s\",[\"v\",0]]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",8]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"v\",6]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",7]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",2],[\"s\",[\"v\",0]]]]]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",9]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"v\",7]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",8]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",3],[\"s\",[\"v\",0]]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",8]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"v\",6]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",7]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",2],[\"s\",[\"v\",0]]]]]]],[\"imp\",[\"=\",[\"v\",1],[\"v\",0]],[\"=\",[\"v\",3],[\"v\",2]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",7]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",6]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",2],[\"s\",[\"v\",0]]]]]]],[\"le\",3,[\"v\",0]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",7]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",6]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",2],[\"s\",[\"v\",0]]]]]]],[\"ex\",[\"=\",[\"v\",1],[\"+\",[\"*\",2,[\"v\",0]],1]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",9]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"v\",7]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",8]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",4],[\"s\",[\"v\",0]]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"s\",[\"v\",9]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",7]]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",8]]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",3],[\"s\",[\"v\",0]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"le\",1,[\"v\",2]],[\"=\",[\"+\",1,[\"v\",0]],[\"v\",2]]],[\"imp\",[\"le\",[\"v\",2],1],[\"=\",[\"v\",0],0]]],[\"=\",[\"v\",1],[\"s\",[\"*\",[\"v\",0],[\"v\",0]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",9]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"v\",7]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",8]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",4],[\"s\",[\"v\",0]]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"s\",[\"v\",9]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",7]]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",8]]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",3],[\"s\",[\"v\",0]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"le\",1,[\"v\",2]],[\"=\",[\"+\",1,[\"v\",0]],[\"v\",2]]],[\"imp\",[\"le\",[\"v\",2],1],[\"=\",[\"v\",0],0]]],[\"le\",[\"*\",2,[\"*\",[\"v\",0],[\"v\",0]]],[\"*\",[\"v\",1],[\"v\",1]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",11]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"v\",9]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",10]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",6],[\"s\",[\"v\",0]]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"s\",[\"v\",11]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",9]]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",10]]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",5],[\"s\",[\"v\",0]]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"s\",[\"s\",[\"v\",11]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",9]]]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"s\",[\"v\",10]]]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",4],[\"s\",[\"v\",0]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"le\",1,[\"v\",4]],[\"=\",[\"+\",1,[\"v\",1]],[\"v\",4]]],[\"imp\",[\"le\",[\"v\",4],1],[\"=\",[\"v\",1],0]]],[\"imp\",[\"and\",[\"imp\",[\"le\",[\"*\",2,[\"*\",[\"v\",1],[\"v\",1]]],[\"*\",[\"v\",3],[\"v\",3]]],[\"=\",[\"+\",[\"*\",2,[\"*\",[\"v\",1],[\"v\",1]]],[\"v\",0]],[\"*\",[\"v\",3],[\"v\",3]]]],[\"imp\",[\"le\",[\"*\",[\"v\",3],[\"v\",3]],[\"*\",2,[\"*\",[\"v\",1],[\"v\",1]]]],[\"=\",[\"v\",0],0]]],[\"=\",[\"v\",2],[\"v\",0]]]]]]]]]]]]],[\"all\",[\"all\",[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",7]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",6]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"and\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],2],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],2]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"=\",[\"v\",2],[\"s\",[\"v\",0]]]]]]],[\"not\",[\"=\",[\"v\",0],1]]]]]]]]]]]]]]]]]",
+      "bridge": "Peanlib.IntFermat.exact",
+      "bridgeFile": "survey/int-fermat-recurrence-exact/IntFermatExact.lean",
+      "bridgeSHA256": "b4d74fec4a62e559ef6df2b0fa0b59bdd403e5b97326757f809d136980ecc127",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-rootlane-fermat-basic/evidence/scope_fermat_basic/Replay.lean",
+          "sha256": "08e399dd0dedb1eccd26649fcd59f0f71543c43085094f130b4a6b6bef3d22fa",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-fermat-basic/evidence/scope_fermat_basic/GraphBridge.lean",
+          "sha256": "3d1ba81d2f4ac6e7d9880b31c99fa29c03c4fb5a453e9880b41a9d16e5f2b93b",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-fermat-basic/evidence/scope_fermat_basic/Exact.lean",
+          "sha256": "955fd558231a11519b61b694d074b002143c92c52bce75311d427ac02a6f73c8",
+          "axioms": []
+        }
+      ],
+      "graphSupport": [],
+      "paCertificate": {
+        "evidence_path": "survey/nat-rootlane-fermat-basic/evidence/scope_fermat_basic/evidence.json",
+        "task_sha256": "4a35558a6d728f9c7b3aa934663b9195135805a09c14d6d6ba2dfceca06f73b3",
+        "proof_sha256": "3c2a70173a90c992efb32866cfdae40ef8d4f7fe031afb6e2c973a8e480dea45",
+        "replay_sha256": "08e399dd0dedb1eccd26649fcd59f0f71543c43085094f130b4a6b6bef3d22fa",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.IntFermat.exact",
+          "comparison_path": "survey/int-fermat-recurrence-exact/IntFermatExact.lean",
+          "comparison_sha256": "b4d74fec4a62e559ef6df2b0fa0b59bdd403e5b97326757f809d136980ecc127",
+          "fresh_import_path": "survey/int-fermat-recurrence-exact/FreshIntFermat.lean",
+          "fresh_import_sha256": "cd4545043660cd2c4d1b24038dab0885b78f83834f1b2cec4732b9b1644b1e84",
+          "fresh_import_report_path": "survey/int-fermat-recurrence-exact/FreshIntFermat.log",
+          "fresh_import_report_sha256": "f503a35c6727e5a135ce394c38cf5a5685734018eceef58ee74ff9635c5c9f54",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "∀ n : Nat, Int.ofNat (fermatVal (n+2))=Int.sub (Int.pow (Int.ofNat (fermatVal (n+1))) 2) (Int.mul (Int.ofNat 2) (Int.pow (Int.sub (Int.ofNat (fermatVal n)) (Int.ofNat 1)) 2))",
+          "fresh_check_kind": "kernel_defeq_typed_let"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.ofSupport_support",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-walk-construct-inverse",
+      "arithmeticStatement": "Complete native dependent finite walk roundtrip via clean chain and endpoint proofs, PA-certified support/dart total length and indexed reconstruction, and dependent finite walk extensional identity.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_4f10c6a0274113cc",
+      "bridgeFile": "survey/finite-data/walk-construct-inverse/receipt/GroupedPort.lean",
+      "bridgeSHA256": "bb057652f10816000576ad77dd15c9375032c4ecbbc0cdd9698187c3fe556703",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_4f10c6a0274113cc",
+          "comparison_path": "survey/finite-data/walk-construct-inverse/receipt/GroupedPort.lean",
+          "comparison_sha256": "bb057652f10816000576ad77dd15c9375032c4ecbbc0cdd9698187c3fe556703",
+          "fresh_import_path": "survey/finite-data/walk-construct-inverse/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "423f8be97832ada2909ffb4529ee4288208ad4faaa63713bf5b4061cd4a340d3",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} (p:G.Walk a b),fromSupportCF p=supportCopyCF' p",
+          "fresh_import_report_path": "survey/finite-data/walk-construct-inverse/receipt/ExactImport-walk_index_4f10c6a0274113cc.log",
+          "fresh_import_report_sha256": "fb532c0e406d911e52d4413af0ac92423ff839b426a9437750f0053dddd07d61"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} (p:G.Walk a b),fromSupportCF p=supportCopyCF' p"
+    },
+    {
+      "source": "SimpleGraph.Walk.ofDarts_darts",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-walk-construct-inverse",
+      "arithmeticStatement": "Complete native dependent finite walk roundtrip via clean chain and endpoint proofs, PA-certified support/dart total length and indexed reconstruction, and dependent finite walk extensional identity.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_98e5936d5ed82645",
+      "bridgeFile": "survey/finite-data/walk-construct-inverse/receipt/GroupedPort.lean",
+      "bridgeSHA256": "bb057652f10816000576ad77dd15c9375032c4ecbbc0cdd9698187c3fe556703",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_98e5936d5ed82645",
+          "comparison_path": "survey/finite-data/walk-construct-inverse/receipt/GroupedPort.lean",
+          "comparison_sha256": "bb057652f10816000576ad77dd15c9375032c4ecbbc0cdd9698187c3fe556703",
+          "fresh_import_path": "survey/finite-data/walk-construct-inverse/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "423f8be97832ada2909ffb4529ee4288208ad4faaa63713bf5b4061cd4a340d3",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b} (hp:¬p.Nil),fromDartsCF p hp=dartsCopyCF' p hp",
+          "fresh_import_report_path": "survey/finite-data/walk-construct-inverse/receipt/ExactImport-walk_index_98e5936d5ed82645.log",
+          "fresh_import_report_sha256": "b2eaa95307e013675cd6c8941a6b0320444fac10590aadf943671d177c492691"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b} (hp:¬p.Nil),fromDartsCF p hp=dartsCopyCF' p hp"
     }
   ]
 }

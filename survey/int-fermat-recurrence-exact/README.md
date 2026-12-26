@@ -1,0 +1,5 @@
+# Exact signed Fermat recurrence
+
+Full pinned `Int.fermatNumber_eq_fermatNumber_sq_sub_two_mul_fermatNumber_sub_one_sq`. Reuses the actual earlier independently verified PA nested-power Fermat graph, lower bound, nontruncated ordered subtraction guard and exact natural second recurrence. A direct zero-axiom host transport turns the ordered natural difference into Lean's signed integer difference, proves cast multiplication and powers, and obtains the entire original signed theorem. The fresh original kernel-defeq typed assignment was separately accepted. Native saved theorem zero axioms; original type spelling discloses [propext]. The actual original theorem proof is excluded through opaque transitive dependencies, and all three earlier PA-derived propositions and canonical Replay.exportedNegative are present transitively. No further PA assumptions or theorem specialization.
+
+Build the prior public pinned Replay, GraphBridge, and Exact.lean, then IntFermatExact and independently FreshIntFermat.

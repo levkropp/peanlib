@@ -1,0 +1,61 @@
+import fs from 'node:fs';
+import '../../tools/proofs.mjs';
+import {vars,v,s,add,mul,eq,lt,le,neg,imp,impl,and,conj,all,every,ex,exists,gen,gens,intro,intros,mp,ap,pack,both,left,right,unpack,obtain,obtainAll,witness,witnesses,via,sym,rw,lemma,apply,use,have,spec,invoke,induct,absurd,cases,request,lower} from '../../tools/calculus.mjs';
+import {refl,zero,fromEq,trans,plus,times,cancel,prev,succLe,opposite,conflict,strict,ne,ltLe,leLt,weaken,eqLE,convert,change,notLe,notLt,unsucc,plusLt,timesLt,cancelLt,cancelMulLt,posSucc,posPred} from '../../tools/order.mjs';
+import {power as P,modEq as M,coprime as C,totient as Tot} from '../../tools/graphs.mjs';
+import {prime as Pr,divides as D,either} from '../../tools/sequence.mjs';
+import {pos,iff,forward,reverse,factor,dvdLE} from '../../tools/divisibility.mjs';
+import {readPower,samePower} from '../../tools/recursion.mjs';
+import {zeroPower,onePower,setPower} from '../../tools/power.mjs';
+import {powPos} from '../../tools/fact.mjs';
+import {bound,nonzero} from '../../tools/prime.mjs';
+import {selfDvd} from '../../tools/euclid.mjs';
+import {prover,saveResult} from '../../tools/prover.mjs';
+const prior=JSON.parse(fs.readFileSync('survey/checked-odd-prime-power-cyclic-cohort/evidence/component-index.json','utf8'));
+const euler=prior.euler.dischargedFormula,oldOrd=prior.totient.dischargedFormula,oldTot=prior.totientval.dischargedFormula,oldCP=prior.cpower.dischargedFormula;
+const [p,n,m,l,t,N,k,Q,g,z,j,x,d,A,B,I,J,K,X,Y,Z]=vars('p n m lam tot pred exp prev gen pow other result d A B I J K X Y Z');
+const Per=(n,k)=>{let [a,x]=vars('base value');return every([a,x],impl(C(n,a),P(a,k,x),M(n,x,1)))};
+const Cand=(n,k)=>and(lt(0,k),Per(n,k));
+const least=(n,k)=>{let j=v('other');return and(Cand(n,k),all(j,imp(Cand(n,j),le(k,j))))};
+const lam=(n,k)=>and(imp(eq(n,0),eq(k,0)),imp(lt(0,n),least(n,k)));
+const period=(m,a,k)=>{let z=v('power');return ex(z,and(P(a,k,z),M(m,z,1)))};
+const ordPred=(m,a,d)=>{let k=v('exponent');return all(k,iff(period(m,a,k),D(d,k)))};
+const Ord=(m,a,d)=>and(lt(0,d),ordPred(m,a,d));
+const ordFormula=every([A,I,X,Y],impl(Pr(s(A)),le(3,s(A)),P(s(A),I,X),P(s(A),s(I),Y),ex(B,Ord(Y,B,mul(X,A)))));
+const totFormula=all(A,imp(Pr(s(A)),all(I,every([X,Y],impl(P(s(A),I,X),P(s(A),s(I),Y),Tot(Y,mul(X,A)))))));
+const cpFormula=every([A,B,I,J,X],impl(period(A,B,I),le(J,I),P(B,J,X),C(A,X)));
+const E=every([A,B,I,X],impl(C(A,B),Tot(A,I),P(B,I,X),M(A,X,1)));
+for(const [a,b,k] of [[lower(ordFormula),oldOrd,'Ord'],[lower(totFormula),oldTot,'Tot'],[lower(cpFormula),oldCP,'CP'],[lower(E),euler[2][1],'Euler']])if(JSON.stringify(a)!==JSON.stringify(b))throw Error(k+' actual component formula mismatch');
+const eulerProof=left(euler[2][2],right(euler[1],'hyp'));
+const [cg,cz]=vars('candidate base power');const candTot=both(apply('totient_positive',[m,t]),gens([cg,cz],intros(2,invoke([A,B,I,X],[C(A,B),Tot(A,I),P(B,I,X)],M(A,X,1),[m,cg,t,cz],['hyp','hyp','hyp'],eulerProof))));
+const leastP=(m,l,h='hyp')=>mp(lt(0,m),right(imp(eq(m,0),eq(l,0)),h));
+const leastCand=(m,l,d='hyp')=>{let q=v('other');return left(all(q,imp(Cand(m,q),le(l,q))),d)};
+const leastLe=(m,l,t,d='hyp',e='hyp')=>{let i=v('other');return invoke([i],[Cand(m,i)],le(l,i),[t],[e],right(Cand(m,l),d))};
+const candL=leastCand(m,l,leastP(m,l));
+const lowL=left(Per(m,l),candL),lPer=right(lt(0,l),candL);
+const lLeT=leastLe(m,l,t,leastP(m,l),candTot);
+const n0case=have(eq(m,1),zeroPower(p,m,setPower(p,n,0,m,'hyp','hyp')),
+  have(eq(t,1),apply('totient_eq_one_of_small',[1,t],[intro(absurd(mp(eq(1,1),'hyp','rfl'))),change(z=>Tot(z,t),m,1,'hyp','hyp')]),eqLE(l,t,lLeT,change(u=>le(u,l),1,t,sym(),lowL))));
+const predp=posPred(p,weaken(1,p,bound(p))),predn=posPred(n,pos(n));
+const d0=mul(Q,N);
+const oldOrdAt=invoke([A,I,X,Y],[Pr(s(A)),le(3,s(A)),P(s(A),I,X),P(s(A),s(I),Y)],ex(B,Ord(Y,B,mul(X,A))),[N,k,Q,m],['hyp','hyp','hyp','hyp'],'hyp');
+const totAt=invoke([X,Y],[P(s(N),k,X),P(s(N),s(k),Y)],Tot(Y,mul(X,N)),[Q,m],['hyp','hyp'],spec(I,every([X,Y],impl(P(s(N),I,X),P(s(N),s(I),Y),Tot(Y,mul(X,N)))),k,mp(Pr(s(N)),spec(A,imp(Pr(s(A)),all(I,every([X,Y],impl(P(s(A),I,X),P(s(A),s(I),Y),Tot(Y,mul(X,A)))))),N,'hyp'))));
+const posOrd=left(ordPred(m,g,d0));
+const dPeriod=reverse(period(m,g,d0),D(d0,d0),spec(J,iff(period(m,g,J),D(d0,J)),d0,right(lt(0,d0))),selfDvd(d0));
+const copFixed=invoke([A,B,I,J,X],[period(A,B,I),le(J,I),P(B,J,X)],C(A,X),[m,g,d0,1,g],[dPeriod,posOrd,onePower(g)],'hyp');
+const pAtL=readPower(g,l,z,witness(z,both('hyp',invoke([B,X],[C(m,B),P(B,l,X)],M(m,X,1),[g,z],['hyp','hyp'],lPer))));
+const dDvdL=forward(period(m,g,l),D(d0,l),spec(J,iff(period(m,g,J),D(d0,J)),l,right(lt(0,d0))),pAtL);
+const tLeL=change(u=>le(u,l),d0,t,sym(),dvdLE(d0,l,dDvdL,nonzero(l,lowL)));
+const sameT=apply('totient_unique',[m,t,d0],['hyp',totAt]);
+const npos=have(eq(t,d0),sameT,obtain(g,Ord(m,g,d0),oldOrdAt,have(C(m,g),copFixed,eqLE(l,t,lLeT,tLeL))));
+const p3= strict(2,p,bound(p),intro(mp(eq(p,2),'hyp',sym())));
+const positiveCase=obtain(N,eq(p,s(N)),predp,obtain(k,eq(n,s(k)),predn,readPower(p,k,Q,
+  have(Pr(s(N)),change(u=>Pr(u),p,s(N),'hyp','hyp'),have(le(3,s(N)),change(u=>le(3,u),p,s(N),'hyp',p3),have(P(s(N),k,Q),change(u=>P(u,k,Q),p,s(N),'hyp','hyp'),have(P(s(N),s(k),m),change(u=>P(s(N),u,m),n,s(k),'hyp',change(u=>P(u,n,m),p,s(N),'hyp','hyp')),npos)))))));
+const goal=every([p,n,m,l,t],impl(Pr(p),neg(eq(p,2)),P(p,n,m),lam(m,l),Tot(m,t),eq(l,t)));
+const body=gens([p,n,m,l,t],intros(5,have(lt(0,m),powPos(p,n,m,weaken(1,p,bound(p)),'hyp'),cases(eq(l,t),eq(n,0),n0case,positiveCase))));
+const append= euler[1];const appendProof=left(euler[2],'hyp');
+lemma('scope_carmichael_odd_prime_power',[],[oldOrd,oldTot,oldCP,euler],and(append,goal),both(appendProof,body));
+const proof=request('scope_carmichael_odd_prime_power'),task=['pa',proof[1],'?'];console.log('candidate bytes',JSON.stringify(proof).length);
+const worker=prover([]);try{const r=await worker.verify(task,proof,{receiptMode:'checked',checkerRevision:'0635186e36a48abecdb8b6631ecef31db10b353a',retainArtifacts:true});if(!r.ok){console.log(JSON.stringify(r.trial?.issues?.slice(0,6)??r.trial));process.exitCode=1}else{saveResult(r,'.work/nat-carmichael-odd142/pa');console.log('checked',r.evidence.sha256.task)}}finally{await worker.close()}
+
+
