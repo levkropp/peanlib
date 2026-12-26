@@ -554,3 +554,15 @@ wrap bound remains explicit. All 36 new stock audit lines and 26 upstream
 independent theory modules reproduced, using 249 source-identical prior
 verified proof modules. This is not full native kernel correspondence or
 verification of its executable, and grants no Peanlib coverage by itself.
+
+[M57 source-bound exact theorem typing](refinement-m57-source-bound-theorem-typing/README.md)
+preserves the complete expression payload and authenticates theorem-only input
+streams from an empty environment against independent Lean4Lean judgments.
+Two genuine pinned stock-exported fixture streams verify the original named
+theorems, including a dependent application of a previous theorem; reordered
+input is rejected. All 15 new modules and 63 new stock audit lines were
+independently rebuilt using the 84 byte-identical previous proof texts and
+previously verified upstream theory modules. The standard metatheoretic
+dependencies are explicit. This remains a restricted logical source model:
+native Rust checking, runtime/store correspondence and whole-kernel conversion
+are open, and no Peanlib production verification switch is authorized.

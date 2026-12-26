@@ -1,0 +1,3 @@
+# Complete integer unit group cyclicity at modulus zero
+
+Direct PA signed difference-pair unit graph: arbitrary normalized coordinates of integer and its multiplicative inverse, unit product equals one forces the integer to be ±1 with explicit exponent 0 or 1 for generator −1. Official canonical V3 checked 16.915s. Actual full source type kernel-defeq to explicit clean integer unit power for ZMod zero. Stock independent namespaced replay zero audits and independent fresh raw type/typed let plus opaque-inclusive original source exclusion, actual PA export reached, saved zero. Requires prior fixed-unit clean cyclic support (immutable file hash bound).

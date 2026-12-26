@@ -1,0 +1,24 @@
+import '../tools/proofs.mjs';import '../tools/signed-codes.mjs';import {vars,s,add,mul,eq,lt,le,neg,imp,impl,and,conj,every,exists,ex,gen,gens,intro,intros,mp,both,left,right,unpack,obtain,witness,witnesses,via,sym,rw,lemma,apply,use,have,cases,absurd,request} from '../tools/calculus.mjs';import {zero,strict,ne,posSucc,eqLE,times,refl,trans,fromEq,change} from '../tools/order.mjs';import {either} from '../tools/sequence.mjs';import {signedNormal as N,signedEq as Z} from '../tools/signed-codes.mjs';import {prover,saveResult} from '../tools/prover.mjs';
+const [a,b,p,n,q,m,e]=vars('a b p n q m e');const neq01=ne(0,1,posSucc(0));
+const za=intro(mp(eq(0,1),neq01,via(mul(0,b),'ring',change(t=>eq(mul(t,b),1),a,0,'hyp','hyp')))),zb=intro(mp(eq(0,1),neq01,via(mul(a,0),'ring',change(t=>eq(mul(a,t),1),b,0,'hyp','hyp'))));
+lemma('cyclic0_factor_one',[a,b],[eq(mul(a,b),1)],eq(a,1),eqLE(a,1,trans(a,mul(a,b),1,trans(a,mul(a,1),mul(a,b),fromEq(a,mul(a,1),'ring'),times(a,a,1,b,refl(a),strict(0,b,zero(b),intro(mp(eq(b,0),zb,sym()))))),fromEq(mul(a,b),1,'hyp')),strict(0,a,zero(a),intro(mp(eq(a,0),za,sym())))));
+const unitEq=Z(add(mul(p,q),mul(n,m)),add(mul(n,q),mul(p,m)),1,0),positive=Z(p,n,1,0),negative=Z(p,n,0,1),target=ex(e,and(lt(e,2),either(and(eq(e,0),positive),and(eq(e,1),negative))));
+const negProof=witness(1,both(witness(0,'ring'),intro(both('ring',rw(n,1,apply('cyclic0_factor_one',[n,m]))))));const posProof=witness(0,both(witness(1,'ring'),intro(absurd(mp(and(eq(0,0),Z(p,0,1,0)),'hyp',both('ring',rw(p,1,apply('cyclic0_factor_one',[p,q]))))))));
+const falseCross=(a,b,d)=>absurd(mp(eq(0,1),neq01,via(add(mul(a,b),1),'hyp',1,'ring')));// unused
+const cross=(a,b)=>absurd(mp(eq(0,1),neq01,via(add(mul(a,b),1),'hyp',1,sym(use('add_left_cancel',0,1,mul(a,b))),'ring')));
+// Use exact nonnegative sum equation 0 = a*b+1, contradict PosSucc.
+const crossBad=(a,b)=>absurd(mp(eq(0,s(mul(a,b))),ne(0,s(mul(a,b)),posSucc(mul(a,b))),via(add(mul(a,b),1),'hyp','ring')));
+const normalizeOther=(p,n)=>apply('signed_nonzero_negative_forces_zero_positive',[n,p],[via(mul(p,n),'ring','hyp'),'hyp']);
+const branch=(first,second)=>{if(first===0&&second===0){const f=eq(mul(n,m),1);return have(f,via(add(add(mul(0,q),mul(n,m)),0),'ring',add(add(mul(n,q),mul(0,m)),1),'hyp','ring'),negProof)}return null};
+// After substituting zero coordinates simplify the exact raw multiplication equation to the needed scalar premise.
+const bothNeg=have(eq(mul(n,m),1),via(add(add(mul(0,0),mul(n,m)),0),'ring',add(add(mul(n,0),mul(0,m)),1),'hyp','ring'),witness(1,both(witness(0,'ring'),intro(both('ring',rw(n,1,apply('cyclic0_factor_one',[n,m])))))));
+const bothPos=have(eq(mul(p,q),1),via(add(add(mul(p,q),mul(0,0)),0),'ring',add(add(mul(0,q),mul(p,0)),1),'hyp','ring'),witness(0,both(witness(1,'ring'),intro(absurd(mp(and(eq(0,0),Z(p,0,1,0)),'hyp',both('ring',rw(p,1,apply('cyclic0_factor_one',[p,q])))))))));
+const crossNP=have(eq(0,add(mul(n,q),1)),via(add(add(mul(0,q),mul(n,0)),0),'ring',add(add(mul(n,q),mul(0,0)),1),'hyp','ring'),crossBad(n,q));
+const crossPN=have(eq(0,add(mul(p,m),1)),via(add(add(mul(p,0),mul(0,m)),0),'ring',add(add(mul(0,0),mul(p,m)),1),'hyp','ring'),crossBad(p,m));
+const targetP0=ex(e,and(lt(e,2),either(and(eq(e,0),Z(0,n,1,0)),and(eq(e,1),Z(0,n,0,1))))),targetN0=ex(e,and(lt(e,2),either(and(eq(e,0),Z(p,0,1,0)),and(eq(e,1),Z(p,0,0,1)))));
+// `rw` changes the goal but not original premise, so explicitly transform unit relation in each zero branch.
+const unitAt=(pp,nn,qq,mm)=>Z(add(mul(pp,qq),mul(nn,mm)),add(mul(nn,qq),mul(pp,mm)),1,0);
+const pZero=have(unitAt(0,n,q,m),change(t=>unitAt(t,n,q,m),p,0,'hyp','hyp'),rw(p,0,'hyp',cases(targetP0,eq(q,0),have(unitAt(0,n,0,m),change(t=>unitAt(0,n,t,m),q,0,'hyp','hyp'),bothNeg),have(eq(m,0),normalizeOther(q,m),have(unitAt(0,n,q,0),change(t=>unitAt(0,n,q,t),m,0,'hyp','hyp'),crossNP)))));
+const pNon=have(eq(n,0),normalizeOther(p,n),have(unitAt(p,0,q,m),change(t=>unitAt(p,t,q,m),n,0,'hyp','hyp'),rw(n,0,'hyp',cases(targetN0,eq(q,0),have(unitAt(p,0,0,m),change(t=>unitAt(p,0,t,m),q,0,'hyp','hyp'),crossPN),have(eq(m,0),normalizeOther(q,m),have(unitAt(p,0,q,0),change(t=>unitAt(p,0,q,t),m,0,'hyp','hyp'),bothPos))))));
+lemma('scope_zmod_zero_units_cyclic',[p,n,q,m],[N(p,n),N(q,m),unitEq],target,cases(target,eq(p,0),pZero,pNon));
+const proof=request('scope_zmod_zero_units_cyclic'),task=['pa',proof[1],'?'];console.log('bytes',JSON.stringify(proof).length);const worker=prover([]);try{const now=Date.now(),r=await worker.verify(task,proof,{receiptMode:'checked',checkerRevision:'0635186e36a48abecdb8b6631ecef31db10b353a'});if(!r.ok){console.log(JSON.stringify((r.trial.issues??[]).map(({reason,path,goal})=>({reason,path,goal}))).slice(0,5000));process.exitCode=1}else{saveResult(r,process.argv[2]);console.log('checked',Date.now()-now,'ms',r.evidence.verification.producerCommand)}}finally{await worker.close()}
