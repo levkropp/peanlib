@@ -1,0 +1,29 @@
+import {groupedCohort} from './scope-grouped-universe-runner.mjs'
+import {createHash} from 'node:crypto'
+import {read} from '../tools/environment.mjs'
+const p=r=>r.slice(r.lastIndexOf('theorem exportedNegative')).split(':=')[0].slice('theorem exportedNegative :'.length).trim()
+const a=p(read('survey/finite-data/function-iterate-arithmetic/receipt/Replay.lean'))
+const s=p(read('survey/finite-data/function-iterate-sub/receipt/Replay.lean'))
+const wc=p(read('survey/finite-data/walk-index/receipt/Replay.lean'))
+const pc=p(read('survey/finite-data/list-sort-insert-core/receipt/Replay.lean'))
+const arith=read('survey/ScopeFunctionIterateGraph.lean.inc').split('theorem itAdd ')[0].replace('type_of% Replay.exportedNegative',a)+'end Peanlib.FunctionIterate\n'
+const sub=read('survey/ScopeFunctionIterateSub.lean.inc').split('theorem itPredCompPA')[0].replace('type_of% Replay.exportedNegative',s)+'end Peanlib.FunctionIterate\n'
+const baseHost=('import Mathlib.Combinatorics.SimpleGraph.Paths\nimport Replay\nset_option linter.unusedVariables false\n'+read('survey/ScopeBinaryEncodingDivBase.lean.inc')+'\n'+arith+'\n'+sub+'\n'+read('survey/ScopeWalkLength.lean.inc').replace('type_of% Replay.exportedNegative',a)+'\n'+read('survey/ScopeWalkIndex.lean.inc').replace('type_of% Replay.exportedNegative',wc)+'\n'+read('survey/ScopeWalkSupport.lean.inc')+'\n'+read('survey/ScopeWalkSupportTake.lean.inc')+'\n'+read('survey/ScopeWalkDartIndex.lean.inc')+'\n'+read('survey/ScopeWalkDartTake.lean.inc')+'\n'+read('survey/ScopeWalkDropLists.lean.inc')+'\n'+read('survey/ScopeWalkAppendLists.lean.inc')+'\n'+read('survey/ScopeWalkAppendDarts.lean.inc')+'\n'+read('survey/ScopeWalkDecompose.lean.inc')+'\n'+read('survey/ScopeListNodupIndexBase.lean.inc').split('theorem sortPairIndexPA')[0]+'end Peanlib.ScopeListSum\n'+'\n'+read('survey/ScopeListBasicReverseBase.lean.inc')+'\n'+read('survey/ScopeWalkReverse.lean.inc')+'\n'+read('survey/ScopeWalkNilIndex.lean.inc')+'\n'+read('survey/ScopeWalkEndDarts.lean.inc')+'\n'+read('survey/ScopeWalkSupportRelations.lean.inc')+'\n'+read('survey/ScopeWalkSubwalkBase.lean.inc')+'\n'+read('survey/ScopeWalkSubwalkInfix.lean.inc')+'\n'+read('survey/ScopeListBasicFirstIndex.lean.inc').split('theorem basicIdxAtEqCF')[0]+'end Peanlib.ScopeListSum\n'+'def PrefixCert := '+pc+'\n'+read('survey/ScopeWalkFind.lean.inc')+'\n'+read('survey/ScopeWalkFindConsequences.lean.inc')+'\n'+read('survey/ScopeListSortCountPairwise.lean.inc').split('theorem sortTallyPerm')[0]+'end Peanlib.ScopeListSum\n'+read('survey/ScopeWalkFindLists.lean.inc')+'\nuniverse u\nopen SimpleGraph SimpleGraph.Walk Peanlib.WalkIndex Peanlib.WalkDartTake Peanlib.WalkDropLists Peanlib.WalkAppendLists Peanlib.WalkDecompose Peanlib.WalkReverse Peanlib.WalkSubwalkBase Peanlib.WalkSubwalkInfix Peanlib.WalkFind Peanlib.WalkFindConsequences Peanlib.WalkFindLists\n').replaceAll('→',' → ')
+const host=baseHost.replace('type_of% Replay.exportedNegative',p(read('survey/finite-data/walk-find/receipt/Replay.lean')))+'\nset_option linter.style.haveILetI false\n'+read('survey/ScopeWalkBypass.lean.inc')+'\n'+read('survey/ScopeWalkBypassPath.lean.inc')+'\n'+read('survey/ScopeWalkBypassTrace.lean.inc')+'\nopen Peanlib.WalkBypass\n'
+const c=(name,type,proof)=>{const source='SimpleGraph.Walk.'+name;return ['bypass_'+createHash('sha256').update(source).digest('hex').slice(0,16),source,type,'\n  '+proof.replaceAll('\n','\n  ')]}
+const ctx='∀ {V:Type u} {G:SimpleGraph V} {a b:V} [DecidableEq V] (p:G.Walk a b),'
+const cyc='∀ {V:Type u} {G:SimpleGraph V} {a:V} [DecidableEq V] (p:G.Walk a a),'
+const impctx='∀ {V:Type u} {G:SimpleGraph V} {a b:V} [DecidableEq V] {p:G.Walk a b},'
+const impcyc='∀ {V:Type u} {G:SimpleGraph V} {a:V} [DecidableEq V] {p:G.Walk a a},'
+const cases=[
+ c('length_bypass_le_length',ctx+'(bypassCF p).length≤p.length','intro V G a b inst p\nexact bypassLenTracePA Replay.exportedNegative p'),
+ c('length_bypass_le',ctx+'(bypassCF p).length≤p.length','intro V G a b inst p\nexact bypassLenTracePA Replay.exportedNegative p'),
+ c('bypass_eq_self_of_length_le_length_bypass',ctx+'p.length≤(bypassCF p).length→bypassCF p=p','intro V G a b inst p h\nexact bypassEqTracePA Replay.exportedNegative p h'),
+ c('bypass_eq_self_of_length_le',ctx+'p.length≤(bypassCF p).length→bypassCF p=p','intro V G a b inst p h\nexact bypassEqTracePA Replay.exportedNegative p h'),
+ c('IsPath.bypass_eq_self',impctx+'p.IsPath→bypassCF p=p','intro V G a b inst p h\nexact bypassFixedTracePA Replay.exportedNegative h'),
+ c('length_cycleBypass_le_length',cyc+'(cycleBypassCF p).length≤p.length','intro V G a inst p\nexact cycleLenTracePA Replay.exportedNegative p'),
+ c('bypass_isPath',ctx+'(bypassCF p).IsPath','intro V G a b inst p\nexact bypassPathPA (findCert Replay.exportedNegative) p'),
+ c('IsCircuit.isCycle_cycleBypass',impcyc+'p.IsCircuit→(cycleBypassCF p).IsCycle','intro V G a inst p h\nexact cycleOfCircuitPA (findCert Replay.exportedNegative) h'),
+ c('IsTrail.isCycle_cycleBypass',impcyc+'p≠Walk.nil→p.IsTrail→(cycleBypassCF p).IsCycle','intro V G a inst p hn h\nexact cycleOfTrailPA (findCert Replay.exportedNegative) hn h')
+]
+await groupedCohort({stage:process.argv[2],taskId:'bypass_length_d4a362b30d89c596',cohort:'walk-bypass-length',host,cases,description:'Full beta-coded finite loop-erasure length trace: PA zero table, prefix-preserving extension for retain-one/nonincreasing deletion step, induction bound of final state by original length. Actual native bypass recursion builds the certified trace with PA first-hit suffix deletion law, then length fixed point and closed-cycle contraction via native support reconstruction. Separate support Nodup preservation and choice-free quotient endpoint Bool observation certify actual path/cycle outputs with all original decidable-vertex binders; no quotient equality inference.'})
