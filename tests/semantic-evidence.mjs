@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {json,read} from '../tools/environment.mjs'
 import {loadCatalog} from '../survey/catalog.mjs'
-import {semanticCoverage,validateSemanticRecord,validateOpaqueTraversal,validateSemanticComposition,validateSemanticBridgeFiles} from '../tools/semantic-evidence.mjs'
+import {semanticCoverage,validateSemanticRecord,validateOpaqueTraversal,validateSemanticComposition,validateSemanticBridgeFiles,validateSemanticAuxiliaryReceipts} from '../tools/semantic-evidence.mjs'
 validateOpaqueTraversal('(c.value? true).map f')
 validateOpaqueTraversal('(c.value? (allowOpaque := true)).map f')
 assert.throws(()=>validateOpaqueTraversal('c.value?.map f'),/opaque theorem bodies/)
@@ -47,4 +47,14 @@ validateSemanticBridgeFiles(qrManifest,freshQR)
 assert.throws(()=>validateSemanticBridgeFiles({...qrManifest,semanticBridgeFiles:qrManifest.semanticBridgeFiles.filter(x=>!x.path.endsWith('/QRLegendreSemantic.lean'))},freshQR),/Missing native semantic import/)
 assert.throws(()=>validateSemanticBridgeFiles({...qrManifest,semanticBridgeFiles:qrManifest.semanticBridgeFiles.map((x,i)=>i?x:{...x,sha256:'0'.repeat(64)})},freshQR),/artifact hash differs/)
 assert.throws(()=>validateSemanticBridgeFiles({...qrManifest,semanticBridgeFiles:[]},freshQR),/Missing semantic bridge source files/)
+const jacobi=rows.find(r=>r.name==='jacobiSym.quadratic_reciprocity')
+assert.ok(jacobi&&jacobi.countsTowardExactCoverage===false)
+const jacobiManifest=json(jacobi.recordPath),jacobiDir=jacobi.recordPath.replace(/semantic-evidence\.json$/,'')
+const jacobiFresh=read(jacobiDir+'FreshSemantic.lean'),jacobiReceipt=json(jacobiDir+'evidence.json')
+const jc=validateSemanticComposition(jacobiManifest,jacobiReceipt)
+validateSemanticAuxiliaryReceipts(jacobiManifest,jc,jacobiFresh)
+assert.throws(()=>validateSemanticAuxiliaryReceipts({...jacobiManifest,semanticAuxiliaryReceipts:jacobiManifest.semanticAuxiliaryReceipts.map((a,i)=>i?a:{...a,linked_sha256:'0'.repeat(64)})},jc,jacobiFresh),/artifact hash differs/)
+assert.throws(()=>validateSemanticAuxiliaryReceipts({...jacobiManifest,semanticAuxiliaryReceipts:[...jacobiManifest.semanticAuxiliaryReceipts,jacobiManifest.semanticAuxiliaryReceipts[0]]},jc,jacobiFresh),/Invalid or repeated semantic auxiliary module/)
+assert.throws(()=>validateSemanticAuxiliaryReceipts(jacobiManifest,jc,jacobiFresh.replaceAll('JacobiFactorProductLinked.verified','Missing.verified')),/omits actual auxiliary export/)
+assert.throws(()=>validateSemanticAuxiliaryReceipts({...jacobiManifest,semanticAuxiliaryReceipts:jacobiManifest.semanticAuxiliaryReceipts.map((a,i)=>i?a:{...a,legacyHelper:{...a.legacyHelper,pinned_source_sha256:'0'.repeat(64)}})},jc,jacobiFresh),/Unknown auxiliary official helper source/)
 console.log('Verified semantic evidence uses exact original source identities, explicit host dependencies, PA receipts and immutable fresh audit hashes; no exact coverage credit.')

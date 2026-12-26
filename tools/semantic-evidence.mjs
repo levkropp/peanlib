@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {dirname} from 'node:path'
 import {here,json,read,sha} from './environment.mjs'
-import {assertReceiptRevision,reportReplay} from './records.mjs'
+import {assertReceiptRevision,reportReplay,expectedLog} from './records.mjs'
 import {revision} from '../survey/catalog.mjs'
 
 const schema='peanlib-semantic-evidence-v1'
@@ -37,7 +37,7 @@ function axiomLog(log,name){
  for(const d of sets)assert.deepEqual(d,sets[0],name+' inconsistent axiom audit')
  return sets[0]
 }
-import {validateComposedCertificate} from './composed-certificate.mjs'
+import {validateComposedCertificate,classifyStockPrelude} from './composed-certificate.mjs'
 // A semantic-only source may be backed by a checked composed PA proof even
 // when the same PA formula has no exact Mathlib source type. Never require or
 // fabricate an exact ledger row for that case. The entire formal DAG, exact
@@ -85,6 +85,61 @@ export function validateSemanticBridgeFiles(m,sourceAudit){
  const imports=[...sourceAudit.matchAll(/^import ([A-Za-z_][A-Za-z0-9_.]*)/gm)].map(x=>x[1]).filter(n=>!n.startsWith('Lean')&&!n.startsWith('Mathlib'))
  for(const name of imports)assert.ok(modules.has(name),'Missing native semantic import '+name)
 }
+// Some native interpretations use previously certified arithmetic witnesses
+// in addition to the closed PA target. Bind those exact existing PA receipts,
+// their actual linked namespace copies and the fixed official legacy helper.
+const safeSurveyPath=p=>typeof p==='string'&&p.startsWith('survey/')&&p.split('/').every(safeLeaf)
+function linkedHash(path,sha256){
+ assert.ok(safeSurveyPath(path),'Unsafe semantic support artifact path')
+ hash(path,sha256);return read(path)
+}
+export function validateSemanticAuxiliaryReceipts(m,composition,sourceAudit){
+ if(Object.hasOwn(m,'semanticSupportFiles')){
+  assert.ok(Array.isArray(m.semanticSupportFiles),'Invalid semantic support list')
+  const set=new Set()
+  for(const f of m.semanticSupportFiles){assert.ok(f&&!set.has(f.path)&&/\.(?:lean|log|txt)$/.test(f.path),'Duplicate or invalid semantic support artifact');set.add(f.path);linkedHash(f.path,f.sha256)}
+ }
+ if(!Object.hasOwn(m,'semanticAuxiliaryReceipts'))return
+ const aux=m.semanticAuxiliaryReceipts
+ assert.ok(composition&&Array.isArray(aux)&&aux.length>0,'Missing semantic auxiliary composition')
+ const anchor=composition.index[composition.anchor],anchorText=read(anchor.replay_path),anchorOff=anchorText.indexOf('namespace Replay')
+ assert.ok(anchorOff>0,'Missing semantic anchor prelude')
+ const anchorClass=classifyStockPrelude(anchorText.slice(0,anchorOff))
+ assert.equal(anchorClass.kind,'checked','Semantic auxiliary anchor must be official checked-stock')
+ const names=new Set(),ledger=json('sources/scope-evidence.json')
+ const legacyNames=['Peanis.ReplayBlock.exactness','Peanis.ReplayBlock.link','Peanis.ReplayBlock.finish']
+ for(const a of aux){
+  assert.ok(a&&typeof a.linked_module==='string'&&/^[A-Za-z_][A-Za-z0-9_]*$/.test(a.linked_module)&&!names.has(a.linked_module),'Invalid or repeated semantic auxiliary module')
+  names.add(a.linked_module)
+  const evidence=JSON.parse(linkedHash(a.evidence_path,a.evidence_sha256)),task=linkedHash(a.task_path,a.task_sha256),proof=linkedHash(a.proof_path,a.proof_sha256),replay=linkedHash(a.replay_path,a.replay_sha256)
+  assertReceiptRevision(evidence,'Semantic auxiliary PA receipt')
+  assert.equal(evidence.theory,'pa');assert.equal(evidence.peanis,a.checkerRevision)
+  assert.deepEqual([a.task_sha256,a.proof_sha256,a.replay_sha256],[evidence.sha256.task,evidence.sha256.proof,evidence.sha256.replay],'Semantic auxiliary receipt lineage mismatch')
+  assert.deepEqual(a.zero_axiom_declarations,evidence.zeroAxiomDeclarations)
+  const end='\nend Replay\n',pos=replay.indexOf(end)
+  assert.ok(pos>0,'Missing auxiliary standalone Replay terminator')
+  assert.deepEqual(reportReplay(evidence.id,task,proof,evidence.receiptSchema?replay:replay.slice(0,pos+end.length),replay,evidence.verification,evidence.standalone),evidence)
+  assert.ok(ledger.entries.some(e=>e.sourceKind==='theorem'&&e.paCertificate?.exact_import&&e.paCertificate.evidence_path===a.evidence_path&&e.paCertificate.task_sha256===a.task_sha256&&e.paCertificate.proof_sha256===a.proof_sha256&&e.paCertificate.replay_sha256===a.replay_sha256),'No existing exact-ledger auxiliary receipt')
+  const off=replay.indexOf('namespace Replay')
+  assert.ok(off>0,'Missing auxiliary PA prelude')
+  const ownClass=classifyStockPrelude(replay.slice(0,off))
+  assert.equal(ownClass.preludeSha256,a.sharedPreludeSha256)
+  assert.equal(ownClass.kind,'legacy-block','Only exact official legacy-block auxiliary compatibility supported')
+  assert.equal(ownClass.core,anchorClass.core,'Changed auxiliary PA core')
+  const h=a.legacyHelper
+  assert.ok(h&&h.kind==='stock-core-v1','Missing official auxiliary legacy helper')
+  assert.equal(h.coreSha256,sha(anchorClass.core))
+  assert.equal(h.pinned_source_sha256,'03e3379c04b0ab1b14dbce6705eb627713b33499bd933fdcf3072075b5b3eb21','Unknown auxiliary official helper source')
+  const official=linkedHash(h.pinned_source_path,h.pinned_source_sha256)
+  assert.ok(official.startsWith('import Peanis.Kernel\n'));assert.equal(ownClass.tail.trim(),official.slice('import Peanis.Kernel\n'.length).trim(),'Auxiliary helper tail differs from official pinned source')
+  assert.equal(linkedHash(h.path,h.sha256),'import Replay\n\n'+ownClass.tail+legacyNames.map(n=>'#print axioms '+n).join('\n')+'\n','Changed auxiliary legacy helper module')
+  assert.equal(linkedHash(h.audit_report_path,h.audit_report_sha256),expectedLog(legacyNames),'Auxiliary helper zero audit mismatch')
+  assert.ok(a.linked_path.endsWith('/'+a.linked_module+'.lean'),'Auxiliary linked module name mismatch')
+  assert.equal(linkedHash(a.linked_path,a.linked_sha256),'import Replay\nimport LegacyBlockSupport\n\n'+replay.slice(off).replace(/\bReplay\b/g,a.linked_module),'Auxiliary linked module differs from canonical replay body')
+  assert.equal(linkedHash(a.linked_report_path,a.linked_report_sha256),expectedLog(a.zero_axiom_declarations.map(n=>n.replace(/^Replay\./,a.linked_module+'.'))),'Auxiliary linked zero audit mismatch')
+  assert.ok(sourceAudit.includes(a.linked_module+'.exportedNegative')&&sourceAudit.includes(a.linked_module+'.verified'),'Fresh semantic provenance check omits actual auxiliary export/verification '+a.linked_module)
+ }
+}
 export function validateSemanticRecord(catalog,row){
  assert.ok(/^survey\/(?:[A-Za-z0-9_-]+\/)+semantic-evidence\.json$/.test(row.path),'Invalid semantic record path')
  hash(row.path,row.sha256)
@@ -116,11 +171,12 @@ export function validateSemanticRecord(catalog,row){
  assert.ok(pos>0,'Missing standalone Replay terminator')
  const raw=receipt.receiptSchema?src:src.slice(0,pos+end.length)
  assert.deepEqual(reportReplay(receipt.id,task,proof,raw,src,receipt.verification,receipt.standalone),receipt)
- validateSemanticComposition(m,receipt)
+ const composition=validateSemanticComposition(m,receipt)
  const log=read(d+m.validationLogPath)
  assert.ok(log.split('\n').some(x=>x.startsWith('@'+m.source+' :')||x.startsWith(m.source+' :')),'No separately audited original source type')
  const sourceAudit=read(d+'FreshSemantic.lean')
  validateSemanticBridgeFiles(m,sourceAudit)
+ validateSemanticAuxiliaryReceipts(m,composition,sourceAudit)
  assert.ok(sourceAudit.includes('Kernel.isDefEq')&&sourceAudit.includes('Kernel.check')&&sourceAudit.includes('sourceOccurs'),'Missing whole source equivalence kernel check')
  validateOpaqueTraversal(sourceAudit)
  assert.ok(log.includes('fresh raw-to-coded typed assignment accepted; source theorem absent transitively'),'No audited fresh typed assignment and source-proof exclusion')
