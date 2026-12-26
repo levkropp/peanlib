@@ -1,0 +1,7 @@
+# Actual prime enumeration source Nat.nth_prime_two_eq_five
+
+Semantic equivalence only: the actual pinned source theorem is exactly nth Prime 2 = 5. This is a genuine original Mathlib constant theorem, not an artificial specialization counted as another source. Nat.nth remains a noncomputable native function and its raw type depends on propext, Classical.choice and Quot.sound. No exact coverage credit.
+
+The standalone checked PA bundle extends the general least-cutoff nth-prime theory (full characteristic equivalence, total/unique arithmetic graph, Euclid bounded witness construction and growth bound) with all five actual source enumeration facts. For this source, explicit checked prime counts below 5, primality of 5 by small-divisor bounds, and checked composite divisor exclusions show that the least count cutoff at index 2 is 5. The raw-to-coded direction transports the supplied actual original proposition through the general native nth graph representation; the inverse uses checked arithmetic uniqueness to identify the coded cutoff with the actual noncomputable nth value. Both host directions explicitly disclose the three axioms. Fresh actual pinned original type and full Iff typed assignment, opaque-inclusive named-source exclusion, and PA target root reachability passed. The PA coded projection and all six standalone replay declarations have zero axioms.
+
+Run verify-stock.ps1 with the pinned Mathlib workspace for reproduction.

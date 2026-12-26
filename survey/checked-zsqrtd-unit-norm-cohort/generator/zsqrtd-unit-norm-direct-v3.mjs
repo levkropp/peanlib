@@ -1,0 +1,88 @@
+import '../tools/proofs.mjs'
+import {request,vars,v,s,add,mul,eq,lt,le,neg,imp,impl,and,conj,all,every,gen,gens,intro,intros,mp,pack,both,unpack,via,sym,rw,lemma,apply,use,have,spec,invoke,absurd,cases,witness,congr} from '../tools/calculus.mjs'
+import {refl,zero,fromEq,trans,plus,times,cancel,conflict,strict,ne,ltLe,weaken,posMul,convert,change,cancelMulLt} from '../tools/order.mjs'
+import {either} from '../tools/sequence.mjs'
+import {pos} from '../tools/divisibility.mjs'
+import {prover,saveResult} from '../tools/prover.mjs'
+import {readFileSync} from 'node:fs'
+import {instantiate,exists} from '../tools/calculus.mjs'
+import {divides as dvd} from '../tools/sequence.mjs'
+import {resolve} from 'node:path'
+const ab=vars('ap an'),cd=vars('bp bn'),ef=vars('cp cn'),gh=vars('dp dn'),ij=vars('ep en'),kl=vars('fp fn')
+const [A,B,C,D,E,F]=[ab,cd,ef,gh,ij,kl]
+const zadd=([p,n],[q,m])=>[add(p,q),add(n,m)],zneg=([p,n])=>[n,p],zsub=(A,B)=>zadd(A,zneg(B)),zmul=([p,n],[q,m])=>[add(mul(p,q),mul(n,m)),add(mul(n,q),mul(p,m))]
+const zeq=([p,n],[q,m])=>eq(add(p,m),add(n,q))
+const znorm=([p,n])=>eq(mul(p,n),0)
+const [ap,an]=A,[bp,bn]=B,[cp,cn]=C,[dp,dn]=D
+const eab=zeq(A,B),ebc=zeq(B,C)
+const l=add(ap,cn),r=add(an,cp),extra=add(bp,bn)
+const t1=add(add(ap,bn),add(bp,cn)),t2=add(add(an,bp),add(bp,cn)),t3=add(add(an,bp),add(bn,cp))
+lemma('gz_eq_trans',[...A,...B,...C],[eab,ebc],zeq(A,C),
+ mp(eq(add(l,extra),add(r,extra)),use('add_right_cancel',l,r,extra),
+ via(t1,'ring',t2,rw(add(ap,bn),add(an,bp),'hyp','ring'),t3,rw(add(bp,cn),add(bn,cp),'hyp','ring'),'ring')))
+const eqTrans=(A,B,C,h='hyp',k='hyp')=>apply('gz_eq_trans',[...A,...B,...C],[h,k])
+lemma('gz_eq_sym',[...A,...B],[eab],zeq(B,A),via(add(an,bp),'ring',add(ap,bn),sym(),'ring'))
+const eqSym=(A,B,h='hyp')=>apply('gz_eq_sym',[...A,...B],[h])
+const addL=add(add(ap,bn),add(cp,dn)),addM=add(add(an,bp),add(cp,dn)),addR=add(add(an,bp),add(cn,dp))
+lemma('gz_add_congr',[...A,...B,...C,...D],[eab,zeq(C,D)],zeq(zadd(A,C),zadd(B,D)),
+ via(addL,'ring',addM,rw(add(ap,bn),add(an,bp),'hyp','ring'),addR,rw(add(cp,dn),add(cn,dp),'hyp','ring'),'ring'))
+const addCong=(A,B,C,D,h='hyp',k='hyp')=>apply('gz_add_congr',[...A,...B,...C,...D],[h,k])
+const mulL=add(mul(add(ap,bn),cp),mul(add(an,bp),cn)),mulM=add(mul(add(an,bp),cp),mul(add(an,bp),cn)),mulR=add(mul(add(an,bp),cp),mul(add(ap,bn),cn))
+const tt=v('factor')
+lemma('gz_mul_congr_left',[...A,...B,...C],[eab],zeq(zmul(A,C),zmul(B,C)),
+ via(mulL,'ring',mulM,congr(tt,add(mul(tt,cp),mul(add(an,bp),cn)),add(ap,bn),add(an,bp),'hyp'),mulR,congr(tt,add(mul(add(an,bp),cp),mul(tt,cn)),add(an,bp),add(ap,bn),sym()),'ring'))
+const mulLeft=(A,B,C,h='hyp')=>apply('gz_mul_congr_left',[...A,...B,...C],[h])
+
+lemma('gz_mul_comm',[...A,...B],[],zeq(zmul(A,B),zmul(B,A)),'ring')
+lemma('gz_eq_refl',[...A],[],zeq(A,A),'ring')
+const mulComm=(A,B)=>use('gz_mul_comm',...A,...B)
+const eqRefl=A=>use('gz_eq_refl',...A)
+const mulCong=(A,B,C,D,h='hyp',k='hyp')=>eqTrans(zmul(A,C),zmul(B,C),zmul(B,D),mulLeft(A,B,C,h),
+ eqTrans(zmul(B,C),zmul(C,B),zmul(B,D),mulComm(B,C),eqTrans(zmul(C,B),zmul(D,B),zmul(B,D),mulLeft(C,D,B,k),mulComm(D,B))))
+const par=vars('dPositive dNegative'),X=[A,B],Y=[C,D],N=E,one=[1,0],nil=[0,0],unit=[one,nil]
+const gmul=(d,[A,B],[C,D])=>[zadd(zmul(A,C),zmul(zmul(d,B),D)),zadd(zmul(A,D),zmul(B,C))]
+const gnorm=(d,[A,B])=>zsub(zmul(A,A),zmul(zmul(d,B),B))
+const conjg=([A,B])=>[A,zneg(B)],negg=([A,B])=>[zneg(A),zneg(B)]
+const negCong=(A,B,h='hyp')=>sym(h)
+const subCong=(A,B,C,D,h='hyp',k='hyp')=>addCong(A,B,zneg(C),zneg(D),h,negCong(C,D,k))
+const normCong=(d,X,Y,h='hyp',k='hyp')=>subCong(zmul(X[0],X[0]),zmul(Y[0],Y[0]),zmul(zmul(d,X[1]),X[1]),zmul(zmul(d,Y[1]),Y[1]),
+ mulCong(X[0],Y[0],X[0],Y[0],h,h),mulCong(zmul(d,X[1]),zmul(d,Y[1]),X[1],Y[1],mulCong(d,d,X[1],Y[1],'ring',k),k))
+
+const splitGoal=zeq(gnorm(par,gmul(par,X,Y)),zmul(gnorm(par,X),gnorm(par,Y)))
+lemma('qu_normal_split',[ap,an],[znorm(A)],either(eq(ap,0),eq(an,0)),intro(cases(eq(an,0),eq(ap,0),absurd(mp(eq(ap,0),'hyp')),['dne',intro(mp(eq(0,mul(ap,an)),ne(0,mul(ap,an),posMul(ap,an,pos(ap),pos(an))),sym()))])))
+const flags=[A,C,par,B,D]
+const branchCount=Number(process.env.BRANCH_COUNT||'3')
+function enumSigns(i,zeros){if(i===branchCount)return zeros.reduceRight((f,x)=>rw(x,0,'hyp',f),'ring');const[p,n]=flags[i];return have(either(eq(p,0),eq(n,0)),apply('qu_normal_split',[p,n]),cases(splitGoal,eq(p,0),enumSigns(i+1,[...zeros,p]),have(eq(n,0),mp(neg(eq(p,0)),'hyp','hyp'),enumSigns(i+1,[...zeros,n]))))}
+lemma('qu_norm_mul_prior',[...par,...A,...B,...C,...D],flags.map(znorm),splitGoal,enumSigns(0,[]))
+const [np,nn]=N
+const R=F
+const [rp,rn]=R
+const unitP=zeq(zmul(N,R),one),absOne=eq(add(np,nn),1)
+const absBranch=(pos,negCoord,pzero,l,r)=>{const lhs=mul(pos,l),rhs=mul(pos,r),eqn=via(add(zmul(N,R)[0],0),pzero?rw(np,0,'hyp','ring'):rw(nn,0,'hyp','ring'),add(zmul(N,R)[1],1),'hyp',pzero?rw(np,0,'hyp','ring'):rw(nn,0,'hyp','ring'));return 'hyp'}
+// If p=0, the ordinary equality is n*rn=n*rp+1; if n=0, p*rp=p*rn+1. Divisibility of both terms forces the nonzero coordinate to be one.
+const divOne=(v,l,r,zeroCoord)=>have(eq(mul(v,l),add(mul(v,r),1)),
+ via(add(zmul(N,R)[0],0),sym(rw(zeroCoord,0,'hyp','ring')),add(zmul(N,R)[1],1),'hyp',rw(zeroCoord,0,'hyp','ring')),
+ have(dvd(v,1),apply('dvd_remove_left',[v,mul(v,r),1],[witness(r,'ring'),change(t=>dvd(v,t),mul(v,l),add(mul(v,r),1),'hyp',witness(l,'ring'))]),
+ have(eq(v,1),apply('dvd_one',[v]),rw(zeroCoord,0,'hyp',rw(v,1,'hyp','ring')))))
+lemma('qu_abs_unit',[...N,...R],[znorm(N),unitP],absOne,
+ have(either(eq(np,0),eq(nn,0)),apply('qu_normal_split',[np,nn]),cases(absOne,eq(np,0),divOne(nn,rn,rp,np),have(eq(nn,0),mp(neg(eq(np,0)),'hyp','hyp'),divOne(np,rp,rn,nn)))))
+const zraw=gmul(par,X,Y),normX=gnorm(par,X),normY=gnorm(par,Y),normZ=gnorm(par,zraw),normOne=gnorm(par,unit)
+const ng=zeq(normX,N),mulG=[zeq(zraw[0],one),zeq(zraw[1],nil)]
+const unitProd=eqTrans(zmul(N,normY),zmul(normX,normY),one,mulCong(N,normX,normY,normY,eqSym(normX,N),eqRefl(normY)),
+ eqTrans(zmul(normX,normY),normZ,one,eqSym(normZ,zmul(normX,normY),apply('qu_norm_mul_prior',[...par,...A,...B,...C,...D])),
+ eqTrans(normZ,normOne,one,normCong(par,zraw,unit),'ring')))
+const basePrem=[znorm(par),...X.map(znorm),znorm(N),ng],Yprem=[...Y.map(znorm),...mulG]
+lemma('qu_unit_forward',[...par,...X.flat(),...N,...Y.flat()],[...basePrem,...Yprem],absOne,apply('qu_abs_unit',[...N,...normY],['hyp',unitProd]))
+// Explicit inverse candidates are x conjugate or its negative according to signed norm.
+const reC=gmul(par,X,conjg(X))[0],imC=gmul(par,X,conjg(X))[1],reNC=gmul(par,X,negg(conjg(X)))[0],imNC=gmul(par,X,negg(conjg(X)))[1]
+const plusRes=and(zeq(reC,one),zeq(imC,nil)),minusRes=and(zeq(reNC,one),zeq(imNC,nil))
+const nFromP=via(mul(np,nn),rw(np,1,'hyp','ring'),'hyp')
+const pFromN=via(mul(np,nn),rw(nn,1,'hyp','ring'),'hyp')
+const pOne=have(eq(nn,0),nFromP,both(eqTrans(reC,normX,one,'ring',eqTrans(normX,N,one,'hyp',rw(np,1,'hyp',rw(nn,0,'hyp','ring')))),'ring'))
+const nOne=have(eq(np,0),pFromN,both(eqTrans(reNC,zneg(normX),one,'ring',eqTrans(zneg(normX),zneg(N),one,negCong(normX,N),rw(np,0,'hyp',rw(nn,1,'hyp','ring')))),'ring'))
+lemma('qu_unit_conj',[...par,...X.flat(),...N],[...basePrem,eq(np,1)],plusRes,pOne)
+lemma('qu_unit_negconj',[...par,...X.flat(),...N],[...basePrem,eq(nn,1)],minusRes,nOne)
+const target=every([...par,...X.flat(),...N],impl(...basePrem,conj(every(Y.flat(),impl(...Yprem,absOne)),imp(eq(np,1),plusRes),imp(eq(nn,1),minusRes))))
+lemma('scope_zsqrtd_unit_norm_linked',[],[],target,gens([...par,...X.flat(),...N],intros(basePrem.length,pack(gens(Y.flat(),intros(Yprem.length,apply('qu_unit_forward',[...par,...X.flat(),...N,...Y.flat()]))),intro(apply('qu_unit_conj',[...par,...X.flat(),...N])),intro(apply('qu_unit_negconj',[...par,...X.flat(),...N]))))))
+const proof=request('scope_zsqrtd_unit_norm_linked'),task=['pa',proof[1],'?']
+const worker=prover([]);try{console.log('bytes',JSON.stringify(proof).length);const now=Date.now(),r=process.argv.includes('--trial')?await worker.attempt(task,proof[2]):await worker.verify(task,proof,{receiptMode:'checked',checkerRevision:'0635186e36a48abecdb8b6631ecef31db10b353a'});if(!r.ok){console.log(JSON.stringify((r.trial.issues??[]).map(({goal,path,reason})=>({goal,path,reason}))));process.exitCode=1}else{if(r.kernel)saveResult(r,resolve(process.argv[2]));console.log('accepted',Date.now()-now,r.kernel)}}finally{await worker.close()}

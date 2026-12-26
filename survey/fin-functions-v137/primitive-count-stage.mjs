@@ -1,0 +1,46 @@
+// Arithmetic size/count prerequisites for the paired primitive-factor DP.
+import '../../tools/proofs.mjs';
+import {tuple,combine,Base,Eligible,shape}from'./primitive-table-stage.mjs';
+import {Trace,Cell,GUpdate,GCopy,GNext,globParts,tupleMatch}from'./primitive-access-stage.mjs';
+import './primitive-good-stage.mjs';
+import {vars,s,add,mul,eq,lt,le,neg,imp,and,conj,every,impl,all,ex,exists,gen,gens,intro,intros,obtain,obtainAll,unpack,both,pack,have,left,right,invoke,induct,lemma,request,apply,use,mp,cases,sym,via,rw,congr}from'../../tools/calculus.mjs';
+import {power as P,sub as Sub}from'../../tools/graphs.mjs';
+import {refl,weaken,convert,times,trans,ltLe,leLt,unsucc,change,posPred,posSucc,plus,cancel,fromEq}from'../../tools/order.mjs';
+import {powPos}from'../../tools/fact.mjs';
+import {peelPower,zeroPower,nextPower}from'../../tools/power.mjs';
+import {subEq}from'../../tools/truncated.mjs';
+import {readPower}from'../../tools/recursion.mjs';
+import {pathToFileURL}from'node:url';
+import {json,here,sha,line}from'../../tools/environment.mjs';
+import {prover,saveResult,installReplayArtifacts}from'../../tools/prover.mjs';
+const[a,K,N,H,G,x0,last,i,d,u,j,w,z,r,T]=vars('sizeA sizeK sizeN sizeH sizeG sizeInitial sizeLast sizeI sizeD sizeU sizeJ sizeW sizeZ sizeR sizeT');
+const six=tag=>vars(Array.from({length:6},(_,i)=>tag+i).join(' '));const X=six('sizeX'),X0=six('sizeX0'),X1=six('sizeX1');const p=s(i),tr=Trace(a,K,N,H,G,x0,last),cell=(i,d,X)=>Cell(H,G,i,d,tuple(X));
+const baseBounds=(w,z)=>conj(lt(0,z),le(z,w),le(w,mul(2,z)));
+const gePow=obtain(j,eq(d,s(j)),posPred(d),peelPower(a,j,w,r,convert(a,w,mul(1,a),mul(r,a),times(1,r,a,a,powPos(a,j,r,'hyp','hyp'),refl(a)),'ring',sym()),change(t=>P(a,t,w),d,s(j),'hyp','hyp')));
+lemma('primitive_positive_power_ge_base',[a,d,w],[lt(0,a),lt(0,d),P(a,d,w)],le(a,w),gePow);
+const oneW=trans(1,2,w,use('le_succ',1),'hyp');
+const oneZ=cancel(1,z,1,convert(add(1,1),add(z,1),2,w,'hyp','ring',via(add(1,z),sym(),'ring')));
+const zLE=convert(z,w,z,s(z),use('le_succ',z),'ring',via(add(1,z),'ring','hyp'));
+const wUpper=convert(w,mul(2,z),add(1,z),add(z,z),plus(1,z,z,z,oneZ,refl(z)),sym(),'ring');
+lemma('primitive_power_subone_size',[a,d,w,z],[le(2,a),lt(0,d),P(a,d,w),Sub(w,1,z)],baseBounds(w,z),have(le(2,w),trans(2,a,w,'hyp',apply('primitive_positive_power_ge_base',[a,d,w],[trans(1,2,a,use('le_succ',1),'hyp'),'hyp','hyp'])),have(eq(add(1,z),w),subEq(w,1,z,oneW),pack(oneZ,zLE,wUpper))));
+const sumC=X=>add(X[4],X[5]);
+const countParts=(i,d,X,T)=>[lt(i,s(N)),lt(d,s(K)),cell(i,d,X),P(2,i,T)];
+const countAt=i=>every([d,...X,T],impl(...countParts(i,d,X,T),le(sumC(X),T)));
+const countInvoke=(i,d,X,T,ps,ih='hyp')=>{const[d0,T0]=vars('countFreshD countFreshT'),Y=six('countFreshX');return invoke([d0,...Y,T0],countParts(i,d0,Y,T0),le(sumC(Y),T0),[d,...X,T],ps,ih)};
+const countBaseT=(d,z)=>[z,1,d,0,1,0],coords=(X,Y)=>X.map((v,j)=>eq(v,Y[j]));
+const baseFields=[P(a,d,w),Sub(w,1,z),eq(tuple(X),tuple(countBaseT(d,z)))];
+const countBase=gens([d,...X,T],intros(4,obtainAll([w,z],conj(...baseFields),apply('primitive_dp_trace_base_value',[a,K,N,H,G,x0,last,d,tuple(X)]),unpack(baseFields,'hyp',unpack(coords(X,countBaseT(d,z)),tupleMatch(X,countBaseT(d,z),'hyp'),rw(X[4],1,'hyp',rw(X[5],0,'hyp',rw(T,1,zeroPower(2,T),fromEq(add(1,0),1,'ring')))))))));
+const prevBound=unsucc(s(i),N,'hyp'), iBound=ltLe(i,N,s(N),prevBound,use('le_succ',N));
+const uLE=apply('primitive_quotient_le',[p,d,u],[posSucc(i),sym()]);const uBound=leLt(u,d,s(K),uLE,'hyp');
+const cntHigh=countInvoke(i,d,X0,r,[iBound,'hyp','hyp','hyp']),cntLow=countInvoke(i,u,X1,r,[iBound,uBound,'hyp','hyp']);
+const cx=combine(X0,X1),cBound=convert(add(cx[4],cx[5]),mul(r,2),add(sumC(X0),sumC(X1)),add(r,r),plus(sumC(X0),r,sumC(X1),r,cntHigh,cntLow),'ring','ring');
+const countUpdateFinish=unpack(coords(X,cx),tupleMatch(X,cx,'hyp'),rw(X[4],cx[4],'hyp',rw(X[5],cx[5],'hyp',rw(T,mul(r,2),nextPower(2,i,r,T),cBound))));
+const fs=globParts(H,G,i,p,d,tuple(X),u,X0,X1);
+const countUpdate=obtainAll([u,...X0,...X1],conj(...fs),mp(Eligible(K,p,d),left(imp(neg(Eligible(K,p,d)),GCopy(H,G,i,d,tuple(X))))),unpack(fs,'hyp',countUpdateFinish));
+const rLE=convert(r,mul(r,2),mul(r,1),mul(r,2),times(r,r,1,2,refl(r),use('le_succ',1)),'ring','ring');
+const countCopy=unpack([cell(i,d,X),shape(tuple(X))],mp(neg(Eligible(K,p,d)),right(imp(Eligible(K,p,d),GUpdate(H,G,i,p,d,tuple(X))))),rw(T,mul(r,2),nextPower(2,i,r,T),trans(sumC(X),r,mul(r,2),countInvoke(i,d,X,r,[iBound,'hyp','hyp','hyp']),rLE)));
+const countStep=gens([d,...X,T],intros(4,readPower(2,i,r,have(GNext(K,H,G,i,d,tuple(X)),apply('primitive_dp_trace_step_value',[a,K,N,H,G,x0,last,i,d,tuple(X)],['hyp',prevBound,'hyp','hyp']),cases(le(sumC(X),T),Eligible(K,p,d),countUpdate,countCopy)))));
+lemma('primitive_dp_factor_count_bound',[a,K,N,H,G,x0,last],[tr],all(i,countAt(i)),induct(i,countBase,countStep));
+export {baseBounds,sumC,countParts,countAt,countInvoke};
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const pa=json('pa.json'),known=new Set(pa.map(e=>e[0])),worker=prover(pa);try{for(const name of ['primitive_power_subone_size','primitive_dp_factor_count_bound'].slice(Number(process.env.PRIMITIVE_STAGE_FROM??0))){const req=request(name);if(req[2][0]==='library')req[2][1]=req[2][1].filter(e=>!known.has(e[0]));const task=['pa',req[1],'?'],id=name+'_'+sha(line(task)).slice(0,16),r=await worker.verify(task,req,{retainArtifacts:true});if(!r.ok){console.log(r.trial.issues?.map(x=>({reason:x.reason,path:x.path})));throw Error('PA count bound rejected')}const dir=here('.work/primitive-progression-stage',id);saveResult(r,dir);installReplayArtifacts(r,dir);console.log('VERIFIED PA PREREQUISITE',id)}}finally{await worker.close()}}
+

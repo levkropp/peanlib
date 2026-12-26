@@ -59,13 +59,13 @@ verify-emit-checked producer command. Replaying records selects the
 historical version explicitly; an unavailable checker pin fails closed.
 
 <!-- progress:start -->
-**1104 standalone PA library lemmas** · 58 predicate templates · **6927 verified Mathlib source types** (626 canonical + 6301 supplementary exact ports).
+**1104 standalone PA library lemmas** · 58 predicate templates · **7009 verified Mathlib source types** (626 canonical + 6383 supplementary exact ports).
 
-Within the frozen pinned source inventory v2 (extended policy; v1 historical denominator 202064), 6927 / 221667 indexed possible theorem slots gives a conservative floor of **3.12495%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 648 arithmetic targets. Every source-indexed theorem slot is classified: 598 are first-order statements about Nat outside the current grammar, 220415 require interpretation beyond the current Nat grammar, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
+Within the frozen pinned source inventory v2 (extended policy; v1 historical denominator 202064), 7009 / 221667 indexed possible theorem slots gives a conservative floor of **3.16195%**. The canonical grammar has 626 exact matches (620 distinct pinned formulas). The scanner recognizes 648 arithmetic targets. Every source-indexed theorem slot is classified: 598 are first-order statements about Nat outside the current grammar, 220415 require interpretation beyond the current Nat grammar, and 6 names remain unresolved. Classification describes the current inventory grammar, not PA provability.
 
-**3579** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 3440 supplementary). 5 PA translations await exact comparison. 2 recognized targets await a PA proof. Only exact matches count toward the percentage.
+**3608** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 3469 supplementary). 5 PA translations await exact comparison. 1 recognized targets await a PA proof. Only exact matches count toward the percentage.
 
-**65** separately verified PA semantic equivalents; each has a complete original proposition equivalence and zero-axiom PA target, but is excluded from the exact-port percentage.
+**75** separately verified PA semantic equivalents; each has a complete original proposition equivalence and zero-axiom PA target, but is excluded from the exact-port percentage.
 <!-- progress:end -->
 
 ### Evidence-aware research scope

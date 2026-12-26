@@ -1,0 +1,4 @@
+import '../../tools/proofs.mjs';import {entries,lemma,every,impl,conj,pack,use} from '../../tools/calculus.mjs';import {vars,eq,ex,witness} from '../../tools/calculus.mjs';import {even} from '../../tools/graphs.mjs';
+lemma('liouville_even_zero',[],[],even(0),witness(0,'ring'));
+const labels=['liouville_even_zero','nat_even_add','nat_even_or_odd_witness','nat_not_even_bit1'];const f=k=>{let r=entries.get(k);return every(r.xs,impl(...r.hs,r.goal))};lemma('scope_liouville_sign_bundle',[],[],conj(...labels.map(f)),pack(...labels.map(k=>use(k))));
+export const helpers=[...entries].map(([k,r])=>[k,r.formula,r.script]);

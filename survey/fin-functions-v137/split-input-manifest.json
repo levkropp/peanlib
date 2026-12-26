@@ -1,0 +1,249 @@
+{
+  "external": {
+    "history": {
+      "id": "primitive_dp_history_access_bundle_44e5e4f5439013f2",
+      "names": [
+        "primitive_dp_history_total",
+        "primitive_dp_trace_cell_total",
+        "primitive_dp_tuple_cell_unique",
+        "primitive_dp_trace_base_value",
+        "primitive_dp_trace_step_value"
+      ]
+    },
+    "growth": {
+      "id": "primitive_dp_even_product_strict_292b9552caf2c0bd",
+      "names": [
+        "primitive_dp_even_product_strict"
+      ]
+    },
+    "primepower": {
+      "id": "primitive_exponent_preserves_prime_power_6fd0d7615b1b7cba",
+      "names": [
+        "primitive_exponent_preserves_prime_power"
+      ]
+    },
+    "order": {
+      "id": "primitive_full_order_progression_7572cf3aad0f10d9",
+      "names": [
+        "primitive_full_order_progression"
+      ]
+    },
+    "periodexcludes": {
+      "id": "primitive_positive_period_excludes_base_0f17629f6fadd863",
+      "names": [
+        "primitive_positive_period_excludes_base"
+      ]
+    },
+    "perioddiff": {
+      "id": "primitive_period_dvd_difference_3bd6aeef77e9ace0",
+      "names": [
+        "primitive_period_dvd_difference"
+      ]
+    }
+  },
+  "components": {
+    "productbounds": {
+      "name": "primitive_dp_product_bounds",
+      "cuts": [
+        "history"
+      ],
+      "taskSHA256": "32e365421e0a3a8bcfa993dd798625f822c18ada62e35be29cd9bbfba1b01c48",
+      "proofSHA256": "9619afc689763810bbc40d6f70b383a86594954c6db5c54577248be05dfe4a7d",
+      "selectedDraft": "v2"
+    },
+    "leafvaluation": {
+      "name": "primitive_dp_leaf_valuation_eq",
+      "cuts": [
+        "perioddiff",
+        "primepower"
+      ],
+      "taskSHA256": "7b033c6876929bcf086a9a5c6da7b0a88b635ce8ecf5ba70c57a2572a9d258ee",
+      "proofSHA256": "ed3d7d913084ab964d958f4f7955857a00cea20b15f8bd1ae7393a289e42de09",
+      "selectedDraft": "v2"
+    },
+    "valmul": {
+      "name": "primitive_val_eq_mul",
+      "cuts": [],
+      "taskSHA256": "d67d95f0df268dd0a2b0e75cab8f1cb414c6d636fa29ee016cbe7f2f31fd76b8",
+      "proofSHA256": "5f482307b613cb5dc680f0190880b18832d566f821aa01b7decc163cb00e42f0",
+      "selectedDraft": "v2"
+    },
+    "cellunique": {
+      "name": "primitive_dp_cell_unique",
+      "cuts": [],
+      "taskSHA256": "34a9daf5991921b8e346631f0ab48b5deccf4449498345057185dc56eec86da7",
+      "proofSHA256": "7e73e9a752512c8fc2650149da980c40bcfa6b452893c47d42e0c51ddbe71503",
+      "selectedDraft": "v8projected"
+    },
+    "projbase": {
+      "name": "primitive_proj_base",
+      "cuts": [
+        "history"
+      ],
+      "taskSHA256": "10e77c2a1db84bdea1144750eedc31bc80ac67ec270da3cb9cb137c6fc16cb26",
+      "proofSHA256": "4f2d2819512bd662317b54135b4055eb131a79ae0aa57c8b418c3aa4518b48bf",
+      "selectedDraft": "v8projected"
+    },
+    "projstep": {
+      "name": "primitive_proj_step",
+      "cuts": [
+        "history"
+      ],
+      "taskSHA256": "cf6c7b05c41c40f7eb25a31aa0a357d24a3aa0c24cec3c8bfc230b435c689051",
+      "proofSHA256": "ba6e1acf6979f3d30aafd6db66ed0af9b55de77f9172dd0ed6cb4c4b04173ba3",
+      "selectedDraft": "v8projected"
+    },
+    "projpos": {
+      "name": "primitive_proj_pos",
+      "cuts": [
+        "history",
+        "cellunique",
+        "productbounds"
+      ],
+      "taskSHA256": "48018870b74869d1fa5e1131aae6e7e88241202755a3ab704888c78f2f7476fc",
+      "proofSHA256": "b336e864aa98ce0e75bfdcaf3c6e4d84c7cd3dbfb74cb53efc37a321169ee64c",
+      "selectedDraft": "v8projected"
+    },
+    "projscalebase": {
+      "name": "primitive_projected_scale_base",
+      "cuts": [
+        "projbase",
+        "leafvaluation"
+      ],
+      "taskSHA256": "0ebbd1f36c5ca7f7c6997c71f283270e6f2a620527648e01eadf245fa34c4042",
+      "proofSHA256": "3cb28b1f32e48cc78eb37758f66e374e40934ac0e764aa1cee0a7a987772c315",
+      "selectedDraft": "v8projected"
+    },
+    "projscalestep": {
+      "name": "primitive_projected_scale_step",
+      "cuts": [
+        "projstep",
+        "projpos",
+        "valmul"
+      ],
+      "taskSHA256": "65e714e9ef8d729c14a8934cac67e28214c601f4d8e82fbc76de06bf1c0ddbe7",
+      "proofSHA256": "6056ffec91a3be67bc8cc362e15f63e13e3ab792955ff258b18f0105ee44323a",
+      "selectedDraft": "v8projected"
+    },
+    "projscale": {
+      "name": "primitive_projected_valuation_scale",
+      "cuts": [
+        "projscalebase",
+        "projscalestep"
+      ],
+      "taskSHA256": "b4670293082780839ec2caf216367eeb7f5513b61c70aea0c63709f3ab23b3dd",
+      "proofSHA256": "07e1472965716b31ba6c0844693dd000a42d749dcb7754a8a84fccef789e2629",
+      "selectedDraft": "v8projected"
+    },
+    "scale": {
+      "name": "primitive_dp_valuation_scale",
+      "cuts": [
+        "projscale"
+      ],
+      "taskSHA256": "cd57f9fd6a561177ca3389d6366e69cdcffcec472f94586b3f1b99c918625c80",
+      "proofSHA256": "4bed1f4498e1f493265105a63c98236d352c27004ef551e46bd75433054f9896",
+      "selectedDraft": "v8projected"
+    },
+    "cancelatq": {
+      "name": "primitive_cancel_at_q",
+      "cuts": [
+        "scale",
+        "productbounds",
+        "valmul"
+      ],
+      "taskSHA256": "3da68554589eceb89d6423ebbbe661576bab371cd0f86a8c8e3fcdfc03ea7abf",
+      "proofSHA256": "aebbbb1fd20955436669a796a53bfd4c0a261221b95394065ce191c17805be89",
+      "selectedDraft": "v7cancel"
+    },
+    "cancelafterq": {
+      "name": "primitive_cancel_after_q",
+      "cuts": [
+        "productbounds",
+        "valmul"
+      ],
+      "taskSHA256": "07617077fa351668f61bd2a5931070c2817bd923938d1c13caead1afab91a38a",
+      "proofSHA256": "1b0f877e55bba28b89b18245290ce63c1cf42b5d56d3edc63ee042d102667054",
+      "selectedDraft": "v7cancel"
+    },
+    "cancelbase": {
+      "name": "primitive_cancel_base",
+      "cuts": [],
+      "taskSHA256": "e586a660ffa7066769921841a6b58a5fe65015fae117dcc070f64e20e696ca9e",
+      "proofSHA256": "609a2d09c40a3c40da05e971041d426ecfbc6a33a28cc6f510d19b2b9a536851",
+      "selectedDraft": "v7cancel"
+    },
+    "cancelstep": {
+      "name": "primitive_cancel_step",
+      "cuts": [
+        "history",
+        "cancelafterq",
+        "cancelatq"
+      ],
+      "taskSHA256": "23430dde0341f1bc2f0fd1be87163419805dc4dda7c30f055aa5fcad2751c0c9",
+      "proofSHA256": "92b38f34563d91027afc6ff1153fae515e72280c57857bd9fde2963490db94a8",
+      "selectedDraft": "v7cancel"
+    },
+    "cancel": {
+      "name": "primitive_dp_valuation_cancel",
+      "cuts": [
+        "cancelbase",
+        "cancelstep"
+      ],
+      "taskSHA256": "d74c660adefb8bd359ce4062efceb2eda9acd58f0e01ae871dc576f304778d7d",
+      "proofSHA256": "b91e4a3020948c574016cd2f8f883f26522bcc5c9f2392139f99a47bb9cee763",
+      "selectedDraft": "v7cancel"
+    },
+    "factorperiod": {
+      "name": "primitive_dp_factor_period",
+      "cuts": [
+        "history",
+        "perioddiff"
+      ],
+      "taskSHA256": "d6582343390a75efc73b9e808ab1e5dbd5e21659edc3988e9b018810034785bb",
+      "proofSHA256": "a679bf4721db0774c472067208ce815dd48cd2636f21c779933086206c7991b9",
+      "selectedDraft": "v2"
+    },
+    "factorization": {
+      "name": "scope_factorization_scalar_ext_direct",
+      "cuts": [],
+      "taskSHA256": "a11f52fa06e37f1c672fc3a993f991753a958654c4b21f5c96a7ec71981b7698",
+      "proofSHA256": "79b4010c8e68bead269de5108bd89cb63cf72506cb8b09e96cba83625c1d255a",
+      "selectedDraft": "v2"
+    },
+    "existence": {
+      "name": "primitive_full_order_exists_bounded",
+      "cuts": [
+        "productbounds",
+        "growth",
+        "factorization",
+        "factorperiod",
+        "cancel",
+        "periodexcludes",
+        "perioddiff"
+      ],
+      "taskSHA256": "61bddcbaa666aac3ce0861614b1f60c0cb2d1fe7d2322c65524c6685fa9363e3",
+      "proofSHA256": "ed46e8c940ba13e2ef442b200d9ee87a0f94b0d90014e5f7633cc9bd8a74dd64",
+      "selectedDraft": "v2"
+    },
+    "bounded": {
+      "name": "primitive_prime_progression_bounded",
+      "cuts": [
+        "history",
+        "existence",
+        "order"
+      ],
+      "taskSHA256": "6433c8c24a2e91544ece531f0676c8bb4dc9d5c88a8041806e8bdc77c258e2f8",
+      "proofSHA256": "e02380bc872ca8f7cef895c84e42e44f72b656c6dfc664a71fd575d373e9051d",
+      "selectedDraft": "v2"
+    },
+    "terminal": {
+      "name": "primitive_prime_progression_host_bundle",
+      "cuts": [
+        "bounded"
+      ],
+      "taskSHA256": "d232d44ee9dee4702d3e21e0dbd4439494514dd0b2f7f4486448e88604ab4c03",
+      "proofSHA256": "21e099f4ee76438154a7b9c38e21ee1f647ffe66a97aefd82423912ab0cccd8b",
+      "selectedDraft": "v2"
+    }
+  }
+}

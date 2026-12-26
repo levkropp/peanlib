@@ -1,0 +1,5 @@
+# Exact PA prime progression
+
+This cohort contributes one exact Mathlib source theorem: `Nat.exists_prime_gt_modEq_one`. It proves a prime greater than any prescribed natural n that is congruent to 1 modulo any positive natural k. It does not claim all coprime residue classes or a new mathematical theorem.
+
+The complete finite arithmetic proof has a 27-component immutable stock-checked PA derivation, exact full-target formal equality, zero-axiom unconditional export, and an independently checked full raw Mathlib source type assignment. The raw source type itself carries `[propext]`; the proved normalized native statement has zero axioms. See [PRIME-PROGRESSION.md](PRIME-PROGRESSION.md) for the construction and reproducibility, [composed/PrimitiveFormal.log](composed/PrimitiveFormal.log) for the actual unconditional stock audit, [composed/FreshPrimitiveExact.log](composed/FreshPrimitiveExact.log) for the actual original type gate, and [type-audit](type-audit/) for the independent pinned raw type-dependency check. No slean was used.

@@ -1,0 +1,37 @@
+// The purely arithmetic strict inequality A_even > B_odd at the end of the DP.
+import '../../tools/proofs.mjs';
+import{tuple}from'./primitive-table-stage.mjs';
+import{Trace,Cell}from'./primitive-access-stage.mjs';
+import{GoodPrefix}from'./primitive-good-stage.mjs';
+import'./primitive-exponent-stage.mjs';
+import{sumC}from'./primitive-count-stage.mjs';
+import{powFields,ineqFields,PowBounds,prodParts,getIneq}from'./primitive-product-stage.mjs';
+import{vars,s,add,mul,eq,lt,le,neg,imp,and,conj,every,impl,all,ex,exists,gen,intro,unpack,witness,have,invoke,lemma,request,apply,use,mp}from'../../tools/calculus.mjs';
+import{power as P}from'../../tools/graphs.mjs';
+import{refl,trans,times,timesLt,leLt,ltLe,notLe,conflict,change,posSucc}from'../../tools/order.mjs';
+import{monoPow,stepPower}from'../../tools/power.mjs';
+import{readPower}from'../../tools/recursion.mjs';
+import{pathToFileURL}from'node:url';
+import{json,here,sha,line}from'../../tools/environment.mjs';
+import{prover,saveResult,installReplayArtifacts}from'../../tools/prover.mjs';
+const[a,K,N,H,G,x0,last,i,d,R,W,A,B,VA,VB,TA]=vars('growthA growthK growthN growthH growthG growthInitial growthLast growthI growthD growthR growthW growthEven growthOdd growthPowerEven growthPowerOdd growthFactorEven');
+const six=tag=>vars(Array.from({length:6},(_,i)=>tag+i).join(' '));const four=tag=>vars(Array.from({length:4},(_,i)=>tag+i).join(' '));const X=six('growthX'),V=four('growthV');
+const tr=Trace(a,K,N,H,G,x0,last), cell=(i,d,X)=>Cell(H,G,i,d,tuple(X));
+const ltTimes=change(t=>lt(mul(TA,B),t),mul(a,B),mul(B,a),'ring',timesLt(TA,a,B,B,'hyp','hyp',refl(B)));
+const ltMid=change(t=>lt(t,mul(B,a)),mul(TA,B),mul(B,TA),'ring',ltTimes);
+const ltAB=leLt(mul(A,TA),mul(B,TA),mul(B,a),times(A,B,TA,TA,'hyp',refl(TA)),ltMid);
+const back=trans(mul(B,a),mul(VB,a),mul(A,TA),times(B,VB,a,a,'hyp',refl(a)),trans(mul(VB,a),VA,mul(A,TA)));
+lemma('primitive_scaled_product_growth_compare',[a,A,B,VA,VB,TA],[lt(0,B),lt(TA,a),le(B,VB),le(mul(VB,a),VA),le(VA,mul(A,TA))],lt(B,A),notLe(A,B,intro(conflict(mul(A,TA),mul(B,a),ltAB,back))));
+const getCount=(i,d,X,R)=>{const[i0,d0,R0]=vars('countFreshI countFreshD countFreshR'),Y=six('countFreshX');return invoke([i0,d0,...Y,R0],[lt(i0,s(N)),lt(d0,s(K)),cell(i0,d0,Y),P(2,i0,R0)],le(sumC(Y),R0),[i,d,...X,R],[],apply('primitive_dp_factor_count_bound',[a,K,N,H,G,x0,last]))};
+const getStrict=(i,d,X)=>{const[i0,d0]=vars('strictFreshI strictFreshD'),Y=six('strictFreshX');return invoke([i0,d0,...Y],[lt(i0,s(N)),lt(0,d0),lt(d0,s(K)),GoodPrefix(K,i0,d0),cell(i0,d0,Y)],lt(Y[3],Y[2]),[i,d,...X],[],apply('primitive_dp_exponent_strict',[a,K,N,H,G,x0,last]))};
+const getProd=(i,d,X)=>{const[i0,d0]=vars('prodFreshI prodFreshD'),Y=six('prodFreshX');return invoke([i0,d0,...Y],[lt(i0,s(N)),lt(0,d0),lt(d0,s(K)),cell(i0,d0,Y)],conj(...prodParts(a,Y)),[i,d,...X],[],apply('primitive_dp_product_bounds',[a,K,N,H,G,x0,last]))};
+const readPowVals=(X,V,body)=>[[a,X[2],V[0]],[a,X[3],V[1]],[2,X[4],V[2]],[2,X[5],V[3]]].reduceRight((f,[b,e,v])=>readPower(b,e,v,f),body);
+const caLE=trans(X[4],sumC(X),R,witness(X[5],'rfl'),getCount(i,d,X,R));
+const taLE=monoPow(2,X[4],R,V[2],W,posSucc(1),caLE,'hyp','hyp');
+const taLT=leLt(V[2],W,a,taLE,'hyp');
+const aPos=trans(1,2,a,use('le_succ',1),'hyp');
+const vba=monoPow(a,s(X[3]),X[2],mul(V[1],a),V[0],aPos,getStrict(i,d,X),stepPower(a,X[3],V[1]),'hyp');
+const conclude=apply('primitive_scaled_product_growth_compare',[a,X[0],X[1],V[0],V[1],V[2]],['hyp',taLT,'hyp',vba,'hyp']);
+const proof=readPowVals(X,V,unpack(prodParts(a,X),getProd(i,d,X),unpack(ineqFields(X,V),getIneq(a,X,V),conclude)));
+lemma('primitive_dp_even_product_strict',[a,K,N,H,G,x0,last,i,d,...X,R,W],[tr,le(2,a),lt(i,s(N)),lt(0,d),lt(d,s(K)),GoodPrefix(K,i,d),cell(i,d,X),P(2,i,R),P(2,R,W),lt(W,a)],lt(X[1],X[0]),proof);
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const pa=json('pa.json'),known=new Set(pa.map(e=>e[0])),name='primitive_dp_even_product_strict',req=request(name);if(req[2][0]==='library')req[2][1]=req[2][1].filter(e=>!known.has(e[0]));const task=['pa',req[1],'?'],id=name+'_'+sha(line(task)).slice(0,16),worker=prover(pa);try{const r=await worker.verify(task,req,{retainArtifacts:true});if(!r.ok){console.log(r.trial.issues?.map(x=>({reason:x.reason,path:x.path})));throw Error('PA growth comparison rejected')}const dir=here('.work/primitive-progression-stage',id);saveResult(r,dir);installReplayArtifacts(r,dir);console.log('VERIFIED PA PREREQUISITE',id)}finally{await worker.close()}}

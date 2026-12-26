@@ -1,0 +1,50 @@
+// Every prime dividing either arithmetic paired-product row is a period prime
+// for its current exponent. Ordinary PA row induction, exact factor split.
+import '../../tools/proofs.mjs';
+import {tuple,combine,Base,Eligible,shape}from'./primitive-table-stage.mjs';
+import {Trace,Cell,GUpdate,GCopy,GNext,globParts,tupleMatch}from'./primitive-access-stage.mjs';
+import './primitive-count-stage.mjs';
+import './primitive-order-stage.mjs';
+import {Per,multPeriod}from'../../.work/prime-cyclic-period-helpers.mjs';
+import {vars,s,add,mul,eq,lt,le,neg,imp,and,conj,every,impl,all,ex,exists,gen,gens,intro,intros,obtainAll,unpack,both,have,left,right,invoke,induct,lemma,request,apply,use,mp,cases,absurd,sym,via,rw}from'../../tools/calculus.mjs';
+import {power as P,sub as Sub}from'../../tools/graphs.mjs';
+import {divides as D,prime as Pr}from'../../tools/sequence.mjs';
+import {refl,ltLe,leLt,unsucc,change,posSucc,trans}from'../../tools/order.mjs';
+import {primeSplit}from'../../tools/prime.mjs';
+import {forward}from'../../tools/divisibility.mjs';
+import {subEq}from'../../tools/truncated.mjs';
+import {pathToFileURL}from'node:url';
+import {json,here,sha,line}from'../../tools/environment.mjs';
+import {prover,saveResult,installReplayArtifacts}from'../../tools/prover.mjs';
+const[a,K,N,H,G,x0,last,P0,i,d,u,w,z,j]=vars('periodA periodK periodN periodH periodG periodInitial periodLast periodPrime periodI periodD periodU periodW periodZ periodJ');
+const six=tag=>vars(Array.from({length:6},(_,i)=>tag+i).join(' '));const X=six('periodX'),X0=six('periodX0'),X1=six('periodX1');
+const tr=Trace(a,K,N,H,G,x0,last),p=s(i),cell=(i,d,X)=>Cell(H,G,i,d,tuple(X));
+const prem=(i,d,X)=>[lt(i,s(N)),lt(0,d),lt(d,s(K)),cell(i,d,X)];
+const resultParts=(d,X)=>[imp(D(P0,X[0]),Per(P0,a,d)),imp(D(P0,X[1]),Per(P0,a,d))];
+const result=(d,X)=>conj(...resultParts(d,X));
+const prop=i=>every([d,...X],impl(...prem(i,d,X),result(d,X)));
+const ihAt=(i,d,X,ps,ih='hyp')=>{const[d0]=vars('periodFreshD'),Y=six('periodFreshX');return invoke([d0,...Y],prem(i,d0,Y),result(d0,Y),[d,...X],ps,ih)};
+const coords=(A,B)=>A.map((x,j)=>eq(x,B[j]));
+const baseT=(d,z)=>[z,1,d,0,1,0];
+const baseFields=[P(a,d,w),Sub(w,1,z),eq(tuple(X),tuple(baseT(d,z)))];
+const aPos=trans(1,2,a,use('le_succ',1),'hyp');
+const wPos=trans(1,a,w,aPos,apply('primitive_positive_power_ge_base',[a,d,w],[aPos,'hyp','hyp']));
+const basePower=change(t=>P(a,d,t),w,add(z,1),via(add(1,z),sym(subEq(w,1,z,wPos)),'ring'),'hyp');
+const baseResult=both(intro(forward(D(P0,z),Per(P0,a,d),apply('primitive_period_dvd_difference',[P0,a,d,z],[basePower]),change(t=>D(P0,t),X[0],z,'hyp','hyp'))),intro(absurd(mp(D(P0,1),apply('nat_prime_not_dvd_one',[P0]),change(t=>D(P0,t),X[1],1,'hyp','hyp')))));
+const base=gens([d,...X],intros(4,obtainAll([w,z],conj(...baseFields),apply('primitive_dp_trace_base_value',[a,K,N,H,G,x0,last,d,tuple(X)]),unpack(baseFields,'hyp',unpack(coords(X,baseT(d,z)),tupleMatch(X,baseT(d,z),'hyp'),baseResult)))));
+const prevBound=unsucc(s(i),N,'hyp'),iBound=ltLe(i,N,s(N),prevBound,use('le_succ',N));
+const uPos=apply('primitive_quotient_positive',[p,d,u],['hyp',sym()]);
+const uBound=leLt(u,d,s(K),apply('primitive_quotient_le',[p,d,u],[posSucc(i),sym()]),'hyp');
+const high=ihAt(i,d,X0,[iBound,'hyp','hyp','hyp']),low=ihAt(i,u,X1,[iBound,uPos,uBound,'hyp']);
+const cx=combine(X0,X1);
+const fromLow=b=>change(t=>Per(P0,a,t),mul(u,p),d,via(mul(p,u),'ring','hyp'),multPeriod(P0,a,u,p,mp(D(P0,X1[b]),'hyp',primeSplit(P0,X0[b^1],X1[b],'hyp','hyp'))));
+const resultBranch=b=>intro(have(D(P0,cx[b]),change(t=>D(P0,t),X[b],cx[b],'hyp','hyp'),cases(Per(P0,a,d),D(P0,X0[b]),mp(D(P0,X0[b]),'hyp'),fromLow(b^1))));
+const updateFinish=unpack(resultParts(d,X0),high,unpack(resultParts(u,X1),low,unpack(coords(X,cx),tupleMatch(X,cx,'hyp'),both(resultBranch(0),resultBranch(1)))));
+const fs=globParts(H,G,i,p,d,tuple(X),u,X0,X1);
+const update=obtainAll([u,...X0,...X1],conj(...fs),mp(Eligible(K,p,d),left(imp(neg(Eligible(K,p,d)),GCopy(H,G,i,d,tuple(X))))),unpack(fs,'hyp',updateFinish));
+const copy=unpack([cell(i,d,X),shape(tuple(X))],mp(neg(Eligible(K,p,d)),right(imp(Eligible(K,p,d),GUpdate(H,G,i,p,d,tuple(X))))),ihAt(i,d,X,[iBound,'hyp','hyp','hyp']));
+const step=gens([d,...X],intros(4,have(GNext(K,H,G,i,d,tuple(X)),apply('primitive_dp_trace_step_value',[a,K,N,H,G,x0,last,i,d,tuple(X)],['hyp',prevBound,'hyp','hyp']),cases(result(d,X),Eligible(K,p,d),update,copy))));
+lemma('primitive_dp_factor_period',[a,K,N,H,G,x0,last,P0],[tr,le(2,a),Pr(P0)],all(i,prop(i)),induct(i,base,step));
+export {resultParts,result,prem,prop};
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const pa=json('pa.json'),known=new Set(pa.map(e=>e[0])),name='primitive_dp_factor_period',req=request(name);if(req[2][0]==='library')req[2][1]=req[2][1].filter(e=>!known.has(e[0]));const task=['pa',req[1],'?'],id=name+'_'+sha(line(task)).slice(0,16),worker=prover(pa);try{const r=await worker.verify(task,req,{retainArtifacts:true});if(!r.ok){console.log(r.trial.issues?.map(x=>({reason:x.reason,path:x.path})));throw Error('PA factor period rejected')}const dir=here('.work/primitive-progression-stage',id);saveResult(r,dir);installReplayArtifacts(r,dir);console.log('VERIFIED PA PREREQUISITE',id)}finally{await worker.close()}}
+
