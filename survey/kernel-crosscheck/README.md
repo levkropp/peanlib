@@ -482,3 +482,12 @@ independent rebuild. Restricted source-language semantics are formal; actual
 Rust interner, memory layout, publication, compiler and binary correspondence
 remain open. Neither archive authorizes native production checking or adds
 Mathlib source coverage.
+
+[M49 parsed expression metadata and closure checks](refinement-m49-parsed-rust-metadata-closed/README.md)
+consumes six complete pinned Rust functions, including the packed word builder,
+range, flags, and full closure-guard control path. The parser and interpreter
+are connected to finite-word and sparse publication proofs, establishing
+closure soundness for every successfully reached checked logical row. All 54
+stock audit lines independently reproduced, including 24 new local results.
+Actual native row construction, memory and compiled execution remain open;
+this is not authority to substitute slean for stock Lean.

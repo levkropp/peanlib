@@ -143,7 +143,7 @@ export async function replayComposedProof(metadata,artifacts){
   assert.doesNotMatch(out,/depends on axioms:/,'Nonzero dependencies in '+name)
   for(const n of axioms)assert.ok(out.includes(expectedLog([n]).trim()),'Missing stock zero-axiom proof '+n)
   if(expectedReport!==null){for(const ln of expectedReport.trim().split('\n'))assert.ok(out.includes(ln),'Formal audit output missing '+ln)}
-  checks.push({module:name,zeroAxiomDeclarations:axioms,ok:true})
+  return {module:name,zeroAxiomDeclarations:axioms,ok:true}
  }
  try{
   const anchor=metadata.components.find(c=>c.key===metadata.anchor);assert.ok(anchor&&anchor.linked_path===anchor.replay_path)
@@ -158,10 +158,28 @@ export async function replayComposedProof(metadata,artifacts){
    assert.equal(audit,texts.get(q.suffix_audit_report_path),'Independent pinned legacy helper audit differs')
    checks.push({module:'ReplayBlockSuffix.lean',kind:'pinned-legacy-core-prefix-compatibility',ok:true})
   }
-  await compile(anchor.linked_path,anchor.zero_axiom_declarations,true)
-  for(const c of metadata.components){if(c.key===metadata.anchor)continue;const m=basename(c.linked_path,'.lean');await compile(c.linked_path,c.zero_axiom_declarations.map(n=>n.replace(/^Replay\./,m+'.')))}
-  for(const s of metadata.formalSupportFiles??[])await compile(s.path)
-  await compile(metadata.formalDerivationPath,[metadata.formalDerivation,metadata.formalNegativeExport],false,texts.get(metadata.formalAuditPath))
+  checks.push(await compile(anchor.linked_path,anchor.zero_axiom_declarations,true))
+  const linked=metadata.components.filter(c=>c.key!==metadata.anchor),results=new Array(linked.length)
+  // Nonanchor blocks are already byte-validated against the canonical replay
+  // with its namespace renamed. Only parallelize the strict single-anchor
+  // import shape. Formal support and the discharged target remain ordered.
+  const prefix='import Replay\n\n',independent=linked.every(c=>{
+   const source=texts.get(c.linked_path)
+   return source.startsWith(prefix)&&!/^\s*(?:public\s+)?import\s/m.test(source.slice(prefix.length))
+  })
+  const requested=Number(process.env.PEANLIB_COMPOSED_JOBS??1)
+  assert.ok(Number.isSafeInteger(requested)&&requested>=1&&requested<=4,'PEANLIB_COMPOSED_JOBS must be 1..4')
+  let next=0,firstError=null
+  async function lane(){while(!firstError&&next<linked.length){
+   const i=next++,c=linked[i],m=basename(c.linked_path,'.lean')
+   try{results[i]=await compile(c.linked_path,c.zero_axiom_declarations.map(n=>n.replace(/^Replay\./,m+'.')))}catch(e){firstError??=e}
+  }}
+  // Settle every started child before rethrowing or cleaning the workdir.
+  await Promise.all(Array.from({length:Math.min(linked.length,independent?requested:1)},lane))
+  if(firstError)throw firstError
+  checks.push(...results)
+  for(const s of metadata.formalSupportFiles??[])checks.push(await compile(s.path))
+  checks.push(await compile(metadata.formalDerivationPath,[metadata.formalDerivation,metadata.formalNegativeExport],false,texts.get(metadata.formalAuditPath)))
   return {ok:true,newKernelCheck:true,newStandaloneCheck:true,composedDerivation:true,componentCount:metadata.componentCount,checks}
  }finally{assert.ok(resolve(work).startsWith(parent+sep),'Unsafe composed replay cleanup');rmSync(work,{recursive:true,force:true})}
 }

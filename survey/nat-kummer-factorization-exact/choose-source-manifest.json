@@ -1,0 +1,87 @@
+{
+  "lean": "4.33.1",
+  "peanis": "eeb77c79c5cb80abfa709301af9cc02f0c346081",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source": "6119b9a8ea8ea677dbf3e7855bb3a8bf40a7cb609a56cea4b37360894b4ffd99",
+  "comparison": "cc3309d2a70aa0c84830bb2ef6ef17ff73224bd241ab1efd8d17c8881f113183",
+  "modules": [
+    [
+      "PeanlibShared",
+      "f6d9b5a1690f2910c0c2428f3f616354e2ac24068d35b8053b6cdd0cca75078d"
+    ],
+    [
+      "PeanlibPorts00",
+      "606d3c25b81bbb887c9f94a96b1a2fbbf5380c53aca97292dabbaa21217e685e"
+    ],
+    [
+      "PeanlibPorts01",
+      "603d6ee824effbe3c36dd131ecb929fa2ac02f4f234a65c2a8f374c794c54d53"
+    ],
+    [
+      "PeanlibPorts02",
+      "8fdc0286b045bfa853e133497013ef7213ccd444dbd68d7c2bc588a345544094"
+    ],
+    [
+      "PeanlibPure",
+      "43c24065684c6d5c5a1f67b4957a6263eafc279cf62daf202a29f426ca0bdeb4"
+    ]
+  ],
+  "recheck": "be0ea1bfd572a240fafb6965182c48fd128c05c331c740438e8e0643d5782af0",
+  "support": [
+    {
+      "id": "factorial_total",
+      "task": "dca00d167580e6b47f633c58ae40794a93c6c2a50b0491c314b7ffd171b407e6",
+      "replay": "a56cb711ef17c4e7f1aae51c4038b71a5eceabf78634dee971a5fdd83a7462ae"
+    }
+  ],
+  "declarations": [
+    {
+      "name": "Nat.factorial_ne_zero",
+      "id": "nat_factorial_ne_zero",
+      "task": "cf29c4cd4ba3576f0458ee5528c4f243fbed4a58ac9516c6329ef17b46381de5",
+      "replay": "0e1af8b414a8b208ad9e96288c756745319744354138be584325e2e7b7f0dbb8",
+      "statement": "(∀ a0 : Nat, (¬ ((facNat a0) = 0)))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "c3970658149b4280f93b9fcc23c90ae9bad5b4848d9112e322d7013f23b85c49",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": [],
+      "exactName": "Peanlib.AsMathlib.nat_factorial_ne_zero",
+      "normalized": false
+    },
+    {
+      "name": "Nat.choose_pos",
+      "id": "nat_choose_pos",
+      "task": "59c2a8d69901e022d5dd46f862e5c03d32f352b529c1603ec6d566a4efb2bc7a",
+      "replay": "973cd1329485af4e4c79058843d8e1ebb68388740f3e6e7e7b46eca5c26f2c62",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((a1 ≤ a0) → (0 < (chooseNat a0 a1)))))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "af7481cf667a7724e0fc3068ff463bd20b42da3dc17127344ac938aebd3a34fe",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": [],
+      "exactName": "Peanlib.AsMathlib.nat_choose_pos",
+      "normalized": false
+    },
+    {
+      "name": "Nat.choose_mul_factorial_mul_factorial",
+      "id": "nat_choose_mul_factorial_mul_factorial",
+      "task": "2166044c063898d1fea14f9246e8ee36aa8c6beaaa5b085f933028541a5c5eac",
+      "replay": "05ef434b863fd5952acd7e52145eab9ff3dfd05d56e0e195ce498fa9e203edd9",
+      "statement": "(∀ a0 : Nat, (∀ a1 : Nat, ((a1 ≤ a0) → ((((chooseNat a0 a1) * (facNat a1)) * (facNat (a0 - a1))) = (facNat a0)))))",
+      "needs": [
+        "factorial_total"
+      ],
+      "bridge": "797e52cc4da907f934ed6adf07e7be87b10922e7fcf095e8d4928a5e64d52281",
+      "from": "exportedNegative",
+      "premises": [],
+      "axioms": [],
+      "exactName": "Peanlib.AsMathlib.nat_choose_mul_factorial_mul_factorial",
+      "normalized": false
+    }
+  ]
+}

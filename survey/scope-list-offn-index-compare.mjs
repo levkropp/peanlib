@@ -1,0 +1,23 @@
+import {groupedCohort} from './scope-grouped-universe-runner.mjs'
+import {createHash} from 'node:crypto'
+import {read} from '../tools/environment.mjs'
+const includes=['ScopeListNodupIndexBase','ScopeListBasicIndexes','ScopeListBasicEndRead','ScopeListBasicReverseBase','ScopeListBasicMembership','ScopeListBasicMap','ScopeListBasicFinal','ScopeListOfFn']
+const host='import Mathlib.Data.List.Permutation\nimport Mathlib.Data.List.OfFn\nimport Replay\n'+includes.map(f=>read('survey/'+f+'.lean.inc')).join('\n').replaceAll('→',' → ').replaceAll('rw [if_neg h];exact Nat.le_refl _','rw [if_neg h]').replaceAll('rw [if_pos h];exact Nat.le_refl _','rw [if_pos h]')+'\nuniverse u v w z\n'
+const p=(name,k)=>'  have '+name+' : '+(['VecShift','VecUnshift','VecZero'][k-2])+' := by\n    intro '+(k===4?'n bad':'n i h bad')+'\n    apply Replay.exportedNegative\n'+('    intro _ rest\n    apply rest\n').repeat(k)+'    intro law _\n    exact law '+(k===4?'n bad':'n i h bad')+'\n'
+const pr='  have leShift : BasicLEShift := by\n    intro n m h bad\n    apply Replay.exportedNegative\n'+('    intro _ rest\n    apply rest\n').repeat(5)+'    intro law _\n    exact law n m h bad\n'+'  have comp : VecComplement := by\n    intro n i j h bad\n    apply Replay.exportedNegative\n'+('    intro _ rest\n    apply rest\n').repeat(9)+'    intro law _\n    exact law n i j h bad\n'+'  have leUnshift : BasicLEUnshift := by\n    intro n m h bad\n    apply Replay.exportedNegative\n'+('    intro _ rest\n    apply rest\n').repeat(6)+'    intro law _\n    exact law n m h bad\n'+p('shift',2)+p('unshift',3)+p('zero',4)+'  have outside : BasicOutside := by\n    intro n i h bad\n    apply Replay.exportedNegative\n    intro _ rest\n    apply rest\n    intro law _\n    exact law n i h bad\n'
+const c=(source,type,intro,proof)=>['offn_'+createHash('sha256').update(source).digest('hex').slice(0,16),source,type,'\n  intro '+intro+'\n'+pr+'  '+proof.replaceAll('\n','\n  ')]
+const cases=[
+c('List.get_ofFn','∀ {α:Type u} {n:Nat} (f:Fin n→α) (i:Fin (List.ofFn f).length),(List.ofFn f).get i=f (Fin.cast (ofFnLenCF n f) i)','α n f i','exact ofFnGetPA unshift n f i.val i.isLt (Eq.mp (congrArg (fun z=>i.val<z) (ofFnLenCF n f)) i.isLt)'),
+c("List.ofFn_comp'","∀ {α:Type u} {β:Type v} {n:Nat} (f:Fin n→α) (g:α→β),List.ofFn (fun i=>g (f i))=(List.ofFn f).map g",'α β n f g','exact ofFnMapPA shift unshift zero n f g'),
+c('List.ofFn_congr','∀ {α:Type u} {m n:Nat} (h:m=n) (f:Fin m→α),List.ofFn f=List.ofFn (fun i:Fin n=>f (Fin.cast h.symm i))','α m n h f','cases h;exact ofFnPointwisePA shift unshift zero m f _ (fun _=>rfl)'),
+c('List.ofFn_get','∀ {α:Type u} (l:List α),List.ofFn l.get=l','α l','exact ofFnInversePA shift unshift zero l'),
+c('List.ofFn_getElem_eq_map','∀ {α:Type u} {β:Type v} (l:List α) (f:α→β),List.ofFn (fun i:Fin l.length=>f (l.get i))=l.map f','α β l f','exact (ofFnMapPA shift unshift zero l.length l.get f).trans (congrArg (List.map f) (ofFnInversePA shift unshift zero l))'),
+c("List.mem_ofFn'","∀ {α:Type u} {n:Nat} (f:Fin n→α) (a:α),a∈List.ofFn f↔∃ i:Fin n,f i=a",'α n f a','exact ofFnMemPA shift unshift zero n f a'),
+c('List.forall_mem_ofFn_iff','∀ {α:Type u} {n:Nat} {f:Fin n→α} {P:α→Prop},(∀ i∈List.ofFn f,P i)↔∀ j:Fin n,P (f j)','α n f P','constructor\n· intro h i;exact h _ ((ofFnMemPA shift unshift zero n f (f i)).mpr ⟨i,rfl⟩)\n· intro h a ha;obtain ⟨i,e⟩:=(ofFnMemPA shift unshift zero n f a).mp ha;exact e ▸ h i'),
+c('List.ofFn_const','∀ {α:Type u} (n:Nat) (a:α),List.ofFn (fun _:Fin n=>a)=List.replicate n a','α n a','exact ofFnConstPA shift unshift zero n a'),
+c('List.pairwise_ofFn','∀ {α:Type u} {R:α→α→Prop} {n:Nat} {f:Fin n→α},(List.ofFn f).Pairwise R↔∀ i j:Fin n,i<j→R (f i) (f j)','α R n f','exact ofFnPairwisePA shift unshift zero n f R'),
+c('List.getLast_ofFn_succ','∀ {α:Type u} {n:Nat} (f:Fin (n+1)→α),(List.ofFn f).getLast (ofFnLastNonemptyCF f)=f (Fin.last n)','α n f','exact ofFnLastPA unshift zero n f'),
+c('List.exists_iff_exists_tuple','∀ {α:Type u} {P:List α→Prop},(∃ l:List α,P l)↔∃ (n:Nat) (f:Fin n→α),P (List.ofFn f)','α P','constructor\n· rintro ⟨l,h⟩;exact ⟨l.length,l.get,(ofFnInversePA shift unshift zero l).symm ▸ h⟩\n· rintro ⟨n,f,h⟩;exact ⟨List.ofFn f,h⟩'),
+c('List.forall_iff_forall_tuple','∀ {α:Type u} {P:List α→Prop},(∀ l:List α,P l)↔∀ (n:Nat) (f:Fin n→α),P (List.ofFn f)','α P','constructor\n· intro h n f;exact h _\n· intro h l;exact ofFnInversePA shift unshift zero l ▸ h l.length l.get')
+]
+await groupedCohort({stage:process.argv[2],taskId:'scope_list_sort_indexes',cohort:'list-offn-index',sharedReceipt:'list-sort-insert-core',host,cases,description:'Actual native Fin.foldr List.ofFn finite enumeration, indexed length/read correspondence and quantified finite witness conversion.'})
