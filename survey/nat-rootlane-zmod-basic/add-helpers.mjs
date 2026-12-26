@@ -1,0 +1,14 @@
+import {entries,vars,add,mul,eq,le,all,every,impl,and,lemma,use,apply,both,congr,sym,via} from '../../tools/calculus.mjs';import {refl,zero,plus,trans,convert} from '../../tools/order.mjs';
+const [p,n,q,m,r,s,x,y,b,a,k,z]=vars('zvp zvn zvq zvm zvr zvs zvx zvy zvb zva zvk zvz'),lhs=add(r,s),target=add(add(p,n),add(q,m)),P=add(p,q),N=add(n,m),E=eq(add(P,s),add(N,r));
+const h0=congr(z,add(N,z),r,0,'hyp');const equ=via(add(N,r),'hyp',add(N,0),h0,'ring');
+const sN=convert(s,N,add(0,s),add(P,s),plus(0,P,s,s,zero(P),refl(s)),'ring',equ);
+const Nt=convert(N,target,add(0,N),add(P,N),plus(0,P,N,N,zero(P),refl(N)));
+const out0=convert(lhs,target,s,target,trans(s,N,target,sN,Nt),via(add(0,s),congr(z,add(z,s),r,0,'hyp'),'ring'));
+lemma('scope_zmod_triangle_left',[p,n,q,m,r,s],[eq(r,0),E],le(lhs,target),out0);
+const h1=congr(z,add(P,z),s,0,'hyp');const equ1=via(add(P,s),sym('hyp'),add(P,0),h1,'ring');
+const rP=convert(r,P,add(0,r),add(N,r),plus(0,N,r,r,zero(N),refl(r)),'ring',equ1);
+const Pt=convert(P,target,add(P,0),add(P,N),plus(P,P,0,N,refl(P),zero(N)));
+const out1=convert(lhs,target,r,target,trans(r,P,target,rP,Pt),via(add(r,0),congr(z,add(r,z),s,0,'hyp'),'ring'));
+lemma('scope_zmod_triangle_right',[p,n,q,m,r,s],[eq(s,0),E],le(lhs,target),out1);
+lemma('scope_zmod_rem_le',[a,b,k,r],[eq(a,add(mul(b,k),r))],le(r,a),convert(r,a,add(0,r),add(mul(b,k),r),plus(0,mul(b,k),r,r,zero(mul(b,k)),refl(r)),'ring',sym('hyp')));
+const F=id=>{let f=entries.get(id);return every(f.xs,impl(...f.hs,f.goal))};lemma('scope_zmod_val_add_bundle',[],[],and(F('scope_zmod_rem_le'),and(F('scope_zmod_triangle_left'),F('scope_zmod_triangle_right'))),both(use('scope_zmod_rem_le'),both(use('scope_zmod_triangle_left'),use('scope_zmod_triangle_right'))));export const helpers=[...entries].filter(([id])=>id.startsWith('scope_')).map(([id,q])=>[id,q.formula,q.script]);
