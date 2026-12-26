@@ -1,0 +1,85 @@
+reduceQuotRust
+fn reduce_quot(&mut self,kind:QuotKind,v:V)->R<Option<V>>{
+let(mk_pos,arg_pos)=match kind{
+QuotKind::Lift=>(5,3),
+QuotKind::Ind=>(4,3),
+_=>return Ok(None),
+};
+let args=self.args(v);
+if args.len()<=mk_pos{return Ok(None);}
+let mk=self.whnf(args[mk_pos])?;
+match self.const_head(mk){
+Some((c,_,3)) if c==self.names.quot_mk&&matches!(self.decl(c),Some(ConstantInfo::Quot(q)) if q.kind==QuotKind::Ctor)=>{}
+_=>return Ok(None),
+}
+let a=self.arg(mk,2);
+let mut rest=vec![a];
+rest.extend_from_slice(&args[mk_pos+1..]);
+Ok(Some(self.mk_apps(args[arg_pos],&rest)))
+}
+checkQuotRust
+pub(crate) fn check_quot<const FLAT:bool,L:crate::loader::EnvLoader>(
+tc:&mut BlockTc<'_,'_,FLAT,L>,
+q:&QuotVal,
+)->R<()>{
+tc.set_safety(DefinitionSafety::Safe);
+check_eq_type(tc)?;
+let n=tc.names().clone();
+let(want_name,nparams)=match q.kind{
+QuotKind::Type=>(n.quot,1),
+QuotKind::Ctor=>(n.quot_mk,1),
+QuotKind::Lift=>(n.quot_lift,2),
+QuotKind::Ind=>(n.quot_ind,1),
+};
+if q.cval.name!=want_name{return reject("unexpected quotient declaration name");}
+let own=[n.u_,n.v_];
+if own.get(..nparams)!=Some(&q.cval.level_params){return reject("unexpected universe parameters of a quotient declaration");}
+check_name(tc,q.cval.name)?;
+let needs:&[(NameId,QuotKind)]=match q.kind{
+QuotKind::Type=>&[],
+QuotKind::Ctor|QuotKind::Lift=>&[(n.quot,QuotKind::Type)],
+QuotKind::Ind=>&[(n.quot,QuotKind::Type),(n.quot_mk,QuotKind::Ctor)],
+};
+for &(c,k)in needs{
+if !matches!(tc.find_const(c)?.as_deref(),Some(ConstantInfo::Quot(x)) if x.kind==k){
+return reject(format!("quotient declaration '{}' before the quotient package's '{}'",tc.st().name_to_string(q.cval.name),tc.st().name_to_string(c)));
+}
+}
+let expected=quot_type(tc,q.kind,&q.cval.level_params.clone())?;
+if !expr_eqv(&*tc.st(),expected,q.cval.ty){return reject(format!("unexpected type for quotient declaration '{}'",tc.st().name_to_string(q.cval.name)));}
+Ok(())
+}
+checkEqRust
+fn check_eq_type<const FLAT:bool,L:crate::loader::EnvLoader>(
+tc:&mut BlockTc<'_,'_,FLAT,L>,
+)->R<()>{
+let n=tc.names().clone();
+let info=tc.get_const(n.eq)?;
+let ConstantInfo::Induct(eqv)=&*info else{return reject("failed to initialize quot module, environment does not have 'Eq' type");};
+let &[eq_u]=eqv.cval.level_params.as_slice()else{return reject("failed to initialize quot module, unexpected number of universe params at 'Eq' type",);};
+let &[eq_refl]=eqv.ctors.as_slice()else{return reject("failed to initialize quot module, unexpected number of constructors for 'Eq' type",);};
+let st=tc.st();
+let u=st.mk_param(eq_u);
+let sort_u=st.mk_sort(u);
+let prop=st.mk_sort(LevelId::ZERO);
+let(an,xn)=(n.alpha,n.a_);
+let b0=st.mk_bvar(0);
+let b1=st.mk_bvar(1);
+let inner=st.mk_pi(xn,b1,prop,BinderInfo::Default);
+let mid=st.mk_pi(xn,b0,inner,BinderInfo::Default);
+let expected=st.mk_pi(an,sort_u,mid,BinderInfo::Implicit);
+if !expr_eqv(&*st,expected,eqv.cval.ty){return reject("failed to initialize quot module, 'Eq' has an expected type");}
+let refl=tc.get_const(eq_refl)?;
+let &[refl_u]=refl.cval().level_params.as_slice()else{return reject("failed to initialize quot module, unexpected type for 'Eq' type constructor",);};
+let st=tc.st();
+let u=st.mk_param(refl_u);
+let sort_u=st.mk_sort(u);
+let ls=st.intern_levels(&[u]);
+let eqc=st.mk_const(n.eq,ls);
+let(b0,b1)=(st.mk_bvar(0),st.mk_bvar(1));
+let app=st.mk_apps(eqc,&[b1,b0,b0]);
+let inner=st.mk_pi(xn,b0,app,BinderInfo::Default);
+let expected=st.mk_pi(an,sort_u,inner,BinderInfo::Implicit);
+if !expr_eqv(&*st,expected,refl.cval().ty){return reject("failed to initialize quot module, unexpected type for 'Eq' type constructor",);}
+Ok(())
+}

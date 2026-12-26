@@ -1,0 +1,197 @@
+runRust
+fn run<const FLAT:bool,L:crate::loader::EnvLoader>(mut self,tc:&mut BlockTc<'_,'_,FLAT,L>,)->R<Vec<ConstantInfo>>{
+check_duplicated_univ_params(tc,&self.d.lparams)?;
+self.check_inductive_types(tc)?;
+self.declare_inductive_types(tc)?;
+self.check_constructors(tc)?;
+self.declare_constructors(tc)?;
+self.init_elim_level(tc)?;
+self.init_k_target(tc);
+self.mk_rec_infos(tc)?;
+self.declare_recursors(tc)?;
+self.check_recursors(tc)?;
+Ok(self.out)
+}
+fieldsRust
+fn ctor_fields<const FLAT:bool,L:crate::loader::EnvLoader>(&self,tc:&mut BlockTc<'_,'_,FLAT,L>,ctor:NameId,ty:ExprId,want_rec:bool,)->R<(Vec<ExprId>,Vec<ExprId>,ExprId)>{
+let known=if want_rec{self.rec_fields.borrow().get(&ctor).cloned()}else{None};
+let mut found:Vec<u32>=Vec::new();
+let mut b_u=Vec::new();
+let mut crossed:Vec<ExprId>=Vec::new();
+let mut t=ty;
+while let ExprView::Pi(n,d,b,bi)=tc.st().expr_view(t){
+if crossed.len()<self.nparams{crossed.push(self.params[crossed.len()]);}
+else{
+let d=instantiate_rev(tc.st(),d,&crossed);
+let l=self.mk_local_decl(tc,n,d,bi);
+if want_rec&&known.is_none()&&self.is_rec_argument(tc,d)?.is_some(){found.push(b_u.len() as u32);}
+b_u.push(l);
+crossed.push(l);
+}
+t=b;
+}
+let t=instantiate_rev(tc.st(),t,&crossed);
+let u=if !want_rec{Vec::new()}else{
+let positions=match known{
+Some(p)=>p,
+None=>{self.rec_fields.borrow_mut().insert(ctor,found.clone());found}
+};
+positions.iter().map(|&i|b_u[i as usize]).collect()
+};
+Ok((b_u,u,t))
+}
+rulesRust
+fn mk_rec_rules<const FLAT:bool,L:crate::loader::EnvLoader>(&self,tc:&mut BlockTc<'_,'_,FLAT,L>,d_idx:usize,cs:&[ExprId],minors:&[ExprId],minor_idx:&mut usize,)->R<Vec<RecursorRule>>{
+let lvls=self.rec_levels(tc);
+let mut rules=Vec::new();
+for c in &self.d.types[d_idx].ctors{
+let(b_u,u,_)=self.ctor_fields(tc,c.name,c.ty,true)?;
+let mut v=Vec::new();
+for &u_i in &u{
+let(xs,it_idx,it_indices)=self.rec_field(tc,u_i)?;
+let rec_name={let s=tc.names().rec_;name_concat(tc.st(),self.d.types[it_idx].name,s)};
+let mut rec_app=tc.st().mk_const(rec_name,lvls);
+rec_app=tc.st().mk_apps(rec_app,&self.params);
+rec_app=tc.st().mk_apps(rec_app,cs);
+rec_app=tc.st().mk_apps(rec_app,minors);
+rec_app=tc.st().mk_apps(rec_app,&it_indices);
+let u_app=tc.st().mk_apps(u_i,&xs);
+rec_app=tc.st().mk_app(rec_app,u_app);
+v.push(tc.mk_lambda(&xs,rec_app));
+}
+let e_app=tc.st().mk_apps(minors[*minor_idx],&b_u);
+let e_app=tc.st().mk_apps(e_app,&v);
+let all:Vec<ExprId>=(self.params.iter().chain(cs).chain(minors).chain(&b_u)).copied().collect();
+let rhs=tc.mk_lambda(&all,e_app);
+rules.push(RecursorRule{ctor:c.name,nfields:b_u.len() as u32,rhs,});
+*minor_idx+=1;
+}
+Ok(rules)
+}
+declareRust
+fn declare_recursors<const FLAT:bool,L:crate::loader::EnvLoader>(&mut self,tc:&mut BlockTc<'_,'_,FLAT,L>,)->R<()>{
+let(cs,minors)=self.cs_and_minors();
+let mut minor_idx=0;
+for d_idx in 0..self.d.types.len(){
+let info=&self.rec_infos[d_idx];
+let(c,indices,major)=(info.c,info.indices.clone(),info.major);
+let c_app=tc.st().mk_apps(c,&indices);
+let c_app=tc.st().mk_app(c_app,major);
+let all:Vec<ExprId>=(self.params.iter().chain(&cs).chain(&minors)).chain(&indices).chain(std::iter::once(&major)).copied().collect();
+let rec_ty=tc.mk_pi(&all,c_app);
+let rec_ty=infer_implicit(tc.st(),rec_ty,true);
+let rules=self.mk_rec_rules(tc,d_idx,&cs,&minors,&mut minor_idx)?;
+let rec_name={let s=tc.names().rec_;name_concat(tc.st(),self.d.types[d_idx].name,s)};
+let info=ConstantInfo::Rec(RecursorVal{
+cval:ConstantVal{name:rec_name,level_params:self.rec_lparams(),ty:rec_ty,},
+all:self.ind_names.clone(),
+num_params:self.num_params()?,
+num_indices:self.nindices[d_idx],
+num_motives:cs.len() as u32,
+num_minors:minors.len() as u32,
+rules,k:self.k_target,is_unsafe:self.d.is_unsafe,
+});
+add_to_overlay(tc,info.clone())?;
+self.out.push(info);
+}
+Ok(())
+}
+checkRust
+fn check_recursors<const FLAT:bool,L:crate::loader::EnvLoader>(&mut self,tc:&mut BlockTc<'_,'_,FLAT,L>,)->R<()>{
+let(cs,minors)=self.cs_and_minors();
+let rec_lps=self.rec_lparams();
+let rec_lvls=self.rec_levels(tc);
+for d_idx in 0..self.d.types.len(){
+let rec_name={let s=tc.names().rec_;name_concat(tc.st(),self.d.types[d_idx].name,s)};
+let rec_ty=tc.get_const(rec_name)?.cval().ty;
+tc.check(rec_ty,&rec_lps)?;
+let mut rec_pre=tc.st().mk_const(rec_name,rec_lvls);
+rec_pre=tc.st().mk_apps(rec_pre,&self.params);
+rec_pre=tc.st().mk_apps(rec_pre,&cs);
+rec_pre=tc.st().mk_apps(rec_pre,&minors);
+for c in self.d.types[d_idx].ctors.clone(){
+let(b_u,_,t)=self.ctor_fields(tc,c.name,c.ty,false)?;
+let(_,it_indices)=self.get_i_indices(tc,t)?;
+let cc=tc.st().mk_const(c.name,self.levels_id);
+let intro=tc.st().mk_apps(cc,&self.params);
+let intro=tc.st().mk_apps(intro,&b_u);
+let lhs=tc.st().mk_apps(rec_pre,&it_indices);
+let lhs=tc.st().mk_app(lhs,intro);
+if !tc.rule_preserves_type(lhs)?{
+return reject(format!("generated recursor computation rule for '{}' is not type-preserving",tc.st().name_to_string(c.name)));
+}
+}
+}
+Ok(())
+}
+preserveRust
+pub(crate) fn rule_preserves_type(&mut self,lhs:ExprId)->R<bool>{
+self.run(|s|{
+let ab=s.abstract_own(lhs,s.fvars.len());
+s.vk.safety=s.safety;
+let v=s.vk.eval(ab,s.env,Sub::ID)?;
+let expected=s.vk.type_of(v)?;
+let reduct=s.vk.whnf(v)?;
+let actual=s.vk.type_of(reduct)?;
+if actual==expected{return Ok(true);}
+s.vk.def_eq(actual,expected)
+})
+}
+infosARust
+fn mk_rec_infos<const FLAT:bool,L:crate::loader::EnvLoader>(&mut self,tc:&mut BlockTc<'_,'_,FLAT,L>,)->R<()>{
+let ntypes=self.d.types.len();
+for d_idx in 0..ntypes{
+let mut t=tc.whnf(self.d.types[d_idx].ty)?;
+let mut i=0;
+let mut indices=Vec::new();
+while let Some((_,b))=Self::pi_parts(tc,t){
+if i<self.nparams{t=instantiate1(tc.st(),b,self.params[i]);}
+else{let idx=self.mk_local_decl_for(tc,t);indices.push(idx);t=instantiate1(tc.st(),b,idx);}
+i+=1;
+t=tc.whnf(t)?;
+}
+let app=tc.st().mk_apps(self.ind_consts[d_idx],&self.params);
+let app=tc.st().mk_apps(app,&indices);
+let tname=tc.names().t_;
+let major=self.mk_local_decl(tc,tname,app,BinderInfo::Default);
+let sort=tc.st().mk_sort(self.elim_level);
+let all:Vec<ExprId>=indices.iter().chain(std::iter::once(&major)).copied().collect();
+let c_ty=tc.mk_pi(&all,sort);
+let motive=tc.names().motive;
+let c_name=if ntypes>1{append_index_after(tc.st(),motive,d_idx as u32+1)}else{motive};
+let c=self.mk_local_decl(tc,c_name,c_ty,BinderInfo::Default);
+self.rec_infos.push(RecInfo{c,minors:Vec::new(),indices,major,});
+}
+infosB1Rust
+for d_idx in 0..ntypes{
+let it=self.d.types[d_idx].clone();
+for c in &it.ctors{
+let(b_u,u,t)=self.ctor_fields(tc,c.name,c.ty,true)?;
+let(it_idx,it_indices)=self.get_i_indices(tc,t)?;
+let mut c_app=tc.st().mk_apps(self.rec_infos[it_idx].c,&it_indices);
+let cc=tc.st().mk_const(c.name,self.levels_id);
+let intro=tc.st().mk_apps(cc,&self.params);
+let intro=tc.st().mk_apps(intro,&b_u);
+c_app=tc.st().mk_app(c_app,intro);
+infosB2Rust
+let mut v=Vec::new();
+for &u_i in &u{
+let(xs,it_idx2,it_indices2)=self.rec_field(tc,u_i)?;
+let c2=tc.st().mk_apps(self.rec_infos[it_idx2].c,&it_indices2);
+let u_app=tc.st().mk_apps(u_i,&xs);
+let c_app2=tc.st().mk_app(c2,u_app);
+let v_i_ty=tc.mk_pi(&xs,c_app2);
+let uname=tc.local_decl(u_i).expect("field").name;
+let ih_name=append_after(tc.st(),uname,"_ih");
+let v_i=self.mk_local_decl(tc,ih_name,v_i_ty,BinderInfo::Default);
+v.push(v_i);
+}
+let all:Vec<ExprId>=b_u.iter().chain(&v).copied().collect();
+let minor_ty=tc.mk_pi(&all,c_app);
+let minor_name=replace_prefix(tc.st(),c.name,it.name,NameId::ANONYMOUS);
+let minor=self.mk_local_decl(tc,minor_name,minor_ty,BinderInfo::Default);
+self.rec_infos[d_idx].minors.push(minor);
+}
+}
+Ok(())
+}

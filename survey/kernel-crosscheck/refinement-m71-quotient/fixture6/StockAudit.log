@@ -1,0 +1,14 @@
+'Quot' does not depend on any axioms
+'Quot.mk' does not depend on any axioms
+'Quot.lift' does not depend on any axioms
+'Quot.ind' does not depend on any axioms
+Quotient primitive Quot.{u} : {α : Sort u} → (α → α → Prop) → Sort u
+Quotient primitive Quot.mk.{u} : {α : Sort u} → (r : α → α → Prop) → α → Quot r
+Quotient primitive Quot.lift.{u, v} : {α : Sort u} →
+  {r : α → α → Prop} → {β : Sort v} → (f : α → β) → (∀ (a b : α), r a b → f a = f b) → Quot r → β
+Quotient primitive Quot.ind.{u} : ∀ {α : Sort u} {r : α → α → Prop} {β : Quot r → Prop},
+  (∀ (a : α), β (Quot.mk r a)) → ∀ (q : Quot r), β q
+inductive Eq.{u_1} : {α : Sort u_1} → α → α → Prop
+number of parameters: 2
+constructors:
+Eq.refl : ∀ {α : Sort u_1} (a : α), a = a

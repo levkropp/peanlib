@@ -1,0 +1,783 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_one",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ (p q : Nat) [hp : Fact (factorPrime p)] [hq : Fact (factorPrime q)]\n    (hp1 : p % 4 = 1) (hq1 : q ≠ 2), cleanSquare p (zcast p q) ↔ cleanSquare q (zcast q p)",
+      "encodingRoute": "checked-stock-v3-composed-quadratic-reciprocity",
+      "arithmeticStatement": "[\"imp\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",1]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",2]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"v\",0]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",1]]]]]],[\"imp\",[\"not\",[\"=\",[\"v\",1],2]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"v\",0]]],[\"ex\",[\"ex\",[\"and\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,2],[\"ex\",[\"and\",[\"lt\",[\"v\",0],2],[\"=\",[\"+\",[\"*\",2,[\"v\",2]],[\"v\",0]],[\"v\",4]]]]]],[\"and\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,2],[\"ex\",[\"and\",[\"lt\",[\"v\",0],2],[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],[\"v\",3]]]]]],[\"iff\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",1]],[\"+\",[\"v\",0],[\"v\",0]]]],[\"iff\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",6],[\"v\",1]]],[\"+\",[\"v\",5],[\"*\",[\"v\",6],[\"v\",0]]]]]]],[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",5],[\"v\",1]]],[\"+\",[\"v\",6],[\"*\",[\"v\",5],[\"v\",0]]]]]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",1]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",2]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"v\",0]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",1]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",4,0],[\"=\",1,[\"v\",1]]],[\"imp\",[\"lt\",0,4],[\"and\",[\"lt\",1,4],[\"ex\",[\"=\",[\"+\",[\"*\",4,[\"v\",0]],1],[\"v\",2]]]]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"iff\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",4],[\"v\",1]]],[\"+\",[\"v\",3],[\"*\",[\"v\",4],[\"v\",0]]]]]]],[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",3],[\"v\",1]]],[\"+\",[\"v\",4],[\"*\",[\"v\",3],[\"v\",0]]]]]]]]]]]]]],[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",1]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",2]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"v\",0]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",1]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",4,0],[\"=\",3,[\"v\",1]]],[\"imp\",[\"lt\",0,4],[\"and\",[\"lt\",3,4],[\"ex\",[\"=\",[\"+\",[\"*\",4,[\"v\",0]],3],[\"v\",2]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",4,0],[\"=\",3,[\"v\",0]]],[\"imp\",[\"lt\",0,4],[\"and\",[\"lt\",3,4],[\"ex\",[\"=\",[\"+\",[\"*\",4,[\"v\",0]],3],[\"v\",1]]]]]],[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"v\",0]]],[\"iff\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",4],[\"v\",1]]],[\"+\",[\"v\",3],[\"*\",[\"v\",4],[\"v\",0]]]]]]],[\"not\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",3],[\"v\",1]]],[\"+\",[\"v\",4],[\"*\",[\"v\",3],[\"v\",0]]]]]]]]]]]]]]]]]]",
+      "bridge": "Peanlib.QRSquareExact.exists_sq_eq_prime_iff_of_mod_four_eq_one",
+      "bridgeFile": "survey/quadratic-reciprocity-square-exact/evidence/QRSquareExact.lean",
+      "bridgeSHA256": "2e89a6a97cbea042d97bf3011302c140e54335c33285eb2c2ea17c382cb7705c",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/Replay.lean",
+          "sha256": "9655f579d1c4c6de27d0946a51ccd63aa9ecd281548bd3871696dcb965a55002",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/FactorView.lean",
+          "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/PowerView.lean",
+          "sha256": "9fa880cfe545242a0c13a14a5c6cb3eae5fac3fde3c9a7c8e805a629a225603c",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/ZModBridge.lean",
+          "sha256": "60f650a8a3778b093123fa54c34367906cd6ffd75eb989642db65fcb1529e8d6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/ZModExtBridge.lean",
+          "sha256": "62d348c9ea6a3c46ee0cdca8840fe1409ba08188fbd3e56a5c490e348c0fe505",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticHost.lean",
+          "sha256": "8b763d99007bb6fe17dedae6bccc0b482f3e1157496b0eb4d9d68355d2106a51",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticFormalLinks.lean",
+          "sha256": "2189720848b51d2ac3904f0595758ef4e615e6e2f220ce7c7136047b2065c2dd",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticCutProductLinked.lean",
+          "sha256": "5db5b3e299bbc6dd1608c0a018e63c0f9dec96b6ae02a78c132b9c2e4a0f777c",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticCutCountLinked.lean",
+          "sha256": "36368bb94c4922d06434d1847b816f3ceb9254534c184552e534d52d50554ce2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticInvariantLinked.lean",
+          "sha256": "b9dbd03c5a9f51ee5a21c7e3faf23eb625a5194c56dbf7a36ea5393bf72f14d5",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticEulerLinked.lean",
+          "sha256": "b5613a7955258f2e5f247e7b94815f7394cc81419457cb61535149d0cc5df2c2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticWilsonLinked.lean",
+          "sha256": "c634f4f20a7088ada9fc897edb046443035538f7d6fad93a234f5b9b805fa106",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticSquareLinked.lean",
+          "sha256": "22af4c04725c2df43569caeb97a8bb526ac1876bfa3f694ab22f9dd4c8b4ec4f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticNonsquareLinked.lean",
+          "sha256": "7d4ee1465ba221b892b584766027b3184305a7e8cf3f040d32e00180b241e6a3",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRGaussLinked.lean",
+          "sha256": "a6fc2b3c8301dd9e63914d5ed8bb1609f0e96b11f2cb9a827b17c345f173faa1",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QREisensteinLinked.lean",
+          "sha256": "4445132c64a8382342be90657ff28a3a8bb6c35a869be3ae876dda32bc38d417",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRFloorClosedLinked.lean",
+          "sha256": "0dc42a2f6683ca4307496fed9c987e5c3a5885705abeb75595b732db1017ff47",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRTerminalLinked.lean",
+          "sha256": "a00896bd839f71a8c52263d553686e114c31c51725637fd60e3211be1f2d9a44",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-square-exact/evidence/QRSquareCorollariesLinked.lean",
+          "sha256": "f5f56306e482ae6ada1f72cca09261d0770362ca28955ecab47fc286610fc003",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRFormalLinks.lean",
+          "sha256": "79e9d6470c8441d4bdc224dd1103cd152bd9b775ee3138b94e3f33fafac8af77",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-square-exact/evidence/QRSquareFormalLinks.lean",
+          "sha256": "f214bb82a5705ba007875883eb562583f5080a761348b32592c36fe3e6eef2b3",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRNative.lean",
+          "sha256": "7e8aeb0725d5d429e9767074c90481d909761b81f62460fa9004a83b91a90e69",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/quadratic-reciprocity-square-exact/evidence/components/terminal/evidence.json",
+        "task_path": "survey/quadratic-reciprocity-square-exact/evidence/components/terminal/task.json",
+        "proof_path": "survey/quadratic-reciprocity-square-exact/evidence/components/terminal/proof.json",
+        "replay_path": "survey/quadratic-reciprocity-square-exact/evidence/components/terminal/Replay.lean",
+        "task_sha256": "c3e12cbbcfabccb606138e201b717a1da93819c5eb68c03053191b12163eaca8",
+        "proof_sha256": "f21d49e4592dff1a2efc6fb5a11ba54f933bfab19b2e90f95fc64c89eddcadf8",
+        "replay_sha256": "3fea4e5c0bfcaa7145403009266ac0d7334daca8e361845351c4b82ae081855f",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.QRSquareExact.exists_sq_eq_prime_iff_of_mod_four_eq_one",
+          "comparison_path": "survey/quadratic-reciprocity-square-exact/evidence/QRSquareExact.lean",
+          "comparison_sha256": "2e89a6a97cbea042d97bf3011302c140e54335c33285eb2c2ea17c382cb7705c",
+          "fresh_import_path": "survey/quadratic-reciprocity-square-exact/evidence/QRSquareFreshOne.lean",
+          "fresh_import_sha256": "54608c382e7eb08e3a414bac9ac17be12f853837534d7e2c55959ab3145a8733",
+          "fresh_import_report_path": "survey/quadratic-reciprocity-square-exact/evidence/QRSquareFreshOne.audit.txt",
+          "fresh_import_report_sha256": "5b1861297157993a070566d3c4c8400704b3d19618e8ff0d179a24586ae1fc7d",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ (p q : Nat) [hp : Fact (factorPrime p)] [hq : Fact (factorPrime q)]\n    (hp1 : p % 4 = 1) (hq1 : q ≠ 2), cleanSquare p (zcast p q) ↔ cleanSquare q (zcast q p)"
+        },
+        "component_index_path": "survey/quadratic-reciprocity-square-exact/evidence/component-index.json",
+        "component_index_sha256": "436f8cf836a89fccd399a91d4482f55869cdfe4c30635fe650298b0ecd640fea",
+        "composedArithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",1]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",2]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"v\",0]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",1]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",4,0],[\"=\",1,[\"v\",1]]],[\"imp\",[\"lt\",0,4],[\"and\",[\"lt\",1,4],[\"ex\",[\"=\",[\"+\",[\"*\",4,[\"v\",0]],1],[\"v\",2]]]]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"iff\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",4],[\"v\",1]]],[\"+\",[\"v\",3],[\"*\",[\"v\",4],[\"v\",0]]]]]]],[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",3],[\"v\",1]]],[\"+\",[\"v\",4],[\"*\",[\"v\",3],[\"v\",0]]]]]]]]]]]]]],[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",1]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",2]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"v\",0]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",1]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",4,0],[\"=\",3,[\"v\",1]]],[\"imp\",[\"lt\",0,4],[\"and\",[\"lt\",3,4],[\"ex\",[\"=\",[\"+\",[\"*\",4,[\"v\",0]],3],[\"v\",2]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",4,0],[\"=\",3,[\"v\",0]]],[\"imp\",[\"lt\",0,4],[\"and\",[\"lt\",3,4],[\"ex\",[\"=\",[\"+\",[\"*\",4,[\"v\",0]],3],[\"v\",1]]]]]],[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"v\",0]]],[\"iff\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",4],[\"v\",1]]],[\"+\",[\"v\",3],[\"*\",[\"v\",4],[\"v\",0]]]]]]],[\"not\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",3],[\"v\",1]]],[\"+\",[\"v\",4],[\"*\",[\"v\",3],[\"v\",0]]]]]]]]]]]]]]]]]",
+        "formal_derivation_file": "survey/quadratic-reciprocity-square-exact/evidence/QRSquareFormalLinks.lean",
+        "formal_derivation_sha256": "f214bb82a5705ba007875883eb562583f5080a761348b32592c36fe3e6eef2b3",
+        "formal_derivation": "Peanlib.QRSquareLinks.fullDerivation",
+        "formal_negative_export": "Peanlib.QRSquareLinks.exportedNegative",
+        "formal_derivation_report_path": "survey/quadratic-reciprocity-square-exact/evidence/QRSquareFormalLinks.log",
+        "formal_derivation_report_sha256": "7bcf9a8b6c6290911fa6f15ef80f00e17885a6b35768ec906b9723f6000c9014",
+        "formal_support_files": [
+          {
+            "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticFormalLinks.lean",
+            "sha256": "2189720848b51d2ac3904f0595758ef4e615e6e2f220ce7c7136047b2065c2dd"
+          },
+          {
+            "path": "survey/quadratic-reciprocity-landmark/evidence/QRFormalLinks.lean",
+            "sha256": "79e9d6470c8441d4bdc224dd1103cd152bd9b775ee3138b94e3f33fafac8af77"
+          }
+        ]
+      }
+    },
+    {
+      "source": "ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_three",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ (p q : Nat) [hp : Fact (factorPrime p)] [hq : Fact (factorPrime q)]\n    (hp3 : p % 4 = 3) (hq3 : q % 4 = 3) (hpq : p ≠ q), cleanSquare p (zcast p q) ↔ ¬ cleanSquare q (zcast q p)",
+      "encodingRoute": "checked-stock-v3-composed-quadratic-reciprocity",
+      "arithmeticStatement": "[\"imp\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",1]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",2]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"v\",0]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",1]]]]]],[\"imp\",[\"not\",[\"=\",[\"v\",1],2]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"v\",0]]],[\"ex\",[\"ex\",[\"and\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,2],[\"ex\",[\"and\",[\"lt\",[\"v\",0],2],[\"=\",[\"+\",[\"*\",2,[\"v\",2]],[\"v\",0]],[\"v\",4]]]]]],[\"and\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,2],[\"ex\",[\"and\",[\"lt\",[\"v\",0],2],[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],[\"v\",3]]]]]],[\"iff\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",1]],[\"+\",[\"v\",0],[\"v\",0]]]],[\"iff\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",6],[\"v\",1]]],[\"+\",[\"v\",5],[\"*\",[\"v\",6],[\"v\",0]]]]]]],[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",5],[\"v\",1]]],[\"+\",[\"v\",6],[\"*\",[\"v\",5],[\"v\",0]]]]]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",1]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",2]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"v\",0]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",1]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",4,0],[\"=\",1,[\"v\",1]]],[\"imp\",[\"lt\",0,4],[\"and\",[\"lt\",1,4],[\"ex\",[\"=\",[\"+\",[\"*\",4,[\"v\",0]],1],[\"v\",2]]]]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"iff\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",4],[\"v\",1]]],[\"+\",[\"v\",3],[\"*\",[\"v\",4],[\"v\",0]]]]]]],[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",3],[\"v\",1]]],[\"+\",[\"v\",4],[\"*\",[\"v\",3],[\"v\",0]]]]]]]]]]]]]],[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",1]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",2]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"v\",0]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",1]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",4,0],[\"=\",3,[\"v\",1]]],[\"imp\",[\"lt\",0,4],[\"and\",[\"lt\",3,4],[\"ex\",[\"=\",[\"+\",[\"*\",4,[\"v\",0]],3],[\"v\",2]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",4,0],[\"=\",3,[\"v\",0]]],[\"imp\",[\"lt\",0,4],[\"and\",[\"lt\",3,4],[\"ex\",[\"=\",[\"+\",[\"*\",4,[\"v\",0]],3],[\"v\",1]]]]]],[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"v\",0]]],[\"iff\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",4],[\"v\",1]]],[\"+\",[\"v\",3],[\"*\",[\"v\",4],[\"v\",0]]]]]]],[\"not\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",3],[\"v\",1]]],[\"+\",[\"v\",4],[\"*\",[\"v\",3],[\"v\",0]]]]]]]]]]]]]]]]]]",
+      "bridge": "Peanlib.QRSquareExact.exists_sq_eq_prime_iff_of_mod_four_eq_three",
+      "bridgeFile": "survey/quadratic-reciprocity-square-exact/evidence/QRSquareExact.lean",
+      "bridgeSHA256": "2e89a6a97cbea042d97bf3011302c140e54335c33285eb2c2ea17c382cb7705c",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/Replay.lean",
+          "sha256": "9655f579d1c4c6de27d0946a51ccd63aa9ecd281548bd3871696dcb965a55002",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/FactorView.lean",
+          "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/PowerView.lean",
+          "sha256": "9fa880cfe545242a0c13a14a5c6cb3eae5fac3fde3c9a7c8e805a629a225603c",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/ZModBridge.lean",
+          "sha256": "60f650a8a3778b093123fa54c34367906cd6ffd75eb989642db65fcb1529e8d6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/ZModExtBridge.lean",
+          "sha256": "62d348c9ea6a3c46ee0cdca8840fe1409ba08188fbd3e56a5c490e348c0fe505",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticHost.lean",
+          "sha256": "8b763d99007bb6fe17dedae6bccc0b482f3e1157496b0eb4d9d68355d2106a51",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticFormalLinks.lean",
+          "sha256": "2189720848b51d2ac3904f0595758ef4e615e6e2f220ce7c7136047b2065c2dd",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticCutProductLinked.lean",
+          "sha256": "5db5b3e299bbc6dd1608c0a018e63c0f9dec96b6ae02a78c132b9c2e4a0f777c",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticCutCountLinked.lean",
+          "sha256": "36368bb94c4922d06434d1847b816f3ceb9254534c184552e534d52d50554ce2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticInvariantLinked.lean",
+          "sha256": "b9dbd03c5a9f51ee5a21c7e3faf23eb625a5194c56dbf7a36ea5393bf72f14d5",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticEulerLinked.lean",
+          "sha256": "b5613a7955258f2e5f247e7b94815f7394cc81419457cb61535149d0cc5df2c2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticWilsonLinked.lean",
+          "sha256": "c634f4f20a7088ada9fc897edb046443035538f7d6fad93a234f5b9b805fa106",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticSquareLinked.lean",
+          "sha256": "22af4c04725c2df43569caeb97a8bb526ac1876bfa3f694ab22f9dd4c8b4ec4f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticNonsquareLinked.lean",
+          "sha256": "7d4ee1465ba221b892b584766027b3184305a7e8cf3f040d32e00180b241e6a3",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRGaussLinked.lean",
+          "sha256": "a6fc2b3c8301dd9e63914d5ed8bb1609f0e96b11f2cb9a827b17c345f173faa1",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QREisensteinLinked.lean",
+          "sha256": "4445132c64a8382342be90657ff28a3a8bb6c35a869be3ae876dda32bc38d417",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRFloorClosedLinked.lean",
+          "sha256": "0dc42a2f6683ca4307496fed9c987e5c3a5885705abeb75595b732db1017ff47",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRTerminalLinked.lean",
+          "sha256": "a00896bd839f71a8c52263d553686e114c31c51725637fd60e3211be1f2d9a44",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-square-exact/evidence/QRSquareCorollariesLinked.lean",
+          "sha256": "f5f56306e482ae6ada1f72cca09261d0770362ca28955ecab47fc286610fc003",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRFormalLinks.lean",
+          "sha256": "79e9d6470c8441d4bdc224dd1103cd152bd9b775ee3138b94e3f33fafac8af77",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-square-exact/evidence/QRSquareFormalLinks.lean",
+          "sha256": "f214bb82a5705ba007875883eb562583f5080a761348b32592c36fe3e6eef2b3",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRNative.lean",
+          "sha256": "7e8aeb0725d5d429e9767074c90481d909761b81f62460fa9004a83b91a90e69",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/quadratic-reciprocity-square-exact/evidence/components/terminal/evidence.json",
+        "task_path": "survey/quadratic-reciprocity-square-exact/evidence/components/terminal/task.json",
+        "proof_path": "survey/quadratic-reciprocity-square-exact/evidence/components/terminal/proof.json",
+        "replay_path": "survey/quadratic-reciprocity-square-exact/evidence/components/terminal/Replay.lean",
+        "task_sha256": "c3e12cbbcfabccb606138e201b717a1da93819c5eb68c03053191b12163eaca8",
+        "proof_sha256": "f21d49e4592dff1a2efc6fb5a11ba54f933bfab19b2e90f95fc64c89eddcadf8",
+        "replay_sha256": "3fea4e5c0bfcaa7145403009266ac0d7334daca8e361845351c4b82ae081855f",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.QRSquareExact.exists_sq_eq_prime_iff_of_mod_four_eq_three",
+          "comparison_path": "survey/quadratic-reciprocity-square-exact/evidence/QRSquareExact.lean",
+          "comparison_sha256": "2e89a6a97cbea042d97bf3011302c140e54335c33285eb2c2ea17c382cb7705c",
+          "fresh_import_path": "survey/quadratic-reciprocity-square-exact/evidence/QRSquareFreshThree.lean",
+          "fresh_import_sha256": "2d1fc20e15303491156fff084485ab3be97f780c93d0b26ff4bbbb54e0942f10",
+          "fresh_import_report_path": "survey/quadratic-reciprocity-square-exact/evidence/QRSquareFreshThree.audit.txt",
+          "fresh_import_report_sha256": "5edb7958dbb4b5cb56be9b372e364f947f69f7da70aa9e2069942493697b748f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ (p q : Nat) [hp : Fact (factorPrime p)] [hq : Fact (factorPrime q)]\n    (hp3 : p % 4 = 3) (hq3 : q % 4 = 3) (hpq : p ≠ q), cleanSquare p (zcast p q) ↔ ¬ cleanSquare q (zcast q p)"
+        },
+        "component_index_path": "survey/quadratic-reciprocity-square-exact/evidence/component-index.json",
+        "component_index_sha256": "436f8cf836a89fccd399a91d4482f55869cdfe4c30635fe650298b0ecd640fea",
+        "composedArithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",1]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",2]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"v\",0]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",1]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",4,0],[\"=\",1,[\"v\",1]]],[\"imp\",[\"lt\",0,4],[\"and\",[\"lt\",1,4],[\"ex\",[\"=\",[\"+\",[\"*\",4,[\"v\",0]],1],[\"v\",2]]]]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"iff\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",4],[\"v\",1]]],[\"+\",[\"v\",3],[\"*\",[\"v\",4],[\"v\",0]]]]]]],[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",3],[\"v\",1]]],[\"+\",[\"v\",4],[\"*\",[\"v\",3],[\"v\",0]]]]]]]]]]]]]],[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",1]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",2]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"v\",0]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",1]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",4,0],[\"=\",3,[\"v\",1]]],[\"imp\",[\"lt\",0,4],[\"and\",[\"lt\",3,4],[\"ex\",[\"=\",[\"+\",[\"*\",4,[\"v\",0]],3],[\"v\",2]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",4,0],[\"=\",3,[\"v\",0]]],[\"imp\",[\"lt\",0,4],[\"and\",[\"lt\",3,4],[\"ex\",[\"=\",[\"+\",[\"*\",4,[\"v\",0]],3],[\"v\",1]]]]]],[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"v\",0]]],[\"iff\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",4],[\"v\",1]]],[\"+\",[\"v\",3],[\"*\",[\"v\",4],[\"v\",0]]]]]]],[\"not\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",3],[\"v\",1]]],[\"+\",[\"v\",4],[\"*\",[\"v\",3],[\"v\",0]]]]]]]]]]]]]]]]]",
+        "formal_derivation_file": "survey/quadratic-reciprocity-square-exact/evidence/QRSquareFormalLinks.lean",
+        "formal_derivation_sha256": "f214bb82a5705ba007875883eb562583f5080a761348b32592c36fe3e6eef2b3",
+        "formal_derivation": "Peanlib.QRSquareLinks.fullDerivation",
+        "formal_negative_export": "Peanlib.QRSquareLinks.exportedNegative",
+        "formal_derivation_report_path": "survey/quadratic-reciprocity-square-exact/evidence/QRSquareFormalLinks.log",
+        "formal_derivation_report_sha256": "7bcf9a8b6c6290911fa6f15ef80f00e17885a6b35768ec906b9723f6000c9014",
+        "formal_support_files": [
+          {
+            "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticFormalLinks.lean",
+            "sha256": "2189720848b51d2ac3904f0595758ef4e615e6e2f220ce7c7136047b2065c2dd"
+          },
+          {
+            "path": "survey/quadratic-reciprocity-landmark/evidence/QRFormalLinks.lean",
+            "sha256": "79e9d6470c8441d4bdc224dd1103cd152bd9b775ee3138b94e3f33fafac8af77"
+          }
+        ]
+      }
+    },
+    {
+      "source": "ZMod.exists_sq_eq_two_iff",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ (p : Nat) [hp : Fact (factorPrime p)] (hp2 : p≠2), cleanSquare p (zcast p 2) ↔ p % 8 = 1 ∨ p % 8 = 7",
+      "encodingRoute": "checked-stock-v3-composed-quadratic-reciprocity",
+      "arithmeticStatement": "[\"all\",[\"imp\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",5]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",7]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",6]]]]]],[\"imp\",[\"=\",[\"v\",5],[\"s\",[\"+\",[\"v\",3],[\"v\",3]]]],[\"imp\",[\"not\",[\"ex\",[\"=\",[\"*\",[\"v\",6],[\"v\",0]],[\"v\",5]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",7]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",8]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",9]]]]]]]]]],[\"and\",[\"lt\",[\"v\",4],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",6]],[\"v\",1]]]],[\"v\",5]]]]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",0,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],0]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",7]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"imp\",[\"ex\",[\"and\",[\"and\",[\"imp\",[\"=\",[\"v\",10],0],[\"=\",[\"v\",0],[\"*\",[\"v\",9],[\"s\",[\"v\",2]]]]],[\"imp\",[\"lt\",0,[\"v\",10]],[\"and\",[\"lt\",[\"v\",0],[\"v\",10]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",11],[\"v\",0]],[\"v\",1]],[\"*\",[\"v\",10],[\"s\",[\"v\",3]]]]]]]],[\"lt\",[\"v\",8],[\"v\",0]]]],[\"and\",[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"s\",[\"v\",1]]]]]]],[\"imp\",[\"not\",[\"ex\",[\"and\",[\"and\",[\"imp\",[\"=\",[\"v\",10],0],[\"=\",[\"v\",0],[\"*\",[\"v\",9],[\"s\",[\"v\",2]]]]],[\"imp\",[\"lt\",0,[\"v\",10]],[\"and\",[\"lt\",[\"v\",0],[\"v\",10]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",11],[\"v\",0]],[\"v\",1]],[\"*\",[\"v\",10],[\"s\",[\"v\",3]]]]]]]],[\"lt\",[\"v\",8],[\"v\",0]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",6]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"+\",[\"v\",7],[\"v\",7]]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"+\",[\"v\",8],[\"v\",8]]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"ex\",[\"ex\",[\"=\",[\"+\",[\"v\",4],[\"*\",[\"v\",7],[\"v\",1]]],[\"+\",[\"v\",2],[\"*\",[\"v\",7],[\"v\",0]]]]]]]]]]]]]]]]]],[\"imp\",[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",2]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",4]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",3]]]]]],[\"imp\",[\"not\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"v\",5],[\"*\",[\"v\",4],[\"v\",1]]],[\"+\",0,[\"*\",[\"v\",4],[\"v\",0]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,2],[\"ex\",[\"and\",[\"lt\",[\"v\",0],2],[\"=\",[\"+\",[\"*\",2,[\"v\",2]],[\"v\",0]],[\"v\",3]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",7]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",8]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"iff\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",5],[\"v\",1]]],[\"+\",[\"v\",6],[\"*\",[\"v\",5],[\"v\",0]]]]]]],[\"ex\",[\"ex\",[\"=\",[\"+\",[\"v\",2],[\"*\",[\"v\",4],[\"v\",1]]],[\"+\",1,[\"*\",[\"v\",4],[\"v\",0]]]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",3]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",4]]]]]],[\"imp\",[\"not\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"v\",6],[\"*\",[\"v\",5],[\"v\",1]]],[\"+\",0,[\"*\",[\"v\",5],[\"v\",0]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"le\",1,[\"v\",3]],[\"=\",[\"+\",1,[\"v\",2]],[\"v\",3]]],[\"imp\",[\"le\",[\"v\",3],1],[\"=\",[\"v\",2],0]]],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,2],[\"ex\",[\"and\",[\"lt\",[\"v\",0],2],[\"=\",[\"+\",[\"*\",2,[\"v\",2]],[\"v\",0]],[\"v\",4]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",8]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",9]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"imp\",[\"not\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"v\",2],[\"*\",[\"v\",5],[\"v\",1]]],[\"+\",[\"v\",4],[\"*\",[\"v\",5],[\"v\",0]]]]]]],[\"ex\",[\"ex\",[\"=\",[\"+\",[\"v\",2],[\"*\",[\"v\",5],[\"v\",1]]],[\"+\",1,[\"*\",[\"v\",5],[\"v\",0]]]]]]]]]]]]]]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"v\",0]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",1]]]]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"iff\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",3],[\"v\",1]]],[\"+\",2,[\"*\",[\"v\",3],[\"v\",0]]]]]]],[\"imp\",[\"not\",[\"and\",[\"imp\",[\"=\",8,0],[\"=\",1,[\"v\",0]]],[\"imp\",[\"lt\",0,8],[\"and\",[\"lt\",1,8],[\"ex\",[\"=\",[\"+\",[\"*\",8,[\"v\",0]],1],[\"v\",1]]]]]]],[\"and\",[\"imp\",[\"=\",8,0],[\"=\",7,[\"v\",0]]],[\"imp\",[\"lt\",0,8],[\"and\",[\"lt\",7,8],[\"ex\",[\"=\",[\"+\",[\"*\",8,[\"v\",0]],7],[\"v\",1]]]]]]]]]]]]]",
+      "bridge": "Peanlib.QRTwoExact.exists_sq_eq_two_iff",
+      "bridgeFile": "survey/quadratic-reciprocity-two-exact/evidence/QRTwoExact.lean",
+      "bridgeSHA256": "0feef7177f8d909ed6e7e26bcac30f7f77fda95dcb1a7eb27dbd3685a1439d18",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/Replay.lean",
+          "sha256": "9655f579d1c4c6de27d0946a51ccd63aa9ecd281548bd3871696dcb965a55002",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/FactorView.lean",
+          "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/PowerView.lean",
+          "sha256": "9fa880cfe545242a0c13a14a5c6cb3eae5fac3fde3c9a7c8e805a629a225603c",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/ZModBridge.lean",
+          "sha256": "60f650a8a3778b093123fa54c34367906cd6ffd75eb989642db65fcb1529e8d6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/ZModExtBridge.lean",
+          "sha256": "62d348c9ea6a3c46ee0cdca8840fe1409ba08188fbd3e56a5c490e348c0fe505",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticHost.lean",
+          "sha256": "8b763d99007bb6fe17dedae6bccc0b482f3e1157496b0eb4d9d68355d2106a51",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticFormalLinks.lean",
+          "sha256": "2189720848b51d2ac3904f0595758ef4e615e6e2f220ce7c7136047b2065c2dd",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticCutProductLinked.lean",
+          "sha256": "5db5b3e299bbc6dd1608c0a018e63c0f9dec96b6ae02a78c132b9c2e4a0f777c",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticCutCountLinked.lean",
+          "sha256": "36368bb94c4922d06434d1847b816f3ceb9254534c184552e534d52d50554ce2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticInvariantLinked.lean",
+          "sha256": "b9dbd03c5a9f51ee5a21c7e3faf23eb625a5194c56dbf7a36ea5393bf72f14d5",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticEulerLinked.lean",
+          "sha256": "b5613a7955258f2e5f247e7b94815f7394cc81419457cb61535149d0cc5df2c2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticWilsonLinked.lean",
+          "sha256": "c634f4f20a7088ada9fc897edb046443035538f7d6fad93a234f5b9b805fa106",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticSquareLinked.lean",
+          "sha256": "22af4c04725c2df43569caeb97a8bb526ac1876bfa3f694ab22f9dd4c8b4ec4f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticNonsquareLinked.lean",
+          "sha256": "7d4ee1465ba221b892b584766027b3184305a7e8cf3f040d32e00180b241e6a3",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRGaussLinked.lean",
+          "sha256": "a6fc2b3c8301dd9e63914d5ed8bb1609f0e96b11f2cb9a827b17c345f173faa1",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-two-exact/evidence/QRTwoLinked.lean",
+          "sha256": "cae3e80ff3402f57ab46c7d2228f7a1393f2daf9c62cec98b58af7f1baaf4656",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-two-exact/evidence/QRTwoFormalLinks.lean",
+          "sha256": "6b926b1089681516ea2d57f4069c4bf168099f95f1560556f7bf5d4231eef49f",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRNative.lean",
+          "sha256": "7e8aeb0725d5d429e9767074c90481d909761b81f62460fa9004a83b91a90e69",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QREisensteinLinked.lean",
+          "sha256": "4445132c64a8382342be90657ff28a3a8bb6c35a869be3ae876dda32bc38d417",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRFloorClosedLinked.lean",
+          "sha256": "0dc42a2f6683ca4307496fed9c987e5c3a5885705abeb75595b732db1017ff47",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRTerminalLinked.lean",
+          "sha256": "a00896bd839f71a8c52263d553686e114c31c51725637fd60e3211be1f2d9a44",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRFormalLinks.lean",
+          "sha256": "79e9d6470c8441d4bdc224dd1103cd152bd9b775ee3138b94e3f33fafac8af77",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/quadratic-reciprocity-two-exact/evidence/components/terminal/evidence.json",
+        "task_path": "survey/quadratic-reciprocity-two-exact/evidence/components/terminal/task.json",
+        "proof_path": "survey/quadratic-reciprocity-two-exact/evidence/components/terminal/proof.json",
+        "replay_path": "survey/quadratic-reciprocity-two-exact/evidence/components/terminal/Replay.lean",
+        "task_sha256": "ba36bec215206727bf696303e14ee36f2311768af96f0ea61a6524c292f903aa",
+        "proof_sha256": "8c4653d7b07a0f7e9069f00b086bdb71db4c761ee860aa969364cd67ec157b6a",
+        "replay_sha256": "69867267a79572518b8f9d64373c6df5f5f12897b97d2e975f381d14565ca0cb",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.QRTwoExact.exists_sq_eq_two_iff",
+          "comparison_path": "survey/quadratic-reciprocity-two-exact/evidence/QRTwoExact.lean",
+          "comparison_sha256": "0feef7177f8d909ed6e7e26bcac30f7f77fda95dcb1a7eb27dbd3685a1439d18",
+          "fresh_import_path": "survey/quadratic-reciprocity-two-exact/evidence/QRTwoFresh.lean",
+          "fresh_import_sha256": "1b02778e0951d45dd1cea739dc3896d6cd52634f550416e942901ed1df8519b2",
+          "fresh_import_report_path": "survey/quadratic-reciprocity-two-exact/evidence/QRTwoFresh.audit.txt",
+          "fresh_import_report_sha256": "150b5f4aa156ab40f5c538d78a7aa94a25c4a5a1b940d05227e82b8ec6dfb591",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ (p : Nat) [hp : Fact (factorPrime p)] (hp2 : p≠2), cleanSquare p (zcast p 2) ↔ p % 8 = 1 ∨ p % 8 = 7"
+        },
+        "component_index_path": "survey/quadratic-reciprocity-two-exact/evidence/component-index.json",
+        "component_index_sha256": "8e1910b5514aa43da88c0d16c6b4a99248916e4de31bc221d8d224506ea68099",
+        "composedArithmeticStatement": "[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",0]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",1]]]]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],2]],[\"iff\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",3],[\"v\",1]]],[\"+\",2,[\"*\",[\"v\",3],[\"v\",0]]]]]]],[\"imp\",[\"not\",[\"and\",[\"imp\",[\"=\",8,0],[\"=\",1,[\"v\",0]]],[\"imp\",[\"lt\",0,8],[\"and\",[\"lt\",1,8],[\"ex\",[\"=\",[\"+\",[\"*\",8,[\"v\",0]],1],[\"v\",1]]]]]]],[\"and\",[\"imp\",[\"=\",8,0],[\"=\",7,[\"v\",0]]],[\"imp\",[\"lt\",0,8],[\"and\",[\"lt\",7,8],[\"ex\",[\"=\",[\"+\",[\"*\",8,[\"v\",0]],7],[\"v\",1]]]]]]]]]]]",
+        "formal_derivation_file": "survey/quadratic-reciprocity-two-exact/evidence/QRTwoFormalLinks.lean",
+        "formal_derivation_sha256": "6b926b1089681516ea2d57f4069c4bf168099f95f1560556f7bf5d4231eef49f",
+        "formal_derivation": "Peanlib.QRTwoLinks.fullDerivation",
+        "formal_negative_export": "Peanlib.QRTwoLinks.exportedNegative",
+        "formal_derivation_report_path": "survey/quadratic-reciprocity-two-exact/evidence/QRTwoFormalLinks.log",
+        "formal_derivation_report_sha256": "f9c582774095cc6f84616cacb7bf5d9be7083184e9fba9d4b32bc39fa1f62cdf",
+        "formal_support_files": [
+          {
+            "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticFormalLinks.lean",
+            "sha256": "2189720848b51d2ac3904f0595758ef4e615e6e2f220ce7c7136047b2065c2dd"
+          }
+        ]
+      }
+    },
+    {
+      "source": "ZMod.exists_sq_eq_neg_two_iff",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ (p : Nat) [hp : Fact (factorPrime p)] (hp2 : p≠2), cleanSquare p (zneg p (zcast p 2)) ↔ p % 8 = 1 ∨ p % 8 = 3",
+      "encodingRoute": "checked-stock-v3-composed-quadratic-reciprocity",
+      "arithmeticStatement": "[\"imp\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",5]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",7]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",6]]]]]],[\"imp\",[\"=\",[\"v\",5],[\"s\",[\"+\",[\"v\",3],[\"v\",3]]]],[\"imp\",[\"not\",[\"ex\",[\"=\",[\"*\",[\"v\",6],[\"v\",0]],[\"v\",5]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",7]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",8]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",9]]]]]]]]]],[\"and\",[\"lt\",[\"v\",4],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",6]],[\"v\",1]]]],[\"v\",5]]]]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",0,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],0]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",7]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"imp\",[\"ex\",[\"and\",[\"and\",[\"imp\",[\"=\",[\"v\",10],0],[\"=\",[\"v\",0],[\"*\",[\"v\",9],[\"s\",[\"v\",2]]]]],[\"imp\",[\"lt\",0,[\"v\",10]],[\"and\",[\"lt\",[\"v\",0],[\"v\",10]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",11],[\"v\",0]],[\"v\",1]],[\"*\",[\"v\",10],[\"s\",[\"v\",3]]]]]]]],[\"lt\",[\"v\",8],[\"v\",0]]]],[\"and\",[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"s\",[\"v\",1]]]]]]],[\"imp\",[\"not\",[\"ex\",[\"and\",[\"and\",[\"imp\",[\"=\",[\"v\",10],0],[\"=\",[\"v\",0],[\"*\",[\"v\",9],[\"s\",[\"v\",2]]]]],[\"imp\",[\"lt\",0,[\"v\",10]],[\"and\",[\"lt\",[\"v\",0],[\"v\",10]],[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",11],[\"v\",0]],[\"v\",1]],[\"*\",[\"v\",10],[\"s\",[\"v\",3]]]]]]]],[\"lt\",[\"v\",8],[\"v\",0]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]],[\"and\",[\"lt\",[\"v\",3],[\"s\",[\"*\",[\"s\",[\"v\",5]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",6]],[\"v\",1]]]],[\"v\",4]]]]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"+\",[\"v\",7],[\"v\",7]]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"+\",[\"v\",8],[\"v\",8]]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"ex\",[\"ex\",[\"=\",[\"+\",[\"v\",4],[\"*\",[\"v\",7],[\"v\",1]]],[\"+\",[\"v\",2],[\"*\",[\"v\",7],[\"v\",0]]]]]]]]]]]]]]]]]],[\"imp\",[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",2]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",4]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",3]]]]]],[\"imp\",[\"not\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"v\",5],[\"*\",[\"v\",4],[\"v\",1]]],[\"+\",0,[\"*\",[\"v\",4],[\"v\",0]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,2],[\"ex\",[\"and\",[\"lt\",[\"v\",0],2],[\"=\",[\"+\",[\"*\",2,[\"v\",2]],[\"v\",0]],[\"v\",3]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",7]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",8]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"iff\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",5],[\"v\",1]]],[\"+\",[\"v\",6],[\"*\",[\"v\",5],[\"v\",0]]]]]]],[\"ex\",[\"ex\",[\"=\",[\"+\",[\"v\",2],[\"*\",[\"v\",4],[\"v\",1]]],[\"+\",1,[\"*\",[\"v\",4],[\"v\",0]]]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",3]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",4]]]]]],[\"imp\",[\"not\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"v\",6],[\"*\",[\"v\",5],[\"v\",1]]],[\"+\",0,[\"*\",[\"v\",5],[\"v\",0]]]]]]],[\"imp\",[\"and\",[\"imp\",[\"le\",1,[\"v\",3]],[\"=\",[\"+\",1,[\"v\",2]],[\"v\",3]]],[\"imp\",[\"le\",[\"v\",3],1],[\"=\",[\"v\",2],0]]],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,2],[\"ex\",[\"and\",[\"lt\",[\"v\",0],2],[\"=\",[\"+\",[\"*\",2,[\"v\",2]],[\"v\",0]],[\"v\",4]]]]]],[\"imp\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",1]]]],1]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",0],[\"v\",8]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",1]]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",3]]]],[\"*\",[\"v\",1],[\"v\",9]]]]]]]]]],[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]]]]]],[\"imp\",[\"not\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"v\",2],[\"*\",[\"v\",5],[\"v\",1]]],[\"+\",[\"v\",4],[\"*\",[\"v\",5],[\"v\",0]]]]]]],[\"ex\",[\"ex\",[\"=\",[\"+\",[\"v\",2],[\"*\",[\"v\",5],[\"v\",1]]],[\"+\",1,[\"*\",[\"v\",5],[\"v\",0]]]]]]]]]]]]]]]]]]],[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",1]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",2]]]]]],[\"imp\",[\"not\",[\"=\",[\"v\",1],2]],[\"imp\",[\"=\",[\"v\",1],[\"s\",[\"s\",[\"v\",0]]]],[\"iff\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",4],[\"v\",1]]],[\"+\",[\"v\",3],[\"*\",[\"v\",4],[\"v\",0]]]]]]],[\"imp\",[\"not\",[\"and\",[\"imp\",[\"=\",8,0],[\"=\",1,[\"v\",1]]],[\"imp\",[\"lt\",0,8],[\"and\",[\"lt\",1,8],[\"ex\",[\"=\",[\"+\",[\"*\",8,[\"v\",0]],1],[\"v\",2]]]]]]],[\"and\",[\"imp\",[\"=\",8,0],[\"=\",3,[\"v\",1]]],[\"imp\",[\"lt\",0,8],[\"and\",[\"lt\",3,8],[\"ex\",[\"=\",[\"+\",[\"*\",8,[\"v\",0]],3],[\"v\",2]]]]]]]]]]]]]]]",
+      "bridge": "Peanlib.QRNegTwoExact.exists_sq_eq_neg_two_iff",
+      "bridgeFile": "survey/quadratic-reciprocity-neg-two-exact/evidence/QRNegTwoExact.lean",
+      "bridgeSHA256": "6b7375115c02b9267b99dfe620e5462ae5a1a7c936ea2ddcf3e371636aa9c3e2",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/Replay.lean",
+          "sha256": "9655f579d1c4c6de27d0946a51ccd63aa9ecd281548bd3871696dcb965a55002",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/FactorView.lean",
+          "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/PowerView.lean",
+          "sha256": "9fa880cfe545242a0c13a14a5c6cb3eae5fac3fde3c9a7c8e805a629a225603c",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/ZModBridge.lean",
+          "sha256": "60f650a8a3778b093123fa54c34367906cd6ffd75eb989642db65fcb1529e8d6",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/ZModExtBridge.lean",
+          "sha256": "62d348c9ea6a3c46ee0cdca8840fe1409ba08188fbd3e56a5c490e348c0fe505",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticHost.lean",
+          "sha256": "8b763d99007bb6fe17dedae6bccc0b482f3e1157496b0eb4d9d68355d2106a51",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticFormalLinks.lean",
+          "sha256": "2189720848b51d2ac3904f0595758ef4e615e6e2f220ce7c7136047b2065c2dd",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticCutProductLinked.lean",
+          "sha256": "5db5b3e299bbc6dd1608c0a018e63c0f9dec96b6ae02a78c132b9c2e4a0f777c",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticCutCountLinked.lean",
+          "sha256": "36368bb94c4922d06434d1847b816f3ceb9254534c184552e534d52d50554ce2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticInvariantLinked.lean",
+          "sha256": "b9dbd03c5a9f51ee5a21c7e3faf23eb625a5194c56dbf7a36ea5393bf72f14d5",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticEulerLinked.lean",
+          "sha256": "b5613a7955258f2e5f247e7b94815f7394cc81419457cb61535149d0cc5df2c2",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticWilsonLinked.lean",
+          "sha256": "c634f4f20a7088ada9fc897edb046443035538f7d6fad93a234f5b9b805fa106",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticSquareLinked.lean",
+          "sha256": "22af4c04725c2df43569caeb97a8bb526ac1876bfa3f694ab22f9dd4c8b4ec4f",
+          "axioms": []
+        },
+        {
+          "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticNonsquareLinked.lean",
+          "sha256": "7d4ee1465ba221b892b584766027b3184305a7e8cf3f040d32e00180b241e6a3",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRGaussLinked.lean",
+          "sha256": "a6fc2b3c8301dd9e63914d5ed8bb1609f0e96b11f2cb9a827b17c345f173faa1",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-neg-two-exact/evidence/QRNegTwoLinked.lean",
+          "sha256": "d3a87c53349c906678e346c45a8e7fabe72b5c581b1a068af98720bd5617dc51",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-neg-two-exact/evidence/QRNegTwoFormalLinks.lean",
+          "sha256": "6ec1d4ef1c63d377bce0c8b90b09befefcf37d3ed626f0580409a775b2c62092",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRNative.lean",
+          "sha256": "7e8aeb0725d5d429e9767074c90481d909761b81f62460fa9004a83b91a90e69",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QREisensteinLinked.lean",
+          "sha256": "4445132c64a8382342be90657ff28a3a8bb6c35a869be3ae876dda32bc38d417",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRFloorClosedLinked.lean",
+          "sha256": "0dc42a2f6683ca4307496fed9c987e5c3a5885705abeb75595b732db1017ff47",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRTerminalLinked.lean",
+          "sha256": "a00896bd839f71a8c52263d553686e114c31c51725637fd60e3211be1f2d9a44",
+          "axioms": []
+        },
+        {
+          "path": "survey/quadratic-reciprocity-landmark/evidence/QRFormalLinks.lean",
+          "sha256": "79e9d6470c8441d4bdc224dd1103cd152bd9b775ee3138b94e3f33fafac8af77",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/quadratic-reciprocity-neg-two-exact/evidence/components/terminal/evidence.json",
+        "task_path": "survey/quadratic-reciprocity-neg-two-exact/evidence/components/terminal/task.json",
+        "proof_path": "survey/quadratic-reciprocity-neg-two-exact/evidence/components/terminal/proof.json",
+        "replay_path": "survey/quadratic-reciprocity-neg-two-exact/evidence/components/terminal/Replay.lean",
+        "task_sha256": "4e42fd499457c1a7eca9d7c7f2724a980594965a8938fb57ea254f4a2237bcb2",
+        "proof_sha256": "5994f71f567e2e4de61a2fd166a0a44cd99b6f3f7deac093314ca781876293e1",
+        "replay_sha256": "da8b2df46934a9cfd633651448175676d3762f82f7c290056b5ae4854617df22",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.QRNegTwoExact.exists_sq_eq_neg_two_iff",
+          "comparison_path": "survey/quadratic-reciprocity-neg-two-exact/evidence/QRNegTwoExact.lean",
+          "comparison_sha256": "6b7375115c02b9267b99dfe620e5462ae5a1a7c936ea2ddcf3e371636aa9c3e2",
+          "fresh_import_path": "survey/quadratic-reciprocity-neg-two-exact/evidence/QRNegTwoFresh.lean",
+          "fresh_import_sha256": "566bfc4bc74662131a5cfad900d4d8ed63ced281a76cb44738833aa610119de8",
+          "fresh_import_report_path": "survey/quadratic-reciprocity-neg-two-exact/evidence/QRNegTwoFresh.audit.txt",
+          "fresh_import_report_sha256": "14b5e9d23a0b1d08c04ba9fde0516300a27766692d46deaeb78a6c83379b0603",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ (p : Nat) [hp : Fact (factorPrime p)] (hp2 : p≠2), cleanSquare p (zneg p (zcast p 2)) ↔ p % 8 = 1 ∨ p % 8 = 3"
+        },
+        "component_index_path": "survey/quadratic-reciprocity-neg-two-exact/evidence/component-index.json",
+        "component_index_sha256": "ffd04b2889a9f194d595a0366cda33090e2098edd3c0357d0f4498e0ea39c1ce",
+        "composedArithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",1]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",3]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",2]]]]]],[\"imp\",[\"not\",[\"=\",[\"v\",1],2]],[\"imp\",[\"=\",[\"v\",1],[\"s\",[\"s\",[\"v\",0]]]],[\"iff\",[\"ex\",[\"ex\",[\"ex\",[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",2]],[\"*\",[\"v\",4],[\"v\",1]]],[\"+\",[\"v\",3],[\"*\",[\"v\",4],[\"v\",0]]]]]]],[\"imp\",[\"not\",[\"and\",[\"imp\",[\"=\",8,0],[\"=\",1,[\"v\",1]]],[\"imp\",[\"lt\",0,8],[\"and\",[\"lt\",1,8],[\"ex\",[\"=\",[\"+\",[\"*\",8,[\"v\",0]],1],[\"v\",2]]]]]]],[\"and\",[\"imp\",[\"=\",8,0],[\"=\",3,[\"v\",1]]],[\"imp\",[\"lt\",0,8],[\"and\",[\"lt\",3,8],[\"ex\",[\"=\",[\"+\",[\"*\",8,[\"v\",0]],3],[\"v\",2]]]]]]]]]]]]]",
+        "formal_derivation_file": "survey/quadratic-reciprocity-neg-two-exact/evidence/QRNegTwoFormalLinks.lean",
+        "formal_derivation_sha256": "6ec1d4ef1c63d377bce0c8b90b09befefcf37d3ed626f0580409a775b2c62092",
+        "formal_derivation": "Peanlib.QRNegTwoLinks.fullDerivation",
+        "formal_negative_export": "Peanlib.QRNegTwoLinks.exportedNegative",
+        "formal_derivation_report_path": "survey/quadratic-reciprocity-neg-two-exact/evidence/QRNegTwoFormalLinks.log",
+        "formal_derivation_report_sha256": "bbe1f49504b7c6cd659f046691fb4ae692311e16b667a152f2c90adecf5d1f5b",
+        "formal_support_files": [
+          {
+            "path": "survey/checked-quadratic-criterion-cohort/evidence/QuadraticFormalLinks.lean",
+            "sha256": "2189720848b51d2ac3904f0595758ef4e615e6e2f220ce7c7136047b2065c2dd"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -625,3 +625,37 @@ transport and genuine TinyChain proof-type fixtures. Nine new modules and
 52 dependency audit lines independently rebuilt, cumulative 739. General
 native execution, complete conversion/inductive checking, and executable
 correspondence remain unproved. Stock Lean remains the production verifier.
+
+[M66 inductive blocks](refinement-m66-inductive-block/README.md) checks
+actual ordinary recursive Tree export bytes, structural positivity,
+constructor/recursor metadata and independent expected generated rule types.
+Fourteen new modules and 69 new stock dependency lines independently rebuilt
+(808 cumulative). It does not establish full inductive environment consistency.
+
+[M67 ordinary inductive generation](refinement-m67-ordinary-induction/README.md)
+checks restricted single-type direct-recursive generation, exact ordered typing
+and both actual Tree recursor equation schemas. Ten modules and 46 new audits
+independently rebuilt (854 cumulative).
+
+[M68–M69 ordinary typed iota and safe delta](refinement-m69-typed-iota-delta/README.md)
+checks exact source-shaped recursor reduction, dependent beta substitution,
+restricted typed iota equations, and safe polymorphic definition publication and
+reduction. Seventeen new modules and 76 new audits independently rebuilt;
+[complete clean stock replay](refinement-m69-clean-verification/README.md)
+confirms all 930 cumulative standard-metatheory audit lines. These are
+source-model results, not a native executable correctness theorem.
+
+[M70 let/zeta and bounded replacement](refinement-m70-zeta-replace/README.md)
+checks exact source grammar, genuine stock-exported let fixture, safe named
+replacement and restricted logical memo/readback. Twelve new modules and 37
+new audits independently rebuilt, cumulative 967. Physical native runtime,
+allocator and compiler correspondence and general remaining kernel branches are
+still open; stock Lean remains production verification.
+
+[M71 quotient primitive package and typed reductions](refinement-m71-quotient/README.md)
+checks the exact genuine stock quotient primitive export and Eq prerequisite,
+restricted typed constructor reduction and independently verified beta transport.
+Fifteen new modules and 70 dependency audit lines independently rebuilt, 1,037
+cumulative source-model audits (through M69: complete clean replay; M70/M71:
+independent new-module replay). No source Quot.sound credit and no complete
+native-kernel or executable correspondence claim.

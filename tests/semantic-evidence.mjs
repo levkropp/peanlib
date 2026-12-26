@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
-import {json} from '../tools/environment.mjs'
+import {json,read} from '../tools/environment.mjs'
 import {loadCatalog} from '../survey/catalog.mjs'
-import {semanticCoverage,validateSemanticRecord,validateOpaqueTraversal} from '../tools/semantic-evidence.mjs'
+import {semanticCoverage,validateSemanticRecord,validateOpaqueTraversal,validateSemanticComposition,validateSemanticBridgeFiles} from '../tools/semantic-evidence.mjs'
 validateOpaqueTraversal('(c.value? true).map f')
 validateOpaqueTraversal('(c.value? (allowOpaque := true)).map f')
 assert.throws(()=>validateOpaqueTraversal('c.value?.map f'),/opaque theorem bodies/)
@@ -25,4 +25,26 @@ assert.deepEqual(semanticCoverage(catalog,new Set([first.name]),manifest).map(r=
 assert.throws(()=>semanticCoverage(catalog,new Set(),{...manifest,entries:[...manifest.entries,manifest.entries[0]]}),/Duplicate semantic source/)
 assert.throws(()=>validateSemanticRecord(catalog,{...manifest.entries[0],sha256:'0'.repeat(64)}),/artifact hash differs/)
 assert.throws(()=>validateSemanticRecord(catalog,{...manifest.entries[0],path:'survey/../semantic-evidence.json'}),/Invalid semantic record path/)
+// The standalone composed branch uses the exact full PA DAG, not a matching
+// exact source row. Use an already independently stock-checked closed proof
+// to exercise both the old route and the new route against identical bytes.
+const legendre=json('survey/quadratic-legendre-semantic/semantic-evidence.json')
+const receipt=json('survey/quadratic-legendre-semantic/evidence.json')
+const backing=json('sources/scope-evidence.json').entries.find(e=>e.paCertificate?.component_index_path===legendre.componentIndexPath&&e.paCertificate?.formal_derivation===legendre.formalPA).paCertificate
+const standalone={...legendre,composedCertificate:backing}
+assert.deepEqual(validateSemanticComposition(standalone,receipt).target,legendre.composedArithmeticStatement)
+assert.throws(()=>validateSemanticComposition({...standalone,composedCertificate:{...backing,kernel:false}},receipt),/Invalid standalone/)
+assert.throws(()=>validateSemanticComposition({...standalone,composedCertificate:{...backing,evidence_path:'survey/not-terminal/evidence.json'}},receipt),/terminal evidence path mismatch/)
+assert.throws(()=>validateSemanticComposition({...standalone,formalCompositionEvidenceSha256:'0'.repeat(64)},receipt),/formal metadata mismatch/)
+assert.throws(()=>validateSemanticComposition({...standalone,composedArithmeticStatement:['all','bot']},receipt),/full composed target mismatch/)
+assert.throws(()=>validateSemanticComposition(standalone,{...receipt,sha256:{...receipt.sha256,proof:'0'.repeat(64)}}),/terminal receipt mismatch/)
+assert.throws(()=>validateSemanticComposition({composedCertificate:backing},receipt),/missing formal metadata/)
+const qr=rows.find(r=>r.name==='legendreSym.quadratic_reciprocity')
+assert.ok(qr&&qr.countsTowardExactCoverage===false)
+const qrManifest=json(qr.recordPath),qrDir=qr.recordPath.replace(/semantic-evidence\.json$/,'')
+const freshQR=read(qrDir+'FreshSemantic.lean')
+validateSemanticBridgeFiles(qrManifest,freshQR)
+assert.throws(()=>validateSemanticBridgeFiles({...qrManifest,semanticBridgeFiles:qrManifest.semanticBridgeFiles.filter(x=>!x.path.endsWith('/QRLegendreSemantic.lean'))},freshQR),/Missing native semantic import/)
+assert.throws(()=>validateSemanticBridgeFiles({...qrManifest,semanticBridgeFiles:qrManifest.semanticBridgeFiles.map((x,i)=>i?x:{...x,sha256:'0'.repeat(64)})},freshQR),/artifact hash differs/)
+assert.throws(()=>validateSemanticBridgeFiles({...qrManifest,semanticBridgeFiles:[]},freshQR),/Missing semantic bridge source files/)
 console.log('Verified semantic evidence uses exact original source identities, explicit host dependencies, PA receipts and immutable fresh audit hashes; no exact coverage credit.')

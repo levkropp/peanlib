@@ -1,0 +1,4 @@
+import {loadPlan,saveCompactPlan} from './plan-compact.mjs';
+const p=loadPlan('.work/fin-functions/plans-nat-binaryrec-exact.json')[0],P='Peanlib.NatEvenOddRecExact.',T='∀ {P:Nat→Sort u} (h0:P 0) (he:∀ i,P i→P (2*i)) (ho:∀ i,P i→P (2*i+1)), he 0 h0=h0 → ∀ n:Nat, ',rows=[];
+for(const [n,e,r]of [['even','2*n','he'],['odd','2*n+1','ho']])rows.push({...p,name:'Nat.evenOddRec_'+n,binders:['P','h0','he','ho','h','n'],host:P+n+'Eq certificate h0 he ho h n',normalizedType:T+`${P}evenOddCF h0 he ho (${e})=${r} n (${P}evenOddCF h0 he ho n)`,evenOddRecSupport:true});
+const compact=saveCompactPlan('.work/fin-functions/plans-nat-evenoddrec-exact.json',rows);console.log(p.id,compact.expandedSHA256,rows.length);

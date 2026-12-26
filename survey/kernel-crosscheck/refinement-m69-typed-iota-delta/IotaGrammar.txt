@@ -1,0 +1,73 @@
+firstRust
+pub fn first_index_idx(&self)->usize{
+self.num_params as usize+self.num_motives as usize+self.num_minors as usize
+}
+majorRust
+pub fn major_idx(&self)->usize{self.first_index_idx()+self.num_indices as usize}
+reduceARust
+fn reduce_ind_rec(&mut self,r:&RecursorVal,ls:LevelsId,nargs:u32,v:V)->R<Option<V>>{
+let major_idx=r.major_idx();
+if major_idx>=nargs as usize{return Ok(None);}
+let args=self.args(v);
+let mut major=args[major_idx];
+if r.k{major=self.ctor_when_k(r,major)?;}
+if self.debug{self.debug_ctx.push("iota-major");}
+let mw=self.major_for_its_rule(major);
+if self.debug{self.debug_ctx.pop();}
+major=mw?;
+if !matches!(self.tag(major),Tag::Nat|Tag::NatBig|Tag::Str)&&let Some(induct)=self.major_induct(r){
+major=self.ctor_when_structure(r,induct,major)?;
+}
+let mut lit:Option<Option<V>>=None;
+match self.tag(major){
+Tag::Nat|Tag::NatBig=>{
+if !self.builtins().nat{return Ok(None);}
+lit=Some(self.nat_lit_pred(major))
+}
+Tag::Str=>{let c=self.str_to_ctor(major)?;major=self.whnf(c)?;}
+_=>{}
+}
+let(ctor,k)=match lit{
+Some(None)=>(self.names.nat_zero,0),
+Some(Some(_))=>(self.names.nat_succ,1),
+None=>{
+let Some((ctor,_,k))=self.const_head(major) else{return Ok(None);};
+(ctor,k)
+}
+};
+let Some(ri)=self.rule_index(r,ctor) else{return Ok(None);};
+let rule=&r.rules[ri];
+if rule.nfields>k||self.st.levels(ls).len()!=r.cval.level_params.len(){return Ok(None);}
+reduceBRust
+let rhs=match self.rules.get(&(r.cval.name,ri as u32,ls)){
+Some(&f)=>f,
+None=>{let sub=self.mk_sub(r.cval.name,&r.cval.level_params,ls)?;let f=self.eval(rule.rhs,EnvId::EMPTY,sub)?;self.rules.insert((r.cval.name,ri as u32,ls),f);f}
+};
+let mut all:smallvec::SmallVec<[V;16]>=smallvec::SmallVec::new();
+all.extend_from_slice(&args[..r.first_index_idx()]);
+match lit{
+Some(Some(p)) if rule.nfields==1=>all.push(p),
+Some(_)=>{}
+None=>{let margs=self.args(major);all.extend_from_slice(&margs[margs.len()-rule.nfields as usize..]);}
+}
+all.extend_from_slice(&args[major_idx+1..]);
+Ok(Some(self.mk_apps(rhs,&all)))
+}
+indexRust
+pub(super) fn rule_index(&mut self,r:&RecursorVal,ctor:NameId)->Option<usize>{
+if r.rules.len()<=RECURSOR_SCAN{return r.rules.iter().position(|x|x.ctor==ctor);}
+if let Some(&i)=self.rec_rules.get(&(r.cval.name,ctor)){return i.map(|i|i as usize);}
+let i=r.rules.iter().position(|x|x.ctor==ctor);
+self.rec_rules.insert((r.cval.name,ctor),i.map(|i|i as u32));
+i
+}
+recRust
+fn reduce_recursor(&mut self,v:V)->R<Option<V>>{
+let Some((c,ls,nargs))=self.const_head(v) else{return Ok(None);};
+let Some(d)=self.decl(c) else{return Ok(None);};
+match d{
+ConstantInfo::Rec(r)=>self.reduce_ind_rec(r,ls,nargs,v),
+ConstantInfo::Quot(q)=>self.reduce_quot(q.kind,v),
+_=>Ok(None),
+}
+}

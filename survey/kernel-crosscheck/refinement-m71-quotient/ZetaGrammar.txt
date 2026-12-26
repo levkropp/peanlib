@@ -1,0 +1,48 @@
+zetaRust
+pub(super) fn zeta(&mut self,v:V)->R<V>{
+let n=self.node(v);
+if n.tag==Tag::LetTyped{
+let x=V::of_field(n.b);
+let val=self.lctx[self.node(x).a as usize].val;
+let mut b=super::bind::Bound::default();
+b.bind(x,val);
+return self.replace(V::of_field(n.c),&mut b);
+}
+debug_assert_eq!(n.tag,Tag::Let);
+let(e,env,sub)=(ExprId(n.a),EnvId::of_field(n.b),Sub(n.c));
+let Shape::Let(_,val)=self.ex(e).shape()else{unreachable!("a let value holds a let term")};
+let body=self.st.let_body(e);
+let x=self.eval(val,env,sub)?;
+let env2=self.push(env,x)?;
+self.eval(body,env2,sub)
+}
+letTypeRust
+fn let_type_in(&mut self,v:V,infer_only:bool,lets:&mut SmallVec<[(ExprId,V);4]>,)->R<V>{
+let n=self.node(v);
+let(mut e,mut env,sub)=(ExprId(n.a),EnvId::of_field(n.b),Sub(n.c));
+while let Shape::Let(t,val)=self.ex(e).shape(){
+let name=self.st.binder_name(e);
+let tv=self.eval(t,env,sub)?;
+let vv=self.eval(val,env,sub)?;
+if !infer_only{
+let s=self.check_v(tv)?;
+if self.ensure_sort(s)?.is_none(){return self.type_expected(tv);}
+let vt=self.check_v(vv)?;
+if vt!=tv&&!self.def_eq(vt,tv)?{
+return self.reject_as(Kind::LetTypeMismatch,|k,rb|{
+let given=k.term_of(vt,rb)?;
+let expected=k.term_of(tv,rb)?;
+Ok(Detail::LetTypeMismatch(name,given,expected))
+});
+}
+}
+let x=self.open_local(tv,vv);
+let i=self.node(x).a as usize;
+self.lctx.name(i,name,BinderInfo::Default);
+lets.push((e,x));
+env=self.push(env,x)?;
+e=self.st.let_body(e);
+}
+let body=self.eval(e,env,sub)?;
+if infer_only{self.type_of(body)}else{self.check_v(body)}
+}

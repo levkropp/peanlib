@@ -1,0 +1,147 @@
+keyRust
+pub(super) fn key(&mut self,v:V)->R<V>{
+if !self.node(v).binds{return Ok(v);}
+let k=self.memo(v).key;
+if !k.is_none(){return Ok(k);}
+self.key_miss(v)
+}
+closureRust
+fn closure_key(&mut self,v:V)->R<V>{
+stat!(self.key_closures);
+let h=self.hash_value(v,&mut Binders::default(),0)?;
+let wide=|h:u64|h^h<<32;
+let met:SmallVec<[V;4]>=self.keys.iter_hash(wide(h)).filter(|&&(g,_)|g==h).map(|&(_,c)|c).collect();
+for c in met{
+if c==v||self.same_term(v,c)?{
+stat!(self.key_twins);return Ok(c);
+}
+}
+self.keys.insert_unique(wide(h),(h,v),|&(g,_)|wide(g));
+Ok(v)
+}
+termRust
+fn same_term(&mut self,v:V,w:V)->R<bool>{
+let(mut a,mut b)=(Side::default(),Side::default());
+let seen=&mut Seen::default();
+self.same_parts(At::Value(v,0),&mut a,At::Value(w,0),&mut b,0,seen)
+}
+atRust
+fn same_at(&mut self,x:At,a:&mut Side,y:At,b:&mut Side,depth:u32,seen:&mut Seen,)->R<bool>{
+let(x,y)=(self.resolve(x,a,depth)?,self.resolve(y,b,depth)?);
+match(x,y){
+(At::Bound(i),At::Bound(j))=>return Ok(i==j),
+(At::Bound(_),_)|(_,At::Bound(_))=>return Ok(false),
+(At::Value(v,0),At::Value(w,0)) if !a.b.may_be_in(v,self.open(v))&&!b.b.may_be_in(w,self.open(w))=>{
+return Ok(self.key(v)?==self.key(w)?);
+}
+(At::Fixed(..),At::Fixed(..)) if x==y=>return Ok(true),
+_=>{}
+}
+self.same_parts(x,a,y,b,depth,seen)
+}
+partsRust
+fn same_parts(&mut self,x:At,a:&mut Side,y:At,b:&mut Side,depth:u32,seen:&mut Seen,)->R<bool>{
+seen.steps+=1;
+let keep=seen.steps>kept_from();
+let places=self.places(x,a,y,b,depth);
+if keep&&seen.equal.contains(&places){return Ok(true);}
+self.guard()?;
+let same=match(self.view(x,a,depth)?,self.view(y,b,depth)?){
+(View::Leaf(l),View::Leaf(m))=>l==m,
+(View::App(f,t),View::App(g,u))=>{
+self.same_at(t,a,u,b,depth,seen)?&&self.same_at(f,a,g,b,depth,seen)?
+}
+(View::Binder(k,t,body,x),View::Binder(l,u,other,y))=>{
+k==l&&self.same_at(t,a,u,b,depth,seen)?&&self.same_under((body,x),a,(other,y),b,depth,seen)?
+}
+(View::Let(t,v,body,x,dep),View::Let(u,w,other,y,pend))=>{
+dep==pend&&self.same_at(t,a,u,b,depth,seen)?&&self.same_at(v,a,w,b,depth,seen)?&&self.same_under((body,x),a,(other,y),b,depth,seen)?
+}
+(View::Proj(s,i,t),View::Proj(r,j,u))=>{s==r&&i==j&&self.same_at(t,a,u,b,depth,seen)?}
+(View::Data(k,t),View::Data(l,u))=>{k==l&&self.same_at(t,a,u,b,depth,seen)?}
+_=>false,
+};
+if same&&keep{seen.equal.insert(places);}
+Ok(same)
+}
+placesRust
+fn places(&self,x:At,a:&Side,y:At,b:&Side,depth:u32)->(At,At,u32,u64,u64){
+let by_index=|x:At|matches!(x,At::Fixed(..)|At::Bound(_));
+let depth=if by_index(x)==by_index(y){0}else{depth};
+let around=|x:At,s:&Side|match x{
+At::Value(v,_)=>s.b.around(v,self.open(v)),
+_=>0,
+};
+(x,y,depth,around(x,a),around(y,b))
+}
+underRust
+fn same_under(&mut self,(x,v):(At,V),a:&mut Side,(y,w):(At,V),b:&mut Side,depth:u32,seen:&mut Seen,)->R<bool>{
+let outer=[(&mut*a,v),(&mut*b,w)].map(|(s,v)|(!v.is_none()).then(||s.b.enter(v,depth)));
+let r=self.same_at(x,a,y,b,depth+1,seen);
+for(s,outer)in[a,b].into_iter().zip(outer){
+if let Some(outer)=outer{s.b.leave(outer);}
+}
+r
+}
+resolveRust
+fn resolve(&mut self,mut x:At,s:&Side,depth:u32)->R<At>{
+if let At::Term(e,i,d)=x{
+let n=self.ex(e);
+if n.loose_bvar_range()<=d{x=self.fixed(e,self.sub_of(s,i));}
+else if let Shape::BVar(k)=n.shape(){
+let env=s.closures.get(i as usize).map_or(EnvId::EMPTY,|c|c.0);
+x=At::Value(self.env_get(env,k-d)?,0);
+}
+}
+if let At::Fixed(e,_)=x&&let Shape::BVar(k)=self.ex(e).shape(){return Ok(At::Bound(k));}
+if let At::Value(v,k)=x{
+let n=self.node(v);
+let v=if n.tag==Tag::App&&n.c==k{V::of_field(n.a)}else if k==0{v}else{return Ok(x);};
+if self.tag(v)==Tag::FVar&&let Some(&(_,outside,_))=s.b.vars.iter().rev().find(|&&(x,..)|x==v){
+return Ok(At::Bound(depth-1-outside));
+}
+x=At::Value(v,0);
+}
+Ok(x)
+}
+fixedRust
+fn fixed(&self,e:ExprId,sub:Sub)->At{
+let levels=self.ex(e).has_level_param();
+At::Fixed(e,if levels{sub}else{Sub::ID})
+}
+pairRust
+fn pair(a:V,b:V)->(u32,u32){
+if a.0<=b.0{(a.0,b.0)}else{(b.0,a.0)}
+}
+defeqRust
+pub(super) fn def_eq(&mut self,t:V,s:V)->R<bool>{
+if t==s{return Ok(true);}
+let(kt,ks)=(self.key(t)?,self.key(s)?);
+if kt==ks{return Ok(true);}
+stat!(self.def_eqs);
+if self.equal_before(kt,ks){return Ok(true);}
+self.def_eq_miss(t,s,(kt,ks))
+}
+beforeRust
+fn equal_before(&self,kt:V,ks:V)->bool{
+self.deq_memo.contains_key(&pair(kt,ks))
+}
+missRust
+fn def_eq_miss(&mut self,t:V,s:V,(kt,ks):(V,V))->R<bool>{
+stat!(self.def_eq_misses);
+self.guard()?;
+self.tick()?;
+let r=self.def_eq_core_in(t,s,true)?;
+if r{self.deq_memo.insert(pair(kt,ks),());}
+Ok(r)
+}
+quickRust
+fn quick(&mut self,t:V,s:V)->R<Option<bool>>{
+let(kt,ks)=(self.key(t)?,self.key(s)?);
+if kt==ks||self.equal_before(kt,ks){return Ok(Some(true));}
+self.quick_shapes(t,s)
+}
+pairHashRust
+fn hash32(&self)->u32{
+let h=mix2(u64::from(self.0),u64::from(self.1));((h>>32) as u32)|1
+}

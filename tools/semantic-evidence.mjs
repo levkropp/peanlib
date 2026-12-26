@@ -38,6 +38,53 @@ function axiomLog(log,name){
  return sets[0]
 }
 import {validateComposedCertificate} from './composed-certificate.mjs'
+// A semantic-only source may be backed by a checked composed PA proof even
+// when the same PA formula has no exact Mathlib source type. Never require or
+// fabricate an exact ledger row for that case. The entire formal DAG, exact
+// target, audited proof and terminal receipt are still independently bound.
+export function validateSemanticComposition(m,receipt){
+ const fields=['componentIndexPath','componentIndexSha256','formalCompositionEvidencePath','formalCompositionEvidenceSha256','formalPA','composedArithmeticStatement']
+ const hasFormal=fields.some(k=>Object.hasOwn(m,k))
+ if(Object.hasOwn(m,'composedCertificate')){
+  assert.ok(hasFormal&&fields.every(k=>Object.hasOwn(m,k)),'Standalone semantic composition missing formal metadata')
+  const c=m.composedCertificate
+  assert.ok(c&&typeof c==='object'&&!Array.isArray(c)&&c.kernel===true&&c.standalone===true,'Invalid standalone semantic composed certificate')
+  for(const [key,field] of [['component_index_path','componentIndexPath'],['component_index_sha256','componentIndexSha256'],['formal_derivation_file','formalCompositionEvidencePath'],['formal_derivation_sha256','formalCompositionEvidenceSha256'],['formal_derivation','formalPA']]){
+   assert.equal(c[key],m[field],'Standalone semantic formal metadata mismatch: '+key)
+  }
+  const r=validateComposedCertificate(c)
+  assert.ok(r,'Missing unconditional standalone semantic PA derivation')
+  assert.equal(c.evidence_path,r.index.terminal.evidence_path,'Standalone semantic terminal evidence path mismatch')
+  assert.deepEqual(r.target,m.composedArithmeticStatement,'Semantic full composed target mismatch')
+  assert.deepEqual([receipt.sha256.task,receipt.sha256.proof,receipt.sha256.replay],[c.task_sha256,c.proof_sha256,c.replay_sha256],'Semantic terminal receipt mismatch')
+  return r
+ }
+ if(hasFormal){
+  const matches=json('sources/scope-evidence.json').entries.filter(e=>e.sourceKind==='theorem'&&e.paCertificate?.exact_import&&e.paCertificate.component_index_path===m.componentIndexPath&&e.paCertificate.component_index_sha256===m.componentIndexSha256&&e.paCertificate.formal_derivation_file===m.formalCompositionEvidencePath&&e.paCertificate.formal_derivation_sha256===m.formalCompositionEvidenceSha256&&e.paCertificate.formal_derivation===m.formalPA)
+  assert.ok(matches.length,'Missing exact linked formal PA composition for semantic source')
+  const c=matches[0].paCertificate,r=validateComposedCertificate(c)
+  assert.ok(r,'Missing unconditional semantic PA derivation')
+  assert.deepEqual(r.target,m.composedArithmeticStatement,'Semantic full composed target mismatch')
+  assert.deepEqual([receipt.sha256.task,receipt.sha256.proof,receipt.sha256.replay],[c.task_sha256,c.proof_sha256,c.replay_sha256],'Semantic terminal receipt mismatch')
+  return r
+ }
+ return null
+}
+// Standalone composed semantic evidence also pins the actual native bridge
+// and its local helper sources, rather than relying on unversioned imports.
+export function validateSemanticBridgeFiles(m,sourceAudit){
+ if(!Object.hasOwn(m,'composedCertificate')&&!Object.hasOwn(m,'semanticBridgeFiles'))return
+ const files=m.semanticBridgeFiles
+ assert.ok(Array.isArray(files)&&files.length>0,'Missing semantic bridge source files')
+ const seen=new Set(),modules=new Set()
+ for(const x of files){
+  assert.ok(x&&typeof x.path==='string'&&x.path.startsWith('survey/')&&x.path.endsWith('.lean')&&x.path.split('/').every(safeLeaf),'Unsafe semantic bridge source path')
+  assert.ok(!seen.has(x.path),'Duplicate semantic bridge source');seen.add(x.path)
+  hash(x.path,x.sha256);modules.add(x.path.split('/').at(-1).slice(0,-5))
+ }
+ const imports=[...sourceAudit.matchAll(/^import ([A-Za-z_][A-Za-z0-9_.]*)/gm)].map(x=>x[1]).filter(n=>!n.startsWith('Lean')&&!n.startsWith('Mathlib'))
+ for(const name of imports)assert.ok(modules.has(name),'Missing native semantic import '+name)
+}
 export function validateSemanticRecord(catalog,row){
  assert.ok(/^survey\/(?:[A-Za-z0-9_-]+\/)+semantic-evidence\.json$/.test(row.path),'Invalid semantic record path')
  hash(row.path,row.sha256)
@@ -69,20 +116,11 @@ export function validateSemanticRecord(catalog,row){
  assert.ok(pos>0,'Missing standalone Replay terminator')
  const raw=receipt.receiptSchema?src:src.slice(0,pos+end.length)
  assert.deepEqual(reportReplay(receipt.id,task,proof,raw,src,receipt.verification,receipt.standalone),receipt)
- // Semantic equivalences can consume a formally composed PA derivation, never
- // just its terminal conditional receipt. Bind it to an already exact ledger
- // record whose entire dependency DAG passes the same strict validation.
- if(['componentIndexPath','componentIndexSha256','formalCompositionEvidencePath','formalCompositionEvidenceSha256','formalPA','composedArithmeticStatement'].some(k=>Object.hasOwn(m,k))){
-  const matches=json('sources/scope-evidence.json').entries.filter(e=>e.sourceKind==='theorem'&&e.paCertificate?.exact_import&&e.paCertificate.component_index_path===m.componentIndexPath&&e.paCertificate.component_index_sha256===m.componentIndexSha256&&e.paCertificate.formal_derivation_file===m.formalCompositionEvidencePath&&e.paCertificate.formal_derivation_sha256===m.formalCompositionEvidenceSha256&&e.paCertificate.formal_derivation===m.formalPA)
-  assert.ok(matches.length,'Missing exact linked formal PA composition for semantic source')
-  const c=matches[0].paCertificate,r=validateComposedCertificate(c)
-  assert.ok(r,'Missing unconditional semantic PA derivation')
-  assert.deepEqual(r.target,m.composedArithmeticStatement,'Semantic full composed target mismatch')
-  assert.deepEqual([receipt.sha256.task,receipt.sha256.proof,receipt.sha256.replay],[c.task_sha256,c.proof_sha256,c.replay_sha256],'Semantic terminal receipt mismatch')
- }
+ validateSemanticComposition(m,receipt)
  const log=read(d+m.validationLogPath)
  assert.ok(log.split('\n').some(x=>x.startsWith('@'+m.source+' :')||x.startsWith(m.source+' :')),'No separately audited original source type')
  const sourceAudit=read(d+'FreshSemantic.lean')
+ validateSemanticBridgeFiles(m,sourceAudit)
  assert.ok(sourceAudit.includes('Kernel.isDefEq')&&sourceAudit.includes('Kernel.check')&&sourceAudit.includes('sourceOccurs'),'Missing whole source equivalence kernel check')
  validateOpaqueTraversal(sourceAudit)
  assert.ok(log.includes('fresh raw-to-coded typed assignment accepted; source theorem absent transitively'),'No audited fresh typed assignment and source-proof exclusion')

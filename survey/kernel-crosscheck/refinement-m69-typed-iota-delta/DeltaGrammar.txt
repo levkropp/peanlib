@@ -1,0 +1,61 @@
+infoRust
+pub(super) fn delta_info(&self,v:V)->Option<(&'a ConstantInfo,ReducibilityHints)>{
+let(c,ls,_)=self.const_head(v)?;
+let d=self.decl(c)?;
+let(hints,params)=match d{
+ConstantInfo::Defn(x)=>(x.hints,x.cval.level_params.len()),
+ConstantInfo::Thm(x)=>(ReducibilityHints::Opaque,x.cval.level_params.len()),
+_=>return None,
+};
+let levels=if ls==LevelsId::EMPTY{0}else{self.st.levels(ls).len()};
+(levels==params).then_some((d,hints))
+}
+memoRust
+pub(super) fn unfold_with(&mut self,v:V,known:Option<&'a ConstantInfo>)->R<Option<V>>{
+let m=self.memo(v).unfold;
+if m==NO_UNFOLD{return Ok(None);}
+if !m.is_none(){if self.diag_unfolds.is_some(){self.count_unfold(v);}return Ok(Some(m));}
+let r=self.unfold_miss(v,known)?;
+stat!(self.unfolds);
+self.memo_mut(v).unfold=r.unwrap_or(NO_UNFOLD);
+Ok(r)
+}
+selectRust
+let value=match d{
+ConstantInfo::Thm(t)=>self.theorem_value(t.cval.name,t.value)?,
+_=>{let v=d.value().expect("definitions and theorems have values");
+if L::LOADS{self.def_value(c,v)?}else{v}}
+};
+let f=match self.delta.get(&(c,ls)){
+Some(&f)=>f,
+None=>{let sub=self.mk_sub(c,&d.cval().level_params,ls)?;let f=self.eval(value,EnvId::EMPTY,sub)?;self.delta.insert((c,ls),f);f}
+};
+let args=self.args(v);
+Ok(Some(self.mk_apps(f,&args)))
+}
+safeRust
+ConstantInfo::Defn(d)=>{
+self.safety=DefinitionSafety::Safe;
+self.check_header(&d.cval)?;
+self.check_value(&d.cval,d.value)
+}
+valueRust
+fn check_value(&mut self,cv:&ConstantVal,value:ExprId)->R<()>{
+self.check_closed(cv.name,value)?;
+let t=self.eval(cv.ty,EnvId::EMPTY,Sub::ID)?;
+let v=self.eval(value,EnvId::EMPTY,Sub::ID)?;
+let vt=super::dbg_scope!(self,"infer-value",self.check_v(v))?;
+if vt!=t&&!super::dbg_scope!(self,"value-deq",self.def_eq(vt,t))?{return self.decl_type_mismatch(vt);}
+Ok(())
+}
+headerRust
+fn check_header(&mut self,cv:&ConstantVal)->R<LevelId>{
+self.ensure_const(cv.name)?;
+if self.own_taken.contains(&cv.name)||self.decl(cv.name).is_some(){return reject_as(Rejection::closed(Detail::AlreadyDeclared(cv.name)));}
+for(i,p)in cv.level_params.iter().enumerate(){if cv.level_params[..i].contains(p){return reject(format!("failed to add declaration to environment, duplicate universe level parameter: '{}'",self.name_str(*p)));}}
+self.check_closed(cv.name,cv.ty)?;
+self.begin(&cv.level_params);
+let tv=self.eval(cv.ty,EnvId::EMPTY,Sub::ID)?;
+let s=self.check_v(tv)?;
+match self.ensure_sort(s)?{Some(l)=>Ok(l),None=>self.type_expected(tv),}
+}

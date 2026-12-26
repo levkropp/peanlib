@@ -1,0 +1,576 @@
+[
+  {
+    "source": "Nat.binaryRec_eq",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {motive:Nat→Sort u} {zero:motive 0} {step:∀ (b:Bool) (n:Nat), motive n→motive (Nat.bit b n)} (b:Bool) (n:Nat), step false 0 zero=zero∨(n=0→b=true) → Peanlib.NatBinaryRecExact.binaryRecCF zero step (Nat.bit b n)=step b n (Peanlib.NatBinaryRecExact.binaryRecCF zero step n)",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,2],[\"ex\",[\"and\",[\"lt\",[\"v\",0],2],[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]]]]]],[\"=\",[\"v\",0],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",0],[\"+\",[\"*\",2,[\"v\",2]],[\"v\",1]]]],[\"imp\",[\"lt\",0,2],[\"and\",[\"lt\",[\"v\",0],2],[\"ex\",[\"=\",[\"+\",[\"*\",2,[\"v\",0]],[\"v\",1]],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]]]]]],[\"=\",[\"v\",0],[\"v\",1]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],0],[\"=\",[\"v\",1],0]]]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],0],[\"=\",[\"v\",0],0]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_222300eae329",
+    "bridgeFile": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedPort_48e7a469e6c2d6e2.lean",
+    "bridgeSHA256": "57251ac115f93a78c07fa86920c0bed946bd2ae0ab4482650a24f5d269f722df",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorNumGraph.lean",
+        "sha256": "80fc4333c5e7b2c19fa980cd254edb0026d466bc272d01c6a45162b5a22f6ede",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorGraph.lean",
+        "sha256": "d2d8c2a26072d1e345f2d85ab08616c470683aa67dae5f232bc99e12f3ca4013",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/NatBinaryRecExact.lean",
+        "sha256": "0ad09841d4feef1aa6687e6b3bed70ec3bd15fa35415dfdf296815fd6d921d93",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/evidence.json",
+      "task_sha256": "dd39a9745aecb02a4213813d65cfa2da7e8fc0f8965b6e92c6d0f22e349e7cb4",
+      "proof_sha256": "091f7edd76b7e2e004167eafd0f9b2df3ecdae85449de6835b96c10ad5768859",
+      "replay_sha256": "cb1ee2cf1737172413e716fc39bbcc3b94e57fb9eade75bea51c3db209e55e32",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_222300eae329",
+        "comparison_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedPort_48e7a469e6c2d6e2.lean",
+        "comparison_sha256": "57251ac115f93a78c07fa86920c0bed946bd2ae0ab4482650a24f5d269f722df",
+        "fresh_import_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedFreshNormalized_48e7a469e6c2d6e2.lean",
+        "fresh_import_sha256": "09dc6fe6b9383be72dfacbed527912741f2b050a6f89d3fd97cabc8ffa8b30aa",
+        "fresh_import_report_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedExactImport_222300eae329.log",
+        "fresh_import_report_sha256": "622ee7a8b4c15d577c7a6afea45f1cc40b61da73e57adb94649c10ab57c872f2",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {motive:Nat→Sort u} {zero:motive 0} {step:∀ (b:Bool) (n:Nat), motive n→motive (Nat.bit b n)} (b:Bool) (n:Nat), step false 0 zero=zero∨(n=0→b=true) → Peanlib.NatBinaryRecExact.binaryRecCF zero step (Nat.bit b n)=step b n (Peanlib.NatBinaryRecExact.binaryRecCF zero step n)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.binaryRec_one",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {motive:Nat→Sort u} (zero:motive 0) (step:∀ (b:Bool) (n:Nat), motive n→motive (Nat.bit b n)), Peanlib.NatBinaryRecExact.binaryRecCF zero step 1=step true 0 zero",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,2],[\"ex\",[\"and\",[\"lt\",[\"v\",0],2],[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]]]]]],[\"=\",[\"v\",0],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",0],[\"+\",[\"*\",2,[\"v\",2]],[\"v\",1]]]],[\"imp\",[\"lt\",0,2],[\"and\",[\"lt\",[\"v\",0],2],[\"ex\",[\"=\",[\"+\",[\"*\",2,[\"v\",0]],[\"v\",1]],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]]]]]],[\"=\",[\"v\",0],[\"v\",1]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],0],[\"=\",[\"v\",1],0]]]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],0],[\"=\",[\"v\",0],0]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_fb200df969ff",
+    "bridgeFile": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedPort_48e7a469e6c2d6e2.lean",
+    "bridgeSHA256": "57251ac115f93a78c07fa86920c0bed946bd2ae0ab4482650a24f5d269f722df",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorNumGraph.lean",
+        "sha256": "80fc4333c5e7b2c19fa980cd254edb0026d466bc272d01c6a45162b5a22f6ede",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorGraph.lean",
+        "sha256": "d2d8c2a26072d1e345f2d85ab08616c470683aa67dae5f232bc99e12f3ca4013",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/NatBinaryRecExact.lean",
+        "sha256": "0ad09841d4feef1aa6687e6b3bed70ec3bd15fa35415dfdf296815fd6d921d93",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/evidence.json",
+      "task_sha256": "dd39a9745aecb02a4213813d65cfa2da7e8fc0f8965b6e92c6d0f22e349e7cb4",
+      "proof_sha256": "091f7edd76b7e2e004167eafd0f9b2df3ecdae85449de6835b96c10ad5768859",
+      "replay_sha256": "cb1ee2cf1737172413e716fc39bbcc3b94e57fb9eade75bea51c3db209e55e32",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_fb200df969ff",
+        "comparison_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedPort_48e7a469e6c2d6e2.lean",
+        "comparison_sha256": "57251ac115f93a78c07fa86920c0bed946bd2ae0ab4482650a24f5d269f722df",
+        "fresh_import_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedFreshNormalized_48e7a469e6c2d6e2.lean",
+        "fresh_import_sha256": "09dc6fe6b9383be72dfacbed527912741f2b050a6f89d3fd97cabc8ffa8b30aa",
+        "fresh_import_report_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedExactImport_fb200df969ff.log",
+        "fresh_import_report_sha256": "c8c700efec99d680a667fcc46e37d8a6244db7ff254880904ad5af17a360e814",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {motive:Nat→Sort u} (zero:motive 0) (step:∀ (b:Bool) (n:Nat), motive n→motive (Nat.bit b n)), Peanlib.NatBinaryRecExact.binaryRecCF zero step 1=step true 0 zero",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.binaryRec'_eq",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {motive:Nat→Sort u} {zero:motive 0} {step:∀ (b:Bool) (n:Nat), (n=0→b=true)→motive n→motive (Nat.bit b n)} (b:Bool) (n:Nat) (h:n=0→b=true), Peanlib.NatBinaryRecExact.binaryRecPrimeCF zero step (Nat.bit b n)=step b n h (Peanlib.NatBinaryRecExact.binaryRecPrimeCF zero step n)",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,2],[\"ex\",[\"and\",[\"lt\",[\"v\",0],2],[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]]]]]],[\"=\",[\"v\",0],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",0],[\"+\",[\"*\",2,[\"v\",2]],[\"v\",1]]]],[\"imp\",[\"lt\",0,2],[\"and\",[\"lt\",[\"v\",0],2],[\"ex\",[\"=\",[\"+\",[\"*\",2,[\"v\",0]],[\"v\",1]],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]]]]]],[\"=\",[\"v\",0],[\"v\",1]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],0],[\"=\",[\"v\",1],0]]]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],0],[\"=\",[\"v\",0],0]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_b211c123818f",
+    "bridgeFile": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedPort_48e7a469e6c2d6e2.lean",
+    "bridgeSHA256": "57251ac115f93a78c07fa86920c0bed946bd2ae0ab4482650a24f5d269f722df",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorNumGraph.lean",
+        "sha256": "80fc4333c5e7b2c19fa980cd254edb0026d466bc272d01c6a45162b5a22f6ede",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorGraph.lean",
+        "sha256": "d2d8c2a26072d1e345f2d85ab08616c470683aa67dae5f232bc99e12f3ca4013",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/NatBinaryRecExact.lean",
+        "sha256": "0ad09841d4feef1aa6687e6b3bed70ec3bd15fa35415dfdf296815fd6d921d93",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/evidence.json",
+      "task_sha256": "dd39a9745aecb02a4213813d65cfa2da7e8fc0f8965b6e92c6d0f22e349e7cb4",
+      "proof_sha256": "091f7edd76b7e2e004167eafd0f9b2df3ecdae85449de6835b96c10ad5768859",
+      "replay_sha256": "cb1ee2cf1737172413e716fc39bbcc3b94e57fb9eade75bea51c3db209e55e32",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_b211c123818f",
+        "comparison_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedPort_48e7a469e6c2d6e2.lean",
+        "comparison_sha256": "57251ac115f93a78c07fa86920c0bed946bd2ae0ab4482650a24f5d269f722df",
+        "fresh_import_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedFreshNormalized_48e7a469e6c2d6e2.lean",
+        "fresh_import_sha256": "09dc6fe6b9383be72dfacbed527912741f2b050a6f89d3fd97cabc8ffa8b30aa",
+        "fresh_import_report_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedExactImport_b211c123818f.log",
+        "fresh_import_report_sha256": "7572db78339fe0e7f700d64f70180e5798553a8b17adbabc4490bc7f0bf66bdd",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {motive:Nat→Sort u} {zero:motive 0} {step:∀ (b:Bool) (n:Nat), (n=0→b=true)→motive n→motive (Nat.bit b n)} (b:Bool) (n:Nat) (h:n=0→b=true), Peanlib.NatBinaryRecExact.binaryRecPrimeCF zero step (Nat.bit b n)=step b n h (Peanlib.NatBinaryRecExact.binaryRecPrimeCF zero step n)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.binaryRec'_one",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {motive:Nat→Sort u} (zero:motive 0) (step:∀ (b:Bool) (n:Nat), (n=0→b=true)→motive n→motive (Nat.bit b n)), Peanlib.NatBinaryRecExact.binaryRecPrimeCF zero step 1=step true 0 (fun _=>rfl) zero",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,2],[\"ex\",[\"and\",[\"lt\",[\"v\",0],2],[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]]]]]],[\"=\",[\"v\",0],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",0],[\"+\",[\"*\",2,[\"v\",2]],[\"v\",1]]]],[\"imp\",[\"lt\",0,2],[\"and\",[\"lt\",[\"v\",0],2],[\"ex\",[\"=\",[\"+\",[\"*\",2,[\"v\",0]],[\"v\",1]],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]]]]]],[\"=\",[\"v\",0],[\"v\",1]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],0],[\"=\",[\"v\",1],0]]]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],0],[\"=\",[\"v\",0],0]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_4d0ffbb67351",
+    "bridgeFile": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedPort_48e7a469e6c2d6e2.lean",
+    "bridgeSHA256": "57251ac115f93a78c07fa86920c0bed946bd2ae0ab4482650a24f5d269f722df",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorNumGraph.lean",
+        "sha256": "80fc4333c5e7b2c19fa980cd254edb0026d466bc272d01c6a45162b5a22f6ede",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorGraph.lean",
+        "sha256": "d2d8c2a26072d1e345f2d85ab08616c470683aa67dae5f232bc99e12f3ca4013",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/NatBinaryRecExact.lean",
+        "sha256": "0ad09841d4feef1aa6687e6b3bed70ec3bd15fa35415dfdf296815fd6d921d93",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/evidence.json",
+      "task_sha256": "dd39a9745aecb02a4213813d65cfa2da7e8fc0f8965b6e92c6d0f22e349e7cb4",
+      "proof_sha256": "091f7edd76b7e2e004167eafd0f9b2df3ecdae85449de6835b96c10ad5768859",
+      "replay_sha256": "cb1ee2cf1737172413e716fc39bbcc3b94e57fb9eade75bea51c3db209e55e32",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_4d0ffbb67351",
+        "comparison_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedPort_48e7a469e6c2d6e2.lean",
+        "comparison_sha256": "57251ac115f93a78c07fa86920c0bed946bd2ae0ab4482650a24f5d269f722df",
+        "fresh_import_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedFreshNormalized_48e7a469e6c2d6e2.lean",
+        "fresh_import_sha256": "09dc6fe6b9383be72dfacbed527912741f2b050a6f89d3fd97cabc8ffa8b30aa",
+        "fresh_import_report_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedExactImport_4d0ffbb67351.log",
+        "fresh_import_report_sha256": "3d50203ff1e91662613e3cf9f0be848c9a1331db21b1100e85c84e727a4503e9",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {motive:Nat→Sort u} (zero:motive 0) (step:∀ (b:Bool) (n:Nat), (n=0→b=true)→motive n→motive (Nat.bit b n)), Peanlib.NatBinaryRecExact.binaryRecPrimeCF zero step 1=step true 0 (fun _=>rfl) zero",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.binaryRecFromOne_eq",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {motive:Nat→Sort u} {zero:motive 0} {one:motive 1} {step:∀ (b:Bool) (n:Nat), n≠0→motive n→motive (Nat.bit b n)} (b:Bool) (n:Nat) (h:n≠0), Peanlib.NatBinaryRecExact.binaryRecOneCF zero one step (Nat.bit b n)=step b n h (Peanlib.NatBinaryRecExact.binaryRecOneCF zero one step n)",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,2],[\"ex\",[\"and\",[\"lt\",[\"v\",0],2],[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]]]]]],[\"=\",[\"v\",0],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",0],[\"+\",[\"*\",2,[\"v\",2]],[\"v\",1]]]],[\"imp\",[\"lt\",0,2],[\"and\",[\"lt\",[\"v\",0],2],[\"ex\",[\"=\",[\"+\",[\"*\",2,[\"v\",0]],[\"v\",1]],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]]]]]],[\"=\",[\"v\",0],[\"v\",1]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],0],[\"=\",[\"v\",1],0]]]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],0],[\"=\",[\"v\",0],0]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_8436ff993d51",
+    "bridgeFile": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedPort_48e7a469e6c2d6e2.lean",
+    "bridgeSHA256": "57251ac115f93a78c07fa86920c0bed946bd2ae0ab4482650a24f5d269f722df",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorNumGraph.lean",
+        "sha256": "80fc4333c5e7b2c19fa980cd254edb0026d466bc272d01c6a45162b5a22f6ede",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorGraph.lean",
+        "sha256": "d2d8c2a26072d1e345f2d85ab08616c470683aa67dae5f232bc99e12f3ca4013",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/NatBinaryRecExact.lean",
+        "sha256": "0ad09841d4feef1aa6687e6b3bed70ec3bd15fa35415dfdf296815fd6d921d93",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/evidence.json",
+      "task_sha256": "dd39a9745aecb02a4213813d65cfa2da7e8fc0f8965b6e92c6d0f22e349e7cb4",
+      "proof_sha256": "091f7edd76b7e2e004167eafd0f9b2df3ecdae85449de6835b96c10ad5768859",
+      "replay_sha256": "cb1ee2cf1737172413e716fc39bbcc3b94e57fb9eade75bea51c3db209e55e32",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_8436ff993d51",
+        "comparison_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedPort_48e7a469e6c2d6e2.lean",
+        "comparison_sha256": "57251ac115f93a78c07fa86920c0bed946bd2ae0ab4482650a24f5d269f722df",
+        "fresh_import_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedFreshNormalized_48e7a469e6c2d6e2.lean",
+        "fresh_import_sha256": "09dc6fe6b9383be72dfacbed527912741f2b050a6f89d3fd97cabc8ffa8b30aa",
+        "fresh_import_report_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedExactImport_8436ff993d51.log",
+        "fresh_import_report_sha256": "b54535bf04412dc7294f6925d2553f3e0d844f36ac347c98dbeb1153dc2fa2f8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {motive:Nat→Sort u} {zero:motive 0} {one:motive 1} {step:∀ (b:Bool) (n:Nat), n≠0→motive n→motive (Nat.bit b n)} (b:Bool) (n:Nat) (h:n≠0), Peanlib.NatBinaryRecExact.binaryRecOneCF zero one step (Nat.bit b n)=step b n h (Peanlib.NatBinaryRecExact.binaryRecOneCF zero one step n)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.binaryRecFromOne_one",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {motive:Nat→Sort u} {zero:motive 0} {one:motive 1} (step:∀ (b:Bool) (n:Nat), n≠0→motive n→motive (Nat.bit b n)), Peanlib.NatBinaryRecExact.binaryRecOneCF zero one step 1=one",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,2],[\"ex\",[\"and\",[\"lt\",[\"v\",0],2],[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]]]]]],[\"=\",[\"v\",0],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",0],[\"+\",[\"*\",2,[\"v\",2]],[\"v\",1]]]],[\"imp\",[\"lt\",0,2],[\"and\",[\"lt\",[\"v\",0],2],[\"ex\",[\"=\",[\"+\",[\"*\",2,[\"v\",0]],[\"v\",1]],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]]]]]],[\"=\",[\"v\",0],[\"v\",1]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],0],[\"=\",[\"v\",1],0]]]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],0],[\"=\",[\"v\",0],0]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_fe754b8c28e9",
+    "bridgeFile": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedPort_48e7a469e6c2d6e2.lean",
+    "bridgeSHA256": "57251ac115f93a78c07fa86920c0bed946bd2ae0ab4482650a24f5d269f722df",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorNumGraph.lean",
+        "sha256": "80fc4333c5e7b2c19fa980cd254edb0026d466bc272d01c6a45162b5a22f6ede",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorGraph.lean",
+        "sha256": "d2d8c2a26072d1e345f2d85ab08616c470683aa67dae5f232bc99e12f3ca4013",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/NatBinaryRecExact.lean",
+        "sha256": "0ad09841d4feef1aa6687e6b3bed70ec3bd15fa35415dfdf296815fd6d921d93",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/evidence.json",
+      "task_sha256": "dd39a9745aecb02a4213813d65cfa2da7e8fc0f8965b6e92c6d0f22e349e7cb4",
+      "proof_sha256": "091f7edd76b7e2e004167eafd0f9b2df3ecdae85449de6835b96c10ad5768859",
+      "replay_sha256": "cb1ee2cf1737172413e716fc39bbcc3b94e57fb9eade75bea51c3db209e55e32",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_fe754b8c28e9",
+        "comparison_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedPort_48e7a469e6c2d6e2.lean",
+        "comparison_sha256": "57251ac115f93a78c07fa86920c0bed946bd2ae0ab4482650a24f5d269f722df",
+        "fresh_import_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedFreshNormalized_48e7a469e6c2d6e2.lean",
+        "fresh_import_sha256": "09dc6fe6b9383be72dfacbed527912741f2b050a6f89d3fd97cabc8ffa8b30aa",
+        "fresh_import_report_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedExactImport_fe754b8c28e9.log",
+        "fresh_import_report_sha256": "890b115a6efc7455c2692c876ab6a32af7472a379ed45a812691e8a04d4d3e4e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {motive:Nat→Sort u} {zero:motive 0} {one:motive 1} (step:∀ (b:Bool) (n:Nat), n≠0→motive n→motive (Nat.bit b n)), Peanlib.NatBinaryRecExact.binaryRecOneCF zero one step 1=one",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.bitCasesOn_bit",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {motive:Nat→Sort u} (step:∀ b n,motive (Nat.bit b n)) (b:Bool) (n:Nat), Peanlib.NatBinaryRecExact.bitCasesCF (Nat.bit b n) step=step b n",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,2],[\"ex\",[\"and\",[\"lt\",[\"v\",0],2],[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]]]]]],[\"=\",[\"v\",0],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],1],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",0],[\"+\",[\"*\",2,[\"v\",2]],[\"v\",1]]]],[\"imp\",[\"lt\",0,2],[\"and\",[\"lt\",[\"v\",0],2],[\"ex\",[\"=\",[\"+\",[\"*\",2,[\"v\",0]],[\"v\",1]],[\"+\",[\"*\",2,[\"v\",3]],[\"v\",2]]]]]]],[\"=\",[\"v\",0],[\"v\",1]]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],0],[\"=\",[\"v\",1],0]]]],[\"all\",[\"all\",[\"imp\",[\"=\",[\"+\",[\"*\",2,[\"v\",1]],[\"v\",0]],0],[\"=\",[\"v\",0],0]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_8572ec19302a",
+    "bridgeFile": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedPort_48e7a469e6c2d6e2.lean",
+    "bridgeSHA256": "57251ac115f93a78c07fa86920c0bed946bd2ae0ab4482650a24f5d269f722df",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorNumGraph.lean",
+        "sha256": "80fc4333c5e7b2c19fa980cd254edb0026d466bc272d01c6a45162b5a22f6ede",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorGraph.lean",
+        "sha256": "d2d8c2a26072d1e345f2d85ab08616c470683aa67dae5f232bc99e12f3ca4013",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/NatBinaryRecExact.lean",
+        "sha256": "0ad09841d4feef1aa6687e6b3bed70ec3bd15fa35415dfdf296815fd6d921d93",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/evidence.json",
+      "task_sha256": "dd39a9745aecb02a4213813d65cfa2da7e8fc0f8965b6e92c6d0f22e349e7cb4",
+      "proof_sha256": "091f7edd76b7e2e004167eafd0f9b2df3ecdae85449de6835b96c10ad5768859",
+      "replay_sha256": "cb1ee2cf1737172413e716fc39bbcc3b94e57fb9eade75bea51c3db209e55e32",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_8572ec19302a",
+        "comparison_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedPort_48e7a469e6c2d6e2.lean",
+        "comparison_sha256": "57251ac115f93a78c07fa86920c0bed946bd2ae0ab4482650a24f5d269f722df",
+        "fresh_import_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedFreshNormalized_48e7a469e6c2d6e2.lean",
+        "fresh_import_sha256": "09dc6fe6b9383be72dfacbed527912741f2b050a6f89d3fd97cabc8ffa8b30aa",
+        "fresh_import_report_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/GroupedExactImport_8572ec19302a.log",
+        "fresh_import_report_sha256": "9fbc2cb55a1d1ffd3f2b052e35254c17a2a6e36a0b0d9deaa1f4373ff8f32b92",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {motive:Nat→Sort u} (step:∀ b n,motive (Nat.bit b n)) (b:Bool) (n:Nat), Peanlib.NatBinaryRecExact.bitCasesCF (Nat.bit b n) step=step b n",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  }
+]

@@ -1,0 +1,1 @@
+Full clean official stock replay of the exact M69 source archive SHA256 26498d570661288266af89c1af916619509550608271c44ddf7d473c161599aa. Fresh source compilation exited 0; 930 exact dependency audits standard-only. No native executable equivalence claim.

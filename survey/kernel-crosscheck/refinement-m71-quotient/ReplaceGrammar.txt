@@ -1,0 +1,29 @@
+bindRust
+pub(super) fn bind(&mut self,x:V,a:V){
+if !x.is_none(){
+self.pairs.push((x,a));
+self.first=V::of_field(self.first.0.min(x.0));
+self.done.clear();
+}
+}
+prefixRust
+pub(super) fn replace(&mut self,v:V,b:&mut Bound)->R<V>{
+if b.pairs.is_empty()||!self.open(v)||v.0<b.first.0{return Ok(v);}
+let n=self.node(v);
+if n.tag==Tag::FVar{
+let a=b.pairs.iter().rev().find(|(x,_)|*x==v);
+return Ok(a.map_or(v,|(_,a)|*a));
+}
+if let Some(&r)=b.done.get(&v){return Ok(r);}
+self.guard()?;
+let r=match n.tag{
+Tag::App=>{
+let h=self.replace(V::of_field(n.a),b)?;
+let mut args=self.args(v);
+for a in &mut args{*a=self.replace(*a,b)?;}
+self.mk_apps(h,&args)
+}
+suffixRust
+b.done.insert(v,r);
+Ok(r)
+}

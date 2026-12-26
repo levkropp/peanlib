@@ -1,0 +1,113 @@
+namesRust
+fn names_one_of<T:Terms>(st:&T,e:ExprId,names:&[NameId])->bool{
+let one=|x|matches!(st.expr(x).shape(),Shape::Const(c,_) if names.contains(&c));
+walk::find(st,e,|_,_|true,one)
+}
+occRust
+fn has_ind_occ<const FLAT:bool,L:crate::loader::EnvLoader>(&self,tc:&mut BlockTc<'_,'_,FLAT,L>,t:ExprId,)->bool{
+names_one_of(tc.st(),t,&self.ind_names)
+}
+validRust
+fn is_valid_ind_app_idx<const FLAT:bool,L:crate::loader::EnvLoader>(&self,tc:&mut BlockTc<'_,'_,FLAT,L>,t:ExprId,i:usize,)->bool{
+let mut args=Vec::new();
+let f=tc.st().app_spine(t,&mut args);
+if f!=self.ind_consts[i]||args.len()!=self.nparams+self.nindices[i] as usize{return false;}
+for k in 0..self.nparams{
+if self.params[k]!=args[k]{return false;}
+}
+for &a in &args[self.nparams..]{
+if self.has_ind_occ(tc,a){return false;}
+}
+true
+}
+validAnyRust
+fn is_valid_ind_app<const FLAT:bool,L:crate::loader::EnvLoader>(&self,tc:&mut BlockTc<'_,'_,FLAT,L>,t:ExprId,)->Option<usize>{
+(0..self.d.types.len()).find(|&i|self.is_valid_ind_app_idx(tc,t,i))
+}
+piRust
+fn pi_parts<const FLAT:bool,L:crate::loader::EnvLoader>(tc:&mut BlockTc<'_,'_,FLAT,L>,t:ExprId,)->Option<(ExprId,ExprId)>{
+match tc.st().expr_view(t){
+ExprView::Pi(_,d,b,_)=>Some((d,b)),
+_=>None,
+}
+}
+positiveRust
+fn check_positivity<const FLAT:bool,L:crate::loader::EnvLoader>(&self,tc:&mut BlockTc<'_,'_,FLAT,L>,t:ExprId,cname:NameId,arg_idx:usize,)->R<()>{
+let t=tc.whnf(t)?;
+if !self.has_ind_occ(tc,t){Ok(())}else if let Some((d,b))=Self::pi_parts(tc,t){
+if self.has_ind_occ(tc,d){
+return reject(format!("arg #{} of '{}' has a non positive occurrence of the datatypes being declared",arg_idx+1,tc.st().name_to_string(cname)));
+}
+let l=self.mk_local_decl_for(tc,t);
+let i=instantiate1(tc.st(),b,l);
+self.check_positivity(tc,i,cname,arg_idx)
+}else if self.is_valid_ind_app(tc,t).is_some(){Ok(())}else{
+reject(format!("arg #{} of '{}' contains a non valid occurrence of the datatypes being declared",arg_idx+1,tc.st().name_to_string(cname)))
+}
+}
+blockRust
+pub(crate) fn check_inductive_block<const FLAT:bool,L:crate::loader::EnvLoader>(tc:&mut BlockTc<'_,'_,FLAT,L>,types:&[InductiveVal],ctors:&[ConstructorVal],recs:&[RecursorVal],)->R<()>{
+let Some(first)=types.first() else{return reject("invalid empty (mutual) inductive datatype declaration");};
+let mut used=vec![false;ctors.len()];
+let mut itypes=Vec::new();
+for t in types{
+let mut ics=Vec::new();
+for &cn in &t.ctors{
+let Some(k)=ctors.iter().position(|c|c.cval.name==cn) else{
+return malformed(format!("'{}' is missing from its inductive type",tc.st().name_to_string(cn)));
+};
+if used[k]{return reject("constructor listed twice");}
+used[k]=true;
+ics.push(IndCtor{name:cn,ty:ctors[k].cval.ty,});
+}
+itypes.push(IndType{name:t.cval.name,ty:t.cval.ty,ctors:ics,});
+}
+if used.iter().any(|u|!u){return reject("a constructor does not belong to any inductive type of its block");}
+let decl=IndDecl{lparams:first.cval.level_params.clone(),nparams:Some(first.num_params as usize),types:itypes,is_unsafe:first.is_unsafe,};
+let made=add_inductive(tc,&decl)?;
+let exported=(types.iter().cloned().map(ConstantInfo::Induct)).chain(ctors.iter().cloned().map(ConstantInfo::Ctor)).chain(recs.iter().cloned().map(ConstantInfo::Rec));
+same_block(&*tc.st(),&made,&exported.collect::<Vec<_>>())
+}
+sameCvalRust
+fn same_cval<T:Terms>(st:&T,a:&ConstantVal,b:&ConstantVal)->bool{
+a.name==b.name&&a.level_params==b.level_params&&expr_eqv(st,a.ty,b.ty)
+}
+sameConstRust
+fn same_constant<T:Terms>(st:&T,g:&ConstantInfo,e:&ConstantInfo)->bool{
+match(g,e){
+(ConstantInfo::Induct(a),ConstantInfo::Induct(b))=>{
+same_cval(st,&a.cval,&b.cval)&&a.num_params==b.num_params&&a.num_indices==b.num_indices&&a.all==b.all&&a.ctors==b.ctors&&a.num_nested==b.num_nested&&a.is_rec==b.is_rec&&a.is_unsafe==b.is_unsafe&&a.is_reflexive==b.is_reflexive
+}
+(ConstantInfo::Ctor(a),ConstantInfo::Ctor(b))=>{
+same_cval(st,&a.cval,&b.cval)&&a.induct==b.induct&&a.cidx==b.cidx&&a.num_params==b.num_params&&a.num_fields==b.num_fields&&a.is_unsafe==b.is_unsafe
+}
+(ConstantInfo::Rec(a),ConstantInfo::Rec(b))=>{
+same_cval(st,&a.cval,&b.cval)&&a.all==b.all&&a.num_params==b.num_params&&a.num_indices==b.num_indices&&a.num_motives==b.num_motives&&a.num_minors==b.num_minors&&a.k==b.k&&a.is_unsafe==b.is_unsafe&&a.rules.len()==b.rules.len()&&a.rules.iter().zip(&b.rules).all(|(x,y)|{x.ctor==y.ctor&&x.nfields==y.nfields&&expr_eqv(st,x.rhs,y.rhs)})
+}
+_=>false,
+}
+}
+sameBlockRust
+fn same_block<T:Terms>(st:&T,made:&[ConstantInfo],exported:&[ConstantInfo])->R<()>{
+let mut differ:Vec<(u8,&ConstantInfo)>=(exported.iter()).filter(|e|!made.iter().any(|g|same_constant(st,g,e))).map(|e|match e{
+ConstantInfo::Ctor(_)=>(0,e),
+ConstantInfo::Rec(_)=>(1,e),
+_=>(2,e),
+}).collect();
+differ.sort_by_key(|&(kind,e)|(kind,st.name_hash(e.name())));
+let name=|c:&ConstantInfo|st.name_to_string(c.name());
+if let Some(&(kind,e))=differ.first(){
+let what=match kind{
+0=>"constructor",
+1=>"recursor",
+_=>{return malformed(format!("inductive type '{}' is not described as its constructors make it",name(e)));}
+};
+let is_made=made.iter().any(|g|g.name()==e.name());
+let why=match is_made{true=>"is not the one the kernel makes",false=>"is none the kernel makes",};
+return reject(format!("the export's {what} '{}' {why}",name(e)));
+}
+match(made.iter()).find(|g|!exported.iter().any(|e|e.name()==g.name())){
+Some(g)=>malformed(format!("'{}' is missing from its inductive type",name(g))),
+None=>Ok(()),
+}
+}

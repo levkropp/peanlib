@@ -1,0 +1,228 @@
+irrelRust
+pub(super) fn proof_irrel(&mut self,t:V,s:V)->R<Option<bool>>{
+if !self.query&&self.statically_not_proof(t){return Ok(None);}
+let tt=super::dbg_scope!(self,"proof-irrel",self.type_of(t))?;
+if !self.is_prop(tt)?{return Ok(None);}
+let st=self.type_of(s)?;
+Ok(Some(self.def_eq(tt,st)?))
+}
+propRust
+pub(super) fn is_prop(&mut self,t:V)->R<bool>{
+let s=self.type_of(t)?;
+let Some(l)=self.ensure_sort(s)? else{return self.type_expected(s);};
+Ok(crate::level::LevelOps::normalizes_to_zero(&self.st,l))
+}
+zeroRust
+fn normalizes_to_zero(&self,l:LevelId)->bool{
+match self.level_view(l){
+LevelView::Zero=>true,
+LevelView::Param(_)|LevelView::MVar(_)|LevelView::Succ(_)=>false,
+LevelView::Max(a,b)=>self.normalizes_to_zero(a)&&self.normalizes_to_zero(b),
+LevelView::IMax(_,b)=>self.normalizes_to_zero(b),
+}
+}
+sortRust
+pub(super) fn ensure_sort(&mut self,t:V)->R<Option<LevelId>>{
+let n=self.node(t);
+if n.tag==Tag::Sort{return Ok(Some(LevelId(n.a)));}
+let w=self.whnf(t)?;
+let n=self.node(w);
+Ok((n.tag==Tag::Sort).then_some(LevelId(n.a)))
+}
+typeRust
+pub(super) fn type_of(&mut self,v:V)->R<V>{
+let k=self.key(v)?;
+let m=self.memo(k).ty;
+if !m.is_none(){return Ok(m);}
+self.guard()?;
+self.refuse_loose(v)?;
+let n=self.node(v);
+let t=match n.tag{
+Tag::Sort=>{let l=self.st.mk_succ(LevelId(n.a));self.mk_sort(l)}
+Tag::Nat|Tag::NatBig=>self.w.nat,
+Tag::Str=>self.w.string,
+Tag::Pi|Tag::PiTyped=>self.pi_type(v,true)?,
+Tag::Lam=>self.lambda_type(v,true)?,
+Tag::Expansion=>self.expansion_type(v,true)?,
+Tag::Let=>self.let_type(v,true)?,
+Tag::LetTyped=>self.let_typed_type(v)?,
+Tag::Const=>self.const_type(NameId(n.a),LevelsId(n.b))?,
+Tag::Unread=>return Self::no_term(),
+Tag::FVar=>self.local_type(v)?,
+Tag::Proj=>{let xt=self.type_of(V::of_field(n.c))?;self.proj_type(v,xt)?}
+Tag::MData=>self.type_of(V::of_field(n.c))?,
+Tag::App=>{let t=self.type_of(V::of_field(n.a))?;let args=self.args(v);
+match self.inst_args(t,&args)?{
+Some(t)=>t,
+None=>return self.fun_expected(v),
+}
+}
+};
+self.memo_mut(k).ty=t;
+Ok(t)
+}
+appRust
+fn def_eq_app(&mut self,t:V,s:V)->R<bool>{
+let(nt,ns)=(self.node(t),self.node(s));
+if nt.tag!=Tag::App||ns.tag!=Tag::App{return Ok(false);}
+if !self.def_eq(V::of_field(nt.a),V::of_field(ns.a))?||nt.c!=ns.c{return Ok(false);}
+let(ta,sa)=(self.args(t),self.args(s));
+for(&a,&b)in ta.iter().zip(&sa){if !self.def_eq(a,b)?{return Ok(false);}}
+Ok(true)
+}
+etaRust
+fn eta(&mut self,t:V,s:V)->R<bool>{
+if self.tag(t)!=Tag::Lam||self.tag(s)==Tag::Lam{return Ok(false);}
+let st=self.type_of(s)?;
+let s_type=self.whnf(st)?;
+if !matches!(self.tag(s_type),Tag::Pi|Tag::PiTyped){return Ok(false);}
+let binder=self.node(s_type);
+let d=V::of_field(binder.d);
+let x=self.open_local(d,V::NONE);
+self.close(x);
+let body=self.mk_apps(s,&[x]);
+let open=self.open(s)||self.open(d);
+let expanded=self.intern(Node::new(Tag::Expansion,open,binder.a,x.0,body.0,d.0));
+self.def_eq(t,expanded)
+}
+bindRust
+fn def_eq_binding(&mut self,t:V,s:V)->R<bool>{
+let mut opened:smallvec::SmallVec<[V;8]>=smallvec::SmallVec::new();
+let r=self.def_eq_binding_open(t,s,&mut opened);
+for x in opened.into_iter().rev(){self.close(x);}
+r
+}
+bindOpenRust
+fn def_eq_binding_open(&mut self,t:V,s:V,opened:&mut smallvec::SmallVec<[V;8]>,)->R<bool>{
+let kind=if self.tag(t)==Tag::Lam{ExprKind::Lam}else{ExprKind::Pi};
+let(mut t,mut s)=(self.under(t),self.under(s));
+loop{
+let(dt,ds)=(self.under_dom(&mut t)?,self.under_dom(&mut s)?);
+if dt!=ds&&!self.def_eq(dt,ds)?{return Ok(false);}
+let x=if self.under_reads(&t,opened)?||self.under_reads(&s,opened)?{
+let x=self.open_local(ds,V::NONE);
+self.name_after(x,&s);
+opened.push(x);
+x
+}else{self.w.unread};
+let more=self.under_next(&mut t,x,kind)?;
+if !(self.under_next(&mut s,x,kind)?&&more){break;}
+}
+let(t,s)=(self.under_value(t)?,self.under_value(s)?);
+self.def_eq(t,s)
+}
+staticRust
+fn statically_not_proof(&self,v:V)->bool{
+match self.tag(v){
+Tag::Sort|Tag::Nat|Tag::NatBig|Tag::Str=>true,
+Tag::Const|Tag::App=>{
+let Some((c,_,k))=self.const_head(v) else{return false;};
+let Some(d)=self.decl(c) else{return false;};
+let Some(ty)=self.strip_pis(d.cval().ty,k) else{return false;};
+if self.ex(ty).kind()==ExprKind::Sort{return true;}
+self.type_of_data(ty)
+}
+Tag::FVar=>{
+let ty=self.lctx[self.node(v).a as usize].ty;
+if ty.is_none(){return false;}
+match self.tag(ty){
+Tag::Sort=>true,
+Tag::Const|Tag::App=>self.const_head(ty).is_some_and(|(c,_,k)|{
+self.decl(c).is_some_and(|d|{self.strip_pis(d.cval().ty,k).is_some_and(|s|self.positive_sort(s))})
+}),
+_=>false,
+}
+}
+_=>false,
+}
+}
+unreducedRust
+pub(super) fn def_eq_unreduced(&mut self,_t:V,_s:V)->R<Option<bool>>{Ok(None)}
+reducedRust
+pub(super) fn def_eq_reduced(&mut self,t:V,s:V)->R<Option<bool>>{self.proof_irrel(t,s)}
+coreRust
+fn def_eq_core_in(&mut self,t:V,s:V,missed:bool)->R<bool>{
+let q=if missed{self.quick_shapes(t,s)?}else{self.quick(t,s)?};
+if let Some(r)=q{return Ok(r);}
+if (!self.open(t)||self.eager)&&self.is_const0(s,self.names.bool_true){
+if self.debug{self.debug_ctx.push("bool-true");}
+let w=self.whnf(t)?;
+if self.debug{self.debug_ctx.pop();}
+if self.is_const0(w,self.names.bool_true){return Ok(true);}
+}
+if let Some(r)=self.def_eq_unreduced(t,s)?{return Ok(r);}
+let mut t_n=super::dbg_scope!(self,"whnf_core1",self.whnf_core_cheap(t))?;
+let mut s_n=self.whnf_core_cheap(s)?;
+if (t_n!=t||s_n!=s)&&let Some(r)=self.quick(t_n,s_n)?{return Ok(r);}
+if let Some(r)=self.def_eq_reduced(t_n,s_n)?{return Ok(r);}
+if let Some(r)=self.lazy_delta(&mut t_n,&mut s_n)?{return Ok(r);}
+let(nt,ns)=(self.node(t_n),self.node(s_n));
+if nt.tag==Tag::Const&&ns.tag==Tag::Const&&nt.a==ns.a&&self.levels_equiv(LevelsId(nt.b),LevelsId(ns.b)){return Ok(true);}
+if nt.tag==Tag::FVar&&ns.tag==Tag::FVar&&nt.a==ns.a{return Ok(true);}
+if nt.tag==Tag::Proj&&ns.tag==Tag::Proj&&nt.a==ns.a&&nt.b==ns.b&&self.lazy_delta_proj(V::of_field(nt.c),V::of_field(ns.c),NameId(nt.a),nt.b)?{return Ok(true);}
+let t_nn=super::dbg_scope!(self,"whnf_core2",self.whnf_core(t_n))?;
+let s_nn=self.whnf_core(s_n)?;
+if self.key(t_nn)?!=self.key(t_n)?||self.key(s_nn)?!=self.key(s_n)?{return self.def_eq_core(t_nn,s_nn);}
+if self.def_eq_app(t_n,s_n)?{return Ok(true);}
+if self.eta(t_n,s_n)?||self.eta(s_n,t_n)?{return Ok(true);}
+if self.eta_struct(t_n,s_n)?||self.eta_struct(s_n,t_n)?{return Ok(true);}
+if let Some(r)=self.string_lit_expansion(t_n,s_n)?{return Ok(r);}
+if let Some(r)=self.string_lit_expansion(s_n,t_n)?{return Ok(r);}
+self.unit_like(t_n,s_n)
+}
+betaRust
+fn beta(&mut self,f:V,args:&[V])->R<V>{
+let n=self.node(f);
+let(sub,env)=(Sub(n.c),EnvId::of_field(n.b));
+let mut body=ExprId(n.a);
+let mut i=0;
+while i<args.len()&&let Shape::Lam(_,b)=self.ex(body).shape(){i+=1;body=b;}
+let env=self.push_all(env,&args[..i])?;
+self.count_step()?;
+let r=self.eval(body,env,sub)?;
+Ok(self.mk_apps(r,&args[i..]))
+}
+quickShapesRust
+fn quick_shapes(&mut self,t:V,s:V)->R<Option<bool>>{
+let(nt,ns)=(self.node(t),self.node(s));
+let binder=|g:Tag|matches!(g,Tag::Pi|Tag::PiTyped);
+let lit=|g:Tag|matches!(g,Tag::Nat|Tag::NatBig|Tag::Str);
+Ok(match(nt.tag,ns.tag){
+(Tag::Lam,Tag::Lam|Tag::Expansion)=>Some(self.def_eq_binding(t,s)?),
+(a,b) if binder(a)&&binder(b)=>Some(self.def_eq_binding(t,s)?),
+(Tag::Sort,Tag::Sort)=>Some(self.level_equiv(LevelId(nt.a),LevelId(ns.a))),
+(a,b) if lit(a)&&lit(b)=>Some(false),
+(Tag::MData,Tag::MData)=>Some(self.def_eq(V::of_field(nt.c),V::of_field(ns.c))?),
+(Tag::FVar,Tag::FVar) if !self.strangers.is_empty()&&[t,s].map(|x|self.stranger(x))==[Some(Stranger::MetaVar);2]=>{
+return reject("'unreachable' code was reached");
+}
+_=>None,
+})
+}
+mayHeadRust
+fn may_reduce_at_head(&self,v:V)->bool{
+let n=self.node(v);
+match n.tag{
+Tag::App|Tag::Proj|Tag::Let|Tag::LetTyped=>true,
+Tag::FVar=>!self.lctx[n.a as usize].val.is_none(),
+_=>false,
+}
+}
+piStripRust
+fn strip_pis(&self,mut ty:ExprId,k:u32)->Option<ExprId>{
+for _ in 0..k{
+let Shape::Pi(_,b)=self.ex(ty).shape() else{return None;};
+ty=b;
+}
+Some(ty)
+}
+dataRust
+fn type_of_data(&self,ty:ExprId)->bool{
+let mut h=ty;
+let mut k=0u32;
+while let Shape::App(f,_)=self.ex(h).shape(){h=f;k+=1;}
+let Shape::Const(n,_)=self.ex(h).shape() else{return false;};
+self.decl(n).is_some_and(|d|{
+self.strip_pis(d.cval().ty,k).is_some_and(|s|self.positive_sort(s))
+})
+}

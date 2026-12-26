@@ -1,0 +1,142 @@
+[
+  {
+    "source": "Nat.ofDigits_eq_sum_mapIdx",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ (b:Nat) (l:List Nat), Peanlib.NatDigitWeightedExact.hornerCF b l=Peanlib.NatDigitWeightedExact.sumCF (List.mapIdx (fun i a=>a*Nat.pow b i) l)",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"+\",[\"v\",0],1],[\"+\",[\"v\",1],1]],[\"lt\",[\"v\",0],[\"v\",1]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"=\",[\"+\",[\"*\",[\"v\",3],[\"*\",[\"v\",1],[\"v\",2]]],[\"*\",[\"v\",2],[\"v\",0]]],[\"*\",[\"v\",2],[\"+\",[\"*\",[\"v\",3],[\"v\",1]],[\"v\",0]]]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_e5ace75ebc93",
+    "bridgeFile": "survey/fin-functions-v126a/evidence/digitweighted_c3704095cc352910/GroupedPort_05da9f9804cb5eeb.lean",
+    "bridgeSHA256": "b4741093143824d483d2174c9322b2808e84b36fe465dfd271d0e2da1dd36e8d",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v126a/evidence/digitweighted_c3704095cc352910/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v126a/evidence/digitweighted_c3704095cc352910/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v126a/evidence/digitweighted_c3704095cc352910/NatDigitWeightedExact.lean",
+        "sha256": "2ff8899f505f75698d026b7ff581233fb807056a316f4b2d35c14b8adefa540e",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v126a/evidence/digitweighted_c3704095cc352910/evidence.json",
+      "task_sha256": "c3704095cc35291004d628111d7480eb5146d70a7f81669b8b13739da809a66e",
+      "proof_sha256": "015c1bff276ebafe6b058a9b9a41675ed42a4744a5f758a16b931b0b9e0594cf",
+      "replay_sha256": "6180c0b2e63cb595f9a1c83a78beacfd5dcd89e62698148aae3cacdecd5ba210",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_e5ace75ebc93",
+        "comparison_path": "survey/fin-functions-v126a/evidence/digitweighted_c3704095cc352910/GroupedPort_05da9f9804cb5eeb.lean",
+        "comparison_sha256": "b4741093143824d483d2174c9322b2808e84b36fe465dfd271d0e2da1dd36e8d",
+        "fresh_import_path": "survey/fin-functions-v126a/evidence/digitweighted_c3704095cc352910/GroupedFreshNormalized_05da9f9804cb5eeb.lean",
+        "fresh_import_sha256": "8631ad8f736126ff109215eddd215a9aac8f0135022a85c6168d7069faaa7859",
+        "fresh_import_report_path": "survey/fin-functions-v126a/evidence/digitweighted_c3704095cc352910/GroupedExactImport_e5ace75ebc93.log",
+        "fresh_import_report_sha256": "93b70bd16b8a0662085d2b7d1b458afc06757cdddd89712319a59f13d3bc4b7a",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ (b:Nat) (l:List Nat), Peanlib.NatDigitWeightedExact.hornerCF b l=Peanlib.NatDigitWeightedExact.sumCF (List.mapIdx (fun i a=>a*Nat.pow b i) l)",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  },
+  {
+    "source": "Nat.ofDigits_eq_sum_mapIdx_aux",
+    "sourceKind": "theorem",
+    "encodingRoute": "finite-function-beta-table-graph",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ (b:Nat) (l:List Nat), Peanlib.NatDigitWeightedExact.sumCF (l.zipWith (fun a i:Nat=>a*Nat.pow b (i+1)) (List.range l.length))=b*Peanlib.NatDigitWeightedExact.sumCF (l.zipWith (fun a i:Nat=>a*Nat.pow b i) (List.range l.length))",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"+\",[\"v\",0],1],[\"+\",[\"v\",1],1]],[\"lt\",[\"v\",0],[\"v\",1]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"=\",[\"+\",[\"*\",[\"v\",3],[\"*\",[\"v\",1],[\"v\",2]]],[\"*\",[\"v\",2],[\"v\",0]]],[\"*\",[\"v\",2],[\"+\",[\"*\",[\"v\",3],[\"v\",1]],[\"v\",0]]]]]]]]]",
+    "bridge": "Peanlib.FinFunctionExact.exact_b5f8287ae7cc",
+    "bridgeFile": "survey/fin-functions-v126a/evidence/digitweighted_c3704095cc352910/GroupedPort_05da9f9804cb5eeb.lean",
+    "bridgeSHA256": "b4741093143824d483d2174c9322b2808e84b36fe465dfd271d0e2da1dd36e8d",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v126a/evidence/digitweighted_c3704095cc352910/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v126a/evidence/digitweighted_c3704095cc352910/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v126a/evidence/digitweighted_c3704095cc352910/NatDigitWeightedExact.lean",
+        "sha256": "2ff8899f505f75698d026b7ff581233fb807056a316f4b2d35c14b8adefa540e",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v126a/evidence/digitweighted_c3704095cc352910/evidence.json",
+      "task_sha256": "c3704095cc35291004d628111d7480eb5146d70a7f81669b8b13739da809a66e",
+      "proof_sha256": "015c1bff276ebafe6b058a9b9a41675ed42a4744a5f758a16b931b0b9e0594cf",
+      "replay_sha256": "6180c0b2e63cb595f9a1c83a78beacfd5dcd89e62698148aae3cacdecd5ba210",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FinFunctionExact.exact_b5f8287ae7cc",
+        "comparison_path": "survey/fin-functions-v126a/evidence/digitweighted_c3704095cc352910/GroupedPort_05da9f9804cb5eeb.lean",
+        "comparison_sha256": "b4741093143824d483d2174c9322b2808e84b36fe465dfd271d0e2da1dd36e8d",
+        "fresh_import_path": "survey/fin-functions-v126a/evidence/digitweighted_c3704095cc352910/GroupedFreshNormalized_05da9f9804cb5eeb.lean",
+        "fresh_import_sha256": "8631ad8f736126ff109215eddd215a9aac8f0135022a85c6168d7069faaa7859",
+        "fresh_import_report_path": "survey/fin-functions-v126a/evidence/digitweighted_c3704095cc352910/GroupedExactImport_b5f8287ae7cc.log",
+        "fresh_import_report_sha256": "f7e7b482344a52727a5244866b9bdec72b4fcad2ee35b3651d7c67cc11d2ef2b",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ (b:Nat) (l:List Nat), Peanlib.NatDigitWeightedExact.sumCF (l.zipWith (fun a i:Nat=>a*Nat.pow b (i+1)) (List.range l.length))=b*Peanlib.NatDigitWeightedExact.sumCF (l.zipWith (fun a i:Nat=>a*Nat.pow b i) (List.range l.length))",
+        "fresh_check_kind": "kernel_defeq_typed_let"
+      }
+    }
+  }
+]

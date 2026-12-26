@@ -143,21 +143,27 @@ const legacy=ledger.entries.find(r=>r.paCertificate?.exact_import&&!r.normalized
 auditExactMode(legacy,read(legacy.paCertificate.exact_import.comparison_path),read(legacy.paCertificate.exact_import.fresh_import_path))
 // Promoting a source name into the canonical ledger grows the grammar count,
 // never the combined count: a theorem is one source slot.
-const promoted=supplementalCoverage(catalog,new Map([[first.name,{}]]),empty,ledger)
-assert.equal(1+promoted.exact.length,base.exact.length)
+// The full ledger is already audited above and again through inventory() below.
+// Exercise local promotion/pending invariants on the exact checked source under
+// mutation rather than re-auditing thousands of unrelated certificates each time.
+const focused={...ledger,entries:[ledger.entries.find(r=>r.source===first.name)]}
+const sample=supplementalCoverage(catalog,empty,empty,focused)
+assert.equal(sample.exact.length,1)
+const promoted=supplementalCoverage(catalog,new Map([[first.name,{}]]),empty,focused)
+assert.equal(1+promoted.exact.length,sample.exact.length)
 // An accepted arithmetic PA proof with no exact type check is not source credit.
-const pending=structuredClone(ledger),e=pending.entries.find(r=>r.source===first.name)
+const pending=structuredClone(focused),e=pending.entries.find(r=>r.source===first.name)
 delete e.paCertificate.exact_import
 const unported=supplementalCoverage(catalog,empty,empty,pending)
-assert.equal(unported.exact.length,base.exact.length-1)
-assert.equal(unported.pending.length,base.pending.length+1)
+assert.equal(unported.exact.length,sample.exact.length-1)
+assert.equal(unported.pending.length,sample.pending.length+1)
 // Canonical PA-only translation remains as a receipt, not as a pending source
 // when supplementary evidence proves the exact original type.
 const priorTranslation=new Map([[first.name,'prior-PA-certificate']])
 const sameTarget=new Map([[first.name,{}]])
 const pendingFirst=supplementalCoverage(catalog,empty,priorTranslation,pending)
 assert.ok(!pendingFirst.pending.some(r=>r.name===first.name),'Canonical PA-only already represents this pending source')
-const afterExact=supplementalCoverage(catalog,empty,priorTranslation,ledger)
+const afterExact=supplementalCoverage(catalog,empty,priorTranslation,focused)
 assert.ok(afterExact.exact.some(r=>r.name===first.name),'Supplemental exact proof must remain visible')
 const before=combinedCoverage(sameTarget,empty,priorTranslation,pendingFirst)
 const after=combinedCoverage(sameTarget,empty,priorTranslation,afterExact)
