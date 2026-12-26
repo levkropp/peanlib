@@ -1,0 +1,161 @@
+--- a/survey/scope-grouped-runner.mjs
++++ b/survey/scope-grouped-runner.mjs
+@@ -6,6 +6,7 @@
+ import {loadCatalog} from './catalog.mjs'
+ import {checkout,environment} from './workspace.mjs'
+ import {supplementalCoverage} from '../tools/scope-coverage.mjs'
++import {planTypeProbe,observedProbeLog,parseObservedDeps} from './type-probe-plan.mjs'
+ 
+ // A common immutable stock PA receipt and compiled producer, with separate
+ // raw and normalized fresh import groups. Every entry gets its own source
+@@ -16,13 +17,11 @@
+  const selected=cases.filter(([key])=>process.argv.length<4||process.argv.slice(3).includes(key));assert.ok(selected.length)
+  const proofOf=key=>'Peanlib.ScopeListSum.scopeExact_'+key,proofs=selected.map(([key])=>proofOf(key))
+  for(const f of ['task.json','proof.json','Replay.lean','evidence.json','Arithmetic.lean','arithmetic.json'])if(existsSync(join(stage,taskId,f)))copyFileSync(join(stage,taskId,f),join(batch,f))
+- const comparison=host+'\nnamespace Peanlib.ScopeListSum\n'+selected.map(([key,source,type,body])=>'theorem scopeExact_'+key+' : '+type+' := by'+body+'\n').join('\n')+'\nend Peanlib.ScopeListSum\n'+proofs.map(p=>'#print axioms '+p+'\n').join('')
+- writeFileSync(join(batch,'GroupedPort.lean'),comparison)
++ const baseComparison=host+'\nnamespace Peanlib.ScopeListSum\n'+selected.map(([key,source,type,body])=>'theorem scopeExact_'+key+' : '+type+' := by'+body+'\n').join('\n')+'\nend Peanlib.ScopeListSum\n'+proofs.map(p=>'#print axioms '+p+'\n').join('')
+  const stock={...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''},mathlib=environment(checkout(),false),env={...mathlib,LEAN_PATH:batch+delimiter+mathlib.LEAN_PATH}
+  const lean=(args,e)=>run('lean',args,{cwd:batch,env:e})
+  // Recompile the current immutable source with current stock Lean, never trust a pre-existing cache.
+  lean(['--root=.','-o','Replay.olean','Replay.lean'],stock)
+- assert.equal(lean(['--root=.','-o','GroupedPort.olean','GroupedPort.lean'],env),expectedLog(proofs))
+  const head='import GroupedPort\nimport Lean.Util.CollectAxioms\nopen Lean Meta Elab Command\n'+`partial def peanlibSourceOccurs (env:Environment) (src:Name) (todo:List Name) (seen:NameSet:= {}) : Bool :=
+   match todo with
+   | [] => false
+@@ -59,11 +58,29 @@
+ `:'')+`  IO.println (toJson rawDeps).compress
+ #print axioms ${proof}
+ `}
+- const probe=head+selected.map(c=>auditBlock(c,'probe',[])).join('\n');writeFileSync(join(batch,'TypeProbe.lean'),probe)
+- // The probe classifies modes; no exact credit from it. Both mode-specific
+- // fresh files are separately executed, never mixing a typed-let and raw declaration.
+- const probeLog=lean(['TypeProbe.lean'],env),probeLines=probeLog.trimEnd().split('\n');assert.equal(probeLines.length,selected.length*2)
+- const deps=new Map(selected.map((c,i)=>{assert.equal(probeLines[2*i+1]+'\n',expectedLog([proofOf(c[0])]));return[c[0],JSON.parse(probeLines[2*i])]}))
++ // Optional inline classification only for new/uncredited sources.
++ // Existing comparison hashes remain exactly reproducible in legacy mode.
++ const requested=process.env.PEANLIB_INLINE_TYPE_PROBE==='1'
++ const existingTypeSources=requested?new Set(json('sources/scope-evidence.json').entries.map(e=>e.source)):new Set()
++ const plan=planTypeProbe({requested,host,sources:selected.map(c=>c[1]),existing:existingTypeSources,baseComparison,head,
++   probeBlocks:selected.map(c=>auditBlock(c,'probe',[])).join('\n')})
++ const comparison=plan.comparison
++ writeFileSync(join(batch,'GroupedPort.lean'),comparison)
++ const ordinaryPortLog=expectedLog(proofs)
++ const portLog=lean(['--root=.','-o','GroupedPort.olean','GroupedPort.lean'],env)
++ let separateProbeLog
++ if(!plan.inline){
++  assert.equal(portLog,ordinaryPortLog)
++  writeFileSync(join(batch,'TypeProbe.lean'),plan.probe)
++  separateProbeLog=lean(['TypeProbe.lean'],env)
++ }
++ const probeLog=observedProbeLog(plan,portLog,ordinaryPortLog,separateProbeLog)
++ if(plan.inline)writeFileSync(join(batch,'TypeProbe.inline.log'),probeLog)
++ // Classification does not confer exact credit. The following actual raw
++ // and normalized fresh imports, type/axiom checks and opaque-inclusive
++ // proof-source exclusion remain unchanged and mandatory.
++ const observed=parseObservedDeps(probeLog,proofs,expectedLog)
++ const deps=new Map(selected.map((c,i)=>[c[0],observed[i]]))
+  const freshMeta=new Map()
+  for(const mode of ['raw','normalized']){
+   const group=selected.filter(c=>(deps.get(c[0]).length?'normalized':'raw')===mode);if(!group.length)continue
+--- a/survey/scope-grouped-universe-runner.mjs
++++ b/survey/scope-grouped-universe-runner.mjs
+@@ -6,6 +6,7 @@
+ import {loadCatalog} from './catalog.mjs'
+ import {checkout,environment} from './workspace.mjs'
+ import {supplementalCoverage} from '../tools/scope-coverage.mjs'
++import {planTypeProbe,observedProbeLog,parseObservedDeps} from './type-probe-plan.mjs'
+ 
+ // A common immutable stock PA receipt and compiled producer, with separate
+ // raw and normalized fresh import groups. Every entry gets its own source
+@@ -17,13 +18,11 @@
+  const selected=cases.filter(([key])=>process.argv.length<4||process.argv.slice(3).includes(key));assert.ok(selected.length)
+  const proofOf=key=>'Peanlib.ScopeListSum.scopeExact_'+key,proofs=selected.map(([key])=>proofOf(key))
+  for(const f of ['task.json','proof.json','Replay.lean','evidence.json','Arithmetic.lean','arithmetic.json'])if(existsSync(join(stage,taskId,f)))copyFileSync(join(stage,taskId,f),join(batch,f))
+- const comparison=host+'\nnamespace Peanlib.ScopeListSum\n'+selected.map(([key,source,type,body])=>'theorem scopeExact_'+key+' : '+type+' := by'+body+'\n').join('\n')+'\nend Peanlib.ScopeListSum\n'+proofs.map(p=>'#print axioms '+p+'\n').join('')
+- writeFileSync(join(batch,'GroupedPort.lean'),comparison)
++ const baseComparison=host+'\nnamespace Peanlib.ScopeListSum\n'+selected.map(([key,source,type,body])=>'theorem scopeExact_'+key+' : '+type+' := by'+body+'\n').join('\n')+'\nend Peanlib.ScopeListSum\n'+proofs.map(p=>'#print axioms '+p+'\n').join('')
+  const stock={...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''},mathlib=environment(checkout(),false),env={...mathlib,LEAN_PATH:batch+delimiter+mathlib.LEAN_PATH}
+  const lean=(args,e)=>run('lean',args,{cwd:batch,env:e})
+  // Recompile the current immutable source with current stock Lean, never trust a pre-existing cache.
+  lean(['--root=.','-o','Replay.olean','Replay.lean'],stock)
+- assert.equal(lean(['--root=.','-o','GroupedPort.olean','GroupedPort.lean'],env),expectedLog(proofs))
+  const head='import GroupedPort\nimport Lean.Util.CollectAxioms\nopen Lean Meta Elab Command\nset_option linter.unusedVariables false\n'+`partial def peanlibSourceOccurs (env:Environment) (src:Name) (todo:List Name) (seen:NameSet:= {}) : Bool :=
+   match todo with
+   | [] => false
+@@ -64,11 +63,29 @@
+ `:'')+`  IO.println (toJson rawDeps).compress
+ #print axioms ${proof}
+ `}
+- const probe=head+selected.map(c=>auditBlock(c,'probe',[])).join('\n');writeFileSync(join(batch,'TypeProbe.lean'),probe)
+- // The probe classifies modes; no exact credit from it. Both mode-specific
+- // fresh files are separately executed, never mixing a typed-let and raw declaration.
+- const probeLog=lean(['TypeProbe.lean'],env),probeLines=probeLog.trimEnd().split('\n');assert.equal(probeLines.length,selected.length*2)
+- const deps=new Map(selected.map((c,i)=>{assert.equal(probeLines[2*i+1]+'\n',expectedLog([proofOf(c[0])]));return[c[0],JSON.parse(probeLines[2*i])]}))
++ // Optional inline classification only for new/uncredited sources.
++ // Existing comparison hashes remain exactly reproducible in legacy mode.
++ const requested=process.env.PEANLIB_INLINE_TYPE_PROBE==='1'
++ const existingTypeSources=requested?new Set(json('sources/scope-evidence.json').entries.map(e=>e.source)):new Set()
++ const plan=planTypeProbe({requested,host,sources:selected.map(c=>c[1]),existing:existingTypeSources,baseComparison,head,
++   probeBlocks:selected.map(c=>auditBlock(c,'probe',[])).join('\n')})
++ const comparison=plan.comparison
++ writeFileSync(join(batch,'GroupedPort.lean'),comparison)
++ const ordinaryPortLog=expectedLog(proofs)
++ const portLog=lean(['--root=.','-o','GroupedPort.olean','GroupedPort.lean'],env)
++ let separateProbeLog
++ if(!plan.inline){
++  assert.equal(portLog,ordinaryPortLog)
++  writeFileSync(join(batch,'TypeProbe.lean'),plan.probe)
++  separateProbeLog=lean(['TypeProbe.lean'],env)
++ }
++ const probeLog=observedProbeLog(plan,portLog,ordinaryPortLog,separateProbeLog)
++ if(plan.inline)writeFileSync(join(batch,'TypeProbe.inline.log'),probeLog)
++ // Classification does not confer exact credit. The following actual raw
++ // and normalized fresh imports, type/axiom checks and opaque-inclusive
++ // proof-source exclusion remain unchanged and mandatory.
++ const observed=parseObservedDeps(probeLog,proofs,expectedLog)
++ const deps=new Map(selected.map((c,i)=>[c[0],observed[i]]))
+  const freshMeta=new Map()
+  for(const mode of ['raw','normalized']){
+   const group=selected.filter(c=>(deps.get(c[0]).length?'normalized':'raw')===mode);if(!group.length)continue
+--- /dev/null
++++ b/survey/type-probe-plan.mjs
+@@ -0,0 +1,38 @@
++import assert from 'node:assert/strict'
++
++// Pure planning/log validation. Does not authorize any proof or replace the
++// actual fresh imports. Existing credited source hashes remain immutable.
++export function planTypeProbe({requested,host,sources,existing,baseComparison,head,probeBlocks}){
++ assert.ok(Array.isArray(sources)&&new Set(sources).size===sources.length,'Duplicate selected source')
++ assert.ok(existing instanceof Set)
++ const inline=requested===true&&/^\s*import\s+/.test(host)&&sources.every(n=>!existing.has(n))
++ const probe=head+probeBlocks
++ if(!inline)return {inline,comparison:baseComparison,probe}
++ const a=head.indexOf('open Lean Meta Elab Command\n'),b=head.indexOf('partial def peanlibSourceOccurs')
++ assert.ok(a>=0&&b>a,'Unknown classification preamble')
++ const preamble=head.slice(a,b)
++ return {inline,comparison:'import Lean.Util.CollectAxioms\n'+baseComparison+'\n'+preamble+probeBlocks,probe}
++}
++
++export function observedProbeLog(plan,portLog,ordinaryPortLog,separateProbeLog){
++ if(plan.inline){
++  assert.equal(separateProbeLog,undefined,'Inline classification must not accept independent claimed probe log')
++  assert.ok(portLog.startsWith(ordinaryPortLog),'GroupedPort clean theorem axiom audit differs')
++  return portLog.slice(ordinaryPortLog.length)
++ }
++ assert.equal(portLog,ordinaryPortLog,'GroupedPort clean theorem axiom audit differs')
++ assert.equal(typeof separateProbeLog,'string','Independent probe missing')
++ return separateProbeLog
++}
++
++export function parseObservedDeps(probeLog,proofNames,expectedLog){
++ assert.ok(Array.isArray(proofNames)&&new Set(proofNames).size===proofNames.length,'Duplicate saved proof name')
++ const lines=probeLog.trimEnd().split('\n')
++ assert.equal(lines.length,proofNames.length*2,'Incomplete observed source type dependency rows')
++ return proofNames.map((proof,i)=>{
++  assert.equal(lines[2*i+1]+'\n',expectedLog([proof]),'Saved axiom audit wrong proof identity')
++  const raw=JSON.parse(lines[2*i])
++  assert.ok(Array.isArray(raw)&&raw.every(a=>typeof a==='string'&&a.length>0)&&new Set(raw).size===raw.length,'Invalid observed raw dependency list')
++  return raw
++ })
++}

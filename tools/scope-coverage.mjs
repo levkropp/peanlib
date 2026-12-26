@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import {dirname} from 'node:path'
 import {json,read,sha,pin} from './environment.mjs'
 import {reportReplay,expectedLog,assertReceiptRevision} from './records.mjs'
+import {sourceName} from '../survey/bridges.mjs'
 const normalized=p=>p.replaceAll('\\','/')
 // Direct exact imports save a theorem at the original axiom-free type.
 // A normalized exact import saves an axiom-free definitionally equal theorem,
@@ -53,6 +54,65 @@ export function normalizedTypeForDeclaration(comparison,theorem){
  assert.equal(nesting.length,0)
  return '∀ '+binders+', '+body
 }
+
+// Numeric components of private theorem names are Lean.Name.num, not
+// string components in a quoted dotted identifier. Check the actual emitted
+// constructor, exact runtime spelling guard, and the source/proof lookups in
+// the same fresh audit block. Ignore comments rather than accepting a quote
+// in a historical diagnostic or comment as proof of the source identity.
+function withoutLeanComments(code){
+ let out='',depth=0,str=false,escaped=false,lineComment=false
+ for(let i=0;i<code.length;i++){
+  const c=code[i],d=code[i+1]
+  if(lineComment){if(c==='\n'){lineComment=false;out+='\n'}else out+=' ';continue}
+  if(depth){
+   if(c==='/'&&d==='-'){depth++;out+='  ';i++}
+   else if(c==='-'&&d==='/'){depth--;out+='  ';i++}
+   else out+=c==='\n'?'\n':' '
+   continue
+  }
+  if(str){out+=c;if(escaped)escaped=false;else if(c==='\\')escaped=true;else if(c==='"')str=false;continue}
+  if(c==='"'){str=true;out+=c}
+  else if(c==='/'&&d==='-'){depth=1;out+='  ';i++}
+  else if(c==='-'&&d==='-'){lineComment=true;out+='  ';i++}
+  else out+=c
+ }
+ assert.equal(depth,0,'Unterminated Lean block comment')
+ return out
+}
+export function explicitNumericSourceReference(fresh,name,theorem){
+ const canonical=sourceName(name),parts=name.split('.'),i=parts.findIndex(s=>/^\d+$/.test(s))
+ assert.ok(i>0,'Expected numeric source name')
+ const expressions=new Set([canonical])
+ // Equivalent actual Name constructors with an ordinary ASCII quoted
+ // prefix, as emitted by the grouped cloud source checker.
+ const prefix=parts.slice(0,i).join('.')
+ if(/^[A-Za-z_][A-Za-z0-9_.']*$/.test(prefix)){
+  let alt='`'+prefix
+  for(const segment of parts.slice(i))alt=/^\d+$/.test(segment)
+   ?'(Name.num '+alt+' '+segment+')':'(Name.str '+alt+' '+JSON.stringify(segment)+')'
+  expressions.add(alt)
+  expressions.add(alt.slice(1,-1))
+ }
+ const lines=withoutLeanComments(fresh).split('\n').map(s=>s.trim()).filter(Boolean)
+ for(let j=0;j<lines.length;j++){
+  if(![...expressions].some(x=>lines[j]==='let source := '+x))continue
+  const guard=lines[j+1]??''
+  const guardStarts=[
+   'unless source.toString == '+JSON.stringify(name)+' do throwError ',
+   'unless ("\u0060" ++ source.toString) == '+JSON.stringify('`'+name)+' do throwError '
+  ]
+  if(!guardStarts.some(x=>guard.startsWith(x)))continue
+  let k=j+2;while(k<lines.length&&!/^run_cmd\b|^let source :=/.test(lines[k]))k++
+  const block=lines.slice(j+2,k)
+  if(!block.some(l=>l==='let proof := `'+theorem||l==='let proof := ``'+theorem))continue
+  if(!block.some(l=>/\benv\.find\? source\b|\bgetConstInfo source\b/.test(l)))continue
+  if(!block.some(l=>/\benv\.find\? proof\b|\bgetConstInfo proof\b/.test(l)))continue
+  return true
+ }
+ return false
+}
+
 export function auditExactMode(entry,comparison,fresh,freshReport){
  const c=entry.paCertificate,e=c.exact_import,n=entry.source,reportPath=freshReportPath(e,n)
  assert.equal(e.kernel,true,n+' missing exact kernel audit')
@@ -61,6 +121,8 @@ export function auditExactMode(entry,comparison,fresh,freshReport){
  assert.deepEqual(e.additional_premises,[],n+' additional premises')
  assert.equal(sha(comparison),e.comparison_sha256,n+' comparison hash mismatch')
  assert.equal(sha(fresh),e.fresh_import_sha256,n+' fresh import hash mismatch')
+ const numericSource=n.split('.').some(s=>/^\d+$/.test(s))
+ if(numericSource)assert.ok(explicitNumericSourceReference(fresh,n,e.theorem),n+' fresh artifact does not bind exact numeric source and saved theorem')
  // The fresh normalized typed-let artifact cannot be silently relabeled as
  // a legacy raw source declaration merely by removing its metadata fields.
  const typedLet=/\bExpr\.letE\b/.test(fresh)
@@ -92,7 +154,7 @@ export function auditExactMode(entry,comparison,fresh,freshReport){
  const theorem=e.theorem.split('.').at(-1)
  assert.ok(comparison.includes('theorem '+theorem+' : '+e.normalized_type+' :=')||normalizedTypeForDeclaration(comparison,e.theorem)===e.normalized_type,n+' normalized theorem type not in comparison artifact')
  assert.ok(typedLet&&fresh.includes('Kernel.isDefEq')&&fresh.includes('Kernel.check')&&fresh.includes('collectAxioms')&&fresh.includes('raw.type'),n+' normalized fresh artifact missing kernel typed assignment or dependency audit')
- assert.ok(fresh.includes('`'+entry.source)&&fresh.includes('`'+e.theorem),n+' normalized fresh artifact does not reference exact source and saved theorem')
+ if(!numericSource)assert.ok(fresh.includes('`'+n)&&fresh.includes('`'+e.theorem),n+' normalized fresh artifact does not reference exact source and saved theorem')
  if(reportPath){
   assert.equal(typeof freshReport,'string',n+' missing fresh import report')
   assert.equal(sha(freshReport),e.fresh_import_report_sha256,n+' fresh import report hash mismatch')

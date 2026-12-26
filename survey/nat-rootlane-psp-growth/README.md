@@ -1,0 +1,3 @@
+# Concrete pseudoprime private construction identities
+
+Full independently checked PA geometric power-sum trace proves exact quotient and strict growth; cube-growth inequality handles the positive second factor. Odd exponent modular power congruence establishes exact quotient product factorization, and natural truncated-subtraction identities follow from the additive power graph and cancellation. Five actual pinned private Mathlib theorem types (numeric Name components preserved) are separately kernel exact, saved proofs zero, raw propext dependency disclosed. Every fresh guard excludes original opaque proof bodies and confirms PA export reachability.

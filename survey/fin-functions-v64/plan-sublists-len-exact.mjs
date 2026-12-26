@@ -1,0 +1,11 @@
+import {json,save,pretty} from '../../tools/environment.mjs';import{loadCatalog as defaultCatalog}from'../catalog.mjs';
+const p=json('.work/fin-functions/plans-inits-tails-relations.json')[0],P='Peanlib.SublistsLenExact.',rows=[];
+const add=(name,binders,host)=>rows.push({...p,name:'List.'+name,binders,normalizedType:null,rawFirst:true,normalizedOnly:false,host:P+host,polymorphic:true,listLengthSupport:true,sublistsLenExactSupport:true});
+add('mem_sublistsLen',['α','n','l','s'],'memLen certificate l s n');
+add('mem_sublistsLen_self',['α','l','s','h'],'memSelf certificate l s h');
+add('sublistsLen_of_length_lt',['α','n','l','h'],'noLong certificate l n h');
+add('sublistsLen_length',['α','l'],'lenFull certificate l');
+add('sublistsLen_succ_nil',['α','n'],'succNil certificate n');
+add('sublistsLen_sublist_of_sublist',['α','n','l','r','h'],'lenSublist certificate n h');
+add('sublistsLen_one',['α','l'],'lenOne certificate l');
+const catalog=process.env.PEANLIB_CATALOG_MODULE?(await import(process.env.PEANLIB_CATALOG_MODULE)).loadCatalog():defaultCatalog();const ns=new Set();for(const {decls}of catalog.files.values())for(const[n,,k]of decls)if(k==='t')ns.add(n);console.log('uncatalogued',rows.filter(x=>!ns.has(x.name)).map(x=>x.name));save('.work/fin-functions/plans-sublists-len-exact.json',pretty(rows.filter(x=>ns.has(x.name))));

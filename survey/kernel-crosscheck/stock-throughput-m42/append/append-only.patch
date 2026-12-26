@@ -1,0 +1,89 @@
+--- a/survey/scope-grouped-runner.mjs
++++ b/survey/scope-grouped-runner.mjs
+@@ -6,6 +6,7 @@
+ import {loadCatalog} from './catalog.mjs'
+ import {checkout,environment} from './workspace.mjs'
+ import {supplementalCoverage} from '../tools/scope-coverage.mjs'
++import {validateSupplementalAppend} from './supplemental-append-audit.mjs'
+ 
+ // A common immutable stock PA receipt and compiled producer, with separate
+ // raw and normalized fresh import groups. Every entry gets its own source
+@@ -84,8 +85,12 @@
+   if(normalized){entry.normalizedType=type;Object.assign(exactImport,{normalized_type:type,fresh_import_report_path:rel(meta.reportName),fresh_import_report_sha256:sha(meta.report)})}
+   console.log(source+' exact grouped; source dependencies '+JSON.stringify(rawDeps));return entry
+  })
+- const ledger=json('sources/scope-evidence.json'),empty=new Map(),base=supplementalCoverage(catalogue,empty,empty,ledger),existing=new Map(ledger.entries.map(e=>[e.source,e]))
+- const fresh=entries.filter(e=>{const prev=existing.get(e.source);if(!prev)return true;assert.deepEqual(prev,e);return false}),merged=supplementalCoverage(catalogue,empty,empty,{...ledger,entries:[...ledger.entries,...fresh]});assert.equal(merged.exact.length,base.exact.length+fresh.length);assert.deepEqual(merged.pending,base.pending)
++ const ledger=json('sources/scope-evidence.json')
++ // Worker-only optional disjoint append audit. Full existing ledger is
++ // always verified; every additional artifact enters the same coverage
++ // validator. Independent full merged release validation is unchanged.
++ const {fresh}=validateSupplementalAppend({catalog:catalogue,ledger,entries,coverage:supplementalCoverage,
++   incremental:process.env.PEANLIB_INCREMENTAL_APPEND_AUDIT==='1'})
+  writeFileSync(join(out,'evidence-fragment.json'),pretty({schemaVersion:ledger.schemaVersion,mathlibRevision:ledger.mathlibRevision,leanVersion:ledger.leanVersion,entries}))
+  console.log(`${entries.length} exact shared receipt sources passed (${fresh.length} new)`)
+ }
+--- a/survey/scope-grouped-universe-runner.mjs
++++ b/survey/scope-grouped-universe-runner.mjs
+@@ -6,6 +6,7 @@
+ import {loadCatalog} from './catalog.mjs'
+ import {checkout,environment} from './workspace.mjs'
+ import {supplementalCoverage} from '../tools/scope-coverage.mjs'
++import {validateSupplementalAppend} from './supplemental-append-audit.mjs'
+ 
+ // A common immutable stock PA receipt and compiled producer, with separate
+ // raw and normalized fresh import groups. Every entry gets its own source
+@@ -93,8 +94,12 @@
+   if(normalized){entry.normalizedType=type;Object.assign(exactImport,{normalized_type:type,fresh_import_report_path:rel(meta.reportName),fresh_import_report_sha256:sha(meta.report)})}
+   console.log(source+' exact grouped; source dependencies '+JSON.stringify(rawDeps));return entry
+  })
+- const ledger=json('sources/scope-evidence.json'),empty=new Map(),base=supplementalCoverage(catalogue,empty,empty,ledger),existing=new Map(ledger.entries.map(e=>[e.source,e]))
+- const fresh=entries.filter(e=>{const prev=existing.get(e.source);if(!prev)return true;assert.deepEqual(prev,e);return false}),merged=supplementalCoverage(catalogue,empty,empty,{...ledger,entries:[...ledger.entries,...fresh]});assert.equal(merged.exact.length,base.exact.length+fresh.length);assert.deepEqual(merged.pending,base.pending)
++ const ledger=json('sources/scope-evidence.json')
++ // Worker-only optional disjoint append audit. Full existing ledger is
++ // always verified; every additional artifact enters the same coverage
++ // validator. Independent full merged release validation is unchanged.
++ const {fresh}=validateSupplementalAppend({catalog:catalogue,ledger,entries,coverage:supplementalCoverage,
++   incremental:process.env.PEANLIB_INCREMENTAL_APPEND_AUDIT==='1'})
+  writeFileSync(join(out,'evidence-fragment.json'),pretty({schemaVersion:ledger.schemaVersion,mathlibRevision:ledger.mathlibRevision,leanVersion:ledger.leanVersion,entries}))
+  console.log(`${entries.length} exact shared receipt sources passed (${fresh.length} new)`)
+ }
+--- /dev/null
++++ b/survey/supplemental-append-audit.mjs
+@@ -0,0 +1,36 @@
++import assert from 'node:assert/strict'
++
++// Same full validation of existing ledger as before; optional disjoint
++// append checks only the additional rows after that actual full audit.
++// No persistent cache. For worker fragment generation only; publication
++// still performs its independent full actual merged-ledger audit.
++export function validateSupplementalAppend({catalog,ledger,entries,coverage,incremental=false}){
++ assert.equal(typeof coverage,'function')
++ assert.ok(Array.isArray(entries)&&new Set(entries.map(e=>e.source)).size===entries.length,
++   'Duplicate proposed supplemental source')
++ const empty=new Map()
++ const base=coverage(catalog,empty,empty,ledger)
++ const existing=new Map(ledger.entries.map(e=>[e.source,e]))
++ const fresh=entries.filter(e=>{
++  const prev=existing.get(e.source)
++  if(prev){assert.deepEqual(prev,e);return false}
++  return true
++ })
++ if(!incremental){
++  const merged=coverage(catalog,empty,empty,{...ledger,entries:[...ledger.entries,...fresh]})
++  assert.equal(merged.exact.length,base.exact.length+fresh.length)
++  assert.deepEqual(merged.pending,base.pending)
++  return {fresh,base,combined:merged}
++ }
++ // Every new name is disjoint from the *entire* old ledger, not just exact.
++ // All fresh artifacts undergo precisely the normal supplementalCoverage
++ // validation. The full base was just validated, no writes between passes.
++ if(!fresh.length)return {fresh,base,combined:base}
++ const names=new Set(fresh.map(e=>e.source))
++ assert.ok(names.size===fresh.length&&fresh.every(e=>!existing.has(e.source)),'Non-disjoint supplemental append')
++ const added=coverage(catalog,empty,empty,{...ledger,entries:fresh})
++ assert.equal(added.exact.length,fresh.length,'Additional source missing exact audit')
++ assert.deepEqual(added.pending,[],'Fresh append contains pending/unmatched source')
++ assert.deepEqual(new Set(added.exact.map(e=>e.name)),names,'Additional source identity mismatch')
++ return {fresh,base,combined:{exact:[...base.exact,...added.exact],pending:base.pending}}
++}

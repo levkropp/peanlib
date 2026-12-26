@@ -1,8 +1,46 @@
 import assert from 'node:assert/strict'
 import {loadCatalog} from '../survey/catalog.mjs'
-import {supplementalCoverage,combinedCoverage,auditExactMode,normalizedTypeForDeclaration} from '../tools/scope-coverage.mjs'
+import {supplementalCoverage,combinedCoverage,auditExactMode,normalizedTypeForDeclaration,explicitNumericSourceReference} from '../tools/scope-coverage.mjs'
 import {json,read,sha} from '../tools/environment.mjs'
+import {sourceName} from '../survey/bridges.mjs'
 import {floorPercent,inventory,lookup} from '../tools/progress.mjs'
+// Numeric private names need actual Lean.Name.num construction and an
+// executable full-spelling guard for the SAME source/proof lookup block.
+const privateName='_private.Mathlib.NumberTheory.FermatPsp.0.Nat.a_id_helper'
+const privateProof='Peanlib.PspGrowthExact.aId'
+const privateBody=[
+ 'run_cmd liftTermElabM do',
+ '  let source := '+sourceName(privateName),
+ '  unless source.toString == '+JSON.stringify(privateName)+' do throwError "source name mismatch"',
+ '  let proof := `'+privateProof,
+ '  let some (.thmInfo raw) := env.find? source | throwError "source missing"',
+ '  let some (.thmInfo clean) := env.find? proof | throwError "proof missing"'
+].join('\n')
+assert.equal(explicitNumericSourceReference(privateBody,privateName,privateProof),true)
+const shortName='_private.Mathlib.NumberTheory.PythagoreanTriples.0.coprime_sq_sub_mul'
+const shortBody=[
+ 'run_cmd liftTermElabM do',
+ '  let source := (Name.str (Name.num `_private.Mathlib.NumberTheory.PythagoreanTriples 0) "coprime_sq_sub_mul")',
+ '  unless ("`" ++ source.toString) == '+JSON.stringify('`'+shortName)+' do throwError "private source canonical kernel name mismatch"',
+ '  let proof := `'+privateProof,
+ '  let some (.thmInfo raw) := env.find? source | throwError "source missing"',
+ '  let some (.thmInfo clean) := env.find? proof | throwError "proof missing"'
+].join('\n')
+assert.equal(explicitNumericSourceReference(shortBody,shortName,privateProof),true)
+for(const bad of [
+ privateBody.replace('"FermatPsp") 0)', '"FermatPsp") 1)'),
+ privateBody.replace('"FermatPsp") 0)', '"Different") 0)'),
+ privateBody.replace(JSON.stringify(privateName),JSON.stringify(privateName.replace('.0.','.1.'))),
+ privateBody.replace(/  unless source\.toString[^\n]+\n/,''),
+ privateBody.replace(/  unless source\.toString[^\n]+/,m=>'--'+m),
+ privateBody.replace(/  let source[^\n]+/,m=>'/- '+m+' -/'),
+ '/- '+privateBody+' -/',
+ privateBody.replace('let proof := `'+privateProof,'let proof := `Different.proof'),
+ privateBody.replace('let proof := `'+privateProof,'run_cmd liftTermElabM do\n  let proof := `'+privateProof),
+ privateBody.replace('env.find? source','env.find? wrong'),
+ privateBody.replace('env.find? proof','env.find? wrong')
+])assert.equal(explicitNumericSourceReference(bad,privateName,privateProof),false)
+
 const catalog=loadCatalog(), empty=new Map(), ledger=json('sources/scope-evidence.json')
 const base=supplementalCoverage(catalog,empty,empty,ledger),first=base.exact[0]
 // Sharing an already audited physical receipt must not bypass another

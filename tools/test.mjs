@@ -41,6 +41,7 @@ const quickSuite=[
   ()=>node('tests/supplemental-type-dependencies.mjs'),
   ()=>node('tests/scope-ui.mjs'),
   ()=>node('tests/source-names.mjs'),
+  ()=>node('tests/grouped-throughput.mjs'),
   ()=>node('tests/receipt-index.mjs'),
   ()=>node('tests/checked-receipts.mjs'),
   ()=>node('tests/semantic-evidence.mjs'),

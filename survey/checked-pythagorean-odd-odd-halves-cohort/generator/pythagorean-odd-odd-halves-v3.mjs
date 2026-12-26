@@ -1,0 +1,245 @@
+import '../tools/proofs.mjs'
+import {entries,request,vars,v,s,add,mul,eq,lt,le,neg,imp,impl,and,conj,all,every,exists,ex,gen,gens,intro,intros,mp,ap,pack,both,left,right,unpack,obtain,obtainAll,gap,witness,witnesses,via as via0,sym,rw,lemma,apply,use,have,spec,invoke,induct,absurd,cases,congr} from '../tools/calculus.mjs'
+import {refl,zero,fromEq,trans,plus,times,cancel,prev,succLe,opposite,conflict,strict,ne,ltLe,leLt,weaken,eqLE,convert,change,notLe,notLt,unsucc,plusLt,timesLt,cancelLt,cancelMulLt,posSucc,posPred,posMul} from '../tools/order.mjs'
+import {division as D,remainder as R,quotient as Q,modEq as M,coprime as C,gcd as G} from '../tools/graphs.mjs'
+import {divides as dvd,either,prime as Pr} from '../tools/sequence.mjs'
+import {pos,iff,forward,reverse,factor,addCan} from '../tools/divisibility.mjs'
+import {mulDivides,scaleDvd,unscaleDvd} from '../tools/scaling.mjs'
+import {ga,gb,intoG,commonOne,dividesThrough,dvdZero} from '../tools/euclid.mjs'
+import {mulCancel} from '../tools/mod-cancel.mjs'
+import {strongInduction,withPrime} from '../tools/prime-divisors.mjs'
+import {primeNu,primeSplit} from '../tools/prime.mjs'
+import {openR} from '../tools/division.mjs'
+import {mtrans,msym,changeM} from '../tools/modular.mjs'
+import {residuesEqual,readR,sameRemainder,remBound} from '../tools/mod-order.mjs'
+import {prover,saveResult} from '../tools/prover.mjs'
+import {resolve} from 'node:path'
+const via=(...xs)=>{if(xs.length<3||xs.length%2===0)throw Error('bad transitivity arity '+xs.length);return via0(...xs)};
+const [a,b,c,k,d,g,h,p,q,r,u,w,x,y,z,t]=vars('x y z k d g h prime q residue u v a b c tmp')
+const sq=x=>mul(x,x),P=(a,b,c)=>eq(add(sq(a),sq(b)),sq(c)); const sc=x=>mul(k,x)
+lemma('pt_zero',[],[],P(0,0,0),'ring');
+lemma('pt_comm',[a,b,c],[P(a,b,c)],P(b,a,c),via(add(sq(a),sq(b)),'ring','hyp'));
+lemma('pt_scale',[a,b,c,k],[P(a,b,c)],P(sc(a),sc(b),sc(c)),via(mul(sq(k),add(sq(a),sq(b))),'ring',mul(sq(k),sq(c)),rw(add(sq(a),sq(b)),sq(c),'hyp'),'ring'));
+const sqNZ=x=>ne(0,sq(x),posMul(x,x,pos(x),pos(x)));
+const sqNZ2=x=>intro(mp(eq(0,sq(x)),ne(0,sq(x),posMul(x,x,pos(x),pos(x))),sym()));
+lemma('pt_sq_nz',[a],[neg(eq(a,0))],neg(eq(sq(a),0)),sqNZ2(a));
+lemma('pt_unscale',[a,b,c,k],[neg(eq(k,0)),P(sc(a),sc(b),sc(c))],P(a,b,c),mulCancel(add(sq(a),sq(b)),sq(c),sq(k),via(add(sq(sc(a)),sq(sc(b))),'ring',sq(sc(c)),'hyp','ring'),apply('pt_sq_nz',[k])));
+lemma('pt_sq_zero',[a],[eq(sq(a),0)],eq(a,0),cases(eq(a,0),eq(a,0),'hyp',absurd(mp(eq(sq(a),0),apply('pt_sq_nz',[a]),'hyp'))));
+const leftZero=eqLE(sq(a),0,trans(sq(a),add(sq(a),sq(b)),0,witness(sq(b)),fromEq(add(sq(a),sq(b)),0,via(sq(0),'hyp','ring'))),zero(sq(a)));
+const rightZero=eqLE(sq(b),0,trans(sq(b),add(sq(a),sq(b)),0,witness(sq(a)),fromEq(add(sq(a),sq(b)),0,via(sq(0),'hyp','ring'))),zero(sq(b)));
+lemma('pt_zero_hypotenuse',[a,b],[P(a,b,0)],and(eq(a,0),eq(b,0)),both(apply('pt_sq_zero',[a],[leftZero]),apply('pt_sq_zero',[b],[rightZero])));
+lemma('pt_coprime_ne_zero',[a,b,c],[P(a,b,c),C(a,b)],neg(eq(c,0)),intro(have(P(a,b,0),change(t=>P(a,b,t),c,0,'hyp','hyp'),have(and(eq(a,0),eq(b,0)),apply('pt_zero_hypotenuse',[a,b]),mp(C(0,0),use('nat_not_coprime_zero_zero'),change(t=>C(t,0),a,0,left(eq(b,0)),change(t=>C(a,t),b,0,right(eq(a,0)),'hyp')))))));
+const twiceR=lt(r,2); const r1=eq(r,1);const r0=eq(r,0);
+const notOne=intro(mp(eq(r,1),'hyp',sym()));
+lemma('pt_bit_residue',[r],[twiceR],either(r0,r1),intro(cases(r1,r1,'hyp',absurd(conflict(r,2,'hyp',strict(1,r,pos(r),notOne))))));
+// A concrete remainder of 0 or 1 mod 2 gives the same square remainder mod 4.
+const sqMod=(e)=>openR(a,2,e,q,witnesses([0,e===0?sq(q):add(sq(q),q)],via(sq(add(mul(2,q),e)),rw(a,add(mul(2,q),e),sym()),'ring')),witness(1));
+lemma('pt_even_square',[a],[R(a,2,0)],M(4,sq(a),0),sqMod(0));
+lemma('pt_odd_square',[a],[R(a,2,1)],M(4,sq(a),1),sqMod(1));
+const natEqOfSmall=(a,b,p)=>apply('nat_mod_eq_eq_of_lt_of_lt',[4,a,b],[p,witness(4-a-1),witness(4-b-1)]);
+const smallerConflict=(a,b,p)=>mp(eq(a,b),ne(a,b,witness(b-a-1)),p);
+const notResidue2=e=>smallerConflict(e,2,natEqOfSmall(e,2,mtrans(4,e,sq(a),2,msym(4,sq(a),e,apply(e===0?'pt_even_square':'pt_odd_square',[a])),'hyp')));
+const useR=(e)=>change(t=>R(a,2,t),r,e,'hyp',apply('division_remainder',[a,2,q,r]));
+lemma('pt_sq_not_two',[a],[M(4,sq(a),2)],'bot',obtainAll([q,r],D(a,2,q,r),apply('division_total',[a,2],[witness(1)]),unpack([lt(r,2),eq(add(mul(2,q),r),a)],'hyp',cases('bot',r0,have(R(a,2,0),useR(0),notResidue2(0)),have(r1,mp(neg(r0),apply('pt_bit_residue',[r]),'hyp'),have(R(a,2,1),useR(1),notResidue2(1)))))));
+// parity of primitive triple. Here exactly the input remainders are supplied.
+const evenD=x=>openR(x,2,0,q,witness(q,via(add(mul(2,q),0),'ring','hyp')),witness(1));
+const oddBoth=apply('pt_sq_not_two',[c],[change(t=>M(4,t,2),add(sq(a),sq(b)),sq(c),'hyp',change(t=>M(4,add(sq(a),sq(b)),t),add(1,1),2,'ring',apply('nat_mod_eq_add',[4,sq(a),1,sq(b),1],[apply('pt_odd_square',[a]),apply('pt_odd_square',[b])])))]);
+const evenBoth=smallerConflict(1,2,sym(commonOne(a,b,2,evenD(a),evenD(b))));
+const alt=either(and(eq(r,0),eq(t,1)),and(eq(r,1),eq(t,0)));
+const first=both('hyp','hyp'),leftAlt=intro(absurd(mp(and(eq(r,0),eq(t,1)),'hyp',both('hyp','hyp'))));
+const er=(v,e)=>change(s=>R(v,2,s),v===a?r:t,e,'hyp','hyp');
+const case00=absurd(have(R(a,2,0),er(a,0),have(R(b,2,0),er(b,0),evenBoth)));
+const case11=absurd(have(R(a,2,1),er(a,1),have(R(b,2,1),er(b,1),oddBoth)));
+const ralt=apply('pt_bit_residue',[r],[left(eq(add(mul(2,q),r),a))]);
+const rrB=(v,res)=>openR(v,2,res,q,apply('pt_bit_residue',[res]),witness(1));
+lemma('pt_primitive_parity',[a,b,c,r,t],[P(a,b,c),C(a,b),R(a,2,r),R(b,2,t)],alt,
+  have(either(r0,r1),rrB(a,r),have(either(eq(t,0),eq(t,1)),rrB(b,t),
+    cases(alt,r0,cases(alt,eq(t,0),case00,intro(absurd(mp(and(eq(r,0),eq(t,1)),'hyp',both('hyp',mp(neg(eq(t,0)),'hyp')))))),
+      have(r1,mp(neg(r0),'hyp'),cases(alt,eq(t,0),intro(both('hyp','hyp')),have(eq(t,1),mp(neg(eq(t,0)),'hyp'),case11)))))));
+lemma('pt_sq_dvd',[d,a],[dvd(d,a)],dvd(sq(d),sq(a)),factor(d,a,u,witness(sq(u),via(sq(mul(d,u)),'ring',rw(mul(d,u),a,'hyp')))));
+const prop=A=>{const zz=v('squareRight');return all(zz,imp(dvd(sq(A),sq(zz)),dvd(A,zz)))};
+const squareStep=(A,ih)=>{
+ const zeroCase=have(dvd(0,sq(z)),change(t=>dvd(t,sq(z)),sq(A),0,via(sq(0),rw(A,0,'hyp'),'ring'),'hyp'),
+   have(eq(sq(z),0),apply('dvd_zero_left',[sq(z)]),witness(0,via(0,'ring',sym(apply('pt_sq_zero',[z]))))));
+ const oneCase=change(t=>dvd(t,z),1,A,sym(),use('one_divides',z));
+ const primeSquareDvd=dividesThrough(p,sq(A),sq(z),mulDivides(p,A,A),'hyp');
+ const pInZ=have(dvd(p,sq(z)),primeSquareDvd,cases(dvd(p,z),dvd(p,z),'hyp',primeSplit(p,z,z,'hyp','hyp')));
+ const uNZ=intro(mp(eq(A,0),'hyp',via(mul(p,u),sym(),mul(p,0),rw(u,0,'hyp'),'ring')));
+ const hh=left(all(x,imp(dvd(x,p),either(eq(x,1),eq(x,p)))),'hyp');
+ const uLT=change(t=>lt(u,t),mul(p,u),A,'hyp',change(t=>lt(t,mul(p,u)),mul(1,u),u,'ring',timesLt(1,p,u,u,hh,pos(u,uNZ),refl(u))));
+ const eqA=via(sq(mul(p,u)),rw(A,mul(p,u),sym()),'ring');
+ const eqZ=via(sq(mul(p,w)),rw(z,mul(p,w),sym()),'ring');
+ const scaled=change(t=>dvd(mul(sq(p),sq(u)),t),sq(z),mul(sq(p),sq(w)),eqZ,change(t=>dvd(t,sq(z)),sq(A),mul(sq(p),sq(u)),eqA,'hyp'));
+ const pNZ=ne(0,p,ltLe(0,1,p,witness(0),weaken(1,p,hh)));
+ const pNotZero=intro(mp(eq(0,p),pNZ,sym()));
+ const reduced=unscaleDvd(sq(p),sq(u),sq(w),scaled,apply('pt_sq_nz',[p],[pNotZero]));
+ const zz=v('smallerSquareArg');const rec=mp(dvd(sq(u),sq(w)),spec(zz,imp(dvd(sq(u),sq(zz)),dvd(u,zz)),w,ih(u,uLT)),reduced);
+ const lift=change(t=>dvd(A,t),mul(p,w),z,'hyp',change(t=>dvd(t,mul(p,w)),mul(p,u),A,'hyp',scaleDvd(p,u,w,rec)));
+ return gen(z,intro(cases(dvd(A,z),eq(A,0),zeroCase,cases(dvd(A,z),eq(A,1),oneCase,
+    withPrime(A,p,factor(p,A,u,have(dvd(p,z),pInZ,factor(p,z,w,lift))))))));
+};
+lemma('pt_square_dvd_cancel',[],[],all(d,prop(d)),strongInduction(prop,squareStep));
+const squareDv=(d,a,h)=>apply('pt_sq_dvd',[d,a],[h]);
+const gcdDvd=mp(dvd(sq(g),sq(c)),use('pt_square_dvd_cancel',g,c),change(t=>dvd(sq(g),t),add(sq(a),sq(b)),sq(c),'hyp',apply('dvd_add',[sq(g),sq(a),sq(b)],[squareDv(g,a,ga(a,b,g)),squareDv(g,b,gb(a,b,g))])));
+lemma('pt_gcd_dvd',[a,b,c,g],[P(a,b,c),G(a,b,g)],dvd(g,c),gcdDvd);
+const squareDvdA=apply('dvd_remove_right',[sq(d),sq(a),sq(b)],[squareDv(d,b,'hyp'),change(t=>dvd(sq(d),t),sq(c),add(sq(a),sq(b)),sym(),squareDv(d,c,'hyp'))]);
+const dA=mp(dvd(sq(d),sq(a)),use('pt_square_dvd_cancel',d,a),squareDvdA);
+lemma('pt_coprime_other',[a,b,c],[P(a,b,c),C(a,b)],C(b,c),gen(d,intros(2,commonOne(a,b,d,dA,'hyp'))));
+const [aP,an,bp,bn,cp,cn]=vars('aP an bp bn cp cn');
+const codeMul=([p,n],[q,m])=>[add(mul(p,q),mul(n,m)),add(mul(n,q),mul(p,m))];
+const codeEq=([p,n],[q,m])=>eq(add(p,m),add(n,q));
+const aa=[aP,an],bb=[bp,bn],cc=[cp,cn];
+lemma('pt_signed_mul_assoc',[aP,an,bp,bn,cp,cn],[],codeEq(codeMul(codeMul(aa,bb),cc),codeMul(aa,codeMul(bb,cc))),'ring');
+lemma('pt_signed_one_mul',[aP,an],[],codeEq(codeMul([1,0],aa),aa),'ring');
+const [m,n,vv]=vars('root1 root2 smallFactor');
+const FactSq=(a,b)=>{const [m,n]=vars('factorRoot1 factorRoot2');return exists([m,n],and(eq(a,sq(m)),eq(b,sq(n))))};
+const fsProp=A=>{const [bb,zz]=vars('otherFactor squareTarget');return every([bb,zz],impl(C(A,bb),eq(mul(A,bb),sq(zz)),FactSq(A,bb)))};
+const fsStep=(A,ih)=>{
+ const zeroFixed=witnesses([0,1],both(via(0,'hyp','ring'),via(1,commonOne(A,b,b,change(t=>dvd(b,t),0,A,sym(),dvdZero(b)),use('divides_self',b)),'ring')));
+ const oneCase=witnesses([1,z],both(via(1,'hyp','ring'),via(mul(A,b),rw(A,1,'hyp'),'hyp')));
+ const pNZero=intro(mp(eq(p,1),primeNu(p),'hyp'));
+ const pNZero2=intro(mp(eq(p,1),primeNu(p),commonOne(A,b,p,'hyp','hyp')));
+ const pInSq=change(t=>dvd(p,t),mul(A,b),sq(z),'hyp',mulDivides(p,A,b));
+ const pInZ=have(dvd(p,sq(z)),pInSq,cases(dvd(p,z),dvd(p,z),'hyp',primeSplit(p,z,z,'hyp','hyp')));
+ const pPositive=left(all(x,imp(dvd(x,p),either(eq(x,1),eq(x,p)))),'hyp');
+ const pNZ=intro(mp(eq(0,p),ne(0,p,ltLe(0,1,p,witness(0),weaken(1,p,pPositive))),sym()));
+ const eqUV=mulCancel(mul(u,b),mul(p,sq(w)),p,via(mul(mul(p,u),b),'ring',mul(A,b),rw(mul(p,u),A,'hyp'),sq(z),'hyp',sq(mul(p,w)),rw(z,mul(p,w),sym()),'ring'),pNZ);
+ const pInUV=witness(sq(w),sym(eqUV));
+ const pInU=have(dvd(p,mul(u,b)),pInUV,cases(dvd(p,u),dvd(p,u),'hyp',absurd(mp(dvd(p,b),pNZero2,primeSplit(p,u,b,'hyp','hyp')))));
+ const eqV=mulCancel(mul(vv,b),sq(w),p,via(mul(mul(p,vv),b),'ring',mul(u,b),rw(mul(p,vv),u,'hyp'),mul(p,sq(w)),eqUV,'ring'),pNZ);
+ const vInA=witness(sq(p),via(mul(p,mul(p,vv)),'ring',mul(p,u),rw(mul(p,vv),u,'hyp'),'hyp'));
+ const vC=apply('nat_coprime_of_dvd_left',[vv,A,b],[vInA,'hyp']);
+ const vNZ=intro(mp(eq(A,0),'hyp',via(mul(p,u),sym(),mul(p,mul(p,vv)),rw(u,mul(p,vv),sym()),mul(p,mul(p,0)),rw(vv,0,'hyp'),'ring')));
+ const vLTU=change(t=>lt(vv,t),mul(p,vv),u,'hyp',change(t=>lt(t,mul(p,vv)),mul(1,vv),vv,'ring',timesLt(1,p,vv,vv,pPositive,pos(vv,vNZ),refl(vv))));
+ const uLEA=change(t=>le(u,t),mul(p,u),A,'hyp',convert(u,mul(p,u),mul(1,u),mul(p,u),times(1,p,u,u,weaken(1,p,pPositive),refl(u))));
+ const vLTA=ltLe(vv,u,A,vLTU,uLEA);
+ const [xx,yy]=vars('indFactor indSquare');
+ const recur=invoke([xx,yy],[C(vv,xx),eq(mul(vv,xx),sq(yy))],FactSq(vv,xx),[b,w],[vC,eqV],ih(vv,vLTA));
+ const lift=obtainAll([m,n],and(eq(vv,sq(m)),eq(b,sq(n))),recur,unpack([eq(vv,sq(m)),eq(b,sq(n))],'hyp',witnesses([mul(p,m),n],both(via(mul(p,u),sym(),mul(p,mul(p,vv)),rw(u,mul(p,vv),sym()),mul(p,mul(p,sq(m))),rw(vv,sq(m),'hyp'),'ring'),'hyp'))));
+ return gens([b,z],intros(2,cases(FactSq(A,b),eq(A,0),zeroFixed,cases(FactSq(A,b),eq(A,1),oneCase,
+   withPrime(A,p,factor(p,A,u,have(dvd(p,z),pInZ,factor(p,z,w,have(dvd(p,u),pInU,factor(p,u,vv,lift))))))))));
+};
+const factorProof=strongInduction(fsProp,fsStep);function undef(t,path=[]){if(Array.isArray(t)){for(let i=0;i<t.length;i++){if(t[i]===undefined)console.error('undefined',path.concat(i),t[0]);else undef(t[i],path.concat(i))}}else if(t&&typeof t==='object'&&'args' in t)undef(t.args,path.concat(t.op))}; undef(factorProof);lemma('pt_coprime_square_factors',[],[],all(a,fsProp(a)),factorProof);
+// Binary residue arithmetic, including proof that the primitive hypotenuse is odd.
+const sqResidue2=(a,e)=>{
+ const m=msym(2,e,a,sameRemainder(a,2,e));
+ const ss=apply('nat_mod_eq_mul',[2,a,e,a,e],[m,m]);
+ const e0=change(t=>M(2,sq(a),sq(t)),e,0,'hyp',ss);
+ const e1=change(t=>M(2,sq(a),sq(t)),e,1,'hyp',ss);
+ const even=change(t=>M(2,sq(a),t),sq(0),e,via(0,'ring',sym()),e0);
+ const odd=change(t=>M(2,sq(a),t),sq(1),e,via(1,'ring',sym()),e1);
+ return cases(M(2,sq(a),e),eq(e,0),even,have(eq(e,1),mp(neg(eq(e,0)),apply('pt_bit_residue',[e],[remBound(a,2,e,witness(1))])),odd));
+};
+lemma('pt_square_mod_two',[a,r],[R(a,2,r)],M(2,sq(a),r),sqResidue2(a,r));
+const sumMod=change(t=>M(2,t,1),add(sq(a),sq(b)),sq(c),'hyp',change(t=>M(2,add(sq(a),sq(b)),t),add(0,1),1,'ring',apply('nat_mod_eq_add',[2,sq(a),0,sq(b),1],[apply('pt_square_mod_two',[a,0]),apply('pt_square_mod_two',[b,1])])));
+lemma('pt_odd_hypotenuse',[a,b,c,r],[P(a,b,c),R(a,2,0),R(b,2,1),R(c,2,r)],eq(r,1),apply('nat_mod_eq_eq_of_lt_of_lt',[2,r,1],[mtrans(2,r,sq(c),1,msym(2,sq(c),r,apply('pt_square_mod_two',[c,r])),sumMod),remBound(c,2,r,witness(1)),witness(0)]));
+const [A,B,H,V,AA,MM,NN]=vars('halfEven halfOdd halfHyp halfGap temp rootM rootN');
+const U=add(add(B,H),1),paramGoal=(a,b,c)=>{const [m,n]=vars('parameterM parameterN');return exists([m,n],conj(eq(a,mul(2,mul(m,n))),eq(add(b,sq(n)),sq(m)),eq(c,add(sq(m),sq(n))),C(m,n)))};
+const bLeC=apply('le_sqrt_of_square_le',[sq(c),b,c],[trans(sq(b),add(sq(a),sq(b)),sq(c),witness(sq(a)),fromEq(add(sq(a),sq(b)),sq(c),'hyp')),use('sqrt_square',c)]);
+const cLtB=change(t=>lt(t,b),add(mul(2,H),1),c,'hyp',change(t=>lt(add(mul(2,H),1),t),add(mul(2,B),1),b,'hyp',plusLt(mul(2,H),mul(2,B),1,1,
+ change(t=>lt(t,mul(2,B)),mul(H,2),mul(2,H),'ring',change(t=>lt(mul(H,2),t),mul(B,2),mul(2,B),'ring',timesLt(H,B,2,2,notLe(B,H),witness(1),refl(2)))),refl(1))));
+const bLeH=['dne',intro(conflict(c,b,cLtB,bLeC))];
+const sumUV=via(add(add(add(B,add(B,V)),1),V),rw(H,add(B,V),sym()),add(mul(2,add(B,V)),1),'ring',add(mul(2,H),1),rw(add(B,V),H,'hyp'),'hyp');
+const diffUV=via(add(V,add(mul(2,B),1)),rw(b,add(mul(2,B),1),sym()),add(add(B,add(B,V)),1),'ring',rw(add(B,V),H,'hyp'));
+const copp=gen(d,intros(2,commonOne(b,c,d,
+ apply('dvd_remove_left',[d,V,b],['hyp',change(t=>dvd(d,t),U,add(V,b),sym(diffUV),'hyp')]),
+ change(t=>dvd(d,t),add(U,V),c,sumUV,apply('dvd_add',[d,U,V])),'hyp')));
+const sqAEq=via(sq(add(mul(2,A),0)),rw(a,add(mul(2,A),0),sym()),'ring');
+const sqCEq=via(sq(add(mul(2,H),1)),rw(c,add(mul(2,H),1),sym()),sq(add(mul(2,add(B,V)),1)),rw(H,add(B,V),sym()),
+ add(sq(add(mul(2,B),1)),mul(4,mul(add(add(B,add(B,V)),1),V))),'ring',rw(add(mul(2,B),1),b,'hyp',rw(add(B,V),H,'hyp')));
+const bigEq=via(add(sq(b),sq(a)),rw(mul(4,sq(A)),sq(a),sym(sqAEq)),add(sq(a),sq(b)),'ring',sq(c),'hyp',sqCEq);
+const cancelFour=mulCancel(sq(A),mul(U,V),4,via(mul(4,sq(A)),'ring',mul(4,mul(U,V)),addCan(mul(4,sq(A)),mul(4,mul(U,V)),sq(b),bigEq),'ring'),intro(mp(eq(0,4),ne(0,4,witness(3)),sym())));
+const roots=invoke([AA,MM],[C(U,AA),eq(mul(U,AA),sq(MM))],FactSq(U,AA),[V,A],['hyp',sym(cancelFour)],use('pt_coprime_square_factors',U));
+const rootEq=via(mul(sq(m),sq(n)),'ring',mul(U,sq(n)),rw(sq(m),U,sym()),mul(U,V),rw(sq(n),V,sym()),sym(cancelFour));
+const sRoot=apply('sqrt_unique',[sq(A),mul(m,n),A],[change(t=>and(le(sq(mul(m,n)),t),lt(t,sq(s(mul(m,n))))),sq(mul(m,n)),sq(A),rootEq,use('sqrt_square',mul(m,n))),use('sqrt_square',A)]);
+const pCoprime=gen(d,intros(2,commonOne(U,V,d,change(t=>dvd(d,t),sq(m),U,sym(),mulDivides(d,m,m)),change(t=>dvd(d,t),sq(n),V,sym(),mulDivides(d,n,n)),'hyp')));
+const params=obtainAll([m,n],and(eq(U,sq(m)),eq(V,sq(n))),roots,unpack([eq(U,sq(m)),eq(V,sq(n))],'hyp',witnesses([m,n],pack(via(add(mul(2,A),0),sym(),mul(2,A),'ring',rw(A,mul(m,n),sym(sRoot))),via(add(b,V),rw(sq(n),V,sym()),add(V,b),'ring',U,diffUV,'hyp'),via(add(U,V),sym(sumUV),rw(U,sq(m),'hyp',rw(V,sq(n),'hyp'))),pCoprime))));
+const core=have(C(b,c),apply('pt_coprime_other',[a,b,c],['hyp','hyp']),gap(V,B,H,have(C(U,V),copp,params),bLeH));
+const cR=readR(c,2,r,change(t=>R(c,2,t),r,1,apply('pt_odd_hypotenuse',[a,b,c,r]),'hyp'));
+lemma('pt_primitive_parameters_even_odd',[a,b,c],[P(a,b,c),C(a,b),R(a,2,0),R(b,2,1)],paramGoal(a,b,c),
+ have(R(c,2,1),cR,openR(a,2,0,A,openR(b,2,1,B,openR(c,2,1,H,core,witness(1)),witness(1)),witness(1))));
+// Parity of the two recovered parameters follows from the odd leg.
+const pairParityGoal=either(and(eq(r,0),eq(t,1)),and(eq(r,1),eq(t,0)));
+const diffOddEq=eq(add(b,sq(n)),sq(m));
+const paramBoth=e=>{
+ const ms=apply('pt_square_mod_two',[m,e],[change(x=>R(m,2,x),r,e,'hyp','hyp')]);
+ const ns=apply('pt_square_mod_two',[n,e],[change(x=>R(n,2,x),t,e,'hyp','hyp')]);
+ const diff=change(x=>M(2,x,sq(n)),sq(m),add(b,sq(n)),sym(),mtrans(2,sq(m),e,sq(n),ms,msym(2,sq(n),e,ns)));
+ const bz=apply('nat_mod_eq_add_right_cancel_prime',[2,b,0,sq(n)],[change(x=>M(2,add(b,sq(n)),x),sq(n),add(0,sq(n)),'ring',diff)]);
+ const bo=msym(2,1,b,sameRemainder(b,2,1));
+ return mp(eq(0,1),ne(0,1,witness(0)),apply('nat_mod_eq_eq_of_lt_of_lt',[2,0,1],[mtrans(2,0,b,1,msym(2,b,0,bz),bo),witness(1),witness(0)]));
+};
+lemma('pt_parameter_parity',[m,n,b,r,t],[diffOddEq,R(b,2,1),R(m,2,r),R(n,2,t)],pairParityGoal,
+ have(either(eq(r,0),eq(r,1)),rrB(m,r),have(either(eq(t,0),eq(t,1)),rrB(n,t),
+ cases(pairParityGoal,eq(r,0),cases(pairParityGoal,eq(t,0),absurd(paramBoth(0)),intro(absurd(mp(and(eq(r,0),eq(t,1)),'hyp',both('hyp',mp(neg(eq(t,0)),'hyp')))))),
+ have(eq(r,1),mp(neg(eq(r,0)),'hyp'),cases(pairParityGoal,eq(t,0),intro(both('hyp','hyp')),have(eq(t,1),mp(neg(eq(t,0)),'hyp'),absurd(paramBoth(1)))))))));
+const dInA=change(t=>dvd(mul(g,d),t),mul(g,x),a,'hyp',scaleDvd(g,d,x,'hyp'));
+const dInB=change(t=>dvd(mul(g,d),t),mul(g,y),b,'hyp',scaleDvd(g,d,y,'hyp'));
+const gdG=intoG(a,b,g,mul(g,d),dInA,dInB);
+const toOne=unscaleDvd(g,d,1,change(t=>dvd(mul(g,d),t),g,mul(g,1),'ring',gdG),'hyp');
+lemma('pt_normalized_coprime',[a,b,g,x,y],[G(a,b,g),neg(eq(g,0)),eq(mul(g,x),a),eq(mul(g,y),b)],C(x,y),gen(d,intros(2,apply('dvd_one',[d],[toOne]))));
+const codeAdd=([p,n],[q,m])=>[add(p,q),add(n,m)];
+const codeNeg=([p,n])=>[n,p];
+const codeSq=x=>codeMul(x,x);
+const cm2=codeSq(aa),cn2=codeSq(bb),cdiff=codeAdd(cm2,codeNeg(cn2)),cprod=codeMul(codeMul([2,0],aa),bb),csum=codeAdd(cm2,cn2);
+lemma('pt_difference_square_identity',[a,b,d],[eq(add(b,d),a)],eq(add(sq(d),mul(4,mul(a,b))),sq(add(a,b))),
+ via(add(sq(d),mul(4,mul(add(b,d),b))),rw(a,add(b,d),sym()),sq(add(add(b,d),b)),'ring',rw(add(b,d),a,'hyp')));
+lemma('pt_twice_mul_square',[a,b],[],eq(sq(mul(2,mul(a,b))),mul(4,mul(sq(a),sq(b)))),'ring');
+lemma('pt_signed_neg_mul',[aP,an,bp,bn],[],codeEq(codeMul(codeNeg(aa),bb),codeNeg(codeMul(aa,bb))),'ring');
+const sqSame=apply('sqrt_unique',[sq(a),a,b],[use('sqrt_square',a),change(t=>and(le(sq(b),t),lt(t,sq(s(b)))),sq(b),sq(a),sym(),use('sqrt_square',b))]);
+lemma('pt_square_injective',[a,b],[eq(sq(a),sq(b))],eq(a,b),sqSame);
+// Primitive Euclidean parameter coprimality, proved by eliminating any common prime.
+const rDiff=eq(add(sq(n),d),sq(m));
+const no2Diff=(()=>{
+ const pD=apply('dvd_mod_eq_zero_nat',[2,d]);
+ const eqM=change(x=>M(2,x,t),add(sq(n),d),sq(m),'hyp',change(x=>M(2,add(sq(n),d),x),add(t,0),t,'ring',apply('nat_mod_eq_add',[2,sq(n),t,d,0],[apply('pt_square_mod_two',[n,t]),pD])));
+ return intro(mp(eq(r,t),'hyp',apply('nat_mod_eq_eq_of_lt_of_lt',[2,r,t],[mtrans(2,r,sq(m),t,msym(2,sq(m),r,apply('pt_square_mod_two',[m,r])),eqM),remBound(m,2,r,witness(1)),remBound(n,2,t,witness(1))])));
+})();
+lemma('pt_diff_not_two',[m,n,d,r,t],[rDiff,R(m,2,r),R(n,2,t),neg(eq(r,t))],neg(dvd(2,d)),no2Diff);
+const no2Sum=(()=>{
+ const m1=change(x=>M(2,add(sq(m),sq(n)),x),add(r,t),1,'hyp',apply('nat_mod_eq_add',[2,sq(m),r,sq(n),t],[apply('pt_square_mod_two',[m,r]),apply('pt_square_mod_two',[n,t])]));
+ const m0=apply('dvd_mod_eq_zero_nat',[2,add(sq(m),sq(n))]);
+ return intro(mp(eq(0,1),ne(0,1,witness(0)),apply('nat_mod_eq_eq_of_lt_of_lt',[2,0,1],[mtrans(2,0,add(sq(m),sq(n)),1,msym(2,add(sq(m),sq(n)),0,m0),m1),witness(1),witness(0)])));
+})();
+lemma('pt_sum_not_two',[m,n,r,t],[R(m,2,r),R(n,2,t),eq(add(r,t),1)],neg(dvd(2,add(sq(m),sq(n)))),no2Sum);
+const primeSq=(p,a,proof='hyp')=>cases(dvd(p,a),dvd(p,a),'hyp',primeSplit(p,a,a,'hyp',proof));
+const primeBound=left(all(x,imp(dvd(x,p),either(eq(x,1),eq(x,p)))),'hyp');
+const pIsTwo=eqLE(p,2,apply('dvd_le',[p,2],['hyp',intro(mp(eq(0,2),ne(0,2,witness(1)),sym()))]),primeBound);
+const contradictC=mp(eq(p,1),primeNu(p),commonOne(m,n,p));
+const mInN=primeSq(p,n,apply('dvd_remove_right',[p,sq(n),d],['hyp',change(x=>dvd(p,x),sq(m),add(sq(n),d),sym(),mulDivides(p,m,m))]));
+const nInM=primeSq(p,m,change(x=>dvd(p,x),add(sq(n),d),sq(m),'hyp',apply('dvd_add',[p,sq(n),d],[mulDivides(p,n,n),'hyp'])));
+const pInTwo=primeSplit(p,m,2,'hyp',change(x=>dvd(p,x),mul(2,m),mul(m,2),'ring',primeSplit(p,n,mul(2,m),'hyp',change(x=>dvd(p,x),mul(mul(2,m),n),mul(n,mul(2,m)),'ring','hyp'))));
+const p2Contr=mp(dvd(2,d),apply('pt_diff_not_two',[m,n,d,r,t]),change(x=>dvd(x,d),p,2,pIsTwo,'hyp'));
+const noCommonProd=gen(p,intros(3,cases('bot',dvd(p,m),have(dvd(p,n),mInN,contradictC),cases('bot',dvd(p,n),have(dvd(p,m),nInM,contradictC),have(dvd(p,2),pInTwo,p2Contr)))));
+lemma('pt_coprime_diff_prod',[m,n,d,r,t],[C(m,n),rDiff,R(m,2,r),R(n,2,t),neg(eq(r,t))],C(d,mul(mul(2,m),n)),apply('coprime_of_no_common_prime',[d,mul(mul(2,m),n)],[noCommonProd]));
+const sum=add(sq(m),sq(n));
+// Construct p|2*m² from p|sum and p|d using the given difference equation.
+const eq2m=via(add(sq(m),add(sq(n),d)),'ring',add(sq(m),sq(m)),rw(add(sq(n),d),sq(m),'hyp'),'ring');
+const eq2n=via(add(add(sq(n),d),sq(n)),'ring',rw(add(sq(n),d),sq(m),'hyp'));
+const p2m=change(x=>dvd(p,x),add(sum,d),mul(2,sq(m)),eq2m,apply('dvd_add',[p,sum,d]));
+const p2n=apply('dvd_remove_right',[p,mul(2,sq(n)),d],['hyp',change(x=>dvd(p,x),sum,add(mul(2,sq(n)),d),sym(eq2n),'hyp')]);
+const pNotTwo=intro(mp(dvd(2,sum),apply('pt_sum_not_two',[m,n,r,t]),change(x=>dvd(x,sum),p,2,pIsTwo,'hyp')));
+const pm=primeSq(p,m,primeSplit(p,2,sq(m),'hyp',p2m));
+const pn=primeSq(p,n,primeSplit(p,2,sq(n),'hyp',p2n));
+const noCommonSum=gen(p,intros(3,have(neg(dvd(p,2)),pNotTwo,have(dvd(p,m),pm,have(dvd(p,n),pn,contradictC)))));
+lemma('pt_coprime_diff_sum',[m,n,d,r,t],[C(m,n),rDiff,R(m,2,r),R(n,2,t),eq(add(r,t),1)],C(d,sum),apply('coprime_of_no_common_prime',[d,sum],[noCommonSum]));
+// Odd/odd parameters: the unsigned difference is divisible by four and sum by two.
+const oddSumMod=change(x=>M(2,sum,x),add(1,1),2,'ring',apply('nat_mod_eq_add',[2,sq(m),1,sq(n),1],[apply('pt_square_mod_two',[m,1]),apply('pt_square_mod_two',[n,1])]));
+const oddSumDvd=apply('mod_eq_zero_dvd',[2,sum],[mtrans(2,sum,2,0,oddSumMod,use('nat_modulus_mod_eq_zero',2))]);
+const oddSquareEq=mtrans(4,sq(m),1,sq(n),apply('pt_odd_square',[m]),msym(4,sq(n),1,apply('pt_odd_square',[n])));
+const oddDiffShift=change(x=>M(4,x,add(sq(n),0)),sq(m),add(sq(n),d),sym(),change(x=>M(4,sq(m),x),sq(n),add(sq(n),0),'ring',oddSquareEq));
+const oddDiffMod=apply('nat_mod_eq_add_left_cancel_prime',[4,d,0,sq(n)],[oddDiffShift]);
+lemma('pt_odd_odd_divisibility',[m,n,d],[rDiff,R(m,2,1),R(n,2,1)],and(dvd(2,sum),dvd(4,d)),both(oddSumDvd,apply('mod_eq_zero_dvd',[4,d],[oddDiffMod])));
+const [QH,SH,KK]=vars('halfDiff halfSum quarterDiff');
+const eQ=eq(mul(2,QH),d),eS=eq(mul(2,SH),sum);
+const twoNonzero=intro(mp(eq(0,2),ne(0,2,witness(1)),sym()));
+const Qeven=factor(4,d,KK,witness(KK,mulCancel(mul(2,KK),QH,2,via(mul(4,KK),'ring',d,'hyp',mul(2,QH),sym(),'ring'),twoNonzero)),right(dvd(2,sum),apply('pt_odd_odd_divisibility',[m,n,d])));
+const eqQS=mulCancel(add(QH,SH),sq(m),2,via(add(mul(2,QH),mul(2,SH)),'ring',add(d,sum),rw(mul(2,QH),d,'hyp',rw(mul(2,SH),sum,'hyp')),add(sq(m),add(sq(n),d)),'ring',add(sq(m),sq(m)),rw(add(sq(n),d),sq(m),'hyp'),'ring'),twoNonzero);
+const eqQn=mulCancel(add(QH,sq(n)),SH,2,via(add(mul(2,QH),mul(2,sq(n))),'ring',add(d,mul(2,sq(n))),rw(mul(2,QH),d,'hyp'),add(add(sq(n),d),sq(n)),'ring',sum,rw(add(sq(n),d),sq(m),'hyp'),mul(2,SH),sym(),'ring'),twoNonzero);
+const mp2=primeSq(p,m,change(x=>dvd(p,x),add(QH,SH),sq(m),eqQS,apply('dvd_add',[p,QH,SH])));
+const np2=primeSq(p,n,apply('dvd_remove_left',[p,QH,sq(n)],['hyp',change(x=>dvd(p,x),SH,add(QH,sq(n)),sym(eqQn),'hyp')]));
+const noHalfCommon=gen(p,intros(3,have(dvd(p,m),mp2,have(dvd(p,n),np2,contradictC))));
+lemma('pt_odd_odd_halves',[m,n,d,QH,SH],[C(m,n),R(m,2,1),R(n,2,1),rDiff,eQ,eS],and(dvd(2,QH),C(QH,SH)),both(Qeven,apply('coprime_of_no_common_prime',[QH,SH],[noHalfCommon])));
+const names=['pt_zero','pt_comm','pt_scale','pt_unscale','pt_sq_zero','pt_zero_hypotenuse','pt_coprime_ne_zero','pt_bit_residue','pt_even_square','pt_odd_square','pt_sq_not_two','pt_primitive_parity','pt_sq_dvd','pt_square_dvd_cancel','pt_gcd_dvd','pt_coprime_other','pt_signed_mul_assoc','pt_signed_one_mul','gcd_zero_left','pt_coprime_square_factors','pt_square_mod_two','pt_odd_hypotenuse','pt_primitive_parameters_even_odd','pt_parameter_parity','pt_normalized_coprime','pt_difference_square_identity','pt_twice_mul_square','pt_signed_neg_mul','pt_square_injective','pt_diff_not_two','pt_sum_not_two','pt_coprime_diff_prod','pt_coprime_diff_sum','pt_odd_odd_divisibility','pt_odd_odd_halves'];
+lemma('scope_pythagorean_odd_odd_halves',[],[],conj(...names.map(n=>{const e=entries.get(n);return every(e.xs,e.hs.reduceRight((r,h)=>imp(h,r),e.goal))})),pack(...names.map(n=>use(n))));
+const proof=request('scope_pythagorean_odd_odd_halves'),task=['pa',proof[1],'?'];if(process.argv.includes('--dump')){console.log(JSON.stringify(proof));process.exit(0)};console.log('claims',names.length,'bytes',JSON.stringify(proof).length);const worker=prover([]);try{const now=Date.now(),r=await worker.verify(task,proof,{receiptMode:'checked',checkerRevision:'0635186e36a48abecdb8b6631ecef31db10b353a'});if(!r.ok){console.log(JSON.stringify(r.trial.issues??r.trial));process.exitCode=1}else{saveResult(r,resolve(process.argv[2]));console.log('checked',Date.now()-now,'ms',r.evidence.verification.producerCommand,r.evidence.peanis)}}finally{await worker.close()}

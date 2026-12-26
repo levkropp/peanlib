@@ -1,0 +1,12 @@
+import {json,save,pretty} from '../../tools/environment.mjs';import{loadCatalog}from'../catalog.mjs';
+const p=json('.work/fin-functions/plans-replicate-exact.json')[0],P='Peanlib.TakeBoundaryExact.',rows=[];
+const add=(name,binders,host)=>rows.push({...p,name:'List.'+name,binders,normalizedType:null,rawFirst:true,normalizedOnly:false,host:P+host,polymorphic:true,takeBoundarySupport:true});
+add('take_eq_self_iff',['α','l','n'],'takeSelf certificate l n');
+add('take_self_eq_iff',['α','l','n'],'selfTake certificate l n');
+add('take_eq_left_iff',['α','l','r','n'],'takeLeft certificate l r n');
+add('left_eq_take_iff',['α','l','r','n'],'leftTake certificate l r n');
+add('take_one_drop_eq_of_lt_length',['α','l','n','h'],'takeOneDrop certificate l n h');
+add('cons_getElem_drop_succ',['α','l','n','h'],'dropGet certificate l n h');
+add('cons_get_drop_succ',['α','l','n'],'dropGetFin certificate l n');
+add("take_concat_get'",['α','l','n','h'],'takeConcat certificate l n h');
+const ns=new Set();for(const {decls}of loadCatalog().files.values())for(const[n,,k]of decls)if(k==='t')ns.add(n);console.log('uncatalogued',rows.filter(x=>!ns.has(x.name)).map(x=>x.name));save('.work/fin-functions/plans-take-boundary-exact.json',pretty(rows.filter(x=>ns.has(x.name))));

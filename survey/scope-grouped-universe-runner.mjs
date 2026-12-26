@@ -6,6 +6,8 @@ import {expectedLog} from '../tools/records.mjs'
 import {loadCatalog} from './catalog.mjs'
 import {checkout,environment} from './workspace.mjs'
 import {supplementalCoverage} from '../tools/scope-coverage.mjs'
+import {validateSupplementalAppend} from './supplemental-append-audit.mjs'
+import {planTypeProbe,observedProbeLog,parseObservedDeps} from './type-probe-plan.mjs'
 
 // A common immutable stock PA receipt and compiled producer, with separate
 // raw and normalized fresh import groups. Every entry gets its own source
@@ -17,13 +19,11 @@ export async function groupedCohort({stage,taskId,cohort,host,cases,description,
  const selected=cases.filter(([key])=>process.argv.length<4||process.argv.slice(3).includes(key));assert.ok(selected.length)
  const proofOf=key=>'Peanlib.ScopeListSum.scopeExact_'+key,proofs=selected.map(([key])=>proofOf(key))
  for(const f of ['task.json','proof.json','Replay.lean','evidence.json','Arithmetic.lean','arithmetic.json'])if(existsSync(join(stage,taskId,f)))copyFileSync(join(stage,taskId,f),join(batch,f))
- const comparison=host+'\nnamespace Peanlib.ScopeListSum\n'+selected.map(([key,source,type,body])=>'theorem scopeExact_'+key+' : '+type+' := by'+body+'\n').join('\n')+'\nend Peanlib.ScopeListSum\n'+proofs.map(p=>'#print axioms '+p+'\n').join('')
- writeFileSync(join(batch,'GroupedPort.lean'),comparison)
+ const baseComparison=host+'\nnamespace Peanlib.ScopeListSum\n'+selected.map(([key,source,type,body])=>'theorem scopeExact_'+key+' : '+type+' := by'+body+'\n').join('\n')+'\nend Peanlib.ScopeListSum\n'+proofs.map(p=>'#print axioms '+p+'\n').join('')
  const stock={...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''},mathlib=environment(checkout(),false),env={...mathlib,LEAN_PATH:batch+delimiter+mathlib.LEAN_PATH}
  const lean=(args,e)=>run('lean',args,{cwd:batch,env:e})
  // Recompile the current immutable source with current stock Lean, never trust a pre-existing cache.
  lean(['--root=.','-o','Replay.olean','Replay.lean'],stock)
- assert.equal(lean(['--root=.','-o','GroupedPort.olean','GroupedPort.lean'],env),expectedLog(proofs))
  const head='import GroupedPort\nimport Lean.Util.CollectAxioms\nopen Lean Meta Elab Command\nset_option linter.unusedVariables false\n'+`partial def peanlibSourceOccurs (env:Environment) (src:Name) (todo:List Name) (seen:NameSet:= {}) : Bool :=
   match todo with
   | [] => false
@@ -64,11 +64,29 @@ export async function groupedCohort({stage,taskId,cohort,host,cases,description,
 `:'')+`  IO.println (toJson rawDeps).compress
 #print axioms ${proof}
 `}
- const probe=head+selected.map(c=>auditBlock(c,'probe',[])).join('\n');writeFileSync(join(batch,'TypeProbe.lean'),probe)
- // The probe classifies modes; no exact credit from it. Both mode-specific
- // fresh files are separately executed, never mixing a typed-let and raw declaration.
- const probeLog=lean(['TypeProbe.lean'],env),probeLines=probeLog.trimEnd().split('\n');assert.equal(probeLines.length,selected.length*2)
- const deps=new Map(selected.map((c,i)=>{assert.equal(probeLines[2*i+1]+'\n',expectedLog([proofOf(c[0])]));return[c[0],JSON.parse(probeLines[2*i])]}))
+ // Optional inline classification only for new/uncredited sources.
+ // Existing comparison hashes remain exactly reproducible in legacy mode.
+ const requested=process.env.PEANLIB_INLINE_TYPE_PROBE==='1'
+ const existingTypeSources=requested?new Set([...json('sources/scope-evidence.json').entries.map(e=>e.source),...json('sources/comparisons.json').declarations.map(e=>e.name)]):new Set()
+ const plan=planTypeProbe({requested,host,sources:selected.map(c=>c[1]),existing:existingTypeSources,baseComparison,head,
+   probeBlocks:selected.map(c=>auditBlock(c,'probe',[])).join('\n')})
+ const comparison=plan.comparison
+ writeFileSync(join(batch,'GroupedPort.lean'),comparison)
+ const ordinaryPortLog=expectedLog(proofs)
+ const portLog=lean(['--root=.','-o','GroupedPort.olean','GroupedPort.lean'],env)
+ let separateProbeLog
+ if(!plan.inline){
+  assert.equal(portLog,ordinaryPortLog)
+  writeFileSync(join(batch,'TypeProbe.lean'),plan.probe)
+  separateProbeLog=lean(['TypeProbe.lean'],env)
+ }
+ const probeLog=observedProbeLog(plan,portLog,ordinaryPortLog,separateProbeLog)
+ if(plan.inline)writeFileSync(join(batch,'TypeProbe.inline.log'),probeLog)
+ // Classification does not confer exact credit. The following actual raw
+ // and normalized fresh imports, type/axiom checks and opaque-inclusive
+ // proof-source exclusion remain unchanged and mandatory.
+ const observed=parseObservedDeps(probeLog,proofs,expectedLog)
+ const deps=new Map(selected.map((c,i)=>[c[0],observed[i]]))
  const freshMeta=new Map()
  for(const mode of ['raw','normalized']){
   const group=selected.filter(c=>(deps.get(c[0]).length?'normalized':'raw')===mode);if(!group.length)continue
@@ -93,8 +111,12 @@ export async function groupedCohort({stage,taskId,cohort,host,cases,description,
   if(normalized){entry.normalizedType=type;Object.assign(exactImport,{normalized_type:type,fresh_import_report_path:rel(meta.reportName),fresh_import_report_sha256:sha(meta.report)})}
   console.log(source+' exact grouped; source dependencies '+JSON.stringify(rawDeps));return entry
  })
- const ledger=json('sources/scope-evidence.json'),empty=new Map(),base=supplementalCoverage(catalogue,empty,empty,ledger),existing=new Map(ledger.entries.map(e=>[e.source,e]))
- const fresh=entries.filter(e=>{const prev=existing.get(e.source);if(!prev)return true;assert.deepEqual(prev,e);return false}),merged=supplementalCoverage(catalogue,empty,empty,{...ledger,entries:[...ledger.entries,...fresh]});assert.equal(merged.exact.length,base.exact.length+fresh.length);assert.deepEqual(merged.pending,base.pending)
+ const ledger=json('sources/scope-evidence.json')
+ // Worker-only optional disjoint append audit. Full existing ledger is
+ // always verified; every additional artifact enters the same coverage
+ // validator. Independent full merged release validation is unchanged.
+ const {fresh}=validateSupplementalAppend({catalog:catalogue,ledger,entries,coverage:supplementalCoverage,
+   incremental:process.env.PEANLIB_INCREMENTAL_APPEND_AUDIT==='1'})
  writeFileSync(join(out,'evidence-fragment.json'),pretty({schemaVersion:ledger.schemaVersion,mathlibRevision:ledger.mathlibRevision,leanVersion:ledger.leanVersion,entries}))
  console.log(`${entries.length} exact shared receipt sources passed (${fresh.length} new)`)
 }

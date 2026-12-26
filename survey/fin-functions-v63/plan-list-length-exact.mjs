@@ -1,0 +1,13 @@
+import {json,save,pretty} from '../../tools/environment.mjs';import{loadCatalog}from'../catalog.mjs';
+const p=json('.work/fin-functions/plans-replicate-exact.json')[0],P='Peanlib.ListLengthExact.',rows=[];
+const add=(name,binders,host)=>rows.push({...p,name:'List.'+name,binders,normalizedType:null,rawFirst:true,normalizedOnly:false,host:P+host,polymorphic:true,listLengthSupport:true});
+add('length_pos_iff_ne_nil',['α','l'],'lenPos certificate l');
+add('exists_of_length_succ',['α','n','l','h'],'existsSucc certificate l n h');
+add('length_eq_succ_iff',['α','n','l'],'lenSucc certificate l n');
+add('length_injective_iff',['α'],'injLength certificate');
+add('length_injective',['α','inst'],'injLengthInst certificate');
+add('length_eq_two',['α','l'],'lenTwo certificate l');
+add("length_eq_two'",['α','l','h'],'lenTwoHead certificate l h');
+add('length_eq_three',['α','l'],'lenThree certificate l');
+add('length_eq_four',['α','l'],'lenFour certificate l');
+const ns=new Set();for(const {decls}of loadCatalog().files.values())for(const[n,,k]of decls)if(k==='t')ns.add(n);console.log('uncatalogued',rows.filter(x=>!ns.has(x.name)).map(x=>x.name));save('.work/fin-functions/plans-list-length-exact.json',pretty(rows.filter(x=>ns.has(x.name))));

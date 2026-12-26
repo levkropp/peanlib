@@ -1,0 +1,1 @@
+Audit-only correction: 23 previously credited Pythagorean source names were independently rerun with opaque-inclusive transitive proof-source exclusion and PA export reachability. All checks passed. Only fresh import audit source hashes changed; PA task, proof, standalone replay, source names, bridge and the total exact count remain unchanged. No additional source credit.

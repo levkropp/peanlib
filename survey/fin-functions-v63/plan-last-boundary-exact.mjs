@@ -1,0 +1,17 @@
+import {json,save,pretty} from '../../tools/environment.mjs';import{loadCatalog}from'../catalog.mjs';
+const p=json('.work/fin-functions/plans-list-length-exact.json')[0],P='Peanlib.LastBoundaryExact.',rows=[];
+const add=(name,binders,typ,host)=>rows.push({...p,name:'List.'+name,binders,normalizedType:typ,rawFirst:!typ,normalizedOnly:!!typ,host:P+host,polymorphic:true,takeBoundarySupport:true,lastBoundarySupport:true});
+const AT='∀ {α:Type u} ';
+add('drop_length_sub_one',['α','l','h'],null,'lastDrop certificate l h');
+add('getLast_append_of_right_ne_nil',['α','l','r','h'],AT+'(l r:List α) (h:r≠[]),(l++r).getLast ('+P+'appendNonempty l r h)=r.getLast h','appendLast certificate l r h');
+add('getLast_append_singleton',['α','a','l'],AT+'{a:α} (l:List α),(l++[a]).getLast ('+P+'appendNonempty l [a] (fun e=>nomatch e))=a','appendSingleton certificate l a');
+add("getLast_concat'",['α','a','l'],AT+'{a:α} (l:List α),(l.concat a).getLast ('+P+'concatNonempty l a)=a','concatLast certificate l a');
+add('dropLast_append_getLast',['α','l','h'],null,'dropLastAppend certificate l h');
+add('dropLast_append_getLast?',['α','l','a','h'],null,'dropLastAppendQ certificate l a h');
+add('getLast?_append_cons',['α','l','a','r'],null,'lastQAppendCons certificate l a r');
+add('getLast?_append_of_ne_nil',['α','l','r','h'],null,'lastQAppend certificate l r h');
+add('mem_getLast?_append_of_mem_getLast?',['α','l','r','a','h'],null,'memLastQAppend certificate l r a h');
+add('mem_dropLast_of_mem_of_ne_getLast',['α','l','a','h','hne'],AT+'{l:List α} {a:α} (h:a∈l),a≠l.getLast (fun e=>by subst l;nomatch h)→a∈l.dropLast','memDropLast certificate l a h hne');
+add('mem_dropLast_of_mem_of_ne_getLastD',['α','l','a','d','h','hne'],null,'memDropLastD certificate l a d h hne');
+add('mem_dropLast_of_mem_of_ne_getLast?',['α','l','a','h','hne'],null,'memDropLastQ certificate l a h hne');
+const ns=new Set();for(const {decls}of loadCatalog().files.values())for(const[n,,k]of decls)if(k==='t')ns.add(n);console.log('uncatalogued v1',rows.filter(x=>!ns.has(x.name)).map(x=>x.name));save('.work/fin-functions/plans-last-boundary-exact.json',pretty(rows.filter(x=>ns.has(x.name))));

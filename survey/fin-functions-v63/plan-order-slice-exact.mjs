@@ -1,0 +1,13 @@
+import {json,save,pretty} from '../../tools/environment.mjs';import{loadCatalog as defaultCatalog}from'../catalog.mjs';
+const p=json('.work/fin-functions/plans-prefix-relations-exact.json')[0],rows=[];
+const add=(name,binders,ns,host)=>rows.push({...p,name:'List.'+name,binders,normalizedType:null,rawFirst:true,normalizedOnly:false,host:'Peanlib.'+ns+'.'+host,polymorphic:true,lastBoundarySupport:true,prefixOrderSupport:true,sliceSublistSupport:true});
+for(const [name,host] of [['Prefix','prefixOrder'],['Suffix','suffixOrder'],['Infix','infixOrder']])add('instIsPartialOrderIs'+name,['α'],'PrefixOrderExact',host+' certificate');
+add('dropSlice_eq',['α','l','n','m'],'SliceSublistExact','sliceEq certificate l n m');
+add('dropSlice_sublist',['α','n','m','l'],'SliceSublistExact','sliceSublist certificate n m l');
+add('dropSlice_subset',['α','n','m','l'],'SliceSublistExact','sliceSubset certificate n m l');
+add('mem_of_mem_dropSlice',['α','n','m','l','a','h'],'SliceSublistExact','sliceMem certificate n m l a h');
+add('tail_subset',['α','l'],'SliceSublistExact','tailSubset certificate l');
+add('mem_of_mem_dropLast',['α','l','a','h'],'SliceSublistExact','dropLastMem certificate l a h');
+add('drop_take_append_drop',['α','l','m','n'],'SliceSublistExact','dropTakeAppend certificate l m n');
+add("drop_take_append_drop'",['α','l','m','n'],'SliceSublistExact','dropTakeAppendFlip certificate l m n');
+const catalog=process.env.PEANLIB_CATALOG_MODULE?(await import(process.env.PEANLIB_CATALOG_MODULE)).loadCatalog():defaultCatalog();const ns=new Set();for(const {decls}of catalog.files.values())for(const[n,,k]of decls)if(k==='t')ns.add(n);console.log('uncatalogued',rows.filter(x=>!ns.has(x.name)).map(x=>x.name));save('.work/fin-functions/plans-order-slice-exact.json',pretty(rows.filter(x=>ns.has(x.name))));
