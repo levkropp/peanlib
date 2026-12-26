@@ -1,0 +1,1092 @@
+[
+  {
+    "source": "PNat.count_factorMultiset",
+    "sourceKind": "theorem",
+    "encodingRoute": "positive-prime-multiset-concrete-list-count-divisibility-order-and-singleton-PA-graphs",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ (m:PNat) (p:CleanPrimes) (k:Nat), pDvd (pPow (primeToP p) k) m ↔ k≤primeCount p (factorPrimeList m)",
+    "arithmeticStatement": "PA complete least-factor search, reverse factor product trace, product member divisor induction and Euclidean prime occurrence induction and multiplication cancellation; see the immutable task and negative PA export for the exact arithmetic formula.",
+    "bridge": "Peanlib.PNatFactorCountExact.factorCount",
+    "bridgeFile": "survey/pnat-prime-multiset-count-order-singleton-exact/CountExact.lean",
+    "bridgeSHA256": "607f77764957a2f30da4fc5e13614166c99750c38c4542216b1a0a2dae9fb983",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/FactorView.lean",
+        "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/View.lean",
+        "sha256": "2e0b3ebc0e4e925ae577506ae76467dd324ef980f105d188289d1ee823a59139",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/Graph.lean",
+        "sha256": "6be537d327cf7ed18cca73d8eeb901ece56098ef21c2a0c4944c5321507e5ba4",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/Native.lean",
+        "sha256": "3a0c7a19e2d82e8fee1dd48db90afc02c86db87fcbe17f2e937114fd2fe389ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/Exact.lean",
+        "sha256": "9f81134fc6647f01986f224a37c0573d152d7959faa4438d27c0a8d64c9e5ba2",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-product/scope_primefactors_product/FiniteExact.lean",
+        "sha256": "68f8963f41ae4d5eb0e471465f2f299175aa1da3dbeb9fd791ef089b3d8d4882",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-product/scope_primefactors_product/Replay.lean",
+        "sha256": "0bbed416811617e34bcf5db9ceeaa2ac752e380cf14f1fd3b4f3419caf9de45c",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-prime-dvd/scope_primefactors_prime_dvd_mem/FiniteExact.lean",
+        "sha256": "4e12867be93f5e37b3a6fd3c4b6d5448317bd0891034ae02819a34f5f1bcaa2d",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-prime-dvd/scope_primefactors_prime_dvd_mem/Replay.lean",
+        "sha256": "aea16332373b4811c146494f9092cf405be6b8bfe3930e20c716bbd27baf6b31",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorProdReplay.lean",
+        "sha256": "853e563314a491a7c7fcf0dcd6f79f8018ceccfdf7de937f8fde5cfa39b724a4",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorProdExact.lean",
+        "sha256": "7f1a268c68d0f10e99957590845ce2130d839846c265e0706c9b583f42ceaa91",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorMemReplay.lean",
+        "sha256": "5c03c69d0f4e3cac13229960baf44b23e9c1618e1589728984a7198fb6f9a4ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorMemExact.lean",
+        "sha256": "2842b01ae091811d86853d83c1de283e8e69048c92731f55a2f57e00fec8d299",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/Factory.lean",
+        "sha256": "c1967ace5a4a4fab187edde27bafe3d4119a4db3f713c653fcefa23855d580d3",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-count/scope_primefactors_count_count_eq/FiniteExact.lean",
+        "sha256": "60a939face3d5a9a5482674f61d0ade785ff72259c2c108424b35b5e7485d1a2",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-count/scope_primefactors_count_count_eq/Replay.lean",
+        "sha256": "e8e6f3542a77064ea6cc4a291dcffb25e4930cc51b9ccb198d29807112f7a8c8",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-next/evidence/struct_07b46852ff86a3b3/GraphBridge.lean",
+        "sha256": "eee8a365e7f98e73d9ad111bfdf2b20113fa794f41ca481880d3812ffffb3339",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-next/evidence/struct_07b46852ff86a3b3/ExtraExactNormalized.lean",
+        "sha256": "2818fd7d36fcddcf0666292b8e5669803af37cba8ac1a5abdc12d14cb10f6867",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-next/evidence/struct_07b46852ff86a3b3/Replay.lean",
+        "sha256": "9e9ab698462b2eded163aeef98a522de6e74cdfb893c3ef33fcac5e7e5ad2e06",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-sublist/scope_primefactors_sublist_dvd/FiniteExact.lean",
+        "sha256": "b745d8341b949603453759c309ca65f4e218851078db872ecd36cf214d4ef5cb",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-sublist/scope_primefactors_sublist_dvd/Replay.lean",
+        "sha256": "3f22881f026d75d37f409deb5dea8d39de09c5b1cfb609a44d65ad32de29d026",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-subperm/scope_primefactors_subperm_dvd_of/FiniteExact.lean",
+        "sha256": "98a592383f969c66e3e935f1434e5949ff8ba2f2e294b25dc3941143cf1cad62",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-subperm/scope_primefactors_subperm_dvd_of/Replay.lean",
+        "sha256": "3f22881f026d75d37f409deb5dea8d39de09c5b1cfb609a44d65ad32de29d026",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-unique/scope_primefactors_unique_prime/FiniteExact.lean",
+        "sha256": "68237f77032fd9ff80aa795d9647f6d8795971a4c07c8601b8f2842b1703980d",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-unique/scope_primefactors_unique_prime/Replay.lean",
+        "sha256": "31b188b6baf036f5499306ae84061c010ea33ea32d924483d97723a364a8c584",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/CountView.lean",
+        "sha256": "aa5e9bc246a30e7acc331da43530c995425b783469f3dd2168097e931595580e",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorCountReplay.lean",
+        "sha256": "0539ef49676e3084c6dc24c9c335f6a034c0d2c38e7fb9f791a660512b0a14fa",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorCountExact.lean",
+        "sha256": "95e8a6476fa29cdb38f75ffa59ba051c5d42d2b1c02a724b3b274cc060863987",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorDvdReplay.lean",
+        "sha256": "7d05fa7069d17026010231c9858d673365358ea53471681ca4c3bb2249deeb37",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorDvdBridge.lean",
+        "sha256": "cef73b83f2262981d9e552b1adf4ecf19c850aac8f5fe80047bfc70798621793",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorDvdExact.lean",
+        "sha256": "2f1ae699c1eead6ff5789ad8e73d3393f690072c37919e87ed7993d414eed845",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/primefactors-count/scope_primefactors_count_count_eq/evidence.json",
+      "task_sha256": "4027e07654b32238c951773c59afbd9d25eb907a1f63b270550533f0778f3ed6",
+      "proof_sha256": "740a7ed20958b6e4f9c4d836dde56877b8eeda458a1c603152da4b892549a2fd",
+      "replay_sha256": "e8e6f3542a77064ea6cc4a291dcffb25e4930cc51b9ccb198d29807112f7a8c8",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.PNatFactorCountExact.factorCount",
+        "comparison_path": "survey/pnat-prime-multiset-count-order-singleton-exact/CountExact.lean",
+        "comparison_sha256": "607f77764957a2f30da4fc5e13614166c99750c38c4542216b1a0a2dae9fb983",
+        "fresh_import_path": "survey/pnat-prime-multiset-count-order-singleton-exact/Check_factorCount.lean",
+        "fresh_import_sha256": "23e5b6cf46a8d6efbc2768274c3284b1dbee6f26a78fd565f76f484c50f1b9d8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (m:PNat) (p:CleanPrimes) (k:Nat), pDvd (pPow (primeToP p) k) m ↔ k≤primeCount p (factorPrimeList m)",
+        "fresh_import_report_path": "survey/pnat-prime-multiset-count-order-singleton-exact/Check_factorCount.log",
+        "fresh_import_report_sha256": "0f94f51943436b444c400cc62a6c40181b22635529943785c44bd758c5d7f430"
+      }
+    }
+  },
+  {
+    "source": "PNat.factorMultiset_le_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "positive-prime-multiset-concrete-list-count-divisibility-order-and-singleton-PA-graphs",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {m n:PNat}, List.Subperm (factorPrimeList m) (factorPrimeList n) ↔ pDvd m n",
+    "arithmeticStatement": "PA complete least-factor search, reverse factor product trace, product member divisor induction and Euclidean prime occurrence induction and multiplication cancellation; see the immutable task and negative PA export for the exact arithmetic formula.",
+    "bridge": "Peanlib.PNatFactorOrderExact.factorLe",
+    "bridgeFile": "survey/pnat-prime-multiset-count-order-singleton-exact/OrderExact.lean",
+    "bridgeSHA256": "a3617064de48834e05a1e0eaa7395d30991ff6f38b5eed6acb44bfce159fc4ad",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/FactorView.lean",
+        "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/View.lean",
+        "sha256": "2e0b3ebc0e4e925ae577506ae76467dd324ef980f105d188289d1ee823a59139",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/Graph.lean",
+        "sha256": "6be537d327cf7ed18cca73d8eeb901ece56098ef21c2a0c4944c5321507e5ba4",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/Native.lean",
+        "sha256": "3a0c7a19e2d82e8fee1dd48db90afc02c86db87fcbe17f2e937114fd2fe389ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/Exact.lean",
+        "sha256": "9f81134fc6647f01986f224a37c0573d152d7959faa4438d27c0a8d64c9e5ba2",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-product/scope_primefactors_product/FiniteExact.lean",
+        "sha256": "68f8963f41ae4d5eb0e471465f2f299175aa1da3dbeb9fd791ef089b3d8d4882",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-product/scope_primefactors_product/Replay.lean",
+        "sha256": "0bbed416811617e34bcf5db9ceeaa2ac752e380cf14f1fd3b4f3419caf9de45c",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-prime-dvd/scope_primefactors_prime_dvd_mem/FiniteExact.lean",
+        "sha256": "4e12867be93f5e37b3a6fd3c4b6d5448317bd0891034ae02819a34f5f1bcaa2d",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-prime-dvd/scope_primefactors_prime_dvd_mem/Replay.lean",
+        "sha256": "aea16332373b4811c146494f9092cf405be6b8bfe3930e20c716bbd27baf6b31",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorProdReplay.lean",
+        "sha256": "853e563314a491a7c7fcf0dcd6f79f8018ceccfdf7de937f8fde5cfa39b724a4",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorProdExact.lean",
+        "sha256": "7f1a268c68d0f10e99957590845ce2130d839846c265e0706c9b583f42ceaa91",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorMemReplay.lean",
+        "sha256": "5c03c69d0f4e3cac13229960baf44b23e9c1618e1589728984a7198fb6f9a4ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorMemExact.lean",
+        "sha256": "2842b01ae091811d86853d83c1de283e8e69048c92731f55a2f57e00fec8d299",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/Factory.lean",
+        "sha256": "c1967ace5a4a4fab187edde27bafe3d4119a4db3f713c653fcefa23855d580d3",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-count/scope_primefactors_count_count_eq/FiniteExact.lean",
+        "sha256": "60a939face3d5a9a5482674f61d0ade785ff72259c2c108424b35b5e7485d1a2",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-count/scope_primefactors_count_count_eq/Replay.lean",
+        "sha256": "e8e6f3542a77064ea6cc4a291dcffb25e4930cc51b9ccb198d29807112f7a8c8",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-next/evidence/struct_07b46852ff86a3b3/GraphBridge.lean",
+        "sha256": "eee8a365e7f98e73d9ad111bfdf2b20113fa794f41ca481880d3812ffffb3339",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-next/evidence/struct_07b46852ff86a3b3/ExtraExactNormalized.lean",
+        "sha256": "2818fd7d36fcddcf0666292b8e5669803af37cba8ac1a5abdc12d14cb10f6867",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-next/evidence/struct_07b46852ff86a3b3/Replay.lean",
+        "sha256": "9e9ab698462b2eded163aeef98a522de6e74cdfb893c3ef33fcac5e7e5ad2e06",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-sublist/scope_primefactors_sublist_dvd/FiniteExact.lean",
+        "sha256": "b745d8341b949603453759c309ca65f4e218851078db872ecd36cf214d4ef5cb",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-sublist/scope_primefactors_sublist_dvd/Replay.lean",
+        "sha256": "3f22881f026d75d37f409deb5dea8d39de09c5b1cfb609a44d65ad32de29d026",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-subperm/scope_primefactors_subperm_dvd_of/FiniteExact.lean",
+        "sha256": "98a592383f969c66e3e935f1434e5949ff8ba2f2e294b25dc3941143cf1cad62",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-subperm/scope_primefactors_subperm_dvd_of/Replay.lean",
+        "sha256": "3f22881f026d75d37f409deb5dea8d39de09c5b1cfb609a44d65ad32de29d026",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-unique/scope_primefactors_unique_prime/FiniteExact.lean",
+        "sha256": "68237f77032fd9ff80aa795d9647f6d8795971a4c07c8601b8f2842b1703980d",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-unique/scope_primefactors_unique_prime/Replay.lean",
+        "sha256": "31b188b6baf036f5499306ae84061c010ea33ea32d924483d97723a364a8c584",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/CountView.lean",
+        "sha256": "aa5e9bc246a30e7acc331da43530c995425b783469f3dd2168097e931595580e",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/OrderView.lean",
+        "sha256": "23c8392b686e5d2421f5cf63d8db208a80cea0e0c1bb8eb3cd13e399d32d709a",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorSublistReplay.lean",
+        "sha256": "e6eed2b5b4b10ac4a5b4661fd62ce6302ad7061838bd2d1b24bc0c95131be8fa",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorSublistExact.lean",
+        "sha256": "04fa35d48ae750e0fdde4e781e878271ba3357059e7cdbd13195fe7c35ba2679",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorSubpermReplay.lean",
+        "sha256": "63726a3806db532f595476887374fc5a644f940d18b3f868fd16ad10ebc83f57",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorSubpermExact.lean",
+        "sha256": "b065074aef0499c367f9a666913e588f81928058bcc8b510355110b23b03636c",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/primefactors-subperm/scope_primefactors_subperm_dvd_of/evidence.json",
+      "task_sha256": "42438072f6633508bfa90df87a21f4ffccb73a703f0d2033cc185f996190ab49",
+      "proof_sha256": "9f354da73418b7eb414c717917b66f44cea6b602cafdae81726699667ca267d0",
+      "replay_sha256": "3f22881f026d75d37f409deb5dea8d39de09c5b1cfb609a44d65ad32de29d026",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.PNatFactorOrderExact.factorLe",
+        "comparison_path": "survey/pnat-prime-multiset-count-order-singleton-exact/OrderExact.lean",
+        "comparison_sha256": "a3617064de48834e05a1e0eaa7395d30991ff6f38b5eed6acb44bfce159fc4ad",
+        "fresh_import_path": "survey/pnat-prime-multiset-count-order-singleton-exact/Check_factorLe.lean",
+        "fresh_import_sha256": "cbd2adfe4d4b4b1879b8e98c3f25558f352c98863b09bdf239044744a6a16195",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {m n:PNat}, List.Subperm (factorPrimeList m) (factorPrimeList n) ↔ pDvd m n",
+        "fresh_import_report_path": "survey/pnat-prime-multiset-count-order-singleton-exact/Check_factorLe.log",
+        "fresh_import_report_sha256": "538df47d9239de10aca5fa85bdb42b1fab6b2252cfe22325364e16862a1667ce"
+      }
+    }
+  },
+  {
+    "source": "PNat.factorMultiset_ofPrime",
+    "sourceKind": "theorem",
+    "encodingRoute": "positive-prime-multiset-concrete-list-count-divisibility-order-and-singleton-PA-graphs",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ (p:CleanPrimes), (factorPrimeList (primeToP p):Multiset CleanPrimes)=([p]:Multiset CleanPrimes)",
+    "arithmeticStatement": "PA complete least-factor search, reverse factor product trace, product member divisor induction and Euclidean prime occurrence induction and multiplication cancellation; see the immutable task and negative PA export for the exact arithmetic formula.",
+    "bridge": "Peanlib.PNatFactorSingleExact.singleFactor",
+    "bridgeFile": "survey/pnat-prime-multiset-count-order-singleton-exact/SingleExact.lean",
+    "bridgeSHA256": "bacd4de57ff44fa10d87f10ba92ec5688324faf14801cffaefca761d260b29a6",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/FactorView.lean",
+        "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/View.lean",
+        "sha256": "2e0b3ebc0e4e925ae577506ae76467dd324ef980f105d188289d1ee823a59139",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/Graph.lean",
+        "sha256": "6be537d327cf7ed18cca73d8eeb901ece56098ef21c2a0c4944c5321507e5ba4",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/Native.lean",
+        "sha256": "3a0c7a19e2d82e8fee1dd48db90afc02c86db87fcbe17f2e937114fd2fe389ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/Exact.lean",
+        "sha256": "9f81134fc6647f01986f224a37c0573d152d7959faa4438d27c0a8d64c9e5ba2",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-product/scope_primefactors_product/FiniteExact.lean",
+        "sha256": "68f8963f41ae4d5eb0e471465f2f299175aa1da3dbeb9fd791ef089b3d8d4882",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-product/scope_primefactors_product/Replay.lean",
+        "sha256": "0bbed416811617e34bcf5db9ceeaa2ac752e380cf14f1fd3b4f3419caf9de45c",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-prime-dvd/scope_primefactors_prime_dvd_mem/FiniteExact.lean",
+        "sha256": "4e12867be93f5e37b3a6fd3c4b6d5448317bd0891034ae02819a34f5f1bcaa2d",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-prime-dvd/scope_primefactors_prime_dvd_mem/Replay.lean",
+        "sha256": "aea16332373b4811c146494f9092cf405be6b8bfe3930e20c716bbd27baf6b31",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorProdReplay.lean",
+        "sha256": "853e563314a491a7c7fcf0dcd6f79f8018ceccfdf7de937f8fde5cfa39b724a4",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorProdExact.lean",
+        "sha256": "7f1a268c68d0f10e99957590845ce2130d839846c265e0706c9b583f42ceaa91",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorMemReplay.lean",
+        "sha256": "5c03c69d0f4e3cac13229960baf44b23e9c1618e1589728984a7198fb6f9a4ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorMemExact.lean",
+        "sha256": "2842b01ae091811d86853d83c1de283e8e69048c92731f55a2f57e00fec8d299",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/Factory.lean",
+        "sha256": "c1967ace5a4a4fab187edde27bafe3d4119a4db3f713c653fcefa23855d580d3",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-count/scope_primefactors_count_count_eq/FiniteExact.lean",
+        "sha256": "60a939face3d5a9a5482674f61d0ade785ff72259c2c108424b35b5e7485d1a2",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-count/scope_primefactors_count_count_eq/Replay.lean",
+        "sha256": "e8e6f3542a77064ea6cc4a291dcffb25e4930cc51b9ccb198d29807112f7a8c8",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-next/evidence/struct_07b46852ff86a3b3/GraphBridge.lean",
+        "sha256": "eee8a365e7f98e73d9ad111bfdf2b20113fa794f41ca481880d3812ffffb3339",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-next/evidence/struct_07b46852ff86a3b3/ExtraExactNormalized.lean",
+        "sha256": "2818fd7d36fcddcf0666292b8e5669803af37cba8ac1a5abdc12d14cb10f6867",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-next/evidence/struct_07b46852ff86a3b3/Replay.lean",
+        "sha256": "9e9ab698462b2eded163aeef98a522de6e74cdfb893c3ef33fcac5e7e5ad2e06",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-sublist/scope_primefactors_sublist_dvd/FiniteExact.lean",
+        "sha256": "b745d8341b949603453759c309ca65f4e218851078db872ecd36cf214d4ef5cb",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-sublist/scope_primefactors_sublist_dvd/Replay.lean",
+        "sha256": "3f22881f026d75d37f409deb5dea8d39de09c5b1cfb609a44d65ad32de29d026",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-subperm/scope_primefactors_subperm_dvd_of/FiniteExact.lean",
+        "sha256": "98a592383f969c66e3e935f1434e5949ff8ba2f2e294b25dc3941143cf1cad62",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-subperm/scope_primefactors_subperm_dvd_of/Replay.lean",
+        "sha256": "3f22881f026d75d37f409deb5dea8d39de09c5b1cfb609a44d65ad32de29d026",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-unique/scope_primefactors_unique_prime/FiniteExact.lean",
+        "sha256": "68237f77032fd9ff80aa795d9647f6d8795971a4c07c8601b8f2842b1703980d",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-unique/scope_primefactors_unique_prime/Replay.lean",
+        "sha256": "31b188b6baf036f5499306ae84061c010ea33ea32d924483d97723a364a8c584",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/CountView.lean",
+        "sha256": "aa5e9bc246a30e7acc331da43530c995425b783469f3dd2168097e931595580e",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorSingleReplay.lean",
+        "sha256": "256c796fcebc254691d30b87e92195926fa6604d6f675abdcd4fea4866c02981",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorSingleExact.lean",
+        "sha256": "1a24f1cfbcb5c557756054f885c2d7668170061a11d9c9d69e9b8540eab328b4",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/primefactors-unique/scope_primefactors_unique_prime/evidence.json",
+      "task_sha256": "96f802c0a63d15d0ab9e16e2bde067e1b631ebddb2c9e86afaf0e923e63f7cad",
+      "proof_sha256": "936d05e83a49a11e4698246de98b7052f070290b682696e1f14f337978d25d09",
+      "replay_sha256": "31b188b6baf036f5499306ae84061c010ea33ea32d924483d97723a364a8c584",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.PNatFactorSingleExact.singleFactor",
+        "comparison_path": "survey/pnat-prime-multiset-count-order-singleton-exact/SingleExact.lean",
+        "comparison_sha256": "bacd4de57ff44fa10d87f10ba92ec5688324faf14801cffaefca761d260b29a6",
+        "fresh_import_path": "survey/pnat-prime-multiset-count-order-singleton-exact/Check_singleFactor.lean",
+        "fresh_import_sha256": "86e53c77d173f3f3cd16dc0d6c5dd7ea4af06f96a3b896e40d1cfdc0d0f544e8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (p:CleanPrimes), (factorPrimeList (primeToP p):Multiset CleanPrimes)=([p]:Multiset CleanPrimes)",
+        "fresh_import_report_path": "survey/pnat-prime-multiset-count-order-singleton-exact/Check_singleFactor.log",
+        "fresh_import_report_sha256": "40c79e61b757bb6c2d4b732a870684c50f70f1f7a0116d9c5cf06a259d5010f7"
+      }
+    }
+  },
+  {
+    "source": "PNat.factorMultiset_mono",
+    "sourceKind": "theorem",
+    "encodingRoute": "positive-prime-multiset-concrete-list-count-divisibility-order-and-singleton-PA-graphs",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {m n:PNat} (h:pDvd m n), List.Subperm (factorPrimeList m) (factorPrimeList n)",
+    "arithmeticStatement": "PA complete least-factor search, reverse factor product trace, product member divisor induction and Euclidean prime occurrence induction and multiplication cancellation; see the immutable task and negative PA export for the exact arithmetic formula.",
+    "bridge": "Peanlib.PNatFactorExtraExact.factorMono",
+    "bridgeFile": "survey/pnat-prime-multiset-count-order-singleton-exact/ExtraExact.lean",
+    "bridgeSHA256": "40b14267a83987b254380cf4bce9af4d4e9ce3afc8f71ba85d326d1c4e6c62ca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/FactorView.lean",
+        "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/View.lean",
+        "sha256": "2e0b3ebc0e4e925ae577506ae76467dd324ef980f105d188289d1ee823a59139",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/Graph.lean",
+        "sha256": "6be537d327cf7ed18cca73d8eeb901ece56098ef21c2a0c4944c5321507e5ba4",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/Native.lean",
+        "sha256": "3a0c7a19e2d82e8fee1dd48db90afc02c86db87fcbe17f2e937114fd2fe389ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/Exact.lean",
+        "sha256": "9f81134fc6647f01986f224a37c0573d152d7959faa4438d27c0a8d64c9e5ba2",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-product/scope_primefactors_product/FiniteExact.lean",
+        "sha256": "68f8963f41ae4d5eb0e471465f2f299175aa1da3dbeb9fd791ef089b3d8d4882",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-product/scope_primefactors_product/Replay.lean",
+        "sha256": "0bbed416811617e34bcf5db9ceeaa2ac752e380cf14f1fd3b4f3419caf9de45c",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-prime-dvd/scope_primefactors_prime_dvd_mem/FiniteExact.lean",
+        "sha256": "4e12867be93f5e37b3a6fd3c4b6d5448317bd0891034ae02819a34f5f1bcaa2d",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-prime-dvd/scope_primefactors_prime_dvd_mem/Replay.lean",
+        "sha256": "aea16332373b4811c146494f9092cf405be6b8bfe3930e20c716bbd27baf6b31",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorProdReplay.lean",
+        "sha256": "853e563314a491a7c7fcf0dcd6f79f8018ceccfdf7de937f8fde5cfa39b724a4",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorProdExact.lean",
+        "sha256": "7f1a268c68d0f10e99957590845ce2130d839846c265e0706c9b583f42ceaa91",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorMemReplay.lean",
+        "sha256": "5c03c69d0f4e3cac13229960baf44b23e9c1618e1589728984a7198fb6f9a4ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorMemExact.lean",
+        "sha256": "2842b01ae091811d86853d83c1de283e8e69048c92731f55a2f57e00fec8d299",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/Factory.lean",
+        "sha256": "c1967ace5a4a4fab187edde27bafe3d4119a4db3f713c653fcefa23855d580d3",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-count/scope_primefactors_count_count_eq/FiniteExact.lean",
+        "sha256": "60a939face3d5a9a5482674f61d0ade785ff72259c2c108424b35b5e7485d1a2",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-count/scope_primefactors_count_count_eq/Replay.lean",
+        "sha256": "e8e6f3542a77064ea6cc4a291dcffb25e4930cc51b9ccb198d29807112f7a8c8",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-next/evidence/struct_07b46852ff86a3b3/GraphBridge.lean",
+        "sha256": "eee8a365e7f98e73d9ad111bfdf2b20113fa794f41ca481880d3812ffffb3339",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-next/evidence/struct_07b46852ff86a3b3/ExtraExactNormalized.lean",
+        "sha256": "2818fd7d36fcddcf0666292b8e5669803af37cba8ac1a5abdc12d14cb10f6867",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-next/evidence/struct_07b46852ff86a3b3/Replay.lean",
+        "sha256": "9e9ab698462b2eded163aeef98a522de6e74cdfb893c3ef33fcac5e7e5ad2e06",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-sublist/scope_primefactors_sublist_dvd/FiniteExact.lean",
+        "sha256": "b745d8341b949603453759c309ca65f4e218851078db872ecd36cf214d4ef5cb",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-sublist/scope_primefactors_sublist_dvd/Replay.lean",
+        "sha256": "3f22881f026d75d37f409deb5dea8d39de09c5b1cfb609a44d65ad32de29d026",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-subperm/scope_primefactors_subperm_dvd_of/FiniteExact.lean",
+        "sha256": "98a592383f969c66e3e935f1434e5949ff8ba2f2e294b25dc3941143cf1cad62",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-subperm/scope_primefactors_subperm_dvd_of/Replay.lean",
+        "sha256": "3f22881f026d75d37f409deb5dea8d39de09c5b1cfb609a44d65ad32de29d026",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-unique/scope_primefactors_unique_prime/FiniteExact.lean",
+        "sha256": "68237f77032fd9ff80aa795d9647f6d8795971a4c07c8601b8f2842b1703980d",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-unique/scope_primefactors_unique_prime/Replay.lean",
+        "sha256": "31b188b6baf036f5499306ae84061c010ea33ea32d924483d97723a364a8c584",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/CountView.lean",
+        "sha256": "aa5e9bc246a30e7acc331da43530c995425b783469f3dd2168097e931595580e",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/OrderView.lean",
+        "sha256": "23c8392b686e5d2421f5cf63d8db208a80cea0e0c1bb8eb3cd13e399d32d709a",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/OrderExact.lean",
+        "sha256": "a3617064de48834e05a1e0eaa7395d30991ff6f38b5eed6acb44bfce159fc4ad",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorSublistReplay.lean",
+        "sha256": "e6eed2b5b4b10ac4a5b4661fd62ce6302ad7061838bd2d1b24bc0c95131be8fa",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorSublistExact.lean",
+        "sha256": "04fa35d48ae750e0fdde4e781e878271ba3357059e7cdbd13195fe7c35ba2679",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorSubpermReplay.lean",
+        "sha256": "63726a3806db532f595476887374fc5a644f940d18b3f868fd16ad10ebc83f57",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorSubpermExact.lean",
+        "sha256": "b065074aef0499c367f9a666913e588f81928058bcc8b510355110b23b03636c",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/primefactors-sublist/scope_primefactors_sublist_dvd/evidence.json",
+      "task_sha256": "42438072f6633508bfa90df87a21f4ffccb73a703f0d2033cc185f996190ab49",
+      "proof_sha256": "9f354da73418b7eb414c717917b66f44cea6b602cafdae81726699667ca267d0",
+      "replay_sha256": "3f22881f026d75d37f409deb5dea8d39de09c5b1cfb609a44d65ad32de29d026",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.PNatFactorExtraExact.factorMono",
+        "comparison_path": "survey/pnat-prime-multiset-count-order-singleton-exact/ExtraExact.lean",
+        "comparison_sha256": "40b14267a83987b254380cf4bce9af4d4e9ce3afc8f71ba85d326d1c4e6c62ca",
+        "fresh_import_path": "survey/pnat-prime-multiset-count-order-singleton-exact/Check_factorMono.lean",
+        "fresh_import_sha256": "a155c68d375f805f390bc3357b5999dce727f79a8be21a691ddf18841dc7e760",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {m n:PNat} (h:pDvd m n), List.Subperm (factorPrimeList m) (factorPrimeList n)",
+        "fresh_import_report_path": "survey/pnat-prime-multiset-count-order-singleton-exact/Check_factorMono.log",
+        "fresh_import_report_sha256": "29d4a3a24797c49e2d4b96be22de6147b780ca11e829d35540a7723d0bc6532f"
+      }
+    }
+  },
+  {
+    "source": "PrimeMultiset.prod_ofPrime",
+    "sourceKind": "theorem",
+    "encodingRoute": "positive-prime-multiset-concrete-list-count-divisibility-order-and-singleton-PA-graphs",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ (p:CleanPrimes), pProd [primeToP p]=primeToP p",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"ex\",[\"ex\",[\"and\",[\"and\",[\"lt\",[\"v\",2],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",0]]]],[\"ex\",[\"=\",[\"v\",2],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",4]],[\"v\",1]]]],[\"v\",3]]]]],[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",2]]]],[\"ex\",[\"=\",[\"v\",4],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"v\",1]]]]]]]]]]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",12]]]],[\"ex\",[\"=\",[\"v\",14],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",13]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",10]]]],[\"ex\",[\"=\",[\"v\",12],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",11]]]],[\"v\",1]]]]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]],[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",5]]]],[\"ex\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",6]]]],1]]]],[\"imp\",[\"and\",[\"lt\",1,[\"s\",[\"*\",[\"s\",0],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",0],[\"v\",4]]]],1]]]],[\"imp\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",8]]]],[\"ex\",[\"=\",[\"v\",10],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",9]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",12]]]],[\"ex\",[\"=\",[\"v\",14],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",13]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",1],[\"v\",0]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",8]]]],[\"ex\",[\"=\",[\"v\",10],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",3]]],[\"v\",9]]]],[\"*\",[\"v\",2],[\"v\",1]]]]]]]]]]]],[\"imp\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",5]],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",7]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",10]]]],[\"ex\",[\"=\",[\"v\",12],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",11]]]],[\"v\",1]]]]],[\"and\",[\"lt\",[\"*\",[\"v\",1],[\"v\",0]],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",2]]],[\"v\",6]]]],[\"ex\",[\"=\",[\"v\",8],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"s\",[\"v\",3]]],[\"v\",7]]]],[\"*\",[\"v\",2],[\"v\",1]]]]]]]]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",5]]]],[\"ex\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",6]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",4]]]],[\"v\",1]]]]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",4]],[\"imp\",[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",7]]]],[\"ex\",[\"=\",[\"v\",9],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",8]]]],[\"v\",2]]]]],[\"imp\",[\"and\",[\"lt\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",2]],[\"v\",5]]]],[\"ex\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",3]],[\"v\",6]]]],[\"v\",1]]]]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]],[\"iff\",[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",5]]]],[\"ex\",[\"=\",[\"v\",7],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",6]]]],[\"v\",2]]]]]]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"and\",[\"lt\",[\"v\",1],[\"s\",[\"*\",[\"s\",[\"v\",0]],[\"v\",3]]]],[\"ex\",[\"=\",[\"v\",5],[\"+\",[\"*\",[\"v\",0],[\"s\",[\"*\",[\"s\",[\"v\",1]],[\"v\",4]]]],[\"v\",2]]]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.PNatFactorExtraExact.singletonProd",
+    "bridgeFile": "survey/pnat-prime-multiset-count-order-singleton-exact/ExtraExact.lean",
+    "bridgeSHA256": "40b14267a83987b254380cf4bce9af4d4e9ce3afc8f71ba85d326d1c4e6c62ca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/FactorView.lean",
+        "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/View.lean",
+        "sha256": "2e0b3ebc0e4e925ae577506ae76467dd324ef980f105d188289d1ee823a59139",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/Graph.lean",
+        "sha256": "6be537d327cf7ed18cca73d8eeb901ece56098ef21c2a0c4944c5321507e5ba4",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/Native.lean",
+        "sha256": "3a0c7a19e2d82e8fee1dd48db90afc02c86db87fcbe17f2e937114fd2fe389ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-list-exact/evidence/Exact.lean",
+        "sha256": "9f81134fc6647f01986f224a37c0573d152d7959faa4438d27c0a8d64c9e5ba2",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-product/scope_primefactors_product/FiniteExact.lean",
+        "sha256": "68f8963f41ae4d5eb0e471465f2f299175aa1da3dbeb9fd791ef089b3d8d4882",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-product/scope_primefactors_product/Replay.lean",
+        "sha256": "0bbed416811617e34bcf5db9ceeaa2ac752e380cf14f1fd3b4f3419caf9de45c",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-prime-dvd/scope_primefactors_prime_dvd_mem/FiniteExact.lean",
+        "sha256": "4e12867be93f5e37b3a6fd3c4b6d5448317bd0891034ae02819a34f5f1bcaa2d",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-prime-dvd/scope_primefactors_prime_dvd_mem/Replay.lean",
+        "sha256": "aea16332373b4811c146494f9092cf405be6b8bfe3930e20c716bbd27baf6b31",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorProdReplay.lean",
+        "sha256": "853e563314a491a7c7fcf0dcd6f79f8018ceccfdf7de937f8fde5cfa39b724a4",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorProdExact.lean",
+        "sha256": "7f1a268c68d0f10e99957590845ce2130d839846c265e0706c9b583f42ceaa91",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorMemReplay.lean",
+        "sha256": "5c03c69d0f4e3cac13229960baf44b23e9c1618e1589728984a7198fb6f9a4ac",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/FactorMemExact.lean",
+        "sha256": "2842b01ae091811d86853d83c1de283e8e69048c92731f55a2f57e00fec8d299",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-factory-exact/Factory.lean",
+        "sha256": "c1967ace5a4a4fab187edde27bafe3d4119a4db3f713c653fcefa23855d580d3",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-count/scope_primefactors_count_count_eq/FiniteExact.lean",
+        "sha256": "60a939face3d5a9a5482674f61d0ade785ff72259c2c108424b35b5e7485d1a2",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-count/scope_primefactors_count_count_eq/Replay.lean",
+        "sha256": "e8e6f3542a77064ea6cc4a291dcffb25e4930cc51b9ccb198d29807112f7a8c8",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-next/evidence/struct_07b46852ff86a3b3/GraphBridge.lean",
+        "sha256": "eee8a365e7f98e73d9ad111bfdf2b20113fa794f41ca481880d3812ffffb3339",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-next/evidence/struct_07b46852ff86a3b3/ExtraExactNormalized.lean",
+        "sha256": "2818fd7d36fcddcf0666292b8e5669803af37cba8ac1a5abdc12d14cb10f6867",
+        "axioms": []
+      },
+      {
+        "path": "survey/nat-factorization-next/evidence/struct_07b46852ff86a3b3/Replay.lean",
+        "sha256": "9e9ab698462b2eded163aeef98a522de6e74cdfb893c3ef33fcac5e7e5ad2e06",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-sublist/scope_primefactors_sublist_dvd/FiniteExact.lean",
+        "sha256": "b745d8341b949603453759c309ca65f4e218851078db872ecd36cf214d4ef5cb",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-sublist/scope_primefactors_sublist_dvd/Replay.lean",
+        "sha256": "3f22881f026d75d37f409deb5dea8d39de09c5b1cfb609a44d65ad32de29d026",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-subperm/scope_primefactors_subperm_dvd_of/FiniteExact.lean",
+        "sha256": "98a592383f969c66e3e935f1434e5949ff8ba2f2e294b25dc3941143cf1cad62",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-subperm/scope_primefactors_subperm_dvd_of/Replay.lean",
+        "sha256": "3f22881f026d75d37f409deb5dea8d39de09c5b1cfb609a44d65ad32de29d026",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-unique/scope_primefactors_unique_prime/FiniteExact.lean",
+        "sha256": "68237f77032fd9ff80aa795d9647f6d8795971a4c07c8601b8f2842b1703980d",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/primefactors-unique/scope_primefactors_unique_prime/Replay.lean",
+        "sha256": "31b188b6baf036f5499306ae84061c010ea33ea32d924483d97723a364a8c584",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/CountView.lean",
+        "sha256": "aa5e9bc246a30e7acc331da43530c995425b783469f3dd2168097e931595580e",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/OrderView.lean",
+        "sha256": "23c8392b686e5d2421f5cf63d8db208a80cea0e0c1bb8eb3cd13e399d32d709a",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/OrderExact.lean",
+        "sha256": "a3617064de48834e05a1e0eaa7395d30991ff6f38b5eed6acb44bfce159fc4ad",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorSublistReplay.lean",
+        "sha256": "e6eed2b5b4b10ac4a5b4661fd62ce6302ad7061838bd2d1b24bc0c95131be8fa",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorSublistExact.lean",
+        "sha256": "04fa35d48ae750e0fdde4e781e878271ba3357059e7cdbd13195fe7c35ba2679",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorSubpermReplay.lean",
+        "sha256": "63726a3806db532f595476887374fc5a644f940d18b3f868fd16ad10ebc83f57",
+        "axioms": []
+      },
+      {
+        "path": "survey/pnat-prime-multiset-count-order-singleton-exact/FactorSubpermExact.lean",
+        "sha256": "b065074aef0499c367f9a666913e588f81928058bcc8b510355110b23b03636c",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/pnat-prime-multiset-list-exact/evidence/evidence.json",
+      "task_sha256": "46af1568cca812314eff476b0ac7255129aaee08dff4260b29d4dac1691a0715",
+      "proof_sha256": "238577c148036a904bb5cbb35162bb863e5abd5af9df78fea7fb7720355da217",
+      "replay_sha256": "0a5d179d8687db58fdce561de3eebfe6065720fc74f70e8976a282db308202e5",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.PNatFactorExtraExact.singletonProd",
+        "comparison_path": "survey/pnat-prime-multiset-count-order-singleton-exact/ExtraExact.lean",
+        "comparison_sha256": "40b14267a83987b254380cf4bce9af4d4e9ce3afc8f71ba85d326d1c4e6c62ca",
+        "fresh_import_path": "survey/pnat-prime-multiset-count-order-singleton-exact/Check_singletonProd.lean",
+        "fresh_import_sha256": "9b3b61d574367b08eac23573048e79ac0d2af38695680b478452349f32186507",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (p:CleanPrimes), pProd [primeToP p]=primeToP p",
+        "fresh_import_report_path": "survey/pnat-prime-multiset-count-order-singleton-exact/Check_singletonProd.log",
+        "fresh_import_report_sha256": "e87c6a7d2bfffbd6262ac80f881cb57b7882ea5b83eae136dea51a97bd80d3c5"
+      }
+    }
+  }
+]

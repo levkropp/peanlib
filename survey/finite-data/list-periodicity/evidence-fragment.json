@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "List.hasPeriod_iff_getElem?",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-periodicity",
+      "arithmeticStatement": "Native finite list periods established by PA indexed prefix/drop relations, modulo quotient/remainder and finite repetition, factor translation, and divisibility-based extension.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_period_5c97c2c229455e5c",
+      "bridgeFile": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+      "bridgeSHA256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_period_5c97c2c229455e5c",
+          "comparison_path": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+          "comparison_sha256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+          "fresh_import_path": "survey/finite-data/list-periodicity/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "904d019bdcd328081d6ccd569777f94d114c7c72b294cb552e4b078a1e1b25c5",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {p:Nat} {w:List α},w.HasPeriod p↔∀ i:Nat,i<w.length-p→w.rotGetOpt i=w.rotGetOpt (i+p)",
+          "fresh_import_report_path": "survey/finite-data/list-periodicity/receipt/ExactImport-period_5c97c2c229455e5c.log",
+          "fresh_import_report_sha256": "77eab19ea699a3ed356126443ba8d7295e61d5d92e91c87285e33e9f32128a45"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {p:Nat} {w:List α},w.HasPeriod p↔∀ i:Nat,i<w.length-p→w.rotGetOpt i=w.rotGetOpt (i+p)"
+    },
+    {
+      "source": "List.hasPeriod_zero",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-periodicity",
+      "arithmeticStatement": "Native finite list periods established by PA indexed prefix/drop relations, modulo quotient/remainder and finite repetition, factor translation, and divisibility-based extension.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_period_9bfbc399365602dc",
+      "bridgeFile": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+      "bridgeSHA256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_period_9bfbc399365602dc",
+          "comparison_path": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+          "comparison_sha256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+          "fresh_import_path": "survey/finite-data/list-periodicity/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "306e0085a229e116269714d1c0631d4d246b42e7e7f9076c7059ae3a39f32982",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.hasPeriod_of_length_le",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-periodicity",
+      "arithmeticStatement": "Native finite list periods established by PA indexed prefix/drop relations, modulo quotient/remainder and finite repetition, factor translation, and divisibility-based extension.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_period_27cce34251bb9404",
+      "bridgeFile": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+      "bridgeSHA256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_period_27cce34251bb9404",
+          "comparison_path": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+          "comparison_sha256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+          "fresh_import_path": "survey/finite-data/list-periodicity/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "306e0085a229e116269714d1c0631d4d246b42e7e7f9076c7059ae3a39f32982",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.hasPeriod_empty",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-periodicity",
+      "arithmeticStatement": "Native finite list periods established by PA indexed prefix/drop relations, modulo quotient/remainder and finite repetition, factor translation, and divisibility-based extension.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_period_e90f26dfdb6583d1",
+      "bridgeFile": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+      "bridgeSHA256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_period_e90f26dfdb6583d1",
+          "comparison_path": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+          "comparison_sha256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+          "fresh_import_path": "survey/finite-data/list-periodicity/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "306e0085a229e116269714d1c0631d4d246b42e7e7f9076c7059ae3a39f32982",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.HasPeriod.getElem?_mod",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-periodicity",
+      "arithmeticStatement": "Native finite list periods established by PA indexed prefix/drop relations, modulo quotient/remainder and finite repetition, factor translation, and divisibility-based extension.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_period_59f143212ad7d426",
+      "bridgeFile": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+      "bridgeSHA256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_period_59f143212ad7d426",
+          "comparison_path": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+          "comparison_sha256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+          "fresh_import_path": "survey/finite-data/list-periodicity/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "904d019bdcd328081d6ccd569777f94d114c7c72b294cb552e4b078a1e1b25c5",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} (p i:Nat) (w:List α),w.HasPeriod p→i<w.length→w.rotGetOpt (i%p)=w.rotGetOpt i",
+          "fresh_import_report_path": "survey/finite-data/list-periodicity/receipt/ExactImport-period_59f143212ad7d426.log",
+          "fresh_import_report_sha256": "770557096b02e2d412c16c4be726cab9046adccad7781b0d852a8df5f0daf1f5"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} (p i:Nat) (w:List α),w.HasPeriod p→i<w.length→w.rotGetOpt (i%p)=w.rotGetOpt i"
+    },
+    {
+      "source": "List.hasPeriod_iff_forall_getElem?_mod",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-list-periodicity",
+      "arithmeticStatement": "Native finite list periods established by PA indexed prefix/drop relations, modulo quotient/remainder and finite repetition, factor translation, and divisibility-based extension.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_period_cc0c464a43ba2f61",
+      "bridgeFile": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+      "bridgeSHA256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_period_cc0c464a43ba2f61",
+          "comparison_path": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+          "comparison_sha256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+          "fresh_import_path": "survey/finite-data/list-periodicity/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "904d019bdcd328081d6ccd569777f94d114c7c72b294cb552e4b078a1e1b25c5",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {α:Type u} {p:Nat} {w:List α},w.HasPeriod p↔∀ i:Nat,i<w.length→w.rotGetOpt i=w.rotGetOpt (i%p)",
+          "fresh_import_report_path": "survey/finite-data/list-periodicity/receipt/ExactImport-period_cc0c464a43ba2f61.log",
+          "fresh_import_report_sha256": "1128c3e57eb783f4d1c3f1acdb08352ccba8f4d9ade9256a6e877f4fdd6401d0"
+        }
+      },
+      "normalizedType": "∀ {α:Type u} {p:Nat} {w:List α},w.HasPeriod p↔∀ i:Nat,i<w.length→w.rotGetOpt i=w.rotGetOpt (i%p)"
+    },
+    {
+      "source": "List.HasPeriod.factor",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-periodicity",
+      "arithmeticStatement": "Native finite list periods established by PA indexed prefix/drop relations, modulo quotient/remainder and finite repetition, factor translation, and divisibility-based extension.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_period_ed0ffc8554d43f41",
+      "bridgeFile": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+      "bridgeSHA256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_period_ed0ffc8554d43f41",
+          "comparison_path": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+          "comparison_sha256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+          "fresh_import_path": "survey/finite-data/list-periodicity/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "306e0085a229e116269714d1c0631d4d246b42e7e7f9076c7059ae3a39f32982",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.HasPeriod.infix",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-periodicity",
+      "arithmeticStatement": "Native finite list periods established by PA indexed prefix/drop relations, modulo quotient/remainder and finite repetition, factor translation, and divisibility-based extension.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_period_4cd7bad5b1fe2741",
+      "bridgeFile": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+      "bridgeSHA256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_period_4cd7bad5b1fe2741",
+          "comparison_path": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+          "comparison_sha256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+          "fresh_import_path": "survey/finite-data/list-periodicity/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "306e0085a229e116269714d1c0631d4d246b42e7e7f9076c7059ae3a39f32982",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.HasPeriod.drop_prefix",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-periodicity",
+      "arithmeticStatement": "Native finite list periods established by PA indexed prefix/drop relations, modulo quotient/remainder and finite repetition, factor translation, and divisibility-based extension.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_period_40af54317911afe7",
+      "bridgeFile": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+      "bridgeSHA256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_period_40af54317911afe7",
+          "comparison_path": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+          "comparison_sha256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+          "fresh_import_path": "survey/finite-data/list-periodicity/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "306e0085a229e116269714d1c0631d4d246b42e7e7f9076c7059ae3a39f32982",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.HasPeriod.take_append",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-periodicity",
+      "arithmeticStatement": "Native finite list periods established by PA indexed prefix/drop relations, modulo quotient/remainder and finite repetition, factor translation, and divisibility-based extension.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_period_aa71af2b5b2c487b",
+      "bridgeFile": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+      "bridgeSHA256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_period_aa71af2b5b2c487b",
+          "comparison_path": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+          "comparison_sha256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+          "fresh_import_path": "survey/finite-data/list-periodicity/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "306e0085a229e116269714d1c0631d4d246b42e7e7f9076c7059ae3a39f32982",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "List.HasPeriod.drop_of_hasPeriod_add",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-list-periodicity",
+      "arithmeticStatement": "Native finite list periods established by PA indexed prefix/drop relations, modulo quotient/remainder and finite repetition, factor translation, and divisibility-based extension.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_period_335d8d14deedbb7c",
+      "bridgeFile": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+      "bridgeSHA256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_period_335d8d14deedbb7c",
+          "comparison_path": "survey/finite-data/list-periodicity/receipt/GroupedPort.lean",
+          "comparison_sha256": "5a61c9bab3f6e166877670bdbda344f36431b231ece7e22748df3292bbab692d",
+          "fresh_import_path": "survey/finite-data/list-periodicity/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "306e0085a229e116269714d1c0631d4d246b42e7e7f9076c7059ae3a39f32982",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    }
+  ]
+}

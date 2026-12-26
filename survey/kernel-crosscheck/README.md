@@ -527,3 +527,21 @@ are rejected. All 183 stock theorem audit lines independently reproduced and
 six archived lexical source hashes match. This demonstrates byte and closure
 binding, not proof typing, axiom-free environment acceptance, native execution
 correspondence or a production speed guarantee.
+
+[M54 source-parsed universe scope and exact cache checks](refinement-m54-stock-scope-cache/README.md)
+models accepted declaration-mode level queries from checked publication and
+fresh reset, proving the decoded universe parameter names belong to the exact
+published declaration parameter list. Full-key cache hits and the unused
+sentinel are distinguished; hash collision alone is not authority. The 35 new
+stock theorem audit lines independently rebuilt with the previously verified
+183 source-identical modules; the complete 218-line stock rebuild is archived.
+The logical model does not prove the actual native memory layout or compiler,
+nor the entire kernel's typing and consistency.
+
+[M55 constant use and universe substitution](refinement-m55-stock-constant-substitution/README.md)
+parses actual constant use restrictions, universe-list scope control, and
+substitution source operations. The logical model entails exact declaration,
+universe arity and safety conditions and proves universe substitution and
+full-key ID cache invariants. All 31 new stock audited theorems were independently
+rebuilt using the 218 byte-identical previously checked source facts. Full
+native readback, runtime execution and complete typed conversion remain open.
