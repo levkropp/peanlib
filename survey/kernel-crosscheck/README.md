@@ -435,3 +435,12 @@ Three matched runs show the current complete research pipeline slower
 than stock direct checks (median 10.265 vs 1.691 s and 37.033 vs 1.780 s).
 The native trace is only a small part; reusable soundness and compact
 kernel-evaluable checking are still necessary. No production speed claim.
+[M43 universal packed metadata and closure guard](refinement-m43-metadata/README.md)
+proves exact finite-width range decoding with conservative saturation and the
+closure-check implication across every supported expression and level shape.
+Twelve metatheorems were independently rebuilt in official stock Lean 4.33.1;
+standard Lean metatheory dependencies are disclosed. The source tie authenticates
+pinned slean code and reviewed constructor dispatch, but actual arena/readback
+agreement, publication invariants, complete native kernel rules and executable
+correspondence remain open. This is not a complete native checker proof or a
+production speed claim, and grants no Peanlib source coverage.

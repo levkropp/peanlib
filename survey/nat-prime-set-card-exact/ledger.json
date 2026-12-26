@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "Nat.primesBelow_card_eq_primeCounting'",
+      "sourceKind": "theorem",
+      "encodingRoute": "finite-prime-cardinality-PA-totality-independent-count-readings",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ (n:Nat), (primeList n).length=countBelow n",
+      "arithmeticStatement": "The standalone PA graph-totality certificate gives a coded prime prefix-count value for every n. Independently read that value into the list-filter cardinality and countP native computations, deriving equality at full original Finset cardinality type by kernel-defeq.",
+      "bridge": "Peanlib.PrimeCardExact.primesBelow_card_eq_primeCounting'",
+      "bridgeFile": "survey/nat-prime-set-card-exact/ExactPrimeCard.lean",
+      "bridgeSHA256": "e23801f479271592c42e3247fae7e17d60f61c5371205b0a7407b634fbc72aff",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/ExtraExactNormalized.lean",
+          "sha256": "90486771aa9f65306791400cd75ce5987b251d5613c3bed2c7f1d9ba7c1c08b4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/GraphBridge.lean",
+          "sha256": "c6dc3ea67101a0ac6e56f7c2e5243483baaee29114c036aa09334fcf23c58ad7",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/Replay.lean",
+          "sha256": "69fe67111b0ad3edbb3c00365971d97e675f05f5628f979c81c11cd58a59558c",
+          "axioms": []
+        },
+        {
+          "path": "survey/prime-count-graph-gateway/scope_prime_count_total/Replay.lean",
+          "sha256": "5d2f4aedd60816b3188eb3565e3d3d8ec623d5f6a6736234acb9a55d44ecbe90",
+          "axioms": []
+        }
+      ],
+      "graphSupport": [
+        {
+          "id": "scope_prime_count_total",
+          "task": "9cb758c23ea0fa16f76b239884bc90f51467fcda49d7d4f3ae01f7de7b21662e",
+          "replay": "5d2f4aedd60816b3188eb3565e3d3d8ec623d5f6a6736234acb9a55d44ecbe90"
+        },
+        {
+          "id": "scope_prime_count_unique",
+          "task": "04daf66601ba64224ca6db4d73c8079a7264653b78f0acf8b3dc02aa43ff01d8",
+          "replay": "bd0a6d50bf0da25f794cb25524531c6205692dc93b0431b06454ae3dc498ae75"
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/prime-count-graph-gateway/scope_prime_count_total/evidence.json",
+        "task_sha256": "9cb758c23ea0fa16f76b239884bc90f51467fcda49d7d4f3ae01f7de7b21662e",
+        "proof_sha256": "c8c8644d8a27a64d69481b7bf1b7f7254602e9a21610283facecbdc8cde52033",
+        "replay_sha256": "5d2f4aedd60816b3188eb3565e3d3d8ec623d5f6a6736234acb9a55d44ecbe90",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PrimeCardExact.primesBelow_card_eq_primeCounting'",
+          "comparison_path": "survey/nat-prime-set-card-exact/ExactPrimeCard.lean",
+          "comparison_sha256": "e23801f479271592c42e3247fae7e17d60f61c5371205b0a7407b634fbc72aff",
+          "fresh_import_path": "survey/nat-prime-set-card-exact/FreshCard_primesBelow_card_eq_primeCounting_prime.lean",
+          "fresh_import_sha256": "d0bcce9719c0197c7cf1cb497c205b47f1a2920fc133a918b646dbe83754db2c",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ (n:Nat), (primeList n).length=countBelow n",
+          "fresh_import_report_path": "survey/nat-prime-set-card-exact/FreshCard_primesBelow_card_eq_primeCounting_prime.log",
+          "fresh_import_report_sha256": "96847ce78fdb28bbb33e5ec2382eda9a286d4fe3df8419a7dedb9a695850cf99"
+        }
+      }
+    },
+    {
+      "source": "Nat.primesLE_card_eq_primeCounting",
+      "sourceKind": "theorem",
+      "encodingRoute": "finite-prime-cardinality-PA-totality-independent-count-readings",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ (n:Nat), (primeList (n+1)).length=countLE n",
+      "arithmeticStatement": "The standalone PA graph-totality certificate gives a coded prime prefix-count value for every n. Independently read that value into the list-filter cardinality and countP native computations, deriving equality at full original Finset cardinality type by kernel-defeq.",
+      "bridge": "Peanlib.PrimeCardExact.primesLE_card_eq_primeCounting",
+      "bridgeFile": "survey/nat-prime-set-card-exact/ExactPrimeCard.lean",
+      "bridgeSHA256": "e23801f479271592c42e3247fae7e17d60f61c5371205b0a7407b634fbc72aff",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/ExtraExactNormalized.lean",
+          "sha256": "90486771aa9f65306791400cd75ce5987b251d5613c3bed2c7f1d9ba7c1c08b4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/GraphBridge.lean",
+          "sha256": "c6dc3ea67101a0ac6e56f7c2e5243483baaee29114c036aa09334fcf23c58ad7",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/Replay.lean",
+          "sha256": "69fe67111b0ad3edbb3c00365971d97e675f05f5628f979c81c11cd58a59558c",
+          "axioms": []
+        },
+        {
+          "path": "survey/prime-count-graph-gateway/scope_prime_count_total/Replay.lean",
+          "sha256": "5d2f4aedd60816b3188eb3565e3d3d8ec623d5f6a6736234acb9a55d44ecbe90",
+          "axioms": []
+        }
+      ],
+      "graphSupport": [
+        {
+          "id": "scope_prime_count_total",
+          "task": "9cb758c23ea0fa16f76b239884bc90f51467fcda49d7d4f3ae01f7de7b21662e",
+          "replay": "5d2f4aedd60816b3188eb3565e3d3d8ec623d5f6a6736234acb9a55d44ecbe90"
+        },
+        {
+          "id": "scope_prime_count_unique",
+          "task": "04daf66601ba64224ca6db4d73c8079a7264653b78f0acf8b3dc02aa43ff01d8",
+          "replay": "bd0a6d50bf0da25f794cb25524531c6205692dc93b0431b06454ae3dc498ae75"
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/prime-count-graph-gateway/scope_prime_count_total/evidence.json",
+        "task_sha256": "9cb758c23ea0fa16f76b239884bc90f51467fcda49d7d4f3ae01f7de7b21662e",
+        "proof_sha256": "c8c8644d8a27a64d69481b7bf1b7f7254602e9a21610283facecbdc8cde52033",
+        "replay_sha256": "5d2f4aedd60816b3188eb3565e3d3d8ec623d5f6a6736234acb9a55d44ecbe90",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PrimeCardExact.primesLE_card_eq_primeCounting",
+          "comparison_path": "survey/nat-prime-set-card-exact/ExactPrimeCard.lean",
+          "comparison_sha256": "e23801f479271592c42e3247fae7e17d60f61c5371205b0a7407b634fbc72aff",
+          "fresh_import_path": "survey/nat-prime-set-card-exact/FreshCard_primesLE_card_eq_primeCounting.lean",
+          "fresh_import_sha256": "1bc77c0e34d4600f2f81893f931aa228f90462cdf7f0c6f7a88c62f85500c25c",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ (n:Nat), (primeList (n+1)).length=countLE n",
+          "fresh_import_report_path": "survey/nat-prime-set-card-exact/FreshCard_primesLE_card_eq_primeCounting.log",
+          "fresh_import_report_sha256": "b7ce81e8cf4a17db313202e09f82b6e7b5f2866b17c90df9759e7c5d46d78158"
+        }
+      }
+    }
+  ]
+}

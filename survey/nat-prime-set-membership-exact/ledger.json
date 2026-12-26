@@ -1,0 +1,1253 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "Nat.mem_primesBelow",
+      "sourceKind": "theorem",
+      "encodingRoute": "finite-primes-full-native-membership-list-range-PA-cut-composition",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {k n:Nat}, n∈primeList k ↔ n<k ∧ Peanlib.MathlibView.prime n",
+      "arithmeticStatement": "Published PA cut-law receipt (the range membership component) gives the exact finite prefix membership x<k; constructive prime-test/list-filter interpretation produces the full original finite prime set membership and inclusion theorem. No distinct arithmetic certificate per source is claimed.",
+      "bridge": "Peanlib.PrimeSetsExact.mem_primesBelow",
+      "bridgeFile": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+      "bridgeSHA256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangePAReplay.lean",
+          "sha256": "5990a8a9ef2dbb1f1fb248eb5ddd80b3957be4d2a43df8cc98d9c10b3e102017",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangeMembership.lean",
+          "sha256": "ca14a04b9d14439d891b5996ad5d3231fb2109baef0cb3bd301252be82abce53",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/Replay.lean",
+          "sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/ExtraExactNormalized.lean",
+          "sha256": "90486771aa9f65306791400cd75ce5987b251d5613c3bed2c7f1d9ba7c1c08b4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/GraphBridge.lean",
+          "sha256": "c6dc3ea67101a0ac6e56f7c2e5243483baaee29114c036aa09334fcf23c58ad7",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/Replay.lean",
+          "sha256": "69fe67111b0ad3edbb3c00365971d97e675f05f5628f979c81c11cd58a59558c",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/evidence.json",
+        "task_sha256": "e92695bb716b51dc8fe4170436563db620268005e4784b7489a3a5a3b0e8439d",
+        "proof_sha256": "e38d198a77956f3708098bb1756c23b2039200073d01d742fd2155ad52eddb4e",
+        "replay_sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PrimeSetsExact.mem_primesBelow",
+          "comparison_path": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+          "comparison_sha256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+          "fresh_import_path": "survey/nat-prime-set-membership-exact/Fresh_mem_primesBelow.lean",
+          "fresh_import_sha256": "2e049bc0a5897d82f312d1f3bc68112d278b0b7e7da769e31a0dd63642119fac",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {k n:Nat}, n∈primeList k ↔ n<k ∧ Peanlib.MathlibView.prime n",
+          "fresh_import_report_path": "survey/nat-prime-set-membership-exact/Fresh_mem_primesBelow.log",
+          "fresh_import_report_sha256": "1507ee106ca56dc686c04e6c4bf879c63270dd620ac44c375ac40ffdc3c52f7e"
+        }
+      }
+    },
+    {
+      "source": "Nat.mem_primesLE",
+      "sourceKind": "theorem",
+      "encodingRoute": "finite-primes-full-native-membership-list-range-PA-cut-composition",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {p n:Nat}, p∈primeList (n+1) ↔ p≤n ∧ Peanlib.MathlibView.prime p",
+      "arithmeticStatement": "Published PA cut-law receipt (the range membership component) gives the exact finite prefix membership x<k; constructive prime-test/list-filter interpretation produces the full original finite prime set membership and inclusion theorem. No distinct arithmetic certificate per source is claimed.",
+      "bridge": "Peanlib.PrimeSetsExact.mem_primesLE",
+      "bridgeFile": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+      "bridgeSHA256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangePAReplay.lean",
+          "sha256": "5990a8a9ef2dbb1f1fb248eb5ddd80b3957be4d2a43df8cc98d9c10b3e102017",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangeMembership.lean",
+          "sha256": "ca14a04b9d14439d891b5996ad5d3231fb2109baef0cb3bd301252be82abce53",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/Replay.lean",
+          "sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/ExtraExactNormalized.lean",
+          "sha256": "90486771aa9f65306791400cd75ce5987b251d5613c3bed2c7f1d9ba7c1c08b4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/GraphBridge.lean",
+          "sha256": "c6dc3ea67101a0ac6e56f7c2e5243483baaee29114c036aa09334fcf23c58ad7",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/Replay.lean",
+          "sha256": "69fe67111b0ad3edbb3c00365971d97e675f05f5628f979c81c11cd58a59558c",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/evidence.json",
+        "task_sha256": "e92695bb716b51dc8fe4170436563db620268005e4784b7489a3a5a3b0e8439d",
+        "proof_sha256": "e38d198a77956f3708098bb1756c23b2039200073d01d742fd2155ad52eddb4e",
+        "replay_sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PrimeSetsExact.mem_primesLE",
+          "comparison_path": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+          "comparison_sha256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+          "fresh_import_path": "survey/nat-prime-set-membership-exact/Fresh_mem_primesLE.lean",
+          "fresh_import_sha256": "2485834c2d29b9c6a7ab5e3d66262a600736f0809bd60f2594c9d2baa424cb2b",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {p n:Nat}, p∈primeList (n+1) ↔ p≤n ∧ Peanlib.MathlibView.prime p",
+          "fresh_import_report_path": "survey/nat-prime-set-membership-exact/Fresh_mem_primesLE.log",
+          "fresh_import_report_sha256": "ed41fc12be9554704549350dc279cce351535e523e98bc5d4238ed990a529a38"
+        }
+      }
+    },
+    {
+      "source": "Nat.prime_of_mem_primesBelow",
+      "sourceKind": "theorem",
+      "encodingRoute": "finite-primes-full-native-membership-list-range-PA-cut-composition",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {p n:Nat} (h:p∈primeList n), Peanlib.MathlibView.prime p",
+      "arithmeticStatement": "Published PA cut-law receipt (the range membership component) gives the exact finite prefix membership x<k; constructive prime-test/list-filter interpretation produces the full original finite prime set membership and inclusion theorem. No distinct arithmetic certificate per source is claimed.",
+      "bridge": "Peanlib.PrimeSetsExact.prime_of_mem_primesBelow",
+      "bridgeFile": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+      "bridgeSHA256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangePAReplay.lean",
+          "sha256": "5990a8a9ef2dbb1f1fb248eb5ddd80b3957be4d2a43df8cc98d9c10b3e102017",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangeMembership.lean",
+          "sha256": "ca14a04b9d14439d891b5996ad5d3231fb2109baef0cb3bd301252be82abce53",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/Replay.lean",
+          "sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/ExtraExactNormalized.lean",
+          "sha256": "90486771aa9f65306791400cd75ce5987b251d5613c3bed2c7f1d9ba7c1c08b4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/GraphBridge.lean",
+          "sha256": "c6dc3ea67101a0ac6e56f7c2e5243483baaee29114c036aa09334fcf23c58ad7",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/Replay.lean",
+          "sha256": "69fe67111b0ad3edbb3c00365971d97e675f05f5628f979c81c11cd58a59558c",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/evidence.json",
+        "task_sha256": "e92695bb716b51dc8fe4170436563db620268005e4784b7489a3a5a3b0e8439d",
+        "proof_sha256": "e38d198a77956f3708098bb1756c23b2039200073d01d742fd2155ad52eddb4e",
+        "replay_sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PrimeSetsExact.prime_of_mem_primesBelow",
+          "comparison_path": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+          "comparison_sha256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+          "fresh_import_path": "survey/nat-prime-set-membership-exact/Fresh_prime_of_mem_primesBelow.lean",
+          "fresh_import_sha256": "e40dc1b136d2f33b586ef824148cbfd4ce8675d68c31d64bbe43e58e0204febc",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {p n:Nat} (h:p∈primeList n), Peanlib.MathlibView.prime p",
+          "fresh_import_report_path": "survey/nat-prime-set-membership-exact/Fresh_prime_of_mem_primesBelow.log",
+          "fresh_import_report_sha256": "dcbfc3b00f5d967a910e63b4a543b5afe7ce0bc7f3eaae60044c5ac8a7d509ef"
+        }
+      }
+    },
+    {
+      "source": "Nat.prime_of_mem_primesLE",
+      "sourceKind": "theorem",
+      "encodingRoute": "finite-primes-full-native-membership-list-range-PA-cut-composition",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {p n:Nat} (h:p∈primeList (n+1)), Peanlib.MathlibView.prime p",
+      "arithmeticStatement": "Published PA cut-law receipt (the range membership component) gives the exact finite prefix membership x<k; constructive prime-test/list-filter interpretation produces the full original finite prime set membership and inclusion theorem. No distinct arithmetic certificate per source is claimed.",
+      "bridge": "Peanlib.PrimeSetsExact.prime_of_mem_primesLE",
+      "bridgeFile": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+      "bridgeSHA256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangePAReplay.lean",
+          "sha256": "5990a8a9ef2dbb1f1fb248eb5ddd80b3957be4d2a43df8cc98d9c10b3e102017",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangeMembership.lean",
+          "sha256": "ca14a04b9d14439d891b5996ad5d3231fb2109baef0cb3bd301252be82abce53",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/Replay.lean",
+          "sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/ExtraExactNormalized.lean",
+          "sha256": "90486771aa9f65306791400cd75ce5987b251d5613c3bed2c7f1d9ba7c1c08b4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/GraphBridge.lean",
+          "sha256": "c6dc3ea67101a0ac6e56f7c2e5243483baaee29114c036aa09334fcf23c58ad7",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/Replay.lean",
+          "sha256": "69fe67111b0ad3edbb3c00365971d97e675f05f5628f979c81c11cd58a59558c",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/evidence.json",
+        "task_sha256": "e92695bb716b51dc8fe4170436563db620268005e4784b7489a3a5a3b0e8439d",
+        "proof_sha256": "e38d198a77956f3708098bb1756c23b2039200073d01d742fd2155ad52eddb4e",
+        "replay_sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PrimeSetsExact.prime_of_mem_primesLE",
+          "comparison_path": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+          "comparison_sha256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+          "fresh_import_path": "survey/nat-prime-set-membership-exact/Fresh_prime_of_mem_primesLE.lean",
+          "fresh_import_sha256": "9988f1d97aeb7306fe4d141fc626f2ca1b958cd5415aba58cfb786877a50bf8d",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {p n:Nat} (h:p∈primeList (n+1)), Peanlib.MathlibView.prime p",
+          "fresh_import_report_path": "survey/nat-prime-set-membership-exact/Fresh_prime_of_mem_primesLE.log",
+          "fresh_import_report_sha256": "a211ee34523c6ef8215ae69a0691d318b10a45e3fbceb691a6bb61e804a5570b"
+        }
+      }
+    },
+    {
+      "source": "Nat.lt_of_mem_primesBelow",
+      "sourceKind": "theorem",
+      "encodingRoute": "finite-primes-full-native-membership-list-range-PA-cut-composition",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {p n:Nat} (h:p∈primeList n), p<n",
+      "arithmeticStatement": "Published PA cut-law receipt (the range membership component) gives the exact finite prefix membership x<k; constructive prime-test/list-filter interpretation produces the full original finite prime set membership and inclusion theorem. No distinct arithmetic certificate per source is claimed.",
+      "bridge": "Peanlib.PrimeSetsExact.lt_of_mem_primesBelow",
+      "bridgeFile": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+      "bridgeSHA256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangePAReplay.lean",
+          "sha256": "5990a8a9ef2dbb1f1fb248eb5ddd80b3957be4d2a43df8cc98d9c10b3e102017",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangeMembership.lean",
+          "sha256": "ca14a04b9d14439d891b5996ad5d3231fb2109baef0cb3bd301252be82abce53",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/Replay.lean",
+          "sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/ExtraExactNormalized.lean",
+          "sha256": "90486771aa9f65306791400cd75ce5987b251d5613c3bed2c7f1d9ba7c1c08b4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/GraphBridge.lean",
+          "sha256": "c6dc3ea67101a0ac6e56f7c2e5243483baaee29114c036aa09334fcf23c58ad7",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/Replay.lean",
+          "sha256": "69fe67111b0ad3edbb3c00365971d97e675f05f5628f979c81c11cd58a59558c",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/evidence.json",
+        "task_sha256": "e92695bb716b51dc8fe4170436563db620268005e4784b7489a3a5a3b0e8439d",
+        "proof_sha256": "e38d198a77956f3708098bb1756c23b2039200073d01d742fd2155ad52eddb4e",
+        "replay_sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PrimeSetsExact.lt_of_mem_primesBelow",
+          "comparison_path": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+          "comparison_sha256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+          "fresh_import_path": "survey/nat-prime-set-membership-exact/Fresh_lt_of_mem_primesBelow.lean",
+          "fresh_import_sha256": "e5426f2b0fa52a7195a42a96a3b10bd8a424e853e9bbb455dcdf4bdf8af10b92",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {p n:Nat} (h:p∈primeList n), p<n",
+          "fresh_import_report_path": "survey/nat-prime-set-membership-exact/Fresh_lt_of_mem_primesBelow.log",
+          "fresh_import_report_sha256": "a1b588045dce9b1aae543efc00889ec9331610059007324a9ae4e6c8112b6625"
+        }
+      }
+    },
+    {
+      "source": "Nat.le_of_mem_primesLE",
+      "sourceKind": "theorem",
+      "encodingRoute": "finite-primes-full-native-membership-list-range-PA-cut-composition",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {p n:Nat} (h:p∈primeList (n+1)), p≤n",
+      "arithmeticStatement": "Published PA cut-law receipt (the range membership component) gives the exact finite prefix membership x<k; constructive prime-test/list-filter interpretation produces the full original finite prime set membership and inclusion theorem. No distinct arithmetic certificate per source is claimed.",
+      "bridge": "Peanlib.PrimeSetsExact.le_of_mem_primesLE",
+      "bridgeFile": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+      "bridgeSHA256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangePAReplay.lean",
+          "sha256": "5990a8a9ef2dbb1f1fb248eb5ddd80b3957be4d2a43df8cc98d9c10b3e102017",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangeMembership.lean",
+          "sha256": "ca14a04b9d14439d891b5996ad5d3231fb2109baef0cb3bd301252be82abce53",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/Replay.lean",
+          "sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/ExtraExactNormalized.lean",
+          "sha256": "90486771aa9f65306791400cd75ce5987b251d5613c3bed2c7f1d9ba7c1c08b4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/GraphBridge.lean",
+          "sha256": "c6dc3ea67101a0ac6e56f7c2e5243483baaee29114c036aa09334fcf23c58ad7",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/Replay.lean",
+          "sha256": "69fe67111b0ad3edbb3c00365971d97e675f05f5628f979c81c11cd58a59558c",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/evidence.json",
+        "task_sha256": "e92695bb716b51dc8fe4170436563db620268005e4784b7489a3a5a3b0e8439d",
+        "proof_sha256": "e38d198a77956f3708098bb1756c23b2039200073d01d742fd2155ad52eddb4e",
+        "replay_sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PrimeSetsExact.le_of_mem_primesLE",
+          "comparison_path": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+          "comparison_sha256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+          "fresh_import_path": "survey/nat-prime-set-membership-exact/Fresh_le_of_mem_primesLE.lean",
+          "fresh_import_sha256": "8de5dc20e23c8ca387ac6ba8beec376a99a1e3b41a0cf706e91e500c8d8e4c3c",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {p n:Nat} (h:p∈primeList (n+1)), p≤n",
+          "fresh_import_report_path": "survey/nat-prime-set-membership-exact/Fresh_le_of_mem_primesLE.log",
+          "fresh_import_report_sha256": "1244415adfdaed8df6a10cb32e4ca21f998e3618b4bc3d34d3892f0ad16d55c5"
+        }
+      }
+    },
+    {
+      "source": "Nat.one_lt_of_mem_primesBelow",
+      "sourceKind": "theorem",
+      "encodingRoute": "finite-primes-full-native-membership-list-range-PA-cut-composition",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {p n:Nat} (h:p∈primeList n), 1<p",
+      "arithmeticStatement": "Published PA cut-law receipt (the range membership component) gives the exact finite prefix membership x<k; constructive prime-test/list-filter interpretation produces the full original finite prime set membership and inclusion theorem. No distinct arithmetic certificate per source is claimed.",
+      "bridge": "Peanlib.PrimeSetsExact.one_lt_of_mem_primesBelow",
+      "bridgeFile": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+      "bridgeSHA256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangePAReplay.lean",
+          "sha256": "5990a8a9ef2dbb1f1fb248eb5ddd80b3957be4d2a43df8cc98d9c10b3e102017",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangeMembership.lean",
+          "sha256": "ca14a04b9d14439d891b5996ad5d3231fb2109baef0cb3bd301252be82abce53",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/Replay.lean",
+          "sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/ExtraExactNormalized.lean",
+          "sha256": "90486771aa9f65306791400cd75ce5987b251d5613c3bed2c7f1d9ba7c1c08b4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/GraphBridge.lean",
+          "sha256": "c6dc3ea67101a0ac6e56f7c2e5243483baaee29114c036aa09334fcf23c58ad7",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/Replay.lean",
+          "sha256": "69fe67111b0ad3edbb3c00365971d97e675f05f5628f979c81c11cd58a59558c",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/evidence.json",
+        "task_sha256": "e92695bb716b51dc8fe4170436563db620268005e4784b7489a3a5a3b0e8439d",
+        "proof_sha256": "e38d198a77956f3708098bb1756c23b2039200073d01d742fd2155ad52eddb4e",
+        "replay_sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PrimeSetsExact.one_lt_of_mem_primesBelow",
+          "comparison_path": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+          "comparison_sha256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+          "fresh_import_path": "survey/nat-prime-set-membership-exact/Fresh_one_lt_of_mem_primesBelow.lean",
+          "fresh_import_sha256": "e7447d991eb94c095ec81675dcf928df3499ea9cfc6698bb9b8a218e09a2b881",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {p n:Nat} (h:p∈primeList n), 1<p",
+          "fresh_import_report_path": "survey/nat-prime-set-membership-exact/Fresh_one_lt_of_mem_primesBelow.log",
+          "fresh_import_report_sha256": "e0f7110197800105f68659a0bd904c5f29629484f588b2d9eac14a47f58c0390"
+        }
+      }
+    },
+    {
+      "source": "Nat.one_lt_of_mem_primesLE",
+      "sourceKind": "theorem",
+      "encodingRoute": "finite-primes-full-native-membership-list-range-PA-cut-composition",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {p n:Nat} (h:p∈primeList (n+1)), 1<p",
+      "arithmeticStatement": "Published PA cut-law receipt (the range membership component) gives the exact finite prefix membership x<k; constructive prime-test/list-filter interpretation produces the full original finite prime set membership and inclusion theorem. No distinct arithmetic certificate per source is claimed.",
+      "bridge": "Peanlib.PrimeSetsExact.one_lt_of_mem_primesLE",
+      "bridgeFile": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+      "bridgeSHA256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangePAReplay.lean",
+          "sha256": "5990a8a9ef2dbb1f1fb248eb5ddd80b3957be4d2a43df8cc98d9c10b3e102017",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangeMembership.lean",
+          "sha256": "ca14a04b9d14439d891b5996ad5d3231fb2109baef0cb3bd301252be82abce53",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/Replay.lean",
+          "sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/ExtraExactNormalized.lean",
+          "sha256": "90486771aa9f65306791400cd75ce5987b251d5613c3bed2c7f1d9ba7c1c08b4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/GraphBridge.lean",
+          "sha256": "c6dc3ea67101a0ac6e56f7c2e5243483baaee29114c036aa09334fcf23c58ad7",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/Replay.lean",
+          "sha256": "69fe67111b0ad3edbb3c00365971d97e675f05f5628f979c81c11cd58a59558c",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/evidence.json",
+        "task_sha256": "e92695bb716b51dc8fe4170436563db620268005e4784b7489a3a5a3b0e8439d",
+        "proof_sha256": "e38d198a77956f3708098bb1756c23b2039200073d01d742fd2155ad52eddb4e",
+        "replay_sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PrimeSetsExact.one_lt_of_mem_primesLE",
+          "comparison_path": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+          "comparison_sha256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+          "fresh_import_path": "survey/nat-prime-set-membership-exact/Fresh_one_lt_of_mem_primesLE.lean",
+          "fresh_import_sha256": "6a97bf2b7b9994b96b12cb0fe2a7dfe1dd18714c7e71ee9780aa17cf9409b9d9",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {p n:Nat} (h:p∈primeList (n+1)), 1<p",
+          "fresh_import_report_path": "survey/nat-prime-set-membership-exact/Fresh_one_lt_of_mem_primesLE.log",
+          "fresh_import_report_sha256": "39667f6acf223b5ce222f4c2a9e8fa5f9defbf9accc7032680486760e505900e"
+        }
+      }
+    },
+    {
+      "source": "Nat.two_le_of_mem_primesBelow",
+      "sourceKind": "theorem",
+      "encodingRoute": "finite-primes-full-native-membership-list-range-PA-cut-composition",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {p n:Nat} (h:p∈primeList n), 2≤p",
+      "arithmeticStatement": "Published PA cut-law receipt (the range membership component) gives the exact finite prefix membership x<k; constructive prime-test/list-filter interpretation produces the full original finite prime set membership and inclusion theorem. No distinct arithmetic certificate per source is claimed.",
+      "bridge": "Peanlib.PrimeSetsExact.two_le_of_mem_primesBelow",
+      "bridgeFile": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+      "bridgeSHA256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangePAReplay.lean",
+          "sha256": "5990a8a9ef2dbb1f1fb248eb5ddd80b3957be4d2a43df8cc98d9c10b3e102017",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangeMembership.lean",
+          "sha256": "ca14a04b9d14439d891b5996ad5d3231fb2109baef0cb3bd301252be82abce53",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/Replay.lean",
+          "sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/ExtraExactNormalized.lean",
+          "sha256": "90486771aa9f65306791400cd75ce5987b251d5613c3bed2c7f1d9ba7c1c08b4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/GraphBridge.lean",
+          "sha256": "c6dc3ea67101a0ac6e56f7c2e5243483baaee29114c036aa09334fcf23c58ad7",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/Replay.lean",
+          "sha256": "69fe67111b0ad3edbb3c00365971d97e675f05f5628f979c81c11cd58a59558c",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/evidence.json",
+        "task_sha256": "e92695bb716b51dc8fe4170436563db620268005e4784b7489a3a5a3b0e8439d",
+        "proof_sha256": "e38d198a77956f3708098bb1756c23b2039200073d01d742fd2155ad52eddb4e",
+        "replay_sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PrimeSetsExact.two_le_of_mem_primesBelow",
+          "comparison_path": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+          "comparison_sha256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+          "fresh_import_path": "survey/nat-prime-set-membership-exact/Fresh_two_le_of_mem_primesBelow.lean",
+          "fresh_import_sha256": "dd5dfe32b3d98585cf4f889006daf7d1f18093bba275a858beb8d7d2b47fd6f3",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {p n:Nat} (h:p∈primeList n), 2≤p",
+          "fresh_import_report_path": "survey/nat-prime-set-membership-exact/Fresh_two_le_of_mem_primesBelow.log",
+          "fresh_import_report_sha256": "dec2de629159ae89602d444d9dc16065be00216bf450bf165712346d735cf7fb"
+        }
+      }
+    },
+    {
+      "source": "Nat.two_le_of_mem_primesLE",
+      "sourceKind": "theorem",
+      "encodingRoute": "finite-primes-full-native-membership-list-range-PA-cut-composition",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {p n:Nat} (h:p∈primeList (n+1)), 2≤p",
+      "arithmeticStatement": "Published PA cut-law receipt (the range membership component) gives the exact finite prefix membership x<k; constructive prime-test/list-filter interpretation produces the full original finite prime set membership and inclusion theorem. No distinct arithmetic certificate per source is claimed.",
+      "bridge": "Peanlib.PrimeSetsExact.two_le_of_mem_primesLE",
+      "bridgeFile": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+      "bridgeSHA256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangePAReplay.lean",
+          "sha256": "5990a8a9ef2dbb1f1fb248eb5ddd80b3957be4d2a43df8cc98d9c10b3e102017",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangeMembership.lean",
+          "sha256": "ca14a04b9d14439d891b5996ad5d3231fb2109baef0cb3bd301252be82abce53",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/Replay.lean",
+          "sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/ExtraExactNormalized.lean",
+          "sha256": "90486771aa9f65306791400cd75ce5987b251d5613c3bed2c7f1d9ba7c1c08b4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/GraphBridge.lean",
+          "sha256": "c6dc3ea67101a0ac6e56f7c2e5243483baaee29114c036aa09334fcf23c58ad7",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/Replay.lean",
+          "sha256": "69fe67111b0ad3edbb3c00365971d97e675f05f5628f979c81c11cd58a59558c",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/evidence.json",
+        "task_sha256": "e92695bb716b51dc8fe4170436563db620268005e4784b7489a3a5a3b0e8439d",
+        "proof_sha256": "e38d198a77956f3708098bb1756c23b2039200073d01d742fd2155ad52eddb4e",
+        "replay_sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PrimeSetsExact.two_le_of_mem_primesLE",
+          "comparison_path": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+          "comparison_sha256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+          "fresh_import_path": "survey/nat-prime-set-membership-exact/Fresh_two_le_of_mem_primesLE.lean",
+          "fresh_import_sha256": "7f6ac97b31f68cb62ea4cbffe00c736f88ce3bd2f5297d95c3b5fa9d0b2aac43",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {p n:Nat} (h:p∈primeList (n+1)), 2≤p",
+          "fresh_import_report_path": "survey/nat-prime-set-membership-exact/Fresh_two_le_of_mem_primesLE.log",
+          "fresh_import_report_sha256": "dc74f6b31156041b96e3e57dd55bd4791c9719ad37f27b230fa03e176e36c017"
+        }
+      }
+    },
+    {
+      "source": "Nat.notMem_primesBelow",
+      "sourceKind": "theorem",
+      "encodingRoute": "finite-primes-full-native-membership-list-range-PA-cut-composition",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ (n:Nat), n∉primeList n",
+      "arithmeticStatement": "Published PA cut-law receipt (the range membership component) gives the exact finite prefix membership x<k; constructive prime-test/list-filter interpretation produces the full original finite prime set membership and inclusion theorem. No distinct arithmetic certificate per source is claimed.",
+      "bridge": "Peanlib.PrimeSetsExact.notMem_primesBelow",
+      "bridgeFile": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+      "bridgeSHA256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangePAReplay.lean",
+          "sha256": "5990a8a9ef2dbb1f1fb248eb5ddd80b3957be4d2a43df8cc98d9c10b3e102017",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangeMembership.lean",
+          "sha256": "ca14a04b9d14439d891b5996ad5d3231fb2109baef0cb3bd301252be82abce53",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/Replay.lean",
+          "sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/ExtraExactNormalized.lean",
+          "sha256": "90486771aa9f65306791400cd75ce5987b251d5613c3bed2c7f1d9ba7c1c08b4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/GraphBridge.lean",
+          "sha256": "c6dc3ea67101a0ac6e56f7c2e5243483baaee29114c036aa09334fcf23c58ad7",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/Replay.lean",
+          "sha256": "69fe67111b0ad3edbb3c00365971d97e675f05f5628f979c81c11cd58a59558c",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/evidence.json",
+        "task_sha256": "e92695bb716b51dc8fe4170436563db620268005e4784b7489a3a5a3b0e8439d",
+        "proof_sha256": "e38d198a77956f3708098bb1756c23b2039200073d01d742fd2155ad52eddb4e",
+        "replay_sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PrimeSetsExact.notMem_primesBelow",
+          "comparison_path": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+          "comparison_sha256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+          "fresh_import_path": "survey/nat-prime-set-membership-exact/Fresh_notMem_primesBelow.lean",
+          "fresh_import_sha256": "bd11a9d90bea94fc5b8f8047da266d53c9f678026a3f6363a3d9d720f30b46eb",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ (n:Nat), n∉primeList n",
+          "fresh_import_report_path": "survey/nat-prime-set-membership-exact/Fresh_notMem_primesBelow.log",
+          "fresh_import_report_sha256": "be87bf38b59972cbc79c7c5a3f5ddd9f2d5d500cc7ee1464138d680582d02f16"
+        }
+      }
+    },
+    {
+      "source": "Nat.notMem_primesLE",
+      "sourceKind": "theorem",
+      "encodingRoute": "finite-primes-full-native-membership-list-range-PA-cut-composition",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ (n:Nat), n+1∉primeList (n+1)",
+      "arithmeticStatement": "Published PA cut-law receipt (the range membership component) gives the exact finite prefix membership x<k; constructive prime-test/list-filter interpretation produces the full original finite prime set membership and inclusion theorem. No distinct arithmetic certificate per source is claimed.",
+      "bridge": "Peanlib.PrimeSetsExact.notMem_primesLE",
+      "bridgeFile": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+      "bridgeSHA256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangePAReplay.lean",
+          "sha256": "5990a8a9ef2dbb1f1fb248eb5ddd80b3957be4d2a43df8cc98d9c10b3e102017",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangeMembership.lean",
+          "sha256": "ca14a04b9d14439d891b5996ad5d3231fb2109baef0cb3bd301252be82abce53",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/Replay.lean",
+          "sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/ExtraExactNormalized.lean",
+          "sha256": "90486771aa9f65306791400cd75ce5987b251d5613c3bed2c7f1d9ba7c1c08b4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/GraphBridge.lean",
+          "sha256": "c6dc3ea67101a0ac6e56f7c2e5243483baaee29114c036aa09334fcf23c58ad7",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/Replay.lean",
+          "sha256": "69fe67111b0ad3edbb3c00365971d97e675f05f5628f979c81c11cd58a59558c",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/evidence.json",
+        "task_sha256": "e92695bb716b51dc8fe4170436563db620268005e4784b7489a3a5a3b0e8439d",
+        "proof_sha256": "e38d198a77956f3708098bb1756c23b2039200073d01d742fd2155ad52eddb4e",
+        "replay_sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PrimeSetsExact.notMem_primesLE",
+          "comparison_path": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+          "comparison_sha256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+          "fresh_import_path": "survey/nat-prime-set-membership-exact/Fresh_notMem_primesLE.lean",
+          "fresh_import_sha256": "de4c57c4f5033d8bc45eceff9bfa96c673d41aba333f952a66dd95c03c84252f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ (n:Nat), n+1∉primeList (n+1)",
+          "fresh_import_report_path": "survey/nat-prime-set-membership-exact/Fresh_notMem_primesLE.log",
+          "fresh_import_report_sha256": "ed61eef5821a429b80640ac1d04282890a035b93e8eccde0a4103368b9ba2f14"
+        }
+      }
+    },
+    {
+      "source": "Nat.primesBelow_mono",
+      "sourceKind": "theorem",
+      "encodingRoute": "finite-primes-full-native-membership-list-range-PA-cut-composition",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {n m:Nat}, n≤m → ∀ {p:Nat}, p∈primeList n → p∈primeList m",
+      "arithmeticStatement": "Published PA cut-law receipt (the range membership component) gives the exact finite prefix membership x<k; constructive prime-test/list-filter interpretation produces the full original finite prime set membership and inclusion theorem. No distinct arithmetic certificate per source is claimed.",
+      "bridge": "Peanlib.PrimeSetsExact.primesBelow_mono",
+      "bridgeFile": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+      "bridgeSHA256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangePAReplay.lean",
+          "sha256": "5990a8a9ef2dbb1f1fb248eb5ddd80b3957be4d2a43df8cc98d9c10b3e102017",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangeMembership.lean",
+          "sha256": "ca14a04b9d14439d891b5996ad5d3231fb2109baef0cb3bd301252be82abce53",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/Replay.lean",
+          "sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/ExtraExactNormalized.lean",
+          "sha256": "90486771aa9f65306791400cd75ce5987b251d5613c3bed2c7f1d9ba7c1c08b4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/GraphBridge.lean",
+          "sha256": "c6dc3ea67101a0ac6e56f7c2e5243483baaee29114c036aa09334fcf23c58ad7",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/Replay.lean",
+          "sha256": "69fe67111b0ad3edbb3c00365971d97e675f05f5628f979c81c11cd58a59558c",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/evidence.json",
+        "task_sha256": "e92695bb716b51dc8fe4170436563db620268005e4784b7489a3a5a3b0e8439d",
+        "proof_sha256": "e38d198a77956f3708098bb1756c23b2039200073d01d742fd2155ad52eddb4e",
+        "replay_sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PrimeSetsExact.primesBelow_mono",
+          "comparison_path": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+          "comparison_sha256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+          "fresh_import_path": "survey/nat-prime-set-membership-exact/Fresh_primesBelow_mono.lean",
+          "fresh_import_sha256": "20bc982dffcbbbc81bdb4f562da89de20b809eea85f061ded42df726676ab8cf",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {n m:Nat}, n≤m → ∀ {p:Nat}, p∈primeList n → p∈primeList m",
+          "fresh_import_report_path": "survey/nat-prime-set-membership-exact/Fresh_primesBelow_mono.log",
+          "fresh_import_report_sha256": "27d102e0180251b2e5f2ab653b7cd9c9bdb6a60d7b50fbd9d798ca7c1a784c23"
+        }
+      }
+    },
+    {
+      "source": "Nat.primesLE_mono",
+      "sourceKind": "theorem",
+      "encodingRoute": "finite-primes-full-native-membership-list-range-PA-cut-composition",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {n m:Nat}, n≤m → ∀ {p:Nat}, p∈primeList (n+1) → p∈primeList (m+1)",
+      "arithmeticStatement": "Published PA cut-law receipt (the range membership component) gives the exact finite prefix membership x<k; constructive prime-test/list-filter interpretation produces the full original finite prime set membership and inclusion theorem. No distinct arithmetic certificate per source is claimed.",
+      "bridge": "Peanlib.PrimeSetsExact.primesLE_mono",
+      "bridgeFile": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+      "bridgeSHA256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangePAReplay.lean",
+          "sha256": "5990a8a9ef2dbb1f1fb248eb5ddd80b3957be4d2a43df8cc98d9c10b3e102017",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-set-membership-exact/RangeMembership.lean",
+          "sha256": "ca14a04b9d14439d891b5996ad5d3231fb2109baef0cb3bd301252be82abce53",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/Replay.lean",
+          "sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/ExtraExactNormalized.lean",
+          "sha256": "90486771aa9f65306791400cd75ce5987b251d5613c3bed2c7f1d9ba7c1c08b4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/GraphBridge.lean",
+          "sha256": "c6dc3ea67101a0ac6e56f7c2e5243483baaee29114c036aa09334fcf23c58ad7",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-prime-count/evidence/struct_7f0b6793dfc24317/Replay.lean",
+          "sha256": "69fe67111b0ad3edbb3c00365971d97e675f05f5628f979c81c11cd58a59558c",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v49/evidence/natrange_e92695bb716b51dc/evidence.json",
+        "task_sha256": "e92695bb716b51dc8fe4170436563db620268005e4784b7489a3a5a3b0e8439d",
+        "proof_sha256": "e38d198a77956f3708098bb1756c23b2039200073d01d742fd2155ad52eddb4e",
+        "replay_sha256": "f3dbc7cc0a2f862e1e91246e8f7d81b8f04aa396593055b1cddec44107eafc10",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PrimeSetsExact.primesLE_mono",
+          "comparison_path": "survey/nat-prime-set-membership-exact/ExactPrimeSets.lean",
+          "comparison_sha256": "b1bbde16e701e46068e995c801522fafaa40fd5e38dd460c80aef648e9c7b691",
+          "fresh_import_path": "survey/nat-prime-set-membership-exact/Fresh_primesLE_mono.lean",
+          "fresh_import_sha256": "8169c0227ba0084debf1a7ebcb920931a2099f241dfe3e15de0b65cc342b4d2c",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {n m:Nat}, n≤m → ∀ {p:Nat}, p∈primeList (n+1) → p∈primeList (m+1)",
+          "fresh_import_report_path": "survey/nat-prime-set-membership-exact/Fresh_primesLE_mono.log",
+          "fresh_import_report_sha256": "e7e91c4f2e3953788cf1c6f8e28a515437eb0aa8827d5651962aa3f1e3666a57"
+        }
+      }
+    }
+  ]
+}

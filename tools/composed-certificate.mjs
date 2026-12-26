@@ -34,7 +34,7 @@ export function validateTargetRendering(source,target){
   else if(op==='all'){assert.equal(a.length,1);add('form','all',child(a[0],'form'))}
   else assert.fail('Unsupported independent core target row '+op)
  }
- const tm=t=>{if(Number.isSafeInteger(t)&&t>=0&&t<=255){let n=node('z');for(let i=0;i<t;i++)n=node('s',n);return n}assert.ok(Array.isArray(t));const [op,...a]=t;if(op==='v'){assert.ok(a.length===1&&Number.isSafeInteger(a[0])&&a[0]>=0);return node('v',a[0])}if(op==='s'){assert.equal(a.length,1);return node('s',tm(a[0]))}assert.ok((op==='+'||op==='*')&&a.length===2,'Unsupported expected target term');return node(op,tm(a[0]),tm(a[1]))}
+ const tm=t=>{if(Number.isSafeInteger(t)&&t>=0&&t<=255){let n=node('z');for(let i=0;i<t;i++)n=node('s',n);return n}assert.ok(Array.isArray(t));const [op,...a]=t;if(op==='v'){assert.ok(a.length===1&&Number.isSafeInteger(a[0])&&a[0]>=0);return node('v',a[0])}if(op==='s'){assert.equal(a.length,1);return node('s',tm(a[0]))}if(op==='pair'){assert.equal(a.length,2);const x=tm(a[0]),y=tm(a[1]),sum=node('+',x,y);return node('+',node('*',sum,sum),x)}assert.ok((op==='+'||op==='*')&&a.length===2,'Unsupported expected target term');return node(op,tm(a[0]),tm(a[1]))}
  const shift=t=>Number.isSafeInteger(t)?t:t[0]==='v'?['v',t[1]+1]:[t[0],...t.slice(1).map(shift)]
  const fm=f=>{if(f==='bot')return node('bot');assert.ok(Array.isArray(f),'Invalid expected target formula');const [op,...a]=f
   if(op==='='){assert.equal(a.length,2);return node('=',tm(a[0]),tm(a[1]))}
@@ -75,12 +75,28 @@ export function validateComposedCertificate(c,{readText=read,cache=new Map()}={}
  function visit(k){if(seen.has(k))return;assert.ok(Object.hasOwn(index,k)&&!active.has(k),label+' missing/cyclic dependency '+k);active.add(k);const d=index[k]
   assert.ok(Array.isArray(d.dependencyKeys)&&new Set(d.dependencyKeys).size===d.dependencyKeys.length,label+' invalid dependency keys '+k);for(const a of d.dependencyKeys)visit(a)
   const task=get(d.task_path,d.task_sha256),proof=get(d.proof_path,d.proof_sha256),replay=get(d.replay_path,d.replay_sha256),receipt=JSON.parse(get(d.evidence_path))
-  assertReceiptRevision(receipt,label+' component '+k);assert.equal(receipt.theory,'pa');assert.equal(receipt.receiptSchema,d.receiptSchema);assert.equal(receipt.peanis,d.checkerRevision);assert.equal(receipt.verification.producerCommand,d.producerCommand)
+  assertReceiptRevision(receipt,label+' component '+k);assert.equal(receipt.theory,'pa');assert.equal(receipt.receiptSchema??null,d.receiptSchema??null);assert.equal(receipt.peanis,d.checkerRevision);assert.equal(receipt.verification.producerCommand??null,d.producerCommand??null)
   const end=replay.indexOf('\nend Replay\n');assert.ok(end>0,label+' missing Replay terminator '+k)
   assert.deepEqual(reportReplay(receipt.id,task,proof,receipt.receiptSchema?replay:replay.slice(0,end+'\nend Replay\n'.length),replay,receipt.verification,receipt.standalone),receipt,label+' receipt reconstruction '+k)
   assert.deepEqual(receipt.zeroAxiomDeclarations,d.zero_axiom_declarations,label+' zero axiom mismatch '+k)
   assert.deepEqual([receipt.sha256.task,receipt.sha256.proof,receipt.sha256.replay],[d.task_sha256,d.proof_sha256,d.replay_sha256],label+' component hashes '+k)
-  const off=replay.indexOf('namespace Replay');assert.ok(off>0,label+' missing Replay block '+k);assert.equal(replay.slice(0,off),prelude,label+' changed PA prelude '+k);assert.equal(d.sharedPreludeSha256,preludeSHA,label+' PA prelude hash mismatch '+k)
+  const off=replay.indexOf('namespace Replay');assert.ok(off>0,label+' missing Replay block '+k)
+  const ownPrelude=replay.slice(0,off),ownSHA=sha(ownPrelude);assert.equal(d.sharedPreludeSha256,ownSHA,label+' PA prelude hash mismatch '+k)
+  if(ownPrelude!==prelude){
+   // The sole allowed historical compatibility is the exact official
+   // ReplayBlock helper added to a byte-identical legacy PA core. Pin both
+   // full prelude hashes and the verbatim official helper source; arbitrary
+   // prefix/suffix claims are not accepted.
+   const q=d.preludeCompatibility;assert.ok(q,label+' changed PA prelude '+k)
+   assert.equal(q.mode,'pinned-legacy-replayblock-prefix');assert.equal(q.anchorKey,anchors[0]);assert.equal(q.anchorPreludeSha256,preludeSHA);assert.equal(q.componentPreludeSha256,ownSHA)
+   assert.equal(receipt.peanis,'eeb77c79c5cb80abfa709301af9cc02f0c346081');assert.equal(q.pinned_checker_revision,receipt.peanis)
+   assert.equal(preludeSHA,'515a1eaf23d830c3068c330903da576d8e0df7ec1a00f46a533b558d19373e19');assert.equal(ownSHA,'41d63c8a5983667fa4ac313f08ca7589d32233af054705ffc0f8b1d09dcb583f')
+   assert.ok(prelude.startsWith(ownPrelude)&&prelude.length>ownPrelude.length,label+' prelude is not exact strict prefix '+k)
+   assert.equal(q.suffix_sha256,'8159a8094400ac35c9370789d10eb8c2687edba11c62d7859f66f45abea8f31f');const suffix=get(q.suffix_path,q.suffix_sha256);assert.equal(prelude.slice(ownPrelude.length),suffix,label+' exact helper suffix mismatch')
+   assert.equal(q.pinned_source_sha256,'03e3379c04b0ab1b14dbce6705eb627713b33499bd933fdcf3072075b5b3eb21');const stock=get(q.pinned_source_path,q.pinned_source_sha256);assert.ok(stock.startsWith('import Peanis.Kernel\n'));assert.equal(suffix.trim(),stock.slice('import Peanis.Kernel\n'.length).trim(),label+' helper differs from official pinned code')
+   const audit=get(q.suffix_audit_file,q.suffix_audit_sha256),log=get(q.suffix_audit_report_path,q.suffix_audit_report_sha256),names=['Peanis.ReplayBlock.exactness','Peanis.ReplayBlock.link','Peanis.ReplayBlock.finish']
+   const body='import Replay\n\n'+suffix.trim();assert.ok(audit.startsWith(body));assert.equal(audit.slice(body.length).trim(),names.map(n=>'#print axioms '+n).join('\n'),label+' helper audit source mismatch');assert.equal(log,expectedLog(names),label+' helper audit dependencies')
+  }else assert.ok(!d.preludeCompatibility,label+' unexpected compatibility claim for equal prelude '+k)
   const linked=get(d.linked_path,d.linked_sha256),module=basename(d.linked_path,'.lean');assert.match(module,/^[A-Za-z_][A-Za-z0-9_]*$/);assert.ok(!modules.has(module),label+' duplicate module '+module);modules.add(module)
   if(d.linked_path!==d.replay_path)assert.equal(linked,'import Replay\n\n'+replay.slice(off).replace(/\bReplay\b/g,module),label+' changed linked declaration '+k)
   else assert.equal(linked,replay)
@@ -131,6 +147,17 @@ export async function replayComposedProof(metadata,artifacts){
  }
  try{
   const anchor=metadata.components.find(c=>c.key===metadata.anchor);assert.ok(anchor&&anchor.linked_path===anchor.replay_path)
+  for(const c of metadata.components.filter(x=>x.preludeCompatibility)){
+   const q=c.preludeCompatibility,d=join(work,'official-prefix-'+c.key);mkdirSync(d)
+   writeFileSync(join(d,'Replay.lean'),texts.get(c.replay_path),{flag:'wx'})
+   const canonical=await runAsync('lean',['--root=.','-o','Replay.olean','Replay.lean'],{cwd:d,env:{...process.env,LEAN_PATH:'',LEAN_SRC_PATH:''},timeout:1800000})
+   for(const n of c.zero_axiom_declarations)assert.ok(canonical.includes(expectedLog([n]).trim()),'Legacy prefix replay missing zero audit '+n)
+   assert.doesNotMatch(canonical,/depends on axioms:/)
+   writeFileSync(join(d,'ReplayBlockSuffix.lean'),texts.get(q.suffix_audit_file),{flag:'wx'})
+   const audit=await runAsync('lean',['--root=.','ReplayBlockSuffix.lean'],{cwd:d,env:{...process.env,LEAN_PATH:d,LEAN_SRC_PATH:''},timeout:1800000})
+   assert.equal(audit,texts.get(q.suffix_audit_report_path),'Independent pinned legacy helper audit differs')
+   checks.push({module:'ReplayBlockSuffix.lean',kind:'pinned-legacy-core-prefix-compatibility',ok:true})
+  }
   await compile(anchor.linked_path,anchor.zero_axiom_declarations,true)
   for(const c of metadata.components){if(c.key===metadata.anchor)continue;const m=basename(c.linked_path,'.lean');await compile(c.linked_path,c.zero_axiom_declarations.map(n=>n.replace(/^Replay\./,m+'.')))}
   for(const s of metadata.formalSupportFiles??[])await compile(s.path)

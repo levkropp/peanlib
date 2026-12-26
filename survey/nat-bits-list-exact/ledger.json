@@ -1,0 +1,966 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "Nat.zero_bits",
+      "sourceKind": "theorem",
+      "encodingRoute": "full-native-bits-list-clean-defeq-PA-recursion-reuse",
+      "arithmeticStatement": "The same immutable PA log2/half recurrence receipt backs the clean bit recursion, with PA parity and quotient decomposition as needed. The full native finite Bool-list theorem is independently kernel-defeq checked.",
+      "bridge": "Peanlib.BitListExact.zero_bits",
+      "bridgeFile": "survey/nat-bits-list-exact/ExactBitList.lean",
+      "bridgeSHA256": "fc866972c0b90023f4eeca1990ec73c5bb5dce44293ce400cb68d03a58268c7e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/evidence.json",
+        "task_sha256": "5393d54ee080842d1d579e13f0c365b6327c2e30e2eb89b5f7f24bbe67804b3f",
+        "proof_sha256": "799c15175c432b7882e403cc70bdd7d7f866cf06b8974bcae3981bdabed989d2",
+        "replay_sha256": "1d1d4dc6a599b906e130dddc76172f98c0110b1854ec48a586c757389f8e11a6",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.BitListExact.zero_bits",
+          "comparison_path": "survey/nat-bits-list-exact/ExactBitList.lean",
+          "comparison_sha256": "fc866972c0b90023f4eeca1990ec73c5bb5dce44293ce400cb68d03a58268c7e",
+          "fresh_import_path": "survey/nat-bits-list-exact/Fresh_zero_bits.lean",
+          "fresh_import_sha256": "74a9ec61b8d44cbacf3979b5e80b35d24b5aa658d0197695ba75d747863e633b",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "normalized_type": "cleanBits 0 = []",
+          "fresh_import_report_path": "survey/nat-bits-list-exact/Fresh_zero_bits.log",
+          "fresh_import_report_sha256": "fd99d412ba1e176621f55bff7a6a9d1211b7be100c7765c72a9ce750c943ed41"
+        }
+      },
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "normalizedType": "cleanBits 0 = []",
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-digits-binary-exact/ExactBinaryDigits.lean",
+          "sha256": "f4847d344fd49cad45ed0089982541fc436b7290193df926624ed9a6465ec219",
+          "axioms": []
+        },
+        {
+          "path": "survey/digit-recursion-source-reuse/add/ExactDigitRecurrence.lean",
+          "sha256": "c888a4c97b81317cb83dadb50e50faccd2e5c7991e3854b9704c7c34e6b63f6e",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPAReplay.lean",
+          "sha256": "83c795e1518c59d325f5afeadca1bec84b9e28bbd4e6bb1c57509d045d17f0cc",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPABridge.lean",
+          "sha256": "c125589ba2c767c61661b4b8b65647d5e22795bdfc3cc16f163117bf07a1dc85",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPAExact.lean",
+          "sha256": "4eadaf1e9795129eb03e2af5b6526804e1c1025f2115c52ef8847751e5839e3d",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPAReplay.lean",
+          "sha256": "a7267622bf3e4f44bb2a5e59c57fb9cd8e251fc4f155598163943fba256b6f74",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPABridge.lean",
+          "sha256": "c8a85c12acf6c400f1819cf6e14448d8064bbe25858fe2fbd709e0d76efd1c2b",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPAExact.lean",
+          "sha256": "cef6f04dd4b2f832ab3992992e6405783cff25dec11a7c70263053db270bc354",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_add/FiniteExact.lean",
+          "sha256": "66716982f6088aa8400157f0af9fc1b7376cae0afbc92c88b9b980a37837d616",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_add/Replay.lean",
+          "sha256": "c044815508ec4492b00b45995317a2bb47d831f266253745245a78642b5bfd60",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/ExtraExactNormalized.lean",
+          "sha256": "2ef13f06edc5ab4c9fe9cdf22909398f7171a469746324829b8561eeac5bf372",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/GraphBridge.lean",
+          "sha256": "6e6859954e92c5637842a8ed8db99c0b74a24582a9eb70eaf9d403e27e912d87",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/Replay.lean",
+          "sha256": "993ccc9fb31ab3a37e27302ae88a4b4c502a6634768cd29f1782f96b9197e310",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/ExtraExactRaw.lean",
+          "sha256": "29bf7558e65d533b5668463ab51978859575cbb59ee28c803bbd1bc6563cdb0f",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/GraphBridge.lean",
+          "sha256": "f68f11a038d921a882b3131a48a18158c0c8ea3f789862c3e570a072712b4be4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/Replay.lean",
+          "sha256": "1d1d4dc6a599b906e130dddc76172f98c0110b1854ec48a586c757389f8e11a6",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "Nat.bits_append_bit",
+      "sourceKind": "theorem",
+      "encodingRoute": "full-native-bits-list-clean-defeq-PA-recursion-reuse",
+      "arithmeticStatement": "The same immutable PA log2/half recurrence receipt backs the clean bit recursion, with PA parity and quotient decomposition as needed. The full native finite Bool-list theorem is independently kernel-defeq checked.",
+      "bridge": "Peanlib.BitListExact.bits_append_bit",
+      "bridgeFile": "survey/nat-bits-list-exact/ExactBitList.lean",
+      "bridgeSHA256": "fc866972c0b90023f4eeca1990ec73c5bb5dce44293ce400cb68d03a58268c7e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/evidence.json",
+        "task_sha256": "5393d54ee080842d1d579e13f0c365b6327c2e30e2eb89b5f7f24bbe67804b3f",
+        "proof_sha256": "799c15175c432b7882e403cc70bdd7d7f866cf06b8974bcae3981bdabed989d2",
+        "replay_sha256": "1d1d4dc6a599b906e130dddc76172f98c0110b1854ec48a586c757389f8e11a6",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.BitListExact.bits_append_bit",
+          "comparison_path": "survey/nat-bits-list-exact/ExactBitList.lean",
+          "comparison_sha256": "fc866972c0b90023f4eeca1990ec73c5bb5dce44293ce400cb68d03a58268c7e",
+          "fresh_import_path": "survey/nat-bits-list-exact/Fresh_bits_append_bit.lean",
+          "fresh_import_sha256": "f119e00cb9d3c2b344a2e3557c1e8bd4bb7db180dd464ea6105ddedefd9c605b",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ (n : Nat) (b : Bool) (hn : n=0 → b=true), cleanBits (Nat.bit b n)=b :: cleanBits n",
+          "fresh_import_report_path": "survey/nat-bits-list-exact/Fresh_bits_append_bit.log",
+          "fresh_import_report_sha256": "3ae9c12e8101dec7f19eab26458f119a3231b67a2f283d9c5864b86b10e9a2d8"
+        }
+      },
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ (n : Nat) (b : Bool) (hn : n=0 → b=true), cleanBits (Nat.bit b n)=b :: cleanBits n",
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-digits-binary-exact/ExactBinaryDigits.lean",
+          "sha256": "f4847d344fd49cad45ed0089982541fc436b7290193df926624ed9a6465ec219",
+          "axioms": []
+        },
+        {
+          "path": "survey/digit-recursion-source-reuse/add/ExactDigitRecurrence.lean",
+          "sha256": "c888a4c97b81317cb83dadb50e50faccd2e5c7991e3854b9704c7c34e6b63f6e",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPAReplay.lean",
+          "sha256": "83c795e1518c59d325f5afeadca1bec84b9e28bbd4e6bb1c57509d045d17f0cc",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPABridge.lean",
+          "sha256": "c125589ba2c767c61661b4b8b65647d5e22795bdfc3cc16f163117bf07a1dc85",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPAExact.lean",
+          "sha256": "4eadaf1e9795129eb03e2af5b6526804e1c1025f2115c52ef8847751e5839e3d",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPAReplay.lean",
+          "sha256": "a7267622bf3e4f44bb2a5e59c57fb9cd8e251fc4f155598163943fba256b6f74",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPABridge.lean",
+          "sha256": "c8a85c12acf6c400f1819cf6e14448d8064bbe25858fe2fbd709e0d76efd1c2b",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPAExact.lean",
+          "sha256": "cef6f04dd4b2f832ab3992992e6405783cff25dec11a7c70263053db270bc354",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_add/FiniteExact.lean",
+          "sha256": "66716982f6088aa8400157f0af9fc1b7376cae0afbc92c88b9b980a37837d616",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_add/Replay.lean",
+          "sha256": "c044815508ec4492b00b45995317a2bb47d831f266253745245a78642b5bfd60",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/ExtraExactNormalized.lean",
+          "sha256": "2ef13f06edc5ab4c9fe9cdf22909398f7171a469746324829b8561eeac5bf372",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/GraphBridge.lean",
+          "sha256": "6e6859954e92c5637842a8ed8db99c0b74a24582a9eb70eaf9d403e27e912d87",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/Replay.lean",
+          "sha256": "993ccc9fb31ab3a37e27302ae88a4b4c502a6634768cd29f1782f96b9197e310",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/ExtraExactRaw.lean",
+          "sha256": "29bf7558e65d533b5668463ab51978859575cbb59ee28c803bbd1bc6563cdb0f",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/GraphBridge.lean",
+          "sha256": "f68f11a038d921a882b3131a48a18158c0c8ea3f789862c3e570a072712b4be4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/Replay.lean",
+          "sha256": "1d1d4dc6a599b906e130dddc76172f98c0110b1854ec48a586c757389f8e11a6",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "Nat.bit0_bits",
+      "sourceKind": "theorem",
+      "encodingRoute": "full-native-bits-list-clean-defeq-PA-recursion-reuse",
+      "arithmeticStatement": "The same immutable PA log2/half recurrence receipt backs the clean bit recursion, with PA parity and quotient decomposition as needed. The full native finite Bool-list theorem is independently kernel-defeq checked.",
+      "bridge": "Peanlib.BitListExact.bit0_bits",
+      "bridgeFile": "survey/nat-bits-list-exact/ExactBitList.lean",
+      "bridgeSHA256": "fc866972c0b90023f4eeca1990ec73c5bb5dce44293ce400cb68d03a58268c7e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/evidence.json",
+        "task_sha256": "5393d54ee080842d1d579e13f0c365b6327c2e30e2eb89b5f7f24bbe67804b3f",
+        "proof_sha256": "799c15175c432b7882e403cc70bdd7d7f866cf06b8974bcae3981bdabed989d2",
+        "replay_sha256": "1d1d4dc6a599b906e130dddc76172f98c0110b1854ec48a586c757389f8e11a6",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.BitListExact.bit0_bits",
+          "comparison_path": "survey/nat-bits-list-exact/ExactBitList.lean",
+          "comparison_sha256": "fc866972c0b90023f4eeca1990ec73c5bb5dce44293ce400cb68d03a58268c7e",
+          "fresh_import_path": "survey/nat-bits-list-exact/Fresh_bit0_bits.lean",
+          "fresh_import_sha256": "1b987a7d2fa17ba6e942cdfe751c80b6bc161e5d000259043855ab2456d6aa3e",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ (n : Nat) (hn : n≠0), cleanBits (2*n)=false :: cleanBits n",
+          "fresh_import_report_path": "survey/nat-bits-list-exact/Fresh_bit0_bits.log",
+          "fresh_import_report_sha256": "4bd3563645e193226daf6759a3fda0036c104b6de6fbf01d5bff2b12341cffc4"
+        }
+      },
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ (n : Nat) (hn : n≠0), cleanBits (2*n)=false :: cleanBits n",
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-digits-binary-exact/ExactBinaryDigits.lean",
+          "sha256": "f4847d344fd49cad45ed0089982541fc436b7290193df926624ed9a6465ec219",
+          "axioms": []
+        },
+        {
+          "path": "survey/digit-recursion-source-reuse/add/ExactDigitRecurrence.lean",
+          "sha256": "c888a4c97b81317cb83dadb50e50faccd2e5c7991e3854b9704c7c34e6b63f6e",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPAReplay.lean",
+          "sha256": "83c795e1518c59d325f5afeadca1bec84b9e28bbd4e6bb1c57509d045d17f0cc",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPABridge.lean",
+          "sha256": "c125589ba2c767c61661b4b8b65647d5e22795bdfc3cc16f163117bf07a1dc85",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPAExact.lean",
+          "sha256": "4eadaf1e9795129eb03e2af5b6526804e1c1025f2115c52ef8847751e5839e3d",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPAReplay.lean",
+          "sha256": "a7267622bf3e4f44bb2a5e59c57fb9cd8e251fc4f155598163943fba256b6f74",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPABridge.lean",
+          "sha256": "c8a85c12acf6c400f1819cf6e14448d8064bbe25858fe2fbd709e0d76efd1c2b",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPAExact.lean",
+          "sha256": "cef6f04dd4b2f832ab3992992e6405783cff25dec11a7c70263053db270bc354",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_add/FiniteExact.lean",
+          "sha256": "66716982f6088aa8400157f0af9fc1b7376cae0afbc92c88b9b980a37837d616",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_add/Replay.lean",
+          "sha256": "c044815508ec4492b00b45995317a2bb47d831f266253745245a78642b5bfd60",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/ExtraExactNormalized.lean",
+          "sha256": "2ef13f06edc5ab4c9fe9cdf22909398f7171a469746324829b8561eeac5bf372",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/GraphBridge.lean",
+          "sha256": "6e6859954e92c5637842a8ed8db99c0b74a24582a9eb70eaf9d403e27e912d87",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/Replay.lean",
+          "sha256": "993ccc9fb31ab3a37e27302ae88a4b4c502a6634768cd29f1782f96b9197e310",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/ExtraExactRaw.lean",
+          "sha256": "29bf7558e65d533b5668463ab51978859575cbb59ee28c803bbd1bc6563cdb0f",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/GraphBridge.lean",
+          "sha256": "f68f11a038d921a882b3131a48a18158c0c8ea3f789862c3e570a072712b4be4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/Replay.lean",
+          "sha256": "1d1d4dc6a599b906e130dddc76172f98c0110b1854ec48a586c757389f8e11a6",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "Nat.bit1_bits",
+      "sourceKind": "theorem",
+      "encodingRoute": "full-native-bits-list-clean-defeq-PA-recursion-reuse",
+      "arithmeticStatement": "The same immutable PA log2/half recurrence receipt backs the clean bit recursion, with PA parity and quotient decomposition as needed. The full native finite Bool-list theorem is independently kernel-defeq checked.",
+      "bridge": "Peanlib.BitListExact.bit1_bits",
+      "bridgeFile": "survey/nat-bits-list-exact/ExactBitList.lean",
+      "bridgeSHA256": "fc866972c0b90023f4eeca1990ec73c5bb5dce44293ce400cb68d03a58268c7e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/evidence.json",
+        "task_sha256": "5393d54ee080842d1d579e13f0c365b6327c2e30e2eb89b5f7f24bbe67804b3f",
+        "proof_sha256": "799c15175c432b7882e403cc70bdd7d7f866cf06b8974bcae3981bdabed989d2",
+        "replay_sha256": "1d1d4dc6a599b906e130dddc76172f98c0110b1854ec48a586c757389f8e11a6",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.BitListExact.bit1_bits",
+          "comparison_path": "survey/nat-bits-list-exact/ExactBitList.lean",
+          "comparison_sha256": "fc866972c0b90023f4eeca1990ec73c5bb5dce44293ce400cb68d03a58268c7e",
+          "fresh_import_path": "survey/nat-bits-list-exact/Fresh_bit1_bits.lean",
+          "fresh_import_sha256": "574032b0f255117a71181e77e43ec77783a7d760ab6294e41df8908dd038fa18",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ (n : Nat), cleanBits (2*n+1)=true :: cleanBits n",
+          "fresh_import_report_path": "survey/nat-bits-list-exact/Fresh_bit1_bits.log",
+          "fresh_import_report_sha256": "77b5a012380cd68327fcf6c956987bfe614db57c87b966a8ca0a08c95b11af25"
+        }
+      },
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ (n : Nat), cleanBits (2*n+1)=true :: cleanBits n",
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-digits-binary-exact/ExactBinaryDigits.lean",
+          "sha256": "f4847d344fd49cad45ed0089982541fc436b7290193df926624ed9a6465ec219",
+          "axioms": []
+        },
+        {
+          "path": "survey/digit-recursion-source-reuse/add/ExactDigitRecurrence.lean",
+          "sha256": "c888a4c97b81317cb83dadb50e50faccd2e5c7991e3854b9704c7c34e6b63f6e",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPAReplay.lean",
+          "sha256": "83c795e1518c59d325f5afeadca1bec84b9e28bbd4e6bb1c57509d045d17f0cc",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPABridge.lean",
+          "sha256": "c125589ba2c767c61661b4b8b65647d5e22795bdfc3cc16f163117bf07a1dc85",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPAExact.lean",
+          "sha256": "4eadaf1e9795129eb03e2af5b6526804e1c1025f2115c52ef8847751e5839e3d",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPAReplay.lean",
+          "sha256": "a7267622bf3e4f44bb2a5e59c57fb9cd8e251fc4f155598163943fba256b6f74",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPABridge.lean",
+          "sha256": "c8a85c12acf6c400f1819cf6e14448d8064bbe25858fe2fbd709e0d76efd1c2b",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPAExact.lean",
+          "sha256": "cef6f04dd4b2f832ab3992992e6405783cff25dec11a7c70263053db270bc354",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_add/FiniteExact.lean",
+          "sha256": "66716982f6088aa8400157f0af9fc1b7376cae0afbc92c88b9b980a37837d616",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_add/Replay.lean",
+          "sha256": "c044815508ec4492b00b45995317a2bb47d831f266253745245a78642b5bfd60",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/ExtraExactNormalized.lean",
+          "sha256": "2ef13f06edc5ab4c9fe9cdf22909398f7171a469746324829b8561eeac5bf372",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/GraphBridge.lean",
+          "sha256": "6e6859954e92c5637842a8ed8db99c0b74a24582a9eb70eaf9d403e27e912d87",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/Replay.lean",
+          "sha256": "993ccc9fb31ab3a37e27302ae88a4b4c502a6634768cd29f1782f96b9197e310",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/ExtraExactRaw.lean",
+          "sha256": "29bf7558e65d533b5668463ab51978859575cbb59ee28c803bbd1bc6563cdb0f",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/GraphBridge.lean",
+          "sha256": "f68f11a038d921a882b3131a48a18158c0c8ea3f789862c3e570a072712b4be4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/Replay.lean",
+          "sha256": "1d1d4dc6a599b906e130dddc76172f98c0110b1854ec48a586c757389f8e11a6",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "Nat.one_bits",
+      "sourceKind": "theorem",
+      "encodingRoute": "full-native-bits-list-clean-defeq-PA-recursion-reuse",
+      "arithmeticStatement": "The same immutable PA log2/half recurrence receipt backs the clean bit recursion, with PA parity and quotient decomposition as needed. The full native finite Bool-list theorem is independently kernel-defeq checked.",
+      "bridge": "Peanlib.BitListExact.one_bits",
+      "bridgeFile": "survey/nat-bits-list-exact/ExactBitList.lean",
+      "bridgeSHA256": "fc866972c0b90023f4eeca1990ec73c5bb5dce44293ce400cb68d03a58268c7e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/evidence.json",
+        "task_sha256": "5393d54ee080842d1d579e13f0c365b6327c2e30e2eb89b5f7f24bbe67804b3f",
+        "proof_sha256": "799c15175c432b7882e403cc70bdd7d7f866cf06b8974bcae3981bdabed989d2",
+        "replay_sha256": "1d1d4dc6a599b906e130dddc76172f98c0110b1854ec48a586c757389f8e11a6",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.BitListExact.one_bits",
+          "comparison_path": "survey/nat-bits-list-exact/ExactBitList.lean",
+          "comparison_sha256": "fc866972c0b90023f4eeca1990ec73c5bb5dce44293ce400cb68d03a58268c7e",
+          "fresh_import_path": "survey/nat-bits-list-exact/Fresh_one_bits.lean",
+          "fresh_import_sha256": "3a1c3d7887fce8b930579fc93ddee83f6a576fd45699c0501ac5908241f87904",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "normalized_type": "cleanBits 1=[true]",
+          "fresh_import_report_path": "survey/nat-bits-list-exact/Fresh_one_bits.log",
+          "fresh_import_report_sha256": "7c2703d42d8de62f1d7d6750584b4b89c68f3748474a2b8abba7522a22b33632"
+        }
+      },
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "normalizedType": "cleanBits 1=[true]",
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-digits-binary-exact/ExactBinaryDigits.lean",
+          "sha256": "f4847d344fd49cad45ed0089982541fc436b7290193df926624ed9a6465ec219",
+          "axioms": []
+        },
+        {
+          "path": "survey/digit-recursion-source-reuse/add/ExactDigitRecurrence.lean",
+          "sha256": "c888a4c97b81317cb83dadb50e50faccd2e5c7991e3854b9704c7c34e6b63f6e",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPAReplay.lean",
+          "sha256": "83c795e1518c59d325f5afeadca1bec84b9e28bbd4e6bb1c57509d045d17f0cc",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPABridge.lean",
+          "sha256": "c125589ba2c767c61661b4b8b65647d5e22795bdfc3cc16f163117bf07a1dc85",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPAExact.lean",
+          "sha256": "4eadaf1e9795129eb03e2af5b6526804e1c1025f2115c52ef8847751e5839e3d",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPAReplay.lean",
+          "sha256": "a7267622bf3e4f44bb2a5e59c57fb9cd8e251fc4f155598163943fba256b6f74",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPABridge.lean",
+          "sha256": "c8a85c12acf6c400f1819cf6e14448d8064bbe25858fe2fbd709e0d76efd1c2b",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPAExact.lean",
+          "sha256": "cef6f04dd4b2f832ab3992992e6405783cff25dec11a7c70263053db270bc354",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_add/FiniteExact.lean",
+          "sha256": "66716982f6088aa8400157f0af9fc1b7376cae0afbc92c88b9b980a37837d616",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_add/Replay.lean",
+          "sha256": "c044815508ec4492b00b45995317a2bb47d831f266253745245a78642b5bfd60",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/ExtraExactNormalized.lean",
+          "sha256": "2ef13f06edc5ab4c9fe9cdf22909398f7171a469746324829b8561eeac5bf372",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/GraphBridge.lean",
+          "sha256": "6e6859954e92c5637842a8ed8db99c0b74a24582a9eb70eaf9d403e27e912d87",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/Replay.lean",
+          "sha256": "993ccc9fb31ab3a37e27302ae88a4b4c502a6634768cd29f1782f96b9197e310",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/ExtraExactRaw.lean",
+          "sha256": "29bf7558e65d533b5668463ab51978859575cbb59ee28c803bbd1bc6563cdb0f",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/GraphBridge.lean",
+          "sha256": "f68f11a038d921a882b3131a48a18158c0c8ea3f789862c3e570a072712b4be4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/Replay.lean",
+          "sha256": "1d1d4dc6a599b906e130dddc76172f98c0110b1854ec48a586c757389f8e11a6",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "Nat.bodd_eq_bits_head",
+      "sourceKind": "theorem",
+      "encodingRoute": "full-native-bits-list-clean-defeq-PA-recursion-reuse",
+      "arithmeticStatement": "The same immutable PA log2/half recurrence receipt backs the clean bit recursion, with PA parity and quotient decomposition as needed. The full native finite Bool-list theorem is independently kernel-defeq checked.",
+      "bridge": "Peanlib.BitListExact.bodd_eq_bits_head",
+      "bridgeFile": "survey/nat-bits-list-exact/ExactBitList.lean",
+      "bridgeSHA256": "fc866972c0b90023f4eeca1990ec73c5bb5dce44293ce400cb68d03a58268c7e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/evidence.json",
+        "task_sha256": "5393d54ee080842d1d579e13f0c365b6327c2e30e2eb89b5f7f24bbe67804b3f",
+        "proof_sha256": "799c15175c432b7882e403cc70bdd7d7f866cf06b8974bcae3981bdabed989d2",
+        "replay_sha256": "1d1d4dc6a599b906e130dddc76172f98c0110b1854ec48a586c757389f8e11a6",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.BitListExact.bodd_eq_bits_head",
+          "comparison_path": "survey/nat-bits-list-exact/ExactBitList.lean",
+          "comparison_sha256": "fc866972c0b90023f4eeca1990ec73c5bb5dce44293ce400cb68d03a58268c7e",
+          "fresh_import_path": "survey/nat-bits-list-exact/Fresh_bodd_eq_bits_head.lean",
+          "fresh_import_sha256": "97d6f1751625a726eb2e76978a7971fb4fa12f88ee29d9478d8f94956642cb9f",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ (n : Nat), BitOddPA.BitView.cleanBodd n=(cleanBits n).headI",
+          "fresh_import_report_path": "survey/nat-bits-list-exact/Fresh_bodd_eq_bits_head.log",
+          "fresh_import_report_sha256": "248329ad6c513af05358c17987d97b8776ff30be58bc8f2e781fb48324049f53"
+        }
+      },
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ (n : Nat), BitOddPA.BitView.cleanBodd n=(cleanBits n).headI",
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-digits-binary-exact/ExactBinaryDigits.lean",
+          "sha256": "f4847d344fd49cad45ed0089982541fc436b7290193df926624ed9a6465ec219",
+          "axioms": []
+        },
+        {
+          "path": "survey/digit-recursion-source-reuse/add/ExactDigitRecurrence.lean",
+          "sha256": "c888a4c97b81317cb83dadb50e50faccd2e5c7991e3854b9704c7c34e6b63f6e",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPAReplay.lean",
+          "sha256": "83c795e1518c59d325f5afeadca1bec84b9e28bbd4e6bb1c57509d045d17f0cc",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPABridge.lean",
+          "sha256": "c125589ba2c767c61661b4b8b65647d5e22795bdfc3cc16f163117bf07a1dc85",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPAExact.lean",
+          "sha256": "4eadaf1e9795129eb03e2af5b6526804e1c1025f2115c52ef8847751e5839e3d",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPAReplay.lean",
+          "sha256": "a7267622bf3e4f44bb2a5e59c57fb9cd8e251fc4f155598163943fba256b6f74",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPABridge.lean",
+          "sha256": "c8a85c12acf6c400f1819cf6e14448d8064bbe25858fe2fbd709e0d76efd1c2b",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPAExact.lean",
+          "sha256": "cef6f04dd4b2f832ab3992992e6405783cff25dec11a7c70263053db270bc354",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_add/FiniteExact.lean",
+          "sha256": "66716982f6088aa8400157f0af9fc1b7376cae0afbc92c88b9b980a37837d616",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_add/Replay.lean",
+          "sha256": "c044815508ec4492b00b45995317a2bb47d831f266253745245a78642b5bfd60",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/ExtraExactNormalized.lean",
+          "sha256": "2ef13f06edc5ab4c9fe9cdf22909398f7171a469746324829b8561eeac5bf372",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/GraphBridge.lean",
+          "sha256": "6e6859954e92c5637842a8ed8db99c0b74a24582a9eb70eaf9d403e27e912d87",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/Replay.lean",
+          "sha256": "993ccc9fb31ab3a37e27302ae88a4b4c502a6634768cd29f1782f96b9197e310",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/ExtraExactRaw.lean",
+          "sha256": "29bf7558e65d533b5668463ab51978859575cbb59ee28c803bbd1bc6563cdb0f",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/GraphBridge.lean",
+          "sha256": "f68f11a038d921a882b3131a48a18158c0c8ea3f789862c3e570a072712b4be4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/Replay.lean",
+          "sha256": "1d1d4dc6a599b906e130dddc76172f98c0110b1854ec48a586c757389f8e11a6",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "Nat.div2_bits_eq_tail",
+      "sourceKind": "theorem",
+      "encodingRoute": "full-native-bits-list-clean-defeq-PA-recursion-reuse",
+      "arithmeticStatement": "The same immutable PA log2/half recurrence receipt backs the clean bit recursion, with PA parity and quotient decomposition as needed. The full native finite Bool-list theorem is independently kernel-defeq checked.",
+      "bridge": "Peanlib.BitListExact.div2_bits_eq_tail",
+      "bridgeFile": "survey/nat-bits-list-exact/ExactBitList.lean",
+      "bridgeSHA256": "fc866972c0b90023f4eeca1990ec73c5bb5dce44293ce400cb68d03a58268c7e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "paCertificate": {
+        "evidence_path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/evidence.json",
+        "task_sha256": "5393d54ee080842d1d579e13f0c365b6327c2e30e2eb89b5f7f24bbe67804b3f",
+        "proof_sha256": "799c15175c432b7882e403cc70bdd7d7f866cf06b8974bcae3981bdabed989d2",
+        "replay_sha256": "1d1d4dc6a599b906e130dddc76172f98c0110b1854ec48a586c757389f8e11a6",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.BitListExact.div2_bits_eq_tail",
+          "comparison_path": "survey/nat-bits-list-exact/ExactBitList.lean",
+          "comparison_sha256": "fc866972c0b90023f4eeca1990ec73c5bb5dce44293ce400cb68d03a58268c7e",
+          "fresh_import_path": "survey/nat-bits-list-exact/Fresh_div2_bits_eq_tail.lean",
+          "fresh_import_sha256": "c872a0e79621bcd77f6d093f54cd267a363c588ffb16134166a0f5c5e01172c0",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ (n : Nat), cleanBits (Nat.div2 n)=(cleanBits n).tail",
+          "fresh_import_report_path": "survey/nat-bits-list-exact/Fresh_div2_bits_eq_tail.log",
+          "fresh_import_report_sha256": "662d1279d196229214356dd099409472ba7e6227ffa2c4815d26e0796ef60250"
+        }
+      },
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ (n : Nat), cleanBits (Nat.div2 n)=(cleanBits n).tail",
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-digits-binary-exact/ExactBinaryDigits.lean",
+          "sha256": "f4847d344fd49cad45ed0089982541fc436b7290193df926624ed9a6465ec219",
+          "axioms": []
+        },
+        {
+          "path": "survey/digit-recursion-source-reuse/add/ExactDigitRecurrence.lean",
+          "sha256": "c888a4c97b81317cb83dadb50e50faccd2e5c7991e3854b9704c7c34e6b63f6e",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPAReplay.lean",
+          "sha256": "83c795e1518c59d325f5afeadca1bec84b9e28bbd4e6bb1c57509d045d17f0cc",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPABridge.lean",
+          "sha256": "c125589ba2c767c61661b4b8b65647d5e22795bdfc3cc16f163117bf07a1dc85",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitOddPAExact.lean",
+          "sha256": "4eadaf1e9795129eb03e2af5b6526804e1c1025f2115c52ef8847751e5839e3d",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPAReplay.lean",
+          "sha256": "a7267622bf3e4f44bb2a5e59c57fb9cd8e251fc4f155598163943fba256b6f74",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPABridge.lean",
+          "sha256": "c8a85c12acf6c400f1819cf6e14448d8064bbe25858fe2fbd709e0d76efd1c2b",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-digits-binary-exact/BitLogPAExact.lean",
+          "sha256": "cef6f04dd4b2f832ab3992992e6405783cff25dec11a7c70263053db270bc354",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_add/FiniteExact.lean",
+          "sha256": "66716982f6088aa8400157f0af9fc1b7376cae0afbc92c88b9b980a37837d616",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/digits/scope_digits_add/Replay.lean",
+          "sha256": "c044815508ec4492b00b45995317a2bb47d831f266253745245a78642b5bfd60",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/ExtraExactNormalized.lean",
+          "sha256": "2ef13f06edc5ab4c9fe9cdf22909398f7171a469746324829b8561eeac5bf372",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/GraphBridge.lean",
+          "sha256": "6e6859954e92c5637842a8ed8db99c0b74a24582a9eb70eaf9d403e27e912d87",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_3d8bee6b452f38dd/Replay.lean",
+          "sha256": "993ccc9fb31ab3a37e27302ae88a4b4c502a6634768cd29f1782f96b9197e310",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/ExtraExactRaw.lean",
+          "sha256": "29bf7558e65d533b5668463ab51978859575cbb59ee28c803bbd1bc6563cdb0f",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/GraphBridge.lean",
+          "sha256": "f68f11a038d921a882b3131a48a18158c0c8ea3f789862c3e570a072712b4be4",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-bits/evidence/struct_5393d54ee080842d/Replay.lean",
+          "sha256": "1d1d4dc6a599b906e130dddc76172f98c0110b1854ec48a586c757389f8e11a6",
+          "axioms": []
+        }
+      ]
+    }
+  ]
+}

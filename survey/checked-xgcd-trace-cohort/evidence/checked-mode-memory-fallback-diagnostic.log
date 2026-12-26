@@ -1,0 +1,20 @@
+claims 9 bytes 346644
+scope true []
+STOCK CHECKED FALLBACK DIAGNOSTIC {"engine":"legacy-stock-fallback","ok":true,"checkedFailure":{"exit":1,"stderr":"","stdout":"<stdin>:22846:0: error: (kernel) excessive memory consumption detected\n'Replay.verified' depends on axioms: [verified]\n'Replay.paProof' depends on axioms: [verified]\n'Replay.paSound' depends on axioms: [verified]\n'Replay.paConsistent' does not depend on any axioms\n'Replay.exportedNegative' depends on axioms: [verified]\n'Replay.exported' depends on axioms: [verified]\n<stdin>:22866:0: error: unexpected axioms [Replay.verified]\n"},"stderr":"","stdout":"'Replay.exportedNegative' does not depend on any axioms\n'Replay.exported' does not depend on any axioms\n"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Recorded checked receipt must be reverified using its own schema
+    at Object.verify (file:///workspace/scratch/ea06fa646b6d/peanlib-v3-tools/tools/prover-diagnostic.mjs:135:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///workspace/scratch/ea06fa646b6d/peanlib-v3-tools/.work/xgcd-trace-final-v3.mjs:90:413 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'checked',
+  expected: 'checked',
+  operator: 'notStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

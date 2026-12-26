@@ -25,3 +25,15 @@ for(const a of full.artifactText.composition)assert.equal(sha(a.text),a.sha256)
 const parent=resolve(here('.work'));mkdirSync(parent,{recursive:true});const root=mkdtempSync(join(parent,'composed-certificate-test-')),out=join(root,'export')
 try{const bundle=exportSourceCertificate(name,out);for(const a of full.artifactText.composition){const rel='composition/'+a.path;assert.ok(bundle.exportedFiles.includes(rel));assert.equal(readFileSync(join(out,rel),'utf8'),a.text)}}finally{assert.ok(root.startsWith(parent+sep));rmSync(root,{recursive:true,force:true})}
 console.log('Actual composed PA proof validates all eight canonical receipts, antecedents, shared prelude and zero-axiom formal target; tampering rejected and full export retains every composition artifact.')
+
+const projection=json('sources/scope-evidence.json').entries.find(e=>e.source==='Nat.xgcd_val')
+assert.ok(projection,'Expected actual legacy projected proof')
+const projected=validateComposedCertificate(projection.paCertificate)
+assert.equal(projected.ordered.length,2);assert.equal(projected.anchor,'trace')
+assert.equal(projected.index.terminal.preludeCompatibility.mode,'pinned-legacy-replayblock-prefix')
+const q=projection.paCertificate,idx=JSON.parse(read(q.component_index_path));idx.terminal.preludeCompatibility.suffix_sha256='0'.repeat(64);const fake=JSON.stringify(idx)+'\n'
+assert.throws(()=>validateComposedCertificate({...q,component_index_sha256:sha(fake)},{readText:p=>p===q.component_index_path?fake:read(p)}),/Expected values to be strictly equal/)
+const digits=json('sources/scope-evidence.json').entries.find(e=>e.source==='Choose.lucas_theorem_nat')
+assert.ok(digits);assert.equal(validateComposedCertificate(digits.paCertificate).ordered.length,2)
+const auditOnly=json('survey/lucas-scale-formal-proof/certificate.json');assert.equal(validateComposedCertificate(auditOnly).ordered.length,2)
+console.log('Published-prefix compatibility, actual paired target, and linked Lucas consequence proofs passed.')

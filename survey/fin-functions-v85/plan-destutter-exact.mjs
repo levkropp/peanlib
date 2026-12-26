@@ -1,0 +1,23 @@
+import {json,save,pretty} from '../../tools/environment.mjs';
+const p=json('.work/fin-functions/plans-nat-range-exact.json')[0],P='Peanlib.DestutterExact.',N=P+'NegRel',rows=[];
+function add(name,binders,host,normalizedType=null){rows.push({...p,name:'List.'+name,binders,host:P+host,normalizedType,rawFirst:true,normalizedOnly:false,destutterExactSupport:true,polymorphic:true})}
+const start='∀ {α:Type u}',rel='{R:α→α→Prop} [DecidableRel R]';
+add("length_destutter'_cotrans_ge",['α','R','inst','b','ht','a','l','h'],'cotrans certificate R l a b h',start+' '+rel+' {b:α} [IsTrans α ('+N+' R)] {a:α} {l:List α}, ¬R b a → (l.destutter\' R b).length≤(l.destutter\' R a).length');
+add("length_destutter'_congr",['α','l','R','inst','a','b','he','hab'],'congrLength certificate R l a b hab',start+' (l:List α) '+rel+' {a b:α} [IsEquiv α ('+N+' R)], ¬R a b → (l.destutter\' R a).length=(l.destutter\' R b).length');
+add("le_length_destutter'_cons",['α','R','inst','a','b','he','l'],'consMono certificate R l a b',start+' '+rel+' {a b:α} [IsEquiv α ('+N+' R)] {l:List α}, (l.destutter\' R b).length≤((b::l).destutter\' R a).length');
+add('length_destutter_le_length_destutter_cons',['α','R','inst','a','he','l'],'mono certificate R l a',start+' '+rel+' {a:α} [IsEquiv α ('+N+' R)] {l:List α}, (l.destutter R).length≤((a::l).destutter R).length');
+add('length_destutter_ne_le_length_destutter_cons',['α','l','a','inst'],'monoNe certificate l a');
+add('IsChain.length_le_length_destutter',['α','R','inst','he','l','r','h','chain'],'bound certificate R h chain',start+' '+rel+' [IsEquiv α ('+N+' R)] {l r:List α}, l.Sublist r → l.IsChain R → l.length≤(r.destutter R).length');
+add('IsChain.length_le_length_destutter_ne',['α','l','r','inst','h','chain'],'boundNe certificate h chain');
+add("mem_destutter'",['α','l','R','inst','a'],'memHead certificate R l a');
+add("isChain_destutter'",['α','R','inst','l','a'],'chainGreedy certificate R l a');
+add("isChain_cons_destutter'_of_rel",['α','R','inst','l','a','b','hab'],'chainCons certificate R l a b hab');
+add("destutter'_of_isChain_cons",['α','l','R','inst','a','h'],'greedyFull certificate R l a h');
+add("destutter'_eq_self_iff",['α','l','R','inst','a'],'greedyIff certificate R l a');
+add("destutter'_ne_nil",['α','l','R','inst','a'],'nonempty certificate R l a');
+add('isChain_destutter',['α','R','inst','l'],'chain certificate R l');
+add('destutter_of_isChain',['α','R','inst','l','h'],'full certificate R l h');
+add('destutter_eq_self_iff',['α','R','inst','l'],'selfIff certificate R l');
+add('destutter_idem',['α','l','R','inst'],'idem certificate R l');
+add('destutter_eq_nil',['α','R','inst','l'],'nilIff certificate R l');
+save('.work/fin-functions/plans-destutter-exact.json',pretty(rows));

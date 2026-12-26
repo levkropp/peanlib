@@ -1,0 +1,32 @@
+[
+  {
+    "src": "Choose.choose_modEq_choose_mul_prod_range_choose",
+    "proof": "generalInt",
+    "key": "digit0",
+    "sig": "∀ {n k p:Nat} [Fact (factorPrime p)] (a:Nat), Int.ofNat (chooseNat n k % p)=Int.ofNat ((chooseNat (n/Nat.pow p a) (k/Nat.pow p a) * rangeN (digit p n k) a)%p)"
+  },
+  {
+    "src": "Choose.choose_modEq_prod_range_choose",
+    "proof": "boundInt",
+    "key": "digit1",
+    "sig": "∀ {n k p:Nat} [Fact (factorPrime p)] {a:Nat} (hn:n<Nat.pow p a) (hk:k<Nat.pow p a), Int.emod (Int.ofNat (chooseNat n k)) (Int.ofNat p)=Int.emod (rangeI (digit p n k) a) (Int.ofNat p)"
+  },
+  {
+    "src": "Choose.choose_modEq_prod_range_choose_nat",
+    "proof": "boundNat",
+    "key": "digit2",
+    "sig": "∀ {n k p:Nat} [Fact (factorPrime p)] {a:Nat} (hn:n<Nat.pow p a) (hk:k<Nat.pow p a), chooseNat n k %p=rangeN (digit p n k) a % p"
+  },
+  {
+    "src": "Choose.lucas_theorem",
+    "proof": "boundInt",
+    "key": "digit3",
+    "sig": "∀ {n k p:Nat} [Fact (factorPrime p)] {a:Nat} (hn:n<Nat.pow p a) (hk:k<Nat.pow p a), Int.emod (Int.ofNat (chooseNat n k)) (Int.ofNat p)=Int.emod (rangeI (digit p n k) a) (Int.ofNat p)"
+  },
+  {
+    "src": "Choose.lucas_theorem_nat",
+    "proof": "boundNat",
+    "key": "digit4",
+    "sig": "∀ {n k p:Nat} [Fact (factorPrime p)] {a:Nat} (hn:n<Nat.pow p a) (hk:k<Nat.pow p a), chooseNat n k %p=rangeN (digit p n k) a % p"
+  }
+]

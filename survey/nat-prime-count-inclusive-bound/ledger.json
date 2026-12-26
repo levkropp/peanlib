@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "Nat.primeCounting_add_le",
+      "sourceKind": "theorem",
+      "encodingRoute": "prime-count-inclusive-shift-strict-pa-bound-reuse",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ {a k:Nat} (h0:a≠0) (h1:a≤k) (n:Nat), countLE (k+n) ≤ countLE k + Peanlib.Compare.phiNat a*(n/a+1)",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",2],[\"num\",\"0\"]]],[\"imp\",[\"lt\",[\"v\",2],[\"v\",1]],[\"le\",[\"primeCountingBelow\",[\"+\",[\"v\",1],[\"v\",0]]],[\"+\",[\"primeCountingBelow\",[\"v\",1]],[\"*\",[\"totient\",[\"v\",2]],[\"+\",[\"div\",[\"v\",0],[\"v\",2]],[\"num\",\"1\"]]]]]]]]]]",
+      "bridge": "Peanlib.PrimeCountBoundExact.primeCounting_add_le",
+      "bridgeFile": "survey/nat-prime-count-inclusive-bound/ExactPrimeCountBound.lean",
+      "bridgeSHA256": "b529a334f729d22fc26d30b419c4a990597ce9c1c6ca04038d4463a964f25955",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/nat-rootlane-count-bound/evidence/struct_74f514f9f4a546dc/ExtraExactNormalized.lean",
+          "sha256": "6a7b0c3cffa8e2c6443dd0f400511dd8bb1882082dda075f0798c25ee0faa242",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-count-bound/evidence/struct_74f514f9f4a546dc/GraphBridge.lean",
+          "sha256": "98ad3d1b32e64364ce5fdd2847d981e1d2a9183cc499c6abef35561b7a59e674",
+          "axioms": []
+        },
+        {
+          "path": "survey/nat-rootlane-count-bound/evidence/struct_74f514f9f4a546dc/Replay.lean",
+          "sha256": "eacb444dcd94659bbe632874f5b6fb3a6fbc59e2908bbf5f6de1836247aa8b03",
+          "axioms": []
+        }
+      ],
+      "graphSupport": [
+        {
+          "id": "scope_prime_count_total",
+          "task": "9cb758c23ea0fa16f76b239884bc90f51467fcda49d7d4f3ae01f7de7b21662e",
+          "replay": "5d2f4aedd60816b3188eb3565e3d3d8ec623d5f6a6736234acb9a55d44ecbe90"
+        },
+        {
+          "id": "scope_prime_count_unique",
+          "task": "04daf66601ba64224ca6db4d73c8079a7264653b78f0acf8b3dc02aa43ff01d8",
+          "replay": "bd0a6d50bf0da25f794cb25524531c6205692dc93b0431b06454ae3dc498ae75"
+        },
+        {
+          "id": "totient_total",
+          "task": "730f170371ad6f38f2cedd12a00d1e377c600e04f1867ca535e3504f01b71822",
+          "replay": "5f2d03dca82ae2747ea554c9836b6dbae4f50a5345aa8a12dd1e5a818910013d"
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/nat-rootlane-count-bound/evidence/struct_74f514f9f4a546dc/evidence.json",
+        "task_sha256": "74f514f9f4a546dc414ccb33d3824817d8ea6bff9eaea06f5eac738ff1ca2c40",
+        "proof_sha256": "2cf85605273a19239dd828bbcb91217b5442c7b29ec9c90244f384c0bf55405b",
+        "replay_sha256": "eacb444dcd94659bbe632874f5b6fb3a6fbc59e2908bbf5f6de1836247aa8b03",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PrimeCountBoundExact.primeCounting_add_le",
+          "comparison_path": "survey/nat-prime-count-inclusive-bound/ExactPrimeCountBound.lean",
+          "comparison_sha256": "b529a334f729d22fc26d30b419c4a990597ce9c1c6ca04038d4463a964f25955",
+          "fresh_import_path": "survey/nat-prime-count-inclusive-bound/Fresh_primeCounting_add_le.lean",
+          "fresh_import_sha256": "7c8ea7d2997f6bc899d1a6693acc133ffd74376c8ac00788cf31c828ee0f5876",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ {a k:Nat} (h0:a≠0) (h1:a≤k) (n:Nat), countLE (k+n) ≤ countLE k + Peanlib.Compare.phiNat a*(n/a+1)",
+          "fresh_import_report_path": "survey/nat-prime-count-inclusive-bound/Fresh_primeCounting_add_le.log",
+          "fresh_import_report_sha256": "5bcc48c891b9b713c933f84faf49eeaa6a6c3ce1eb98e381191da3b311adc14c"
+        }
+      }
+    }
+  ]
+}

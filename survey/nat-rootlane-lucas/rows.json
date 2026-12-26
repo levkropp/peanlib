@@ -1,0 +1,32 @@
+[
+  [
+    "Choose.choose_modEq_choose_mod_mul_choose_div_nat",
+    "generalNat",
+    "∀ {n k p:Nat} [Fact (factorPrime p)], chooseNat n k % p = (chooseNat (n%p) (k%p) * chooseNat (n/p) (k/p)) % p"
+  ],
+  [
+    "Choose.choose_modEq_choose_mod_mul_choose_div",
+    "generalInt",
+    "∀ {n k p:Nat} [Fact (factorPrime p)], Int.ofNat (chooseNat n k % p) = Int.ofNat ((chooseNat (n%p) (k%p) * chooseNat (n/p) (k/p)) % p)"
+  ],
+  [
+    "Choose.choose_mul_mul_modEq_choose_nat",
+    "scaleNat",
+    "∀ {a b p:Nat} [Fact (factorPrime p)], chooseNat (p*a) (p*b) % p = chooseNat a b % p"
+  ],
+  [
+    "Choose.choose_mul_mul_modEq_choose",
+    "scaleInt",
+    "∀ {a b p:Nat} [Fact (factorPrime p)], Int.ofNat (chooseNat (p*a) (p*b) % p) = Int.ofNat (chooseNat a b % p)"
+  ],
+  [
+    "Choose.choose_pow_mul_pow_mul_modEq_choose_nat",
+    "powerScaleNat",
+    "∀ {k a b p:Nat} [Fact (factorPrime p)], chooseNat (Nat.pow p k*a) (Nat.pow p k*b) % p = chooseNat a b % p"
+  ],
+  [
+    "Choose.choose_pow_mul_pow_mul_modEq_choose",
+    "powerScaleInt",
+    "∀ {k a b p:Nat} [Fact (factorPrime p)], Int.ofNat (chooseNat (Nat.pow p k*a) (Nat.pow p k*b) % p) = Int.ofNat (chooseNat a b % p)"
+  ]
+]
