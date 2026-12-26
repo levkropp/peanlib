@@ -11210,15 +11210,34 @@
     {
       "source": "List.Ico.bagInter_consecutive",
       "sourceKind": "theorem",
-      "encodingRoute": "finite-ascending-interval-disjointness",
-      "arithmeticStatement": "(∀ n0 : Nat, (∀ n1 : Nat, (∀ n2 : Nat, (∀ n3 : Nat, (∀ n4 : Nat, (∀ n5 : Nat, ((((n0 ≤ n1) → ((n0 + n3) = n1)) ∧ ((n1 ≤ n0) → (n3 = 0))) → ((((n1 ≤ n2) → ((n1 + n4) = n2)) ∧ ((n2 ≤ n1) → (n4 = 0))) → ((∃ n6 : Nat, ((n6 < n3) ∧ (n5 = (n0 + n6)))) → ((∃ n6 : Nat, ((n6 < n4) ∧ (n5 = (n1 + n6)))) → False))))))))))",
-      "bridgeKernelChecked": false,
-      "bridgeAxioms": [
+      "normalized": true,
+      "mathlibTypeAxioms": [
         "propext"
       ],
-      "note": "PA proves no common member of adjoining interval index graphs. The source type depends on Mathlib List.bagInter, whose generated dependent match imports propext. A structurally recursive clean bag-intersection has not passed kernel conversion at the exact source type; no exact import or exact source credit claimed.",
+      "encodingRoute": "finite-data-ico-bag-inter-exact",
+      "arithmeticStatement": "Exact match of historically pending immutable PA adjoining interval disjointness proof. Native explicit instBEqOfDecidableEq bagInter sparse matcher is kernel-defeq to clean recursor; disjoint membership gives empty intersection by finite recursion.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_scope_ico_bag_inter_exact",
+      "bridgeFile": "survey/finite-data/ico-bag-inter-exact/receipt/GroupedPort.lean",
+      "bridgeSHA256": "1e5702667ed7401e017373f6aeb55e7a1211626fc4d228d31cacb3dd71ce5bda",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/filter-ext/scope_ico_bag_inter/Replay.lean",
+          "sha256": "1a0a5c1656d06846d1fee9bd4c4291eecc214bd353d77ddec645beab34bc3cef",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/filter-ext/scope_ico_bag_inter/Arithmetic.lean",
+          "sha256": "820cc31576b5f30d1a2712048821880dc57a01787af0e45535dbfd6b0100c265",
+          "axioms": []
+        }
+      ],
       "paCertificate": {
         "evidence_path": "survey/finite-data/filter-ext/scope_ico_bag_inter/evidence.json",
+        "task_path": "survey/finite-data/filter-ext/scope_ico_bag_inter/task.json",
+        "proof_path": "survey/finite-data/filter-ext/scope_ico_bag_inter/proof.json",
+        "replay_path": "survey/finite-data/filter-ext/scope_ico_bag_inter/Replay.lean",
         "task_sha256": "2735ad6d03440c3c141d8d7c94728d487814211c3d4dfbfa03803881f7ff73ff",
         "proof_sha256": "26a48a9ced437bcd9a6b120d9a43af241a30f5c0cb24422f6324bed55da521c0",
         "replay_sha256": "1a0a5c1656d06846d1fee9bd4c4291eecc214bd353d77ddec645beab34bc3cef",
@@ -11232,8 +11251,29 @@
         ],
         "kernel": true,
         "standalone": true,
-        "exact_comparison_status": "needs_type_normalization"
-      }
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_scope_ico_bag_inter_exact",
+          "comparison_path": "survey/finite-data/ico-bag-inter-exact/receipt/GroupedPort.lean",
+          "comparison_sha256": "1e5702667ed7401e017373f6aeb55e7a1211626fc4d228d31cacb3dd71ce5bda",
+          "fresh_import_path": "survey/finite-data/ico-bag-inter-exact/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "2baf2fba2778f4a435bcae915e0a2fb4c18ebc6552e92b6c16ef3c5db7170756",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ (n m l:Nat),bagNat (List.Ico n m) (List.Ico m l)=[]",
+          "fresh_import_report_path": "survey/finite-data/ico-bag-inter-exact/receipt/ExactImport-scope_ico_bag_inter_exact.log",
+          "fresh_import_report_sha256": "786536be3e31dfd4d2af2c67f549daa9a4886004879b4800356246d2608eb54c"
+        }
+      },
+      "normalizedType": "∀ (n m l:Nat),bagNat (List.Ico n m) (List.Ico m l)=[]"
     },
     {
       "source": "PNat.Prime.one_lt",
@@ -543047,6 +543087,2889 @@
           "comparison_sha256": "7ed4775febf21cacb2e7f9604f1cac4cd0591cc9618d59512596f7f0892a6ef8",
           "fresh_import_path": "survey/finite-data/walk-support-take/receipt/GroupedFreshRaw.lean",
           "fresh_import_sha256": "85f857887ac7ea6ab40e76f62562d5d4a5148ab33c36af4197269e37aae12016",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.darts_take",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-dart-take",
+      "arithmeticStatement": "Actual finite dart/edge list reconstruction after native take by PA min and indexed consecutive vertex reads.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_1b7845c796a32362",
+      "bridgeFile": "survey/finite-data/walk-dart-take/receipt/GroupedPort.lean",
+      "bridgeSHA256": "883de4c96c35ddffa62b8e3eea3ac3518a9e923d591ab1139850364ee9add7a0",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_1b7845c796a32362",
+          "comparison_path": "survey/finite-data/walk-dart-take/receipt/GroupedPort.lean",
+          "comparison_sha256": "883de4c96c35ddffa62b8e3eea3ac3518a9e923d591ab1139850364ee9add7a0",
+          "fresh_import_path": "survey/finite-data/walk-dart-take/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "fce04d6bcb0dfd2601f306d7d8c1750207404fe365f878f2ef7d34b3e903f430",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.edges_take",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-dart-take",
+      "arithmeticStatement": "Actual finite dart/edge list reconstruction after native take by PA min and indexed consecutive vertex reads.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_7271d23d6d0bcf7d",
+      "bridgeFile": "survey/finite-data/walk-dart-take/receipt/GroupedPort.lean",
+      "bridgeSHA256": "883de4c96c35ddffa62b8e3eea3ac3518a9e923d591ab1139850364ee9add7a0",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_7271d23d6d0bcf7d",
+          "comparison_path": "survey/finite-data/walk-dart-take/receipt/GroupedPort.lean",
+          "comparison_sha256": "883de4c96c35ddffa62b8e3eea3ac3518a9e923d591ab1139850364ee9add7a0",
+          "fresh_import_path": "survey/finite-data/walk-dart-take/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "fce04d6bcb0dfd2601f306d7d8c1750207404fe365f878f2ef7d34b3e903f430",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.drop_support_eq_support_drop_min",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-drop-lists",
+      "arithmeticStatement": "Actual finite support/dart/edge lists after native walk drop, PA truncated-subtraction and clamped index reconstruction via bounded element equality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_d0c593837d5ec3ad",
+      "bridgeFile": "survey/finite-data/walk-drop-lists/receipt/GroupedPort.lean",
+      "bridgeSHA256": "2d30d7964ab6d59a85b0ddc39880fa2a721071f94dd71f63386482c3782858d4",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_d0c593837d5ec3ad",
+          "comparison_path": "survey/finite-data/walk-drop-lists/receipt/GroupedPort.lean",
+          "comparison_sha256": "2d30d7964ab6d59a85b0ddc39880fa2a721071f94dd71f63386482c3782858d4",
+          "fresh_import_path": "survey/finite-data/walk-drop-lists/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "e7d5f255b3baa4ea96ea0d487b92d0ef38d344f32c2d41c49feb8d119f2a3169",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.darts_drop",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-drop-lists",
+      "arithmeticStatement": "Actual finite support/dart/edge lists after native walk drop, PA truncated-subtraction and clamped index reconstruction via bounded element equality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_d2b177fe4acadc8c",
+      "bridgeFile": "survey/finite-data/walk-drop-lists/receipt/GroupedPort.lean",
+      "bridgeSHA256": "2d30d7964ab6d59a85b0ddc39880fa2a721071f94dd71f63386482c3782858d4",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_d2b177fe4acadc8c",
+          "comparison_path": "survey/finite-data/walk-drop-lists/receipt/GroupedPort.lean",
+          "comparison_sha256": "2d30d7964ab6d59a85b0ddc39880fa2a721071f94dd71f63386482c3782858d4",
+          "fresh_import_path": "survey/finite-data/walk-drop-lists/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "e7d5f255b3baa4ea96ea0d487b92d0ef38d344f32c2d41c49feb8d119f2a3169",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.edges_drop",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-drop-lists",
+      "arithmeticStatement": "Actual finite support/dart/edge lists after native walk drop, PA truncated-subtraction and clamped index reconstruction via bounded element equality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_ef826972473a462a",
+      "bridgeFile": "survey/finite-data/walk-drop-lists/receipt/GroupedPort.lean",
+      "bridgeSHA256": "2d30d7964ab6d59a85b0ddc39880fa2a721071f94dd71f63386482c3782858d4",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_ef826972473a462a",
+          "comparison_path": "survey/finite-data/walk-drop-lists/receipt/GroupedPort.lean",
+          "comparison_sha256": "2d30d7964ab6d59a85b0ddc39880fa2a721071f94dd71f63386482c3782858d4",
+          "fresh_import_path": "survey/finite-data/walk-drop-lists/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "e7d5f255b3baa4ea96ea0d487b92d0ef38d344f32c2d41c49feb8d119f2a3169",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.adj_penultimate",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-end-darts",
+      "arithmeticStatement": "Actual finite initial/final dart and penultimate vertex reads and membership, PA truncated subtraction predecessor and finite adjacency bound.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_f976c00369041515",
+      "bridgeFile": "survey/finite-data/walk-end-darts/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ca9778fea8c134d94acb3c05e9e7d93ea7072a4e6611f75dd2aed8e390ff27c6",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_f976c00369041515",
+          "comparison_path": "survey/finite-data/walk-end-darts/receipt/GroupedPort.lean",
+          "comparison_sha256": "ca9778fea8c134d94acb3c05e9e7d93ea7072a4e6611f75dd2aed8e390ff27c6",
+          "fresh_import_path": "survey/finite-data/walk-end-darts/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "37ff7b616a9a4e5e203cd2592144f40c3d8f10fe1ed2178157b00a055db1664a",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.support_getElem_length_sub_one_eq_penultimate",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-walk-end-darts",
+      "arithmeticStatement": "Actual finite initial/final dart and penultimate vertex reads and membership, PA truncated subtraction predecessor and finite adjacency bound.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_aedc662f8fa7b675",
+      "bridgeFile": "survey/finite-data/walk-end-darts/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ca9778fea8c134d94acb3c05e9e7d93ea7072a4e6611f75dd2aed8e390ff27c6",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_aedc662f8fa7b675",
+          "comparison_path": "survey/finite-data/walk-end-darts/receipt/GroupedPort.lean",
+          "comparison_sha256": "ca9778fea8c134d94acb3c05e9e7d93ea7072a4e6611f75dd2aed8e390ff27c6",
+          "fresh_import_path": "survey/finite-data/walk-end-darts/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac074b9b21b6ab300136f406c58f922f48256651aff087838335748e4114dc61",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b},p.support.get ⟨p.length-1,supportBoundPA Replay.exportedNegative p (p.length-1) (subOneBoundCF p.length)⟩=p.penultimate",
+          "fresh_import_report_path": "survey/finite-data/walk-end-darts/receipt/ExactImport-walk_index_aedc662f8fa7b675.log",
+          "fresh_import_report_sha256": "b7fb4d08f7873291bf9c43ec69a275c9e8a591cb787019ecebdc6d3e55e46159"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b},p.support.get ⟨p.length-1,supportBoundPA Replay.exportedNegative p (p.length-1) (subOneBoundCF p.length)⟩=p.penultimate"
+    },
+    {
+      "source": "SimpleGraph.Walk.support_getElem_one",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-end-darts",
+      "arithmeticStatement": "Actual finite initial/final dart and penultimate vertex reads and membership, PA truncated subtraction predecessor and finite adjacency bound.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_9488d188d0814c8d",
+      "bridgeFile": "survey/finite-data/walk-end-darts/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ca9778fea8c134d94acb3c05e9e7d93ea7072a4e6611f75dd2aed8e390ff27c6",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_9488d188d0814c8d",
+          "comparison_path": "survey/finite-data/walk-end-darts/receipt/GroupedPort.lean",
+          "comparison_sha256": "ca9778fea8c134d94acb3c05e9e7d93ea7072a4e6611f75dd2aed8e390ff27c6",
+          "fresh_import_path": "survey/finite-data/walk-end-darts/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "37ff7b616a9a4e5e203cd2592144f40c3d8f10fe1ed2178157b00a055db1664a",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.snd_eq_support_getElem_one",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-walk-end-darts",
+      "arithmeticStatement": "Actual finite initial/final dart and penultimate vertex reads and membership, PA truncated subtraction predecessor and finite adjacency bound.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_6d4f812c97e4ee69",
+      "bridgeFile": "survey/finite-data/walk-end-darts/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ca9778fea8c134d94acb3c05e9e7d93ea7072a4e6611f75dd2aed8e390ff27c6",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_6d4f812c97e4ee69",
+          "comparison_path": "survey/finite-data/walk-end-darts/receipt/GroupedPort.lean",
+          "comparison_sha256": "ca9778fea8c134d94acb3c05e9e7d93ea7072a4e6611f75dd2aed8e390ff27c6",
+          "fresh_import_path": "survey/finite-data/walk-end-darts/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac074b9b21b6ab300136f406c58f922f48256651aff087838335748e4114dc61",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b} (h:¬p.Nil),p.snd=p.support.get ⟨1,supportBoundPA Replay.exportedNegative p 1 (positiveLenCF p h)⟩",
+          "fresh_import_report_path": "survey/finite-data/walk-end-darts/receipt/ExactImport-walk_index_6d4f812c97e4ee69.log",
+          "fresh_import_report_sha256": "9316bf088c5696ffdc5a3934dd86bd6161f96a36ad9b494eab54125bbaef0b83"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b} (h:¬p.Nil),p.snd=p.support.get ⟨1,supportBoundPA Replay.exportedNegative p 1 (positiveLenCF p h)⟩"
+    },
+    {
+      "source": "SimpleGraph.Walk.firstDart_eq",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-end-darts",
+      "arithmeticStatement": "Actual finite initial/final dart and penultimate vertex reads and membership, PA truncated subtraction predecessor and finite adjacency bound.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_1396a581e9f29388",
+      "bridgeFile": "survey/finite-data/walk-end-darts/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ca9778fea8c134d94acb3c05e9e7d93ea7072a4e6611f75dd2aed8e390ff27c6",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_1396a581e9f29388",
+          "comparison_path": "survey/finite-data/walk-end-darts/receipt/GroupedPort.lean",
+          "comparison_sha256": "ca9778fea8c134d94acb3c05e9e7d93ea7072a4e6611f75dd2aed8e390ff27c6",
+          "fresh_import_path": "survey/finite-data/walk-end-darts/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac074b9b21b6ab300136f406c58f922f48256651aff087838335748e4114dc61",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b} (h:¬p.Nil) (h0:0<p.darts.length),firstDartCF Replay.exportedNegative p h=p.darts.get ⟨0,h0⟩",
+          "fresh_import_report_path": "survey/finite-data/walk-end-darts/receipt/ExactImport-walk_index_1396a581e9f29388.log",
+          "fresh_import_report_sha256": "13c098155ce6188dab7f8d1703f2af60d6b7087bf4e52788003b34dd04685417"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b} (h:¬p.Nil) (h0:0<p.darts.length),firstDartCF Replay.exportedNegative p h=p.darts.get ⟨0,h0⟩"
+    },
+    {
+      "source": "SimpleGraph.Walk.lastDart_eq",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-walk-end-darts",
+      "arithmeticStatement": "Actual finite initial/final dart and penultimate vertex reads and membership, PA truncated subtraction predecessor and finite adjacency bound.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_f2a8035a5034f2dc",
+      "bridgeFile": "survey/finite-data/walk-end-darts/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ca9778fea8c134d94acb3c05e9e7d93ea7072a4e6611f75dd2aed8e390ff27c6",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_f2a8035a5034f2dc",
+          "comparison_path": "survey/finite-data/walk-end-darts/receipt/GroupedPort.lean",
+          "comparison_sha256": "ca9778fea8c134d94acb3c05e9e7d93ea7072a4e6611f75dd2aed8e390ff27c6",
+          "fresh_import_path": "survey/finite-data/walk-end-darts/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac074b9b21b6ab300136f406c58f922f48256651aff087838335748e4114dc61",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b} (h:¬p.Nil) (h0:0<p.darts.length),lastDartCF Replay.exportedNegative p h=p.darts.get ⟨p.darts.length-1,predLtPA Replay.exportedNegative p.darts.length h0⟩",
+          "fresh_import_report_path": "survey/finite-data/walk-end-darts/receipt/ExactImport-walk_index_f2a8035a5034f2dc.log",
+          "fresh_import_report_sha256": "f3aff1598edc96fe81fe8fde2a85c560a27ac975a8bf48e0b95eccbd36c4c116"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b} (h:¬p.Nil) (h0:0<p.darts.length),lastDartCF Replay.exportedNegative p h=p.darts.get ⟨p.darts.length-1,predLtPA Replay.exportedNegative p.darts.length h0⟩"
+    },
+    {
+      "source": "SimpleGraph.Walk.firstDart_mem_darts",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-end-darts",
+      "arithmeticStatement": "Actual finite initial/final dart and penultimate vertex reads and membership, PA truncated subtraction predecessor and finite adjacency bound.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_d3f22d68db5805bc",
+      "bridgeFile": "survey/finite-data/walk-end-darts/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ca9778fea8c134d94acb3c05e9e7d93ea7072a4e6611f75dd2aed8e390ff27c6",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_d3f22d68db5805bc",
+          "comparison_path": "survey/finite-data/walk-end-darts/receipt/GroupedPort.lean",
+          "comparison_sha256": "ca9778fea8c134d94acb3c05e9e7d93ea7072a4e6611f75dd2aed8e390ff27c6",
+          "fresh_import_path": "survey/finite-data/walk-end-darts/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac074b9b21b6ab300136f406c58f922f48256651aff087838335748e4114dc61",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b} (h:¬p.Nil),firstDartCF Replay.exportedNegative p h∈p.darts",
+          "fresh_import_report_path": "survey/finite-data/walk-end-darts/receipt/ExactImport-walk_index_d3f22d68db5805bc.log",
+          "fresh_import_report_sha256": "5b21a0a49e1408854968d27c9cafb7ad22f24ddb33c06a930289f5bc33e50954"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b} (h:¬p.Nil),firstDartCF Replay.exportedNegative p h∈p.darts"
+    },
+    {
+      "source": "SimpleGraph.Walk.lastDart_mem_darts",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "encodingRoute": "finite-data-walk-end-darts",
+      "arithmeticStatement": "Actual finite initial/final dart and penultimate vertex reads and membership, PA truncated subtraction predecessor and finite adjacency bound.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_ea1d7f046d5a8690",
+      "bridgeFile": "survey/finite-data/walk-end-darts/receipt/GroupedPort.lean",
+      "bridgeSHA256": "ca9778fea8c134d94acb3c05e9e7d93ea7072a4e6611f75dd2aed8e390ff27c6",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_ea1d7f046d5a8690",
+          "comparison_path": "survey/finite-data/walk-end-darts/receipt/GroupedPort.lean",
+          "comparison_sha256": "ca9778fea8c134d94acb3c05e9e7d93ea7072a4e6611f75dd2aed8e390ff27c6",
+          "fresh_import_path": "survey/finite-data/walk-end-darts/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "ac074b9b21b6ab300136f406c58f922f48256651aff087838335748e4114dc61",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b} (h:¬p.Nil),lastDartCF Replay.exportedNegative p h∈p.darts",
+          "fresh_import_report_path": "survey/finite-data/walk-end-darts/receipt/ExactImport-walk_index_ea1d7f046d5a8690.log",
+          "fresh_import_report_sha256": "46b73d2d877e1f4199cac56717fd2803aebb67df47497f488e818500ee1933c9"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} {p:G.Walk a b} (h:¬p.Nil),lastDartCF Replay.exportedNegative p h∈p.darts"
+    },
+    {
+      "source": "SimpleGraph.Walk.dropLast_support_concat",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-append-lists",
+      "arithmeticStatement": "Actual finite support list concatenation and overlap endpoint deletion: independently verified PA lengths, subtraction and bounded native vertex reads, reconstruct whole list.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_03276c610221cf64",
+      "bridgeFile": "survey/finite-data/walk-append-lists/receipt/GroupedPort.lean",
+      "bridgeSHA256": "eef2c19f86492d5c08ec2ad8b5e42cabc54e3dcdba6f72f3f45727fb5a0689eb",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_03276c610221cf64",
+          "comparison_path": "survey/finite-data/walk-append-lists/receipt/GroupedPort.lean",
+          "comparison_sha256": "eef2c19f86492d5c08ec2ad8b5e42cabc54e3dcdba6f72f3f45727fb5a0689eb",
+          "fresh_import_path": "survey/finite-data/walk-append-lists/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "ca2f0e29d22611ef9b43f84beecffc621252ad5396e8c38e33638f0021f014bb",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.support_append_eq_support_dropLast_append",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-append-lists",
+      "arithmeticStatement": "Actual finite support list concatenation and overlap endpoint deletion: independently verified PA lengths, subtraction and bounded native vertex reads, reconstruct whole list.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_e9e16a7e52a04619",
+      "bridgeFile": "survey/finite-data/walk-append-lists/receipt/GroupedPort.lean",
+      "bridgeSHA256": "eef2c19f86492d5c08ec2ad8b5e42cabc54e3dcdba6f72f3f45727fb5a0689eb",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_e9e16a7e52a04619",
+          "comparison_path": "survey/finite-data/walk-append-lists/receipt/GroupedPort.lean",
+          "comparison_sha256": "eef2c19f86492d5c08ec2ad8b5e42cabc54e3dcdba6f72f3f45727fb5a0689eb",
+          "fresh_import_path": "survey/finite-data/walk-append-lists/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "ca2f0e29d22611ef9b43f84beecffc621252ad5396e8c38e33638f0021f014bb",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.support_append",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-append-lists",
+      "arithmeticStatement": "Actual finite support list concatenation and overlap endpoint deletion: independently verified PA lengths, subtraction and bounded native vertex reads, reconstruct whole list.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_b9e33f7079746710",
+      "bridgeFile": "survey/finite-data/walk-append-lists/receipt/GroupedPort.lean",
+      "bridgeSHA256": "eef2c19f86492d5c08ec2ad8b5e42cabc54e3dcdba6f72f3f45727fb5a0689eb",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_b9e33f7079746710",
+          "comparison_path": "survey/finite-data/walk-append-lists/receipt/GroupedPort.lean",
+          "comparison_sha256": "eef2c19f86492d5c08ec2ad8b5e42cabc54e3dcdba6f72f3f45727fb5a0689eb",
+          "fresh_import_path": "survey/finite-data/walk-append-lists/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "ca2f0e29d22611ef9b43f84beecffc621252ad5396e8c38e33638f0021f014bb",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.support_concat",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-append-lists",
+      "arithmeticStatement": "Actual finite support list concatenation and overlap endpoint deletion: independently verified PA lengths, subtraction and bounded native vertex reads, reconstruct whole list.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_4b459eeb6261a58a",
+      "bridgeFile": "survey/finite-data/walk-append-lists/receipt/GroupedPort.lean",
+      "bridgeSHA256": "eef2c19f86492d5c08ec2ad8b5e42cabc54e3dcdba6f72f3f45727fb5a0689eb",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_4b459eeb6261a58a",
+          "comparison_path": "survey/finite-data/walk-append-lists/receipt/GroupedPort.lean",
+          "comparison_sha256": "eef2c19f86492d5c08ec2ad8b5e42cabc54e3dcdba6f72f3f45727fb5a0689eb",
+          "fresh_import_path": "survey/finite-data/walk-append-lists/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "ca2f0e29d22611ef9b43f84beecffc621252ad5396e8c38e33638f0021f014bb",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.darts_append",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-append-darts",
+      "arithmeticStatement": "Actual finite dart/edge lists of append/concat from independent PA lengths and split index plus truncated-subtraction shifts, actual indexed dart coordinates.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_e86a3fd5c22f94ce",
+      "bridgeFile": "survey/finite-data/walk-append-darts/receipt/GroupedPort.lean",
+      "bridgeSHA256": "1bc04cab6192b2fa93ac498fc4cee29c8d7288ad11edd69b891247d6b23be385",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_e86a3fd5c22f94ce",
+          "comparison_path": "survey/finite-data/walk-append-darts/receipt/GroupedPort.lean",
+          "comparison_sha256": "1bc04cab6192b2fa93ac498fc4cee29c8d7288ad11edd69b891247d6b23be385",
+          "fresh_import_path": "survey/finite-data/walk-append-darts/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "f270e6f1c45942ae9bdd88c9d1409bd95891b0442ba518cb93f3730f0ef357e5",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.edges_append",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-append-darts",
+      "arithmeticStatement": "Actual finite dart/edge lists of append/concat from independent PA lengths and split index plus truncated-subtraction shifts, actual indexed dart coordinates.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_8e9cd0e54dee0170",
+      "bridgeFile": "survey/finite-data/walk-append-darts/receipt/GroupedPort.lean",
+      "bridgeSHA256": "1bc04cab6192b2fa93ac498fc4cee29c8d7288ad11edd69b891247d6b23be385",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_8e9cd0e54dee0170",
+          "comparison_path": "survey/finite-data/walk-append-darts/receipt/GroupedPort.lean",
+          "comparison_sha256": "1bc04cab6192b2fa93ac498fc4cee29c8d7288ad11edd69b891247d6b23be385",
+          "fresh_import_path": "survey/finite-data/walk-append-darts/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "f270e6f1c45942ae9bdd88c9d1409bd95891b0442ba518cb93f3730f0ef357e5",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.darts_concat",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-append-darts",
+      "arithmeticStatement": "Actual finite dart/edge lists of append/concat from independent PA lengths and split index plus truncated-subtraction shifts, actual indexed dart coordinates.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_37057057ebd73298",
+      "bridgeFile": "survey/finite-data/walk-append-darts/receipt/GroupedPort.lean",
+      "bridgeSHA256": "1bc04cab6192b2fa93ac498fc4cee29c8d7288ad11edd69b891247d6b23be385",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_37057057ebd73298",
+          "comparison_path": "survey/finite-data/walk-append-darts/receipt/GroupedPort.lean",
+          "comparison_sha256": "1bc04cab6192b2fa93ac498fc4cee29c8d7288ad11edd69b891247d6b23be385",
+          "fresh_import_path": "survey/finite-data/walk-append-darts/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "f270e6f1c45942ae9bdd88c9d1409bd95891b0442ba518cb93f3730f0ef357e5",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.edges_concat",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-append-darts",
+      "arithmeticStatement": "Actual finite dart/edge lists of append/concat from independent PA lengths and split index plus truncated-subtraction shifts, actual indexed dart coordinates.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_fa3b57dfb6f5a59a",
+      "bridgeFile": "survey/finite-data/walk-append-darts/receipt/GroupedPort.lean",
+      "bridgeSHA256": "1bc04cab6192b2fa93ac498fc4cee29c8d7288ad11edd69b891247d6b23be385",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_fa3b57dfb6f5a59a",
+          "comparison_path": "survey/finite-data/walk-append-darts/receipt/GroupedPort.lean",
+          "comparison_sha256": "1bc04cab6192b2fa93ac498fc4cee29c8d7288ad11edd69b891247d6b23be385",
+          "fresh_import_path": "survey/finite-data/walk-append-darts/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "f270e6f1c45942ae9bdd88c9d1409bd95891b0442ba518cb93f3730f0ef357e5",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.ext_support",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-decompose",
+      "arithmeticStatement": "Actual finite walk identity/decomposition by native finite support reconstruction, checked PA clamped take/drop and truncated addition/minimum arithmetic; no graph connectivity or quotient extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_9206d17b781f5efa",
+      "bridgeFile": "survey/finite-data/walk-decompose/receipt/GroupedPort.lean",
+      "bridgeSHA256": "08a0ae1e52e4869ea3c39926b5227a827a5d0f185ff56b4530458122b710ac7e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_9206d17b781f5efa",
+          "comparison_path": "survey/finite-data/walk-decompose/receipt/GroupedPort.lean",
+          "comparison_sha256": "08a0ae1e52e4869ea3c39926b5227a827a5d0f185ff56b4530458122b710ac7e",
+          "fresh_import_path": "survey/finite-data/walk-decompose/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "dfb3ab1e94a39c56f70d0de12c4cd4f51dc661dfe6197b2d8bf397ea3b3d6788",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.take_of_length_le",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-decompose",
+      "arithmeticStatement": "Actual finite walk identity/decomposition by native finite support reconstruction, checked PA clamped take/drop and truncated addition/minimum arithmetic; no graph connectivity or quotient extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_83be469d505fdb6d",
+      "bridgeFile": "survey/finite-data/walk-decompose/receipt/GroupedPort.lean",
+      "bridgeSHA256": "08a0ae1e52e4869ea3c39926b5227a827a5d0f185ff56b4530458122b710ac7e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_83be469d505fdb6d",
+          "comparison_path": "survey/finite-data/walk-decompose/receipt/GroupedPort.lean",
+          "comparison_sha256": "08a0ae1e52e4869ea3c39926b5227a827a5d0f185ff56b4530458122b710ac7e",
+          "fresh_import_path": "survey/finite-data/walk-decompose/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "dfb3ab1e94a39c56f70d0de12c4cd4f51dc661dfe6197b2d8bf397ea3b3d6788",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.take_take",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-decompose",
+      "arithmeticStatement": "Actual finite walk identity/decomposition by native finite support reconstruction, checked PA clamped take/drop and truncated addition/minimum arithmetic; no graph connectivity or quotient extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_1ce8bbbece1a19c6",
+      "bridgeFile": "survey/finite-data/walk-decompose/receipt/GroupedPort.lean",
+      "bridgeSHA256": "08a0ae1e52e4869ea3c39926b5227a827a5d0f185ff56b4530458122b710ac7e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_1ce8bbbece1a19c6",
+          "comparison_path": "survey/finite-data/walk-decompose/receipt/GroupedPort.lean",
+          "comparison_sha256": "08a0ae1e52e4869ea3c39926b5227a827a5d0f185ff56b4530458122b710ac7e",
+          "fresh_import_path": "survey/finite-data/walk-decompose/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "09ae5280b5fb4b529111e02d25a5836db57c987bad2a6a4e10fe21658ffb8c30",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} (p:G.Walk a b) (n m:Nat),(p.take n).take m=(p.take (min n m)).copy rfl (walkTakeVertPA Replay.exportedNegative p n m).symm",
+          "fresh_import_report_path": "survey/finite-data/walk-decompose/receipt/ExactImport-walk_index_1ce8bbbece1a19c6.log",
+          "fresh_import_report_sha256": "e23fd547b25a0930ac1c3bb2719c1ea9e3f1ffd3a6602a26d92ff69d950630e9"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} (p:G.Walk a b) (n m:Nat),(p.take n).take m=(p.take (min n m)).copy rfl (walkTakeVertPA Replay.exportedNegative p n m).symm"
+    },
+    {
+      "source": "SimpleGraph.Walk.append_take_drop_eq",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-decompose",
+      "arithmeticStatement": "Actual finite walk identity/decomposition by native finite support reconstruction, checked PA clamped take/drop and truncated addition/minimum arithmetic; no graph connectivity or quotient extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_83db2af4cf103ce8",
+      "bridgeFile": "survey/finite-data/walk-decompose/receipt/GroupedPort.lean",
+      "bridgeSHA256": "08a0ae1e52e4869ea3c39926b5227a827a5d0f185ff56b4530458122b710ac7e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_83db2af4cf103ce8",
+          "comparison_path": "survey/finite-data/walk-decompose/receipt/GroupedPort.lean",
+          "comparison_sha256": "08a0ae1e52e4869ea3c39926b5227a827a5d0f185ff56b4530458122b710ac7e",
+          "fresh_import_path": "survey/finite-data/walk-decompose/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "dfb3ab1e94a39c56f70d0de12c4cd4f51dc661dfe6197b2d8bf397ea3b3d6788",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.drop_drop",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-decompose",
+      "arithmeticStatement": "Actual finite walk identity/decomposition by native finite support reconstruction, checked PA clamped take/drop and truncated addition/minimum arithmetic; no graph connectivity or quotient extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_468218d83c920c6f",
+      "bridgeFile": "survey/finite-data/walk-decompose/receipt/GroupedPort.lean",
+      "bridgeSHA256": "08a0ae1e52e4869ea3c39926b5227a827a5d0f185ff56b4530458122b710ac7e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_468218d83c920c6f",
+          "comparison_path": "survey/finite-data/walk-decompose/receipt/GroupedPort.lean",
+          "comparison_sha256": "08a0ae1e52e4869ea3c39926b5227a827a5d0f185ff56b4530458122b710ac7e",
+          "fresh_import_path": "survey/finite-data/walk-decompose/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "09ae5280b5fb4b529111e02d25a5836db57c987bad2a6a4e10fe21658ffb8c30",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} (p:G.Walk a b) (n m:Nat),(p.drop n).drop m=(p.drop (n+m)).copy (walkDropVertPA Replay.exportedNegative p n m).symm rfl",
+          "fresh_import_report_path": "survey/finite-data/walk-decompose/receipt/ExactImport-walk_index_468218d83c920c6f.log",
+          "fresh_import_report_sha256": "6d1301e6502a23072ecb911de3b4c99a0279f57c3601781dfbc1c1b67c0d8cf5"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} (p:G.Walk a b) (n m:Nat),(p.drop n).drop m=(p.drop (n+m)).copy (walkDropVertPA Replay.exportedNegative p n m).symm rfl"
+    },
+    {
+      "source": "SimpleGraph.Walk.drop_add_eq",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-data-walk-decompose",
+      "arithmeticStatement": "Actual finite walk identity/decomposition by native finite support reconstruction, checked PA clamped take/drop and truncated addition/minimum arithmetic; no graph connectivity or quotient extensionality.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_08fda5deb737d9f1",
+      "bridgeFile": "survey/finite-data/walk-decompose/receipt/GroupedPort.lean",
+      "bridgeSHA256": "08a0ae1e52e4869ea3c39926b5227a827a5d0f185ff56b4530458122b710ac7e",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_08fda5deb737d9f1",
+          "comparison_path": "survey/finite-data/walk-decompose/receipt/GroupedPort.lean",
+          "comparison_sha256": "08a0ae1e52e4869ea3c39926b5227a827a5d0f185ff56b4530458122b710ac7e",
+          "fresh_import_path": "survey/finite-data/walk-decompose/receipt/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "09ae5280b5fb4b529111e02d25a5836db57c987bad2a6a4e10fe21658ffb8c30",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} (p:G.Walk a b) (n m:Nat),p.drop (n+m)=((p.drop n).drop m).copy (walkDropVertPA Replay.exportedNegative p n m) rfl",
+          "fresh_import_report_path": "survey/finite-data/walk-decompose/receipt/ExactImport-walk_index_08fda5deb737d9f1.log",
+          "fresh_import_report_sha256": "8445493efa41b4b42686e590643d89952084bf32926ee8122779354622028f41"
+        }
+      },
+      "normalizedType": "∀ {V:Type u} {G:SimpleGraph V} {a b:V} (p:G.Walk a b) (n m:Nat),p.drop (n+m)=((p.drop n).drop m).copy (walkDropVertPA Replay.exportedNegative p n m) rfl"
+    },
+    {
+      "source": "Nat.prod_divisorsAntidiagonal",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {α:Type u} [CommMonoid α] (f:Nat→Nat→α) {n:Nat}, antiP f (antiList n)=foldP (fun i=>f i (n/i)) (divList n)",
+      "encodingRoute": "divisor-antidiagonal-reciprocal-permutation-arbitrary-monoid-fold",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",3]]]]]],[\"iff\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",3]]],[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",4]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",2]],[\"v\",0]],[\"v\",4]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",4]]]]]],[\"and\",[\"lt\",0,[\"v\",1]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",4]]],[\"and\",[\"le\",[\"v\",1],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",2]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",4],0]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",4],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",3]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",4]],[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]],[\"v\",5]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",1]],[\"v\",0]],[\"v\",5]]]]]],[\"lt\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]",
+      "bridge": "Peanlib.AntidiagonalDivisorFold.exactAntiProd",
+      "bridgeFile": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFoldExact.lean",
+      "bridgeSHA256": "c07946d56aed223aba3e3a8e1ca26aa227f806e52cd41e3c1dd54255493977d6",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FactorView.lean",
+          "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FilterView.lean",
+          "sha256": "d945ace9696b2be63c46b0d13d4d18e360f1f75104463c86049e04a3fc1e3005",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/SmoothRange.lean",
+          "sha256": "e701d6e6a2a1ffa423bffcfee7b8edb64b311adf58648cce6058bd03b587d27e",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimeDivisorFold.lean",
+          "sha256": "e36f7fb591abc376e204d2f8bed1944f7c7e1dd391eaa8034eaffd9cedbc9056",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimePowerDivisorFold.lean",
+          "sha256": "3b1cb7d740ddb79557ab0d6fa51a88e790d3de0d090086f8d2951400a0e233d7",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFold.lean",
+          "sha256": "f096838f05a5b56a5f73b1b23a7b468cffcd2c3b4bb14fe240e86874a8d275e2",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/evidence.json",
+        "task_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/task.json",
+        "proof_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/proof.json",
+        "replay_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Replay.lean",
+        "task_sha256": "c2acf1102407e95a26395d8ec7988a59d6dd0da91cb7db83037259471a044c13",
+        "proof_sha256": "9e0a8bcd6108f9de2244a6b96855c4fdb766016ecb2312550cc1f13c5a827fba",
+        "replay_sha256": "738d1b4a81464965b20da7e953723c7df39335682bc57ed0421676780b425501",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.AntidiagonalDivisorFold.exactAntiProd",
+          "comparison_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFoldExact.lean",
+          "comparison_sha256": "c07946d56aed223aba3e3a8e1ca26aa227f806e52cd41e3c1dd54255493977d6",
+          "fresh_import_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Fresh_exactAntiProd.lean",
+          "fresh_import_sha256": "06800237b83a6d89d2ee95f0fb1916b8f034990a29b42735ceedab38a97ca01b",
+          "fresh_import_report_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Fresh_exactAntiProd.log",
+          "fresh_import_report_sha256": "9b48b82c17c8c0bcfc7eca9ed78ac9ac50719eae1ea67f2d7b774c7eabf873fc",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {α:Type u} [CommMonoid α] (f:Nat→Nat→α) {n:Nat}, antiP f (antiList n)=foldP (fun i=>f i (n/i)) (divList n)"
+        }
+      }
+    },
+    {
+      "source": "Nat.prod_divisorsAntidiagonal'",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {α:Type u} [CommMonoid α] (f:Nat→Nat→α) {n:Nat}, antiP f (antiList n)=foldP (fun i=>f (n/i) i) (divList n)",
+      "encodingRoute": "divisor-antidiagonal-reciprocal-permutation-arbitrary-monoid-fold",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",3]]]]]],[\"iff\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",3]]],[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",4]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",2]],[\"v\",0]],[\"v\",4]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",4]]]]]],[\"and\",[\"lt\",0,[\"v\",1]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",4]]],[\"and\",[\"le\",[\"v\",1],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",2]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",4],0]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",4],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",3]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",4]],[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]],[\"v\",5]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",1]],[\"v\",0]],[\"v\",5]]]]]],[\"lt\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]",
+      "bridge": "Peanlib.AntidiagonalDivisorFold.exactAntiSwapProd",
+      "bridgeFile": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFoldExact.lean",
+      "bridgeSHA256": "c07946d56aed223aba3e3a8e1ca26aa227f806e52cd41e3c1dd54255493977d6",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FactorView.lean",
+          "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FilterView.lean",
+          "sha256": "d945ace9696b2be63c46b0d13d4d18e360f1f75104463c86049e04a3fc1e3005",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/SmoothRange.lean",
+          "sha256": "e701d6e6a2a1ffa423bffcfee7b8edb64b311adf58648cce6058bd03b587d27e",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimeDivisorFold.lean",
+          "sha256": "e36f7fb591abc376e204d2f8bed1944f7c7e1dd391eaa8034eaffd9cedbc9056",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimePowerDivisorFold.lean",
+          "sha256": "3b1cb7d740ddb79557ab0d6fa51a88e790d3de0d090086f8d2951400a0e233d7",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFold.lean",
+          "sha256": "f096838f05a5b56a5f73b1b23a7b468cffcd2c3b4bb14fe240e86874a8d275e2",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/evidence.json",
+        "task_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/task.json",
+        "proof_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/proof.json",
+        "replay_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Replay.lean",
+        "task_sha256": "c2acf1102407e95a26395d8ec7988a59d6dd0da91cb7db83037259471a044c13",
+        "proof_sha256": "9e0a8bcd6108f9de2244a6b96855c4fdb766016ecb2312550cc1f13c5a827fba",
+        "replay_sha256": "738d1b4a81464965b20da7e953723c7df39335682bc57ed0421676780b425501",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.AntidiagonalDivisorFold.exactAntiSwapProd",
+          "comparison_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFoldExact.lean",
+          "comparison_sha256": "c07946d56aed223aba3e3a8e1ca26aa227f806e52cd41e3c1dd54255493977d6",
+          "fresh_import_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Fresh_exactAntiSwapProd.lean",
+          "fresh_import_sha256": "654c0caa7b936dc994cef197525470a22a79ce80367fdd86be5338e3b8a676f3",
+          "fresh_import_report_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Fresh_exactAntiSwapProd.log",
+          "fresh_import_report_sha256": "60fe1e96f9d65c097bfc21b9efd7c01bb950e5bcbce90086aa29a92e49e9944b",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {α:Type u} [CommMonoid α] (f:Nat→Nat→α) {n:Nat}, antiP f (antiList n)=foldP (fun i=>f (n/i) i) (divList n)"
+        }
+      }
+    },
+    {
+      "source": "Nat.sum_divisorsAntidiagonal",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {α:Type u} [AddCommMonoid α] (f:Nat→Nat→α) {n:Nat}, antiS f (antiList n)=foldS (fun i=>f i (n/i)) (divList n)",
+      "encodingRoute": "divisor-antidiagonal-reciprocal-permutation-arbitrary-monoid-fold",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",3]]]]]],[\"iff\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",3]]],[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",4]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",2]],[\"v\",0]],[\"v\",4]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",4]]]]]],[\"and\",[\"lt\",0,[\"v\",1]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",4]]],[\"and\",[\"le\",[\"v\",1],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",2]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",4],0]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",4],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",3]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",4]],[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]],[\"v\",5]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",1]],[\"v\",0]],[\"v\",5]]]]]],[\"lt\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]",
+      "bridge": "Peanlib.AntidiagonalDivisorFold.exactAntiSum",
+      "bridgeFile": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFoldExact.lean",
+      "bridgeSHA256": "c07946d56aed223aba3e3a8e1ca26aa227f806e52cd41e3c1dd54255493977d6",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FactorView.lean",
+          "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FilterView.lean",
+          "sha256": "d945ace9696b2be63c46b0d13d4d18e360f1f75104463c86049e04a3fc1e3005",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/SmoothRange.lean",
+          "sha256": "e701d6e6a2a1ffa423bffcfee7b8edb64b311adf58648cce6058bd03b587d27e",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimeDivisorFold.lean",
+          "sha256": "e36f7fb591abc376e204d2f8bed1944f7c7e1dd391eaa8034eaffd9cedbc9056",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimePowerDivisorFold.lean",
+          "sha256": "3b1cb7d740ddb79557ab0d6fa51a88e790d3de0d090086f8d2951400a0e233d7",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFold.lean",
+          "sha256": "f096838f05a5b56a5f73b1b23a7b468cffcd2c3b4bb14fe240e86874a8d275e2",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/evidence.json",
+        "task_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/task.json",
+        "proof_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/proof.json",
+        "replay_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Replay.lean",
+        "task_sha256": "c2acf1102407e95a26395d8ec7988a59d6dd0da91cb7db83037259471a044c13",
+        "proof_sha256": "9e0a8bcd6108f9de2244a6b96855c4fdb766016ecb2312550cc1f13c5a827fba",
+        "replay_sha256": "738d1b4a81464965b20da7e953723c7df39335682bc57ed0421676780b425501",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.AntidiagonalDivisorFold.exactAntiSum",
+          "comparison_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFoldExact.lean",
+          "comparison_sha256": "c07946d56aed223aba3e3a8e1ca26aa227f806e52cd41e3c1dd54255493977d6",
+          "fresh_import_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Fresh_exactAntiSum.lean",
+          "fresh_import_sha256": "1f522e170300260f3329ca9d3a2dbfe3c64163ab69e537fa53df2b49115d7ca0",
+          "fresh_import_report_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Fresh_exactAntiSum.log",
+          "fresh_import_report_sha256": "e66e47a63136c4618d6197997b6df080bd2b65f6c7bbffefaee3fe20c35b70ec",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {α:Type u} [AddCommMonoid α] (f:Nat→Nat→α) {n:Nat}, antiS f (antiList n)=foldS (fun i=>f i (n/i)) (divList n)"
+        }
+      }
+    },
+    {
+      "source": "Nat.sum_divisorsAntidiagonal'",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {α:Type u} [AddCommMonoid α] (f:Nat→Nat→α) {n:Nat}, antiS f (antiList n)=foldS (fun i=>f (n/i) i) (divList n)",
+      "encodingRoute": "divisor-antidiagonal-reciprocal-permutation-arbitrary-monoid-fold",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",3]]]]]],[\"iff\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",3]]],[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",4]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",2]],[\"v\",0]],[\"v\",4]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",4]]]]]],[\"and\",[\"lt\",0,[\"v\",1]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",4]]],[\"and\",[\"le\",[\"v\",1],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",2]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",4],0]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",4],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",3]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",4]],[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]],[\"v\",5]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",1]],[\"v\",0]],[\"v\",5]]]]]],[\"lt\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]",
+      "bridge": "Peanlib.AntidiagonalDivisorFold.exactAntiSwapSum",
+      "bridgeFile": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFoldExact.lean",
+      "bridgeSHA256": "c07946d56aed223aba3e3a8e1ca26aa227f806e52cd41e3c1dd54255493977d6",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FactorView.lean",
+          "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FilterView.lean",
+          "sha256": "d945ace9696b2be63c46b0d13d4d18e360f1f75104463c86049e04a3fc1e3005",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/SmoothRange.lean",
+          "sha256": "e701d6e6a2a1ffa423bffcfee7b8edb64b311adf58648cce6058bd03b587d27e",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimeDivisorFold.lean",
+          "sha256": "e36f7fb591abc376e204d2f8bed1944f7c7e1dd391eaa8034eaffd9cedbc9056",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimePowerDivisorFold.lean",
+          "sha256": "3b1cb7d740ddb79557ab0d6fa51a88e790d3de0d090086f8d2951400a0e233d7",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFold.lean",
+          "sha256": "f096838f05a5b56a5f73b1b23a7b468cffcd2c3b4bb14fe240e86874a8d275e2",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/evidence.json",
+        "task_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/task.json",
+        "proof_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/proof.json",
+        "replay_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Replay.lean",
+        "task_sha256": "c2acf1102407e95a26395d8ec7988a59d6dd0da91cb7db83037259471a044c13",
+        "proof_sha256": "9e0a8bcd6108f9de2244a6b96855c4fdb766016ecb2312550cc1f13c5a827fba",
+        "replay_sha256": "738d1b4a81464965b20da7e953723c7df39335682bc57ed0421676780b425501",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.AntidiagonalDivisorFold.exactAntiSwapSum",
+          "comparison_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFoldExact.lean",
+          "comparison_sha256": "c07946d56aed223aba3e3a8e1ca26aa227f806e52cd41e3c1dd54255493977d6",
+          "fresh_import_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Fresh_exactAntiSwapSum.lean",
+          "fresh_import_sha256": "a525246a84536073672fdd879ecd55dc566ce917876d352c1ad6b5fe18154389",
+          "fresh_import_report_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Fresh_exactAntiSwapSum.log",
+          "fresh_import_report_sha256": "a4da900c7d80dee41f8d906a8fdd5b2087121b01587f4c2c907493bad671646d",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {α:Type u} [AddCommMonoid α] (f:Nat→Nat→α) {n:Nat}, antiS f (antiList n)=foldS (fun i=>f (n/i) i) (divList n)"
+        }
+      }
+    },
+    {
+      "source": "Nat.prod_div_divisors",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {α:Type u} [CommMonoid α] (n:Nat) (f:Nat→α), foldP (fun d=>f (n/d)) (divList n)=foldP f (divList n)",
+      "encodingRoute": "divisor-antidiagonal-reciprocal-permutation-arbitrary-monoid-fold",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",3]]]]]],[\"iff\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",3]]],[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",4]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",2]],[\"v\",0]],[\"v\",4]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",4]]]]]],[\"and\",[\"lt\",0,[\"v\",1]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",4]]],[\"and\",[\"le\",[\"v\",1],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",2]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",4],0]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",4],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",3]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",4]],[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]],[\"v\",5]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",1]],[\"v\",0]],[\"v\",5]]]]]],[\"lt\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]",
+      "bridge": "Peanlib.AntidiagonalDivisorFold.exactQuotProd",
+      "bridgeFile": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFoldExact.lean",
+      "bridgeSHA256": "c07946d56aed223aba3e3a8e1ca26aa227f806e52cd41e3c1dd54255493977d6",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FactorView.lean",
+          "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FilterView.lean",
+          "sha256": "d945ace9696b2be63c46b0d13d4d18e360f1f75104463c86049e04a3fc1e3005",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/SmoothRange.lean",
+          "sha256": "e701d6e6a2a1ffa423bffcfee7b8edb64b311adf58648cce6058bd03b587d27e",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimeDivisorFold.lean",
+          "sha256": "e36f7fb591abc376e204d2f8bed1944f7c7e1dd391eaa8034eaffd9cedbc9056",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimePowerDivisorFold.lean",
+          "sha256": "3b1cb7d740ddb79557ab0d6fa51a88e790d3de0d090086f8d2951400a0e233d7",
+          "axioms": []
+        },
+        {
+          "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFold.lean",
+          "sha256": "f096838f05a5b56a5f73b1b23a7b468cffcd2c3b4bb14fe240e86874a8d275e2",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/evidence.json",
+        "task_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/task.json",
+        "proof_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/proof.json",
+        "replay_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Replay.lean",
+        "task_sha256": "c2acf1102407e95a26395d8ec7988a59d6dd0da91cb7db83037259471a044c13",
+        "proof_sha256": "9e0a8bcd6108f9de2244a6b96855c4fdb766016ecb2312550cc1f13c5a827fba",
+        "replay_sha256": "738d1b4a81464965b20da7e953723c7df39335682bc57ed0421676780b425501",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.AntidiagonalDivisorFold.exactQuotProd",
+          "comparison_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFoldExact.lean",
+          "comparison_sha256": "c07946d56aed223aba3e3a8e1ca26aa227f806e52cd41e3c1dd54255493977d6",
+          "fresh_import_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Fresh_exactQuotProd.lean",
+          "fresh_import_sha256": "c2035f8ccf6dedf58680583c23781e76adb92fc3628149a0501d098c9ae696ee",
+          "fresh_import_report_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Fresh_exactQuotProd.log",
+          "fresh_import_report_sha256": "185318ae74386e39d89a9cb5a0290ca53d806939336c683871b454998d9c3269",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {α:Type u} [CommMonoid α] (n:Nat) (f:Nat→α), foldP (fun d=>f (n/d)) (divList n)=foldP f (divList n)"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.tail_support_append",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-support-relations",
+      "arithmeticStatement": "Full finite walk prefix/suffix/support membership and tail/drop-last equations via complete PA-checked native support list reconstruction and bounded arithmetic.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_eeb5b837a0f1cf0f",
+      "bridgeFile": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_eeb5b837a0f1cf0f",
+          "comparison_path": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+          "fresh_import_path": "survey/finite-data/walk-support-relations/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "400479c0650127506153ab372f3273d2bd90ef41574b62c89544b599387c75f6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.mem_tail_support_append_iff",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-support-relations",
+      "arithmeticStatement": "Full finite walk prefix/suffix/support membership and tail/drop-last equations via complete PA-checked native support list reconstruction and bounded arithmetic.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_498c946ab39910e1",
+      "bridgeFile": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_498c946ab39910e1",
+          "comparison_path": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+          "fresh_import_path": "survey/finite-data/walk-support-relations/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "400479c0650127506153ab372f3273d2bd90ef41574b62c89544b599387c75f6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.mem_support_append_iff",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-support-relations",
+      "arithmeticStatement": "Full finite walk prefix/suffix/support membership and tail/drop-last equations via complete PA-checked native support list reconstruction and bounded arithmetic.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_8847f7bf2b7c3898",
+      "bridgeFile": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_8847f7bf2b7c3898",
+          "comparison_path": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+          "fresh_import_path": "survey/finite-data/walk-support-relations/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "400479c0650127506153ab372f3273d2bd90ef41574b62c89544b599387c75f6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.support_prefix_support_append",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-support-relations",
+      "arithmeticStatement": "Full finite walk prefix/suffix/support membership and tail/drop-last equations via complete PA-checked native support list reconstruction and bounded arithmetic.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_da193e01bf7c5a06",
+      "bridgeFile": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_da193e01bf7c5a06",
+          "comparison_path": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+          "fresh_import_path": "survey/finite-data/walk-support-relations/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "400479c0650127506153ab372f3273d2bd90ef41574b62c89544b599387c75f6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.support_suffix_support_append",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-support-relations",
+      "arithmeticStatement": "Full finite walk prefix/suffix/support membership and tail/drop-last equations via complete PA-checked native support list reconstruction and bounded arithmetic.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_a1d90c76d4adb954",
+      "bridgeFile": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_a1d90c76d4adb954",
+          "comparison_path": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+          "fresh_import_path": "survey/finite-data/walk-support-relations/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "400479c0650127506153ab372f3273d2bd90ef41574b62c89544b599387c75f6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.support_subset_support_append_left",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-support-relations",
+      "arithmeticStatement": "Full finite walk prefix/suffix/support membership and tail/drop-last equations via complete PA-checked native support list reconstruction and bounded arithmetic.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_08728de399621e99",
+      "bridgeFile": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_08728de399621e99",
+          "comparison_path": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+          "fresh_import_path": "survey/finite-data/walk-support-relations/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "400479c0650127506153ab372f3273d2bd90ef41574b62c89544b599387c75f6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.support_subset_support_append_right",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-support-relations",
+      "arithmeticStatement": "Full finite walk prefix/suffix/support membership and tail/drop-last equations via complete PA-checked native support list reconstruction and bounded arithmetic.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_4635095501d5be73",
+      "bridgeFile": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_4635095501d5be73",
+          "comparison_path": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+          "fresh_import_path": "survey/finite-data/walk-support-relations/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "400479c0650127506153ab372f3273d2bd90ef41574b62c89544b599387c75f6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.support_prefix_support_concat",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-support-relations",
+      "arithmeticStatement": "Full finite walk prefix/suffix/support membership and tail/drop-last equations via complete PA-checked native support list reconstruction and bounded arithmetic.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_71edfb1592dfe355",
+      "bridgeFile": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_71edfb1592dfe355",
+          "comparison_path": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+          "fresh_import_path": "survey/finite-data/walk-support-relations/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "400479c0650127506153ab372f3273d2bd90ef41574b62c89544b599387c75f6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.support_subset_support_concat",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-support-relations",
+      "arithmeticStatement": "Full finite walk prefix/suffix/support membership and tail/drop-last equations via complete PA-checked native support list reconstruction and bounded arithmetic.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_7b0a48d2cb8bbcc7",
+      "bridgeFile": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_7b0a48d2cb8bbcc7",
+          "comparison_path": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+          "fresh_import_path": "survey/finite-data/walk-support-relations/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "400479c0650127506153ab372f3273d2bd90ef41574b62c89544b599387c75f6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.support_dropLast",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-support-relations",
+      "arithmeticStatement": "Full finite walk prefix/suffix/support membership and tail/drop-last equations via complete PA-checked native support list reconstruction and bounded arithmetic.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_7f41c5ca61ab415e",
+      "bridgeFile": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_7f41c5ca61ab415e",
+          "comparison_path": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+          "fresh_import_path": "survey/finite-data/walk-support-relations/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "400479c0650127506153ab372f3273d2bd90ef41574b62c89544b599387c75f6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.support_dropLast_concat",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-support-relations",
+      "arithmeticStatement": "Full finite walk prefix/suffix/support membership and tail/drop-last equations via complete PA-checked native support list reconstruction and bounded arithmetic.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_4f191e0c1965eeaa",
+      "bridgeFile": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_4f191e0c1965eeaa",
+          "comparison_path": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+          "fresh_import_path": "survey/finite-data/walk-support-relations/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "400479c0650127506153ab372f3273d2bd90ef41574b62c89544b599387c75f6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.support_tail_of_not_nil",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-support-relations",
+      "arithmeticStatement": "Full finite walk prefix/suffix/support membership and tail/drop-last equations via complete PA-checked native support list reconstruction and bounded arithmetic.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_6c72f66deb9fda32",
+      "bridgeFile": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_6c72f66deb9fda32",
+          "comparison_path": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+          "fresh_import_path": "survey/finite-data/walk-support-relations/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "400479c0650127506153ab372f3273d2bd90ef41574b62c89544b599387c75f6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.cons_support_tail",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-support-relations",
+      "arithmeticStatement": "Full finite walk prefix/suffix/support membership and tail/drop-last equations via complete PA-checked native support list reconstruction and bounded arithmetic.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_191694ae81f97ce0",
+      "bridgeFile": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_191694ae81f97ce0",
+          "comparison_path": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+          "fresh_import_path": "survey/finite-data/walk-support-relations/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "400479c0650127506153ab372f3273d2bd90ef41574b62c89544b599387c75f6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.darts_dropLast",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-support-relations",
+      "arithmeticStatement": "Full finite walk prefix/suffix/support membership and tail/drop-last equations via complete PA-checked native support list reconstruction and bounded arithmetic.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_a8faa609543644cc",
+      "bridgeFile": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_a8faa609543644cc",
+          "comparison_path": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+          "fresh_import_path": "survey/finite-data/walk-support-relations/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "400479c0650127506153ab372f3273d2bd90ef41574b62c89544b599387c75f6",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": false,
+          "source_type_axioms": [],
+          "fresh_check_kind": "raw_source_declaration"
+        }
+      }
+    },
+    {
+      "source": "SimpleGraph.Walk.edges_dropLast",
+      "sourceKind": "theorem",
+      "normalized": false,
+      "mathlibTypeAxioms": [],
+      "encodingRoute": "finite-data-walk-support-relations",
+      "arithmeticStatement": "Full finite walk prefix/suffix/support membership and tail/drop-last equations via complete PA-checked native support list reconstruction and bounded arithmetic.",
+      "bridge": "Peanlib.ScopeListSum.scopeExact_walk_index_d3f2503aef36d33c",
+      "bridgeFile": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+      "bridgeSHA256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/walk-index/receipt/Replay.lean",
+          "sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/walk-index/receipt/evidence.json",
+        "task_path": "survey/finite-data/walk-index/receipt/task.json",
+        "proof_path": "survey/finite-data/walk-index/receipt/proof.json",
+        "replay_path": "survey/finite-data/walk-index/receipt/Replay.lean",
+        "task_sha256": "8f8cc12d81537381e4b8d8542bcad16658a4ea2e5e517b682c9d0baaeb396477",
+        "proof_sha256": "2c7ace09a667a74c044ba825b74a8367d12dafaf6ad166feb1926bbad0a46413",
+        "replay_sha256": "2a8a0b903d066f625b7565862303c219792dc4ba3ff725dfb4d3ee555e5ab947",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ScopeListSum.scopeExact_walk_index_d3f2503aef36d33c",
+          "comparison_path": "survey/finite-data/walk-support-relations/receipt/GroupedPort.lean",
+          "comparison_sha256": "63e78dd21e46e54e7a84fe5617976d64e48edcf4909517ea0cb85ca1702b8285",
+          "fresh_import_path": "survey/finite-data/walk-support-relations/receipt/GroupedFreshRaw.lean",
+          "fresh_import_sha256": "400479c0650127506153ab372f3273d2bd90ef41574b62c89544b599387c75f6",
           "kernel": true,
           "fresh_import": true,
           "axioms": [],

@@ -687,6 +687,14 @@ compiled executable refinement, complete unrestricted kernel conversion
 and validation, and the full no-axiom target boundary still remain open.
 Stock Lean remains the sole production verification gate.
 
+[M80 paired IdTable bridge](refinement-m80-paired-idtable-bridge/README.md)
+adds five checked model theorems directly linking the M79 word-array probe
+to the exact projected M78 named lookup and its hit, vacancy, bounded
+termination and write-followed-by-lookup properties. Full source and slice
+hashes are pinned; previously verified declarations are not counted twice.
+Cumulative 1,170 audited source-model statements. The native execution and
+trusted compilation correspondence remains open; production remains stock.
+
 ## Native verification gate
 
 The production switch requires a different claim from the incremental
