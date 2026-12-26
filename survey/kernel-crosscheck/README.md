@@ -566,3 +566,12 @@ previously verified upstream theory modules. The standard metatheoretic
 dependencies are explicit. This remains a restricted logical source model:
 native Rust checking, runtime/store correspondence and whole-kernel conversion
 are open, and no Peanlib production verification switch is authorized.
+
+[M58 typed source-linked universe normalization and Sort/Const equivalence](refinement-m58-stock-universe-defeq/README.md)
+proves normalization preserves semantics under an explicit ordering contract,
+and binds actual Sort/Const source-model comparison to the independent
+Lean4Lean typed definitional-equality judgment and exact memo invariants.
+The eight new modules and 54 additional audit lines were independently
+rebuilt with 100 byte-identical prior proof texts. Logical u32 offset depth
+is bounded. The native sort, readback, evaluator and compiler correspondence
+remain open; this is not production checker approval.

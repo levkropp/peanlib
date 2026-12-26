@@ -1,0 +1,46 @@
+import '../../tools/proofs.mjs';
+import {vars,v,add,mul,eq,lt,le,lemma,request} from '../../tools/calculus.mjs';
+import {remainder as R} from '../../tools/graphs.mjs';
+import {remBound} from '../../tools/mod-order.mjs';
+import {posSucc,unsucc} from '../../tools/order.mjs';
+import {linearScript} from '../../tools/linear-search.mjs';
+import {json,sha,line} from '../../tools/environment.mjs';
+import {saveCompactPlan} from './plan-compact.mjs';
+const [n,r]=vars('n residue');
+lemma('bool_alt_rem_bound',[n,r],[R(n,2,r)],le(r,1),unsucc(r,1,remBound(n,2,r,posSucc(1))));
+const v2=i=>['v',i],a=(x,y)=>['+',x,y],s=x=>['s',x],m=(x,y)=>['*',x,y],L=(x,y)=>['le',x,y],E=(x,y)=>['=',x,y];
+const wrap=(n,hs,g)=>{for(const h of [...hs].reverse())g=['imp',h,g];for(let i=0;i<n;i++)g=['all',g];return g};
+const forms=[],proofs=[],known=new Set(json('pa.json').map(e=>e[0])),lib=new Map();
+function linear(name,n,hs,g){const f=wrap(n,hs,g),p=linearScript(f);if(!p.proof)throw Error(name+': '+JSON.stringify(p));forms.push(f);proofs.push(p.proof)}
+function req(name){const r=request(name);forms.push(r[1]);if(r[2][0]==='library'){for(const e of r[2][1].filter(e=>!known.has(e[0]))){if(lib.has(e[0])&&JSON.stringify(lib.get(e[0]))!==JSON.stringify(e))throw Error('conflict '+e[0]);lib.set(e[0],e)}proofs.push(r[2][2]);}else proofs.push(r[2]);}
+linear('left count step',3,[E(a(v2(1),v2(0)),v2(2))],E(a(s(v2(1)),v2(0)),s(v2(2))));
+linear('right count step',3,[E(a(v2(1),v2(0)),v2(2))],E(a(v2(1),s(v2(0))),s(v2(2))));
+req('nat_mod_two_add_succ_mod_two');req('bool_alt_rem_bound');req('nat_even_iff');req('nat_not_even_iff');req('remainder_zero');
+linear('tail adjust',4,[E(v2(2),a(v2(3),v2(1))),E(a(v2(1),v2(0)),1)],E(s(v2(3)),a(v2(2),v2(0))));
+linear('bounded left',3,[E(v2(1),a(v2(2),v2(0))),L(v2(0),1)],L(v2(1),s(v2(2))));
+linear('bounded right',3,[E(v2(1),a(v2(2),v2(0)))],L(s(v2(2)),s(v2(1))));
+linear('even doubled',3,[E(a(v2(1),v2(0)),v2(2)),E(v2(1),v2(0))],E(m(2,v2(1)),v2(2)));
+linear('positive doubled',3,[E(a(v2(1),v2(0)),v2(2)),E(v2(1),s(v2(0)))],E(m(2,v2(1)),s(v2(2))));
+linear('negative doubled',3,[E(a(v2(1),v2(0)),v2(2)),E(v2(0),s(v2(1)))],E(s(m(2,v2(1))),v2(2)));
+linear('lower count',3,[E(a(v2(1),v2(0)),v2(2)),L(v2(0),s(v2(1)))],L(v2(2),s(m(2,v2(1)))));
+linear('upper count',3,[E(a(v2(1),v2(0)),v2(2)),L(v2(1),s(v2(0)))],L(m(2,v2(1)),s(v2(2))));
+linear('quotient bound',4,[E(v2(3),a(m(2,v2(1)),v2(0))),L(v2(3),s(m(2,v2(2))))],L(v2(1),v2(2)));
+const ast=forms.reduceRight((r,l)=>['and',l,r]),proof=['library',[...lib.values()],proofs.reduceRight((r,l)=>['both',l,r])],task=['pa',ast,'?'],id='boolalt_'+sha(line(task)).slice(0,16);
+const rows=[],P='Peanlib.BoolAltCountExact.';
+function addRow(name,binders,host,normalizedType=null){rows.push({name,task,ast,proof,id,binders,host:P+host,normalizedType,normalizedOnly:false,rawFirst:true,polymorphic:false,boolAltCountSupport:true,tupleRepeatSupport:true,listModSupport:true,findSupport:true,countSupport:true,natCountSupport:true,natCountExtra:true,listBoolSupport:true})}
+addRow('List.count_not_add_count',['l','b'],'countNotSum certificate l b');
+addRow('List.count_add_count_not',['l','b'],'countSum certificate l b');
+addRow('List.count_false_add_count_true',['l'],'countSum certificate l false');
+addRow('List.count_true_add_count_false',['l'],'countSum certificate l true');
+addRow('List.IsChain.count_not_cons',['b','l','h'],'countNotCons certificate b l h');
+addRow('List.IsChain.count_not_eq_count',['l','h','he','b'],'countEqual certificate h he b');
+addRow('List.IsChain.count_false_eq_count_true',['l','h','he'],'countEqual certificate h he true');
+addRow('List.IsChain.count_not_le_count_add_one',['l','h','b'],'countBound certificate h b');
+addRow('List.IsChain.count_false_le_count_true_add_one',['l','h'],'countBound certificate h true');
+addRow('List.IsChain.count_true_le_count_false_add_one',['l','h'],'countBound certificate h false');
+addRow('List.IsChain.two_mul_count_bool_of_even',['l','h','he','b'],'twoEven certificate h he b');
+addRow('List.IsChain.two_mul_count_bool_eq_ite',['l','h','b'],'twoIte certificate h b','∀ {l:List Bool}, List.IsChain (fun x y=>x≠y) l → ∀ b:Bool, 2*l.count b='+P+'parityIte l b');
+addRow('List.IsChain.length_sub_one_le_two_mul_count_bool',['l','h','b'],'lowerCount certificate h b');
+addRow('List.IsChain.length_div_two_le_count_bool',['l','h','b'],'divisionCount certificate h b');
+addRow('List.IsChain.two_mul_count_bool_le_length_add_one',['l','h','b'],'upperCount certificate h b');
+const c=saveCompactPlan('.work/fin-functions/plans-bool-alt-count-exact.json',rows);console.log('Bool Alt Count',id,c.expandedSHA256);

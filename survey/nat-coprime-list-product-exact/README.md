@@ -1,0 +1,3 @@
+# Full PA finite list product coprimality
+
+The independent PA proof verifies both directions of the unrestricted finite beta-coded product coprimality equivalence by induction on every prefix, including the empty product; no pairwise coprime assumption on list elements is made. The native bridge realizes actual full arbitrary List Nat membership and product by the PA append/table graph and uses the full PA certificate. Both original stock source declarations have zero axioms, and original theorem source is excluded opaque-transitively. The same PA task includes coprimality symmetry, consumed by the full right-side counterpart.

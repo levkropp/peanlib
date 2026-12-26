@@ -1,0 +1,3 @@
+# Complete cyclicity classification for units modulo a power of two
+
+Direct PA obstruction for all exponents n≥3, including constructive lift of a residue class outside powers of either generator or inverse from mod8 to mod 2^n. PA proof uses induction to prove coprimality with 2^n, Euclidean congruence solution for actual inverse, power class modulo 8, reduction. Official stock V3 accepted 286,812 proof bytes, 97.367s. For n≤2, the clean host consumes prior independently checked full cyclicity certificates for mod 1,2,4, with immutable references. Full Mathlib source type, independent fresh stock kernel typed-let and full opaque-inclusive source exclusion.

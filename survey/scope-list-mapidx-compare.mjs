@@ -1,0 +1,16 @@
+import {groupedCohort} from './scope-grouped-universe-runner.mjs'
+import {createHash} from 'node:crypto'
+import {read} from '../tools/environment.mjs'
+const includes=['ScopeListNodupIndexBase','ScopeListBasicIndexes','ScopeListBasicEndRead','ScopeListBasicReverseBase','ScopeListBasicMembership','ScopeListBasicMap','ScopeListBasicFinal','ScopeListOfFn','ScopeListMapIdx']
+const host='import Mathlib.Data.List.Permutation\nimport Mathlib.Data.List.Indexes\nimport Mathlib.Data.List.OfFn\nimport Replay\n'+includes.map(f=>read('survey/'+f+'.lean.inc')).join('\n').replaceAll('→',' → ').replaceAll('rw [if_neg h];exact Nat.le_refl _','rw [if_neg h]').replaceAll('rw [if_pos h];exact Nat.le_refl _','rw [if_pos h]')+'\nuniverse u v w z\n'
+const p=(name,k)=>'  have '+name+' : '+(['VecShift','VecUnshift','VecZero'][k-2])+' := by\n    intro '+(k===4?'n bad':'n i h bad')+'\n    apply Replay.exportedNegative\n'+('    intro _ rest\n    apply rest\n').repeat(k)+'    intro law _\n    exact law '+(k===4?'n bad':'n i h bad')+'\n'
+const pr='  have leShift : BasicLEShift := by\n    intro n m h bad\n    apply Replay.exportedNegative\n'+('    intro _ rest\n    apply rest\n').repeat(5)+'    intro law _\n    exact law n m h bad\n'+'  have comp : VecComplement := by\n    intro n i j h bad\n    apply Replay.exportedNegative\n'+('    intro _ rest\n    apply rest\n').repeat(9)+'    intro law _\n    exact law n i j h bad\n'+'  have leUnshift : BasicLEUnshift := by\n    intro n m h bad\n    apply Replay.exportedNegative\n'+('    intro _ rest\n    apply rest\n').repeat(6)+'    intro law _\n    exact law n m h bad\n'+p('shift',2)+p('unshift',3)+p('zero',4)+'  have outside : BasicOutside := by\n    intro n i h bad\n    apply Replay.exportedNegative\n    intro _ rest\n    apply rest\n    intro law _\n    exact law n i h bad\n'
+const c=(source,type,intro,proof)=>['mapidx_'+createHash('sha256').update(source).digest('hex').slice(0,16),source,type,'\n  intro '+intro+'\n'+pr+'  '+proof.replaceAll('\n','\n  ')]
+
+const cases=[
+c('List.mapIdx_append_one','∀ {α:Type u} {β:Type v} {f:Nat→α→β} {l:List α} {a:α},List.mapIdx f (l++[a])=List.mapIdx f l++[f l.length a]','α β f l a','exact mapIdxAppendOnePA shift unshift zero f l a'),
+c('List.mapIdx_eq_ofFn','∀ {α:Type u} {β:Type v} (l:List α) (f:Nat→α→β),l.mapIdx f=List.ofFn (fun i:Fin l.length=>f i.val (l.get i))','α β l f','exact mapIdxOfFnPA shift unshift zero l f'),
+c("List.mapIdxMAux'_eq_mapIdxMGo","∀ {m:Type u→Type v} [Monad m] [LawfulMonad m] {α:Type w} (f:Nat→α→m PUnit) (l:List α) (arr:Array PUnit),List.mapIdxMAux' f arr.size l=List.mapIdxM.go f l arr *> pure PUnit.unit",'m inst lawful α f l arr','exact mapIdxMAuxPA unshift f l arr'),
+c("List.mapIdxM'_eq_mapIdxM","∀ {m:Type u→Type v} [Monad m] [LawfulMonad m] {α:Type w} (f:Nat→α→m PUnit) (l:List α),List.mapIdxM' f l=List.mapIdxM f l *> pure PUnit.unit",'m inst lawful α f l','exact mapIdxMAuxPA unshift f l #[]')
+]
+await groupedCohort({stage:process.argv[2],taskId:'scope_list_sort_indexes',cohort:'list-mapidx',sharedReceipt:'list-sort-insert-core',host,cases,description:'Actual native Array-backed finite mapIdx loop normalized to offset-indexed PA scan, singleton append partition, ofFn correspondence, and bounded native monadic unit traversal.'})

@@ -1,0 +1,10 @@
+import '../../tools/proofs.mjs';import {entries,vars,s,add,mul,eq,conj,every,impl,lemma,use,both,apply,witnesses} from '../../tools/calculus.mjs';
+import {gcd as G,remainder as R,quotient as Q} from '../../tools/graphs.mjs';import {flipG,gTransfer,sameG} from '../../tools/euclid.mjs';import {residuesEqual} from '../../tools/mod-order.mjs';
+const [a,b,g,h,q,r,x,y]=vars('periodA periodB periodG periodH periodQ periodR periodX periodY');
+const congruent=witnesses([1,0],'ring');
+lemma('scope_periodic_gcd',[a,b,g,h],[G(a,b,g),G(a,add(b,a),h)],eq(h,g),sameG(a,add(b,a),h,g,'hyp',flipG(add(b,a),a,g,gTransfer(a,b,add(b,a),g,congruent,flipG(a,b,g)))));
+lemma('scope_periodic_mod',[a,b,x,y],[R(add(b,a),a,x),R(b,a,y)],eq(x,y),residuesEqual(a,add(b,a),b,x,y,witnesses([0,1],'ring')));
+lemma('scope_periodic_index_step',[a,r,q],[],eq(add(r,mul(a,s(q))),add(add(r,mul(a,q)),a)),'ring');
+lemma('scope_periodic_index_zero',[a,r],[],eq(add(r,mul(a,0)),r),'ring');
+const labs=['scope_periodic_gcd','scope_periodic_mod','quot_rem_identity','scope_periodic_index_step','scope_periodic_index_zero'];const f=id=>{let r=entries.get(id);return every(r.xs,impl(...r.hs,r.goal))};lemma('scope_periodic_bundle',[],[],conj(...labs.map(f)),labs.map(id=>use(id)).reduceRight((b,a)=>both(a,b)));
+export const helpers=[...entries].map(([id,r])=>[id,r.formula,r.script]);

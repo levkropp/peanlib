@@ -1,0 +1,3 @@
+# Complete odd doubled modulus unit cyclicity equivalence
+
+Canonical direct PA proof of both cyclicity directions for signed integer powers, plus constructive unit-coordinate lift and reduction map injectivity; PA proof uses odd residues, coprime modulo combination, and power congruence induction. Official stock 346,546 bytes, 99.444s. Native proof consumes PA lift and injectivity, realizes the lifted unit by bounded search without choice, and transports arbitrary signed power witnesses through the exact map. Full original source type kernel-defeq, saved zero and independent fresh raw/typed-let, opaque-inclusive closure reaches PA export and excludes original.

@@ -37,3 +37,32 @@ const digits=json('sources/scope-evidence.json').entries.find(e=>e.source==='Cho
 assert.ok(digits);assert.equal(validateComposedCertificate(digits.paCertificate).ordered.length,2)
 const auditOnly=json('survey/lucas-scale-formal-proof/certificate.json');assert.equal(validateComposedCertificate(auditOnly).ordered.length,2)
 console.log('Published-prefix compatibility, actual paired target, and linked Lucas consequence proofs passed.')
+
+const bertrand=json('sources/scope-evidence.json').entries.find(e=>e.source==='Nat.exists_prime_lt_and_le_two_mul')
+assert.ok(bertrand,'Expected fully discharged mixed-stock Bertrand')
+const bc=bertrand.paCertificate,br=validateComposedCertificate(bc),mix=bc.compositionPrelude
+assert.equal(br.ordered.length,13);assert.equal(br.anchor,'product')
+assert.equal(br.formalDerivation,'BertrandFormal.fullDerivation')
+assert.deepEqual(br.target,JSON.parse(read('survey/bertrand-postulate-exact/generator/expected-full-target.json')))
+assert.equal(mix.kind,'stock-core-v1')
+assert.throws(()=>validateComposedCertificate({compositionPrelude:mix}),/missing/)
+const changeMix=(change,readText=read)=>{const m=structuredClone(mix);change(m);return validateComposedCertificate({...bc,compositionPrelude:m},{readText})}
+assert.throws(()=>changeMix(m=>m.coreSha256='0'.repeat(64)))
+assert.throws(()=>changeMix(m=>m.legacyBlock.sourceKey='product'))
+const helper=mix.legacyBlock.path,forgedHelper=read(helper)+'\n-- forged helper\n'
+assert.throws(()=>changeMix(m=>m.legacyBlock.sha256=sha(forgedHelper),p=>p===helper?forgedHelper:read(p)),/exact emitted helper/)
+const audit=mix.legacyBlock.audit_report_path,forgedAudit=read(audit)+'forged line\n'
+assert.throws(()=>changeMix(m=>m.legacyBlock.audit_report_sha256=sha(forgedAudit),p=>p===audit?forgedAudit:read(p)),/helper audit log mismatch/)
+assert.throws(()=>changeMix(m=>m.legacyBlock.pinned_source_sha256='0'.repeat(64)))
+const bi=JSON.parse(read(bc.component_index_path));bi.case32.dependencyKeys=[];const omitted=JSON.stringify(bi)+'\n'
+assert.throws(()=>validateComposedCertificate({...bc,component_index_sha256:sha(omitted)},{readText:p=>p===bc.component_index_path?omitted:read(p)}))
+const changed=JSON.parse(read(bc.component_index_path));changed.case33.sharedCoreSha256='0'.repeat(64);const changedText=JSON.stringify(changed)+'\n'
+assert.throws(()=>validateComposedCertificate({...bc,component_index_sha256:sha(changedText)},{readText:p=>p===bc.component_index_path?changedText:read(p)}))
+const bfull=sourceCertificate(bertrand.source,'full')
+assert.equal(bfull.composedProof.componentCount,13)
+assert.deepEqual(bfull.composedProof.compositionPrelude,mix)
+assert.ok(bfull.artifactText.composition.some(v=>v.path===helper&&v.sha256===mix.legacyBlock.sha256))
+assert.ok(bfull.artifactText.composition.some(v=>v.path===audit&&v.sha256===mix.legacyBlock.audit_report_sha256))
+assert.ok(bfull.artifactText.composition.some(v=>v.path===mix.legacyBlock.pinned_source_path&&v.sha256===mix.legacyBlock.pinned_source_sha256))
+for(const v of bfull.artifactText.composition)assert.equal(sha(v.text),v.sha256)
+console.log('All 13 actual mixed-stock Bertrand components and unconditional target validated; altered core, official helper, audit, antecedent and partial markers rejected.')

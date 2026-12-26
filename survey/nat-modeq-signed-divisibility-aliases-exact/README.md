@@ -1,0 +1,3 @@
+# Full Nat modular signed divisibility aliases
+
+Both actual original source statements retain the full Nat arguments and signed Int divisibility conclusion/premise, including either order of residues and zero modulus. Each is a direction of the actual previously independently certified full signed PA equivalence, transported through the existing clean Nat-to-signed coordinate bridge; no original Mathlib proof is imported transitively. The native proof and fresh original raw declarations are zero axioms; full opaque-inclusive proof-source exclusion and transitive primary PA export and verifier reachability checked.

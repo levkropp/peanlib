@@ -1,0 +1,12 @@
+# Native Multiset cons cardinality: verified semantic equivalent only
+
+Original pinned Mathlib source: `Multiset.card_cons`, `Mathlib.Data.Multiset.ZeroCons`.
+This packet preserves the whole original quantifier structure, including the arbitrary universe-polymorphic element carrier, chosen element, and arbitrary multiset. It does not specialize the carrier, assume decidable equality, or choose a representative.
+
+The PA task proves `∀ n : Nat, 1+n=n+1`. The standalone stock Peanis receipt is `task.json`, `proof.json`, `Replay.lean`, `evidence.json`. The coded scalar projection `consCardCF` is `Quot.liftOn` of `1 + List.length` (permutation-invariant) and `scalarCardCF` is the clean lift of length. `codedTarget` proves the complete coded theorem from the PA export, with zero axiom dependencies.
+
+The raw native source applies a quotient-valued `Multiset.cons` and then computes card. Lean's kernel cannot definitionally normalize this arbitrary nested quotient operation to the clean fused scalar lift. A fresh `Kernel.isDefEq` test explicitly rejects direct identity of the full propositions. `realizeCons` uses native quotient induction under the raw expression, proving that its cardinality is the coded scalar, and `realizeScalar` identifies the scalar card. Both raw-to-coded and coded-to-raw theorem directions use these equalities and the corresponding complete hypothesis. Their host dependencies are exactly `propext`, `Quot.sound` (which also occur in the raw type); the coded target has none.
+
+`FreshSemantic.lean` imports the proof from a fresh stock Lean 4.33.1 process, reconstructs the actual full original source type and universes, checks the whole raw/coded `Iff` by kernel typed assignment, excludes any transitive use of the original theorem's proof (including opaque bodies and types), and verifies coded target reaches the PA export. `RawTypeAudit.lean` separately reads the original theorem type and raw axioms. This is a semantic interpretation proof, not an exact import, and contributes **zero** exact coverage.
+
+Re-run with `verify-stock.ps1 -MathlibWorkspace <pinned Mathlib workspace>` on current stock Lean 4.33.1. The manifest hashes every retained text proof artifact. No compiled artifacts are part of the packet.
