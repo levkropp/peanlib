@@ -1,0 +1,3 @@
+# Strong divisibility identity
+
+Full original Nat.IsStrongDvdSequence.id. The source assertion is the identity function preserves gcd. The prior actual PA gcd graph bundle's fourth law states that the two output witnesses of the same gcd computation agree. The new host exact theorem independently realizes both natural gcd graph outputs for the actual native identity and gcd terms and applies precisely that certified uniqueness law to obtain the complete required equality. It is not proved by source-side rfl; rfl is used only to supply the actual graph witness values through the proved graph interpretation. The original source theorem is excluded opaque-transitively, and the fresh full actual raw source declaration is axiom-free.

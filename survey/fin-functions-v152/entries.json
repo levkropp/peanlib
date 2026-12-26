@@ -1,0 +1,716 @@
+[
+  {
+    "source": "ArithmeticFunction.coe_zeta_smul_apply",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [MulAction R M]\n    {f : @ZeroHom Nat M ⟨0⟩ inferInstance} {x : Nat}, antiS (fun a b => (Nat.cast (zCF a) : R) • f.toFun b) (antiList x) = foldS (fun i => f.toFun i) (divList x)",
+    "encodingRoute": "dirichlet-convolution-PA-complete-divisor-antidiagonal-reciprocal-permutation-and-original-generic-finite-fold",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",3]]]]]],[\"iff\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",3]]],[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",4]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",2]],[\"v\",0]],[\"v\",4]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",4]]]]]],[\"and\",[\"lt\",0,[\"v\",1]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",4]]],[\"and\",[\"le\",[\"v\",1],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",2]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",4],0]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",4],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",3]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",4]],[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]],[\"v\",5]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",1]],[\"v\",0]],[\"v\",5]]]]]],[\"lt\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.ArithConvolution.exactCoeSmul",
+    "bridgeFile": "survey/fin-functions-v152/host/ArithConvolution.lean",
+    "bridgeSHA256": "e79d0398dfc402ad982bf2ee2ceaf523d2dd5378dc159c2b38b51a7256d7adea",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FactorView.lean",
+        "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FilterView.lean",
+        "sha256": "d945ace9696b2be63c46b0d13d4d18e360f1f75104463c86049e04a3fc1e3005",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/SmoothRange.lean",
+        "sha256": "e701d6e6a2a1ffa423bffcfee7b8edb64b311adf58648cce6058bd03b587d27e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimeDivisorFold.lean",
+        "sha256": "e36f7fb591abc376e204d2f8bed1944f7c7e1dd391eaa8034eaffd9cedbc9056",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimePowerDivisorFold.lean",
+        "sha256": "3b1cb7d740ddb79557ab0d6fa51a88e790d3de0d090086f8d2951400a0e233d7",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFold.lean",
+        "sha256": "f096838f05a5b56a5f73b1b23a7b468cffcd2c3b4bb14fe240e86874a8d275e2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFoldExact.lean",
+        "sha256": "c07946d56aed223aba3e3a8e1ca26aa227f806e52cd41e3c1dd54255493977d6",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/evidence.json",
+      "task_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/task.json",
+      "proof_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/proof.json",
+      "replay_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Replay.lean",
+      "task_sha256": "c2acf1102407e95a26395d8ec7988a59d6dd0da91cb7db83037259471a044c13",
+      "proof_sha256": "9e0a8bcd6108f9de2244a6b96855c4fdb766016ecb2312550cc1f13c5a827fba",
+      "replay_sha256": "738d1b4a81464965b20da7e953723c7df39335682bc57ed0421676780b425501",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ArithConvolution.exactCoeSmul",
+        "comparison_path": "survey/fin-functions-v152/host/ArithConvolution.lean",
+        "comparison_sha256": "e79d0398dfc402ad982bf2ee2ceaf523d2dd5378dc159c2b38b51a7256d7adea",
+        "fresh_import_path": "survey/fin-functions-v152/host/Fresh_exactCoeSmul.lean",
+        "fresh_import_sha256": "6f4fefaf5892a2f1cc9cce41738faffce876959ddbcb6fa980d3b40dc6313140",
+        "fresh_import_report_path": "survey/fin-functions-v152/host/Fresh_exactCoeSmul.log",
+        "fresh_import_report_sha256": "9002e2563f711b1f395b38bf9c9b30ceaa8ac676fc665c040f428e7326362a11",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [MulAction R M]\n    {f : @ZeroHom Nat M ⟨0⟩ inferInstance} {x : Nat}, antiS (fun a b => (Nat.cast (zCF a) : R) • f.toFun b) (antiList x) = foldS (fun i => f.toFun i) (divList x)"
+      }
+    }
+  },
+  {
+    "source": "ArithmeticFunction.sum_divisorsAntidiagonal_eq_sum_divisors",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalizedType": "∀ {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [MulAction R M]\n    {f : @ZeroHom Nat M ⟨0⟩ inferInstance} {x : Nat}, antiS (fun a b => if a = 0 then (0 : R) • f.toFun b else f.toFun b) (antiList x) = foldS (fun i => f.toFun i) (divList x)",
+    "encodingRoute": "dirichlet-convolution-PA-complete-divisor-antidiagonal-reciprocal-permutation-and-original-generic-finite-fold",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",3]]]]]],[\"iff\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",3]]],[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",4]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",2]],[\"v\",0]],[\"v\",4]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",4]]]]]],[\"and\",[\"lt\",0,[\"v\",1]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",4]]],[\"and\",[\"le\",[\"v\",1],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",2]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",4],0]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",4],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",3]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",4]],[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]],[\"v\",5]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",1]],[\"v\",0]],[\"v\",5]]]]]],[\"lt\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.ArithConvolution.exactConditional",
+    "bridgeFile": "survey/fin-functions-v152/host/ArithConvolution.lean",
+    "bridgeSHA256": "e79d0398dfc402ad982bf2ee2ceaf523d2dd5378dc159c2b38b51a7256d7adea",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FactorView.lean",
+        "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FilterView.lean",
+        "sha256": "d945ace9696b2be63c46b0d13d4d18e360f1f75104463c86049e04a3fc1e3005",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/SmoothRange.lean",
+        "sha256": "e701d6e6a2a1ffa423bffcfee7b8edb64b311adf58648cce6058bd03b587d27e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimeDivisorFold.lean",
+        "sha256": "e36f7fb591abc376e204d2f8bed1944f7c7e1dd391eaa8034eaffd9cedbc9056",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimePowerDivisorFold.lean",
+        "sha256": "3b1cb7d740ddb79557ab0d6fa51a88e790d3de0d090086f8d2951400a0e233d7",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFold.lean",
+        "sha256": "f096838f05a5b56a5f73b1b23a7b468cffcd2c3b4bb14fe240e86874a8d275e2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFoldExact.lean",
+        "sha256": "c07946d56aed223aba3e3a8e1ca26aa227f806e52cd41e3c1dd54255493977d6",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/evidence.json",
+      "task_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/task.json",
+      "proof_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/proof.json",
+      "replay_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Replay.lean",
+      "task_sha256": "c2acf1102407e95a26395d8ec7988a59d6dd0da91cb7db83037259471a044c13",
+      "proof_sha256": "9e0a8bcd6108f9de2244a6b96855c4fdb766016ecb2312550cc1f13c5a827fba",
+      "replay_sha256": "738d1b4a81464965b20da7e953723c7df39335682bc57ed0421676780b425501",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ArithConvolution.exactConditional",
+        "comparison_path": "survey/fin-functions-v152/host/ArithConvolution.lean",
+        "comparison_sha256": "e79d0398dfc402ad982bf2ee2ceaf523d2dd5378dc159c2b38b51a7256d7adea",
+        "fresh_import_path": "survey/fin-functions-v152/host/Fresh_exactConditional.lean",
+        "fresh_import_sha256": "a187b4300c4ced1a71d2a1b3f0c0e1b71525ab4227791efcb4cfe25b66ab9ee4",
+        "fresh_import_report_path": "survey/fin-functions-v152/host/Fresh_exactConditional.log",
+        "fresh_import_report_sha256": "d88d81d07ed56766ce37bd2eb2f96160879ed714250ffa44bff9a8d4a8eb86e9",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "normalized_type": "∀ {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [MulAction R M]\n    {f : @ZeroHom Nat M ⟨0⟩ inferInstance} {x : Nat}, antiS (fun a b => if a = 0 then (0 : R) • f.toFun b else f.toFun b) (antiList x) = foldS (fun i => f.toFun i) (divList x)"
+      }
+    }
+  },
+  {
+    "source": "ArithmeticFunction.coe_zeta_mul_apply",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {R : Type u} [Semiring R] {f : @ZeroHom Nat R ⟨0⟩ inferInstance} {x : Nat}, antiS (fun a b => (Nat.cast (zCF a) : R) * f.toFun b) (antiList x) = foldS (fun i => f.toFun i) (divList x)",
+    "encodingRoute": "dirichlet-convolution-PA-complete-divisor-antidiagonal-reciprocal-permutation-and-original-generic-finite-fold",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",3]]]]]],[\"iff\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",3]]],[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",4]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",2]],[\"v\",0]],[\"v\",4]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",4]]]]]],[\"and\",[\"lt\",0,[\"v\",1]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",4]]],[\"and\",[\"le\",[\"v\",1],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",2]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",4],0]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",4],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",3]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",4]],[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]],[\"v\",5]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",1]],[\"v\",0]],[\"v\",5]]]]]],[\"lt\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.ArithConvolution.exactCoeLeft",
+    "bridgeFile": "survey/fin-functions-v152/host/ArithConvolution.lean",
+    "bridgeSHA256": "e79d0398dfc402ad982bf2ee2ceaf523d2dd5378dc159c2b38b51a7256d7adea",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FactorView.lean",
+        "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FilterView.lean",
+        "sha256": "d945ace9696b2be63c46b0d13d4d18e360f1f75104463c86049e04a3fc1e3005",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/SmoothRange.lean",
+        "sha256": "e701d6e6a2a1ffa423bffcfee7b8edb64b311adf58648cce6058bd03b587d27e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimeDivisorFold.lean",
+        "sha256": "e36f7fb591abc376e204d2f8bed1944f7c7e1dd391eaa8034eaffd9cedbc9056",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimePowerDivisorFold.lean",
+        "sha256": "3b1cb7d740ddb79557ab0d6fa51a88e790d3de0d090086f8d2951400a0e233d7",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFold.lean",
+        "sha256": "f096838f05a5b56a5f73b1b23a7b468cffcd2c3b4bb14fe240e86874a8d275e2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFoldExact.lean",
+        "sha256": "c07946d56aed223aba3e3a8e1ca26aa227f806e52cd41e3c1dd54255493977d6",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/evidence.json",
+      "task_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/task.json",
+      "proof_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/proof.json",
+      "replay_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Replay.lean",
+      "task_sha256": "c2acf1102407e95a26395d8ec7988a59d6dd0da91cb7db83037259471a044c13",
+      "proof_sha256": "9e0a8bcd6108f9de2244a6b96855c4fdb766016ecb2312550cc1f13c5a827fba",
+      "replay_sha256": "738d1b4a81464965b20da7e953723c7df39335682bc57ed0421676780b425501",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ArithConvolution.exactCoeLeft",
+        "comparison_path": "survey/fin-functions-v152/host/ArithConvolution.lean",
+        "comparison_sha256": "e79d0398dfc402ad982bf2ee2ceaf523d2dd5378dc159c2b38b51a7256d7adea",
+        "fresh_import_path": "survey/fin-functions-v152/host/Fresh_exactCoeLeft.lean",
+        "fresh_import_sha256": "8297f68e9ba3fae06a1a4bcab9f6a7ba1688cb119f287a8cfec31fa6224db2a5",
+        "fresh_import_report_path": "survey/fin-functions-v152/host/Fresh_exactCoeLeft.log",
+        "fresh_import_report_sha256": "6986e13f5da11bd7cb2283dea5af88af3640f42e576390daf810b9d818d6072c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {R : Type u} [Semiring R] {f : @ZeroHom Nat R ⟨0⟩ inferInstance} {x : Nat}, antiS (fun a b => (Nat.cast (zCF a) : R) * f.toFun b) (antiList x) = foldS (fun i => f.toFun i) (divList x)"
+      }
+    }
+  },
+  {
+    "source": "ArithmeticFunction.coe_mul_zeta_apply",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {R : Type u} [Semiring R] {f : @ZeroHom Nat R ⟨0⟩ inferInstance} {x : Nat}, antiS (fun a b => f.toFun a * (Nat.cast (zCF b) : R)) (antiList x) = foldS (fun i => f.toFun i) (divList x)",
+    "encodingRoute": "dirichlet-convolution-PA-complete-divisor-antidiagonal-reciprocal-permutation-and-original-generic-finite-fold",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",3]]]]]],[\"iff\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",3]]],[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",4]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",2]],[\"v\",0]],[\"v\",4]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",4]]]]]],[\"and\",[\"lt\",0,[\"v\",1]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",4]]],[\"and\",[\"le\",[\"v\",1],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",2]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",4],0]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",4],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",3]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",4]],[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]],[\"v\",5]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",1]],[\"v\",0]],[\"v\",5]]]]]],[\"lt\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.ArithConvolution.exactCoeRight",
+    "bridgeFile": "survey/fin-functions-v152/host/ArithConvolution.lean",
+    "bridgeSHA256": "e79d0398dfc402ad982bf2ee2ceaf523d2dd5378dc159c2b38b51a7256d7adea",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FactorView.lean",
+        "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FilterView.lean",
+        "sha256": "d945ace9696b2be63c46b0d13d4d18e360f1f75104463c86049e04a3fc1e3005",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/SmoothRange.lean",
+        "sha256": "e701d6e6a2a1ffa423bffcfee7b8edb64b311adf58648cce6058bd03b587d27e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimeDivisorFold.lean",
+        "sha256": "e36f7fb591abc376e204d2f8bed1944f7c7e1dd391eaa8034eaffd9cedbc9056",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimePowerDivisorFold.lean",
+        "sha256": "3b1cb7d740ddb79557ab0d6fa51a88e790d3de0d090086f8d2951400a0e233d7",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFold.lean",
+        "sha256": "f096838f05a5b56a5f73b1b23a7b468cffcd2c3b4bb14fe240e86874a8d275e2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFoldExact.lean",
+        "sha256": "c07946d56aed223aba3e3a8e1ca26aa227f806e52cd41e3c1dd54255493977d6",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/evidence.json",
+      "task_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/task.json",
+      "proof_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/proof.json",
+      "replay_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Replay.lean",
+      "task_sha256": "c2acf1102407e95a26395d8ec7988a59d6dd0da91cb7db83037259471a044c13",
+      "proof_sha256": "9e0a8bcd6108f9de2244a6b96855c4fdb766016ecb2312550cc1f13c5a827fba",
+      "replay_sha256": "738d1b4a81464965b20da7e953723c7df39335682bc57ed0421676780b425501",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ArithConvolution.exactCoeRight",
+        "comparison_path": "survey/fin-functions-v152/host/ArithConvolution.lean",
+        "comparison_sha256": "e79d0398dfc402ad982bf2ee2ceaf523d2dd5378dc159c2b38b51a7256d7adea",
+        "fresh_import_path": "survey/fin-functions-v152/host/Fresh_exactCoeRight.lean",
+        "fresh_import_sha256": "3daefe5bf399b2ee9f5be61bb33b36681a394f19e7e789f4a0370ef951fb345a",
+        "fresh_import_report_path": "survey/fin-functions-v152/host/Fresh_exactCoeRight.log",
+        "fresh_import_report_sha256": "53e9b210f8960248e98f3dda79e4ecea044f66a0a6b3de665f846ed1294ec935",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {R : Type u} [Semiring R] {f : @ZeroHom Nat R ⟨0⟩ inferInstance} {x : Nat}, antiS (fun a b => f.toFun a * (Nat.cast (zCF b) : R)) (antiList x) = foldS (fun i => f.toFun i) (divList x)"
+      }
+    }
+  },
+  {
+    "source": "ArithmeticFunction.zeta_mul_apply",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {f : @ZeroHom Nat Nat ⟨0⟩ ⟨0⟩} {x : Nat}, @antiS Nat cleanSemiring.toNonAssocSemiring.toAddCommMonoidWithOne.toAddCommMonoid (fun a b => zCF a * f.toFun b) (antiList x) =\n    @foldS Nat cleanSemiring.toNonAssocSemiring.toAddCommMonoidWithOne.toAddCommMonoid (fun i => f.toFun i) (divList x)",
+    "encodingRoute": "dirichlet-convolution-PA-complete-divisor-antidiagonal-reciprocal-permutation-and-original-generic-finite-fold",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",3]]]]]],[\"iff\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",3]]],[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",4]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",2]],[\"v\",0]],[\"v\",4]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",4]]]]]],[\"and\",[\"lt\",0,[\"v\",1]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",4]]],[\"and\",[\"le\",[\"v\",1],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",2]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",4],0]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",4],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",3]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",4]],[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]],[\"v\",5]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",1]],[\"v\",0]],[\"v\",5]]]]]],[\"lt\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.ArithConvolution.exactNatLeft",
+    "bridgeFile": "survey/fin-functions-v152/host/ArithConvolution.lean",
+    "bridgeSHA256": "e79d0398dfc402ad982bf2ee2ceaf523d2dd5378dc159c2b38b51a7256d7adea",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FactorView.lean",
+        "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FilterView.lean",
+        "sha256": "d945ace9696b2be63c46b0d13d4d18e360f1f75104463c86049e04a3fc1e3005",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/SmoothRange.lean",
+        "sha256": "e701d6e6a2a1ffa423bffcfee7b8edb64b311adf58648cce6058bd03b587d27e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimeDivisorFold.lean",
+        "sha256": "e36f7fb591abc376e204d2f8bed1944f7c7e1dd391eaa8034eaffd9cedbc9056",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimePowerDivisorFold.lean",
+        "sha256": "3b1cb7d740ddb79557ab0d6fa51a88e790d3de0d090086f8d2951400a0e233d7",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFold.lean",
+        "sha256": "f096838f05a5b56a5f73b1b23a7b468cffcd2c3b4bb14fe240e86874a8d275e2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFoldExact.lean",
+        "sha256": "c07946d56aed223aba3e3a8e1ca26aa227f806e52cd41e3c1dd54255493977d6",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/evidence.json",
+      "task_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/task.json",
+      "proof_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/proof.json",
+      "replay_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Replay.lean",
+      "task_sha256": "c2acf1102407e95a26395d8ec7988a59d6dd0da91cb7db83037259471a044c13",
+      "proof_sha256": "9e0a8bcd6108f9de2244a6b96855c4fdb766016ecb2312550cc1f13c5a827fba",
+      "replay_sha256": "738d1b4a81464965b20da7e953723c7df39335682bc57ed0421676780b425501",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ArithConvolution.exactNatLeft",
+        "comparison_path": "survey/fin-functions-v152/host/ArithConvolution.lean",
+        "comparison_sha256": "e79d0398dfc402ad982bf2ee2ceaf523d2dd5378dc159c2b38b51a7256d7adea",
+        "fresh_import_path": "survey/fin-functions-v152/host/Fresh_exactNatLeft.lean",
+        "fresh_import_sha256": "419a970727cf0f55801f51a3c9cd7d9f5b01dc03ea2229cf8d5d37e0670aa0eb",
+        "fresh_import_report_path": "survey/fin-functions-v152/host/Fresh_exactNatLeft.log",
+        "fresh_import_report_sha256": "0adac7d818acccb87a54fb1a191eae9f95d609cf406eea8c669bb2ede02fdc6e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {f : @ZeroHom Nat Nat ⟨0⟩ ⟨0⟩} {x : Nat}, @antiS Nat cleanSemiring.toNonAssocSemiring.toAddCommMonoidWithOne.toAddCommMonoid (fun a b => zCF a * f.toFun b) (antiList x) =\n    @foldS Nat cleanSemiring.toNonAssocSemiring.toAddCommMonoidWithOne.toAddCommMonoid (fun i => f.toFun i) (divList x)"
+      }
+    }
+  },
+  {
+    "source": "ArithmeticFunction.mul_zeta_apply",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {f : @ZeroHom Nat Nat ⟨0⟩ ⟨0⟩} {x : Nat}, @antiS Nat cleanSemiring.toNonAssocSemiring.toAddCommMonoidWithOne.toAddCommMonoid (fun a b => f.toFun a * zCF b) (antiList x) =\n    @foldS Nat cleanSemiring.toNonAssocSemiring.toAddCommMonoidWithOne.toAddCommMonoid (fun i => f.toFun i) (divList x)",
+    "encodingRoute": "dirichlet-convolution-PA-complete-divisor-antidiagonal-reciprocal-permutation-and-original-generic-finite-fold",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",3]]]]]],[\"iff\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",3]]],[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",4]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",2]],[\"v\",0]],[\"v\",4]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",4]]]]]],[\"and\",[\"lt\",0,[\"v\",1]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",4]]],[\"and\",[\"le\",[\"v\",1],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",2]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",4],0]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",4],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",3]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",4]],[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]],[\"v\",5]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",1]],[\"v\",0]],[\"v\",5]]]]]],[\"lt\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.ArithConvolution.exactNatRight",
+    "bridgeFile": "survey/fin-functions-v152/host/ArithConvolution.lean",
+    "bridgeSHA256": "e79d0398dfc402ad982bf2ee2ceaf523d2dd5378dc159c2b38b51a7256d7adea",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FactorView.lean",
+        "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FilterView.lean",
+        "sha256": "d945ace9696b2be63c46b0d13d4d18e360f1f75104463c86049e04a3fc1e3005",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/SmoothRange.lean",
+        "sha256": "e701d6e6a2a1ffa423bffcfee7b8edb64b311adf58648cce6058bd03b587d27e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimeDivisorFold.lean",
+        "sha256": "e36f7fb591abc376e204d2f8bed1944f7c7e1dd391eaa8034eaffd9cedbc9056",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimePowerDivisorFold.lean",
+        "sha256": "3b1cb7d740ddb79557ab0d6fa51a88e790d3de0d090086f8d2951400a0e233d7",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFold.lean",
+        "sha256": "f096838f05a5b56a5f73b1b23a7b468cffcd2c3b4bb14fe240e86874a8d275e2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFoldExact.lean",
+        "sha256": "c07946d56aed223aba3e3a8e1ca26aa227f806e52cd41e3c1dd54255493977d6",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/evidence.json",
+      "task_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/task.json",
+      "proof_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/proof.json",
+      "replay_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Replay.lean",
+      "task_sha256": "c2acf1102407e95a26395d8ec7988a59d6dd0da91cb7db83037259471a044c13",
+      "proof_sha256": "9e0a8bcd6108f9de2244a6b96855c4fdb766016ecb2312550cc1f13c5a827fba",
+      "replay_sha256": "738d1b4a81464965b20da7e953723c7df39335682bc57ed0421676780b425501",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ArithConvolution.exactNatRight",
+        "comparison_path": "survey/fin-functions-v152/host/ArithConvolution.lean",
+        "comparison_sha256": "e79d0398dfc402ad982bf2ee2ceaf523d2dd5378dc159c2b38b51a7256d7adea",
+        "fresh_import_path": "survey/fin-functions-v152/host/Fresh_exactNatRight.lean",
+        "fresh_import_sha256": "79c06ac71fa307082ccfe39ed813d9a87f1bcb25980c15edeaf5d699968bca50",
+        "fresh_import_report_path": "survey/fin-functions-v152/host/Fresh_exactNatRight.log",
+        "fresh_import_report_sha256": "ff062e82a0fb3d0be68092a227a5c27279e2633a2d5bbe45bb8b78bb22ea1c84",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {f : @ZeroHom Nat Nat ⟨0⟩ ⟨0⟩} {x : Nat}, @antiS Nat cleanSemiring.toNonAssocSemiring.toAddCommMonoidWithOne.toAddCommMonoid (fun a b => f.toFun a * zCF b) (antiList x) =\n    @foldS Nat cleanSemiring.toNonAssocSemiring.toAddCommMonoidWithOne.toAddCommMonoid (fun i => f.toFun i) (divList x)"
+      }
+    }
+  },
+  {
+    "source": "ArithmeticFunction.mul_apply_one",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {R : Type u} [Semiring R] {f g : @ZeroHom Nat R ⟨0⟩ inferInstance}, antiS (fun a b => f.toFun a * g.toFun b) (antiList 1) = f.toFun 1 * g.toFun 1",
+    "encodingRoute": "dirichlet-convolution-PA-complete-divisor-antidiagonal-reciprocal-permutation-and-original-generic-finite-fold",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",3]]]]]],[\"iff\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",3]]],[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",2]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",3],0]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",4]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",2]],[\"v\",0]],[\"v\",4]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",1],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",1]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",2]],[\"=\",[\"+\",[\"*\",[\"v\",2],[\"v\",1]],[\"v\",0]],[\"v\",4]]]]]],[\"and\",[\"lt\",0,[\"v\",1]],[\"and\",[\"ex\",[\"=\",[\"*\",[\"v\",2],[\"v\",0]],[\"v\",4]]],[\"and\",[\"le\",[\"v\",1],[\"v\",3]],[\"=\",[\"v\",0],[\"v\",2]]]]]]]]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"=\",[\"v\",4],0]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",4],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",3],[\"v\",0]],[\"v\",5]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",3],0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,[\"v\",3]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",4]],[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]],[\"v\",5]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",[\"v\",2],0],[\"=\",[\"v\",0],0]],[\"imp\",[\"lt\",0,[\"v\",2]],[\"ex\",[\"and\",[\"lt\",[\"v\",0],[\"v\",3]],[\"=\",[\"+\",[\"*\",[\"v\",3],[\"v\",1]],[\"v\",0]],[\"v\",5]]]]]],[\"lt\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]",
+    "bridge": "Peanlib.ArithConvolution.exactMulOne",
+    "bridgeFile": "survey/fin-functions-v152/host/ArithConvolution.lean",
+    "bridgeSHA256": "e79d0398dfc402ad982bf2ee2ceaf523d2dd5378dc159c2b38b51a7256d7adea",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FactorView.lean",
+        "sha256": "863f74bf2c6c148ebc12f4949833ad671ed5cb3d674d75946b8f0e8f9ab59535",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/FilterView.lean",
+        "sha256": "d945ace9696b2be63c46b0d13d4d18e360f1f75104463c86049e04a3fc1e3005",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/SmoothRange.lean",
+        "sha256": "e701d6e6a2a1ffa423bffcfee7b8edb64b311adf58648cce6058bd03b587d27e",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimeDivisorFold.lean",
+        "sha256": "e36f7fb591abc376e204d2f8bed1944f7c7e1dd391eaa8034eaffd9cedbc9056",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/PrimePowerDivisorFold.lean",
+        "sha256": "3b1cb7d740ddb79557ab0d6fa51a88e790d3de0d090086f8d2951400a0e233d7",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFold.lean",
+        "sha256": "f096838f05a5b56a5f73b1b23a7b468cffcd2c3b4bb14fe240e86874a8d275e2",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/AntidiagonalDivisorFoldExact.lean",
+        "sha256": "c07946d56aed223aba3e3a8e1ca26aa227f806e52cd41e3c1dd54255493977d6",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/evidence.json",
+      "task_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/task.json",
+      "proof_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/proof.json",
+      "replay_path": "survey/fin-functions-v151/evidence/antidiagonal-divisor-fold/Replay.lean",
+      "task_sha256": "c2acf1102407e95a26395d8ec7988a59d6dd0da91cb7db83037259471a044c13",
+      "proof_sha256": "9e0a8bcd6108f9de2244a6b96855c4fdb766016ecb2312550cc1f13c5a827fba",
+      "replay_sha256": "738d1b4a81464965b20da7e953723c7df39335682bc57ed0421676780b425501",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ArithConvolution.exactMulOne",
+        "comparison_path": "survey/fin-functions-v152/host/ArithConvolution.lean",
+        "comparison_sha256": "e79d0398dfc402ad982bf2ee2ceaf523d2dd5378dc159c2b38b51a7256d7adea",
+        "fresh_import_path": "survey/fin-functions-v152/host/Fresh_exactMulOne.lean",
+        "fresh_import_sha256": "1f61c3d3037ca97d8f38516bce0ebc882eadbd8aa9d2b6fbaa3135597d096c3b",
+        "fresh_import_report_path": "survey/fin-functions-v152/host/Fresh_exactMulOne.log",
+        "fresh_import_report_sha256": "784858dc079e99f9b12661efdbbea09f8a34ece1cb53f1404b040b9b9f1aee94",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {R : Type u} [Semiring R] {f g : @ZeroHom Nat R ⟨0⟩ inferInstance}, antiS (fun a b => f.toFun a * g.toFun b) (antiList 1) = f.toFun 1 * g.toFun 1"
+      }
+    }
+  }
+]

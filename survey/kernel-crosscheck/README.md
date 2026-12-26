@@ -703,6 +703,13 @@ new word count. Cumulative 1,175 audited source-model statements. Actual
 Rust allocation/runtime/compiler and full acceptance soundness remain open;
 production stays stock Lean.
 
+[M82 paired insertion refinement](refinement-m82-paired-insert/README.md)
+adds five checked source-model statements linking both threshold-selected
+insert branches to prior lookup, storage and growth proofs, with exact
+representation, size and length properties. Cumulative 1,180 audited
+mathematical statements; actual native decoder/runtime/compiler and full
+acceptance soundness still open. Production remains stock Lean.
+
 ## Native verification gate
 
 The production switch requires a different claim from the incremental
