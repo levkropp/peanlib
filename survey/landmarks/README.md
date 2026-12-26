@@ -46,6 +46,15 @@ are formalized externally in the experimental GoodsteinPA project, whose
 pinned CI reports success; we have not independently replayed that external
 project. None is an extra source theorem slot.
 
+The distinction between growth and PA strength also has a positive example.
+The pinned Mathlib [non-primitive-recursiveness theorem](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Computability/Ackermann.lean#L340-L342)
+shows that Ackermann is not primitive recursive, whereas Peanlib has a
+[checked PA proof of its coded graph’s totality and functionality](../finite-data/ackermann-total/README.md).
+By contrast, [Kirby–Paris (1982)](https://logic.amu.edu.pl/images/3/3c/Kirbyparis.pdf)
+proves that universal standard Goodstein termination is not provable in PA.
+The three exact Ackermann recurrence source ports are separate from the PA
+graph construction; the latter is not an extra exact source theorem slot.
+
 tools/landmarks.mjs derives each current source status from the same
 audited inventory passed to tools/progress.mjs, including canonical and
 supplementary exact names and pending counterparts. Generated
