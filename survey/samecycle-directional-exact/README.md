@@ -1,0 +1,3 @@
+# Exact finite-period arithmetic or directional signed orbit witness
+
+All included full actual Mathlib declarations independently pass stock Lean 4.33.1 raw kernel defeq and fresh raw typed-let with zero saved proof axioms. Every original source proof excluded including opaque traversal. Required actual PA roots are declared per source; actual positive pointwise period residue reduction uses modulus-multiple and residue successor or direct additive commutation, and directional signed-gap transports use both exact prior roots. No arbitrary function equality or global finite carrier specialization.
