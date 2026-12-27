@@ -1,0 +1,736 @@
+{
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "List.formPerm_pow_apply_getElem",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ (l:List A)(w:l.Nodup)(n i:Nat)(h:i<l.length), (powPermCF (formCF l) n).toFun (l.get ⟨i,h⟩)=\n      l.get ⟨(i+n)%l.length,Nat.mod_lt _ (Nat.lt_of_le_of_lt (Nat.zero_le i) h)⟩",
+      "encodingRoute": "PA-finite-index-and-modular-residue-finite-iterate",
+      "arithmeticStatement": "Actual full native generic finite list permutation theorem with arbitrary supplied carrier and DecidableEq. Complete finite index/member and modular residue certificates carry the cyclic read, finite iterate witness, signed power membership, disjointness, or native next result as applicable. Original source full type matches the clean constructor representation definitionally. All used PA root reachability verified explicitly, including opaque source exclusion.",
+      "bridge": "Peanlib.ListFormPermPower.exact_formPerm_pow_apply_getElem",
+      "bridgeFile": "survey/list-formperm-power-exact/host/ListFormPermPower.lean",
+      "bridgeSHA256": "fe32958d4ef558154639841bbad6e77022b941d02576bf882cb9b73033cfad53",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/CanonicalSupport.lean",
+          "sha256": "b9d287673456a0b10a53aa5f3342fc30a4a6d7dee2ce4e8cd5aa260d92ca209d",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/ListFormPermNative.lean",
+          "sha256": "ac9177750112464fb9b78014f0adc65c43eedff154270c06276f8d557cf7a0a1",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ReplayModulo.lean",
+          "sha256": "c2227c54b281550583b3e0542df5e9eb233988552f1e2fcefd5cd5b2f58f64f8",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ModuloSupport.lean",
+          "sha256": "c227184c25792fb1c076681a6192a430d9a30dba37ee17bea768db7daa95534b",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ListFormPermModulo.lean",
+          "sha256": "e473c2df60e5555871bdc9468506ca27249be79f679221d186b6ae88572b35bd",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-power-exact/host/ReplayMulAdd.lean",
+          "sha256": "c9b3c9e857962aa5080b555956a71fb9eefd7ecb1a46c07f3a06a7c8afa4809b",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-power-exact/host/RemainderSupport.lean",
+          "sha256": "6747721192f375455078286d4d065a42769a92dbe6f1010e609f52bb2a62f2d0",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ListFormPermPower.exact_formPerm_pow_apply_getElem",
+          "comparison_path": "survey/list-formperm-power-exact/host/ListFormPermPower.lean",
+          "comparison_sha256": "fe32958d4ef558154639841bbad6e77022b941d02576bf882cb9b73033cfad53",
+          "fresh_import_path": "survey/list-formperm-power-exact/host/ListFormPermPower-normalized.lean",
+          "fresh_import_sha256": "3352bc6f3fa99ae9e404eab1032b9a264ae4d3baccbe852d3e082bb514158fbd",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "Quot.sound",
+            "propext",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ (l:List A)(w:l.Nodup)(n i:Nat)(h:i<l.length), (powPermCF (formCF l) n).toFun (l.get ⟨i,h⟩)=\n      l.get ⟨(i+n)%l.length,Nat.mod_lt _ (Nat.lt_of_le_of_lt (Nat.zero_le i) h)⟩",
+          "fresh_import_report_path": "survey/list-formperm-power-exact/host/ExactImport-formPerm_pow_apply_getElem.log",
+          "fresh_import_report_sha256": "8a9dcb02e7477c0017f112adef243d00a585f0211ce6e6375f7a091d4bac146b"
+        },
+        "supporting_pa_certificates": [
+          {
+            "task_path": "survey/finite-data/fin-rotate-mod/receipt/task.json",
+            "proof_path": "survey/finite-data/fin-rotate-mod/receipt/proof.json",
+            "replay_path": "survey/finite-data/fin-rotate-mod/receipt/Replay.lean",
+            "evidence_path": "survey/finite-data/fin-rotate-mod/receipt/evidence.json",
+            "sha256": {
+              "task": "09a42533a717c4b0ebd2da7b3eaaeb6c85350a1b5d3fa9a990fe03c31161f07e",
+              "proof": "00fbf9e713f8c898d77cba7244d36a142bb5b067330dec75a95c5500c7f796e9",
+              "emit": "88abe8bc4ef1dfa02ff2064e10daae85751638bd2e33b3afaa096331fba77a30",
+              "replay": "556c5df92ce72539b08759049ff212882bbd31f63e6a4f547d2692c2b4361f51"
+            }
+          },
+          {
+            "task_path": "tasks/nat_mod_eq_modulus_mul_add.json",
+            "proof_path": "proofs/nat_mod_eq_modulus_mul_add.json",
+            "replay_path": "replays/nat_mod_eq_modulus_mul_add.lean",
+            "evidence_path": "evidence/nat_mod_eq_modulus_mul_add.json",
+            "sha256": {
+              "task": "e09d6b1312fce846bef9062451bfff6435ee56ff6a69029ed2f310e931a87806",
+              "proof": "562ee4250f9df8c8eb6c7ec2631ae424b4227cd7e919876459a674fd4e7821a6",
+              "emit": "61105a57d895f1efa9bb600ac8b717e44f6cb5ea2a8f596b8b7e3440782ef0ea",
+              "replay": "fa0b820e57e4c4fb8ecfb233baeda1950d13a5effa496158f34203f851a9339c"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source": "List.formPerm_pow_apply_head",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ (x:A)(l:List A)(h:(x::l).Nodup)(n:Nat), (powPermCF (formCF (x::l)) n).toFun x=\n      (x::l).get ⟨n%(x::l).length,Nat.mod_lt _ (Nat.succ_pos l.length)⟩",
+      "encodingRoute": "PA-finite-index-and-modular-residue-finite-iterate",
+      "arithmeticStatement": "Actual full native generic finite list permutation theorem with arbitrary supplied carrier and DecidableEq. Complete finite index/member and modular residue certificates carry the cyclic read, finite iterate witness, signed power membership, disjointness, or native next result as applicable. Original source full type matches the clean constructor representation definitionally. All used PA root reachability verified explicitly, including opaque source exclusion.",
+      "bridge": "Peanlib.ListFormPermPower.exact_formPerm_pow_apply_head",
+      "bridgeFile": "survey/list-formperm-power-exact/host/ListFormPermPower.lean",
+      "bridgeSHA256": "fe32958d4ef558154639841bbad6e77022b941d02576bf882cb9b73033cfad53",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/CanonicalSupport.lean",
+          "sha256": "b9d287673456a0b10a53aa5f3342fc30a4a6d7dee2ce4e8cd5aa260d92ca209d",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/ListFormPermNative.lean",
+          "sha256": "ac9177750112464fb9b78014f0adc65c43eedff154270c06276f8d557cf7a0a1",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ReplayModulo.lean",
+          "sha256": "c2227c54b281550583b3e0542df5e9eb233988552f1e2fcefd5cd5b2f58f64f8",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ModuloSupport.lean",
+          "sha256": "c227184c25792fb1c076681a6192a430d9a30dba37ee17bea768db7daa95534b",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ListFormPermModulo.lean",
+          "sha256": "e473c2df60e5555871bdc9468506ca27249be79f679221d186b6ae88572b35bd",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-power-exact/host/ReplayMulAdd.lean",
+          "sha256": "c9b3c9e857962aa5080b555956a71fb9eefd7ecb1a46c07f3a06a7c8afa4809b",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-power-exact/host/RemainderSupport.lean",
+          "sha256": "6747721192f375455078286d4d065a42769a92dbe6f1010e609f52bb2a62f2d0",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ListFormPermPower.exact_formPerm_pow_apply_head",
+          "comparison_path": "survey/list-formperm-power-exact/host/ListFormPermPower.lean",
+          "comparison_sha256": "fe32958d4ef558154639841bbad6e77022b941d02576bf882cb9b73033cfad53",
+          "fresh_import_path": "survey/list-formperm-power-exact/host/ListFormPermPower-normalized.lean",
+          "fresh_import_sha256": "3352bc6f3fa99ae9e404eab1032b9a264ae4d3baccbe852d3e082bb514158fbd",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "Quot.sound",
+            "propext",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ (x:A)(l:List A)(h:(x::l).Nodup)(n:Nat), (powPermCF (formCF (x::l)) n).toFun x=\n      (x::l).get ⟨n%(x::l).length,Nat.mod_lt _ (Nat.succ_pos l.length)⟩",
+          "fresh_import_report_path": "survey/list-formperm-power-exact/host/ExactImport-formPerm_pow_apply_head.log",
+          "fresh_import_report_sha256": "2630729bd9eddd9629d977838fb053a6b97bdac6d142f9fc1068f081345a08ed"
+        },
+        "supporting_pa_certificates": [
+          {
+            "task_path": "survey/finite-data/fin-rotate-mod/receipt/task.json",
+            "proof_path": "survey/finite-data/fin-rotate-mod/receipt/proof.json",
+            "replay_path": "survey/finite-data/fin-rotate-mod/receipt/Replay.lean",
+            "evidence_path": "survey/finite-data/fin-rotate-mod/receipt/evidence.json",
+            "sha256": {
+              "task": "09a42533a717c4b0ebd2da7b3eaaeb6c85350a1b5d3fa9a990fe03c31161f07e",
+              "proof": "00fbf9e713f8c898d77cba7244d36a142bb5b067330dec75a95c5500c7f796e9",
+              "emit": "88abe8bc4ef1dfa02ff2064e10daae85751638bd2e33b3afaa096331fba77a30",
+              "replay": "556c5df92ce72539b08759049ff212882bbd31f63e6a4f547d2692c2b4361f51"
+            }
+          },
+          {
+            "task_path": "tasks/nat_mod_eq_modulus_mul_add.json",
+            "proof_path": "proofs/nat_mod_eq_modulus_mul_add.json",
+            "replay_path": "replays/nat_mod_eq_modulus_mul_add.lean",
+            "evidence_path": "evidence/nat_mod_eq_modulus_mul_add.json",
+            "sha256": {
+              "task": "e09d6b1312fce846bef9062451bfff6435ee56ff6a69029ed2f310e931a87806",
+              "proof": "562ee4250f9df8c8eb6c7ec2631ae424b4227cd7e919876459a674fd4e7821a6",
+              "emit": "61105a57d895f1efa9bb600ac8b717e44f6cb5ea2a8f596b8b7e3440782ef0ea",
+              "replay": "fa0b820e57e4c4fb8ecfb233baeda1950d13a5effa496158f34203f851a9339c"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source": "List.form_perm_zpow_apply_mem_imp_mem",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ (l:List A)(x:A)(hx:x∈l)(n:Int), (zpowPermCF (formCF l) n).toFun x∈l",
+      "encodingRoute": "PA-finite-index-and-modular-residue-finite-iterate",
+      "arithmeticStatement": "Actual full native generic finite list permutation theorem with arbitrary supplied carrier and DecidableEq. Complete finite index/member and modular residue certificates carry the cyclic read, finite iterate witness, signed power membership, disjointness, or native next result as applicable. Original source full type matches the clean constructor representation definitionally. All used PA root reachability verified explicitly, including opaque source exclusion.",
+      "bridge": "Peanlib.ListFormPermPower.exact_form_perm_zpow_apply_mem_imp_mem",
+      "bridgeFile": "survey/list-formperm-power-exact/host/ListFormPermPower.lean",
+      "bridgeSHA256": "fe32958d4ef558154639841bbad6e77022b941d02576bf882cb9b73033cfad53",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/CanonicalSupport.lean",
+          "sha256": "b9d287673456a0b10a53aa5f3342fc30a4a6d7dee2ce4e8cd5aa260d92ca209d",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/ListFormPermNative.lean",
+          "sha256": "ac9177750112464fb9b78014f0adc65c43eedff154270c06276f8d557cf7a0a1",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ReplayModulo.lean",
+          "sha256": "c2227c54b281550583b3e0542df5e9eb233988552f1e2fcefd5cd5b2f58f64f8",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ModuloSupport.lean",
+          "sha256": "c227184c25792fb1c076681a6192a430d9a30dba37ee17bea768db7daa95534b",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ListFormPermModulo.lean",
+          "sha256": "e473c2df60e5555871bdc9468506ca27249be79f679221d186b6ae88572b35bd",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-power-exact/host/ReplayMulAdd.lean",
+          "sha256": "c9b3c9e857962aa5080b555956a71fb9eefd7ecb1a46c07f3a06a7c8afa4809b",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-power-exact/host/RemainderSupport.lean",
+          "sha256": "6747721192f375455078286d4d065a42769a92dbe6f1010e609f52bb2a62f2d0",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ListFormPermPower.exact_form_perm_zpow_apply_mem_imp_mem",
+          "comparison_path": "survey/list-formperm-power-exact/host/ListFormPermPower.lean",
+          "comparison_sha256": "fe32958d4ef558154639841bbad6e77022b941d02576bf882cb9b73033cfad53",
+          "fresh_import_path": "survey/list-formperm-power-exact/host/ListFormPermPower-normalized.lean",
+          "fresh_import_sha256": "3352bc6f3fa99ae9e404eab1032b9a264ae4d3baccbe852d3e082bb514158fbd",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "Quot.sound",
+            "propext",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ (l:List A)(x:A)(hx:x∈l)(n:Int), (zpowPermCF (formCF l) n).toFun x∈l",
+          "fresh_import_report_path": "survey/list-formperm-power-exact/host/ExactImport-form_perm_zpow_apply_mem_imp_mem.log",
+          "fresh_import_report_sha256": "fdcc96e1cfa4f9041323fe5b7e3989fddaac5279d3cd612ed074b6afd478e075"
+        }
+      }
+    },
+    {
+      "source": "List.isCycle_formPerm",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ {l:List A}(hl:l.Nodup)(hn:2≤l.length), isCycleCF (formCF l)",
+      "encodingRoute": "PA-finite-index-and-modular-residue-finite-iterate",
+      "arithmeticStatement": "Actual full native generic finite list permutation theorem with arbitrary supplied carrier and DecidableEq. Complete finite index/member and modular residue certificates carry the cyclic read, finite iterate witness, signed power membership, disjointness, or native next result as applicable. Original source full type matches the clean constructor representation definitionally. All used PA root reachability verified explicitly, including opaque source exclusion.",
+      "bridge": "Peanlib.ListFormPermPower.exact_isCycle_formPerm",
+      "bridgeFile": "survey/list-formperm-power-exact/host/ListFormPermPower.lean",
+      "bridgeSHA256": "fe32958d4ef558154639841bbad6e77022b941d02576bf882cb9b73033cfad53",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/CanonicalSupport.lean",
+          "sha256": "b9d287673456a0b10a53aa5f3342fc30a4a6d7dee2ce4e8cd5aa260d92ca209d",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/ListFormPermNative.lean",
+          "sha256": "ac9177750112464fb9b78014f0adc65c43eedff154270c06276f8d557cf7a0a1",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ReplayModulo.lean",
+          "sha256": "c2227c54b281550583b3e0542df5e9eb233988552f1e2fcefd5cd5b2f58f64f8",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ModuloSupport.lean",
+          "sha256": "c227184c25792fb1c076681a6192a430d9a30dba37ee17bea768db7daa95534b",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ListFormPermModulo.lean",
+          "sha256": "e473c2df60e5555871bdc9468506ca27249be79f679221d186b6ae88572b35bd",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-power-exact/host/ReplayMulAdd.lean",
+          "sha256": "c9b3c9e857962aa5080b555956a71fb9eefd7ecb1a46c07f3a06a7c8afa4809b",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-power-exact/host/RemainderSupport.lean",
+          "sha256": "6747721192f375455078286d4d065a42769a92dbe6f1010e609f52bb2a62f2d0",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ListFormPermPower.exact_isCycle_formPerm",
+          "comparison_path": "survey/list-formperm-power-exact/host/ListFormPermPower.lean",
+          "comparison_sha256": "fe32958d4ef558154639841bbad6e77022b941d02576bf882cb9b73033cfad53",
+          "fresh_import_path": "survey/list-formperm-power-exact/host/ListFormPermPower-normalized.lean",
+          "fresh_import_sha256": "3352bc6f3fa99ae9e404eab1032b9a264ae4d3baccbe852d3e082bb514158fbd",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ {l:List A}(hl:l.Nodup)(hn:2≤l.length), isCycleCF (formCF l)",
+          "fresh_import_report_path": "survey/list-formperm-power-exact/host/ExactImport-isCycle_formPerm.log",
+          "fresh_import_report_sha256": "5fd9592549414eeb8968f00cb046d94e8f9c16aff4324428fa963b3ac500c6c6"
+        },
+        "supporting_pa_certificates": [
+          {
+            "task_path": "survey/finite-data/fin-rotate-mod/receipt/task.json",
+            "proof_path": "survey/finite-data/fin-rotate-mod/receipt/proof.json",
+            "replay_path": "survey/finite-data/fin-rotate-mod/receipt/Replay.lean",
+            "evidence_path": "survey/finite-data/fin-rotate-mod/receipt/evidence.json",
+            "sha256": {
+              "task": "09a42533a717c4b0ebd2da7b3eaaeb6c85350a1b5d3fa9a990fe03c31161f07e",
+              "proof": "00fbf9e713f8c898d77cba7244d36a142bb5b067330dec75a95c5500c7f796e9",
+              "emit": "88abe8bc4ef1dfa02ff2064e10daae85751638bd2e33b3afaa096331fba77a30",
+              "replay": "556c5df92ce72539b08759049ff212882bbd31f63e6a4f547d2692c2b4361f51"
+            }
+          },
+          {
+            "task_path": "tasks/nat_mod_eq_modulus_mul_add.json",
+            "proof_path": "proofs/nat_mod_eq_modulus_mul_add.json",
+            "replay_path": "replays/nat_mod_eq_modulus_mul_add.lean",
+            "evidence_path": "evidence/nat_mod_eq_modulus_mul_add.json",
+            "sha256": {
+              "task": "e09d6b1312fce846bef9062451bfff6435ee56ff6a69029ed2f310e931a87806",
+              "proof": "562ee4250f9df8c8eb6c7ec2631ae424b4227cd7e919876459a674fd4e7821a6",
+              "emit": "61105a57d895f1efa9bb600ac8b717e44f6cb5ea2a8f596b8b7e3440782ef0ea",
+              "replay": "fa0b820e57e4c4fb8ecfb233baeda1950d13a5effa496158f34203f851a9339c"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source": "List.pairwise_sameCycle_formPerm",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ {l:List A}(hl:l.Nodup)(hn:2≤l.length), l.Pairwise (sameCycleCF (formCF l))",
+      "encodingRoute": "PA-finite-index-and-modular-residue-finite-iterate",
+      "arithmeticStatement": "Actual full native generic finite list permutation theorem with arbitrary supplied carrier and DecidableEq. Complete finite index/member and modular residue certificates carry the cyclic read, finite iterate witness, signed power membership, disjointness, or native next result as applicable. Original source full type matches the clean constructor representation definitionally. All used PA root reachability verified explicitly, including opaque source exclusion.",
+      "bridge": "Peanlib.ListFormPermPower.exact_pairwise_sameCycle_formPerm",
+      "bridgeFile": "survey/list-formperm-power-exact/host/ListFormPermPower.lean",
+      "bridgeSHA256": "fe32958d4ef558154639841bbad6e77022b941d02576bf882cb9b73033cfad53",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/CanonicalSupport.lean",
+          "sha256": "b9d287673456a0b10a53aa5f3342fc30a4a6d7dee2ce4e8cd5aa260d92ca209d",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/ListFormPermNative.lean",
+          "sha256": "ac9177750112464fb9b78014f0adc65c43eedff154270c06276f8d557cf7a0a1",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ReplayModulo.lean",
+          "sha256": "c2227c54b281550583b3e0542df5e9eb233988552f1e2fcefd5cd5b2f58f64f8",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ModuloSupport.lean",
+          "sha256": "c227184c25792fb1c076681a6192a430d9a30dba37ee17bea768db7daa95534b",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ListFormPermModulo.lean",
+          "sha256": "e473c2df60e5555871bdc9468506ca27249be79f679221d186b6ae88572b35bd",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-power-exact/host/ReplayMulAdd.lean",
+          "sha256": "c9b3c9e857962aa5080b555956a71fb9eefd7ecb1a46c07f3a06a7c8afa4809b",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-power-exact/host/RemainderSupport.lean",
+          "sha256": "6747721192f375455078286d4d065a42769a92dbe6f1010e609f52bb2a62f2d0",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ListFormPermPower.exact_pairwise_sameCycle_formPerm",
+          "comparison_path": "survey/list-formperm-power-exact/host/ListFormPermPower.lean",
+          "comparison_sha256": "fe32958d4ef558154639841bbad6e77022b941d02576bf882cb9b73033cfad53",
+          "fresh_import_path": "survey/list-formperm-power-exact/host/ListFormPermPower-normalized.lean",
+          "fresh_import_sha256": "3352bc6f3fa99ae9e404eab1032b9a264ae4d3baccbe852d3e082bb514158fbd",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ {l:List A}(hl:l.Nodup)(hn:2≤l.length), l.Pairwise (sameCycleCF (formCF l))",
+          "fresh_import_report_path": "survey/list-formperm-power-exact/host/ExactImport-pairwise_sameCycle_formPerm.log",
+          "fresh_import_report_sha256": "7c42101473081e6a313709b021d18c73fb9e3b97e5cb6587024c5cfca29adb7f"
+        },
+        "supporting_pa_certificates": [
+          {
+            "task_path": "survey/finite-data/fin-rotate-mod/receipt/task.json",
+            "proof_path": "survey/finite-data/fin-rotate-mod/receipt/proof.json",
+            "replay_path": "survey/finite-data/fin-rotate-mod/receipt/Replay.lean",
+            "evidence_path": "survey/finite-data/fin-rotate-mod/receipt/evidence.json",
+            "sha256": {
+              "task": "09a42533a717c4b0ebd2da7b3eaaeb6c85350a1b5d3fa9a990fe03c31161f07e",
+              "proof": "00fbf9e713f8c898d77cba7244d36a142bb5b067330dec75a95c5500c7f796e9",
+              "emit": "88abe8bc4ef1dfa02ff2064e10daae85751638bd2e33b3afaa096331fba77a30",
+              "replay": "556c5df92ce72539b08759049ff212882bbd31f63e6a4f547d2692c2b4361f51"
+            }
+          },
+          {
+            "task_path": "tasks/nat_mod_eq_modulus_mul_add.json",
+            "proof_path": "proofs/nat_mod_eq_modulus_mul_add.json",
+            "replay_path": "replays/nat_mod_eq_modulus_mul_add.lean",
+            "evidence_path": "evidence/nat_mod_eq_modulus_mul_add.json",
+            "sha256": {
+              "task": "e09d6b1312fce846bef9062451bfff6435ee56ff6a69029ed2f310e931a87806",
+              "proof": "562ee4250f9df8c8eb6c7ec2631ae424b4227cd7e919876459a674fd4e7821a6",
+              "emit": "61105a57d895f1efa9bb600ac8b717e44f6cb5ea2a8f596b8b7e3440782ef0ea",
+              "replay": "fa0b820e57e4c4fb8ecfb233baeda1950d13a5effa496158f34203f851a9339c"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source": "List.formPerm_disjoint_iff",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "normalizedType": "∀ {l r:List A}(hl:l.Nodup)(hr:r.Nodup)(hn:2≤l.length)(hm:2≤r.length), (∀ x:A,(formCF l).toFun x=x∨(formCF r).toFun x=x)↔l.Disjoint r",
+      "encodingRoute": "PA-finite-index-and-modular-residue-finite-iterate",
+      "arithmeticStatement": "Actual full native generic finite list permutation theorem with arbitrary supplied carrier and DecidableEq. Complete finite index/member and modular residue certificates carry the cyclic read, finite iterate witness, signed power membership, disjointness, or native next result as applicable. Original source full type matches the clean constructor representation definitionally. All used PA root reachability verified explicitly, including opaque source exclusion.",
+      "bridge": "Peanlib.ListFormPermPower.exact_formPerm_disjoint_iff",
+      "bridgeFile": "survey/list-formperm-power-exact/host/ListFormPermPower.lean",
+      "bridgeSHA256": "fe32958d4ef558154639841bbad6e77022b941d02576bf882cb9b73033cfad53",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/CanonicalSupport.lean",
+          "sha256": "b9d287673456a0b10a53aa5f3342fc30a4a6d7dee2ce4e8cd5aa260d92ca209d",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/ListFormPermNative.lean",
+          "sha256": "ac9177750112464fb9b78014f0adc65c43eedff154270c06276f8d557cf7a0a1",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ReplayModulo.lean",
+          "sha256": "c2227c54b281550583b3e0542df5e9eb233988552f1e2fcefd5cd5b2f58f64f8",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ModuloSupport.lean",
+          "sha256": "c227184c25792fb1c076681a6192a430d9a30dba37ee17bea768db7daa95534b",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-modulo-exact/host/ListFormPermModulo.lean",
+          "sha256": "e473c2df60e5555871bdc9468506ca27249be79f679221d186b6ae88572b35bd",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-power-exact/host/ReplayMulAdd.lean",
+          "sha256": "c9b3c9e857962aa5080b555956a71fb9eefd7ecb1a46c07f3a06a7c8afa4809b",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-power-exact/host/RemainderSupport.lean",
+          "sha256": "6747721192f375455078286d4d065a42769a92dbe6f1010e609f52bb2a62f2d0",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ListFormPermPower.exact_formPerm_disjoint_iff",
+          "comparison_path": "survey/list-formperm-power-exact/host/ListFormPermPower.lean",
+          "comparison_sha256": "fe32958d4ef558154639841bbad6e77022b941d02576bf882cb9b73033cfad53",
+          "fresh_import_path": "survey/list-formperm-power-exact/host/ListFormPermPower-normalized.lean",
+          "fresh_import_sha256": "3352bc6f3fa99ae9e404eab1032b9a264ae4d3baccbe852d3e082bb514158fbd",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "Quot.sound",
+            "propext",
+            "Classical.choice"
+          ],
+          "normalized_type": "∀ {l r:List A}(hl:l.Nodup)(hr:r.Nodup)(hn:2≤l.length)(hm:2≤r.length), (∀ x:A,(formCF l).toFun x=x∨(formCF r).toFun x=x)↔l.Disjoint r",
+          "fresh_import_report_path": "survey/list-formperm-power-exact/host/ExactImport-formPerm_disjoint_iff.log",
+          "fresh_import_report_sha256": "b864cc8843c249e5aca1f4afccb2d9c57f9535bcc842354049b1e6ec97cae3f5"
+        },
+        "supporting_pa_certificates": [
+          {
+            "task_path": "survey/finite-data/fin-rotate-mod/receipt/task.json",
+            "proof_path": "survey/finite-data/fin-rotate-mod/receipt/proof.json",
+            "replay_path": "survey/finite-data/fin-rotate-mod/receipt/Replay.lean",
+            "evidence_path": "survey/finite-data/fin-rotate-mod/receipt/evidence.json",
+            "sha256": {
+              "task": "09a42533a717c4b0ebd2da7b3eaaeb6c85350a1b5d3fa9a990fe03c31161f07e",
+              "proof": "00fbf9e713f8c898d77cba7244d36a142bb5b067330dec75a95c5500c7f796e9",
+              "emit": "88abe8bc4ef1dfa02ff2064e10daae85751638bd2e33b3afaa096331fba77a30",
+              "replay": "556c5df92ce72539b08759049ff212882bbd31f63e6a4f547d2692c2b4361f51"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
