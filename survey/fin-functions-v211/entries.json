@@ -1,0 +1,228 @@
+[
+  {
+    "source": "List.sum_map_count_dedup_filter_eq_countP",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {α:Type u}[DecidableEq α](p:α→Bool)(l:List α), ((l.dedup.filter p).map (fun x=>l.count x)).foldr Nat.add 0=l.countP p",
+    "encodingRoute": "PA-beta-coded-finite-tally-partition",
+    "arithmeticStatement": "Full original weighted multiplicity partition across all distinct filtered list elements, arbitrary decidable equality and Boolean predicate. Actual PA beta-coded finite tally comparison, zero, one, and full cardinality certificate used in the complete native partition proof; all natural folds definitionally normalized to primitive addition.",
+    "bridge": "Peanlib.ListWeightedDedup.exact_sum_map_count_dedup_filter_eq_countP",
+    "bridgeFile": "survey/fin-functions-v211/host/ListWeightedDedup.lean",
+    "bridgeSHA256": "3221e80ba18582c302d0e7589cced0844a46952b9e102f260adad2d47040b5cd",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/Replay.lean",
+        "sha256": "0bc75f6994d08f6e651aeca8147e879c12049616f5724c6b17dbd5d4fd6652cf",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/FinFindClean.lean",
+        "sha256": "81053451103bb72729b0233efc42869fdfa1107499cd06a8a2ff26b1117f1755",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/FinPredicateSupport.lean",
+        "sha256": "a4699202b09ea33dabece0e4af2e68fb9207f5cda88b94ae101e05e8e42e67d4",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/FinCountClean.lean",
+        "sha256": "4f8200616a0fd0771de68a3d7f0061494bef1da946a1e049054b7f025faccd69",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/NatCountPA.lean",
+        "sha256": "517c9f8d0628b8b28951e64bb15fda3129db77597d61c67cad6661f79ee73511",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/FinDecision.lean",
+        "sha256": "826d1b9036d2b3df22a09bf397a59f9a541f58de8508a2ded92eccfc0128f922",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/NatCountExtra.lean",
+        "sha256": "6feb251fd33ef66e52baf75e9edb6b48607883d46c71238da331de22866cd982",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/ListBoolCount.lean",
+        "sha256": "74ccb01081b5df2882fb7bcd4285f1dd72bc3c249e6af96489f954d3249729dc",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/ListNodupCount.lean",
+        "sha256": "4d616c81601d2334a6f43a42434c4d4891d64ec22fdb223512517f3462b34299",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/ListDedupCount.lean",
+        "sha256": "9b105aa4b38cf64b33c5da4bd7203f986dd044ff554f9284fcc1b0f49655ded1",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/evidence.json",
+      "task_path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/task.json",
+      "proof_path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/proof.json",
+      "replay_path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/Replay.lean",
+      "task_sha256": "ae1c302e3df9bb48a38f3e72b7e4453429f77429d6268badd5b2f032d8f54a17",
+      "proof_sha256": "c4f91bdad07ce73a02da5f5b992cdbb9c05529fe1b804090429ccbd42faa87ea",
+      "replay_sha256": "0bc75f6994d08f6e651aeca8147e879c12049616f5724c6b17dbd5d4fd6652cf",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ListWeightedDedup.exact_sum_map_count_dedup_filter_eq_countP",
+        "comparison_path": "survey/fin-functions-v211/host/ListWeightedDedup.lean",
+        "comparison_sha256": "3221e80ba18582c302d0e7589cced0844a46952b9e102f260adad2d47040b5cd",
+        "fresh_import_path": "survey/fin-functions-v211/host/GroupListWeightedDedupFreshNorm.lean",
+        "fresh_import_sha256": "a82a9afb81ba973a63862bb3a435e1cec4253efa0d4f07508198da1262d61137",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {α:Type u}[DecidableEq α](p:α→Bool)(l:List α), ((l.dedup.filter p).map (fun x=>l.count x)).foldr Nat.add 0=l.countP p",
+        "fresh_import_report_path": "survey/fin-functions-v211/host/ExactImport-sum_map_count_dedup_filter_eq_countP.log",
+        "fresh_import_report_sha256": "b5c4cf330550051e5474388ab8476f98d347669c6c28e23ab47a51c4715c016a"
+      }
+    }
+  },
+  {
+    "source": "List.sum_map_count_dedup_eq_length",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalizedType": "∀ {α:Type u}[DecidableEq α](l:List α), (l.dedup.map (fun x=>l.count x)).foldr Nat.add 0=l.length",
+    "encodingRoute": "PA-beta-coded-finite-tally-partition",
+    "arithmeticStatement": "Full original weighted multiplicity partition across all distinct filtered list elements, arbitrary decidable equality and Boolean predicate. Actual PA beta-coded finite tally comparison, zero, one, and full cardinality certificate used in the complete native partition proof; all natural folds definitionally normalized to primitive addition.",
+    "bridge": "Peanlib.ListWeightedDedup.exact_sum_map_count_dedup_eq_length",
+    "bridgeFile": "survey/fin-functions-v211/host/ListWeightedDedup.lean",
+    "bridgeSHA256": "3221e80ba18582c302d0e7589cced0844a46952b9e102f260adad2d47040b5cd",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/Replay.lean",
+        "sha256": "0bc75f6994d08f6e651aeca8147e879c12049616f5724c6b17dbd5d4fd6652cf",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/FinFindClean.lean",
+        "sha256": "81053451103bb72729b0233efc42869fdfa1107499cd06a8a2ff26b1117f1755",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/FinPredicateSupport.lean",
+        "sha256": "a4699202b09ea33dabece0e4af2e68fb9207f5cda88b94ae101e05e8e42e67d4",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/FinCountClean.lean",
+        "sha256": "4f8200616a0fd0771de68a3d7f0061494bef1da946a1e049054b7f025faccd69",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/NatCountPA.lean",
+        "sha256": "517c9f8d0628b8b28951e64bb15fda3129db77597d61c67cad6661f79ee73511",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/FinDecision.lean",
+        "sha256": "826d1b9036d2b3df22a09bf397a59f9a541f58de8508a2ded92eccfc0128f922",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/NatCountExtra.lean",
+        "sha256": "6feb251fd33ef66e52baf75e9edb6b48607883d46c71238da331de22866cd982",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/ListBoolCount.lean",
+        "sha256": "74ccb01081b5df2882fb7bcd4285f1dd72bc3c249e6af96489f954d3249729dc",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/ListNodupCount.lean",
+        "sha256": "4d616c81601d2334a6f43a42434c4d4891d64ec22fdb223512517f3462b34299",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/ListDedupCount.lean",
+        "sha256": "9b105aa4b38cf64b33c5da4bd7203f986dd044ff554f9284fcc1b0f49655ded1",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/evidence.json",
+      "task_path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/task.json",
+      "proof_path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/proof.json",
+      "replay_path": "survey/fin-functions-v34/evidence/listboolcount_ae1c302e3df9bb48/Replay.lean",
+      "task_sha256": "ae1c302e3df9bb48a38f3e72b7e4453429f77429d6268badd5b2f032d8f54a17",
+      "proof_sha256": "c4f91bdad07ce73a02da5f5b992cdbb9c05529fe1b804090429ccbd42faa87ea",
+      "replay_sha256": "0bc75f6994d08f6e651aeca8147e879c12049616f5724c6b17dbd5d4fd6652cf",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ListWeightedDedup.exact_sum_map_count_dedup_eq_length",
+        "comparison_path": "survey/fin-functions-v211/host/ListWeightedDedup.lean",
+        "comparison_sha256": "3221e80ba18582c302d0e7589cced0844a46952b9e102f260adad2d47040b5cd",
+        "fresh_import_path": "survey/fin-functions-v211/host/GroupListWeightedDedupFreshNorm.lean",
+        "fresh_import_sha256": "a82a9afb81ba973a63862bb3a435e1cec4253efa0d4f07508198da1262d61137",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext"
+        ],
+        "normalized_type": "∀ {α:Type u}[DecidableEq α](l:List α), (l.dedup.map (fun x=>l.count x)).foldr Nat.add 0=l.length",
+        "fresh_import_report_path": "survey/fin-functions-v211/host/ExactImport-sum_map_count_dedup_eq_length.log",
+        "fresh_import_report_sha256": "bca3b4e341ca16c3163f73ed21713a76d683b7d9900dc84c607cac87f5c3ed48"
+      }
+    }
+  }
+]

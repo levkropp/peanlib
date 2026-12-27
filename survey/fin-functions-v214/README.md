@@ -1,0 +1,3 @@
+# Full signed exponent finite product
+
+Complete original List.prod_zpow for arbitrary signed exponent and arbitrary supplied DivisionCommMonoid (not merely a group, no nonzero restriction). The native positive exponent induction and negative inverse constructor prove the mapping law, then actual PA finite indexed mapped-fold representation supplies the arbitrary-list result. Independent normalized-only stock typed-let in the complete original raw source type [propext], native zero axioms, actual PA receipt reach and opaque source exclusion. Requires v205 only. Commuting fold theorems already credited separately and excluded.

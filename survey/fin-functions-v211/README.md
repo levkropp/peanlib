@@ -1,0 +1,3 @@
+# Full finite multiplicity partition
+
+Both complete original weighted dedup count source statements preserve every arbitrary list, decidable equality and Boolean predicate. Native induction of the weighted sum uses the actual independently stock rebuilt PA beta-coded bounded tally zero/one and full cardinality certificate (v34), with primitive natural additive fold normalization. Original raw source type dependencies [propext] disclosed; stock normalized-only typed-let, zero axioms, actual PA receipt reach, opaque original source exclusion; no specialization. All imported immutable sources SHA-checked against v34 evidence paths.

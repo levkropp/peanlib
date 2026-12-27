@@ -1,0 +1,3 @@
+# Nat.addSubmonoidClosure_one — full PA semantic equivalence
+
+The complete PA theorem states that every natural n is a finite additive multiple k·1. The native equality of the generated additive submonoid and top is equivalent by both full directions, using generic singleton closure membership, not the source proof. Both full directions and the native source proof derived from the zero-axiom PA target are independently stock-checked. Native nominal submonoid closure (and StarOrderedRing) inherently uses propext and Quot.sound; classical choice is separately disclosed for extraction and native extensional reasoning. No exact credit. All original proof paths exclude the actual source transitively, including opaque values.

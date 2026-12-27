@@ -1,0 +1,3 @@
+# Int.not_isField — full zero-axiom exact PA source
+
+PA proves 2 is nonzero and no signed integer difference can be its multiplicative inverse: doubled naturals cannot differ by 1. The actual pinned IsField Int proposition is refuted by its full inverse-existence field at the nonzero numeral 2; the original source theorem is wholly excluded opaque-transitively. A prior independently stock-checked axiom-free complete native Int semiring structure is kernel-defeq to the raw original instance record, so the saved original theorem is zero-axiom although the literal raw source type depends on propext. All fresh normalized actual source typed assignment, independent raw type and PA root gates pass.

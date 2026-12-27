@@ -1,0 +1,3 @@
+# Full ordered finite fold inequalities
+
+Seven complete original finite product/sum order source types in arbitrary supplied ordered algebraic carriers. Actual PA bounded index membership, paired reads of mapped lists, constant-table cardinality, strict witness extraction and successor-to-tail unshift are used in native finite induction and supplied order laws. No carrier specialization or claim arbitrary carrier itself is PA-coded. All source raw axioms [] and independent fresh stock raw addDecl passed, zero axes, actual PA receipt reach and opaque source proof exclusion. Requires v205, v209, v210 and v213 support.

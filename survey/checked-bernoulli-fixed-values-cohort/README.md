@@ -1,0 +1,3 @@
+# Exact early Bernoulli values (both conventions)
+
+Full unconditional PA coordinate certificate evaluates five uniform binomial convolution rows on common factorial denominator F. The resulting relations p0=q0+F, 2p1=2q1+F, 6p2=6q2+F, p3=q3, 30p4+F=30q4 are actual ring/cancellation derivations with exact graph fold witnesses. Explicit PA parity-swap graph gives u0=w0+F, 2u1+F=2w1, and 6u2=6w2+F; these actual signed coordinate consequences and rational cross-product normalization yield each of the eight original full pinned Mathlib theorem types, with independent raw and opaque-inclusive fresh audit. No source proof reuse.

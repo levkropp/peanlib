@@ -1,0 +1,3 @@
+# Full ordered finite sublist, witnesses, extrema
+
+Nine complete original arbitrary supplied ordered algebraic finite source types. Actual PA strictly increasing sublist embedding and decomposition supports both sublist comparisons; actual finite mapped paired index reads and strict witness transport support global inequality existence and elementwise min/max folds. The native proof uses clean primitive linear-order projections rather than derived lattice structures; no specialization. Three raw [] source declarations stock fresh addDecl, six raw [propext] source types stock fresh normalized typed-let. Native zero axes, actual PA receipt reach, opaque original source exclusion. Requires v205, v209, v210, v213, v215 in order.
