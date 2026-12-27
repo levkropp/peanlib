@@ -1,0 +1,125 @@
+-- Signed order gap and finite-prefix transport from the independently checked joint PA certificate.
+import IntCastArithmeticPort
+import NatCastOrderPort
+import SignedGapPAHost
+import Mathlib.Algebra.Order.Ring.Cast
+namespace Peanlib.CloudIntCastOrder
+open Peanlib.CloudIntCastArithmetic
+universe u
+local instance cleanNeg {R : Type u} [g : AddGroupWithOne R] : Neg R :=
+  g.toAddGroup.toSubNegMonoid.toNeg
+local instance cleanZero {R : Type u} [g : AddGroupWithOne R] : Zero R :=
+  g.toAddMonoidWithOne.toAddMonoid.toAddZeroClass.toZero
+local instance cleanSub {R : Type u} [g : AddGroupWithOne R] : Sub R :=
+  g.toAddGroup.toSubNegMonoid.toSub
+section Ordered
+variable {R : Type u} [AddCommGroupWithOne R] [PartialOrder R] [AddLeftMono R]
+  [ZeroLEOneClass R]
+
+-- SignedGapPAHost exposes the existing actual PA checked exactLE/LT bridge
+-- under separate module/namespace (see README for no-renaming-old-receipt rule).
+-- Every signed order comparison uses the finite native cast trace and the
+-- complete checked PA finite signed gap, not source theorem reflexivity.
+theorem monoInt : ∀ {a b : Int}, Int.le a b → (a : R) ≤ (b : R) := by
+  intro a b h
+  refine Peanlib.SignedGapPAHost.elimLE h ?_
+  intro k hk
+  have e : (a : R)+(k : R)=(b : R) := by
+    calc
+      (a : R)+(k : R) = ((Int.add a (Int.ofNat k) : Int) : R) := by
+        rw [show Int.add a (Int.ofNat k)=a+Int.ofNat k from rfl,iAdd,ofNatCF]
+      _ = (b : R) := congrArg (Int.cast : Int→R) hk
+  rw [←e]
+  exact le_add_of_nonneg_right (Peanlib.CloudNatCastOrder.castNonneg k)
+
+theorem nonnegInt : ∀ {n : Int}, Int.le (Int.ofNat 0) n → (0 : R)≤n := by
+  intro n h
+  have q := (monoInt (R:=R)) h
+  rw [iZero] at q
+  exact q
+
+
+-- Complete signed order dichotomy through the actual Nat difference code.
+private theorem ltOrGePairs (a b c d : Nat) :
+    Int.lt (Peanlib.CheckedQuad.Difference.value a b) (Peanlib.CheckedQuad.Difference.value c d) ∨
+    Int.le (Peanlib.CheckedQuad.Difference.value c d) (Peanlib.CheckedQuad.Difference.value a b) := by
+  open Peanlib.CheckedQuad.Difference in
+  cases Nat.lt_or_ge (a+d) (b+c) with
+  | inl h =>
+    apply Or.inl
+    change Int.le (value a b + Int.ofNat 1) (value c d)
+    rw [← pos 1,← add,Nat.add_zero]
+    apply (le (a+1) b c d).mpr
+    rw [Nat.add_right_comm a 1 d]
+    exact h
+  | inr h =>
+    apply Or.inr
+    apply (le c d a b).mpr
+    rw [Nat.add_comm c b,Nat.add_comm d a]
+    exact h
+
+private theorem ltOrGeCF (a b : Int) : Int.lt a b ∨ Int.le b a := by
+  open Peanlib.SignedGapPAHost in
+  have q := ltOrGePairs (reprPair a).1 (reprPair a).2 (reprPair b).1 (reprPair b).2
+  rw [reprEq,reprEq] at q
+  exact q
+
+variable [NeZero (1 : R)]
+
+theorem strictMonoInt : ∀ {a b : Int}, Int.lt a b → (a : R)<(b : R) := by
+  intro a b h
+  refine Peanlib.SignedGapPAHost.elimLT h ?_
+  intro k hk
+  have e : (a : R)+(k.succ : R)=(b : R) := by
+    calc
+      (a : R)+(k.succ : R) = ((Int.add a (Int.ofNat k.succ) : Int) : R) := by
+        rw [show Int.add a (Int.ofNat k.succ)=a+Int.ofNat k.succ from rfl,iAdd,ofNatCF]
+      _ = (b : R) := congrArg (Int.cast : Int→R) hk
+  have p : (0 : R)<(k.succ : R) := by
+    rw [Nat.cast_succ]; exact Peanlib.CloudNatCastOrder.castAddOnePos k
+  have lm : (a : R)≤b := e ▸ (le_add_of_nonneg_right (Peanlib.CloudNatCastOrder.castNonneg k.succ))
+  refine lt_of_le_of_ne lm ?_
+  intro eq
+  have z : (a : R)+0=(a : R)+(k.succ : R) := (add_zero _).trans (eq.trans e.symm)
+  have hz := congrArg (fun t : R => -(a : R)+t) z
+  rw [←add_assoc,←add_assoc,neg_add_cancel,zero_add,zero_add] at hz
+  exact lt_irrefl (0:R) (hz.symm ▸ p)
+
+theorem leInt {m n : Int} : (m : R)≤n ↔ Int.le m n := by
+  constructor
+  · intro h
+    cases ltOrGeCF n m with
+    | inl lt => exact False.elim (not_le_of_gt ((strictMonoInt (R:=R)) lt) h)
+    | inr le => exact le
+  · intro h; exact monoInt (R:=R) h
+
+theorem ltInt {m n : Int} : (m : R)<n ↔ Int.lt m n := by
+  constructor
+  · intro h
+    cases ltOrGeCF m n with
+    | inl lt => exact lt
+    | inr le => exact False.elim (not_le_of_gt h ((monoInt (R:=R)) le))
+  · intro h; exact strictMonoInt (R:=R) h
+
+theorem nonnegIff : ∀ {n : Int}, (0 : R)≤n ↔ Int.le (Int.ofNat 0) n := by
+  intro n; rw [←(iZero (R:=R))]; exact leInt
+
+theorem nonposInt {n : Int} : (n : R)≤0 ↔ Int.le n (Int.ofNat 0) := by
+  rw [←(iZero (R:=R))]; exact leInt
+
+theorem posInt {n : Int} : (0 : R)<n ↔ Int.lt (Int.ofNat 0) n := by
+  rw [←(iZero (R:=R))]; exact ltInt
+
+theorem ltZeroInt {n : Int} : (n : R)<0 ↔ Int.lt n (Int.ofNat 0) := by
+  rw [←(iZero (R:=R))]; exact ltInt
+end Ordered
+end Peanlib.CloudIntCastOrder
+#print axioms Peanlib.CloudIntCastOrder.monoInt
+#print axioms Peanlib.CloudIntCastOrder.nonnegInt
+#print axioms Peanlib.CloudIntCastOrder.nonnegIff
+#print axioms Peanlib.CloudIntCastOrder.leInt
+#print axioms Peanlib.CloudIntCastOrder.strictMonoInt
+#print axioms Peanlib.CloudIntCastOrder.ltInt
+#print axioms Peanlib.CloudIntCastOrder.nonposInt
+#print axioms Peanlib.CloudIntCastOrder.posInt
+#print axioms Peanlib.CloudIntCastOrder.ltZeroInt
