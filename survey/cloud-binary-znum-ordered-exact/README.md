@@ -1,0 +1,3 @@
+# Concrete binary ordered class — exact PA port
+
+Full actual original ZNum.isOrderedAddMonoid. Closed first-order PA supplies actual Nat addition order/cancellation, strict positive multiplication, signed coordinate versions and zero<one; native exact clean binary CastCert prior checked receipt realizes actual addition, multiplication, order and injective signed/natural values. Full saved native class proof zero axioms; separate raw source dependencies and fresh actual kernel comparison with typed assignment. Actual Replay.arithmetic and Replay.verified roots reached, opaque original proof excluded. One exact indexed source slot.

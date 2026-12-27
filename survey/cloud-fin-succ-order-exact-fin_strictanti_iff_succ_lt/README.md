@@ -1,0 +1,3 @@
+# Finite successor and adjacent order — exact PA ports
+
+The independently certified PA predecessor bound states that a successor below the successor of a bound has its predecessor below that bound. This is applied to zero/successor partition and to every adjacent edge of a finite index chain; arbitrary transitive relation and arbitrary supplied preorder are preserved exactly, with no specialization. All whole original source types are independently fresh kernel compared (raw declaration or explicit normalized typed let), and saved zero axioms, actual Replay.exportedNegative and Replay.verified reach and opaque source-proof exclusion are enforced.
