@@ -1,0 +1,3 @@
+# Finite predecessor order — exact PA port
+
+The full pinned original theorem has arbitrary source preorder and arbitrary finite-valued map. Its strict/weak scalar relation is transported through either actual predecessor or the bounded value-preserving cast-down map, with boundary conditions retained. The PA certificate proves successor cancellation or the previously certified complete castPred order comparison. Whole original native source types are independently fresh kernel matched; normalized raw dependencies are disclosed, saved proof is zero axioms and actual PA root reach plus opaque source-proof exclusion checked.

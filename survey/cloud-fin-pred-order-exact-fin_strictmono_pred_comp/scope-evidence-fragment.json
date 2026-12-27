@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "Fin.strictMono_pred_comp",
+      "sourceKind": "theorem",
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-predecessor-order-transport-full-source-pa",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"and\",[\"imp\",[\"lt\",[\"s\",[\"v\",1]],[\"s\",[\"v\",0]]],[\"lt\",[\"v\",1],[\"v\",0]]],[\"imp\",[\"le\",[\"s\",[\"v\",1]],[\"s\",[\"v\",0]]],[\"le\",[\"v\",1],[\"v\",0]]]]]]",
+      "bridge": "Peanlib.CloudFinPredOrder.strictPredComp",
+      "bridgeFile": "survey/cloud-fin-pred-order-exact-fin_strictmono_pred_comp/evidence/GroupedPort.lean",
+      "bridgeSHA256": "14331b71b0b58e32c5d98de293d5ff27aa13e1400bca1a6e6194db93ecd0783d",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/cloud-fin-pred-order-exact-fin_strictmono_pred_comp/evidence/Replay.lean",
+          "sha256": "004fad6968a3dbf3ef53afd4330dde9791bb92f4a228b26342c798c5a2e94bb8",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-fin-pred-order-exact-fin_strictmono_pred_comp/evidence/Arithmetic.lean",
+          "sha256": "067e72034d881adc8ea8d2e85b27fab41eeaee176196ccbcd6266522267f0851",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/cloud-fin-pred-order-exact-fin_strictmono_pred_comp/evidence/evidence.json",
+        "task_path": "survey/cloud-fin-pred-order-exact-fin_strictmono_pred_comp/evidence/task.json",
+        "proof_path": "survey/cloud-fin-pred-order-exact-fin_strictmono_pred_comp/evidence/proof.json",
+        "replay_path": "survey/cloud-fin-pred-order-exact-fin_strictmono_pred_comp/evidence/Replay.lean",
+        "task_sha256": "5146637481907612b89267bc60ad0ffd4e19116c0ee46d656b4310bb45e0b024",
+        "proof_sha256": "d49d7c183961bdf2d0d0ab32038ab71ddadc0de36dd6340fcca7f9eab319a820",
+        "replay_sha256": "004fad6968a3dbf3ef53afd4330dde9791bb92f4a228b26342c798c5a2e94bb8",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CloudFinPredOrder.strictPredComp",
+          "comparison_path": "survey/cloud-fin-pred-order-exact-fin_strictmono_pred_comp/evidence/GroupedPort.lean",
+          "comparison_sha256": "14331b71b0b58e32c5d98de293d5ff27aa13e1400bca1a6e6194db93ecd0783d",
+          "fresh_import_path": "survey/cloud-fin-pred-order-exact-fin_strictmono_pred_comp/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "883285050160342bdb29c48dbde93f33ecc44bc82bc63b9a52ea207dd8a83015",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized": true,
+          "normalized_type": "∀ {n : Nat} {α : Type u} [Preorder α] {f : α → Fin (n+1)}\n    (hf : ∀ a, f a ≠ zeroCF n),\n    (∀ ⦃a b : α⦄, a < b → (f a).val < (f b).val) →\n    (∀ ⦃a b : α⦄, a < b → (f a).val - 1 < (f b).val - 1)",
+          "fresh_import_report_path": "survey/cloud-fin-pred-order-exact-fin_strictmono_pred_comp/evidence/ExactImport-Fin_strictMono_pred_comp.log",
+          "fresh_import_report_sha256": "aeda64dead78bdc924d015e6c1a26a4e235ad6d94f19e1189ba19fa8a17cef9c"
+        }
+      },
+      "normalized": true,
+      "normalizedType": "∀ {n : Nat} {α : Type u} [Preorder α] {f : α → Fin (n+1)}\n    (hf : ∀ a, f a ≠ zeroCF n),\n    (∀ ⦃a b : α⦄, a < b → (f a).val < (f b).val) →\n    (∀ ⦃a b : α⦄, a < b → (f a).val - 1 < (f b).val - 1)"
+    }
+  ]
+}
