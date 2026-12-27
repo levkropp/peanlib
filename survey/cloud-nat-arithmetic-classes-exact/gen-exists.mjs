@@ -1,0 +1,25 @@
+import '../../tools/proofs.mjs';
+import {vars,v,lemma,apply,use,request,neg,eq,le,lt,and,add,mul,s,have,via,sym,absurd,intro,mp,both,imp,ex,witness,gap,cases,congr} from '../../tools/calculus.mjs';
+import {quotient as Q,sub,division as D} from '../../tools/graphs.mjs';
+import {refl,zero,plus,times,cancel,convert,eqLE,notLe,notLt,leLt,trans,fromEq,posSucc,strict,weaken,opposite,posPred} from '../../tools/order.mjs';
+import {pos,iff} from '../../tools/divisibility.mjs';
+import {subEq,subZero} from '../../tools/truncated.mjs';
+import {mulCancel} from '../../tools/mod-cancel.mjs';
+import {prover,saveResult,installReplayArtifacts} from '../../tools/prover.mjs';
+import {readFileSync} from 'node:fs';
+const [a,b,c,d,w]=vars('a b c d w');
+lemma('cloud_order_add',[a,b,c],[],iff(le(a,b),le(add(a,c),add(b,c))),both(intro(plus(a,b,c,c,'hyp',refl(c))),intro(cancel(a,b,c))));
+lemma('cloud_nat_le_add',[a,b],[],le(a,add(a,b)),convert(a,add(a,b),add(a,0),add(a,b),plus(a,a,0,b,refl(a),zero(b))));
+lemma('cloud_nat_cancel_mul',[a,b,c],[neg(eq(c,0)),eq(mul(a,c),mul(b,c))],eq(a,b),mulCancel(a,b,c));
+lemma('cloud_nat_muldiv',[a,b],[neg(eq(b,0))],Q(mul(a,b),b,a),apply('division_quotient',[mul(a,b),b,a,0],[both(pos(b),'ring')]));
+lemma('cloud_nat_mul_mono',[a,b,c],[le(a,b)],le(mul(c,a),mul(c,b)),times(c,c,a,b,refl(c),'hyp'));
+const L=le(d,c), R=le(a,add(c,b));
+const easyL=trans(a,b,add(c,b),'hyp',convert(b,add(c,b),add(0,b),add(c,b),plus(0,c,b,b,zero(c),refl(b))));
+const easyR=convert(d,c,0,c,zero(c),subZero(a,b,d));
+const hbd=()=>subEq(a,b,d,opposite(a,b));
+const hardL=convert(a,add(c,b),add(d,b),add(c,b),plus(d,c,b,b,'hyp',refl(b)),via(add(b,d),sym(hbd()),'ring'));
+const hardR=cancel(d,c,b,convert(add(d,b),add(c,b),a,add(c,b),'hyp',via(add(b,d),'ring',hbd())));
+lemma('cloud_nat_order_sub',[a,b,c,d],[sub(a,b,d)],iff(L,R),both(intro(cases(R,le(a,b),easyL,hardL)),intro(cases(L,le(a,b),easyR,hardR))));
+lemma('cloud_nat_le_witness',[a,b],[le(a,b)],ex(w,eq(b,add(a,w))),gap(w,a,b,witness(w,sym())));
+lemma('cloud_nat_canonical_order',[a,b],[],and(le(a,add(a,b)),imp(le(a,b),ex(w,eq(b,add(a,w))))),both(use('cloud_nat_le_add',a,b),intro(apply('cloud_nat_le_witness',[a,b]))));
+const worker=prover([]);try{for(const id of ['cloud_nat_canonical_order']){const proof=request(id),task=['pa',proof[1],'?'];console.log(id,JSON.stringify(proof).length);if(process.env.TRIAL){const r=await worker.trials(task,[proof[2]]);console.log(JSON.stringify(r.results.map(x=>({ok:x.ok,error:x.error,issues:x.issues?.slice(0,8).map(({reason,path,goal,claim})=>({reason,path,goal,claim}))}))));continue}let avail;do{avail=Number(readFileSync('/proc/meminfo','utf8').match(/MemAvailable:\s+(\d+)/)[1]);if(avail<4500000)await new Promise(r=>setTimeout(r,15000))}while(avail<4500000);const res=await worker.verify(task,proof,{receiptMode:'auto',retainArtifacts:true});if(!res.ok){console.log(res.trial?.issues?.slice(0,4));process.exitCode=1;break}const out='.work/classarith2/'+id;saveResult(res,out);console.log('retained',installReplayArtifacts(res,out));console.log('stock',res.evidence.sha256.task)}}finally{await worker.close()}

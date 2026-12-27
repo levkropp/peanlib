@@ -1,0 +1,3 @@
+Int.Ioc_filter_dvd_eq : ∀ (a b : ℤ) {r : ℤ} (hr : 0 < r),
+  {x ∈ Finset.Ioc a b | r ∣ x} = Finset.map { toFun := fun x => x * r, inj' := ⋯ } (Finset.Ioc ⌊↑a / ↑r⌋ ⌊↑b / ↑r⌋)
+["propext","Quot.sound","Classical.choice"]
