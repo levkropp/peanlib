@@ -1,8 +1,9 @@
 // Initialize once. Later runs can only change the proof field, even if a
 // generator has accidentally been edited to prove an easier proposition.
-import {existsSync,readdirSync} from 'node:fs'
+import {existsSync,readdirSync,mkdtempSync,rmSync,writeFileSync,mkdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {here,json,line,save,trialSession,cli} from './environment.mjs'
+import {join} from 'node:path'
+import {here,json,line,save,trialSession,cli,artifactStorage,readArtifactBytes} from './environment.mjs'
 import {request} from './proofs.mjs'
 const [mode,...ids]=process.argv.slice(2)
 assert.ok(['init','build','check'].includes(mode),'Expected init|build|check [ids...]')
@@ -29,9 +30,14 @@ await trialSession(async check=>{
     submission[2]=d
     const r=await check(submission)
     assert.ok(r.ok&&r.theory===m&&!r.issues.length,JSON.stringify(r.issues?.slice(0,1)))
-    if(mode!=='check')save(proof,line(submission))
+    if(mode!=='check'&&!artifactStorage.entry(proof))save(proof,line(submission))
     assert.deepEqual(json(proof),submission,id+' stale generated proof')
-    const result=JSON.parse(cli(['check',here(proof),here(task)]))
+    let tmp=null;let result
+    try{
+      const stored=artifactStorage.entry(proof)
+      if(stored){mkdirSync(here('.work'),{recursive:true});tmp=mkdtempSync(here('.work','tasks-proof-'));const raw=readArtifactBytes(proof,json('evidence/'+id+'.json').sha256.proof);writeFileSync(join(tmp,'proof.json'),raw,{flag:'wx',mode:0o600})}
+      result=JSON.parse(cli(['check',tmp?join(tmp,'proof.json'):here(proof),here(task)]))
+    }finally{if(tmp)rmSync(tmp,{recursive:true,force:true})}
     assert.ok(result.ok&&result.theory===pinned[0])
     console.log(id,result.theory,'pinned',r.imports.length,'imports')
   }

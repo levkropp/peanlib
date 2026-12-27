@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
-import {mkdtempSync,mkdirSync,rmdirSync,unlinkSync} from 'node:fs'
+import {mkdtempSync,mkdirSync,rmdirSync,unlinkSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
-import {root,peanis,exe,here,read,json,save,trialSession,assertFastPeanis} from './environment.mjs'
+import {root,peanis,exe,here,read,json,save,trialSession,assertFastPeanis,artifactStorage,readArtifactBytes} from './environment.mjs'
 import {standaloneSource,checkerPin,leanPin,receipt,readPair,paths,inspect,names,inventory,serialize,checkedSchema,assertReceiptRevision} from './records.mjs'
 import {request} from './proofs.mjs'
 
@@ -32,11 +32,15 @@ async function verify(id,trial,tmp){
     console.log(id,'standalone ✓')
     return
   }
-  const pins=[here(proof),here(task)],original=[read(task),read(proof)]
+  const original=[read(task),read(proof)]
   // The serve-stream trial is compared to the task-pinned verified report.
   // Do not duplicate the exact same decision procedure in a check subprocess.
   const recorded=json(evidence);assertReceiptRevision(recorded,id)
   const checked=recorded.receiptSchema===checkedSchema
+  const materialized=artifactStorage.entry(proof)?here(tmp,id+'.proof.json'):null
+  if(materialized)writeFileSync(materialized,readArtifactBytes(proof,recorded.sha256.proof),{flag:'wx',mode:0o600})
+  const pins=[materialized??here(proof),here(task)]
+  try {
   let report,raw
   if(checked){
     const config=assertFastPeanis(recorded.peanis),command=config.combined?'verify-emit-checked':'verify-checked'
@@ -61,6 +65,7 @@ async function verify(id,trial,tmp){
   assert.equal(read(replay),src,id+' stale replay')
   assert.deepEqual(receipt(id),result)
   console.log(id+' ✓ PA → PA, pinned, kernel, standalone, '+result.zeroAxiomDeclarations.length+' declarations with zero axioms')
+  }finally{if(materialized)unlinkSync(materialized)}
 }
 
 // Keep one ordered serve stream. Only independent pinned CLI checks and

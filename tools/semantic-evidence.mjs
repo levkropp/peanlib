@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {readFileSync} from 'node:fs'
+import {readArtifactBytes} from './environment.mjs'
 import {dirname} from 'node:path'
 import {here,json,read,sha} from './environment.mjs'
 import {assertReceiptRevision,reportReplay,expectedLog} from './records.mjs'
@@ -8,7 +8,7 @@ import {revision} from '../survey/catalog.mjs'
 
 const schema='peanlib-semantic-evidence-v1'
 const hostAxioms=new Set(['propext','Quot.sound','Classical.choice'])
-const shaBytes=p=>createHash('sha256').update(readFileSync(here(p))).digest('hex')
+const shaBytes=p=>createHash('sha256').update(readArtifactBytes(p)).digest('hex')
 const hash=(path,expected)=>{assert.match(expected,/^[0-9a-f]{64}$/);assert.equal(shaBytes(path),expected,'Semantic artifact hash differs: '+path)}
 const safeLeaf=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(s)&&s!=='.'&&s!=='..'
 const depSet=(xs,label)=>{

@@ -2,9 +2,9 @@ import {readdirSync,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {exportPremise} from './premise.mjs'
 import {pinDraft} from './validate.mjs'
-import {here,read,json,line,pretty,sha,pin,checkedPin,combinedPin,isCheckedPin,run} from './environment.mjs'
+import {here,read,json,line,pretty,sha,pin,checkedPin,combinedPin,isCheckedPin,run,artifactStorage} from './environment.mjs'
 
-export const names=(dir='tasks',ext='.json')=>readdirSync(here(dir)).filter(x=>x.endsWith(ext)).map(x=>x.slice(0,-ext.length)).sort()
+export const names=(dir='tasks',ext='.json')=>artifactStorage.names(dir,ext).map(x=>x.slice(0,-ext.length)).sort()
 export function paths(id){
   assert.match(id,/^[a-z][a-z0-9_]*$/)
   return {task:'tasks/'+id+'.json',proof:'proofs/'+id+'.json',evidence:'evidence/'+id+'.json',

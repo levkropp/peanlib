@@ -5,7 +5,7 @@ import {spawnSync} from 'node:child_process'
 import {existsSync,mkdirSync,mkdtempSync,readFileSync,realpathSync,writeFileSync} from 'node:fs'
 import {resolve,relative,isAbsolute,join} from 'node:path'
 import {performance} from 'node:perf_hooks'
-import {here,root,assertFastPeanis,fastCLI,combinedPin} from './environment.mjs'
+import {here,root,assertFastPeanis,fastCLI,combinedPin,artifactStorage,readArtifactBytes} from './environment.mjs'
 
 const scriptBegin=performance.now()
 const digest=x=>createHash('sha256').update(x).digest('hex')
@@ -42,13 +42,16 @@ let source,inputs={}
 if(args.length===2&&args[0]==='--replay'){
   const p=localPath(args[1],'.lean');source=readFileSync(p,'utf8');inputs={replay:digest(readFileSync(p))}
 }else if(args.length===3&&args[0]==='--candidate'){
-  const t=localPath(args[1],'.json'),p=localPath(args[2],'.json')
-  const task=readFileSync(t),proof=readFileSync(p)
+  const t=localPath(args[1],'.json'),logical=relative(realRoot,resolve(root,args[2])).replaceAll('\\','/')
+  const entry=artifactStorage.entry(logical)
+  const p=entry?join(dir,'proof.json'):localPath(args[2],'.json')
+  const task=readFileSync(t),proof=entry?readArtifactBytes(logical,artifactStorage.recordedProofSHA(logical)):readFileSync(p)
+  if(entry)writeFileSync(p,proof,{flag:'wx',mode:0o600})
   assert.equal(JSON.parse(task)[0],'pa','Only PA candidate tasks are supported')
   assertFastPeanis(combinedPin)
   // The pinned Peanis emitter produces a candidate source; no kernel acceptance is claimed.
   source=fastCLI(['emit-checked',p,t],0,combinedPin)
-  inputs={task:digest(task),proof:digest(proof),emitter:combinedPin}
+  inputs={task:digest(task),proof:digest(proof),emitter:combinedPin,artifactStorage,readArtifactBytes}
 }else throw Error('Usage: node tools/slean-preflight.mjs --candidate TASK.json PROOF.json | --replay Replay.lean')
 assert.match(source,/\nend Replay\s*$/u)
 assert.doesNotMatch(source,/\b(?:sorry|admit|native_decide|Classical\.choice)\b|^\s*axiom\s/mu)

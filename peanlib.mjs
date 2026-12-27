@@ -7,21 +7,23 @@ import {names} from './tools/records.mjs'
 import {client} from './tools/client.mjs'
 import {parse} from './tools/validate.mjs'
 import {saveResult} from './tools/prover.mjs'
-import {line,pin} from './tools/environment.mjs'
+import {line,pin,artifactStorage,readArtifactBytes} from './tools/environment.mjs'
+import {writeExclusiveAtomic} from './tools/compressed-proof-codec.mjs'
 import {tools,serverInfo} from './mcp/contract.mjs'
 import {sourceCertificate,exportSourceCertificate,verifySourceCertificate} from './tools/source-certificate.mjs'
 
 const [action='help',...args]=process.argv.slice(2)
-const input=path=>parse(readFileSync(path==='-'?0:path,'utf8'))
+const input=path=>parse(path==='-'?readFileSync(0,'utf8'):artifactStorage.cliBytes(path).toString('utf8'))
 const usage=['status','search QUERY [KIND]','show NAME','mathlib NAME','source-certificate NAME [--full | NEW_DIRECTORY]','specialize NAME TERMS',
   'formula NAME TERMS','linear TASK [NEW_DIRECTORY]','rewrite TASK PLAN [NEW_DIRECTORY]','link TASK DRAFT [OUTPUT]','verify TASK DRAFT [NEW_DIRECTORY]',
   'emit TASK DRAFT','module NEW_DIRECTORY [--peanis] [--mathlib [--lean-path]] [--draft TASK DRAFT | --linear TASK | --source-certificate NAME] [--all | NAME ...]',
-  'tools','call TOOL JSON_OR_DASH','version']
+  'unpack-artifact LOGICAL_PATH NEW_FILE','tools','call TOOL JSON_OR_DASH','version']
 const api=client()
 async function main(){
   const [a,b,c]=args
   const files=()=>({task:input(a),draft:input(b)})
   switch(action){
+    case 'unpack-artifact':{if(args.length!==2||!artifactStorage.entry(a))throw Error('Expected a registered compressed logical artifact and a fresh output path');const raw=readArtifactBytes(a,artifactStorage.recordedProofSHA(a));writeExclusiveAtomic(b,raw);return {ok:true,path:a,output:b,sha256:artifactStorage.entry(a).rawSHA256,bytes:raw.length}}
     case 'version':return {ok:true,...serverInfo,peanis:pin,theory:'pa',lean:'4.33.1'}
     case 'help':return {ok:true,commands:usage}
     case 'tools':return {ok:true,tools}

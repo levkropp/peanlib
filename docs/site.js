@@ -4,9 +4,11 @@ globalThis.PeanlibUI=(()=>{
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
   const fmt=n=>Number(n).toLocaleString('en-US')
   const percent=s=>(Math.floor(Number(s)*100)/100).toFixed(2).replace(/\.?0+$/,'')+'%'
-  const artifact=path=>location.protocol==='file:'?'../'+path:'https://github.com/levkropp/peanlib/blob/main/'+path
+  const packed=path=>Object.hasOwn(globalThis.PeanlibArtifactStorage||{},path)
+  const artifact=path=>{const target=packed(path)?path+'.pnc':path;return location.protocol==='file:'?'../'+target:'https://github.com/levkropp/peanlib/blob/main/'+target}
   const link=(href,title,cls='')=>'<a class="'+esc(cls)+'" href="'+esc(href)+'">'+esc(title)+'</a>'
-  const file=(path,title)=>link(artifact(path),title)
+  const historic=path=>{const rev=globalThis.PeanlibArtifactHistoricRevision;return packed(path)&&typeof rev==='string'&&/^[0-9a-f]{40}$/.test(rev)?'https://github.com/levkropp/peanlib/blob/'+rev+'/'+path:null}
+  const file=(path,title)=>link(artifact(path),packed(path)?title+' (compressed)':title)+(packed(path)?link('guide.html#compressed-artifacts','Unpack')+(historic(path)?link(historic(path),'Raw archive'): ''): '')
   const pre=(x,caption='Copy')=>'<div class="sample"><pre><code>'+esc(x)+'</code></pre><button class="copy" type="button">'+caption+'</button></div>'
   const source=(path,line)=>'https://github.com/leanprover-community/mathlib4/blob/'+Peanlib_header.summary.revision+
     '/Mathlib/'+path.split('/').map(encodeURIComponent).join('/')+'.lean'+(line?'#L'+line:'')
