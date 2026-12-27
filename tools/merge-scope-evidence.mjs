@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
-import {readFileSync,writeFileSync,renameSync,mkdirSync} from 'node:fs'
+import {writeFileSync,mkdirSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {here,json,pretty,sha} from './environment.mjs'
+import {here,json,pretty,root} from './environment.mjs'
+import {readScopeSnapshot,appendScopeStorage,serializeScopeLedger} from './scope-ledger-storage.mjs'
+export {serializeScopeLedger}
 import {supplementalCoverage} from './scope-coverage.mjs'
 import {loadCatalog,revision} from '../survey/catalog.mjs'
 
@@ -38,16 +40,6 @@ export function prepareSupplementalAppend(catalog,ledger,fragments,canonicalName
  return {merged:{...ledger,entries:[...ledger.entries,...fresh]},added:fresh.map(e=>e.source)}
 }
 
-// Keep one theorem entry per line, so large nested arithmetic formulas do
-// not incur deep pretty-print indentation. JSON structure and proof bytes
-// are unchanged; append-only diffs remain reviewable by source entry.
-export function serializeScopeLedger(ledger){
- assert.ok(Array.isArray(ledger.entries),'Scope ledger entries must be an array')
- const fields=Object.entries(ledger).map(([key,value])=>key==='entries'?
-  '  "entries": [\n'+value.map(e=>'    '+JSON.stringify(e)).join(',\n')+'\n  ]':
-  '  '+JSON.stringify(key)+': '+JSON.stringify(value))
- return '{\n'+fields.join(',\n')+'\n}\n'
-}
 const fragmentPath=x=>typeof x==='string'&&/^survey\/(?:[A-Za-z0-9_-]+\/)+[A-Za-z0-9_-]+\.json$/.test(x)
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const args=process.argv.slice(2),p=[];let write=false,namesPath=null
@@ -58,19 +50,9 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  }
  assert.ok(p.length&&p.every(fragmentPath),'Usage: node tools/merge-scope-evidence.mjs [--write] [--names .work/new-names.json] survey/cohort/entries.json ...')
  assert.equal(new Set(p).size,p.length,'Repeated fragment path')
- const path='sources/scope-evidence.json',prior=readFileSync(here(path))
- const ledger=JSON.parse(prior.toString('utf8')),canon=new Set(json('sources/comparisons.json').declarations.map(x=>x.name))
+ const prior=readScopeSnapshot(root),ledger=prior.ledger,canon=new Set(json('sources/comparisons.json').declarations.map(x=>x.name))
  const {merged,added}=prepareSupplementalAppend(loadCatalog(),ledger,p.map(json),canon)
- if(write){
-  // Hold no stale snapshot across concurrent ledger writers, and perform
-  // the final rename only within the same checked Peanlib workspace.
-  assert.equal(sha(readFileSync(here(path))),sha(prior),'Existing ledger changed during candidate check')
-  mkdirSync(here('.work'),{recursive:true})
-  const temp=here('.work','scope-evidence-append-'+process.pid+'.json')
-  writeFileSync(temp,serializeScopeLedger(merged),{flag:'wx'})
-  assert.equal(sha(readFileSync(here(path))),sha(prior),'Ledger changed before append')
-  renameSync(temp,here(path))
- }
+ if(write)appendScopeStorage(root,prior,merged)
  if(namesPath){mkdirSync(here('.work'),{recursive:true});writeFileSync(here(namesPath),pretty(added))}
  console.log(JSON.stringify({ok:true,write,added:added.length,names:added,requiresFullReleaseAudit:true}))
 }

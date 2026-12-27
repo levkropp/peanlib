@@ -48,6 +48,7 @@ const quickSuite=[
   ()=>node('tests/checked-receipts.mjs'),
   ()=>node('tests/semantic-evidence.mjs'),
   ()=>node('tests/merge-scope-evidence.mjs'),
+  ()=>node('tests/scope-ledger-storage.mjs'),
   ()=>node('tests/scope-home.mjs'),
   ()=>node('tests/landmarks-source.mjs'),
   ()=>node('tests/unindexed-landmark-evidence.mjs'),

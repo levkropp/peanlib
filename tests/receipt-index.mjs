@@ -25,12 +25,15 @@ const pendingHit=pendingIndex.lookup(read(pendingPaths.task))
 assert.equal(pendingHit.receipts.length,1)
 assert.deepEqual(pendingHit.receipts[0].sources,[{kind:'supplementary',source:pending.source,exactPreviouslyRecorded:false}])
 assert.equal(pendingHit.receipts[0].exactSourceCredit,false)
-// The actual pending bag-intersection pin also has an independent checked
-// receipt from another source name. Distinct certificates are not conflicts.
-const variants=records.filter(r=>r.paCertificate.task_sha256===pending.paCertificate.task_sha256)
-assert.ok(new Set(variants.map(r=>r.paCertificate.evidence_path)).size>1)
+// Use an actual task with multiple independently checked receipt lineages.
+// Pending-source status changes as exact ports land; it is not a requirement
+// of this ambiguity test. Distinct certificates are not conflicts.
+const variants=[...Map.groupBy(records,r=>r.paCertificate.task_sha256).values()].find(rows=>
+ new Set(rows.map(r=>r.paCertificate.evidence_path)).size>1&&
+ new Set(rows.map(r=>JSON.stringify([r.paCertificate.proof_sha256,r.paCertificate.replay_sha256]))).size>1)
+assert.ok(variants,'Expected an actual task with multiple independently checked receipt lineages')
 const variantIndex=createReceiptIndex({canonicalIds:[],ledger:subset(variants)})
-const variantHit=variantIndex.lookup(read(pendingPaths.task))
+const variantHit=variantIndex.lookup(read(artifactPaths(variants[0].paCertificate).task))
 assert.ok(variantHit.receipts.length>1);assert.equal(variantHit.ambiguousProofLineage,true);assert.equal(variantHit.preferredEvidencePath,null);assert.ok(variantHit.proofLineageCount>1)
 assert.ok(variantHit.receipts.every(r=>r.auditedReceipt&&r.exactSourceCredit===false))
 

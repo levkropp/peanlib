@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import vm from 'node:vm'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
+import {json} from '../tools/environment.mjs'
 const src=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8')
 const manifest=JSON.parse(src('sources/mathlib.json'))
 const ctx=vm.createContext({URLSearchParams})
@@ -61,7 +62,7 @@ assert.match(src('docs/map.js'),/Original grammar inventory:/);assert.match(src(
 // ledger. Normalized original type dependencies remain distinct from proof
 // axioms. The generated chunk token must match the complete payload bytes.
 const compact=ctx.Peanlib_header.supplemental,detailRows={exact:new Map(),pending:new Map()}
-const ledger=new Map(JSON.parse(src('sources/scope-evidence.json')).entries.map(r=>[r.source,r]))
+const ledger=new Map(json('sources/scope-evidence.json').entries.map(r=>[r.source,r]))
 assert.equal(Object.keys(compact.detailChunks).length,Object.keys(manifest.chunks).length)
 ctx.PeanlibSupplementalDetails={add:(key,token,payload)=>{
  assert.equal(token,compact.detailChunks[key]);assert.equal(token,createHash('sha256').update(JSON.stringify(payload)+'\n').digest('hex'))

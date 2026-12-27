@@ -6,13 +6,15 @@ import {join,resolve,dirname} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
+import {readScopeSnapshot,scopePath} from './scope-ledger-storage.mjs'
 
 export const root=fileURLToPath(new URL('../',import.meta.url))
 export const here=(...path)=>join(root,...path)
-export const read=path=>readFileSync(here(path),'utf8').replaceAll('\r\n','\n')
-export const json=path=>JSON.parse(read(path))
+export const read=path=>path===scopePath?readScopeSnapshot(root).legacyText:readFileSync(here(path),'utf8').replaceAll('\r\n','\n')
+export const json=path=>path===scopePath?readScopeSnapshot(root).ledger:JSON.parse(read(path))
 export const sha=data=>createHash('sha256').update(data).digest('hex')
 export function save(path,text){
+  assert.notEqual(resolve(here(path)),resolve(here(scopePath)),'Use merge-scope-evidence.mjs for canonical scope ledger writes')
   mkdirSync(dirname(here(path)),{recursive:true})
   writeFileSync(here(path),text)
 }

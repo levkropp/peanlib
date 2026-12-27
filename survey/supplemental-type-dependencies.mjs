@@ -1,3 +1,5 @@
+import {readScopeSnapshot,scopePath} from '../tools/scope-ledger-storage.mjs'
+import {root as scopeRoot} from '../tools/environment.mjs'
 // Independent release gate for the original Mathlib theorem type dependencies
 // of supplementary exact ports. This examines types, not source proof bodies;
 // it cannot establish PA acceptance, supply a proof or award coverage.
@@ -97,7 +99,7 @@ function options(args){
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const {ledger:ledgerPath,requireExplicit,inherit,names}=options(process.argv.slice(2))
- const text=readFileSync(resolve(ledgerPath),'utf8').replaceAll('\r\n','\n'),ledger=JSON.parse(text)
+ const text=resolve(ledgerPath)===resolve(scopeRoot,scopePath)?readScopeSnapshot(scopeRoot).legacyText:readFileSync(resolve(ledgerPath),'utf8').replaceAll('\r\n','\n'),ledger=JSON.parse(text)
  const {all,exact}=selectedSupplementalTypes(loadCatalog(),ledger,names)
  leanPin()
  const env=environment(checkout(),inherit),batches=sourceTypeBatches(all),

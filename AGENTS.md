@@ -62,8 +62,10 @@ kernel checks):
 
 The names file can contain source-name strings, source records, or an
 entries array. Positional theorem names select individual sources. The
-default ledger is sources/scope-evidence.json; choose another pinned ledger
-with --ledger PATH for a staged check. Without selection, the audit checks
+default ledger is sources/scope-evidence.json (a verified sharded storage
+manifest). Core tools use the lossless logical ledger reader; choose another
+pinned monolithic export with --ledger PATH for a staged check. See
+survey/SCOPE-LEDGER-STORAGE.md for compatibility export and append rules. Without selection, the audit checks
 all supplementary exact names. Set MATHLIB_ROOT and MATHLIB_WORKSPACE as
 usual, or pass --lean-path in the pinned built environment.
 
