@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "Nat.sq_add_sq_modEq",
+      "sourceKind": "theorem",
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "normalized": true,
+      "normalizedType": "∀ (p:Nat) [hp:Fact (factorPrime p)] (x:Nat), ∃ a b:Nat,a≤p/2 ∧ b≤p/2 ∧ Nat.pow a 2+Nat.pow b 2 ≡ x [MOD p]",
+      "encodingRoute": "checked-stock-complete-PA-prime-square-pair-finite-pigeonhole-recovery",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",2]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",4]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",3]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,2],[\"ex\",[\"and\",[\"lt\",[\"v\",0],2],[\"=\",[\"+\",[\"*\",2,[\"v\",2]],[\"v\",0]],[\"v\",3]]]]]],[\"ex\",[\"ex\",[\"and\",[\"le\",[\"v\",1],[\"v\",3]],[\"and\",[\"le\",[\"v\",0],[\"v\",3]],[\"ex\",[\"ex\",[\"=\",[\"+\",[\"+\",[\"*\",[\"v\",3],[\"v\",3]],[\"*\",[\"v\",2],[\"v\",2]]],[\"*\",[\"v\",6],[\"v\",1]]],[\"+\",[\"v\",4],[\"*\",[\"v\",6],[\"v\",0]]]]]]]]]]]]]]]",
+      "bridge": "Peanlib.CloudSquarePair.exactNat",
+      "bridgeFile": "survey/cloud-prime-square-pair-recovery-exact/evidence/Host.lean",
+      "bridgeSHA256": "d712c6f91380dbd4902dd31c1b965f173002f0184ac717c53af6b4c811f2ffa4",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/cloud-prime-square-pair-recovery-exact/support/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-prime-square-pair-recovery-exact/support/FactorView.lean",
+          "sha256": "7bf30a85c51bcccbe592988fad51c73fd72f38744afab182b888e24f66649111",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-prime-square-pair-recovery-exact/support/SignedEncoding.lean",
+          "sha256": "84559e54ba6e63cc57c8542f2d0a6d0c3798a214101f6273f6ecd430f7d73857",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-prime-square-pair-recovery-exact/support/IntSemantic.lean",
+          "sha256": "4a879303b93749df6c6006328e17cd73c3003104c7a3070036d2dad5d339469c",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-prime-square-pair-recovery-exact/support/IntCongrBridge.lean",
+          "sha256": "66747bbfca9b3b77c58e34044e91f292802d0cf82dbe9493fcdde57c39e9ccdf",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/cloud-prime-square-pair-recovery-exact/evidence/evidence.json",
+        "task_path": "survey/cloud-prime-square-pair-recovery-exact/evidence/task.json",
+        "proof_path": "survey/cloud-prime-square-pair-recovery-exact/evidence/proof.json",
+        "replay_path": "survey/cloud-prime-square-pair-recovery-exact/evidence/Replay.lean",
+        "task_sha256": "0e41bfff476d9b8fa8b7db326712a9b750cdebfbd9c1086b4d0bc7507e278f6c",
+        "proof_sha256": "76f5956fd78908a3d9c070c3b2768e10001d3f6a08469e34a2d4371f1b8cb1b1",
+        "replay_sha256": "cd3debde425dba15c6e31fd31968d6617d6c7d66f009f563cbb90cf9bf672c8a",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CloudSquarePair.exactNat",
+          "comparison_path": "survey/cloud-prime-square-pair-recovery-exact/evidence/Host.lean",
+          "comparison_sha256": "d712c6f91380dbd4902dd31c1b965f173002f0184ac717c53af6b4c811f2ffa4",
+          "fresh_import_path": "survey/cloud-prime-square-pair-recovery-exact/evidence/FreshNat.lean",
+          "fresh_import_sha256": "24f931d1b0a2fe4a9d521367263df0eb8b26c5be53c29ead00be5e74d595138b",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ (p:Nat) [hp:Fact (factorPrime p)] (x:Nat), ∃ a b:Nat,a≤p/2 ∧ b≤p/2 ∧ Nat.pow a 2+Nat.pow b 2 ≡ x [MOD p]",
+          "fresh_import_report_path": "survey/cloud-prime-square-pair-recovery-exact/evidence/FreshNat.log",
+          "fresh_import_report_sha256": "08511af22f4f14b85dc048986f5b1ca292b01cbf6184c65bbc1c23ea263d7af8"
+        }
+      }
+    },
+    {
+      "source": "Nat.sq_add_sq_zmodEq",
+      "sourceKind": "theorem",
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "normalized": true,
+      "normalizedType": "∀ (p:Nat) [hp:Fact (factorPrime p)] (x:Int), ∃ a b:Nat,a≤p/2 ∧ b≤p/2 ∧ Int.ModEq (Int.ofNat p) (Int.add (Int.pow (Int.ofNat a) 2) (Int.pow (Int.ofNat b) 2)) x",
+      "encodingRoute": "checked-stock-complete-PA-prime-square-pair-finite-pigeonhole-recovery",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"all\",[\"imp\",[\"and\",[\"lt\",1,[\"v\",2]],[\"all\",[\"imp\",[\"ex\",[\"=\",[\"*\",[\"v\",1],[\"v\",0]],[\"v\",4]]],[\"imp\",[\"not\",[\"=\",[\"v\",0],1]],[\"=\",[\"v\",0],[\"v\",3]]]]]],[\"imp\",[\"and\",[\"imp\",[\"=\",2,0],[\"=\",[\"v\",1],0]],[\"imp\",[\"lt\",0,2],[\"ex\",[\"and\",[\"lt\",[\"v\",0],2],[\"=\",[\"+\",[\"*\",2,[\"v\",2]],[\"v\",0]],[\"v\",3]]]]]],[\"ex\",[\"ex\",[\"and\",[\"le\",[\"v\",1],[\"v\",3]],[\"and\",[\"le\",[\"v\",0],[\"v\",3]],[\"ex\",[\"ex\",[\"=\",[\"+\",[\"+\",[\"*\",[\"v\",3],[\"v\",3]],[\"*\",[\"v\",2],[\"v\",2]]],[\"*\",[\"v\",6],[\"v\",1]]],[\"+\",[\"v\",4],[\"*\",[\"v\",6],[\"v\",0]]]]]]]]]]]]]]]",
+      "bridge": "Peanlib.CloudSquarePair.exactInt",
+      "bridgeFile": "survey/cloud-prime-square-pair-recovery-exact/evidence/Host.lean",
+      "bridgeSHA256": "d712c6f91380dbd4902dd31c1b965f173002f0184ac717c53af6b4c811f2ffa4",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/cloud-prime-square-pair-recovery-exact/support/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-prime-square-pair-recovery-exact/support/FactorView.lean",
+          "sha256": "7bf30a85c51bcccbe592988fad51c73fd72f38744afab182b888e24f66649111",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-prime-square-pair-recovery-exact/support/SignedEncoding.lean",
+          "sha256": "84559e54ba6e63cc57c8542f2d0a6d0c3798a214101f6273f6ecd430f7d73857",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-prime-square-pair-recovery-exact/support/IntSemantic.lean",
+          "sha256": "4a879303b93749df6c6006328e17cd73c3003104c7a3070036d2dad5d339469c",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-prime-square-pair-recovery-exact/support/IntCongrBridge.lean",
+          "sha256": "66747bbfca9b3b77c58e34044e91f292802d0cf82dbe9493fcdde57c39e9ccdf",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/cloud-prime-square-pair-recovery-exact/evidence/evidence.json",
+        "task_path": "survey/cloud-prime-square-pair-recovery-exact/evidence/task.json",
+        "proof_path": "survey/cloud-prime-square-pair-recovery-exact/evidence/proof.json",
+        "replay_path": "survey/cloud-prime-square-pair-recovery-exact/evidence/Replay.lean",
+        "task_sha256": "0e41bfff476d9b8fa8b7db326712a9b750cdebfbd9c1086b4d0bc7507e278f6c",
+        "proof_sha256": "76f5956fd78908a3d9c070c3b2768e10001d3f6a08469e34a2d4371f1b8cb1b1",
+        "replay_sha256": "cd3debde425dba15c6e31fd31968d6617d6c7d66f009f563cbb90cf9bf672c8a",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CloudSquarePair.exactInt",
+          "comparison_path": "survey/cloud-prime-square-pair-recovery-exact/evidence/Host.lean",
+          "comparison_sha256": "d712c6f91380dbd4902dd31c1b965f173002f0184ac717c53af6b4c811f2ffa4",
+          "fresh_import_path": "survey/cloud-prime-square-pair-recovery-exact/evidence/FreshInt.lean",
+          "fresh_import_sha256": "339dac92824ecdf2f60ac88c404636ce1c02676f05104174e82ed2ec55631422",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized_type": "∀ (p:Nat) [hp:Fact (factorPrime p)] (x:Int), ∃ a b:Nat,a≤p/2 ∧ b≤p/2 ∧ Int.ModEq (Int.ofNat p) (Int.add (Int.pow (Int.ofNat a) 2) (Int.pow (Int.ofNat b) 2)) x",
+          "fresh_import_report_path": "survey/cloud-prime-square-pair-recovery-exact/evidence/FreshInt.log",
+          "fresh_import_report_sha256": "915854f7b9cad5eba16abae8bc1d53f5dc50e1bfd7b55ff697686ae849473551"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Int.sign and SignType.sign — verified recovery
+
+Both actual sign operations independently satisfy the same first-order PA graph on signed coordinates: p<q maps to negative tag 0, equal maps to zero tag 1, q<p maps to positive tag 2. The PA certificate proves graph functionality for every pair of natural coordinates and output tags; rendering the equal tags gives the full original Int.sign equality. Native source matching and saved axiom audits use stock Lean, with actual raw source dependencies and opaque-inclusive source-proof exclusion independently checked. Recovery regenerates and rechecks mathematical proof, not old byte identity.

@@ -1,0 +1,3 @@
+# Fresh exact arithmetic order recovery
+
+Four distinct actual pinned Mathlib theorem slots: natural multiplication-division Galois connection and strict successor NoMaxOrder, plus both signed integer unit-gap inequalities. A single new closed pure PA bundle proves the positive divisor quotient relation, explicit strictly larger successor, and the two full signed difference-code inequalities. Native proofs consume the actual corresponding PA exports, with signed encoding transport and exact zero-axiom original raw declarations independently rebuilt in fresh imports. Actual raw dependencies [] for all four; no normalized substitute, no opaque original source dependency. All stock checks freshly performed after cloud recovery.

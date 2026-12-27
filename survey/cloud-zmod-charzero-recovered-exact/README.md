@@ -1,0 +1,3 @@
+# ZMod zero-modulus characteristic zero — verified recovery
+
+Reuse immutable previous public full PA signed natural cast injectivity receipt (standalone stock replay freshly recompiled; all six zero-axiom declarations). ZMod 0 is definitionally Int; explicit clean AddMonoidWithOne data and PA signed coordinate equality prove the full original CharZero class source, without invoking the original declaration. Fresh actual raw type dependencies separately disclosed, clean saved theorem zero, actual kernel typed assignment and opaque-inclusive source exclusion pass. Public dependency modules are referenced by exact immutable path and hash; all recompiled separately.
