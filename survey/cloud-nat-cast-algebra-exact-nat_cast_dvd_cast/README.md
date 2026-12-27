@@ -1,0 +1,3 @@
+# Natural-cast arithmetic and commutation via PA finite-prefix transport — exact port
+
+The complete arbitrary finite prefix of a natural-index invariant is transported through the actual checked PA predecessor-bound finite relation proof. Its adjacent implication steps follow the original supplied additive, multiplicative or homomorphism class laws, as appropriate. Cast arithmetic, centrality, and their derived commutation statements preserve their original generic type parameters and hypotheses. Every original source is independently kernel matched, saved proof is zero axioms, actual PA verified and interpreted roots are reached, and opaque-inclusive original-source-proof exclusion is checked.
