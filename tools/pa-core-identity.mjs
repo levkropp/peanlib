@@ -1,0 +1,14 @@
+// Read-only indexing of exact constructor PA syntax; deliberately not theorem equivalence.
+import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+export const sha=x=>createHash('sha256').update(x).digest('hex');
+const arity=(a,n)=>assert.equal(a.length,n);
+function term(t,depth,allowSugar){if(Number.isSafeInteger(t)&&t>=0&&t<=255){assert.ok(allowSugar||t===0,'non-core numeral');let x=0;for(let i=0;i<t;i++)x=['s',x];return x;}assert.ok(Array.isArray(t),'invalid PA term');const [op,...a]=t;if(op==='v'){arity(a,1);assert.ok(Number.isSafeInteger(a[0])&&a[0]>=0&&a[0]<depth,'free or malformed PA index');return ['v',a[0]];}if(op==='s'){arity(a,1);return ['s',term(a[0],depth,allowSugar)];}if(op==='+'||op==='*'){arity(a,2);return [op,term(a[0],depth,allowSugar),term(a[1],depth,allowSugar)];}if(op==='pair'&&allowSugar){arity(a,2);const x=term(a[0],depth,allowSugar),y=term(a[1],depth,allowSugar),sum=['+',x,y];return ['+', ['*',sum,sum],x];}throw Error('unsupported PA term '+op);}
+function shift(t){if(t===0)return 0;if(t[0]==='v')return ['v',t[1]+1];return [t[0],...t.slice(1).map(shift)];}
+const neg=p=>['imp',p,'bot'],and=(p,q)=>neg(['imp',p,neg(q)]),ex=p=>neg(['all',neg(p)]);
+function formula(f,d,s){if(f==='bot')return f;assert.ok(Array.isArray(f),'unsupported PA formula notation');const [op,...a]=f;if(op==='='){arity(a,2);return ['=',term(a[0],d,s),term(a[1],d,s)];}if(op==='imp'){arity(a,2);return ['imp',formula(a[0],d,s),formula(a[1],d,s)];}if(op==='all'){arity(a,1);return ['all',formula(a[0],d+1,s)];}if(!s)throw Error('not exact core formula '+op);if(op==='not'){arity(a,1);return neg(formula(a[0],d,s));}if(op==='and'){arity(a,2);return and(formula(a[0],d,s),formula(a[1],d,s));}if(op==='iff'){arity(a,2);const p=formula(a[0],d,s),q=formula(a[1],d,s);return and(['imp',p,q],['imp',q,p]);}if(op==='ex'){arity(a,1);return ex(formula(a[0],d+1,s));}if(op==='le'||op==='lt'){arity(a,2);const x=shift(term(a[0],d,s)),y=shift(term(a[1],d,s));return ex(['=',['+',op==='lt'?['s',x]:x,['v',0]],y]);}throw Error('unsupported formula notation '+op);}
+export const core=f=>formula(f,0,false);
+export const normalize=f=>formula(f,0,true);
+export function identity(f,{sugar=false}={}){const target=sugar?normalize(f):core(f),text=JSON.stringify(target)+'\n';return {key:'pa:'+sha(text),target,text};}
+export function tryIdentity(f,opt){try{return identity(f,opt)}catch{return null;}}
+// Checked receipt reports normalized Form; never dedup arbitrary raw special syntax or infer Lean source equivalence.
+export function receiptIdentity(r){const checked=r.verification?.checked?.goal,norm=r.verification?.normalizedGoal;const a=tryIdentity(norm??checked);if(a&&norm!==undefined){const b=tryIdentity(checked);assert.ok(b&&a.text===b.text,'Recorded normalized and checked PA goal disagree');}return a;}
