@@ -1,0 +1,3 @@
+# Finite ordered algebraic map bounds
+
+Six complete original arbitrary supplied algebraic finite source schemes, including nonempty submultiplicative maps on restricted predicates, unrestricted maps, and both product-to-sum inequality directions. Actual PA bounded index predicate closure and successor tail transfer justify restricted hypotheses; actual whole indexed PA head representation supports product-to-sum comparison. Native supplied order/monoid laws, no strengthened assumptions or specialization. All raw source types [] verified in independent stock raw addDecl, zero axes, actual PA receipt reach and opaque original source theorem exclusion. Dependencies v205,v209,v210,v213,v215,v216 chronological.

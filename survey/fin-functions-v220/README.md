@@ -1,0 +1,3 @@
+# Finite ring and zero-factor fold laws
+
+Nine complete original source types in arbitrary supplied algebraic carriers, preserving weaker hypotheses: nonunital/nonassociative semiring commuting sums and distributive mapped sums; monoid with zero and (only where required) nontrivial/no-zero-divisors factor characterization; nonunital semiring divisibility; monoid with distributive negation signed product by finite cardinality. Actual PA bounded membership/zero witness extraction and successor-tail, finite mapped fold and indexed head/length representation. All source raw [] and independent fresh stock addDecl, native zero axes, actual PA receipt reach and opaque original proof exclusion. Dependencies v205,209,213.

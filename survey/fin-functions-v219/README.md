@@ -1,0 +1,3 @@
+# Full canonical ordered finite fold characterization
+
+Ten complete original source theorems on arbitrary supplied ordered algebraic carriers: selected-element product/sum lower bounds (ordered and canonical hypotheses preserved), strict nonempty product, product one/ sum zero pointwise characterization, and monotone prefix product/sum. Actual PA bounded witness extraction and successor-to-tail indexing, constant finite table representation, certified prefix snoc, and native supplied order fields/gap induction. All original raw source dependencies [], mode-specific fresh stock kernel addDecl and native zero axioms, opaque original source exclusion and actual PA receipt reach. Dependencies v205,v207,v209,v210,v213,v215,v216.
