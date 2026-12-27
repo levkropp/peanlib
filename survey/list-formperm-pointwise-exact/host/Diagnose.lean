@@ -1,0 +1,20 @@
+import ListFormPermNative
+#print axioms Equiv
+#print axioms Equiv.Perm
+#print axioms Equiv.trans
+#print axioms Equiv.refl
+#print axioms Equiv.toFun
+#print axioms List.zipWith
+#print axioms List.foldr
+#print axioms Peanlib.ListFormPermNative.swapValCF
+#print axioms Peanlib.ListFormPermNative.swapTwiceCF
+#print axioms Peanlib.ListFormPermNative.swapEquivCF
+#print axioms Peanlib.ListFormPermNative.mulPermCF
+#print axioms Peanlib.ListFormPermNative.onePermCF
+#print axioms Peanlib.ListFormPermNative.zipPermCF
+#print axioms Peanlib.ListFormPermNative.formCF
+#print axioms Peanlib.ListFormPermNative.headMemPA
+#print axioms Peanlib.ListFormPermNative.swapMemCF
+#print axioms Peanlib.ListFormPermNative.nodupNotHeadCF
+#print axioms Peanlib.ListFormPermNative.stepPositivePA
+#print axioms Peanlib.ListFormPermNative.headLastCF
