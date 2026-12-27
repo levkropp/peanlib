@@ -1,0 +1,3 @@
+# Full native finite first-occurrence fold erasure
+
+Six complete actual original Mathlib signatures, arbitrary supplied decidable equality and algebraic carrier, including noncommutative monoid under the full original pairwise commute assumption. Actual PA bounded finite first occurrence witness with earlier-index exclusion; exact native erase equals eraseIdx at that witness; full mapped finite index reading and fold removal. Every native and raw type axiom dependency empty; independent raw-only stock addDecl, PA receipt reach and opaque original proof exclusion. No arbitrary carrier itself PA-coded. Requires v189/v191/v192/v194/v195/v197/v198/v199/v200/v201/v202 prior frozen dependencies.

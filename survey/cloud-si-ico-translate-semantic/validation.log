@@ -1,0 +1,12 @@
+Int.Ico_filter_modEq_eq : ∀ (a b : ℤ) {r : ℤ} (v : ℤ),
+  {x ∈ Finset.Ico a b | x ≡ v [ZMOD r]} =
+    Finset.map { toFun := fun x => x + v, inj' := ⋯ } ({x ∈ Finset.Ico (a - v) (b - v) | r ∣ x})
+["propext","Quot.sound","Classical.choice"]
+[["propext","Quot.sound","Classical.choice"],[["propext","Classical.choice","Quot.sound"],[]]]
+fresh raw-to-coded typed assignment accepted; source theorem absent transitively
+actual whole original source proof typed assignment accepted; reaches both PA roots; opaque original source absent
+'Peanlib.IntIcoCloud.semantic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peanlib.IntIcoCloud.codedTarget' does not depend on any axioms
+'Peanlib.IntIcoCloud.rawToCoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peanlib.IntIcoCloud.codedToRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peanlib.IntIcoCloud.sourceProof' depends on axioms: [propext, Classical.choice, Quot.sound]

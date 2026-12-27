@@ -1,0 +1,3 @@
+# Bernoulli odd-index vanishing and equality of conventions away from one
+
+Full unconditional PA graph proof from both uniform signed and unsigned convolutions. Strong induction cancels the exact index-one contribution rF in row r=n+1, with all earlier odd coordinates equal; cancellation of positive binomial weight proves the final coordinates are equal. Explicit signed coordinate equality away from index one is part of the closed target. All three original native theorems are freshly type-checked with original proof excluded transitively. Shared earlier receipts/native sources are immutable hash-bound references.

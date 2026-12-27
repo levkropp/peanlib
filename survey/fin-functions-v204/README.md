@@ -1,0 +1,3 @@
+# Full finite nested-list and natural block range partition
+
+Six complete actual original source types. Genuine PA complete finite range enumeration and snoc, bounded prefix/suffix transport and indexed slice reconstruction; full natural block ranges flatten to initial range, member iff below natural sum, each block nodup. Arbitrary supplied nested finite list carrier unchanged for slice/flatten formulas. One actual raw empty (ranges_nodup), five actual raw propext and independent normalized typed-let; all native zero, actual PA reach and opaque original source exclusion. Requires v189/v191/v192/v194/v195/v197/v198/v199/v200/v201/v202 prior frozen dependencies.
