@@ -1,0 +1,88 @@
+{
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "List.formPerm_append_pair",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ (l:List A)(a b:A), formCF (l++[a,b])=mulPermCF (formCF (l++[a])) (swapEquivCF a b)",
+      "encodingRoute": "PA-finite-index-graph-native-swap-append-composition",
+      "arithmeticStatement": "Actual full original finite list permutation append-pair composition law with arbitrary carrier and supplied DecidableEq. PA finite-index inverse reconstruction and certified splitting into head and remaining table are used in the native induction. Full Equiv equality follows from definitional swap-fold associativity, not function extensionality. No source theorem used.",
+      "bridge": "Peanlib.ListFormPermAppend.exact_formPerm_append_pair",
+      "bridgeFile": "survey/list-formperm-append-exact/host/ListFormPermAppend.lean",
+      "bridgeSHA256": "6b80c1b402fc94f316656d0f8ac7a82117d287c1e9b640abbba46a1402025b86",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/CanonicalSupport.lean",
+          "sha256": "b9d287673456a0b10a53aa5f3342fc30a4a6d7dee2ce4e8cd5aa260d92ca209d",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/ListFormPermNative.lean",
+          "sha256": "ac9177750112464fb9b78014f0adc65c43eedff154270c06276f8d557cf7a0a1",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-append-exact/host/PermAppendSupport.lean",
+          "sha256": "897f9f5b2a839155d57be9b258a834cbeccc3225bf8501ad960224312fc4f7ab",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.ListFormPermAppend.exact_formPerm_append_pair",
+          "comparison_path": "survey/list-formperm-append-exact/host/ListFormPermAppend.lean",
+          "comparison_sha256": "6b80c1b402fc94f316656d0f8ac7a82117d287c1e9b640abbba46a1402025b86",
+          "fresh_import_path": "survey/list-formperm-append-exact/host/ListFormPermAppend-normalized.lean",
+          "fresh_import_sha256": "5fef8e106fef99931d691b082d14008f0243fde545b708d9f4d716eaee2fb1d9",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ (l:List A)(a b:A), formCF (l++[a,b])=mulPermCF (formCF (l++[a])) (swapEquivCF a b)",
+          "fresh_import_report_path": "survey/list-formperm-append-exact/host/ExactImport-formPerm_append_pair.log",
+          "fresh_import_report_sha256": "2ed00216560e1a686848d60a56708c3097fd225df8dd55bb4ce6f63c0abe4dd4"
+        }
+      }
+    }
+  ]
+}

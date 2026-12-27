@@ -1,0 +1,5 @@
+# Quadratic integer ordered additive monoid
+
+Exact port of the entire actual `Zsqrtd.instIsOrderedAddMonoidCastInt` source theorem, all natural quadratic parameters, no nonsquare premise. Explicit signed-coordinate PA addition/subtraction reconstruct the clean AddCommMonoid and order difference; three prior independently checked PA receipts certify totality, nonnegative sum, and additive translation invariance. Their actual verified/exported roots are all required by the fresh opaque-inclusive source audit.
+
+The saved theorem and clean preorder have zero axioms. Original source type dependencies are `[propext, Quot.sound]`, disclosed separately in RawOrderedOnly and the fresh exact typed assignment. Both pinned source comparison and raw dependency probes pass. Source-specific proof roots and namespace isolation bindings are in prior-pa-receipts.json. Compile canonical Replay, Arithmetic, eleven supports in the documented order, then the three native host modules and raw/fresh original gates.
