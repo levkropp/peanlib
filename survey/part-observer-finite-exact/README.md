@@ -1,0 +1,3 @@
+# Exact finite observable partial value tag transport
+
+All fourteen complete original Mathlib.Data.Part declarations passed official stock Lean 4.33.1: full original raw type definitional equality, no raw type dependencies, saved zero axioms, independent fresh raw addDecl with zero axioms, actual checked PA binary observer tag root, and complete opaque-inclusive original proof exclusion. The original supplied Decidable domain is preserved; arbitrary propositions are not required to be PA decidable. Raw observer and payload correspondence, both finite bind tags, and default read branch use the native finite classifier rather than arbitrary Part extensional equality. See immutable PA receipt and actual standalone Replay log.
