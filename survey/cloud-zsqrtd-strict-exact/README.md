@@ -1,0 +1,7 @@
+# Quadratic integer strict ordered ring
+
+Exact entire original `Zsqrtd.instIsStrictOrderedRingCastInt` theorem, natural parameter with its original nonsquare instance premise. Primary PA verifies 11 signed multiplication laws; additive PA verifies nine signed addition/subtraction laws. Explicit Eq.trans/congrArg proof terms generated deterministically establish all 12 quadratic coordinate algebra identities without host ring/simp tactics. The zero-axiom Semiring, Preorder/PartialOrder and strict multiplication proofs use actual prior PA nontriviality, positivity, totality, nonnegative sum, additive translation, antisymmetry and multiplication strictness roots. No original source theorem is borrowed.
+
+Two canonical PA receipts remain byte-exact in separate evidence directories. MulReplay/MulArithmetic isolated copies have explicit namespace mapping in mul-isolation.json. Fresh stock original source gate checks whole exact type by kernel definitional equality and typed assignment, requires the actual prior and primary PA proof roots, excludes original source transitively through opaque definitions. Raw original type `[propext,Quot.sound]`; saved theorem and native semiring/order/strict multiplication proofs zero axioms.
+
+Compile additive Replay/Arithmetic, isolated prior PA support modules and new native modules in strict-build-order.txt, then independent raw and fresh source gates under pinned official Lean and Mathlib. Stock logs included.

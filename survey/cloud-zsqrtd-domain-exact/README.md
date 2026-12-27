@@ -1,0 +1,7 @@
+# Quadratic integer integral domain
+
+Exact entire original `Zsqrtd.instIsDomainCastInt` theorem, natural parameter with its original nonsquare instance premise. The primary PA receipt verifies 11 universal signed multiplication identities. The additive PA receipt verifies nine signed addition/subtraction identities. Explicit Eq.trans/congrArg proof terms, generated deterministically by native-quad-poly.mjs, derive all 12 quadratic coordinate algebra identities without host ring/simp tactics. All saved helpers are stock checked zero-axiom, including the clean Semiring. Prior canonical PA scalar nontriviality and zero-divisor proofs complete native signed multiplication cancellation; no original source theorem is borrowed.
+
+The primary and additive receipts remain byte-exact in separate evidence directories. MulReplay and MulArithmetic are isolated copies with explicit namespace renaming recorded in mul-isolation.json. The fresh original source gate requires the actual four PA roots, excludes original source transitively including opaque definitions, checks exact whole source type by kernel definitional equality and typed assignment. Raw source dependencies `[propext]`; saved proof zero axioms.
+
+Compile canonical additive Replay/Arithmetic; the listed isolated support modules and host modules in domain-build-order.txt; native raw and fresh original source gates in stock Lean 4.33.1 and pinned Mathlib. All stock logs included.
