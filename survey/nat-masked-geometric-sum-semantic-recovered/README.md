@@ -1,0 +1,3 @@
+# Full finite masked geometric sum PA equivalence, recovered
+
+All bases m>=2, all finite subset masks within range n. Complete PA first-order beta-coded trace for bits, weighted accumulation and synchronized powers. Stock induction uses 0<=bit<=1 to preserve the strict bound S_i<P_i, with P_{i+1}=m*P_i. Native entire original arbitrary Finset source theorem equivalent in both directions, constructs and decodes every mask, independent stock fresh raw type and typed-let checks, opaque-inclusive source theorem proof exclusion. Host quotient/propositional dependencies disclosed separately; no exact source credit.

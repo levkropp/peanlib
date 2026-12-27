@@ -1,0 +1,3 @@
+# Rational integral domain — fresh PA recovery
+
+Closed first-order PA proves positive-factor natural cancellation. The native signed-pair interpretation applies this exact PA projection twice to cancel an arbitrary nonzero signed factor. Rational cancellation uses actual normalized numerator/denominator cross-product equality; the clean semiring includes the checked PA rational power graph, exact arithmetic normalization and explicit signed parity recurrence. Fresh full original IsDomain source type and typed assignment, zero saved axioms, and opaque original-proof absence and actual PA roots all verified. One exact indexed source theorem; no old proof credit.

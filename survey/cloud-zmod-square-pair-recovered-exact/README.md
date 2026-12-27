@@ -1,0 +1,3 @@
+# ZMod square pair — verified recovery
+
+The actual public freshly recovered PA prime square-pair witness receipt covers every prime p (including p=2) and every residue; PA returns bounded witnesses a,b≤p/2 satisfying a²+b² congruent to x modulo p. Standalone stock replay recompiled unchanged; the native bridge constructs actual Fin witnesses and checks explicit native modular addition/multiplication/power computations. Source theorem whole pinned original type, raw dependencies separately disclosed, normalized saved zero-axiom theorem, fresh kernel assignment and opaque-inclusive original exclusion, actual PA negative/verified reach. Public evidence and support are referenced immutably with hashes.

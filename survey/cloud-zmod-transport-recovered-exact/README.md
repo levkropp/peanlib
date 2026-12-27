@@ -1,0 +1,3 @@
+# ZMod equal-modulus transport — verified recovery
+
+The PA certificate proves transport magnitude preservation and canonical signed coordinate functionality under composition, by complete balanced-coordinate equality and canonical normalization. Modulus zero uses integer signed coordinates and nonzero moduli use native finite representatives. Native clean RingEquiv projections exactly match both full source propositions without invoking the original theorem; actual raw dependencies separately disclosed, normalized saved proofs zero axioms, fresh typed-let kernel comparison and transitive original proof exclusion including opaque bodies, with PA arithmetic and verified roots reached.

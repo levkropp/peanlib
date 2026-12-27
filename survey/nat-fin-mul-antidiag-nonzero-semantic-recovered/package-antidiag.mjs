@@ -1,0 +1,22 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
+import {sha} from '../../peanlib-release-cloud/tools/environment.mjs';
+const key=process.argv[2];assert.ok(['D','NZ'].includes(key));
+const d=key==='D',tag=d?'dvd':'nonzero',source='Nat.'+(d?'dvd_of_mem_finMulAntidiag':'ne_zero_of_mem_finMulAntidiag'),mod=d?'AntiDvdSemantic':'AntiNZSemantic',replayName=d?'AntiDvdReplay':'AntiNZReplay',result=tag+'-antidiag-result';
+const release='release-recovered-antidiag-'+tag,base='survey/nat-fin-mul-antidiag-'+tag+'-semantic-recovered/';
+const read=p=>fs.readFileSync(p,'utf8').replaceAll('\r\n','\n'),out=p=>path.join(release,p),write=(p,s)=>{fs.mkdirSync(path.dirname(out(p)),{recursive:true});fs.writeFileSync(out(p),s)},copy=(p,s)=>write(p,read(s)),hf=p=>sha(read(out(p)));
+assert.ok(!fs.existsSync(out('semantic-entries.json')));
+const receipt=JSON.parse(read(result+'/evidence.json'));
+for(const [n,k] of [['task.json','task'],['proof.json','proof'],['Replay.lean','replay']])assert.equal(sha(read(result+'/'+n)),receipt.sha256[k]);
+assert.equal(sha(read(replayName+'.lean')),receipt.sha256.replay);
+for(const f of ['task.json','proof.json','Replay.lean','evidence.json'])copy(base+f,result+'/'+f);
+for(const n of ['GraphHost','ListSupport','AntiBase',mod]){copy(base+n+'.lean',n+'.lean');copy(base+n+'.log',n+'.log');}
+copy(base+replayName+'.log',replayName+'.log');copy(base+'RawTypeAudit.lean','RawAnti'+key+'.lean');copy(base+'FreshSemantic.lean','FreshAnti'+key+'.lean');
+copy(base+'product-ports.mjs','recovery-antidiagonal/product-ports.mjs');copy(base+'package-antidiag.mjs','recovery-antidiagonal/package-antidiag.mjs');copy(base+'verify-reconstructed.mjs','verify-reconstructed.mjs');copy(base+'verify-reconstructed.sh','verify-reconstructed.sh');
+const rawAudit=read('RawAnti'+key+'.log'),fresh=read('FreshAnti'+key+'.log');assert.ok(rawAudit.includes(source+' :'));assert.ok(fresh.includes('fresh raw-to-coded typed assignment accepted; source theorem absent transitively'));
+const [raw,[eq,coded]]=JSON.parse(fresh.split('\n').find(x=>x.startsWith('[[')));assert.deepEqual(coded,[]);
+write(base+'validation.log',rawAudit+fresh);
+write(base+'README.md','Full original finite tuple membership source '+source+' is equivalent in both directions to the unconditional checked first-order product trace '+tag+' law. The arbitrary natural tuple Fin d→Nat is decoded from its beta row, its complete product from prefix traces, and arbitrary original functions realize beta rows via actual PA append. Membership is interpreted using the independently defined native nonzero product equivalence; no original source theorem proof used. Actual whole source-type fresh kernel defeq and typed-let audited, including opaque proof traversal. Stock 4.33.1 recompile in private copy: copy Replay.lean to '+replayName+'.lean; build '+replayName+', GraphHost, ListSupport, AntiBase, '+mod+'; then RawTypeAudit and FreshSemantic. No exact coverage.\n');
+const files=Object.fromEntries(fs.readdirSync(out(base)).map(n=>[n,hf(base+n)])),ns='Peanlib.Anti'+key;
+const m={tier:'semantic_equivalence_only',countsTowardExactCoverage:false,source,sourceModule:'Mathlib.Algebra.Order.Antidiag.Nat',mathlibRevision:'0df444a360eaa60ab8c11dca51a86af692955474',leanVersion:'4.33.1',paTaskId:receipt.id,paSha256:receipt.sha256,paZeroAxiomDeclarations:receipt.zeroAxiomDeclarations,paWholeFormula:JSON.parse(read(out(base+'task.json')))[1],codedTargetProjection:ns+'.codedTarget',rawTypeExactKernelChecked:true,rawTypeAxioms:raw,semanticEquivalence:ns+'.closedSemanticEquivalence',semanticEquivalenceAxioms:eq,rawToCoded:ns+'.rawToCoded',codedToRaw:ns+'.codedToRaw',sourceProofOccursTransitively:false,codedTargetAxioms:[],file_sha256:files,validationLogPath:'validation.log',validationLogSha256:files['validation.log'],freshRawTypeAudit:raw,freshTypedAssignmentAccepted:true,opaqueInclusiveSourceProofTraversal:true,transitiveTraversalIncludesTypes:true};
+write(base+'semantic-evidence.json',JSON.stringify(m,null,2)+'\n');write('semantic-entries.json',JSON.stringify([{path:base+'semantic-evidence.json',sha256:hf(base+'semantic-evidence.json')}],null,2)+'\n');
+console.log('PASS',key,hf(base+'semantic-evidence.json'),hf('semantic-entries.json'));

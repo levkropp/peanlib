@@ -1,0 +1,3 @@
+# ZMod characteristic — verified recovery
+
+The actual PA certificate proves modular equivalence to zero if and only if divisible, including modulus zero. Explicit stock axiom-free arithmetic and native Int/Fin AddMonoidWithOne data realize the full ZMod CharP source at every modulus. The checked saved theorem has no axioms; the original source type dependency set is explicitly recorded and a fresh stock kernel typed assignment checks the complete original. No original proof dependency (including opaque bodies), actual PA negative export and verified reach. Public support files referenced immutably with hashes and freshly compiled in private work.

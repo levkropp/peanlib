@@ -1,0 +1,3 @@
+# ZMod signed cast under equal-modulus transport — verified recovery
+
+The complete PA signed residue graph handles n=0 as unchanged signed coordinates, and n>0 as a finite natural residue, including the negative complement branch. PA proves graph functionality at every modulus through actual remainder and subtraction graph uniqueness. The native integer cast and transported cast both independently realize that graph, so the PA result determines equality of the actual native outputs. Full original pinned source type kernel matched, raw dependencies disclosed, saved zero axioms, actual PA negative/verified root reach and opaque-inclusive original proof exclusion checked in a fresh stock process.

@@ -1,0 +1,3 @@
+# Rational weak multiplicative monotonicity and nonnegative rational cast injectivity — fresh PA recovery
+
+Closed first-order PA proves arbitrary signed numerator cross-order preservation under nonnegative rational multiplication, including scalar zero, signed-order transitivity and natural cast injectivity. Clean native normalized rational product and addition use published PA receipts and explicit source support. New stock-verified proof applies the actual PA projections to the full native Prop classes, independently comparing pinned original source types and checking the fresh typed assignments, zero saved axioms, and opaque original proof exclusion. Two exact source theorem slots; no post-loss proof is credited before these gates.
