@@ -1,0 +1,3 @@
+# Finite vector-cons order relation — exact PA port
+
+The public immutable PA predecessor-bound receipt supplies verified zero/successor partition and strict comparison transport for every index of the actual finite tuple. A choice-free copy of the dependent Fin.cons computation is used in the normalized source proposition, with full arbitrary carrier, transitive relation and preorder inputs preserved. The original source proposition is independently kernel matched; normalized raw dependencies disclosed, clean saved proof zero axioms, actual PA interpretation/verified roots reached and original source-proof exclusion traverses opaque declarations.

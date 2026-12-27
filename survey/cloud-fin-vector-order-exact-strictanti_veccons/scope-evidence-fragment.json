@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "strictAnti_vecCons",
+      "sourceKind": "theorem",
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "finite-vector-cons-order-partition-transitive-relation-pa",
+      "arithmeticStatement": "[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"v\",1]]],[\"lt\",[\"v\",0],[\"v\",1]]]]]",
+      "bridge": "Peanlib.CloudFinVectorOrder.strictAntiVecCons",
+      "bridgeFile": "survey/cloud-fin-vector-order-exact-strictanti_veccons/evidence/VectorOrderPort.lean",
+      "bridgeSHA256": "284f29355422b5d88fad6c505b4de5bb2093c24aafafa9fbf170d0244aa61054",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/cloud-fin-vector-order-exact-strictanti_veccons/evidence/Replay.lean",
+          "sha256": "70ff4cd8e1a9fd3bf004553be2d8e8f4987672585df9e983c96ec8c1d0ddcc94",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-fin-vector-order-exact-strictanti_veccons/evidence/GroupedPort.lean",
+          "sha256": "c41f6526240b81ebc2ae3c78adcdad88e3e72f273dd81c69962c6535fcb223e3",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/cloud-fin-vector-order-exact-strictanti_veccons/evidence/evidence.json",
+        "task_path": "survey/cloud-fin-vector-order-exact-strictanti_veccons/evidence/task.json",
+        "proof_path": "survey/cloud-fin-vector-order-exact-strictanti_veccons/evidence/proof.json",
+        "replay_path": "survey/cloud-fin-vector-order-exact-strictanti_veccons/evidence/Replay.lean",
+        "task_sha256": "62d5e30ffe59c41a8dc84c758cd870064a1c248e15b0de70e3f1e842247c5ff5",
+        "proof_sha256": "7ddcc585623636956621ccaeee8fb856b445efb38f73846a78ee84b3d7808c41",
+        "replay_sha256": "70ff4cd8e1a9fd3bf004553be2d8e8f4987672585df9e983c96ec8c1d0ddcc94",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CloudFinVectorOrder.strictAntiVecCons",
+          "comparison_path": "survey/cloud-fin-vector-order-exact-strictanti_veccons/evidence/VectorOrderPort.lean",
+          "comparison_sha256": "284f29355422b5d88fad6c505b4de5bb2093c24aafafa9fbf170d0244aa61054",
+          "fresh_import_path": "survey/cloud-fin-vector-order-exact-strictanti_veccons/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "38a2659f463c4195a755011f620a3c9d69176dbf6a1668f2a0dc7214f13d7615",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized": true,
+          "normalized_type": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin (n+1)→α} {a:α},\n    RAll (fun x y => y < x) (consCF a f) ↔ f (zeroAt n) < a ∧ RAll (fun x y => y < x) f",
+          "fresh_import_report_path": "survey/cloud-fin-vector-order-exact-strictanti_veccons/evidence/ExactImport-strictAnti_vecCons.log",
+          "fresh_import_report_sha256": "2e1d295e1883c3bfbb1da248e50089e76aee181375ec9b5ea1882cd6c6f0707d"
+        }
+      },
+      "normalized": true,
+      "normalizedType": "∀ {α:Type u} [Preorder α] {n:Nat} {f:Fin (n+1)→α} {a:α},\n    RAll (fun x y => y < x) (consCF a f) ↔ f (zeroAt n) < a ∧ RAll (fun x y => y < x) f"
+    }
+  ]
+}
