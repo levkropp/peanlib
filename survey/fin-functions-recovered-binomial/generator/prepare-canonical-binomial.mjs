@@ -1,0 +1,10 @@
+import {writeFileSync} from 'node:fs';
+import {bridge,pureModule,auxiliaryProofs} from '../peanlib-release-cloud/survey/bridges.mjs';
+import {targets,mappings} from '../peanlib-release-cloud/survey/targets.mjs';
+const names=['Nat.choose_eq_factorial_div_factorial','Nat.add_choose_mul_factorial_mul_factorial','Nat.add_one_mul_choose_eq','Nat.choose_one_right','Nat.choose_succ_succ'];
+const all=targets(), map=mappings(all);
+const rows=names.map(n=>bridge(all.get(n),map.get(n)));
+writeFileSync('CanonicalBinomial.lean',pureModule([...auxiliaryProofs(rows),...rows]));
+import {partition} from '../peanlib-release-cloud/survey/batch.mjs';
+const plan=partition(pureModule([...auxiliaryProofs(rows),...rows]),rows,auxiliaryProofs(rows));
+for(const part of [plan.shared,...plan.parts,plan.combined])writeFileSync(part.name+'.lean',part.source);

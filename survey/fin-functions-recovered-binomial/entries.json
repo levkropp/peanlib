@@ -1,0 +1,787 @@
+[
+  {
+    "source": "Nat.binomial_eq_choose",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {A:Type u} (f:A→Nat) {a b:A}[DecidableEq A](h:a≠b), pairBinomial f a b=chooseNat (f a+f b) (f a)",
+    "encodingRoute": "PA-choose-factorial-closed-form-native-two-element-finite-representative",
+    "arithmeticStatement": "Actual full polymorphic two-element binomial coefficient statement (including supplied DecidableEq and original updates), transported through independently reproducible canonical choose/factorial PA theorems.",
+    "bridge": "Peanlib.PairBinomial.exact_binomial_eq_choose",
+    "bridgeFile": "survey/fin-functions-recovered-binomial/host/PairBinomial.lean",
+    "bridgeSHA256": "71b6632ac2742cacce01a3241888acd15c1d9c703701b3ef6d625cfb00b59fc7",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibShared.lean",
+        "sha256": "f6d9b5a1690f2910c0c2428f3f616354e2ac24068d35b8053b6cdd0cca75078d",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts00.lean",
+        "sha256": "58868aeb3599798d194b2aa58557c75679c59188d4d9b0ef0759ad10b11d6287",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts01.lean",
+        "sha256": "9370b875854f7ee9317a6d9041a33450401de193c7a6a23ff2e31ff335e80d77",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts02.lean",
+        "sha256": "6e337eef9f3beadfee3f978e64fcaf699a5d90c17d26a485087b4e014f75da6f",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts03.lean",
+        "sha256": "e9359972803901d167f73b92ea2e3bb86d1ef5369bfa36052e06642f915af659",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts04.lean",
+        "sha256": "86dd172608e5062568c46f4190e9025a141bcef389f607ff12f1c1f4a9cd36b6",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPure.lean",
+        "sha256": "75a94a09e7c74ec87d2d344258ff7baf46928fc3bdd81f345524fff6e954bb41",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "task_path": "tasks/nat_choose_eq_factorial_div_factorial.json",
+      "proof_path": "proofs/nat_choose_eq_factorial_div_factorial.json",
+      "replay_path": "replays/nat_choose_eq_factorial_div_factorial.lean",
+      "evidence_path": "evidence/nat_choose_eq_factorial_div_factorial.json",
+      "task_sha256": "a09de14c24415b4ddf35cda86e05b94cbd4f2cfecfd722e4cd1cd40bc9799126",
+      "proof_sha256": "18556548f900a37532425848594af08b852ecbd6b64c943af4ca3560f216bda2",
+      "replay_sha256": "8c60b2cafa3548a2ff911c30df9240f20e574b74e244c6d4f92b3b80837112b0",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.PairBinomial.exact_binomial_eq_choose",
+        "comparison_path": "survey/fin-functions-recovered-binomial/host/PairBinomial.lean",
+        "comparison_sha256": "71b6632ac2742cacce01a3241888acd15c1d9c703701b3ef6d625cfb00b59fc7",
+        "fresh_import_path": "survey/fin-functions-recovered-binomial/host/FreshPairBinomial.lean",
+        "fresh_import_sha256": "df2bca9452babc56d85d41a7569061ce664cb548e3d70242f885cbafb1d6ec60",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {A:Type u} (f:A→Nat) {a b:A}[DecidableEq A](h:a≠b), pairBinomial f a b=chooseNat (f a+f b) (f a)",
+        "fresh_import_report_path": "survey/fin-functions-recovered-binomial/host/ExactImport-binomial_eq_choose.log",
+        "fresh_import_report_sha256": "9f7cd434b7a75308d37b65f57cd4f708c863014c728cfd340de4a0e67f0d5328"
+      },
+      "supporting_pa_certificates": [
+        {
+          "task_path": "tasks/nat_add_choose_mul_factorial_mul_factorial.json",
+          "proof_path": "proofs/nat_add_choose_mul_factorial_mul_factorial.json",
+          "replay_path": "replays/nat_add_choose_mul_factorial_mul_factorial.lean",
+          "evidence_path": "evidence/nat_add_choose_mul_factorial_mul_factorial.json",
+          "sha256": {
+            "task": "0266d4116cc6ba67605e2e0fc7d3244a7ef54d119eceb9c99e999188a6fb6a02",
+            "proof": "d393135d66c7356f62254ba41d5bcd0abd501afdbb3fd7560e45edc1b184b05f",
+            "emit": "f893c2c2b052f336607b4f4f8eda0a4c1c9664895929e3adac36f5af1337debf",
+            "replay": "71d6245b3ddc3d12ba98a6eb3d689ac15b2b1b37ab38e211764d92aebd656517"
+          }
+        },
+        {
+          "task_path": "tasks/nat_choose_one_right.json",
+          "proof_path": "proofs/nat_choose_one_right.json",
+          "replay_path": "replays/nat_choose_one_right.lean",
+          "evidence_path": "evidence/nat_choose_one_right.json",
+          "sha256": {
+            "task": "2805273edbe024a1b9f4609ea608aca9cc9a02524f281a21d128e0f4629cb313",
+            "proof": "7700a5b2a1f254a6416b976f6e28290c56eca787d13eeda6cdcdbe9d513cbe3a",
+            "emit": "69c76614cd0921326736ccc07ba7e513765e3a8b7379235a223d54b277f73314",
+            "replay": "a857885d8d749ef015e49cac9227adf4a1d485c8ff6925b3d9d84f042b19349e"
+          }
+        },
+        {
+          "task_path": "tasks/nat_choose_succ_succ.json",
+          "proof_path": "proofs/nat_choose_succ_succ.json",
+          "replay_path": "replays/nat_choose_succ_succ.lean",
+          "evidence_path": "evidence/nat_choose_succ_succ.json",
+          "sha256": {
+            "task": "1112062bc03bb1b119e2a9cb27e9d7676c808fedb5e3e49158345f380a2a8658",
+            "proof": "c20e371ab6a7e73c1b3b9739895d17510f92e378cedd591122a4b408d6837ffa",
+            "emit": "288ab2ab062fc1690b150d8bc97106404b7fe9f1f1ef3de452734ebc462887af",
+            "replay": "c6f29c82eb0ed627ce9c15b9336d558ea55c4f55df3fbf451ab4d1b6ebb9a84c"
+          }
+        },
+        {
+          "task_path": "tasks/nat_add_one_mul_choose_eq.json",
+          "proof_path": "proofs/nat_add_one_mul_choose_eq.json",
+          "replay_path": "replays/nat_add_one_mul_choose_eq.lean",
+          "evidence_path": "evidence/nat_add_one_mul_choose_eq.json",
+          "sha256": {
+            "task": "53273036f6ab4317433403dfcf96f7b44ec1f568787f00a17e7446e63833029e",
+            "proof": "3550ca22419043eb8c27097825a1d9130b50b0d1ec881af115750e9a70614017",
+            "emit": "9e0ca0eef02aeee8f2521f2ac329a32d171da22ad55f5f7491254cd43576efa7",
+            "replay": "d29bc222918db4d8efb1ded675e6d1158f7a5e49ad68404be4175414507b6167"
+          }
+        },
+        {
+          "task_path": "tasks/factorial_total.json",
+          "proof_path": "proofs/factorial_total.json",
+          "replay_path": "replays/factorial_total.lean",
+          "evidence_path": "evidence/factorial_total.json",
+          "sha256": {
+            "task": "dca00d167580e6b47f633c58ae40794a93c6c2a50b0491c314b7ffd171b407e6",
+            "proof": "b80e3d5c035c3947311bb281f149da50b2b6e5458c48d7fafe647b259eeecde4",
+            "emit": "364cb21b59447974fa465e2aa788b145b8c46c1f444557f7556a00f8d844a64a",
+            "replay": "a56cb711ef17c4e7f1aae51c4038b71a5eceabf78634dee971a5fdd83a7462ae"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "source": "Nat.binomial_spec",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {A:Type u}(f:A→Nat){a b:A}[DecidableEq A](h:a≠b), facNat (f a)*facNat (f b)*pairBinomial f a b=facNat (f a+f b)",
+    "encodingRoute": "PA-choose-factorial-closed-form-native-two-element-finite-representative",
+    "arithmeticStatement": "Actual full polymorphic two-element binomial coefficient statement (including supplied DecidableEq and original updates), transported through independently reproducible canonical choose/factorial PA theorems.",
+    "bridge": "Peanlib.PairBinomial.exact_binomial_spec",
+    "bridgeFile": "survey/fin-functions-recovered-binomial/host/PairBinomial.lean",
+    "bridgeSHA256": "71b6632ac2742cacce01a3241888acd15c1d9c703701b3ef6d625cfb00b59fc7",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibShared.lean",
+        "sha256": "f6d9b5a1690f2910c0c2428f3f616354e2ac24068d35b8053b6cdd0cca75078d",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts00.lean",
+        "sha256": "58868aeb3599798d194b2aa58557c75679c59188d4d9b0ef0759ad10b11d6287",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts01.lean",
+        "sha256": "9370b875854f7ee9317a6d9041a33450401de193c7a6a23ff2e31ff335e80d77",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts02.lean",
+        "sha256": "6e337eef9f3beadfee3f978e64fcaf699a5d90c17d26a485087b4e014f75da6f",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts03.lean",
+        "sha256": "e9359972803901d167f73b92ea2e3bb86d1ef5369bfa36052e06642f915af659",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts04.lean",
+        "sha256": "86dd172608e5062568c46f4190e9025a141bcef389f607ff12f1c1f4a9cd36b6",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPure.lean",
+        "sha256": "75a94a09e7c74ec87d2d344258ff7baf46928fc3bdd81f345524fff6e954bb41",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "task_path": "tasks/nat_add_choose_mul_factorial_mul_factorial.json",
+      "proof_path": "proofs/nat_add_choose_mul_factorial_mul_factorial.json",
+      "replay_path": "replays/nat_add_choose_mul_factorial_mul_factorial.lean",
+      "evidence_path": "evidence/nat_add_choose_mul_factorial_mul_factorial.json",
+      "task_sha256": "0266d4116cc6ba67605e2e0fc7d3244a7ef54d119eceb9c99e999188a6fb6a02",
+      "proof_sha256": "d393135d66c7356f62254ba41d5bcd0abd501afdbb3fd7560e45edc1b184b05f",
+      "replay_sha256": "71d6245b3ddc3d12ba98a6eb3d689ac15b2b1b37ab38e211764d92aebd656517",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.PairBinomial.exact_binomial_spec",
+        "comparison_path": "survey/fin-functions-recovered-binomial/host/PairBinomial.lean",
+        "comparison_sha256": "71b6632ac2742cacce01a3241888acd15c1d9c703701b3ef6d625cfb00b59fc7",
+        "fresh_import_path": "survey/fin-functions-recovered-binomial/host/FreshPairBinomial.lean",
+        "fresh_import_sha256": "df2bca9452babc56d85d41a7569061ce664cb548e3d70242f885cbafb1d6ec60",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {A:Type u}(f:A→Nat){a b:A}[DecidableEq A](h:a≠b), facNat (f a)*facNat (f b)*pairBinomial f a b=facNat (f a+f b)",
+        "fresh_import_report_path": "survey/fin-functions-recovered-binomial/host/ExactImport-binomial_spec.log",
+        "fresh_import_report_sha256": "7391e30148f781bc11b73e3ff008bddca1dba79783047f20bacca54e04a6a666"
+      },
+      "supporting_pa_certificates": [
+        {
+          "task_path": "tasks/nat_choose_eq_factorial_div_factorial.json",
+          "proof_path": "proofs/nat_choose_eq_factorial_div_factorial.json",
+          "replay_path": "replays/nat_choose_eq_factorial_div_factorial.lean",
+          "evidence_path": "evidence/nat_choose_eq_factorial_div_factorial.json",
+          "sha256": {
+            "task": "a09de14c24415b4ddf35cda86e05b94cbd4f2cfecfd722e4cd1cd40bc9799126",
+            "proof": "18556548f900a37532425848594af08b852ecbd6b64c943af4ca3560f216bda2",
+            "emit": "23a333f07499cbbcc504d29e0519292d3b3c72cea2ed30eef66825283d195b58",
+            "replay": "8c60b2cafa3548a2ff911c30df9240f20e574b74e244c6d4f92b3b80837112b0"
+          }
+        },
+        {
+          "task_path": "tasks/nat_choose_one_right.json",
+          "proof_path": "proofs/nat_choose_one_right.json",
+          "replay_path": "replays/nat_choose_one_right.lean",
+          "evidence_path": "evidence/nat_choose_one_right.json",
+          "sha256": {
+            "task": "2805273edbe024a1b9f4609ea608aca9cc9a02524f281a21d128e0f4629cb313",
+            "proof": "7700a5b2a1f254a6416b976f6e28290c56eca787d13eeda6cdcdbe9d513cbe3a",
+            "emit": "69c76614cd0921326736ccc07ba7e513765e3a8b7379235a223d54b277f73314",
+            "replay": "a857885d8d749ef015e49cac9227adf4a1d485c8ff6925b3d9d84f042b19349e"
+          }
+        },
+        {
+          "task_path": "tasks/nat_choose_succ_succ.json",
+          "proof_path": "proofs/nat_choose_succ_succ.json",
+          "replay_path": "replays/nat_choose_succ_succ.lean",
+          "evidence_path": "evidence/nat_choose_succ_succ.json",
+          "sha256": {
+            "task": "1112062bc03bb1b119e2a9cb27e9d7676c808fedb5e3e49158345f380a2a8658",
+            "proof": "c20e371ab6a7e73c1b3b9739895d17510f92e378cedd591122a4b408d6837ffa",
+            "emit": "288ab2ab062fc1690b150d8bc97106404b7fe9f1f1ef3de452734ebc462887af",
+            "replay": "c6f29c82eb0ed627ce9c15b9336d558ea55c4f55df3fbf451ab4d1b6ebb9a84c"
+          }
+        },
+        {
+          "task_path": "tasks/nat_add_one_mul_choose_eq.json",
+          "proof_path": "proofs/nat_add_one_mul_choose_eq.json",
+          "replay_path": "replays/nat_add_one_mul_choose_eq.lean",
+          "evidence_path": "evidence/nat_add_one_mul_choose_eq.json",
+          "sha256": {
+            "task": "53273036f6ab4317433403dfcf96f7b44ec1f568787f00a17e7446e63833029e",
+            "proof": "3550ca22419043eb8c27097825a1d9130b50b0d1ec881af115750e9a70614017",
+            "emit": "9e0ca0eef02aeee8f2521f2ac329a32d171da22ad55f5f7491254cd43576efa7",
+            "replay": "d29bc222918db4d8efb1ded675e6d1158f7a5e49ad68404be4175414507b6167"
+          }
+        },
+        {
+          "task_path": "tasks/factorial_total.json",
+          "proof_path": "proofs/factorial_total.json",
+          "replay_path": "replays/factorial_total.lean",
+          "evidence_path": "evidence/factorial_total.json",
+          "sha256": {
+            "task": "dca00d167580e6b47f633c58ae40794a93c6c2a50b0491c314b7ffd171b407e6",
+            "proof": "b80e3d5c035c3947311bb281f149da50b2b6e5458c48d7fafe647b259eeecde4",
+            "emit": "364cb21b59447974fa465e2aa788b145b8c46c1f444557f7556a00f8d844a64a",
+            "replay": "a56cb711ef17c4e7f1aae51c4038b71a5eceabf78634dee971a5fdd83a7462ae"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "source": "Nat.binomial_one",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {A:Type u}(f:A→Nat){a b:A}[DecidableEq A](h:a≠b)(h1:f a=1), pairBinomial f a b=(f b).succ",
+    "encodingRoute": "PA-choose-factorial-closed-form-native-two-element-finite-representative",
+    "arithmeticStatement": "Actual full polymorphic two-element binomial coefficient statement (including supplied DecidableEq and original updates), transported through independently reproducible canonical choose/factorial PA theorems.",
+    "bridge": "Peanlib.PairBinomial.exact_binomial_one",
+    "bridgeFile": "survey/fin-functions-recovered-binomial/host/PairBinomial.lean",
+    "bridgeSHA256": "71b6632ac2742cacce01a3241888acd15c1d9c703701b3ef6d625cfb00b59fc7",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibShared.lean",
+        "sha256": "f6d9b5a1690f2910c0c2428f3f616354e2ac24068d35b8053b6cdd0cca75078d",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts00.lean",
+        "sha256": "58868aeb3599798d194b2aa58557c75679c59188d4d9b0ef0759ad10b11d6287",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts01.lean",
+        "sha256": "9370b875854f7ee9317a6d9041a33450401de193c7a6a23ff2e31ff335e80d77",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts02.lean",
+        "sha256": "6e337eef9f3beadfee3f978e64fcaf699a5d90c17d26a485087b4e014f75da6f",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts03.lean",
+        "sha256": "e9359972803901d167f73b92ea2e3bb86d1ef5369bfa36052e06642f915af659",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts04.lean",
+        "sha256": "86dd172608e5062568c46f4190e9025a141bcef389f607ff12f1c1f4a9cd36b6",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPure.lean",
+        "sha256": "75a94a09e7c74ec87d2d344258ff7baf46928fc3bdd81f345524fff6e954bb41",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "task_path": "tasks/nat_choose_one_right.json",
+      "proof_path": "proofs/nat_choose_one_right.json",
+      "replay_path": "replays/nat_choose_one_right.lean",
+      "evidence_path": "evidence/nat_choose_one_right.json",
+      "task_sha256": "2805273edbe024a1b9f4609ea608aca9cc9a02524f281a21d128e0f4629cb313",
+      "proof_sha256": "7700a5b2a1f254a6416b976f6e28290c56eca787d13eeda6cdcdbe9d513cbe3a",
+      "replay_sha256": "a857885d8d749ef015e49cac9227adf4a1d485c8ff6925b3d9d84f042b19349e",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.PairBinomial.exact_binomial_one",
+        "comparison_path": "survey/fin-functions-recovered-binomial/host/PairBinomial.lean",
+        "comparison_sha256": "71b6632ac2742cacce01a3241888acd15c1d9c703701b3ef6d625cfb00b59fc7",
+        "fresh_import_path": "survey/fin-functions-recovered-binomial/host/FreshPairBinomial.lean",
+        "fresh_import_sha256": "df2bca9452babc56d85d41a7569061ce664cb548e3d70242f885cbafb1d6ec60",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {A:Type u}(f:A→Nat){a b:A}[DecidableEq A](h:a≠b)(h1:f a=1), pairBinomial f a b=(f b).succ",
+        "fresh_import_report_path": "survey/fin-functions-recovered-binomial/host/ExactImport-binomial_one.log",
+        "fresh_import_report_sha256": "5f665d1cb9fe6383d04390634c2096374ad5e46f8abd9c088eb576f232ea5595"
+      },
+      "supporting_pa_certificates": [
+        {
+          "task_path": "tasks/nat_choose_eq_factorial_div_factorial.json",
+          "proof_path": "proofs/nat_choose_eq_factorial_div_factorial.json",
+          "replay_path": "replays/nat_choose_eq_factorial_div_factorial.lean",
+          "evidence_path": "evidence/nat_choose_eq_factorial_div_factorial.json",
+          "sha256": {
+            "task": "a09de14c24415b4ddf35cda86e05b94cbd4f2cfecfd722e4cd1cd40bc9799126",
+            "proof": "18556548f900a37532425848594af08b852ecbd6b64c943af4ca3560f216bda2",
+            "emit": "23a333f07499cbbcc504d29e0519292d3b3c72cea2ed30eef66825283d195b58",
+            "replay": "8c60b2cafa3548a2ff911c30df9240f20e574b74e244c6d4f92b3b80837112b0"
+          }
+        },
+        {
+          "task_path": "tasks/nat_add_choose_mul_factorial_mul_factorial.json",
+          "proof_path": "proofs/nat_add_choose_mul_factorial_mul_factorial.json",
+          "replay_path": "replays/nat_add_choose_mul_factorial_mul_factorial.lean",
+          "evidence_path": "evidence/nat_add_choose_mul_factorial_mul_factorial.json",
+          "sha256": {
+            "task": "0266d4116cc6ba67605e2e0fc7d3244a7ef54d119eceb9c99e999188a6fb6a02",
+            "proof": "d393135d66c7356f62254ba41d5bcd0abd501afdbb3fd7560e45edc1b184b05f",
+            "emit": "f893c2c2b052f336607b4f4f8eda0a4c1c9664895929e3adac36f5af1337debf",
+            "replay": "71d6245b3ddc3d12ba98a6eb3d689ac15b2b1b37ab38e211764d92aebd656517"
+          }
+        },
+        {
+          "task_path": "tasks/nat_choose_succ_succ.json",
+          "proof_path": "proofs/nat_choose_succ_succ.json",
+          "replay_path": "replays/nat_choose_succ_succ.lean",
+          "evidence_path": "evidence/nat_choose_succ_succ.json",
+          "sha256": {
+            "task": "1112062bc03bb1b119e2a9cb27e9d7676c808fedb5e3e49158345f380a2a8658",
+            "proof": "c20e371ab6a7e73c1b3b9739895d17510f92e378cedd591122a4b408d6837ffa",
+            "emit": "288ab2ab062fc1690b150d8bc97106404b7fe9f1f1ef3de452734ebc462887af",
+            "replay": "c6f29c82eb0ed627ce9c15b9336d558ea55c4f55df3fbf451ab4d1b6ebb9a84c"
+          }
+        },
+        {
+          "task_path": "tasks/nat_add_one_mul_choose_eq.json",
+          "proof_path": "proofs/nat_add_one_mul_choose_eq.json",
+          "replay_path": "replays/nat_add_one_mul_choose_eq.lean",
+          "evidence_path": "evidence/nat_add_one_mul_choose_eq.json",
+          "sha256": {
+            "task": "53273036f6ab4317433403dfcf96f7b44ec1f568787f00a17e7446e63833029e",
+            "proof": "3550ca22419043eb8c27097825a1d9130b50b0d1ec881af115750e9a70614017",
+            "emit": "9e0ca0eef02aeee8f2521f2ac329a32d171da22ad55f5f7491254cd43576efa7",
+            "replay": "d29bc222918db4d8efb1ded675e6d1158f7a5e49ad68404be4175414507b6167"
+          }
+        },
+        {
+          "task_path": "tasks/factorial_total.json",
+          "proof_path": "proofs/factorial_total.json",
+          "replay_path": "replays/factorial_total.lean",
+          "evidence_path": "evidence/factorial_total.json",
+          "sha256": {
+            "task": "dca00d167580e6b47f633c58ae40794a93c6c2a50b0491c314b7ffd171b407e6",
+            "proof": "b80e3d5c035c3947311bb281f149da50b2b6e5458c48d7fafe647b259eeecde4",
+            "emit": "364cb21b59447974fa465e2aa788b145b8c46c1f444557f7556a00f8d844a64a",
+            "replay": "a56cb711ef17c4e7f1aae51c4038b71a5eceabf78634dee971a5fdd83a7462ae"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "source": "Nat.binomial_succ_succ",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {A:Type u}(f:A→Nat){a b:A}[DecidableEq A](h:a≠b), pairBinomial (updateCF (updateCF f a (f a).succ) b (f b).succ) a b =\n     pairBinomial (updateCF f a (f a).succ) a b+pairBinomial (updateCF f b (f b).succ) a b",
+    "encodingRoute": "PA-choose-factorial-closed-form-native-two-element-finite-representative",
+    "arithmeticStatement": "Actual full polymorphic two-element binomial coefficient statement (including supplied DecidableEq and original updates), transported through independently reproducible canonical choose/factorial PA theorems.",
+    "bridge": "Peanlib.PairBinomial.exact_binomial_succ_succ",
+    "bridgeFile": "survey/fin-functions-recovered-binomial/host/PairBinomial.lean",
+    "bridgeSHA256": "71b6632ac2742cacce01a3241888acd15c1d9c703701b3ef6d625cfb00b59fc7",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibShared.lean",
+        "sha256": "f6d9b5a1690f2910c0c2428f3f616354e2ac24068d35b8053b6cdd0cca75078d",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts00.lean",
+        "sha256": "58868aeb3599798d194b2aa58557c75679c59188d4d9b0ef0759ad10b11d6287",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts01.lean",
+        "sha256": "9370b875854f7ee9317a6d9041a33450401de193c7a6a23ff2e31ff335e80d77",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts02.lean",
+        "sha256": "6e337eef9f3beadfee3f978e64fcaf699a5d90c17d26a485087b4e014f75da6f",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts03.lean",
+        "sha256": "e9359972803901d167f73b92ea2e3bb86d1ef5369bfa36052e06642f915af659",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts04.lean",
+        "sha256": "86dd172608e5062568c46f4190e9025a141bcef389f607ff12f1c1f4a9cd36b6",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPure.lean",
+        "sha256": "75a94a09e7c74ec87d2d344258ff7baf46928fc3bdd81f345524fff6e954bb41",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "task_path": "tasks/nat_choose_succ_succ.json",
+      "proof_path": "proofs/nat_choose_succ_succ.json",
+      "replay_path": "replays/nat_choose_succ_succ.lean",
+      "evidence_path": "evidence/nat_choose_succ_succ.json",
+      "task_sha256": "1112062bc03bb1b119e2a9cb27e9d7676c808fedb5e3e49158345f380a2a8658",
+      "proof_sha256": "c20e371ab6a7e73c1b3b9739895d17510f92e378cedd591122a4b408d6837ffa",
+      "replay_sha256": "c6f29c82eb0ed627ce9c15b9336d558ea55c4f55df3fbf451ab4d1b6ebb9a84c",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.PairBinomial.exact_binomial_succ_succ",
+        "comparison_path": "survey/fin-functions-recovered-binomial/host/PairBinomial.lean",
+        "comparison_sha256": "71b6632ac2742cacce01a3241888acd15c1d9c703701b3ef6d625cfb00b59fc7",
+        "fresh_import_path": "survey/fin-functions-recovered-binomial/host/FreshPairBinomial.lean",
+        "fresh_import_sha256": "df2bca9452babc56d85d41a7569061ce664cb548e3d70242f885cbafb1d6ec60",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {A:Type u}(f:A→Nat){a b:A}[DecidableEq A](h:a≠b), pairBinomial (updateCF (updateCF f a (f a).succ) b (f b).succ) a b =\n     pairBinomial (updateCF f a (f a).succ) a b+pairBinomial (updateCF f b (f b).succ) a b",
+        "fresh_import_report_path": "survey/fin-functions-recovered-binomial/host/ExactImport-binomial_succ_succ.log",
+        "fresh_import_report_sha256": "046c32bbcb2cf2e1a4a58e3df801105b6d6bb1efb52ace01b12b6fdf261f65f3"
+      },
+      "supporting_pa_certificates": [
+        {
+          "task_path": "tasks/nat_choose_eq_factorial_div_factorial.json",
+          "proof_path": "proofs/nat_choose_eq_factorial_div_factorial.json",
+          "replay_path": "replays/nat_choose_eq_factorial_div_factorial.lean",
+          "evidence_path": "evidence/nat_choose_eq_factorial_div_factorial.json",
+          "sha256": {
+            "task": "a09de14c24415b4ddf35cda86e05b94cbd4f2cfecfd722e4cd1cd40bc9799126",
+            "proof": "18556548f900a37532425848594af08b852ecbd6b64c943af4ca3560f216bda2",
+            "emit": "23a333f07499cbbcc504d29e0519292d3b3c72cea2ed30eef66825283d195b58",
+            "replay": "8c60b2cafa3548a2ff911c30df9240f20e574b74e244c6d4f92b3b80837112b0"
+          }
+        },
+        {
+          "task_path": "tasks/nat_add_choose_mul_factorial_mul_factorial.json",
+          "proof_path": "proofs/nat_add_choose_mul_factorial_mul_factorial.json",
+          "replay_path": "replays/nat_add_choose_mul_factorial_mul_factorial.lean",
+          "evidence_path": "evidence/nat_add_choose_mul_factorial_mul_factorial.json",
+          "sha256": {
+            "task": "0266d4116cc6ba67605e2e0fc7d3244a7ef54d119eceb9c99e999188a6fb6a02",
+            "proof": "d393135d66c7356f62254ba41d5bcd0abd501afdbb3fd7560e45edc1b184b05f",
+            "emit": "f893c2c2b052f336607b4f4f8eda0a4c1c9664895929e3adac36f5af1337debf",
+            "replay": "71d6245b3ddc3d12ba98a6eb3d689ac15b2b1b37ab38e211764d92aebd656517"
+          }
+        },
+        {
+          "task_path": "tasks/nat_choose_one_right.json",
+          "proof_path": "proofs/nat_choose_one_right.json",
+          "replay_path": "replays/nat_choose_one_right.lean",
+          "evidence_path": "evidence/nat_choose_one_right.json",
+          "sha256": {
+            "task": "2805273edbe024a1b9f4609ea608aca9cc9a02524f281a21d128e0f4629cb313",
+            "proof": "7700a5b2a1f254a6416b976f6e28290c56eca787d13eeda6cdcdbe9d513cbe3a",
+            "emit": "69c76614cd0921326736ccc07ba7e513765e3a8b7379235a223d54b277f73314",
+            "replay": "a857885d8d749ef015e49cac9227adf4a1d485c8ff6925b3d9d84f042b19349e"
+          }
+        },
+        {
+          "task_path": "tasks/nat_add_one_mul_choose_eq.json",
+          "proof_path": "proofs/nat_add_one_mul_choose_eq.json",
+          "replay_path": "replays/nat_add_one_mul_choose_eq.lean",
+          "evidence_path": "evidence/nat_add_one_mul_choose_eq.json",
+          "sha256": {
+            "task": "53273036f6ab4317433403dfcf96f7b44ec1f568787f00a17e7446e63833029e",
+            "proof": "3550ca22419043eb8c27097825a1d9130b50b0d1ec881af115750e9a70614017",
+            "emit": "9e0ca0eef02aeee8f2521f2ac329a32d171da22ad55f5f7491254cd43576efa7",
+            "replay": "d29bc222918db4d8efb1ded675e6d1158f7a5e49ad68404be4175414507b6167"
+          }
+        },
+        {
+          "task_path": "tasks/factorial_total.json",
+          "proof_path": "proofs/factorial_total.json",
+          "replay_path": "replays/factorial_total.lean",
+          "evidence_path": "evidence/factorial_total.json",
+          "sha256": {
+            "task": "dca00d167580e6b47f633c58ae40794a93c6c2a50b0491c314b7ffd171b407e6",
+            "proof": "b80e3d5c035c3947311bb281f149da50b2b6e5458c48d7fafe647b259eeecde4",
+            "emit": "364cb21b59447974fa465e2aa788b145b8c46c1f444557f7556a00f8d844a64a",
+            "replay": "a56cb711ef17c4e7f1aae51c4038b71a5eceabf78634dee971a5fdd83a7462ae"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "source": "Nat.succ_mul_binomial",
+    "sourceKind": "theorem",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {A:Type u}(f:A→Nat){a b:A}[DecidableEq A](h:a≠b), (f a+f b).succ*pairBinomial f a b =\n      (f a).succ*pairBinomial (updateCF f a (f a).succ) a b",
+    "encodingRoute": "PA-choose-factorial-closed-form-native-two-element-finite-representative",
+    "arithmeticStatement": "Actual full polymorphic two-element binomial coefficient statement (including supplied DecidableEq and original updates), transported through independently reproducible canonical choose/factorial PA theorems.",
+    "bridge": "Peanlib.PairBinomial.exact_succ_mul_binomial",
+    "bridgeFile": "survey/fin-functions-recovered-binomial/host/PairBinomial.lean",
+    "bridgeSHA256": "71b6632ac2742cacce01a3241888acd15c1d9c703701b3ef6d625cfb00b59fc7",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibShared.lean",
+        "sha256": "f6d9b5a1690f2910c0c2428f3f616354e2ac24068d35b8053b6cdd0cca75078d",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts00.lean",
+        "sha256": "58868aeb3599798d194b2aa58557c75679c59188d4d9b0ef0759ad10b11d6287",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts01.lean",
+        "sha256": "9370b875854f7ee9317a6d9041a33450401de193c7a6a23ff2e31ff335e80d77",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts02.lean",
+        "sha256": "6e337eef9f3beadfee3f978e64fcaf699a5d90c17d26a485087b4e014f75da6f",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts03.lean",
+        "sha256": "e9359972803901d167f73b92ea2e3bb86d1ef5369bfa36052e06642f915af659",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPorts04.lean",
+        "sha256": "86dd172608e5062568c46f4190e9025a141bcef389f607ff12f1c1f4a9cd36b6",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-recovered-binomial/host/PeanlibPure.lean",
+        "sha256": "75a94a09e7c74ec87d2d344258ff7baf46928fc3bdd81f345524fff6e954bb41",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "task_path": "tasks/nat_add_one_mul_choose_eq.json",
+      "proof_path": "proofs/nat_add_one_mul_choose_eq.json",
+      "replay_path": "replays/nat_add_one_mul_choose_eq.lean",
+      "evidence_path": "evidence/nat_add_one_mul_choose_eq.json",
+      "task_sha256": "53273036f6ab4317433403dfcf96f7b44ec1f568787f00a17e7446e63833029e",
+      "proof_sha256": "3550ca22419043eb8c27097825a1d9130b50b0d1ec881af115750e9a70614017",
+      "replay_sha256": "d29bc222918db4d8efb1ded675e6d1158f7a5e49ad68404be4175414507b6167",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.PairBinomial.exact_succ_mul_binomial",
+        "comparison_path": "survey/fin-functions-recovered-binomial/host/PairBinomial.lean",
+        "comparison_sha256": "71b6632ac2742cacce01a3241888acd15c1d9c703701b3ef6d625cfb00b59fc7",
+        "fresh_import_path": "survey/fin-functions-recovered-binomial/host/FreshPairBinomial.lean",
+        "fresh_import_sha256": "df2bca9452babc56d85d41a7569061ce664cb548e3d70242f885cbafb1d6ec60",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "normalized_type": "∀ {A:Type u}(f:A→Nat){a b:A}[DecidableEq A](h:a≠b), (f a+f b).succ*pairBinomial f a b =\n      (f a).succ*pairBinomial (updateCF f a (f a).succ) a b",
+        "fresh_import_report_path": "survey/fin-functions-recovered-binomial/host/ExactImport-succ_mul_binomial.log",
+        "fresh_import_report_sha256": "0f4bb715047e703724c5ba5e244fbc1c926da4f6e0b2602788b453856ecc2cdf"
+      },
+      "supporting_pa_certificates": [
+        {
+          "task_path": "tasks/nat_choose_eq_factorial_div_factorial.json",
+          "proof_path": "proofs/nat_choose_eq_factorial_div_factorial.json",
+          "replay_path": "replays/nat_choose_eq_factorial_div_factorial.lean",
+          "evidence_path": "evidence/nat_choose_eq_factorial_div_factorial.json",
+          "sha256": {
+            "task": "a09de14c24415b4ddf35cda86e05b94cbd4f2cfecfd722e4cd1cd40bc9799126",
+            "proof": "18556548f900a37532425848594af08b852ecbd6b64c943af4ca3560f216bda2",
+            "emit": "23a333f07499cbbcc504d29e0519292d3b3c72cea2ed30eef66825283d195b58",
+            "replay": "8c60b2cafa3548a2ff911c30df9240f20e574b74e244c6d4f92b3b80837112b0"
+          }
+        },
+        {
+          "task_path": "tasks/nat_add_choose_mul_factorial_mul_factorial.json",
+          "proof_path": "proofs/nat_add_choose_mul_factorial_mul_factorial.json",
+          "replay_path": "replays/nat_add_choose_mul_factorial_mul_factorial.lean",
+          "evidence_path": "evidence/nat_add_choose_mul_factorial_mul_factorial.json",
+          "sha256": {
+            "task": "0266d4116cc6ba67605e2e0fc7d3244a7ef54d119eceb9c99e999188a6fb6a02",
+            "proof": "d393135d66c7356f62254ba41d5bcd0abd501afdbb3fd7560e45edc1b184b05f",
+            "emit": "f893c2c2b052f336607b4f4f8eda0a4c1c9664895929e3adac36f5af1337debf",
+            "replay": "71d6245b3ddc3d12ba98a6eb3d689ac15b2b1b37ab38e211764d92aebd656517"
+          }
+        },
+        {
+          "task_path": "tasks/nat_choose_one_right.json",
+          "proof_path": "proofs/nat_choose_one_right.json",
+          "replay_path": "replays/nat_choose_one_right.lean",
+          "evidence_path": "evidence/nat_choose_one_right.json",
+          "sha256": {
+            "task": "2805273edbe024a1b9f4609ea608aca9cc9a02524f281a21d128e0f4629cb313",
+            "proof": "7700a5b2a1f254a6416b976f6e28290c56eca787d13eeda6cdcdbe9d513cbe3a",
+            "emit": "69c76614cd0921326736ccc07ba7e513765e3a8b7379235a223d54b277f73314",
+            "replay": "a857885d8d749ef015e49cac9227adf4a1d485c8ff6925b3d9d84f042b19349e"
+          }
+        },
+        {
+          "task_path": "tasks/nat_choose_succ_succ.json",
+          "proof_path": "proofs/nat_choose_succ_succ.json",
+          "replay_path": "replays/nat_choose_succ_succ.lean",
+          "evidence_path": "evidence/nat_choose_succ_succ.json",
+          "sha256": {
+            "task": "1112062bc03bb1b119e2a9cb27e9d7676c808fedb5e3e49158345f380a2a8658",
+            "proof": "c20e371ab6a7e73c1b3b9739895d17510f92e378cedd591122a4b408d6837ffa",
+            "emit": "288ab2ab062fc1690b150d8bc97106404b7fe9f1f1ef3de452734ebc462887af",
+            "replay": "c6f29c82eb0ed627ce9c15b9336d558ea55c4f55df3fbf451ab4d1b6ebb9a84c"
+          }
+        },
+        {
+          "task_path": "tasks/factorial_total.json",
+          "proof_path": "proofs/factorial_total.json",
+          "replay_path": "replays/factorial_total.lean",
+          "evidence_path": "evidence/factorial_total.json",
+          "sha256": {
+            "task": "dca00d167580e6b47f633c58ae40794a93c6c2a50b0491c314b7ffd171b407e6",
+            "proof": "b80e3d5c035c3947311bb281f149da50b2b6e5458c48d7fafe647b259eeecde4",
+            "emit": "364cb21b59447974fa465e2aa788b145b8c46c1f444557f7556a00f8d844a64a",
+            "replay": "a56cb711ef17c4e7f1aae51c4038b71a5eceabf78634dee971a5fdd83a7462ae"
+          }
+        }
+      ]
+    }
+  }
+]
