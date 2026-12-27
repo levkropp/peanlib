@@ -35,7 +35,8 @@ for(const [i,n] of names.entries()){
  const source=cand.sourceMap[n],theorem='Peanlib.'+module+'.exact_'+n;assert.ok(!old.has(source),'duplicate '+source);
  const raw=JSON.parse(lines[i*2]);assert.deepEqual(raw,obs[n]);assert.ok(raw.length);assert.equal(lines[i*2+1],"'"+theorem+"' does not depend on any axioms");
  const normalized=true,ty=normalizedTypeForDeclaration(read(out(bridge)),theorem),log=lines.slice(i*2,i*2+2).join('\n')+'\n';
- const report=host+'ExactImport-'+n+'.log';write(report,log);
+ // Keep distinct report basenames on case-insensitive filesystems.
+ const report=host+'ExactImport-'+(n==='SameCycle_conj'?'SameCycle_upper_conj':n)+'.log';write(report,log);
  const exact={theorem,comparison_path:bridge,comparison_sha256:hf(bridge),fresh_import_path:fresh,fresh_import_sha256:hf(fresh),kernel:true,fresh_import:true,axioms:[],additional_premises:[],normalized,fresh_check_kind:'kernel_defeq_typed_let',source_type_axioms:raw,normalized_type:ty,fresh_import_report_path:report,fresh_import_report_sha256:hf(report)};
  const {zeroAxiomDeclarations,...m}=modulo;
  const paCertificate={task_path:re+'task.json',proof_path:re+'proof.json',replay_path:re+'Replay.lean',evidence_path:re+'evidence.json',task_sha256:direct.sha256.task,proof_sha256:direct.sha256.proof,replay_sha256:direct.sha256.replay,zero_axiom_declarations:direct.zeroAxiomDeclarations,kernel:true,standalone:true,exact_comparison_status:'scope_exact_import_verified',exact_comparison_test_axioms:[],exact_import:exact,supporting_pa_certificates:[m]};

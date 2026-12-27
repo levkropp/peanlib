@@ -160,6 +160,53 @@ export function appendScopeStorage(root,prior,merged){
   return out
  })
 }
+// Narrow metadata maintenance operation: rename one exact original fresh
+// report path only after both physical byte-identical copies are present.
+// All theorem/proof/receipt data and every other row remain unchanged.
+export function renameScopeFreshReportPath(root,prior,source,oldPath,newPath,expectedSHA256){
+ return locked(root,()=>{
+  const current=readScopeSnapshot(root)
+  assert.equal(current.physicalSHA256,prior.physicalSHA256,'Scope ledger changed since candidate audit')
+  assert.equal(current.logicalSHA256,prior.logicalSHA256,'Scope logical ledger changed since candidate audit')
+  assert.ok(current.manifest,'Require sharded scope ledger')
+  const safe=p=>typeof p==='string'&&/^survey\/[A-Za-z0-9_./-]+\.log$/.test(p)&&p.split('/').every(x=>x&&x!=='.'&&x!=='..')
+  assert.ok(safe(oldPath)&&safe(newPath)&&dirname(oldPath)===dirname(newPath)&&oldPath.toLowerCase()!==newPath.toLowerCase(),'Require distinct safe report paths in same directory')
+  assert.match(expectedSHA256,hex)
+  const oldBytes=fileBytes(join(root,oldPath)),newBytes=fileBytes(join(root,newPath))
+  assert.equal(hash(oldBytes),expectedSHA256,'Original report digest mismatch')
+  assert.equal(hash(newBytes),expectedSHA256,'Renamed report digest mismatch')
+  assert.deepEqual(newBytes,oldBytes,'Renamed report bytes differ')
+  const rows=current.ledger.entries,offset=rows.findIndex(e=>e.source===source)
+  assert.ok(offset>=0,'Unknown exact source')
+  const row=rows[offset],e=row.paCertificate?.exact_import
+  assert.ok(row.sourceKind==='theorem'&&e?.kernel===true&&e?.fresh_import===true&&e.normalized===true,'Require exact normalized report source')
+  assert.equal(e.fresh_import_report_path,oldPath,'Original report path mismatch')
+  assert.equal(e.fresh_import_report_sha256,expectedSHA256,'Original receipt report SHA mismatch')
+  assert.equal(rows.filter(r=>r.paCertificate?.exact_import?.fresh_import_report_path===oldPath).length,1,'Original report path is shared')
+  assert.ok(!rows.some(r=>r.paCertificate?.exact_import?.fresh_import_report_path===newPath),'New report path already referenced')
+  const repaired=structuredClone(row);repaired.paCertificate.exact_import.fresh_import_report_path=newPath
+  const entries=rows.slice();entries[offset]=repaired
+  let start=0,chosen=-1
+  for(const [i,s] of current.manifest.shards.entries()){if(offset>=start&&offset<start+s.rows){chosen=i;break}start+=s.rows}
+  assert.ok(chosen>=0)
+  const retired=current.manifest.shards[chosen], shardRows=entries.slice(start,start+retired.rows)
+  const text=shardText(shardRows),sha256=hash(text),n=bytes(text)
+  assert.ok(n<=maxShardBytes,'Replacement shard exceeds size bound')
+  const replacement={record:{path:shardPath(sha256),sha256,bytes:n,rows:retired.rows},text}
+  const shards=current.manifest.shards.slice();shards[chosen]=replacement.record
+  const ledger={...current.ledger,entries},manifest=manifestFor(ledger,shards)
+  const oldQuoted=JSON.stringify(oldPath),newQuoted=JSON.stringify(newPath)
+  assert.equal(current.legacyText.split(oldQuoted).length,2,'Original path is not unique in ledger bytes')
+  assert.equal(serializeScopeLedger(ledger),current.legacyText.replace(oldQuoted,newQuoted),'Unexpected logical ledger change')
+  writeImmutable(root,replacement)
+  replaceManifest(root,current.physicalSHA256,manifest)
+  const out=readScopeSnapshot(root)
+  assert.equal(out.legacyText,current.legacyText.replace(oldQuoted,newQuoted))
+  assert.equal(out.manifest.entryCount,current.manifest.entryCount)
+  assert.ok(!out.manifest.shards.some(s=>s.path===retired.path),'Retired shard still active')
+  return {snapshot:out,retiredShard:retired,replacementShard:replacement.record}
+ })
+}
 // Explicit untracked historical-reader materialization; never overwrite the
 // canonical manifest, never rewrite a previously exported file.
 export function exportScopeLedger(root,out){return exportScopeSnapshot(readScopeSnapshot(root),root,out)}
