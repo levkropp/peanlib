@@ -1,0 +1,23 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
+import {sha} from '../../peanlib-release-cloud/tools/environment.mjs';
+const key=process.argv[2];assert.ok(['Member','Zero','One'].includes(key));
+const table={Member:['part-le','le_of_mem_parts','PartitionMemberSemantic','PartitionMemberReplay'],Zero:['zero','partition_zero_parts','PartitionZeroSemantic','PartitionZeroReplay'],One:['one','partition_one_parts','PartitionOneSemantic','PartitionOneReplay']};
+const [tag,name,mod,replayName]=table[key],source='Nat.Partition.'+name,result=tag+'-partition-result';
+const release='release-recovered-partition-'+tag,base='survey/nat-positive-partition-'+tag+'-semantic-recovered/';
+const read=p=>fs.readFileSync(p,'utf8').replaceAll('\r\n','\n'),out=p=>path.join(release,p),write=(p,s)=>{fs.mkdirSync(path.dirname(out(p)),{recursive:true});fs.writeFileSync(out(p),s)},copy=(p,s)=>write(p,read(s)),hf=p=>sha(read(out(p)));
+assert.ok(!fs.existsSync(out('semantic-entries.json')));
+const receipt=JSON.parse(read(result+'/evidence.json'));
+for(const [n,k] of [['task.json','task'],['proof.json','proof'],['Replay.lean','replay']])assert.equal(sha(read(result+'/'+n)),receipt.sha256[k]);
+assert.equal(sha(read(replayName+'.lean')),receipt.sha256.replay);
+for(const f of ['task.json','proof.json','Replay.lean','evidence.json'])copy(base+f,result+'/'+f);
+for(const n of ['GraphHost','ListSupport','PartitionTraceBase',mod]){copy(base+n+'.lean',n+'.lean');copy(base+n+'.log',n+'.log');}
+copy(base+replayName+'.log',replayName+'.log');copy(base+'RawTypeAudit.lean','RawPartition'+key+'.lean');copy(base+'FreshSemantic.lean','FreshPartition'+key+'.lean');
+copy(base+'positive-partition.mjs','recovery-partition/positive-partition.mjs');copy(base+'package-partition.mjs','recovery-partition/package-partition.mjs');copy(base+'verify-reconstructed.mjs','verify-reconstructed.mjs');copy(base+'verify-reconstructed.sh','verify-reconstructed.sh');
+const rawAudit=read('RawPartition'+key+'.log'),fresh=read('FreshPartition'+key+'.log');assert.ok(rawAudit.includes(source+' :'));assert.ok(fresh.includes('fresh raw-to-coded typed assignment accepted; source theorem absent transitively'));
+const [raw,[eq,coded]]=JSON.parse(fresh.split('\n').find(x=>x.startsWith('[[')));assert.deepEqual(coded,[]);
+write(base+'validation.log',rawAudit+fresh);
+write(base+'README.md','Full original positive partition source '+source+' is equivalent in both directions to the unconditional checked first-order positive finite sum trace '+tag+' law. Arbitrary native partitions are represented via Multiset quotient representative lists; actual positive entries and sums are reconstructed in both directions, with zeros omitted only for the stronger selected-member arithmetic law. No original source theorem proof used. Actual whole source-type fresh kernel defeq and typed-let audited, including opaque proof traversal. Stock 4.33.1 recompile in private copy: copy Replay.lean to '+replayName+'.lean; build '+replayName+', GraphHost, ListSupport, PartitionTraceBase, '+mod+'; then RawTypeAudit and FreshSemantic. No exact coverage.\n');
+const files=Object.fromEntries(fs.readdirSync(out(base)).map(n=>[n,hf(base+n)])),ns='Peanlib.Partition'+key;
+const m={tier:'semantic_equivalence_only',countsTowardExactCoverage:false,source,sourceModule:'Mathlib.Combinatorics.Enumerative.Partition.Basic',mathlibRevision:'0df444a360eaa60ab8c11dca51a86af692955474',leanVersion:'4.33.1',paTaskId:receipt.id,paSha256:receipt.sha256,paZeroAxiomDeclarations:receipt.zeroAxiomDeclarations,paWholeFormula:JSON.parse(read(out(base+'task.json')))[1],codedTargetProjection:ns+'.codedTarget',rawTypeExactKernelChecked:true,rawTypeAxioms:raw,semanticEquivalence:ns+'.closedSemanticEquivalence',semanticEquivalenceAxioms:eq,rawToCoded:ns+'.rawToCoded',codedToRaw:ns+'.codedToRaw',sourceProofOccursTransitively:false,codedTargetAxioms:[],file_sha256:files,validationLogPath:'validation.log',validationLogSha256:files['validation.log'],freshRawTypeAudit:raw,freshTypedAssignmentAccepted:true,opaqueInclusiveSourceProofTraversal:true,transitiveTraversalIncludesTypes:true};
+write(base+'semantic-evidence.json',JSON.stringify(m,null,2)+'\n');write('semantic-entries.json',JSON.stringify([{path:base+'semantic-evidence.json',sha256:hf(base+'semantic-evidence.json')}],null,2)+'\n');
+console.log('PASS',key,hf(base+'semantic-evidence.json'),hf('semantic-entries.json'));

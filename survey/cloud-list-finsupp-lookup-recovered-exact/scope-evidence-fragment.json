@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "List.toFinsupp_apply_lt",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ {M:Type u} [Zero M] (l:List M)\n    [DecidablePred (fun i=>cleanGetD l i 0≠0)] (n:Nat) (h:n<l.length),\n    cleanGetD l n 0=l.get ⟨n,h⟩",
+      "encodingRoute": "finite-list-padded-lookup-structural-index-law",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"imp\",[\"le\",[\"v\",0],[\"v\",1]],[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"v\",1]]],[\"lt\",[\"v\",0],[\"v\",1]]]]],[\"and\",[\"all\",[\"lt\",0,[\"s\",[\"v\",0]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"le\",[\"s\",[\"v\",1]],[\"s\",[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"s\",[\"v\",1]],[\"s\",[\"v\",0]]],[\"le\",[\"v\",1],[\"v\",0]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"v\",0]]],[\"lt\",[\"v\",1],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",1]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"v\",2],[\"v\",0]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"+\",[\"v\",1],[\"v\",0]]],[\"v\",2]],[\"lt\",[\"v\",0],[\"v\",2]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"+\",[\"v\",3],[\"v\",1]]],[\"v\",4]],[\"imp\",[\"=\",[\"s\",[\"+\",[\"v\",2],[\"v\",0]]],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"lt\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]]]]]]",
+      "bridge": "Peanlib.CloudListFinsupp.applyLt",
+      "bridgeFile": "survey/cloud-list-finsupp-lookup-recovered-exact/evidence/GroupedPort.lean",
+      "bridgeSHA256": "092b825d4a400d2dc9221760b371e5375e41699ccb7166f2ef945ef28b2a3e98",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-list-finsupp-lookup-recovered-exact/evidence/ListGetDSupport.lean",
+          "sha256": "8f535a71f61d9b6a6ed1186e212d87acf4874c4b9190c2e040fb8b3345dd0fc8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CloudListFinsupp.applyLt",
+          "comparison_path": "survey/cloud-list-finsupp-lookup-recovered-exact/evidence/GroupedPort.lean",
+          "comparison_sha256": "092b825d4a400d2dc9221760b371e5375e41699ccb7166f2ef945ef28b2a3e98",
+          "fresh_import_path": "survey/cloud-list-finsupp-lookup-recovered-exact/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "04442c26e69d6cced5af9ace36ce16ed043952aabdf9cd611367b138ff1e7371",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ {M:Type u} [Zero M] (l:List M)\n    [DecidablePred (fun i=>cleanGetD l i 0≠0)] (n:Nat) (h:n<l.length),\n    cleanGetD l n 0=l.get ⟨n,h⟩",
+          "fresh_import_report_path": "survey/cloud-list-finsupp-lookup-recovered-exact/evidence/ExactImport-List_toFinsupp_apply_lt.log",
+          "fresh_import_report_sha256": "22164b32cae09e222445269e6c6f89e975efe8e8e4cf9afd4785fff4b424e0d0"
+        }
+      }
+    },
+    {
+      "source": "List.toFinsupp_apply_fin",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ {M:Type u} [Zero M] (l:List M)\n    [DecidablePred (fun i=>cleanGetD l i 0≠0)] (n:Fin l.length),\n    cleanGetD l n.val 0=l.get n",
+      "encodingRoute": "finite-list-padded-lookup-structural-index-law",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"imp\",[\"le\",[\"v\",0],[\"v\",1]],[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"v\",1]]],[\"lt\",[\"v\",0],[\"v\",1]]]]],[\"and\",[\"all\",[\"lt\",0,[\"s\",[\"v\",0]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"le\",[\"s\",[\"v\",1]],[\"s\",[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"s\",[\"v\",1]],[\"s\",[\"v\",0]]],[\"le\",[\"v\",1],[\"v\",0]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"v\",0]]],[\"lt\",[\"v\",1],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",1]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"v\",2],[\"v\",0]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"+\",[\"v\",1],[\"v\",0]]],[\"v\",2]],[\"lt\",[\"v\",0],[\"v\",2]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"+\",[\"v\",3],[\"v\",1]]],[\"v\",4]],[\"imp\",[\"=\",[\"s\",[\"+\",[\"v\",2],[\"v\",0]]],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"lt\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]]]]]]",
+      "bridge": "Peanlib.CloudListFinsupp.applyFin",
+      "bridgeFile": "survey/cloud-list-finsupp-lookup-recovered-exact/evidence/GroupedPort.lean",
+      "bridgeSHA256": "092b825d4a400d2dc9221760b371e5375e41699ccb7166f2ef945ef28b2a3e98",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-list-finsupp-lookup-recovered-exact/evidence/ListGetDSupport.lean",
+          "sha256": "8f535a71f61d9b6a6ed1186e212d87acf4874c4b9190c2e040fb8b3345dd0fc8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CloudListFinsupp.applyFin",
+          "comparison_path": "survey/cloud-list-finsupp-lookup-recovered-exact/evidence/GroupedPort.lean",
+          "comparison_sha256": "092b825d4a400d2dc9221760b371e5375e41699ccb7166f2ef945ef28b2a3e98",
+          "fresh_import_path": "survey/cloud-list-finsupp-lookup-recovered-exact/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "04442c26e69d6cced5af9ace36ce16ed043952aabdf9cd611367b138ff1e7371",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ {M:Type u} [Zero M] (l:List M)\n    [DecidablePred (fun i=>cleanGetD l i 0≠0)] (n:Fin l.length),\n    cleanGetD l n.val 0=l.get n",
+          "fresh_import_report_path": "survey/cloud-list-finsupp-lookup-recovered-exact/evidence/ExactImport-List_toFinsupp_apply_fin.log",
+          "fresh_import_report_sha256": "d518fd0c7ee7ece3a74ba98f1612e20617b9cb7716beb98efdd4787e4b40d436"
+        }
+      }
+    },
+    {
+      "source": "List.toFinsupp_apply_le",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "normalizedType": "∀ {M:Type u} [Zero M] (l:List M)\n    [DecidablePred (fun i=>cleanGetD l i 0≠0)] (n:Nat),\n    l.length≤n→cleanGetD l n 0=0",
+      "encodingRoute": "finite-list-padded-lookup-structural-index-law",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"imp\",[\"le\",[\"v\",0],[\"v\",1]],[\"=\",[\"v\",1],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"not\",[\"lt\",[\"v\",0],[\"v\",1]]],[\"le\",[\"v\",1],[\"v\",0]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",0],[\"v\",1]],[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"v\",1]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"v\",1]]],[\"lt\",[\"v\",0],[\"v\",1]]]]],[\"and\",[\"all\",[\"lt\",0,[\"s\",[\"v\",0]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"le\",[\"s\",[\"v\",1]],[\"s\",[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"s\",[\"v\",1]],[\"s\",[\"v\",0]]],[\"le\",[\"v\",1],[\"v\",0]]]]],[\"and\",[\"all\",[\"all\",[\"imp\",[\"le\",[\"v\",1],[\"v\",0]],[\"imp\",[\"not\",[\"=\",[\"v\",1],[\"v\",0]]],[\"lt\",[\"v\",1],[\"v\",0]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",2],[\"v\",1]],[\"imp\",[\"lt\",[\"v\",1],[\"v\",0]],[\"lt\",[\"v\",2],[\"v\",0]]]]]]],[\"and\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"+\",[\"v\",1],[\"v\",0]]],[\"v\",2]],[\"lt\",[\"v\",0],[\"v\",2]]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"=\",[\"s\",[\"+\",[\"v\",3],[\"v\",1]]],[\"v\",4]],[\"imp\",[\"=\",[\"s\",[\"+\",[\"v\",2],[\"v\",0]]],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",3],[\"v\",2]],[\"lt\",[\"v\",0],[\"v\",1]]]]]]]]]]]]]]]]]]]]",
+      "bridge": "Peanlib.CloudListFinsupp.applyLe",
+      "bridgeFile": "survey/cloud-list-finsupp-lookup-recovered-exact/evidence/GroupedPort.lean",
+      "bridgeSHA256": "092b825d4a400d2dc9221760b371e5375e41699ccb7166f2ef945ef28b2a3e98",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-list-finsupp-lookup-recovered-exact/evidence/ListGetDSupport.lean",
+          "sha256": "8f535a71f61d9b6a6ed1186e212d87acf4874c4b9190c2e040fb8b3345dd0fc8",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CloudListFinsupp.applyLe",
+          "comparison_path": "survey/cloud-list-finsupp-lookup-recovered-exact/evidence/GroupedPort.lean",
+          "comparison_sha256": "092b825d4a400d2dc9221760b371e5375e41699ccb7166f2ef945ef28b2a3e98",
+          "fresh_import_path": "survey/cloud-list-finsupp-lookup-recovered-exact/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "04442c26e69d6cced5af9ace36ce16ed043952aabdf9cd611367b138ff1e7371",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "normalized_type": "∀ {M:Type u} [Zero M] (l:List M)\n    [DecidablePred (fun i=>cleanGetD l i 0≠0)] (n:Nat),\n    l.length≤n→cleanGetD l n 0=0",
+          "fresh_import_report_path": "survey/cloud-list-finsupp-lookup-recovered-exact/evidence/ExactImport-List_toFinsupp_apply_le.log",
+          "fresh_import_report_sha256": "ddc7ca83b5502396670f42dc08177f2baa0a84297c7017fcbe3d0940da180c5b"
+        }
+      }
+    }
+  ]
+}

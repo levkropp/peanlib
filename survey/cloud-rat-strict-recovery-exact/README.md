@@ -1,0 +1,3 @@
+# Full Rat and NNRat strict ordered ring — fresh PA recovery
+
+Actual checked PA positive-factor signed-coordinate cancellation (this receipt) combines with the prior checked arbitrary rational addition order and nonnegative product order receipts, both imported as independently named exact PA roots. Strict positivity uses weak monotonicity plus rational antisymmetry and nonzero factor cancellation; additive reverse order follows the actual PA additive monotonicity and explicit constructor-level signed inverse. Clean native semiring fields include certified rational powers. Both entire native strict ordered ring source types kernel-defeq and fresh typed-let assignments, zero saved axioms, opaque original proof absence and actual PA roots checked. No old proof credit.

@@ -1,0 +1,3 @@
+# Rational Diophantine approximation — fresh exact PA recovery
+
+Full arbitrary rational original statement. Actual arithmetic PA theorem proves cancellation of reduction scale for cross-distance, denominator bound (equal fractions through reduced uniqueness), signed coordinate gap inequalities, signed floor rounding, abs zero and remainder scaling. Native certified rational arithmetic interprets raw rational absolute difference and reciprocal square. Signed Euclidean quotient traces supply floor and negative-floor (ceil) bounds. Actual Replay.arithmetic and Replay.verified roots reached; raw source dependencies disclosed, fresh original type kernel-defeq and typed let, saved axioms zero, opaque original excluded. One exact slot.
