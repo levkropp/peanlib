@@ -1,0 +1,3 @@
+# Exact native list-cycle and swap finite arithmetic proofs
+
+Five complete original declarations independently pass stock Lean 4.33.1 raw kernel definitional equality, saved zero axioms, and fresh raw typed-let; all source dependencies disclosed. The finite list-index certificate carries actual witness extraction for nonrepetition, and the four swap and list-orbit declarations use the additional immutable PA modular and modulus-multiple roots. The arbitrary supplied carrier and original hypotheses are preserved. No original proof used even through opaque values. The verified CycleDomainCore.lean is the separate companion 16-source packet; all other dependencies point to previously published immutable sources.
