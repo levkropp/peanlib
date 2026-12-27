@@ -7,7 +7,7 @@
 <meta name="description" content="Build and replay a Peanis proof with Peanlib. Check PA derivations, exported Lean statements and Mathlib correspondence separately.">
 <link rel="icon" href="peanis.svg?v=6898ad9cece1"><link rel="stylesheet" href="site.css">
 <script defer src="header.js"></script>
-<script defer src="site.js?v=4f141545a50b"></script>
+<script defer src="artifact-storage.js?v=1d8fc5d2866d"></script><script defer src="site.js?v=bfebf3b5646d"></script>
 <link rel="stylesheet" href="observatory.css?v=561efb03bbfa">
 <script defer src="observatory.js?v=97ab6db65401"></script>
 </head>
@@ -173,6 +173,8 @@ node tools/test.mjs</code></pre><button type="button" class="copy">Copy</button>
     </section>
   </article>
 </div>
+<section id="compressed-artifacts"><h2>Compressed proof certificates</h2><p>Some archived linked proof JSON files are stored as an exact-byte compressed artifact. The original logical path and SHA-256 in its receipt remain unchanged. In your Peanlib checkout run:</p><div class="sample"><pre><code>node peanlib.mjs unpack-artifact LOGICAL_PATH NEW_FILE</code></pre></div><p>Download the packed file from its source link, or use the normal source-certificate export command to reconstruct the original proof JSON automatically. Standalone Lean replays remain directly readable. The packed file itself is not a new proof or proof credit.</p><p>Each migrated source link also offers the exact original raw JSON at its pinned historic Git commit. To use a historical generator that directly opens physical proof paths, restore a selected set (or all registered files) into a fresh destination, or explicitly restore raw duplicates in your checkout:</p><div class="sample"><pre><code>node tools/materialize-proof-artifacts.mjs --dest reconstructed LOGICAL_PATH
+node tools/materialize-proof-artifacts.mjs --into-checkout --all</code></pre></div><p>These commands verify the original receipt SHA and never overwrite a different file. The second restores the raw working-tree copies alongside packed files; it is optional and uses additional disk. To reproduce a historical checkout without modifying current sources, use the immutable Git commit shown by the raw archive link.</p></section>
 </main>
 <footer><div class="shell"><span>Peanlib &nbsp;·&nbsp; Peanis v0.0.1 &nbsp;·&nbsp; Lean 4.33.1</span><span>First-order PA &nbsp;/&nbsp; External Lean verification</span></div></footer>
 <noscript>Enable JavaScript for the source map. The README and proof files also work offline without JavaScript.</noscript>

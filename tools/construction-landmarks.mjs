@@ -2,7 +2,7 @@
 // construction of a named mathematical landmark. It is neither definitional
 // source equality nor a bidirectional semantic equivalence.
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {readArtifactBytes} from './environment.mjs'
 import {createHash} from 'node:crypto'
 import {json,here,sha} from './environment.mjs'
 import {assertReceiptRevision,reportReplay,conclusions} from './records.mjs'
@@ -18,7 +18,7 @@ const rawAxioms=['Quot.sound']
 const ax=n=>`'${n}' depends on axioms: [${nativeAxioms.join(', ')}]`
 const zero=n=>`'${n}' does not depend on any axioms`
 const norm=b=>b.toString('utf8').replaceAll('\r\n','\n')
-export function validateConstructionLandmarks(registry,catalog,records=json('sources/landmark-construction-evidence.json'),{readBytes=p=>readFileSync(here(p))}={}){
+export function validateConstructionLandmarks(registry,catalog,records=json('sources/landmark-construction-evidence.json'),{readBytes=p=>readArtifactBytes(p)}={}){
  assert.equal(records.schemaVersion,1);assert.equal(records.mathlibRevision,revision);assert.equal(registry.mathlibRevision,revision)
  assert.ok(Array.isArray(records.entries)&&records.entries.length<=1,'Duplicate or unsupported construction landmark')
  const out=new Map(),get=(p,h)=>{assert.ok(typeof h==='string'&&/^[a-f0-9]{64}$/.test(h));assert.ok(p===base+'landmark-candidate.json'||expectedFiles.includes(p)||support.some(x=>x.path===p),'Unapproved construction artifact path: '+p);const b=readBytes(p);assert.equal(sha(b),h,'Construction artifact hash mismatch: '+p);return b}
