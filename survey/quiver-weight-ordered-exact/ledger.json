@@ -1,0 +1,318 @@
+{
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "Quiver.Path.weight_pos",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "normalizedType": "∀ {f:∀ {i j:V},(i⟶j)→R}(hw:∀ {i j:V}(e:i⟶j),ltCF L 0 (f e))\n    {i j:V}(p:Quiver.Path i j), ltCF L 0 (weightCF f p)",
+      "encodingRoute": "PA-finite-directed-path-ordered-weight-fold",
+      "arithmeticStatement": "Complete original generic directed path weight positivity/nonnegativity under the exact supplied ordered-semiring hypotheses. Actual finite edge label list is read through the checked PA finite index and folded predicate law (shift/unshift); direct order and strict multiplication fields avoid synthesized lattice/CharZero axioms, and original supplied nontriviality proves zero≠one. Native weight exact compiler representation and zero-axiom fuel semantics reused unchanged from published composition. Full original type kernel defeq and independently fresh raw typed-let, source raw propext disclosed, saved zero and opaque original proof exclusion.",
+      "bridge": "Peanlib.QuiverWeightOrdered.exact_weight_pos",
+      "bridgeFile": "survey/quiver-weight-ordered-exact/host/QuiverWeightOrdered.lean",
+      "bridgeSHA256": "daf8d3f91541f928e11a59c7b606100657a937284b4fc0b9345b703a16c6af93",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/CanonicalSupport.lean",
+          "sha256": "b9d287673456a0b10a53aa5f3342fc30a4a6d7dee2ce4e8cd5aa260d92ca209d",
+          "axioms": []
+        },
+        {
+          "path": "survey/quiver-weight-finite-exact/host/QuiverFoldSupport.lean",
+          "sha256": "12b21c293f7546643d65259860e2e2cea00acabda15bda76231d9aeef9f206e7",
+          "axioms": []
+        },
+        {
+          "path": "survey/quiver-weight-finite-exact/host/QuiverWeightFinite.lean",
+          "sha256": "602cfd8f49d5a7a7a695b83607df7aa72c21fa70eb5f0f4ae71eb9c15d5c373d",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.QuiverWeightOrdered.exact_weight_pos",
+          "comparison_path": "survey/quiver-weight-ordered-exact/host/QuiverWeightOrdered.lean",
+          "comparison_sha256": "daf8d3f91541f928e11a59c7b606100657a937284b4fc0b9345b703a16c6af93",
+          "fresh_import_path": "survey/quiver-weight-ordered-exact/host/QuiverWeightOrdered-normalized.lean",
+          "fresh_import_sha256": "634539fc6c0e2641068500744624c69284df9d9207a4fa3aab324a5bb27f6904",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "∀ {f:∀ {i j:V},(i⟶j)→R}(hw:∀ {i j:V}(e:i⟶j),ltCF L 0 (f e))\n    {i j:V}(p:Quiver.Path i j), ltCF L 0 (weightCF f p)",
+          "fresh_import_report_path": "survey/quiver-weight-ordered-exact/host/ExactImport-weight_pos.log",
+          "fresh_import_report_sha256": "ae14c7a7c6c032148f863dcb618bcabb6c37061723abe95b982e3df87400665d"
+        }
+      }
+    },
+    {
+      "source": "Quiver.Path.weight_nonneg",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "normalizedType": "∀ {f:∀ {i j:V},(i⟶j)→R}(hw:∀ {i j:V}(e:i⟶j),leCF L 0 (f e))\n    {i j:V}(p:Quiver.Path i j), leCF L 0 (weightCF f p)",
+      "encodingRoute": "PA-finite-directed-path-ordered-weight-fold",
+      "arithmeticStatement": "Complete original generic directed path weight positivity/nonnegativity under the exact supplied ordered-semiring hypotheses. Actual finite edge label list is read through the checked PA finite index and folded predicate law (shift/unshift); direct order and strict multiplication fields avoid synthesized lattice/CharZero axioms, and original supplied nontriviality proves zero≠one. Native weight exact compiler representation and zero-axiom fuel semantics reused unchanged from published composition. Full original type kernel defeq and independently fresh raw typed-let, source raw propext disclosed, saved zero and opaque original proof exclusion.",
+      "bridge": "Peanlib.QuiverWeightOrdered.exact_weight_nonneg",
+      "bridgeFile": "survey/quiver-weight-ordered-exact/host/QuiverWeightOrdered.lean",
+      "bridgeSHA256": "daf8d3f91541f928e11a59c7b606100657a937284b4fc0b9345b703a16c6af93",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/CanonicalSupport.lean",
+          "sha256": "b9d287673456a0b10a53aa5f3342fc30a4a6d7dee2ce4e8cd5aa260d92ca209d",
+          "axioms": []
+        },
+        {
+          "path": "survey/quiver-weight-finite-exact/host/QuiverFoldSupport.lean",
+          "sha256": "12b21c293f7546643d65259860e2e2cea00acabda15bda76231d9aeef9f206e7",
+          "axioms": []
+        },
+        {
+          "path": "survey/quiver-weight-finite-exact/host/QuiverWeightFinite.lean",
+          "sha256": "602cfd8f49d5a7a7a695b83607df7aa72c21fa70eb5f0f4ae71eb9c15d5c373d",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.QuiverWeightOrdered.exact_weight_nonneg",
+          "comparison_path": "survey/quiver-weight-ordered-exact/host/QuiverWeightOrdered.lean",
+          "comparison_sha256": "daf8d3f91541f928e11a59c7b606100657a937284b4fc0b9345b703a16c6af93",
+          "fresh_import_path": "survey/quiver-weight-ordered-exact/host/QuiverWeightOrdered-normalized.lean",
+          "fresh_import_sha256": "634539fc6c0e2641068500744624c69284df9d9207a4fa3aab324a5bb27f6904",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "∀ {f:∀ {i j:V},(i⟶j)→R}(hw:∀ {i j:V}(e:i⟶j),leCF L 0 (f e))\n    {i j:V}(p:Quiver.Path i j), leCF L 0 (weightCF f p)",
+          "fresh_import_report_path": "survey/quiver-weight-ordered-exact/host/ExactImport-weight_nonneg.log",
+          "fresh_import_report_sha256": "7dbc069b2b1459f626c2e5dc7cd349fe68036ded032bd853dfaba2ed4024cf8d"
+        }
+      }
+    },
+    {
+      "source": "Quiver.Path.weightOfEPs_pos",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "normalizedType": "∀ {f:V→V→R}(hw:∀ i j:V,ltCF L 0 (f i j)){i j:V}(p:Quiver.Path i j), ltCF L 0 (weightOfEPsCF f p)",
+      "encodingRoute": "PA-finite-directed-path-ordered-weight-fold",
+      "arithmeticStatement": "Complete original generic directed path weight positivity/nonnegativity under the exact supplied ordered-semiring hypotheses. Actual finite edge label list is read through the checked PA finite index and folded predicate law (shift/unshift); direct order and strict multiplication fields avoid synthesized lattice/CharZero axioms, and original supplied nontriviality proves zero≠one. Native weight exact compiler representation and zero-axiom fuel semantics reused unchanged from published composition. Full original type kernel defeq and independently fresh raw typed-let, source raw propext disclosed, saved zero and opaque original proof exclusion.",
+      "bridge": "Peanlib.QuiverWeightOrdered.exact_weightOfEPs_pos",
+      "bridgeFile": "survey/quiver-weight-ordered-exact/host/QuiverWeightOrdered.lean",
+      "bridgeSHA256": "daf8d3f91541f928e11a59c7b606100657a937284b4fc0b9345b703a16c6af93",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/CanonicalSupport.lean",
+          "sha256": "b9d287673456a0b10a53aa5f3342fc30a4a6d7dee2ce4e8cd5aa260d92ca209d",
+          "axioms": []
+        },
+        {
+          "path": "survey/quiver-weight-finite-exact/host/QuiverFoldSupport.lean",
+          "sha256": "12b21c293f7546643d65259860e2e2cea00acabda15bda76231d9aeef9f206e7",
+          "axioms": []
+        },
+        {
+          "path": "survey/quiver-weight-finite-exact/host/QuiverWeightFinite.lean",
+          "sha256": "602cfd8f49d5a7a7a695b83607df7aa72c21fa70eb5f0f4ae71eb9c15d5c373d",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.QuiverWeightOrdered.exact_weightOfEPs_pos",
+          "comparison_path": "survey/quiver-weight-ordered-exact/host/QuiverWeightOrdered.lean",
+          "comparison_sha256": "daf8d3f91541f928e11a59c7b606100657a937284b4fc0b9345b703a16c6af93",
+          "fresh_import_path": "survey/quiver-weight-ordered-exact/host/QuiverWeightOrdered-normalized.lean",
+          "fresh_import_sha256": "634539fc6c0e2641068500744624c69284df9d9207a4fa3aab324a5bb27f6904",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "∀ {f:V→V→R}(hw:∀ i j:V,ltCF L 0 (f i j)){i j:V}(p:Quiver.Path i j), ltCF L 0 (weightOfEPsCF f p)",
+          "fresh_import_report_path": "survey/quiver-weight-ordered-exact/host/ExactImport-weightOfEPs_pos.log",
+          "fresh_import_report_sha256": "aa7e40e3191af7a18442c0117ce23a0a93d253ad20262567fd041b8a8f7ffcf9"
+        }
+      }
+    },
+    {
+      "source": "Quiver.Path.weightOfEPs_nonneg",
+      "sourceKind": "theorem",
+      "normalized": true,
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "normalizedType": "∀ {f:V→V→R}(hw:∀ i j:V,leCF L 0 (f i j)){i j:V}(p:Quiver.Path i j), leCF L 0 (weightOfEPsCF f p)",
+      "encodingRoute": "PA-finite-directed-path-ordered-weight-fold",
+      "arithmeticStatement": "Complete original generic directed path weight positivity/nonnegativity under the exact supplied ordered-semiring hypotheses. Actual finite edge label list is read through the checked PA finite index and folded predicate law (shift/unshift); direct order and strict multiplication fields avoid synthesized lattice/CharZero axioms, and original supplied nontriviality proves zero≠one. Native weight exact compiler representation and zero-axiom fuel semantics reused unchanged from published composition. Full original type kernel defeq and independently fresh raw typed-let, source raw propext disclosed, saved zero and opaque original proof exclusion.",
+      "bridge": "Peanlib.QuiverWeightOrdered.exact_weightOfEPs_nonneg",
+      "bridgeFile": "survey/quiver-weight-ordered-exact/host/QuiverWeightOrdered.lean",
+      "bridgeSHA256": "daf8d3f91541f928e11a59c7b606100657a937284b4fc0b9345b703a16c6af93",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+          "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+          "axioms": []
+        },
+        {
+          "path": "survey/list-formperm-pointwise-exact/host/CanonicalSupport.lean",
+          "sha256": "b9d287673456a0b10a53aa5f3342fc30a4a6d7dee2ce4e8cd5aa260d92ca209d",
+          "axioms": []
+        },
+        {
+          "path": "survey/quiver-weight-finite-exact/host/QuiverFoldSupport.lean",
+          "sha256": "12b21c293f7546643d65259860e2e2cea00acabda15bda76231d9aeef9f206e7",
+          "axioms": []
+        },
+        {
+          "path": "survey/quiver-weight-finite-exact/host/QuiverWeightFinite.lean",
+          "sha256": "602cfd8f49d5a7a7a695b83607df7aa72c21fa70eb5f0f4ae71eb9c15d5c373d",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+        "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+        "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+        "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+        "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+        "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.QuiverWeightOrdered.exact_weightOfEPs_nonneg",
+          "comparison_path": "survey/quiver-weight-ordered-exact/host/QuiverWeightOrdered.lean",
+          "comparison_sha256": "daf8d3f91541f928e11a59c7b606100657a937284b4fc0b9345b703a16c6af93",
+          "fresh_import_path": "survey/quiver-weight-ordered-exact/host/QuiverWeightOrdered-normalized.lean",
+          "fresh_import_sha256": "634539fc6c0e2641068500744624c69284df9d9207a4fa3aab324a5bb27f6904",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "normalized": true,
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "source_type_axioms": [
+            "propext"
+          ],
+          "normalized_type": "∀ {f:V→V→R}(hw:∀ i j:V,leCF L 0 (f i j)){i j:V}(p:Quiver.Path i j), leCF L 0 (weightOfEPsCF f p)",
+          "fresh_import_report_path": "survey/quiver-weight-ordered-exact/host/ExactImport-weightOfEPs_nonneg.log",
+          "fresh_import_report_sha256": "84a72025a6638643f7f1b8f6f22ed2b695e2174675fc46b80650cb58aa512d76"
+        }
+      }
+    }
+  ]
+}

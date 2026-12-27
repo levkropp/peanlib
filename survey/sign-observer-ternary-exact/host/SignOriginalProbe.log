@@ -1,0 +1,8 @@
+inductive SignType : Type
+number of parameters: 0
+constructors:
+SignType.zero : SignType
+SignType.neg : SignType
+SignType.pos : SignType
+@SignType.sign : {α : Type u_1} → [Zero α] → [inst : Preorder α] → [DecidableLT α] → α →o SignType
+@sign_eq_zero_iff : ∀ {α : Type u_1} [inst : Zero α] [inst_1 : LinearOrder α] {a : α}, SignType.sign a = 0 ↔ a = 0

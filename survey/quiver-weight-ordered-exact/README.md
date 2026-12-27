@@ -1,0 +1,3 @@
+# Exact finite directed path ordered weights
+
+All four complete original Mathlib weight positivity and nonnegativity statements pass official stock Lean 4.33.1 full raw source defeq, saved zero, actual PA finite index and fold root, independent fresh raw typed-let and opaque original proof exclusion. The raw propext dependency is explicitly disclosed. Direct supplied LinearOrder/PartialOrder/IsStrictOrderedRing fields replace synthesized lattice/CharZero instances. The native finite label list and exact raw weight compiler representation and fuel proof are reused unchanged from published survey/quiver-weight-finite-exact, including original pinned source overlay build provenance.
