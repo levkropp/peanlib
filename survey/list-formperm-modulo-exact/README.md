@@ -1,0 +1,3 @@
+# Exact native finite cycle and fixed-point PA proofs
+
+All four actual full originals match by kernel definitional equality, fresh stock raw typed-let, and saved zero axioms. Both public immutable PA roots are checked, including separately fresh native standalone Replay files and mechanically linked ReplayModulo from verified identical shared prelude, replacing only the two namespace markers. All six audited standalone and linked declarations zero. All original binders including arbitrary carrier and DecidableEq retained. The original permutation equality to identity is proved through finite nil/singleton cases and arithmetic fixed-point obstruction, not extensionality. Source proof dependencies checked through opaque values.
