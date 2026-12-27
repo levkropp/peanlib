@@ -1,0 +1,3 @@
+# Natural cast order via PA finite-prefix transport — exact port
+
+For arbitrary supplied AddMonoidWithOne, PartialOrder, AddLeftMono and ZeroLEOneClass instances, natural cast monotonicity is derived from the actual cast trace on each finite prefix, whose adjacent steps transfer through the checked PA predecessor-bound receipt. Strictness and subsequent comparison laws preserve all original extra CharZero or NeZero assumptions where present. The source proposition is independently kernel matched at its complete original type: raw type and saved proof are zero-axiom, actual PA roots are reached, and the opaque-inclusive dependency traversal excludes the original theorem proof.
