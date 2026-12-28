@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "Int.cast_npow",
+      "sourceKind": "theorem",
+      "mathlibTypeAxioms": [
+        "propext"
+      ],
+      "encodingRoute": "signed-power-parity-cast-pa-invariant",
+      "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"v\",1]]],[\"lt\",[\"v\",0],[\"v\",1]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",4]],[\"iff\",[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",3]],[\"v\",1]],[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]]],[\"and\",[\"=\",[\"v\",3],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]]]]]]",
+      "bridge": "Peanlib.CloudSignedPower.castIntNPower",
+      "bridgeFile": "survey/cloud-signed-power-exact-int_cast_npow/evidence/SignedPowerPort.lean",
+      "bridgeSHA256": "b3e8048ff139fc4c510c4dc3637d8fa900bdba11b54444a882e233f0d1a475c5",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+          "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+          "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+          "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+          "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/IntCastArithmeticPort.lean",
+          "sha256": "7c87b61b5d86a02529e9fa38c42fcf0bec1b2ce5b22c216e79461c11d2ed7ffb",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/PowerCastPort.lean",
+          "sha256": "84976a6659e4795f06f1b4048ed014500bdf2e40be6b02738b512f9dafeaf4d3",
+          "axioms": []
+        }
+      ],
+      "paCertificate": {
+        "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+        "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+        "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+        "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+        "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+        "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.CloudSignedPower.castIntNPower",
+          "comparison_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/SignedPowerPort.lean",
+          "comparison_sha256": "b3e8048ff139fc4c510c4dc3637d8fa900bdba11b54444a882e233f0d1a475c5",
+          "fresh_import_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedFreshNormalized.lean",
+          "fresh_import_sha256": "07bc934b0af4a922f1e566689fa85406c15e2960a025397337869e7a05a21579",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "source_type_axioms": [
+            "propext"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized": true,
+          "normalized_type": "\u2200 (R : Type u) [NonAssocRing R] [Pow R Nat] [NatPowAssoc R]\n    (n : Int), \u2200 m : Nat, ((Int.pow n m : Int) : R)=(n:R)^m",
+          "fresh_import_report_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/ExactImport-Int_cast_npow.log",
+          "fresh_import_report_sha256": "f6a75490aca587dee9f496bc2c0f19ae46a3478c275cedef8a64e76886eb07a0"
+        }
+      },
+      "normalized": true,
+      "normalizedType": "\u2200 (R : Type u) [NonAssocRing R] [Pow R Nat] [NatPowAssoc R]\n    (n : Int), \u2200 m : Nat, ((Int.pow n m : Int) : R)=(n:R)^m"
+    }
+  ]
+}

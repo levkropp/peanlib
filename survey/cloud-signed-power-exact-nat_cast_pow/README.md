@@ -1,0 +1,3 @@
+# Signed and natural power casts via PA predecessor and Euclidean split uniqueness — exact port
+
+Complete original generic carrier hypotheses retained. Joint checked PA predecessor transport and Euclidean quotient/remainder uniqueness justify parity recurrence on every natural exponent and signed power recurrence on every integer base; native finite induction and supplied class arithmetic yield the full cast law. No specialization or arbitrary carrier PA encoding is claimed. Exact original source types are independently audited, with actual PA verified roots, opaque source-proof exclusion, and zero saved theorem axioms.
