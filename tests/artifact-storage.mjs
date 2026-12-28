@@ -13,7 +13,7 @@ for(const protocol of ['file:','https:']){
  const ctx=vm.createContext({document:{getElementById:()=>null,addEventListener:()=>{}},addEventListener:()=>{},location:{protocol}})
  if(existsSync(join(root,'docs/artifact-storage.js')))vm.runInContext(readFileSync(join(root,'docs/artifact-storage.js'),'utf8'),ctx)
  vm.runInContext(readFileSync(join(root,'docs/site.js'),'utf8'),ctx)
- for(const p of [cp,sp]){const e=artifactStorage.entry(p),html=ctx.PeanlibUI.file(p,'Proof');if(e){assert.ok(html.includes(p+'.pnc'));assert.ok(html.includes('guide.html#compressed-artifacts'));assert.ok(html.includes('https://github.com/levkropp/peanlib/blob/'+artifactStorage.manifest.historicRawRevision+'/'+p));assert.throws(()=>readArtifactBytes(p,'0'.repeat(64)))}else assert.ok(!html.includes('.pnc'))}
+ for(const p of [cp,sp]){const e=artifactStorage.entry(p),html=ctx.PeanlibUI.file(p,'Proof');if(e){assert.ok(html.includes(p+'.pnc'));assert.ok(html.includes('guide.html#compressed-artifacts'));const rev=artifactStorage.effectiveRawRevision(p);if(rev)assert.ok(html.includes('https://github.com/levkropp/peanlib/blob/'+rev+'/'+p));else assert.ok(!html.includes('Raw archive'));assert.throws(()=>readArtifactBytes(p,'0'.repeat(64)))}else assert.ok(!html.includes('.pnc'))}
  assert.ok(!ctx.PeanlibUI.file('replays/'+canonical+'.lean','Replay').includes('.pnc'))
 }
 const dir=mkdtempSync(join(tmpdir(),'peanlib-storage-regression-'))

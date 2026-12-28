@@ -398,3 +398,14 @@ The [foundation lock](sources/foundation.json) records the original proof and ta
 Use `node peanlib.mjs pa-link TASK DRAFT NEW_LINKED_JSON IMPORT_DIRECTORY ...` to assemble dependency-minimal ordinary proof rows from checked import packages; drafts refer to the import's `reusableName` via `use`. The linked output is **not** yet a proof of the new theorem: `node peanlib.mjs verify TASK NEW_LINKED_JSON NEW_RESULT_DIRECTORY` runs the normal unchanged task-pinned stock verification. Canonical `use` names continue to work unchanged. The import package is separately audited at current bytes; its saved receipt never authorizes a new proof without the existing checker. The independently verified small direct, granular and semantic imports and a new two-fact PA theorem exercise the ordinary link/verify path; the large formal composed import is not yet an independently verified reusable package. No source coverage changes.
 
 Use `node peanlib.mjs pa-search Goodstein --research` for the documented external formulation and separate metatheoretic references. A landmark research result (including known PA-unprovability) cannot be imported, used as a trusted premise, or counted as a PA proof. The identified universal Goodstein termination statement is distinct from bounded instances or other arithmetic facts that might be individually provable. Standard-model faithfulness alone does not prove PA nonprovability.
+
+### Append compressed proof storage
+
+The storage manifest can append verified PNC4 representations without altering existing receipt or proof identities. First preserve the task, original linked proof, standalone replay, and receipt in an independently read-back evidence packet. The plan contains the packet root and an array of entries, each with the logical proof path, the four original SHA-256 digests, and either an immutable public commit containing the exact original raw proof or an explicit null for materialize-only provenance.
+
+```sh
+node tools/stage-new-artifact-storage.mjs --apply-additive PLAN PLAN_SHA256 BEFORE_MANIFEST_SHA256 > STAGE_REPORT
+node tools/audit-new-artifact-storage.mjs PLAN PLAN_SHA256 BEFORE_MANIFEST BEFORE_MANIFEST_SHA256 STAGE_REPORT
+```
+
+The append tool never removes raw files. It checks original receipt reconstruction, exact raw/packed roundtrips, and manifest compare-and-swap under a lock. The independent audit also accepts a verified packed-only checkout; remove a duplicate raw working-tree file only after preserving its exact original bytes, checking the immutable archive or materialization route, and completing the release checks. A compressed representation grants no proof credit. Reconstruct an archived proof with `node peanlib.mjs unpack-artifact LOGICAL_PATH NEW_FILE`.
