@@ -65,7 +65,7 @@ Within the frozen pinned source inventory v2 (extended policy; v1 historical den
 
 **4739** verified source ports use axiom-free normalized theorems at definitionally equal original types (139 canonical + 4600 supplementary). 4 PA translations await exact comparison. 1 recognized targets await a PA proof. Only exact matches count toward the percentage.
 
-**209** separately verified PA semantic equivalents; each has a complete original proposition equivalence and zero-axiom PA target, but is excluded from the exact-port percentage.
+**210** separately verified PA semantic equivalents; each has a complete original proposition equivalence and zero-axiom PA target, but is excluded from the exact-port percentage.
 <!-- progress:end -->
 
 ### Evidence-aware research scope
