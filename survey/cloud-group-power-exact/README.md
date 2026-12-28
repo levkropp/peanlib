@@ -1,0 +1,4 @@
+# Generic group power and finite commutation
+Full original generic carrier hypotheses retained. Genuine finite power-add, multiplication, rotation, scalar and commute recurrence use the already independently verified PA predecessor/Euclidean split joint root and prior native finite invariant. Existing immutable public PA and support paths are referenced, not duplicated. Only explicitly fresh-verified source names in entries files count; other native candidates absent from those fragments are uncredited.
+
+The root independently stock-recompiled the common source and all three direct fresh original gates: exactly 38 sources passed with raw and saved axioms empty, actual PA roots and transitive opaque source exclusion. The common source retains additional uncredited candidates; only these three exact fragments earn credit. Existing public proof/support paths are reused without duplicate receipts.
