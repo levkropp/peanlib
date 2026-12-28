@@ -1,0 +1,65 @@
+[
+  {
+    "source": "NFA.mem_accepts_reverse",
+    "sourceKind": "theorem",
+    "mathlibTypeAxioms": [],
+    "encodingRoute": "checked-PA-finite-nfa-reverse-path",
+    "arithmeticStatement": "The PA certificate proves finite prefix bounded read and fold index transport. Reconstruct the concrete path from finite-word acceptance using the independently checked finite path bridge; reverse it by native path recursion and reverse twice via direct finite list recursion. Swap original initial and accept states, preserving all original arbitrary carriers and supplied transitions. No set extensionality.",
+    "bridge": "Peanlib.FiniteNFAReverse.reverseAccept",
+    "bridgeFile": "survey/cloud-nfa-reverse-acceptance-exact/host/NFAReverse.lean",
+    "bridgeSHA256": "9c45a833eee5168d008041916297c692e27deeb87a3ba83e48068e0abbf9dd80",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+        "sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/dfa-finite-run/receipt/GroupedPort.lean",
+        "sha256": "5827a7ecfef9b7d8a3bb0086b871f585c5c152cb7e810ad03969eaa967791699",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-nfa-finite-word-path-exact/host/NFAPathDraft.lean",
+        "sha256": "307cf48b6bc4ef9d85af252f3e478d452adc3e27c1ff48ce25095bb5825de783",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/list-sort-insert-core/receipt/evidence.json",
+      "task_path": "survey/finite-data/list-sort-insert-core/receipt/task.json",
+      "proof_path": "survey/finite-data/list-sort-insert-core/receipt/proof.json",
+      "replay_path": "survey/finite-data/list-sort-insert-core/receipt/Replay.lean",
+      "task_sha256": "26482e9adac82d7c6ad14ad68153dbf405d46ee4beddd0cee05a0f1696139452",
+      "proof_sha256": "c55b8afc8c77dae3fd4dd59933697c8455adb54a2e541097a6f410c90b4831c3",
+      "replay_sha256": "a463730d3112869de3f5d086c3277647cf7a58bfeb9d6e64b6f3b96602334e56",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.FiniteNFAReverse.reverseAccept",
+        "comparison_path": "survey/cloud-nfa-reverse-acceptance-exact/host/NFAReverse.lean",
+        "comparison_sha256": "9c45a833eee5168d008041916297c692e27deeb87a3ba83e48068e0abbf9dd80",
+        "fresh_import_path": "survey/cloud-nfa-reverse-acceptance-exact/host/FreshReverseRaw.lean",
+        "fresh_import_sha256": "1cafdba4e2cf2f7c141b2a988fe2403c51f67acbb59c789c29f0b113824bd052",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  }
+]
