@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "mathlibRevision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "entries": [
+    {
+      "source": "Nat.antidiagonal_map_subset_divisorsAntidiagonal_pow",
+      "sourceKind": "theorem",
+      "mathlibTypeAxioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "encodingRoute": "pa-finite-power-antidiagonal-subset-witness",
+      "arithmeticStatement": "PA divisor pair product bounds and exact quotient, strict index and opposing second-component order, swap and base arithmetic; see the immutable task and negative PA export for the exact arithmetic formula.",
+      "bridge": "Peanlib.PowerAnti.powAntiSubset",
+      "bridgeFile": "survey/cloud-power-antidiagonal-exact/host/PowAntiPort.lean",
+      "bridgeSHA256": "4d1a6f0811d9f1c11b2abfae8294317794b6810c7419b6bcb99b677fa629efe9",
+      "bridgeKernelChecked": true,
+      "bridgeAxioms": [],
+      "bridgeDependencies": [
+        {
+          "path": "survey/finite-data/divisors-antidiagonal-finset/scope_divisors_antidiagonal_finset_mem/Replay.lean",
+          "sha256": "adfea453d095b38e7dca10f07cf7a7908b1b56db5fe46bc9f310f9050de05886",
+          "axioms": []
+        },
+        {
+          "path": "survey/finite-data/divisors-antidiagonal-finset/scope_divisors_antidiagonal_finset_mem/FiniteExact.lean",
+          "sha256": "2403b5b1c28982b532607305ac613eef86594944888c7a9fb79aef3cba589ada",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-power-antidiagonal-exact/host/AntiPAReplay.lean",
+          "sha256": "9e8c645652f88bccd40af9992d344eac5960446f23b4e838555cb09c68ec4bee",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-power-antidiagonal-exact/host/AntiArithmetic.lean",
+          "sha256": "bea232acf6d0ae407a95fd82e1faf563f932c402fb494e47d945aaad214a74cc",
+          "axioms": []
+        },
+        {
+          "path": "survey/cloud-power-antidiagonal-exact/host/AntiListExact.lean",
+          "sha256": "3ef8a2a91f1d14993edaf0a67f9ff6a7c2a661b01378cab3f33a3fd6e88b48a4",
+          "axioms": []
+        }
+      ],
+      "normalized": true,
+      "normalizedType": "∀ {q:Nat} (hq:1<q) (k:Nat), ∀ ⦃x:Nat×Nat⦄,\n    x∈(List.Nat.antidiagonal k).map (fun v=>(Nat.pow q v.1,Nat.pow q v.2)) →\n    x∈Peanlib.ScopeListSum.divisorPairList (Nat.pow q k)",
+      "paCertificate": {
+        "evidence_path": "survey/finite-data/divisors-antidiagonal-finset/scope_divisors_antidiagonal_finset_mem/evidence.json",
+        "task_sha256": "723d6caaa044d8c3c9deb8b3deef286351f0ed701e831dae2a0a303639344c8a",
+        "proof_sha256": "563ce1af33bc5c8d2eafe8bb6b02b974696fa58dfbda7b509a60a2894aa57f87",
+        "replay_sha256": "adfea453d095b38e7dca10f07cf7a7908b1b56db5fe46bc9f310f9050de05886",
+        "zero_axiom_declarations": [
+          "Replay.exportedNegative",
+          "Replay.exported",
+          "Replay.verified",
+          "Replay.paProof",
+          "Replay.paSound",
+          "Replay.paConsistent"
+        ],
+        "kernel": true,
+        "standalone": true,
+        "exact_comparison_status": "scope_exact_import_verified",
+        "exact_comparison_test_axioms": [],
+        "exact_import": {
+          "theorem": "Peanlib.PowerAnti.powAntiSubset",
+          "comparison_path": "survey/cloud-power-antidiagonal-exact/host/PowAntiPort.lean",
+          "comparison_sha256": "4d1a6f0811d9f1c11b2abfae8294317794b6810c7419b6bcb99b677fa629efe9",
+          "fresh_import_path": "survey/cloud-power-antidiagonal-exact/host/FreshPowerAnti.lean",
+          "fresh_import_sha256": "b91600465af98639248470a0fa24a1c359799cf7f55377ffcbbc9c9425589206",
+          "kernel": true,
+          "fresh_import": true,
+          "axioms": [],
+          "additional_premises": [],
+          "source_type_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "fresh_check_kind": "kernel_defeq_typed_let",
+          "normalized": true,
+          "normalized_type": "∀ {q:Nat} (hq:1<q) (k:Nat), ∀ ⦃x:Nat×Nat⦄,\n    x∈(List.Nat.antidiagonal k).map (fun v=>(Nat.pow q v.1,Nat.pow q v.2)) →\n    x∈Peanlib.ScopeListSum.divisorPairList (Nat.pow q k)",
+          "fresh_import_report_path": "survey/cloud-power-antidiagonal-exact/host/ExactImport-Nat_antidiagonal_map_subset_divisorsAntidiagonal_pow.log",
+          "fresh_import_report_sha256": "4187abb25f6bc4aab355268afa31a540152c403dd6807e76965248f5eb9f7548"
+        },
+        "task_path": "survey/finite-data/divisors-antidiagonal-finset/scope_divisors_antidiagonal_finset_mem/task.json",
+        "proof_path": "survey/finite-data/divisors-antidiagonal-finset/scope_divisors_antidiagonal_finset_mem/proof.json",
+        "replay_path": "survey/finite-data/divisors-antidiagonal-finset/scope_divisors_antidiagonal_finset_mem/Replay.lean"
+      }
+    }
+  ]
+}
