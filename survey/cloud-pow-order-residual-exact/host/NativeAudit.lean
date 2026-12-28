@@ -1,0 +1,22 @@
+import PowOrderResidual
+#print axioms Peanlib.CloudPowOrderResidual.addIteratedSquareBound
+#print axioms Peanlib.CloudPowOrderResidual.addNegIffCF
+#print axioms Peanlib.CloudPowOrderResidual.addNonposIffCF
+#print axioms Peanlib.CloudPowOrderResidual.addRightNegIffCF
+#print axioms Peanlib.CloudPowOrderResidual.baseLeIffCF
+#print axioms Peanlib.CloudPowOrderResidual.baseLeReflectCF
+#print axioms Peanlib.CloudPowOrderResidual.baseReflectLtCF
+#print axioms Peanlib.CloudPowOrderResidual.exponentLeIffCF
+#print axioms Peanlib.CloudPowOrderResidual.exponentLtIffCF
+#print axioms Peanlib.CloudPowOrderResidual.gtOneIffCF
+#print axioms Peanlib.CloudPowOrderResidual.gtOneLeftCF
+#print axioms Peanlib.CloudPowOrderResidual.iteratedSquareBound
+#print axioms Peanlib.CloudPowOrderResidual.leOneIffCF
+#print axioms Peanlib.CloudPowOrderResidual.leOneRightCF
+#print axioms Peanlib.CloudPowOrderResidual.leftStrictIffCF
+#print axioms Peanlib.CloudPowOrderResidual.ltOneIffCF
+#print axioms Peanlib.CloudPowOrderResidual.ltOneLeftCF
+#print axioms Peanlib.CloudPowOrderResidual.ltOneRightCF
+#print axioms Peanlib.CloudPowOrderResidual.oneLeIffCF
+#print axioms Peanlib.CloudPowOrderResidual.oneLeRightCF
+#print axioms Peanlib.CloudPowOrderResidual.rightStrictIffCF
