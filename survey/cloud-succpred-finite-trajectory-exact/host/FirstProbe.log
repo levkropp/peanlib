@@ -1,0 +1,42 @@
+exists_succ_iterate_iff_le (some true)
+[]
+∀ {α : Type u_1} [inst : Preorder α] [inst_1 : SuccOrder α] [IsSuccArchimedean α] {a b : α},
+  (∃ n, Order.succ^[n] a = b) ↔ a ≤ b
+∀ {α : Type u_1} [inst : Preorder α] [inst_1 : SuccOrder α] [IsSuccArchimedean α] {a b : α},
+  (∃ n, Order.succ^[n] a = b) ↔ a ≤ b
+exists_pred_iterate_iff_le (some true)
+[]
+∀ {α : Type u_1} [inst : Preorder α] [inst_1 : PredOrder α] [IsPredArchimedean α] {a b : α},
+  (∃ n, Order.pred^[n] a = b) ↔ b ≤ a
+∀ {α : Type u_1} [inst : Preorder α] [inst_1 : PredOrder α] [IsPredArchimedean α] {a b : α},
+  (∃ n, Order.pred^[n] a = b) ↔ b ≤ a
+Succ.rec (some true)
+[]
+∀ {α : Type u_1} [inst : Preorder α] [inst_1 : SuccOrder α] [IsSuccArchimedean α] {m : α} {P : (n : α) → m ≤ n → Prop},
+  P m ⋯ → (∀ (n : α) (hmn : m ≤ n), P n hmn → P (Order.succ n) ⋯) → ∀ ⦃n : α⦄ (hmn : m ≤ n), P n hmn
+∀ {α : Type u_1} [inst : Preorder α] [inst_1 : SuccOrder α] [IsSuccArchimedean α] {m : α} {P : (n : α) → m ≤ n → Prop},
+  P m ⋯ → (∀ (n : α) (h : m ≤ n), P n h → P (Order.succ n) ⋯) → ∀ ⦃n : α⦄ (h : m ≤ n), P n h
+Succ.rec_iff (some true)
+[]
+∀ {α : Type u_1} [inst : Preorder α] [inst_1 : SuccOrder α] [IsSuccArchimedean α] {p : α → Prop},
+  (∀ (a : α), p a ↔ p (Order.succ a)) → ∀ {a b : α}, a ≤ b → (p a ↔ p b)
+∀ {α : Type u_1} [inst : Preorder α] [inst_1 : SuccOrder α] [IsSuccArchimedean α] {p : α → Prop},
+  (∀ (a : α), p a ↔ p (Order.succ a)) → ∀ {a b : α}, a ≤ b → (p a ↔ p b)
+le_total_of_codirected (some true)
+[]
+∀ {α : Type u_1} [inst : Preorder α] [inst_1 : SuccOrder α] [IsSuccArchimedean α] {r v₁ v₂ : α},
+  r ≤ v₁ → r ≤ v₂ → v₁ ≤ v₂ ∨ v₂ ≤ v₁
+∀ {α : Type u_1} [inst : Preorder α] [inst_1 : SuccOrder α] [IsSuccArchimedean α] {r v₁ v₂ : α},
+  r ≤ v₁ → r ≤ v₂ → v₁ ≤ v₂ ∨ v₂ ≤ v₁
+Succ.rec_linear (some true)
+["propext"]
+∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : SuccOrder α] [IsSuccArchimedean α] {p : α → Prop},
+  (∀ (a : α), p a ↔ p (Order.succ a)) → ∀ (a b : α), p a ↔ p b
+∀ {α : Type u_1} [ord : LinearOrder α] [inst : SuccOrder α] [IsSuccArchimedean α] {p : α → Prop},
+  (∀ (a : α), p a ↔ p (Order.succ a)) → ∀ (a b : α), p a ↔ p b
+Succ.rec_bot (some true)
+[]
+∀ {α : Type u_1} [inst : Preorder α] [inst_1 : OrderBot α] [inst_2 : SuccOrder α] [IsSuccArchimedean α] (p : α → Prop),
+  p ⊥ → (∀ (a : α), p a → p (Order.succ a)) → ∀ (a : α), p a
+∀ {α : Type u_1} [inst : Preorder α] [inst_1 : OrderBot α] [inst_2 : SuccOrder α] [IsSuccArchimedean α] (p : α → Prop),
+  p ⊥ → (∀ (a : α), p a → p (Order.succ a)) → ∀ (a : α), p a
