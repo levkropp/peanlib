@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict'
-import {loadCatalog} from '../survey/catalog.mjs'
 import {supplementalCoverage,combinedCoverage,auditExactMode,normalizedTypeForDeclaration,explicitNumericSourceReference} from '../tools/scope-coverage.mjs'
 import {json,read,sha} from '../tools/environment.mjs'
 import {sourceName} from '../survey/bridges.mjs'
@@ -41,8 +40,9 @@ for(const bad of [
  privateBody.replace('env.find? proof','env.find? wrong')
 ])assert.equal(explicitNumericSourceReference(bad,privateName,privateProof),false)
 
-const catalog=loadCatalog(), empty=new Map(), ledger=json('sources/scope-evidence.json')
-const base=supplementalCoverage(catalog,empty,empty,ledger),first=base.exact[0]
+const data=inventory(), {catalog,summary}=data, empty=new Map(), ledger=json('sources/scope-evidence.json')
+// inventory() audits all supplementary rows before applying canonical filters.
+const base=data.supplemental,first=base.exact[0]
 // Sharing an already audited physical receipt must not bypass another
 // source's own hash assertions or let it substitute an artifact path.
 const shared=Map.groupBy(ledger.entries.filter(e=>e.paCertificate?.exact_import),e=>{
@@ -143,7 +143,7 @@ const legacy=ledger.entries.find(r=>r.paCertificate?.exact_import&&!r.normalized
 auditExactMode(legacy,read(legacy.paCertificate.exact_import.comparison_path),read(legacy.paCertificate.exact_import.fresh_import_path))
 // Promoting a source name into the canonical ledger grows the grammar count,
 // never the combined count: a theorem is one source slot.
-// The full ledger is already audited above and again through inventory() below.
+// The full ledger is already audited once by inventory() above.
 // Exercise local promotion/pending invariants on the exact checked source under
 // mutation rather than re-auditing thousands of unrelated certificates each time.
 const focused={...ledger,entries:[ledger.entries.find(r=>r.source===first.name)]}
@@ -172,7 +172,6 @@ assert.equal(after.totalAwaitingMatch,before.totalAwaitingMatch-1)
 assert.equal(after.totalDirectAwaitingProof,0)
 assert.equal(priorTranslation.get(first.name),'prior-PA-certificate')
 assert.equal(combinedCoverage(sameTarget,empty,empty,unported).totalDirectAwaitingProof,0)
-const data=inventory(),{summary}=data
 for(const port of data.supplemental.exact){const hit=lookup(data,port.name);assert.equal(hit.state,'verified');assert.equal(hit.supplemental,true);assert.deepEqual(hit.exact.axioms,[]);assert.equal(hit.exact.freshImport,true);if(port.exact.normalized){
  assert.equal(hit.exact.normalized,true);assert.equal(hit.exact.view,port.exact.normalized_type)
  assert.equal(hit.exact.freshCheckKind,'kernel_defeq_typed_let')
