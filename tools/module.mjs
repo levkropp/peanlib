@@ -50,17 +50,20 @@ const release=join(peanis,'.lake','build','lib','lean')
 const outputFiles=['Peanlib.lean','Check.lean','Peanlib.olean','lean-toolchain','module.json',
   'task.json','proof.json','evidence.json','Replay.lean','AsMathlib.lean','CheckImport.lean','AsMathlib.olean']
 
-export function selectRows(selection,result,survey=inventory()){
+export function selectRows(selection,result,survey){
   assert.ok(Array.isArray(selection)&&selection.every(n=>typeof n==='string'&&n.length),'Use a list of lemma IDs')
   assert.ok(selection.length||result,'Choose one or more lemmas or supply a pinned draft')
-  const available=new Set(names()),matches=new Map([...survey.compared.values()].map(s=>[s.id,s]))
-  const ids=selection.map(n=>survey.compared.get(n)?.id??n)
+  // Only named selections can resolve Mathlib comparison aliases.
+  const data=selection.length?survey??inventory():undefined
+  const compared=selection.length?data.compared:new Map()
+  const available=new Set(names()),matches=new Map([...compared.values()].map(s=>[s.id,s]))
+  const ids=selection.map(n=>compared.get(n)?.id??n)
   assert.equal(new Set(ids).size,ids.length,'Repeated lemma in module')
   for(const id of ids)assert.ok(available.has(id),'Unknown or unverified PA lemma '+id)
   const selected=ids.map(id=>{
     const evidence=receipt(id),hit=matches.get(id)
     if(!hit)return {id,evidence,...replayParts(id)}
-    const prepared=bridge(survey.all.get(hit.name),id)
+    const prepared=bridge(data.all.get(hit.name),id)
     assert.equal(sha(prepared.code),hit.bridge)
     assert.equal(prepared.task,hit.task)
     assert.equal(prepared.replay,hit.replay)
@@ -164,7 +167,7 @@ function checkedView(view,put,lean,dir,linked,inline){
 // The only additional path for a linked module is the pinned release.
 // In either case a second Lean process must successfully import the
 // generated .olean and audit the theorems by their public names.
-export function compileModule(selection,{directory,linked=false,result,survey=inventory(),mathlib,sourceCertificate}={}){
+export function compileModule(selection,{directory,linked=false,result,survey,mathlib,sourceCertificate}={}){
   if(sourceCertificate){
     assert.ok(result?.ok&&result.kernel&&result.summary.standalone&&sourceCertificate.newKernelCheck&&!sourceCertificate.exactHostIncluded,'Expected freshly checked source certificate')
     assert.equal(mathlib,undefined,'Source-certificate modules cannot silently claim archived Mathlib host aliases')
@@ -172,8 +175,12 @@ export function compileModule(selection,{directory,linked=false,result,survey=in
   }
   leanPin()
   if(linked)checkerPin()
-  const rows=selectRows(selection,result,survey)
-  const view=mathlib===undefined?null:viewSources(rows,mathlib,survey)
+  assert.ok(Array.isArray(selection)&&selection.every(n=>typeof n==='string'&&n.length),'Use a list of lemma IDs')
+  // Retain the full audit for names, Mathlib views and source certificates.
+  // A fresh submission with no names does not consult the comparison map.
+  const data=selection.length||mathlib!==undefined||sourceCertificate!==undefined?survey??inventory():undefined
+  const rows=selectRows(selection,result,data)
+  const view=mathlib===undefined?null:viewSources(rows,mathlib,data)
   const {source,check,components,declarations}=makeSources(rows,linked)
   let dir
   if(directory!==undefined){

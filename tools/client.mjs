@@ -156,7 +156,9 @@ export function client(){
         // Keep that separate assembler on its exact supported schema.
         const result=selected?.result??(args.linearTask?await linear(args.linearTask,{receiptMode:'legacy'}):task?await engine().verify(task,draft,{receiptMode:'legacy'}):undefined)
         if(result&&!result.ok)return result
-        return compileModule(args.names??[],{result,survey:progress(),mathlib:args.mathlib,sourceCertificate:selected?.sourceCertificate})
+        const names=args.names??[]
+        const survey=names.length||args.mathlib!==undefined||selected!==undefined?progress():undefined
+        return compileModule(names,{result,survey,mathlib:args.mathlib,sourceCertificate:selected?.sourceCertificate})
       }
       case 'peanlib_verify':
       case 'peanlib_emit':{

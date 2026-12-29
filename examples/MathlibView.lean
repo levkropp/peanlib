@@ -9,7 +9,10 @@ example (n : Nat) : Odd n ↔ n % 2 = 1 := nat_odd_iff n
 example : Nat.Prime 2 := nat_prime_two
 example (a b : Nat) : Nat.dist a b = Nat.dist b a := nat_dist_comm a b
 example : Nat.totient 2 = 1 := nat_totient_two
-example (n : Nat) : Nat.multichoose n 1 = n := nat_multichoose_one_right n
+-- The kernel-checked normalized spelling uses a separately defined recursive
+-- function. The elaborator needs full transparency to recover this exact type.
+example (n : Nat) : Nat.multichoose n 1 = n := by
+  with_unfolding_all exact nat_multichoose_one_right n
 
 #print axioms Peanlib.AsMathlib.nat_odd_iff
 #print axioms Peanlib.AsMathlib.nat_prime_two
