@@ -1,0 +1,5 @@
+# Exact finite multinomial representatives
+
+Three full original Mathlib source declarations are checked against the earlier independently replayable PA multinomial beta-trace balance certificate: empty, singleton and the two-element binomial closed form. The arbitrary carrier and original functions are retained; the two-element statement retains its original DecidableEq and distinctness hypothesis. The computation uses the actual finite list representatives, the checked PA factorial product and recursive choice balance, and exact quotient uniqueness. The fresh separate Lean kernel check rejects original-source proof reuse and requires the actual PA verified derivation and negative export transitively.
+
+The original types depend on propext and Quot.sound; the saved normalized declarations are axiom-free and the exact original types pass a fresh kernel typed-let check. General Finset multinomial positivity, balance and cons were investigated but are not credited here: literal nominal Finset, map and quotient folds were not replaced by a definitionally equal axiom-free type. That representation remains separate work.
