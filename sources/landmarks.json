@@ -1482,17 +1482,21 @@
       "formulation": "external-formalized",
       "strength": "known-unprovable",
       "names": [],
-      "note": "Peanis proves consistency of its PA calculus externally in Lean (and rejects every certificate for false). Foundation separately formulates the standard first-order consistency sentence and proves its unprovability conditional on consistency. Peanis's self-checker is second-order; a checked Peanis first-order encoding/bridge to Con(PA) is still pending. Neither the external proof nor this statement is a PA derivation.",
+      "note": "Peanis's first-order, number-coded checker consistency sentence is machine-formalized. A checked IΣ₁ proof bridge to canonical Foundation Con(PA) gives an external stock Lean proof that this exact sentence is unprovable in Peanis PA (Gödel II). The proof uses Lean's three standard host axioms, with no custom axioms. The separate standard-model checker consistency proof is not a PA proof of its own consistency.",
       "acl2": false,
       "nqthm": false,
       "externalLinks": [
         {
-          "label": "Foundation: consistency in the standard natural-number model",
-          "url": "https://github.com/FormalizedFormalLogic/Foundation/blob/7c74089c2442ee211abfa1e2dd5a75091800f57b/Foundation/FirstOrder/Bootstrapping/Consistency.lean#L70-L73"
+          "label": "Foundation: consistency predicate",
+          "url": "https://github.com/FormalizedFormalLogic/Foundation/blob/89dd1fd6292803770184e2ba6c4dc6af65bcbef9/Foundation/FirstOrder/Incompleteness/Consistency.lean"
         },
         {
           "label": "Foundation: second incompleteness theorem",
-          "url": "https://github.com/FormalizedFormalLogic/Foundation/blob/7c74089c2442ee211abfa1e2dd5a75091800f57b/Foundation/FirstOrder/Incompleteness/Second.lean#L15-L19"
+          "url": "https://github.com/FormalizedFormalLogic/Foundation/blob/89dd1fd6292803770184e2ba6c4dc6af65bcbef9/Foundation/FirstOrder/Incompleteness/Second.lean"
+        },
+        {
+          "label": "Foundation: concrete PA definability",
+          "url": "https://github.com/FormalizedFormalLogic/Foundation/blob/89dd1fd6292803770184e2ba6c4dc6af65bcbef9/Foundation/FirstOrder/Incompleteness/Definability.lean"
         }
       ],
       "evidenceLinks": [
@@ -1501,8 +1505,12 @@
           "url": "https://github.com/levkropp/peanis/blob/eeb77c79c5cb80abfa709301af9cc02f0c346081/Peanis/Correctness.lean#L167-L171"
         },
         {
-          "label": "Peanis: self-checker is second-order",
-          "url": "https://github.com/levkropp/peanis/blob/eeb77c79c5cb80abfa709301af9cc02f0c346081/Peanis/Self/Scope.lean#L8-L9"
+          "label": "Peanis: machine-checked internal consistency bridge and unprovability",
+          "url": "https://github.com/levkropp/peanis/blob/3aad710d6adc61024c0ed56ff0d55c5e511d7b24/formalization/conpa/bridge-src/PeanisBridge/TraceGodelII.lean#L45-L70"
+        },
+        {
+          "label": "Peanis: complete replay and theorem provenance",
+          "url": "https://github.com/levkropp/peanis/blob/3aad710d6adc61024c0ed56ff0d55c5e511d7b24/formalization/conpa/README.md"
         },
         {
           "label": "Gödel incompleteness overview",
@@ -1510,8 +1518,8 @@
         }
       ],
       "formulationLink": {
-        "label": "Foundation: first-order consistency sentence and semantics",
-        "url": "https://github.com/FormalizedFormalLogic/Foundation/blob/7c74089c2442ee211abfa1e2dd5a75091800f57b/Foundation/FirstOrder/Bootstrapping/Consistency.lean#L31-L37"
+        "label": "Peanis: checked literal first-order consistency sentence",
+        "url": "https://github.com/levkropp/peanis/blob/3aad710d6adc61024c0ed56ff0d55c5e511d7b24/formalization/conpa/bridge-src/Peanis/Self/FirstOrderTrace.lean#L188"
       }
     },
     {
