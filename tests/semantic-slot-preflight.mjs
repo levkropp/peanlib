@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {readSemanticSourceIndex,semanticAppendPreflight} from '../tools/semantic-slot-preflight.mjs';
+const root=process.cwd(),s=readSemanticSourceIndex(root),a='Nat.prime_nth_prime',b='Nat.add_two_le_nth_prime';
+const hit=semanticAppendPreflight(root,[a,b],{expectedRegistrySHA256:s.registrySHA256});assert.equal(hit.ok,false);assert.deepEqual(hit.alreadyRegistered.map(r=>r.source),[a,b]);
+assert.match(hit.alreadyRegistered[0].recordPath,/prime-nth-primality-semantic/);assert.match(hit.alreadyRegistered[1].recordPath,/prime-nth-lower-bound-semantic/);
+const raw=x=>JSON.parse(readFileSync(resolve(root,x.recordPath)));assert.equal(raw(hit.alreadyRegistered[0]).paSha256.proof,raw(hit.alreadyRegistered[1]).paSha256.proof);assert.notEqual(a,b);
+assert.equal(semanticAppendPreflight(root,['pa_only_unregistered_test']).ok,true);
+assert.equal(semanticAppendPreflight(root,['pa_only_unregistered_test','pa_only_unregistered_test']).ok,false);
+assert.throws(()=>semanticAppendPreflight(root,[a],{expectedRegistrySHA256:'0'.repeat(64)}));
+console.log('Semantic preflight catches existing source slots and stale registry hashes; distinct shared-receipt sources remain legal.');
