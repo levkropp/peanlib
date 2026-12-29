@@ -409,3 +409,10 @@ node tools/audit-new-artifact-storage.mjs PLAN PLAN_SHA256 BEFORE_MANIFEST BEFOR
 ```
 
 The append tool never removes raw files. It checks original receipt reconstruction, exact raw/packed roundtrips, and manifest compare-and-swap under a lock. The independent audit also accepts a verified packed-only checkout; remove a duplicate raw working-tree file only after preserving its exact original bytes, checking the immutable archive or materialization route, and completing the release checks. A compressed representation grants no proof credit. Reconstruct an archived proof with `node peanlib.mjs unpack-artifact LOGICAL_PATH NEW_FILE`.
+
+## License
+
+Peanlib is licensed under the [Apache License, Version 2.0](LICENSE).
+Material derived from Mathlib and other upstream projects retains its original
+licenses and attribution notices. See [upstream notices](NOTICE) and the
+[original Mathlib license](sources/MATHLIB-LICENSE).
