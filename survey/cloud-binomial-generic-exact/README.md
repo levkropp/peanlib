@@ -1,0 +1,7 @@
+# Binomial theorem over the full original algebraic structures
+
+All eight original Mathlib declarations (commuting elements in arbitrary semirings, antidiagonal scalar version, commutative semirings, signed commutative rings) have fresh stock exact source-type checks with axiom-free saved proofs. The actual checked PA natural Pascal recurrence from the canonical Peanlib receipt is used in each coefficient step. Finite range and antidiagonal folds, cast addition, power recursion and signed-ring identities are proved from supplied operations and class fields. Actual original source proof reuse is rejected transitively. The original type-level dependencies propext, Quot.sound and Classical.choice are disclosed independently; the saved normalized proofs have no axioms.
+
+This is a PA-certified finite natural coefficient recurrence with axiom-free native arbitrary-carrier algebraic transport, not a claim of PA encoding an arbitrary semiring or ring. No source type hypothesis is strengthened or specialized. The normalized declarations and exact types are checked afresh by the original kernel.
+
+The weighted sum and weighted product Pascal splits are also exact for the full original NonAssocSemiring and CommMonoid respectively, both range and antidiagonal forms. The PA coefficient recurrence supplies the split and symmetry; actual native finite folds and supplied class fields give the algebraic transport.
