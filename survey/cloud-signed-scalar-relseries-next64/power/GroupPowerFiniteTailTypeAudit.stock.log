@@ -1,0 +1,44 @@
+@pow_natAbs_eq_one : ∀ {G : Type u_1} [inst : Group G] {a : G} {n : ℤ}, a ^ n.natAbs = 1 ↔ a ^ n = 1
+@Peanlib.CloudGroupPowerFiniteTail.natAbsPowerOne : ∀ {G : Type u_1} [g : Group G] {a : G} {n : ℤ},
+  a ^ n.natAbs = 1 ↔ a ^ n = 1
+'Peanlib.CloudGroupPowerFiniteTail.natAbsPowerOne' does not depend on any axioms
+["propext"]
+@mul_zpow_mul : ∀ {G : Type u_1} [inst : Group G] (a b : G) (n : ℤ), (a * b) ^ n * a = a * (b * a) ^ n
+@Peanlib.CloudGroupPowerFiniteTail.rotateSignedPower : ∀ {G : Type u_1} [g : Group G] (a b : G) (n : ℤ),
+  (a * b) ^ n * a = a * (b * a) ^ n
+'Peanlib.CloudGroupPowerFiniteTail.rotateSignedPower' does not depend on any axioms
+[]
+@zpow_induction_left : ∀ {G : Type u_1} [inst : Group G] {g : G} {P : G → Prop},
+  P 1 → (∀ (a : G), P a → P (g * a)) → (∀ (a : G), P a → P (g⁻¹ * a)) → ∀ (n : ℤ), P (g ^ n)
+@Peanlib.CloudGroupPowerFiniteTail.signedInductionLeft : ∀ {G : Type u_1} [g : Group G] {a : G} {P : G → Prop},
+  P 1 → (∀ (x : G), P x → P (a * x)) → (∀ (x : G), P x → P (a⁻¹ * x)) → ∀ (n : ℤ), P (a ^ n)
+'Peanlib.CloudGroupPowerFiniteTail.signedInductionLeft' does not depend on any axioms
+["propext"]
+@zpow_induction_right : ∀ {G : Type u_1} [inst : Group G] {g : G} {P : G → Prop},
+  P 1 → (∀ (a : G), P a → P (a * g)) → (∀ (a : G), P a → P (a * g⁻¹)) → ∀ (n : ℤ), P (g ^ n)
+@Peanlib.CloudGroupPowerFiniteTail.signedInductionRight : ∀ {G : Type u_1} [g : Group G] {a : G} {P : G → Prop},
+  P 1 → (∀ (x : G), P x → P (x * a)) → (∀ (x : G), P x → P (x * a⁻¹)) → ∀ (n : ℤ), P (a ^ n)
+'Peanlib.CloudGroupPowerFiniteTail.signedInductionRight' does not depend on any axioms
+["propext"]
+@natAbs_nsmul_eq_zero : ∀ {G : Type u_1} [inst : AddGroup G] {a : G} {n : ℤ}, n.natAbs • a = 0 ↔ n • a = 0
+@Peanlib.CloudGroupPowerFiniteTail.natAbsScalarZero : ∀ {G : Type u_1} [g : AddGroup G] {a : G} {n : ℤ},
+  n.natAbs • a = 0 ↔ n • a = 0
+'Peanlib.CloudGroupPowerFiniteTail.natAbsScalarZero' does not depend on any axioms
+["propext"]
+@add_zsmul_add : ∀ {G : Type u_1} [inst : AddGroup G] (a b : G) (n : ℤ), n • (a + b) + a = a + n • (b + a)
+@Peanlib.CloudGroupPowerFiniteTail.rotateSignedScalar : ∀ {G : Type u_1} [g : AddGroup G] (a b : G) (n : ℤ),
+  n • (a + b) + a = a + n • (b + a)
+'Peanlib.CloudGroupPowerFiniteTail.rotateSignedScalar' does not depend on any axioms
+[]
+@zsmul_induction_left : ∀ {G : Type u_1} [inst : AddGroup G] {g : G} {P : G → Prop},
+  P 0 → (∀ (a : G), P a → P (g + a)) → (∀ (a : G), P a → P (-g + a)) → ∀ (n : ℤ), P (n • g)
+@Peanlib.CloudGroupPowerFiniteTail.signedScalarInductionLeft : ∀ {G : Type u_1} [g : AddGroup G] {a : G} {P : G → Prop},
+  P 0 → (∀ (x : G), P x → P (a + x)) → (∀ (x : G), P x → P (-a + x)) → ∀ (n : ℤ), P (n • a)
+'Peanlib.CloudGroupPowerFiniteTail.signedScalarInductionLeft' does not depend on any axioms
+["propext"]
+@zsmul_induction_right : ∀ {G : Type u_1} [inst : AddGroup G] {g : G} {P : G → Prop},
+  P 0 → (∀ (a : G), P a → P (a + g)) → (∀ (a : G), P a → P (a + -g)) → ∀ (n : ℤ), P (n • g)
+@Peanlib.CloudGroupPowerFiniteTail.signedScalarInductionRight : ∀ {G : Type u_1} [g : AddGroup G] {a : G}
+  {P : G → Prop}, P 0 → (∀ (x : G), P x → P (x + a)) → (∀ (x : G), P x → P (x + -a)) → ∀ (n : ℤ), P (n • a)
+'Peanlib.CloudGroupPowerFiniteTail.signedScalarInductionRight' does not depend on any axioms
+["propext"]

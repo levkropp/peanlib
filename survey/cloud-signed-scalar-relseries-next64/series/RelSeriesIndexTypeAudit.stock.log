@@ -1,0 +1,12 @@
+@RelSeries.eraseLast_last_rel_last : ∀ {α : Type u_1} {r : SetRel α α} (p : RelSeries r),
+  p.length ≠ 0 → (p.eraseLast.last, p.last) ∈ r
+@Peanlib.CloudRelSeriesIndex.eraseLastStep : ∀ {α : Type u_1} {r : SetRel α α} (p : RelSeries r),
+  p.length ≠ 0 → (p.eraseLast.last, p.last) ∈ r
+'Peanlib.CloudRelSeriesIndex.eraseLastStep' does not depend on any axioms
+[]
+@RelSeries.last_drop : ∀ {α : Type u_1} {r : SetRel α α} (p : RelSeries r) (i : Fin (p.length + 1)),
+  (p.drop i).last = p.last
+@Peanlib.CloudRelSeriesIndex.lastDropNormalized : ∀ {α : Type u_1} {r : SetRel α α} (p : RelSeries r)
+  (i : Fin (p.length + 1)), p.toFun ⟨p.length - ↑i + ↑i, ⋯⟩ = p.last
+'Peanlib.CloudRelSeriesIndex.lastDropNormalized' does not depend on any axioms
+["propext","Classical.choice","Quot.sound"]

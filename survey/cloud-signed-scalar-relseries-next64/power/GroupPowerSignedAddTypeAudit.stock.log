@@ -1,0 +1,59 @@
+@pow_sub : ∀ {G : Type u_1} [inst : Group G] (a : G) {m n : ℕ}, n ≤ m → a ^ (m - n) = a ^ m * (a ^ n)⁻¹
+@Peanlib.CloudGroupPowerSignedAdd.powSubNat : ∀ {G : Type u_1} [g : Group G] (a : G) {m n : ℕ},
+  n ≤ m → a ^ (m - n) = a ^ m * (a ^ n)⁻¹
+'Peanlib.CloudGroupPowerSignedAdd.powSubNat' does not depend on any axioms
+["propext"]
+@inv_pow_sub : ∀ {G : Type u_1} [inst : Group G] (a : G) {m n : ℕ}, n ≤ m → a⁻¹ ^ (m - n) = (a ^ m)⁻¹ * a ^ n
+@Peanlib.CloudGroupPowerSignedAdd.invPowSubNat : ∀ {G : Type u_1} [g : Group G] (a : G) {m n : ℕ},
+  n ≤ m → a⁻¹ ^ (m - n) = (a ^ m)⁻¹ * a ^ n
+'Peanlib.CloudGroupPowerSignedAdd.invPowSubNat' does not depend on any axioms
+["propext"]
+@zpow_add : ∀ {G : Type u_1} [inst : Group G] (a : G) (m n : ℤ), a ^ (m + n) = a ^ m * a ^ n
+@Peanlib.CloudGroupPowerSignedAdd.signedAddPower : ∀ {G : Type u_1} [g : Group G] (a : G) (m n : ℤ),
+  a ^ (m + n) = a ^ m * a ^ n
+'Peanlib.CloudGroupPowerSignedAdd.signedAddPower' does not depend on any axioms
+[]
+@zpow_sub : ∀ {G : Type u_1} [inst : Group G] (a : G) (m n : ℤ), a ^ (m - n) = a ^ m * (a ^ n)⁻¹
+@Peanlib.CloudGroupPowerSignedAdd.signedSubPower : ∀ {G : Type u_1} [g : Group G] (a : G) (m n : ℤ),
+  a ^ (m - n) = a ^ m * (a ^ n)⁻¹
+'Peanlib.CloudGroupPowerSignedAdd.signedSubPower' does not depend on any axioms
+["propext"]
+@zpow_add_one : ∀ {G : Type u_1} [inst : Group G] (a : G) (n : ℤ), a ^ (n + 1) = a ^ n * a
+@Peanlib.CloudGroupPowerSignedAdd.signedAddOne : ∀ {G : Type u_1} [g : Group G] (a : G) (n : ℤ), a ^ (n + 1) = a ^ n * a
+'Peanlib.CloudGroupPowerSignedAdd.signedAddOne' does not depend on any axioms
+[]
+@zpow_one_add : ∀ {G : Type u_1} [inst : Group G] (a : G) (n : ℤ), a ^ (1 + n) = a * a ^ n
+@Peanlib.CloudGroupPowerSignedAdd.signedOneAdd : ∀ {G : Type u_1} [g : Group G] (a : G) (n : ℤ), a ^ (1 + n) = a * a ^ n
+'Peanlib.CloudGroupPowerSignedAdd.signedOneAdd' does not depend on any axioms
+[]
+@zpow_mul_comm : ∀ {G : Type u_1} [inst : Group G] (a : G) (m n : ℤ), a ^ m * a ^ n = a ^ n * a ^ m
+@Peanlib.CloudGroupPowerSignedAdd.signedMulComm : ∀ {G : Type u_1} [g : Group G] (a : G) (m n : ℤ),
+  a ^ m * a ^ n = a ^ n * a ^ m
+'Peanlib.CloudGroupPowerSignedAdd.signedMulComm' does not depend on any axioms
+[]
+@mul_zpow_self : ∀ {G : Type u_1} [inst : Group G] (a : G) (n : ℤ), a ^ n * a = a ^ (n + 1)
+@Peanlib.CloudGroupPowerSignedAdd.mulZpowSelf : ∀ {G : Type u_1} [g : Group G] (a : G) (n : ℤ), a ^ n * a = a ^ (n + 1)
+'Peanlib.CloudGroupPowerSignedAdd.mulZpowSelf' does not depend on any axioms
+[]
+@mul_self_zpow : ∀ {G : Type u_1} [inst : Group G] (a : G) (n : ℤ), a * a ^ n = a ^ (n + 1)
+@Peanlib.CloudGroupPowerSignedAdd.mulSelfZpow : ∀ {G : Type u_1} [g : Group G] (a : G) (n : ℤ), a * a ^ n = a ^ (n + 1)
+'Peanlib.CloudGroupPowerSignedAdd.mulSelfZpow' does not depend on any axioms
+[]
+@zpow_sub_one : ∀ {G : Type u_1} [inst : Group G] (a : G) (n : ℤ), a ^ (n - 1) = a ^ n * a⁻¹
+@Peanlib.CloudGroupPowerSignedAdd.signedSubOne : ∀ {G : Type u_1} [g : Group G] (a : G) (n : ℤ),
+  a ^ (n - 1) = a ^ n * a⁻¹
+'Peanlib.CloudGroupPowerSignedAdd.signedSubOne' does not depend on any axioms
+["propext"]
+@zpow_natCast_sub_natCast : ∀ {G : Type u_1} [inst : Group G] (a : G) (m n : ℕ), a ^ (↑m - ↑n) = a ^ m / a ^ n
+@Peanlib.CloudGroupPowerSignedAdd.castSubPower : ∀ {G : Type u_1} [g : Group G] (a : G) (m n : ℕ),
+  a ^ (↑m - ↑n) = a ^ m / a ^ n
+'Peanlib.CloudGroupPowerSignedAdd.castSubPower' does not depend on any axioms
+[]
+@zpow_natCast_sub_one : ∀ {G : Type u_1} [inst : Group G] (a : G) (n : ℕ), a ^ (↑n - 1) = a ^ n / a
+@Peanlib.CloudGroupPowerSignedAdd.castSubOne : ∀ {G : Type u_1} [g : Group G] (a : G) (n : ℕ), a ^ (↑n - 1) = a ^ n / a
+'Peanlib.CloudGroupPowerSignedAdd.castSubOne' does not depend on any axioms
+[]
+@zpow_one_sub_natCast : ∀ {G : Type u_1} [inst : Group G] (a : G) (n : ℕ), a ^ (1 - ↑n) = a / a ^ n
+@Peanlib.CloudGroupPowerSignedAdd.oneSubCast : ∀ {G : Type u_1} [g : Group G] (a : G) (n : ℕ), a ^ (1 - ↑n) = a / a ^ n
+'Peanlib.CloudGroupPowerSignedAdd.oneSubCast' does not depend on any axioms
+[]

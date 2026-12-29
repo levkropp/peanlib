@@ -1,0 +1,12 @@
+LTSeries.apply_add_index_le_apply_add_index_nat : ∀ (p : LTSeries ℕ) (i j : Fin (p.length + 1)),
+  i ≤ j → p.toFun i + ↑j ≤ p.toFun j + ↑i
+Peanlib.CloudLTSeriesGap.natIndexGap : ∀ (p : LTSeries ℕ) (i j : Fin (p.length + 1)),
+  i ≤ j → p.toFun i + ↑j ≤ p.toFun j + ↑i
+'Peanlib.CloudLTSeriesGap.natIndexGap' does not depend on any axioms
+[]
+LTSeries.apply_add_index_le_apply_add_index_int : ∀ (p : LTSeries ℤ) (i j : Fin (p.length + 1)),
+  i ≤ j → p.toFun i + ↑↑j ≤ p.toFun j + ↑↑i
+Peanlib.CloudLTSeriesGap.intIndexGap : ∀ (p : LTSeries ℤ) (i j : Fin (p.length + 1)),
+  i ≤ j → (p.toFun i + Int.ofNat ↑j).le (p.toFun j + Int.ofNat ↑i)
+'Peanlib.CloudLTSeriesGap.intIndexGap' does not depend on any axioms
+["propext"]

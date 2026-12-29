@@ -1,0 +1,26 @@
+@AddCommGroup.ModEq.of_zsmul : ∀ {G : Type u_1} [inst : AddCommGroup G] {p a b : G} {z : ℤ},
+  a ≡ b [PMOD z • p] → a ≡ b [PMOD p]
+@Peanlib.CloudSignedModEqScale.signedOfScale : ∀ {G : Type u_1} [g : AddCommGroup G] {p a b : G} {z : ℤ},
+  Peanlib.CloudModEqTransport.Rel (z • p) a b → Peanlib.CloudModEqTransport.Rel p a b
+'Peanlib.CloudSignedModEqScale.signedOfScale' does not depend on any axioms
+[]
+@AddCommGroup.ModEq.zsmul : ∀ {G : Type u_1} [inst : AddCommGroup G] {p a b : G} {z : ℤ},
+  a ≡ b [PMOD p] → z • a ≡ z • b [PMOD z • p]
+@Peanlib.CloudSignedModEqScale.signedScale : ∀ {G : Type u_1} [g : AddCommGroup G] {p a b : G} {z : ℤ},
+  Peanlib.CloudModEqTransport.Rel p a b → Peanlib.CloudModEqTransport.Rel (z • p) (z • a) (z • b)
+'Peanlib.CloudSignedModEqScale.signedScale' does not depend on any axioms
+[]
+@AddCommGroup.zsmul_modEq_zsmul : ∀ {G : Type u_1} [inst : AddCommGroup G] {p a b : G} {z : ℤ} [IsAddTorsionFree G],
+  z ≠ 0 → (z • a ≡ z • b [PMOD z • p] ↔ a ≡ b [PMOD p])
+@Peanlib.CloudSignedModEqScale.signedScaleCancel : ∀ {G : Type u_1} [g : AddCommGroup G] {p a b : G} {z : ℤ}
+  [IsAddTorsionFree G],
+  z ≠ 0 → (Peanlib.CloudModEqTransport.Rel (z • p) (z • a) (z • b) ↔ Peanlib.CloudModEqTransport.Rel p a b)
+'Peanlib.CloudSignedModEqScale.signedScaleCancel' does not depend on any axioms
+[]
+@AddCommGroup.ModEq.zsmul_cancel : ∀ {G : Type u_1} [inst : AddCommGroup G] {p a b : G} {z : ℤ} [IsAddTorsionFree G],
+  z ≠ 0 → z • a ≡ z • b [PMOD z • p] → a ≡ b [PMOD p]
+@Peanlib.CloudSignedModEqScale.signedScaleCancelForward : ∀ {G : Type u_1} [g : AddCommGroup G] {p a b : G} {z : ℤ}
+  [IsAddTorsionFree G],
+  z ≠ 0 → Peanlib.CloudModEqTransport.Rel (z • p) (z • a) (z • b) → Peanlib.CloudModEqTransport.Rel p a b
+'Peanlib.CloudSignedModEqScale.signedScaleCancelForward' does not depend on any axioms
+[]
