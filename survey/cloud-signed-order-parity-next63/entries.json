@@ -1,0 +1,2060 @@
+[
+  {
+    "source": "zpow_right_strictMono",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-gap-finite-successor-power-order",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {G : Type u} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G] {a : G} (ha : 1<a), @StrictMono Int G preorderCF ‹PartialOrder G›.toPreorder (fun n => a^n)",
+    "arithmeticStatement": "Full original discrete-gap exclusion, strict step growth or bounded plateau/stabilization via actual PA-certified signed cross-sum gap witness, with original arbitrary supplied preorder/function where applicable and complete hypotheses retained.",
+    "bridge": "Peanlib.CloudOrderedZPow.expStrict",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+    "bridgeSHA256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudOrderedZPow.expStrict",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+        "comparison_sha256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/group/Fresh-expStrict.lean",
+        "fresh_import_sha256": "d2330a7b0bf2a5b2a6d7f9c3f69c8f79fb05e0c7fdb10e773d831a5a4f467d8e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {G : Type u} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G] {a : G} (ha : 1<a), @StrictMono Int G preorderCF ‹PartialOrder G›.toPreorder (fun n => a^n)",
+        "fresh_import_report_path": "survey/cloud-signed-order-parity-next63/group/Fresh-expStrict.stock.log",
+        "fresh_import_report_sha256": "f0038a09804e727de20a9db950e1632f5ec5704daa0a5fb79af783487645255b"
+      }
+    }
+  },
+  {
+    "source": "zpow_right_strictAnti",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-gap-finite-successor-power-order",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {G : Type u} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G] {a : G} (ha : a<1), @StrictAnti Int G preorderCF ‹PartialOrder G›.toPreorder (fun n => a^n)",
+    "arithmeticStatement": "Full original discrete-gap exclusion, strict step growth or bounded plateau/stabilization via actual PA-certified signed cross-sum gap witness, with original arbitrary supplied preorder/function where applicable and complete hypotheses retained.",
+    "bridge": "Peanlib.CloudOrderedZPow.expAnti",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+    "bridgeSHA256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudOrderedZPow.expAnti",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+        "comparison_sha256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/group/Fresh-expAnti.lean",
+        "fresh_import_sha256": "c61375b84d2a6c298f1d9fe15f368436accbfeedf6cc618c5c672203039cf489",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {G : Type u} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G] {a : G} (ha : a<1), @StrictAnti Int G preorderCF ‹PartialOrder G›.toPreorder (fun n => a^n)",
+        "fresh_import_report_path": "survey/cloud-signed-order-parity-next63/group/Fresh-expAnti.stock.log",
+        "fresh_import_report_sha256": "ee23888304d4897c59b268f22923daacb244fdd80b6f6c5df17e23398d7dce71"
+      }
+    }
+  },
+  {
+    "source": "zpow_right_inj",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-gap-finite-successor-power-order",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {G : Type u} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G] {a : G} (ha : 1<a) {m n : Int}, a^m=a^n ↔ m=n",
+    "arithmeticStatement": "Full original discrete-gap exclusion, strict step growth or bounded plateau/stabilization via actual PA-certified signed cross-sum gap witness, with original arbitrary supplied preorder/function where applicable and complete hypotheses retained.",
+    "bridge": "Peanlib.CloudOrderedZPow.expEqIff",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+    "bridgeSHA256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudOrderedZPow.expEqIff",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+        "comparison_sha256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/group/Fresh-expEqIff.lean",
+        "fresh_import_sha256": "e80533fdf65d1caaec42e75fbe2a45480f3f9175a17e1303a39b14bd2ac1d301",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {G : Type u} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G] {a : G} (ha : 1<a) {m n : Int}, a^m=a^n ↔ m=n",
+        "fresh_import_report_path": "survey/cloud-signed-order-parity-next63/group/Fresh-expEqIff.stock.log",
+        "fresh_import_report_sha256": "efb102003866702bb880a9b9f20422581916a4fff471511d7b56eae4db9a0d4a"
+      }
+    }
+  },
+  {
+    "source": "zpow_right_mono",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-gap-finite-successor-power-order",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {G : Type u} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G] {a : G} (ha : 1≤a), @Monotone Int G preorderCF ‹PartialOrder G›.toPreorder (fun n => a^n)",
+    "arithmeticStatement": "Full original discrete-gap exclusion, strict step growth or bounded plateau/stabilization via actual PA-certified signed cross-sum gap witness, with original arbitrary supplied preorder/function where applicable and complete hypotheses retained.",
+    "bridge": "Peanlib.CloudOrderedZPow.expMono",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+    "bridgeSHA256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudOrderedZPow.expMono",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+        "comparison_sha256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/group/Fresh-expMono.lean",
+        "fresh_import_sha256": "09cfd774a7792288c1bf59725fd14c282c9d24bf644495f9f030c1764aa4a03c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {G : Type u} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G] {a : G} (ha : 1≤a), @Monotone Int G preorderCF ‹PartialOrder G›.toPreorder (fun n => a^n)",
+        "fresh_import_report_path": "survey/cloud-signed-order-parity-next63/group/Fresh-expMono.stock.log",
+        "fresh_import_report_sha256": "5803429acc6ab01c04722ffe80c78845190cae4c9dd1e166c91ba1a5018d2947"
+      }
+    }
+  },
+  {
+    "source": "zpow_le_zpow_right",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-gap-finite-successor-power-order",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {G : Type u} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G] {m n : Int} {a : G} (ha : 1≤a) (h : m≤n), a^m≤a^n",
+    "arithmeticStatement": "Full original discrete-gap exclusion, strict step growth or bounded plateau/stabilization via actual PA-certified signed cross-sum gap witness, with original arbitrary supplied preorder/function where applicable and complete hypotheses retained.",
+    "bridge": "Peanlib.CloudOrderedZPow.expLE",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+    "bridgeSHA256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudOrderedZPow.expLE",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+        "comparison_sha256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/group/Fresh-expLE.lean",
+        "fresh_import_sha256": "7cf09a1d2aa36d07e9bce8aa543a9d8d0ef859989c3cce020b7b54c169e8c80f",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {G : Type u} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G] {m n : Int} {a : G} (ha : 1≤a) (h : m≤n), a^m≤a^n",
+        "fresh_import_report_path": "survey/cloud-signed-order-parity-next63/group/Fresh-expLE.stock.log",
+        "fresh_import_report_sha256": "bc135117802ccdb098a838aa0bd14e0ceebd7ec8a611ca18ce7d307834a9b135"
+      }
+    }
+  },
+  {
+    "source": "zpow_lt_zpow_right",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-gap-finite-successor-power-order",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {G : Type u} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G] {m n : Int} {a : G} (ha : 1<a) (h : m<n), a^m<a^n",
+    "arithmeticStatement": "Full original discrete-gap exclusion, strict step growth or bounded plateau/stabilization via actual PA-certified signed cross-sum gap witness, with original arbitrary supplied preorder/function where applicable and complete hypotheses retained.",
+    "bridge": "Peanlib.CloudOrderedZPow.expLT",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+    "bridgeSHA256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudOrderedZPow.expLT",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+        "comparison_sha256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/group/Fresh-expLT.lean",
+        "fresh_import_sha256": "497ed64c3ae3f34270899ced201ee68c52eec700e5f82ed6156ceb0a8977c74b",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {G : Type u} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G] {m n : Int} {a : G} (ha : 1<a) (h : m<n), a^m<a^n",
+        "fresh_import_report_path": "survey/cloud-signed-order-parity-next63/group/Fresh-expLT.stock.log",
+        "fresh_import_report_sha256": "c4ac28a48548c401170221965a4dac6952d780f622de68a085e965f0060dba9f"
+      }
+    }
+  },
+  {
+    "source": "zpow_le_zpow_iff_right",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-gap-finite-successor-power-order",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {G : Type u} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G] {m n : Int} {a : G} (ha : 1<a), a^m≤a^n ↔ m≤n",
+    "arithmeticStatement": "Full original discrete-gap exclusion, strict step growth or bounded plateau/stabilization via actual PA-certified signed cross-sum gap witness, with original arbitrary supplied preorder/function where applicable and complete hypotheses retained.",
+    "bridge": "Peanlib.CloudOrderedZPow.expLeIff",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+    "bridgeSHA256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudOrderedZPow.expLeIff",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+        "comparison_sha256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/group/Fresh-expLeIff.lean",
+        "fresh_import_sha256": "ea7c97a8d621e3a2dae0ad87511781b05b6a9fac307d35d7e56750e94d9933f9",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {G : Type u} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G] {m n : Int} {a : G} (ha : 1<a), a^m≤a^n ↔ m≤n",
+        "fresh_import_report_path": "survey/cloud-signed-order-parity-next63/group/Fresh-expLeIff.stock.log",
+        "fresh_import_report_sha256": "89cff6c43bed211e03893ed6424bbe7a35a6a3fafa1307e54bba59805824ca46"
+      }
+    }
+  },
+  {
+    "source": "zpow_lt_zpow_iff_right",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-gap-finite-successor-power-order",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {G : Type u} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G] {m n : Int} {a : G} (ha : 1<a), a^m<a^n ↔ m<n",
+    "arithmeticStatement": "Full original discrete-gap exclusion, strict step growth or bounded plateau/stabilization via actual PA-certified signed cross-sum gap witness, with original arbitrary supplied preorder/function where applicable and complete hypotheses retained.",
+    "bridge": "Peanlib.CloudOrderedZPow.expLtIff",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+    "bridgeSHA256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudOrderedZPow.expLtIff",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+        "comparison_sha256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/group/Fresh-expLtIff.lean",
+        "fresh_import_sha256": "a62f20d279442e4f430119df87e7b7293da1a9f0f0313b7d006ced8b93f89bbb",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {G : Type u} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G] {m n : Int} {a : G} (ha : 1<a), a^m<a^n ↔ m<n",
+        "fresh_import_report_path": "survey/cloud-signed-order-parity-next63/group/Fresh-expLtIff.stock.log",
+        "fresh_import_report_sha256": "de79e991c8e59290e00afe83440f6941b5eb420e65e603113358b52b9f5547d2"
+      }
+    }
+  },
+  {
+    "source": "zpow_left_strictMono",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-gap-finite-successor-power-order",
+    "mathlibTypeAxioms": [],
+    "normalized": false,
+    "arithmeticStatement": "Full original discrete-gap exclusion, strict step growth or bounded plateau/stabilization via actual PA-certified signed cross-sum gap witness, with original arbitrary supplied preorder/function where applicable and complete hypotheses retained.",
+    "bridge": "Peanlib.CloudOrderedZPow.baseStrict",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+    "bridgeSHA256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudOrderedZPow.baseStrict",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+        "comparison_sha256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/group/Fresh-direct.lean",
+        "fresh_import_sha256": "8bfcc4dc08415c0d1f9ac4b6b9ef4c5ad4ec1789349057f079b14105b244c4fe",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  },
+  {
+    "source": "zpow_left_mono",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-gap-finite-successor-power-order",
+    "mathlibTypeAxioms": [],
+    "normalized": false,
+    "arithmeticStatement": "Full original discrete-gap exclusion, strict step growth or bounded plateau/stabilization via actual PA-certified signed cross-sum gap witness, with original arbitrary supplied preorder/function where applicable and complete hypotheses retained.",
+    "bridge": "Peanlib.CloudOrderedZPow.baseMono",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+    "bridgeSHA256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudOrderedZPow.baseMono",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+        "comparison_sha256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/group/Fresh-direct.lean",
+        "fresh_import_sha256": "8bfcc4dc08415c0d1f9ac4b6b9ef4c5ad4ec1789349057f079b14105b244c4fe",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  },
+  {
+    "source": "zpow_le_zpow_left",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-gap-finite-successor-power-order",
+    "mathlibTypeAxioms": [],
+    "normalized": false,
+    "arithmeticStatement": "Full original discrete-gap exclusion, strict step growth or bounded plateau/stabilization via actual PA-certified signed cross-sum gap witness, with original arbitrary supplied preorder/function where applicable and complete hypotheses retained.",
+    "bridge": "Peanlib.CloudOrderedZPow.baseLE",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+    "bridgeSHA256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudOrderedZPow.baseLE",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+        "comparison_sha256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/group/Fresh-direct.lean",
+        "fresh_import_sha256": "8bfcc4dc08415c0d1f9ac4b6b9ef4c5ad4ec1789349057f079b14105b244c4fe",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  },
+  {
+    "source": "zpow_lt_zpow_left",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-gap-finite-successor-power-order",
+    "mathlibTypeAxioms": [],
+    "normalized": false,
+    "arithmeticStatement": "Full original discrete-gap exclusion, strict step growth or bounded plateau/stabilization via actual PA-certified signed cross-sum gap witness, with original arbitrary supplied preorder/function where applicable and complete hypotheses retained.",
+    "bridge": "Peanlib.CloudOrderedZPow.baseLT",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+    "bridgeSHA256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudOrderedZPow.baseLT",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+        "comparison_sha256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/group/Fresh-direct.lean",
+        "fresh_import_sha256": "8bfcc4dc08415c0d1f9ac4b6b9ef4c5ad4ec1789349057f079b14105b244c4fe",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  },
+  {
+    "source": "zpow_le_zpow_iff_left",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-gap-finite-successor-power-order",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {G : Type u} [grp : CommGroup G] [ord : LinearOrder G] [IsOrderedMonoid G] {n : Int} {a b : G} (hn : 0<n), a^n≤b^n ↔ a≤b",
+    "arithmeticStatement": "Full original discrete-gap exclusion, strict step growth or bounded plateau/stabilization via actual PA-certified signed cross-sum gap witness, with original arbitrary supplied preorder/function where applicable and complete hypotheses retained.",
+    "bridge": "Peanlib.CloudOrderedZPow.baseLeIff",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+    "bridgeSHA256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudOrderedZPow.baseLeIff",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+        "comparison_sha256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/group/Fresh-baseLeIff.lean",
+        "fresh_import_sha256": "ac87534b8b4e4bcae1eec6a822e9ef8d3260415089519ad3679a35cb3ac23aca",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {G : Type u} [grp : CommGroup G] [ord : LinearOrder G] [IsOrderedMonoid G] {n : Int} {a b : G} (hn : 0<n), a^n≤b^n ↔ a≤b",
+        "fresh_import_report_path": "survey/cloud-signed-order-parity-next63/group/Fresh-baseLeIff.stock.log",
+        "fresh_import_report_sha256": "9336ee1b6dda8a802a686154ae4d24207f2026bb9f2f1c8b8d080d10fc088298"
+      }
+    }
+  },
+  {
+    "source": "zpow_lt_zpow_iff_left",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-gap-finite-successor-power-order",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {G : Type u} [grp : CommGroup G] [ord : LinearOrder G] [IsOrderedMonoid G] {n : Int} {a b : G} (hn : 0<n), a^n<b^n ↔ a<b",
+    "arithmeticStatement": "Full original discrete-gap exclusion, strict step growth or bounded plateau/stabilization via actual PA-certified signed cross-sum gap witness, with original arbitrary supplied preorder/function where applicable and complete hypotheses retained.",
+    "bridge": "Peanlib.CloudOrderedZPow.baseLtIff",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+    "bridgeSHA256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudOrderedZPow.baseLtIff",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/group/GroupZPowPort.lean",
+        "comparison_sha256": "de06d9a204b738688a818bc48cf4fa2c16a2bcced46f76beab47820fa978f0ce",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/group/Fresh-baseLtIff.lean",
+        "fresh_import_sha256": "0253f44078ecccc8896bc56a8db025e9955cfac74d9217c0d8e0c355fe12ea57",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {G : Type u} [grp : CommGroup G] [ord : LinearOrder G] [IsOrderedMonoid G] {n : Int} {a b : G} (hn : 0<n), a^n<b^n ↔ a<b",
+        "fresh_import_report_path": "survey/cloud-signed-order-parity-next63/group/Fresh-baseLtIff.stock.log",
+        "fresh_import_report_sha256": "db591f0655c762e92569751c2515431929da5ba302dedc29954f05dd6b778fa1"
+      }
+    }
+  },
+  {
+    "source": "Even.neg_zpow",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-natural-doubling-and-signed-exponent-parity",
+    "mathlibTypeAxioms": [],
+    "normalized": false,
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"v\",1]]],[\"lt\",[\"v\",0],[\"v\",1]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",4]],[\"iff\",[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",3]],[\"v\",1]],[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]]],[\"and\",[\"=\",[\"v\",3],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]]]]]]",
+    "bridge": "Peanlib.CloudSignedParity.evenZPower",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/parity/SignedParityPort.lean",
+    "bridgeSHA256": "c7a78f498c57a4584a84a64c5195fc25ff90a0557adb0377c3ac79ac7b4efe2b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/IntCastArithmeticPort.lean",
+        "sha256": "7c87b61b5d86a02529e9fa38c42fcf0bec1b2ce5b22c216e79461c11d2ed7ffb",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudSignedParity.evenZPower",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/parity/SignedParityPort.lean",
+        "comparison_sha256": "c7a78f498c57a4584a84a64c5195fc25ff90a0557adb0377c3ac79ac7b4efe2b",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/parity/Fresh-evenZPower.lean",
+        "fresh_import_sha256": "2cbbac289df6ab56b39b2a898ad5f51b8310074924c630b09384dd594bdb03d4",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  },
+  {
+    "source": "Even.neg_one_zpow",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-natural-doubling-and-signed-exponent-parity",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {G : Type u} [d : DivisionMonoid G] [HasDistribNeg G] {n : Int} (h : Even n), (-1:G)^n=1",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"v\",1]]],[\"lt\",[\"v\",0],[\"v\",1]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",4]],[\"iff\",[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",3]],[\"v\",1]],[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]]],[\"and\",[\"=\",[\"v\",3],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]]]]]]",
+    "bridge": "Peanlib.CloudSignedParity.evenZOne",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/parity/SignedParityPort.lean",
+    "bridgeSHA256": "c7a78f498c57a4584a84a64c5195fc25ff90a0557adb0377c3ac79ac7b4efe2b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/IntCastArithmeticPort.lean",
+        "sha256": "7c87b61b5d86a02529e9fa38c42fcf0bec1b2ce5b22c216e79461c11d2ed7ffb",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudSignedParity.evenZOne",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/parity/SignedParityPort.lean",
+        "comparison_sha256": "c7a78f498c57a4584a84a64c5195fc25ff90a0557adb0377c3ac79ac7b4efe2b",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/parity/Fresh-evenZOne.lean",
+        "fresh_import_sha256": "a86d44b182325611ae4564c4f75fbac04e489d86e60483876133d572d0e598dd",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {G : Type u} [d : DivisionMonoid G] [HasDistribNeg G] {n : Int} (h : Even n), (-1:G)^n=1",
+        "fresh_import_report_path": "survey/cloud-signed-order-parity-next63/parity/Fresh-evenZOne.stock.log",
+        "fresh_import_report_sha256": "6341c5098fc0d9a125e527b9c64cb7e45358b1c3f647824955ec72956ec1ffdf"
+      }
+    }
+  },
+  {
+    "source": "Odd.neg_zpow",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-natural-doubling-and-signed-exponent-parity",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {G : Type u} [d : DivisionMonoid G] [HasDistribNeg G] {n : Int} (h : ∃ k : Int, n = Int.add (Int.mul (Int.ofNat 2) k) (Int.ofNat 1)) (a : G), (-a)^n= -(a^n)",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"v\",1]]],[\"lt\",[\"v\",0],[\"v\",1]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",4]],[\"iff\",[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",3]],[\"v\",1]],[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]]],[\"and\",[\"=\",[\"v\",3],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]]]]]]",
+    "bridge": "Peanlib.CloudSignedParity.oddZPower",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/parity/SignedParityPort.lean",
+    "bridgeSHA256": "c7a78f498c57a4584a84a64c5195fc25ff90a0557adb0377c3ac79ac7b4efe2b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/IntCastArithmeticPort.lean",
+        "sha256": "7c87b61b5d86a02529e9fa38c42fcf0bec1b2ce5b22c216e79461c11d2ed7ffb",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudSignedParity.oddZPower",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/parity/SignedParityPort.lean",
+        "comparison_sha256": "c7a78f498c57a4584a84a64c5195fc25ff90a0557adb0377c3ac79ac7b4efe2b",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/parity/Fresh-oddZPower.lean",
+        "fresh_import_sha256": "a4c89dbd28aa96d79a6f30ca6baf054c4e8ae5666a0e81af025753799b3d20f4",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {G : Type u} [d : DivisionMonoid G] [HasDistribNeg G] {n : Int} (h : ∃ k : Int, n = Int.add (Int.mul (Int.ofNat 2) k) (Int.ofNat 1)) (a : G), (-a)^n= -(a^n)",
+        "fresh_import_report_path": "survey/cloud-signed-order-parity-next63/parity/Fresh-oddZPower.stock.log",
+        "fresh_import_report_sha256": "20285ede720299cc4e07ef879146fe8ca0fab9726f15af7fa3ce31d2984f60a5"
+      }
+    }
+  },
+  {
+    "source": "Odd.neg_one_zpow",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-natural-doubling-and-signed-exponent-parity",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {G : Type u} [d : DivisionMonoid G] [HasDistribNeg G] {n : Int} (h : ∃ k : Int, n = Int.add (Int.mul (Int.ofNat 2) k) (Int.ofNat 1)), (-1:G)^n= -1",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"v\",1]]],[\"lt\",[\"v\",0],[\"v\",1]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",4]],[\"iff\",[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",3]],[\"v\",1]],[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]]],[\"and\",[\"=\",[\"v\",3],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]]]]]]",
+    "bridge": "Peanlib.CloudSignedParity.oddZOne",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/parity/SignedParityPort.lean",
+    "bridgeSHA256": "c7a78f498c57a4584a84a64c5195fc25ff90a0557adb0377c3ac79ac7b4efe2b",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/IntCastArithmeticPort.lean",
+        "sha256": "7c87b61b5d86a02529e9fa38c42fcf0bec1b2ce5b22c216e79461c11d2ed7ffb",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudSignedParity.oddZOne",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/parity/SignedParityPort.lean",
+        "comparison_sha256": "c7a78f498c57a4584a84a64c5195fc25ff90a0557adb0377c3ac79ac7b4efe2b",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/parity/Fresh-oddZOne.lean",
+        "fresh_import_sha256": "f97488b4a7d37fb7d39fd4b708b6f21d4bbdd027f6123420f317213bb70722fa",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {G : Type u} [d : DivisionMonoid G] [HasDistribNeg G] {n : Int} (h : ∃ k : Int, n = Int.add (Int.mul (Int.ofNat 2) k) (Int.ofNat 1)), (-1:G)^n= -1",
+        "fresh_import_report_path": "survey/cloud-signed-order-parity-next63/parity/Fresh-oddZOne.stock.log",
+        "fresh_import_report_sha256": "9270756b6297b9a1f5298c8427c26eb4a37367c32e1659263bf5afb9ad2821bd"
+      }
+    }
+  },
+  {
+    "source": "Even.pow_of_ne_zero",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-exponent-and-natural-parity-witness-induction",
+    "mathlibTypeAxioms": [],
+    "normalized": false,
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"v\",1]]],[\"lt\",[\"v\",0],[\"v\",1]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",4]],[\"iff\",[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",3]],[\"v\",1]],[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]]],[\"and\",[\"=\",[\"v\",3],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]]]]]]",
+    "bridge": "Peanlib.CloudNatParityExponent.evenPower",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/parity/NatParityExponentPort.lean",
+    "bridgeSHA256": "78f9fe32e367e562ae28c7548a68467c4ca24075efb3fbbb53bbe011d1e05e4c",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/IntCastArithmeticPort.lean",
+        "sha256": "7c87b61b5d86a02529e9fa38c42fcf0bec1b2ce5b22c216e79461c11d2ed7ffb",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-order-parity-next63/parity/SignedParityPort.lean",
+        "sha256": "c7a78f498c57a4584a84a64c5195fc25ff90a0557adb0377c3ac79ac7b4efe2b",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudNatParityExponent.evenPower",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/parity/NatParityExponentPort.lean",
+        "comparison_sha256": "78f9fe32e367e562ae28c7548a68467c4ca24075efb3fbbb53bbe011d1e05e4c",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/parity/Fresh-evenPower.lean",
+        "fresh_import_sha256": "e44c7d2d76f87c99ef8ff70638748d261478802ae0376a5d12be105c5e84b97c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  },
+  {
+    "source": "Odd.pow",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-exponent-and-natural-parity-witness-induction",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {R : Type u} [Semiring R] {a : R} {n : Nat}\n    (ha : ∃ k : R, a=(Nat.cast 2:R)*k+1), ∃ k : R, a^n=(Nat.cast 2:R)*k+1",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"v\",1]]],[\"lt\",[\"v\",0],[\"v\",1]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",4]],[\"iff\",[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",3]],[\"v\",1]],[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]]],[\"and\",[\"=\",[\"v\",3],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]]]]]]",
+    "bridge": "Peanlib.CloudNatParityExponent.oddPower",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/parity/NatParityExponentPort.lean",
+    "bridgeSHA256": "78f9fe32e367e562ae28c7548a68467c4ca24075efb3fbbb53bbe011d1e05e4c",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/IntCastArithmeticPort.lean",
+        "sha256": "7c87b61b5d86a02529e9fa38c42fcf0bec1b2ce5b22c216e79461c11d2ed7ffb",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-order-parity-next63/parity/SignedParityPort.lean",
+        "sha256": "c7a78f498c57a4584a84a64c5195fc25ff90a0557adb0377c3ac79ac7b4efe2b",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudNatParityExponent.oddPower",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/parity/NatParityExponentPort.lean",
+        "comparison_sha256": "78f9fe32e367e562ae28c7548a68467c4ca24075efb3fbbb53bbe011d1e05e4c",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/parity/Fresh-oddPower.lean",
+        "fresh_import_sha256": "502320f9a365ae5d251a7893a0080967b134e9695dfbbc36787cd45e61b88e1b",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {R : Type u} [Semiring R] {a : R} {n : Nat}\n    (ha : ∃ k : R, a=(Nat.cast 2:R)*k+1), ∃ k : R, a^n=(Nat.cast 2:R)*k+1",
+        "fresh_import_report_path": "survey/cloud-signed-order-parity-next63/parity/Fresh-oddPower.stock.log",
+        "fresh_import_report_sha256": "bd752b0098c8fe365ae4920d69141ac54f3f94b39681767ae22d1dcc629ac692"
+      }
+    }
+  },
+  {
+    "source": "Odd.natCast",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-exponent-and-natural-parity-witness-induction",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {R : Type u} [Semiring R] {n : Nat}\n    (hn : ∃ k : Nat, n=2*k+1), ∃ k : R, (n:R)=(Nat.cast 2:R)*k+1",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"v\",1]]],[\"lt\",[\"v\",0],[\"v\",1]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",4]],[\"iff\",[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",3]],[\"v\",1]],[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]]],[\"and\",[\"=\",[\"v\",3],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]]]]]]",
+    "bridge": "Peanlib.CloudNatParityExponent.oddNatCast",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/parity/NatParityExponentPort.lean",
+    "bridgeSHA256": "78f9fe32e367e562ae28c7548a68467c4ca24075efb3fbbb53bbe011d1e05e4c",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/IntCastArithmeticPort.lean",
+        "sha256": "7c87b61b5d86a02529e9fa38c42fcf0bec1b2ce5b22c216e79461c11d2ed7ffb",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-order-parity-next63/parity/SignedParityPort.lean",
+        "sha256": "c7a78f498c57a4584a84a64c5195fc25ff90a0557adb0377c3ac79ac7b4efe2b",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudNatParityExponent.oddNatCast",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/parity/NatParityExponentPort.lean",
+        "comparison_sha256": "78f9fe32e367e562ae28c7548a68467c4ca24075efb3fbbb53bbe011d1e05e4c",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/parity/Fresh-oddNatCast.lean",
+        "fresh_import_sha256": "c4e95b933535ce4da209c273705e0ab2bcfae8ceae7884efb8bd811678e265ba",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {R : Type u} [Semiring R] {n : Nat}\n    (hn : ∃ k : Nat, n=2*k+1), ∃ k : R, (n:R)=(Nat.cast 2:R)*k+1",
+        "fresh_import_report_path": "survey/cloud-signed-order-parity-next63/parity/Fresh-oddNatCast.stock.log",
+        "fresh_import_report_sha256": "780aff3b812f61baf41012529360b9d7a0e4146ae1b30f24d464dc47ca565566"
+      }
+    }
+  },
+  {
+    "source": "Odd.pow_add_pow_eq_zero",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-exponent-and-natural-parity-witness-induction",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {R : Type u} [Semiring R] {a b : R} {n : Nat} [IsCancelAdd R]\n    (hn : ∃ k : Nat, n=2*k+1) (hab : a+b=0), a^n+b^n=0",
+    "arithmeticStatement": "[\"and\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"s\",[\"v\",0]],[\"s\",[\"v\",1]]],[\"lt\",[\"v\",0],[\"v\",1]]]]],[\"all\",[\"all\",[\"all\",[\"all\",[\"all\",[\"imp\",[\"lt\",[\"v\",1],[\"v\",4]],[\"imp\",[\"lt\",[\"v\",0],[\"v\",4]],[\"iff\",[\"=\",[\"+\",[\"*\",[\"v\",4],[\"v\",3]],[\"v\",1]],[\"+\",[\"*\",[\"v\",4],[\"v\",2]],[\"v\",0]]],[\"and\",[\"=\",[\"v\",3],[\"v\",2]],[\"=\",[\"v\",1],[\"v\",0]]]]]]]]]]]]",
+    "bridge": "Peanlib.CloudNatParityExponent.oddPowSumZero",
+    "bridgeFile": "survey/cloud-signed-order-parity-next63/parity/NatParityExponentPort.lean",
+    "bridgeSHA256": "78f9fe32e367e562ae28c7548a68467c4ca24075efb3fbbb53bbe011d1e05e4c",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/IntCastArithmeticPort.lean",
+        "sha256": "7c87b61b5d86a02529e9fa38c42fcf0bec1b2ce5b22c216e79461c11d2ed7ffb",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-order-parity-next63/parity/SignedParityPort.lean",
+        "sha256": "c7a78f498c57a4584a84a64c5195fc25ff90a0557adb0377c3ac79ac7b4efe2b",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudNatParityExponent.oddPowSumZero",
+        "comparison_path": "survey/cloud-signed-order-parity-next63/parity/NatParityExponentPort.lean",
+        "comparison_sha256": "78f9fe32e367e562ae28c7548a68467c4ca24075efb3fbbb53bbe011d1e05e4c",
+        "fresh_import_path": "survey/cloud-signed-order-parity-next63/parity/Fresh-oddPowSumZero.lean",
+        "fresh_import_sha256": "2c9ef7cba2ec47a2b42f982f6c5477ef52794d20477cbb6d894278821e3a22cb",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {R : Type u} [Semiring R] {a b : R} {n : Nat} [IsCancelAdd R]\n    (hn : ∃ k : Nat, n=2*k+1) (hab : a+b=0), a^n+b^n=0",
+        "fresh_import_report_path": "survey/cloud-signed-order-parity-next63/parity/Fresh-oddPowSumZero.stock.log",
+        "fresh_import_report_sha256": "62d5df7f05cb102f610121e151bd4422535762159ff64997edefc6a4472f43b2"
+      }
+    }
+  }
+]

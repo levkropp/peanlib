@@ -1,0 +1,23 @@
+@Even.neg_zpow : ∀ {α : Type u_1} [inst : DivisionMonoid α] [inst_1 : HasDistribNeg α] {n : ℤ},
+  Even n → ∀ (a : α), (-a) ^ n = a ^ n
+@Peanlib.CloudSignedParity.evenZPower : ∀ {G : Type u_1} [d : DivisionMonoid G] [inst : HasDistribNeg G] {n : ℤ},
+  Even n → ∀ (a : G), (-a) ^ n = a ^ n
+'Peanlib.CloudSignedParity.evenZPower' does not depend on any axioms
+[]
+@Even.neg_one_zpow : ∀ {α : Type u_1} [inst : DivisionMonoid α] [inst_1 : HasDistribNeg α] {n : ℤ},
+  Even n → (-1) ^ n = 1
+@Peanlib.CloudSignedParity.evenZOne : ∀ {G : Type u_1} [d : DivisionMonoid G] [inst : HasDistribNeg G] {n : ℤ},
+  Even n → (-1) ^ n = 1
+'Peanlib.CloudSignedParity.evenZOne' does not depend on any axioms
+["propext"]
+@Odd.neg_zpow : ∀ {α : Type u_1} [inst : DivisionMonoid α] [inst_1 : HasDistribNeg α] {n : ℤ},
+  Odd n → ∀ (a : α), (-a) ^ n = -a ^ n
+@Peanlib.CloudSignedParity.oddZPower : ∀ {G : Type u_1} [d : DivisionMonoid G] [inst : HasDistribNeg G] {n : ℤ},
+  (∃ k, n = ((Int.ofNat 2).mul k).add (Int.ofNat 1)) → ∀ (a : G), (-a) ^ n = -a ^ n
+'Peanlib.CloudSignedParity.oddZPower' does not depend on any axioms
+["propext"]
+@Odd.neg_one_zpow : ∀ {α : Type u_1} [inst : DivisionMonoid α] [inst_1 : HasDistribNeg α] {n : ℤ}, Odd n → (-1) ^ n = -1
+@Peanlib.CloudSignedParity.oddZOne : ∀ {G : Type u_1} [d : DivisionMonoid G] [inst : HasDistribNeg G] {n : ℤ},
+  (∃ k, n = ((Int.ofNat 2).mul k).add (Int.ofNat 1)) → (-1) ^ n = -1
+'Peanlib.CloudSignedParity.oddZOne' does not depend on any axioms
+["propext"]

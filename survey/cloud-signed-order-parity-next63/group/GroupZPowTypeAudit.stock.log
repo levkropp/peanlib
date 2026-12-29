@@ -1,0 +1,84 @@
+@zpow_right_strictMono : ∀ {α : Type u_1} [inst : CommGroup α] [inst_1 : PartialOrder α] [IsOrderedMonoid α] {a : α},
+  1 < a → StrictMono fun n => a ^ n
+@Peanlib.CloudOrderedZPow.expStrict : ∀ {G : Type u_1} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G]
+  {a : G}, 1 < a → StrictMono fun n => a ^ n
+'Peanlib.CloudOrderedZPow.expStrict' does not depend on any axioms
+["propext"]
+@zpow_right_strictAnti : ∀ {α : Type u_1} [inst : CommGroup α] [inst_1 : PartialOrder α] [IsOrderedMonoid α] {a : α},
+  a < 1 → StrictAnti fun n => a ^ n
+@Peanlib.CloudOrderedZPow.expAnti : ∀ {G : Type u_1} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G]
+  {a : G}, a < 1 → StrictAnti fun n => a ^ n
+'Peanlib.CloudOrderedZPow.expAnti' does not depend on any axioms
+["propext"]
+@zpow_right_inj : ∀ {α : Type u_1} [inst : CommGroup α] [inst_1 : PartialOrder α] [IsOrderedMonoid α] {a : α},
+  1 < a → ∀ {m n : ℤ}, a ^ m = a ^ n ↔ m = n
+@Peanlib.CloudOrderedZPow.expEqIff : ∀ {G : Type u_1} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G]
+  {a : G}, 1 < a → ∀ {m n : ℤ}, a ^ m = a ^ n ↔ m = n
+'Peanlib.CloudOrderedZPow.expEqIff' does not depend on any axioms
+["propext"]
+@zpow_right_mono : ∀ {α : Type u_1} [inst : CommGroup α] [inst_1 : PartialOrder α] [IsOrderedMonoid α] {a : α},
+  1 ≤ a → Monotone fun n => a ^ n
+@Peanlib.CloudOrderedZPow.expMono : ∀ {G : Type u_1} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G]
+  {a : G}, 1 ≤ a → Monotone fun n => a ^ n
+'Peanlib.CloudOrderedZPow.expMono' does not depend on any axioms
+["propext"]
+@zpow_le_zpow_right : ∀ {α : Type u_1} [inst : CommGroup α] [inst_1 : PartialOrder α] [IsOrderedMonoid α] {m n : ℤ}
+  {a : α}, 1 ≤ a → m ≤ n → a ^ m ≤ a ^ n
+@Peanlib.CloudOrderedZPow.expLE : ∀ {G : Type u_1} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G]
+  {m n : ℤ} {a : G}, 1 ≤ a → m ≤ n → a ^ m ≤ a ^ n
+'Peanlib.CloudOrderedZPow.expLE' does not depend on any axioms
+["propext"]
+@zpow_lt_zpow_right : ∀ {α : Type u_1} [inst : CommGroup α] [inst_1 : PartialOrder α] [IsOrderedMonoid α] {m n : ℤ}
+  {a : α}, 1 < a → m < n → a ^ m < a ^ n
+@Peanlib.CloudOrderedZPow.expLT : ∀ {G : Type u_1} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G]
+  {m n : ℤ} {a : G}, 1 < a → m < n → a ^ m < a ^ n
+'Peanlib.CloudOrderedZPow.expLT' does not depend on any axioms
+["propext"]
+@zpow_le_zpow_iff_right : ∀ {α : Type u_1} [inst : CommGroup α] [inst_1 : PartialOrder α] [IsOrderedMonoid α] {m n : ℤ}
+  {a : α}, 1 < a → (a ^ m ≤ a ^ n ↔ m ≤ n)
+@Peanlib.CloudOrderedZPow.expLeIff : ∀ {G : Type u_1} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G]
+  {m n : ℤ} {a : G}, 1 < a → (a ^ m ≤ a ^ n ↔ m ≤ n)
+'Peanlib.CloudOrderedZPow.expLeIff' does not depend on any axioms
+["propext"]
+@zpow_lt_zpow_iff_right : ∀ {α : Type u_1} [inst : CommGroup α] [inst_1 : PartialOrder α] [IsOrderedMonoid α] {m n : ℤ}
+  {a : α}, 1 < a → (a ^ m < a ^ n ↔ m < n)
+@Peanlib.CloudOrderedZPow.expLtIff : ∀ {G : Type u_1} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G]
+  {m n : ℤ} {a : G}, 1 < a → (a ^ m < a ^ n ↔ m < n)
+'Peanlib.CloudOrderedZPow.expLtIff' does not depend on any axioms
+["propext"]
+zpow_left_strictMono : ∀ (α : Type u_1) [inst : CommGroup α] [inst_1 : PartialOrder α] [IsOrderedMonoid α] {n : ℤ},
+  0 < n → StrictMono fun x => x ^ n
+Peanlib.CloudOrderedZPow.baseStrict : ∀ (G : Type u_1) [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G]
+  {n : ℤ}, 0 < n → StrictMono fun x => x ^ n
+'Peanlib.CloudOrderedZPow.baseStrict' does not depend on any axioms
+[]
+zpow_left_mono : ∀ (α : Type u_1) [inst : CommGroup α] [inst_1 : PartialOrder α] [IsOrderedMonoid α] {n : ℤ},
+  0 ≤ n → Monotone fun x => x ^ n
+Peanlib.CloudOrderedZPow.baseMono : ∀ (G : Type u_1) [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G]
+  {n : ℤ}, 0 ≤ n → Monotone fun x => x ^ n
+'Peanlib.CloudOrderedZPow.baseMono' does not depend on any axioms
+[]
+@zpow_le_zpow_left : ∀ {α : Type u_1} [inst : CommGroup α] [inst_1 : PartialOrder α] [IsOrderedMonoid α] {n : ℤ}
+  {a b : α}, 0 ≤ n → a ≤ b → a ^ n ≤ b ^ n
+@Peanlib.CloudOrderedZPow.baseLE : ∀ {G : Type u_1} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G]
+  {n : ℤ} {a b : G}, 0 ≤ n → a ≤ b → a ^ n ≤ b ^ n
+'Peanlib.CloudOrderedZPow.baseLE' does not depend on any axioms
+[]
+@zpow_lt_zpow_left : ∀ {α : Type u_1} [inst : CommGroup α] [inst_1 : PartialOrder α] [IsOrderedMonoid α] {n : ℤ}
+  {a b : α}, 0 < n → a < b → a ^ n < b ^ n
+@Peanlib.CloudOrderedZPow.baseLT : ∀ {G : Type u_1} [grp : CommGroup G] [ord : PartialOrder G] [IsOrderedMonoid G]
+  {n : ℤ} {a b : G}, 0 < n → a < b → a ^ n < b ^ n
+'Peanlib.CloudOrderedZPow.baseLT' does not depend on any axioms
+[]
+@zpow_le_zpow_iff_left : ∀ {α : Type u_1} [inst : CommGroup α] [inst_1 : LinearOrder α] [IsOrderedMonoid α] {n : ℤ}
+  {a b : α}, 0 < n → (a ^ n ≤ b ^ n ↔ a ≤ b)
+@Peanlib.CloudOrderedZPow.baseLeIff : ∀ {G : Type u_1} [grp : CommGroup G] [ord : LinearOrder G] [IsOrderedMonoid G]
+  {n : ℤ} {a b : G}, 0 < n → (a ^ n ≤ b ^ n ↔ a ≤ b)
+'Peanlib.CloudOrderedZPow.baseLeIff' does not depend on any axioms
+["propext"]
+@zpow_lt_zpow_iff_left : ∀ {α : Type u_1} [inst : CommGroup α] [inst_1 : LinearOrder α] [IsOrderedMonoid α] {n : ℤ}
+  {a b : α}, 0 < n → (a ^ n < b ^ n ↔ a < b)
+@Peanlib.CloudOrderedZPow.baseLtIff : ∀ {G : Type u_1} [grp : CommGroup G] [ord : LinearOrder G] [IsOrderedMonoid G]
+  {n : ℤ} {a b : G}, 0 < n → (a ^ n < b ^ n ↔ a < b)
+'Peanlib.CloudOrderedZPow.baseLtIff' does not depend on any axioms
+["propext"]

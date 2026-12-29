@@ -1,0 +1,21 @@
+@Even.pow_of_ne_zero : ∀ {α : Type u_1} [inst : Semiring α] {a : α}, Even a → ∀ {n : ℕ}, n ≠ 0 → Even (a ^ n)
+@Peanlib.CloudNatParityExponent.evenPower : ∀ {R : Type u_1} [inst : Semiring R] {a : R},
+  Even a → ∀ {n : ℕ}, n ≠ 0 → Even (a ^ n)
+'Peanlib.CloudNatParityExponent.evenPower' does not depend on any axioms
+[]
+@Odd.pow : ∀ {α : Type u_1} [inst : Semiring α] {a : α} {n : ℕ}, Odd a → Odd (a ^ n)
+@Peanlib.CloudNatParityExponent.oddPower : ∀ {R : Type u_1} [inst : Semiring R] {a : R} {n : ℕ},
+  (∃ k, a = ↑2 * k + 1) → ∃ k, a ^ n = ↑2 * k + 1
+'Peanlib.CloudNatParityExponent.oddPower' does not depend on any axioms
+["propext"]
+@Odd.natCast : ∀ {R : Type u_1} [inst : Semiring R] {n : ℕ}, Odd n → Odd ↑n
+@Peanlib.CloudNatParityExponent.oddNatCast : ∀ {R : Type u_1} [inst : Semiring R] {n : ℕ},
+  (∃ k, n = 2 * k + 1) → ∃ k, ↑n = ↑2 * k + 1
+'Peanlib.CloudNatParityExponent.oddNatCast' does not depend on any axioms
+["propext"]
+@Odd.pow_add_pow_eq_zero : ∀ {α : Type u_1} [inst : Semiring α] {a b : α} {n : ℕ} [IsCancelAdd α],
+  Odd n → a + b = 0 → a ^ n + b ^ n = 0
+@Peanlib.CloudNatParityExponent.oddPowSumZero : ∀ {R : Type u_1} [inst : Semiring R] {a b : R} {n : ℕ} [IsCancelAdd R],
+  (∃ k, n = 2 * k + 1) → a + b = 0 → a ^ n + b ^ n = 0
+'Peanlib.CloudNatParityExponent.oddPowSumZero' does not depend on any axioms
+["propext"]
