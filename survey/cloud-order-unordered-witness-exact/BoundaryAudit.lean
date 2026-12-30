@@ -1,0 +1,7 @@
+import UnorderedIntervalOpenDraft
+#print axioms Peanlib.CloudUnorderedInterval.closedEqualEndpoint
+#print axioms Peanlib.CloudUnorderedInterval.halfEqualEmpty
+#print axioms Peanlib.CloudUnorderedInterval.leftMemHalfExact
+#print axioms Peanlib.CloudUnorderedInterval.rightMemHalfExact
+#print axioms Peanlib.CloudUnorderedOpen.leftNotMemOpenExact
+#print axioms Peanlib.CloudUnorderedOpen.rightNotMemOpenExact

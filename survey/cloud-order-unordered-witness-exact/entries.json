@@ -1,0 +1,2452 @@
+[
+  {
+    "source": "Set.mem_uIcc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b c:α}, closedCF b c a ↔ (b≤a∧a≤c)∨(c≤a∧a≤b)",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.memClosedExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.memClosedExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_mem_uIcc.lean",
+        "fresh_import_sha256": "3db3a3671bd4e43008bac67cbd72dec143a8b22dedba92f3ee7fb5a1f9cce266",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b c:α}, closedCF b c a ↔ (b≤a∧a≤c)∨(c≤a∧a≤b)",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_mem_uIcc.stock.log",
+        "fresh_import_report_sha256": "aaef339e56d1fb9ee6089ed8e219e8e80c9027a1a5c6c4d363644fbbcee449ab"
+      }
+    }
+  },
+  {
+    "source": "Set.notMem_uIcc_of_lt",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b c:α} (ha:c<a) (hb:c<b), ¬closedCF a b c",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.notMemClosedLTExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.notMemClosedLTExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_notMem_uIcc_of_lt.lean",
+        "fresh_import_sha256": "b304eb6d72817ed36a81659961330e0aea5ea7cd285cd450630905dad862c074",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b c:α} (ha:c<a) (hb:c<b), ¬closedCF a b c",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_notMem_uIcc_of_lt.stock.log",
+        "fresh_import_report_sha256": "b43dfb29dfd53fe08f9714c9f1505be40d00f909d7e3197d28d57aa17c981159"
+      }
+    }
+  },
+  {
+    "source": "Set.notMem_uIcc_of_gt",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b c:α} (ha:a<c) (hb:b<c), ¬closedCF a b c",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.notMemClosedGTExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.notMemClosedGTExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_notMem_uIcc_of_gt.lean",
+        "fresh_import_sha256": "3cc18639058dea5635fcdbcc703e5928c666a4af1f6bb20b76a0c09324c42fca",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b c:α} (ha:a<c) (hb:b<c), ¬closedCF a b c",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_notMem_uIcc_of_gt.stock.log",
+        "fresh_import_report_sha256": "f4c508d09b3073a2032668834bb0f463b3965a33f602eb1dc0eb182242460ae7"
+      }
+    }
+  },
+  {
+    "source": "Set.mem_uIoc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b c:α}, halfCF b c a ↔ (b<a∧a≤c)∨(c<a∧a≤b)",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.memHalfExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.memHalfExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_mem_uIoc.lean",
+        "fresh_import_sha256": "3ebc53acddf73fef8ec862ef086c7f966562b9510357115268b820a68db02e4e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b c:α}, halfCF b c a ↔ (b<a∧a≤c)∨(c<a∧a≤b)",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_mem_uIoc.stock.log",
+        "fresh_import_report_sha256": "14aad6530eb3cc39574ca6b0ed45123fbffa38f6c5bd0b4a49f463830842f52b"
+      }
+    }
+  },
+  {
+    "source": "Set.notMem_uIoc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b c:α}, ¬halfCF b c a ↔ (a≤b∧a≤c)∨(c<a∧b<a)",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.notMemHalfExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.notMemHalfExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_notMem_uIoc.lean",
+        "fresh_import_sha256": "0a972957baa12b1ca3f48c5c7fda9e856e2a287d2786b218ec27f90864408dd3",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b c:α}, ¬halfCF b c a ↔ (a≤b∧a≤c)∨(c<a∧b<a)",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_notMem_uIoc.stock.log",
+        "fresh_import_report_sha256": "f899b5f028ddc08d18013f9eb5ab402bbb4564c348898702f34f97caa95a75ab"
+      }
+    }
+  },
+  {
+    "source": "Set.left_mem_uIoc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b:α}, halfCF a b a ↔ b<a",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.leftMemHalfExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.leftMemHalfExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_left_mem_uIoc.lean",
+        "fresh_import_sha256": "5882141a746a46b1c59617df64884202c09200e0606e30df79ec73247f5f88ee",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b:α}, halfCF a b a ↔ b<a",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_left_mem_uIoc.stock.log",
+        "fresh_import_report_sha256": "b4cf22a96522508aead0eb18d3add457cf277573cc1bec35890e2eb99f4fdb4b"
+      }
+    }
+  },
+  {
+    "source": "Set.right_mem_uIoc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b:α}, halfCF a b b ↔ a<b",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.rightMemHalfExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.rightMemHalfExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_right_mem_uIoc.lean",
+        "fresh_import_sha256": "af7f77c118a4b763d4cd650ac8b4b31397cc74be06046e48e31896618bc57341",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b:α}, halfCF a b b ↔ a<b",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_right_mem_uIoc.stock.log",
+        "fresh_import_report_sha256": "66ef5f0d3ddd8145456d08925a6cd958ce64dbd099bd587884f5565e8c182188"
+      }
+    }
+  },
+  {
+    "source": "Set.forall_uIoc_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b:α} {P:α→Prop}, (∀ x,halfCF a b x→P x) ↔ (∀ x,a<x∧x≤b→P x) ∧ ∀ x,b<x∧x≤a→P x",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.forallHalfExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.forallHalfExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_forall_uIoc_iff.lean",
+        "fresh_import_sha256": "ffe615e0c1b039ab82da068ddaa59481577b630f7d09ba885a69c3d0ceb3ca7e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b:α} {P:α→Prop}, (∀ x,halfCF a b x→P x) ↔ (∀ x,a<x∧x≤b→P x) ∧ ∀ x,b<x∧x≤a→P x",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_forall_uIoc_iff.stock.log",
+        "fresh_import_report_sha256": "c589d7e4f9c8efa2464ef60ed11c7e1a59e3afabe0a5b3974f0b3397fa8fe788"
+      }
+    }
+  },
+  {
+    "source": "Set.uIcc_subset_uIcc_iff_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a₁ a₂ b₁ b₂:α}, (∀ x,closedCF a₁ b₁ x→closedCF a₂ b₂ x) ↔\n      min a₂ b₂≤min a₁ b₁ ∧ max a₁ b₁≤max a₂ b₂",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.closedSubsetIffExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.closedSubsetIffExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_uIcc_subset_uIcc_iff_le.lean",
+        "fresh_import_sha256": "9c2041aed0f15c6bde949caab7e86a30ec8f06f0ab14c8e0081d30eec76e6285",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a₁ a₂ b₁ b₂:α}, (∀ x,closedCF a₁ b₁ x→closedCF a₂ b₂ x) ↔\n      min a₂ b₂≤min a₁ b₁ ∧ max a₁ b₁≤max a₂ b₂",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_uIcc_subset_uIcc_iff_le.stock.log",
+        "fresh_import_report_sha256": "82edaa9bbea8290d4f1752b51da1552984b99647ec9899ad1be1cc0d97c599d6"
+      }
+    }
+  },
+  {
+    "source": "Set.uIoc_subset_uIoc_of_uIcc_subset_uIcc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b c d:α}\n    (h:∀ x,closedCF a b x→closedCF c d x), ∀ x,halfCF a b x→halfCF c d x",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.halfSubsetOfClosedExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.halfSubsetOfClosedExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_uIoc_subset_uIoc_of_uIcc_subset_uIcc.lean",
+        "fresh_import_sha256": "8ff19eb09aa9d70aa758783cbd4e27944b8b71b005167862a147f92dfaef9e28",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b c d:α}\n    (h:∀ x,closedCF a b x→closedCF c d x), ∀ x,halfCF a b x→halfCF c d x",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_uIoc_subset_uIoc_of_uIcc_subset_uIcc.stock.log",
+        "fresh_import_report_sha256": "1483dacc3909c458265378e30ac1604fb64c7a302a3ad555e6292aef8cafb2e1"
+      }
+    }
+  },
+  {
+    "source": "Set.uIoc_subset_uIcc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b:α}, ∀ x,halfCF a b x→closedCF a b x",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.halfSubsetClosedExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.halfSubsetClosedExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_uIoc_subset_uIcc.lean",
+        "fresh_import_sha256": "a05d52dd1638576bea34d3eb19276cf77705a389ee68ee5757352f226e81c875",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b:α}, ∀ x,halfCF a b x→closedCF a b x",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_uIoc_subset_uIcc.stock.log",
+        "fresh_import_report_sha256": "3c1986a75e5582818e966fbad804f765872ca42360517527c40d491020cf0c98"
+      }
+    }
+  },
+  {
+    "source": "Set.eq_of_mem_uIoc_of_mem_uIoc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b c:α}, halfCF b c a→halfCF a c b→a=b",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.eqOfMemHalfExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.eqOfMemHalfExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_eq_of_mem_uIoc_of_mem_uIoc.lean",
+        "fresh_import_sha256": "5ceeeca4c08fcbaa6d582f367f2408f4b184677368b73fba4c66559325c48edf",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b c:α}, halfCF b c a→halfCF a c b→a=b",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_eq_of_mem_uIoc_of_mem_uIoc.stock.log",
+        "fresh_import_report_sha256": "e33a38e79dcb6e06ef1c211d2b8c87ee863e1eba03df25ab8e7df6d2deacf7de"
+      }
+    }
+  },
+  {
+    "source": "Set.eq_of_notMem_uIoc_of_notMem_uIoc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b c:α} (ha:a≤c) (hb:b≤c), ¬halfCF b c a→¬halfCF a c b→a=b",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.eqOfNotMemHalfExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.eqOfNotMemHalfExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_eq_of_notMem_uIoc_of_notMem_uIoc.lean",
+        "fresh_import_sha256": "aac5013ac047ed0ad49779d84304e5c39841dcadd67dab37395152f66311d192",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b c:α} (ha:a≤c) (hb:b≤c), ¬halfCF b c a→¬halfCF a c b→a=b",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_eq_of_notMem_uIoc_of_notMem_uIoc.stock.log",
+        "fresh_import_report_sha256": "1d76975a136c9a79e5af71eb5fc918a22ef085d672f12d2b1a16da4f494e317c"
+      }
+    }
+  },
+  {
+    "source": "MonotoneOn.mapsTo_uIcc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f:α→β} {a b:α}\n    (hf:MonotoneOn f (fun x=>closedCF a b x)), ∀ ⦃x⦄,closedCF a b x→latticeClosed (f a) (f b) (f x)",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.monotoneOnMapsExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.monotoneOnMapsExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-MonotoneOn_mapsTo_uIcc.lean",
+        "fresh_import_sha256": "22374c82532140e61ef984760f50d554708c6fb91abd65e5d590c983f8a17ff5",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f:α→β} {a b:α}\n    (hf:MonotoneOn f (fun x=>closedCF a b x)), ∀ ⦃x⦄,closedCF a b x→latticeClosed (f a) (f b) (f x)",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-MonotoneOn_mapsTo_uIcc.stock.log",
+        "fresh_import_report_sha256": "eeca08c93091377e6d6e1e194e76b09a62af9572d958353d364e3a0557e68837"
+      }
+    }
+  },
+  {
+    "source": "AntitoneOn.mapsTo_uIcc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f:α→β} {a b:α}\n    (hf:AntitoneOn f (fun x=>closedCF a b x)), ∀ ⦃x⦄,closedCF a b x→latticeClosed (f a) (f b) (f x)",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.antitoneOnMapsExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.antitoneOnMapsExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-AntitoneOn_mapsTo_uIcc.lean",
+        "fresh_import_sha256": "2d5bad30827a6be096f9eddeb0bd1f7548ef73829f6efe7b3d241f93a0ee1dec",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f:α→β} {a b:α}\n    (hf:AntitoneOn f (fun x=>closedCF a b x)), ∀ ⦃x⦄,closedCF a b x→latticeClosed (f a) (f b) (f x)",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-AntitoneOn_mapsTo_uIcc.stock.log",
+        "fresh_import_report_sha256": "348b7765f6290db52e08cf605488a9308aa702667c77ac6bc9ca8b7b92a8d892"
+      }
+    }
+  },
+  {
+    "source": "Monotone.mapsTo_uIcc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f:α→β} {a b:α} (hf:Monotone f), ∀ ⦃x⦄,closedCF a b x→latticeClosed (f a) (f b) (f x)",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.monotoneMapsExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.monotoneMapsExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Monotone_mapsTo_uIcc.lean",
+        "fresh_import_sha256": "98b8a01262f470a5226c0d1330cb15d9379e175449377f904512586887d97939",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f:α→β} {a b:α} (hf:Monotone f), ∀ ⦃x⦄,closedCF a b x→latticeClosed (f a) (f b) (f x)",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Monotone_mapsTo_uIcc.stock.log",
+        "fresh_import_report_sha256": "e8e63e68ca92a486ca5c94e0bd249f5c68fa1e3c987965ea3c1959a57decc772"
+      }
+    }
+  },
+  {
+    "source": "Antitone.mapsTo_uIcc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f:α→β} {a b:α} (hf:Antitone f), ∀ ⦃x⦄,closedCF a b x→latticeClosed (f a) (f b) (f x)",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.antitoneMapsExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.antitoneMapsExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Antitone_mapsTo_uIcc.lean",
+        "fresh_import_sha256": "bb33638d4998c0ecf6529bde8a69d35bb58f1e7e06bfc5115f04c3bfe0b35776",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f:α→β} {a b:α} (hf:Antitone f), ∀ ⦃x⦄,closedCF a b x→latticeClosed (f a) (f b) (f x)",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Antitone_mapsTo_uIcc.stock.log",
+        "fresh_import_report_sha256": "a27bb2b38754a2fa8590d685834aa98fbad926eacade5d6df04dc9f16c949823"
+      }
+    }
+  },
+  {
+    "source": "MonotoneOn.image_uIcc_subset",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f:α→β} {a b:α}\n    (hf:MonotoneOn f (fun x=>closedCF a b x)), ∀ y:β,(∃ x,closedCF a b x ∧ f x=y)→latticeClosed (f a) (f b) y",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.monotoneOnImageExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.monotoneOnImageExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-MonotoneOn_image_uIcc_subset.lean",
+        "fresh_import_sha256": "d53e8b33a9b46632f3233b3fc29bf406839659196733a6de6944928f583e4b95",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f:α→β} {a b:α}\n    (hf:MonotoneOn f (fun x=>closedCF a b x)), ∀ y:β,(∃ x,closedCF a b x ∧ f x=y)→latticeClosed (f a) (f b) y",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-MonotoneOn_image_uIcc_subset.stock.log",
+        "fresh_import_report_sha256": "46ad962bd060021590aa4d7257c31e427665ae7cc45891fbe60f4ffdecb794f6"
+      }
+    }
+  },
+  {
+    "source": "AntitoneOn.image_uIcc_subset",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f:α→β} {a b:α}\n    (hf:AntitoneOn f (fun x=>closedCF a b x)), ∀ y:β,(∃ x,closedCF a b x ∧ f x=y)→latticeClosed (f a) (f b) y",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.antitoneOnImageExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.antitoneOnImageExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-AntitoneOn_image_uIcc_subset.lean",
+        "fresh_import_sha256": "09d9ab8cc2f2bb070373a7485ac367646d3604d7e3e0128353c040ddac1ddd2d",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f:α→β} {a b:α}\n    (hf:AntitoneOn f (fun x=>closedCF a b x)), ∀ y:β,(∃ x,closedCF a b x ∧ f x=y)→latticeClosed (f a) (f b) y",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-AntitoneOn_image_uIcc_subset.stock.log",
+        "fresh_import_report_sha256": "173514b60495c3eb4d73b71a248cfbae5150bb6ae3ddaa4bece8c07e996809b3"
+      }
+    }
+  },
+  {
+    "source": "Monotone.image_uIcc_subset",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f:α→β} {a b:α} (hf:Monotone f), ∀ y:β,(∃ x,closedCF a b x ∧ f x=y)→latticeClosed (f a) (f b) y",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.monotoneImageExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.monotoneImageExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Monotone_image_uIcc_subset.lean",
+        "fresh_import_sha256": "cbc4dd40afca25347ff0c2ff0cc553784e5819b4991788eedddd57fecd6578d6",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f:α→β} {a b:α} (hf:Monotone f), ∀ y:β,(∃ x,closedCF a b x ∧ f x=y)→latticeClosed (f a) (f b) y",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Monotone_image_uIcc_subset.stock.log",
+        "fresh_import_report_sha256": "bcdcca1df75a30f7e268ba9fd37c2be61e41675b2a125d0a96f154847370a5f8"
+      }
+    }
+  },
+  {
+    "source": "Antitone.image_uIcc_subset",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f:α→β} {a b:α} (hf:Antitone f), ∀ y:β,(∃ x,closedCF a b x ∧ f x=y)→latticeClosed (f a) (f b) y",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedInterval.antitoneImageExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+    "bridgeSHA256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedInterval.antitoneImageExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "comparison_sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Antitone_image_uIcc_subset.lean",
+        "fresh_import_sha256": "2f51037a7087b331d991dfabbb098cea85e7b8ed53546b2a79907769db49aa82",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f:α→β} {a b:α} (hf:Antitone f), ∀ y:β,(∃ x,closedCF a b x ∧ f x=y)→latticeClosed (f a) (f b) y",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Antitone_image_uIcc_subset.stock.log",
+        "fresh_import_report_sha256": "ddd8fdac6f3436879b17ae1b2c4bf3b20b7526ac273cf58789dd4afe3e06dac6"
+      }
+    }
+  },
+  {
+    "source": "Set.uIcc_subset_uIcc_union_uIcc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ x,closedCF a c x→closedCF a b x ∨ closedCF b c x",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedOpen.triangleClosedExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+    "bridgeSHA256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedOpen.triangleClosedExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+        "comparison_sha256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_uIcc_subset_uIcc_union_uIcc.lean",
+        "fresh_import_sha256": "98bc50ef556ad8099775615833466c966f6fb5e451bc53fd0713b9b455aec082",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ x,closedCF a c x→closedCF a b x ∨ closedCF b c x",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_uIcc_subset_uIcc_union_uIcc.stock.log",
+        "fresh_import_report_sha256": "c8317c81ef171178a7e863ff8ae21f9c8b73f3681175f959dc7273e5ad9e9aa2"
+      }
+    }
+  },
+  {
+    "source": "Set.Ioc_subset_uIoc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ x,a<x∧x≤b→halfCF a b x",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedOpen.iocSubsetHalfExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+    "bridgeSHA256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedOpen.iocSubsetHalfExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+        "comparison_sha256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_Ioc_subset_uIoc.lean",
+        "fresh_import_sha256": "33b066a8e5a0a76527223e1096f19e533a4633a8f0349bdff6c5849ddafc8c75",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ x,a<x∧x≤b→halfCF a b x",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_Ioc_subset_uIoc.stock.log",
+        "fresh_import_report_sha256": "c011bf041bdc04297c704a2e74846654bb17f453c4a505f267f35724900cf903"
+      }
+    }
+  },
+  {
+    "source": "Set.Ioc_subset_uIoc'",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ x,a<x∧x≤b→halfCF b a x",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedOpen.iocSubsetHalfReverseExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+    "bridgeSHA256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedOpen.iocSubsetHalfReverseExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+        "comparison_sha256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_Ioc_subset_uIoc_.lean",
+        "fresh_import_sha256": "7218552c1910db8fd5cf6b509a859b26c38ae3ef54aef7c96afd7f8b6c6c4fef",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ x,a<x∧x≤b→halfCF b a x",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_Ioc_subset_uIoc_.stock.log",
+        "fresh_import_report_sha256": "b3cbb02afa01fff9fac627d922d0fa92a2042b332b70f44c55251a5cfd3b4756"
+      }
+    }
+  },
+  {
+    "source": "Set.eq_of_mem_uIoc_of_mem_uIoc'",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "halfCF a c b→halfCF a b c→b=c",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedOpen.eqOfMemHalfReverseExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+    "bridgeSHA256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedOpen.eqOfMemHalfReverseExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+        "comparison_sha256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_eq_of_mem_uIoc_of_mem_uIoc_.lean",
+        "fresh_import_sha256": "69342dc0da3c95275bc1d3e2821a71fa231a07874e927147203fa761ad278b25",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "halfCF a c b→halfCF a b c→b=c",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_eq_of_mem_uIoc_of_mem_uIoc_.stock.log",
+        "fresh_import_report_sha256": "ed045168f8669fa2a47ca4a17645ee66c6a2951d8b974e57cb6e278a8f274333"
+      }
+    }
+  },
+  {
+    "source": "Set.left_notMem_uIoo",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "¬openCF a b a",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedOpen.leftNotMemOpenExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+    "bridgeSHA256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedOpen.leftNotMemOpenExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+        "comparison_sha256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_left_notMem_uIoo.lean",
+        "fresh_import_sha256": "9a7a84e40b981661a5565a601fdfd3033be2e465926ac95f694b99dd49614550",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "¬openCF a b a",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_left_notMem_uIoo.stock.log",
+        "fresh_import_report_sha256": "0e9e8cbec43ee859cf2119ed9cf4d74ba6a945f052141008b0772e52c92cbfaf"
+      }
+    }
+  },
+  {
+    "source": "Set.right_notMem_uIoo",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "¬openCF a b b",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedOpen.rightNotMemOpenExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+    "bridgeSHA256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedOpen.rightNotMemOpenExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+        "comparison_sha256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_right_notMem_uIoo.lean",
+        "fresh_import_sha256": "92cc5db480d78a2b15914d8205b9e7de539098f4172bddcdff51c2e7f3341076",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "¬openCF a b b",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_right_notMem_uIoo.stock.log",
+        "fresh_import_report_sha256": "d5f0d2d82edec405921f52b27c869946bef59e63db837a461247be920f19f584"
+      }
+    }
+  },
+  {
+    "source": "Set.Ioo_subset_uIoo",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ x,a<x∧x<b→ openCF a b x",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedOpen.iooSubsetOpenExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+    "bridgeSHA256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedOpen.iooSubsetOpenExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+        "comparison_sha256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_Ioo_subset_uIoo.lean",
+        "fresh_import_sha256": "7cfa569c82696d3dd30985938391130f71c4443d47723e6ab1984b94637b95c8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ x,a<x∧x<b→ openCF a b x",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_Ioo_subset_uIoo.stock.log",
+        "fresh_import_report_sha256": "ccf0eabdea8b3c7f1c75ad75ddcdfaf7d586713b5b4db8d5087b19f670a3fec2"
+      }
+    }
+  },
+  {
+    "source": "Set.Ioo_subset_uIoo'",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ x,b<x∧x<a→ openCF a b x",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedOpen.iooSubsetOpenReverseExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+    "bridgeSHA256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedOpen.iooSubsetOpenReverseExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+        "comparison_sha256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_Ioo_subset_uIoo_.lean",
+        "fresh_import_sha256": "5098bf1249fb96c551af67ad903954c360b4bca76af2799d469471c9257e3baf",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ x,b<x∧x<a→ openCF a b x",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_Ioo_subset_uIoo_.stock.log",
+        "fresh_import_report_sha256": "d978be6d13e241c3618d88edec27a22c84ada0fc86f5c77447d9d4701fd36488"
+      }
+    }
+  },
+  {
+    "source": "Set.mem_uIoo_of_lt",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (ha:a<x) (hb:x<b), openCF a b x",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedOpen.memOpenLTExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+    "bridgeSHA256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedOpen.memOpenLTExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+        "comparison_sha256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_mem_uIoo_of_lt.lean",
+        "fresh_import_sha256": "6d0f8031078731023fdc2412b543bb1d9bdbd7646c9878ae0992605990da01d2",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (ha:a<x) (hb:x<b), openCF a b x",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_mem_uIoo_of_lt.stock.log",
+        "fresh_import_report_sha256": "7fb38c10802848d1e2ef13d3382f428196518c02634c43117bbd8aa35559a9ca"
+      }
+    }
+  },
+  {
+    "source": "Set.mem_uIoo_of_gt",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (hb:b<x) (ha:x<a), openCF a b x",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedOpen.memOpenGTExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+    "bridgeSHA256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedOpen.memOpenGTExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+        "comparison_sha256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_mem_uIoo_of_gt.lean",
+        "fresh_import_sha256": "ce1855d481ad95e56a8961c7c0a22e4bd56464c08e20d2a042ba6528faeff844",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (hb:b<x) (ha:x<a), openCF a b x",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_mem_uIoo_of_gt.stock.log",
+        "fresh_import_report_sha256": "df9169491c1203b793dfa36f5870c173621a5cb8f707e93e63ff5add1e1ba030"
+      }
+    }
+  },
+  {
+    "source": "Set.uIoo_subset_uIcc_self",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ x,openCF a b x→closedCF a b x",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedOpen.openSubsetClosedExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+    "bridgeSHA256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedOpen.openSubsetClosedExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+        "comparison_sha256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_uIoo_subset_uIcc_self.lean",
+        "fresh_import_sha256": "e865d6c8bcc877b45e474906f5e51958cd69f43e96393ed732e79d97d2f04c59",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ x,openCF a b x→closedCF a b x",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_uIoo_subset_uIcc_self.stock.log",
+        "fresh_import_report_sha256": "61c877b210328610ff49ff1dde2fb4b8db319480126a702a4f887a3ca2a01937"
+      }
+    }
+  },
+  {
+    "source": "Set.uIoo_subset_Ioo",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a₁ a₂ b₁ b₂:α} (ha:a₂≤a₁∧a₁≤b₂) (hb:a₂≤b₁∧b₁≤b₂), ∀ x,openCF a₁ b₁ x→a₂<x∧x<b₂",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedOpen.openSubsetIooExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+    "bridgeSHA256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedOpen.openSubsetIooExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+        "comparison_sha256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_uIoo_subset_Ioo.lean",
+        "fresh_import_sha256": "188758603ff44956eff3e86be53bbfd5a1988315f3cc0aa4dc9bdb6f8fcd8e1d",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a₁ a₂ b₁ b₂:α} (ha:a₂≤a₁∧a₁≤b₂) (hb:a₂≤b₁∧b₁≤b₂), ∀ x,openCF a₁ b₁ x→a₂<x∧x<b₂",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_uIoo_subset_Ioo.stock.log",
+        "fresh_import_report_sha256": "74907bf3fa3dde97456b64dc1fbdc15f196552f43bfed28d66c91a9227d7b447"
+      }
+    }
+  },
+  {
+    "source": "Set.nonempty_uIoc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "(∃ x,halfCF a b x)↔a≠b",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedOpen.nonemptyHalfExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+    "bridgeSHA256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedOpen.nonemptyHalfExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+        "comparison_sha256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_nonempty_uIoc.lean",
+        "fresh_import_sha256": "cd256a37ee8a15f8bac1eb8ae0e932dd5872f85054a234bba5b84a1f3da072c5",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "(∃ x,halfCF a b x)↔a≠b",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_nonempty_uIoc.stock.log",
+        "fresh_import_report_sha256": "7cbc8462001cd87c4606ef74b3efb00b8405cad904873c692da068f67c875eaf"
+      }
+    }
+  },
+  {
+    "source": "Set.nonempty_uIoo",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-unordered-interval-membership",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ [DenselyOrdered α], (∃ x,openCF a b x)↔a≠b",
+    "arithmeticStatement": "The checked PA three-way comparison-tag arithmetic supplies the exact ordered endpoint classification. The native pointwise closed/half-open/open membership, strict endpoints, nonempty witnesses, bounds and monotone or antitone image witnesses use this classification with the original supplied LinearOrder and, where relevant, an arbitrary lattice-valued codomain. Equal-endpoint boundaries are checked separately; this claims no arbitrary set coding.",
+    "bridge": "Peanlib.CloudUnorderedOpen.nonemptyOpenExact",
+    "bridgeFile": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+    "bridgeSHA256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalDraft.lean",
+        "sha256": "7b5a06b9ec9778d9632c1ce69c06ed958788f79f2010cfcdf880ec1e4fec4b13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudUnorderedOpen.nonemptyOpenExact",
+        "comparison_path": "survey/cloud-order-unordered-witness-exact/UnorderedIntervalOpenDraft.lean",
+        "comparison_sha256": "824ddd7330e99f07bf9786f2497f9c81efb460279a85d46fb783db572e962d59",
+        "fresh_import_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_nonempty_uIoo.lean",
+        "fresh_import_sha256": "7bd2dfea9828e6e146675805a7c37d9fb8d054eecd0686352eb0083f9c43940a",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ [DenselyOrdered α], (∃ x,openCF a b x)↔a≠b",
+        "fresh_import_report_path": "survey/cloud-order-unordered-witness-exact/Final-Gate-Set_nonempty_uIoo.stock.log",
+        "fresh_import_report_sha256": "5fb8b405d144224dc4d5a2cf4c7fc78a1c97b4862d8b748521406594abc0d9f1"
+      }
+    }
+  }
+]
