@@ -115,12 +115,16 @@ export function explicitNumericSourceReference(fresh,name,theorem){
 }
 
 export function auditExactMode(entry,comparison,fresh,freshReport){
+ // This direct-input API always hashes the supplied actual bytes itself.
+ return auditExactModeInternal(entry,comparison,fresh,freshReport)
+}
+function auditExactModeInternal(entry,comparison,fresh,freshReport,comparisonDigest){
  const c=entry.paCertificate,e=c.exact_import,n=entry.source,reportPath=freshReportPath(e,n)
  assert.equal(e.kernel,true,n+' missing exact kernel audit')
  assert.equal(e.fresh_import,true,n+' missing fresh exact import audit')
  assert.deepEqual(e.axioms,[],n+' saved theorem axioms')
  assert.deepEqual(e.additional_premises,[],n+' additional premises')
- assert.equal(sha(comparison),e.comparison_sha256,n+' comparison hash mismatch')
+ assert.equal(comparisonDigest===undefined?sha(comparison):comparisonDigest,e.comparison_sha256,n+' comparison hash mismatch')
  assert.equal(sha(fresh),e.fresh_import_sha256,n+' fresh import hash mismatch')
  const numericSource=n.split('.').some(s=>/^\d+$/.test(s))
  if(numericSource)assert.ok(explicitNumericSourceReference(fresh,n,e.theorem),n+' fresh artifact does not bind exact numeric source and saved theorem')
@@ -166,6 +170,40 @@ export function auditExactMode(entry,comparison,fresh,freshReport){
   assert.equal(freshReport,JSON.stringify(e.source_type_axioms)+'\n'+expectedLog([e.theorem]),n+' fresh import report does not match source dependencies and saved theorem')
  }else assert.equal(freshReport,undefined,n+' unexpected fresh import report without metadata')
 }
+// Per-invocation only, just like the existing receipt audit cache. Read
+// and hash actual shared host files once within a synchronous frozen-tree
+// audit. The cached digest is computed from the bytes, never from a row's
+// expected digest, and EVERY row still checks its expectation and its own
+// fresh type/report artifacts. Unique fresh/report files are not cached.
+function sharedHostArtifacts(ledger){
+ const comparisons=new Map(),uses=new Map()
+ const inc=(m,p)=>{if(typeof p==='string')m.set(p,(m.get(p)??0)+1)}
+ for(const entry of ledger.entries){
+  const e=entry.paCertificate?.exact_import
+  if(entry.sourceKind!=='theorem'||!e)continue
+  inc(comparisons,e.comparison_path);inc(uses,e.comparison_path)
+  if(e.normalized)for(const d of (Array.isArray(entry.bridgeDependencies)?entry.bridgeDependencies:[]))inc(uses,d?.path)
+ }
+ const texts=new Map(),digests=new Map(),maxTextBytes=16*1024*1024
+ let textBytes=0
+ function comparison(p){
+  const hit=texts.get(p)
+  if(hit){texts.delete(p);texts.set(p,hit);return hit}
+  const text=read(p),digest=sha(text),bytes=Buffer.byteLength(text,'utf8')
+  const value={text,digest,bytes}
+  if((uses.get(p)??0)>1)digests.set(p,digest)
+  if((comparisons.get(p)??0)>1&&bytes<=maxTextBytes){
+   while(textBytes+bytes>maxTextBytes){const [k,v]=texts.entries().next().value;texts.delete(k);textBytes-=v.bytes}
+   texts.set(p,value);textBytes+=bytes
+  }
+  return value
+ }
+ function dependencyDigest(p){
+  const hit=digests.get(p);if(hit!==undefined)return hit
+  const digest=sha(read(p));if((uses.get(p)??0)>1)digests.set(p,digest);return digest
+ }
+ return {comparison,dependencyDigest}
+}
 export function supplementalCoverage(catalog,compared,translated,ledger=json('sources/scope-evidence.json')){
   assert.equal(ledger.mathlibRevision,catalog.manifest.revision)
   assert.equal(ledger.leanVersion,'4.33.1')
@@ -174,7 +212,7 @@ export function supplementalCoverage(catalog,compared,translated,ledger=json('so
     if(sourceNames.has(name))ambiguous.add(name)
     sourceNames.set(name,{path,line})
   }
-  const seen=new Set(),exact=[],pending=[],auditedReceipts=new Map(),compositions=new Map()
+  const seen=new Set(),exact=[],pending=[],auditedReceipts=new Map(),compositions=new Map(),host=sharedHostArtifacts(ledger)
   for(const entry of ledger.entries){
     if(entry.sourceKind!=='theorem'||!entry.paCertificate)continue
     const name=entry.source,c=entry.paCertificate
@@ -200,10 +238,11 @@ export function supplementalCoverage(catalog,compared,translated,ledger=json('so
     if(composition)assert.ok(e,'Composed certificate requires recorded exact source proof '+name)
     if(e){
       const reportPath=freshReportPath(e,name)
-      auditExactMode(entry,read(e.comparison_path),read(e.fresh_import_path),reportPath?read(reportPath):undefined)
+      const comparison=host.comparison(e.comparison_path)
+      auditExactModeInternal(entry,comparison.text,read(e.fresh_import_path),reportPath?read(reportPath):undefined,comparison.digest)
       if(e.normalized)for(const dependency of entry.bridgeDependencies??[]){
         assert.deepEqual(dependency.axioms,[],name+' normalized bridge support axioms')
-        assert.equal(sha(read(dependency.path)),dependency.sha256,name+' normalized bridge support hash mismatch')
+        assert.equal(host.dependencyDigest(dependency.path),dependency.sha256,name+' normalized bridge support hash mismatch')
       }
       if(!compared.has(name))exact.push(row)
     }else if(!compared.has(name)&&!translated.has(name))pending.push(row)

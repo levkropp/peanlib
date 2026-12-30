@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import {supplementalCoverage,combinedCoverage,auditExactMode,normalizedTypeForDeclaration,explicitNumericSourceReference} from '../tools/scope-coverage.mjs'
-import {json,read,sha} from '../tools/environment.mjs'
+import {json,read,sha,here,root} from '../tools/environment.mjs'
+import {mkdirSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs'
+import {join,relative} from 'node:path'
 import {sourceName} from '../survey/bridges.mjs'
 import {floorPercent,inventory,lookup} from '../tools/progress.mjs'
 // Numeric private names need actual Lean.Name.num construction and an
@@ -60,6 +62,37 @@ assert.ok(different)
 const wrongPath=structuredClone(pairLedger)
 wrongPath.entries[1].paCertificate.proof_path=different.proofPath
 assert.throws(()=>supplementalCoverage(catalog,empty,empty,wrongPath))
+// Shared host files are a per-invocation physical-read optimization only.
+// A valid first source never authenticates a later source's expected digests
+// or its independently bound fresh theorem and report.
+const sharedHostGroups=Map.groupBy(ledger.entries.filter(e=>e.normalized===true&&e.paCertificate?.exact_import?.fresh_import_report_path),e=>e.paCertificate.exact_import.comparison_path)
+const sharedHostPair=[...sharedHostGroups.values()].find(g=>g.length>1&&g[0].paCertificate.exact_import.fresh_import_path!==g[1].paCertificate.exact_import.fresh_import_path&&g[0].paCertificate.exact_import.fresh_import_report_path!==g[1].paCertificate.exact_import.fresh_import_report_path&&g[0].bridgeDependencies?.length&&g[1].bridgeDependencies?.some(d=>d.path===g[0].bridgeDependencies[0].path))?.slice(0,2)
+assert.ok(sharedHostPair,'Expected separate normalized source rows sharing a real comparison artifact and dependency')
+assert.notEqual(sharedHostPair[0].source,sharedHostPair[1].source)
+assert.notEqual(sharedHostPair[0].paCertificate.exact_import.fresh_import_path,sharedHostPair[1].paCertificate.exact_import.fresh_import_path)
+const sharedHostLedger={...ledger,entries:sharedHostPair}
+assert.equal(supplementalCoverage(catalog,empty,empty,sharedHostLedger).exact.length,2)
+const laterComparison=structuredClone(sharedHostLedger)
+laterComparison.entries[1].paCertificate.exact_import.comparison_sha256='0'.repeat(64)
+laterComparison.entries[1].bridgeSHA256='0'.repeat(64)
+assert.throws(()=>supplementalCoverage(catalog,empty,empty,laterComparison),/comparison hash mismatch/)
+const laterDependency=structuredClone(sharedHostLedger)
+laterDependency.entries[1].bridgeDependencies.find(d=>d.path===laterDependency.entries[0].bridgeDependencies[0].path).sha256='0'.repeat(64)
+assert.throws(()=>supplementalCoverage(catalog,empty,empty,laterDependency),/normalized bridge support hash mismatch/)
+const laterReport=structuredClone(sharedHostLedger)
+laterReport.entries[1].paCertificate.exact_import.fresh_import_report_sha256='0'.repeat(64)
+assert.throws(()=>supplementalCoverage(catalog,empty,empty,laterReport),/fresh import report hash mismatch/)
+// Real tainted bytes in an ignored temporary file must fail closed before
+// a shared host cache can use the value. Never mutate the release artifact.
+mkdirSync(here('.work'),{recursive:true})
+const tamperDir=mkdtempSync(here('.work','shared-host-tamper-'))
+try{
+ const file=join(tamperDir,'comparison.lean')
+ writeFileSync(file,read(sharedHostPair[0].paCertificate.exact_import.comparison_path)+'\n-- intentional fixture tampering\n')
+ const tainted=structuredClone(sharedHostLedger), rel=relative(root,file).replaceAll('\\','/')
+ for(const e of tainted.entries){e.paCertificate.exact_import.comparison_path=rel;e.bridgeFile=rel}
+ assert.throws(()=>supplementalCoverage(catalog,empty,empty,tainted),/comparison hash mismatch/)
+}finally{rmSync(tamperDir,{recursive:true,force:true})}
 assert.ok(first,'The evidence ledger must have a checked supplemental port')
 // Normalized evidence is a separate mode, never a claim of zero axioms in the
 // original source type. Run the same metadata mutation regression even before
