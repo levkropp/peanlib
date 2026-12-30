@@ -1,0 +1,31 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import {fileURLToPath,pathToFileURL} from 'node:url';
+const root=process.cwd(),packet=fileURLToPath(new URL('../',import.meta.url)),base='survey/cloud-order-interval-density-exact/';
+const {auditExactMode,normalizedTypeForDeclaration}=await import(pathToFileURL(path.join(root,'tools/scope-coverage.mjs')));
+const {loadStorage}=await import(pathToFileURL(path.join(root,'tools/artifact-storage.mjs')));
+const {loadCatalog}=await import(pathToFileURL(path.join(root,'survey/catalog.mjs')));
+const read=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
+const sha=b=>createHash('sha256').update(b).digest('hex'),json=p=>JSON.parse(read(p));
+const local=p=>fs.readFileSync(path.join(packet,p),'utf8').replaceAll('\r\n','\n');
+const prev=json('survey/cloud-order-compare-tags-exact/entries.json')[0],c=prev.paCertificate;
+const deps=[...prev.bridgeDependencies,{path:prev.bridgeFile,sha256:sha(read(prev.bridgeFile)),axioms:[]}];
+for(const d of deps)assert.equal(sha(read(d.path)),d.sha256);
+const store=loadStorage(root);
+assert.equal(sha(read(c.task_path)),c.task_sha256);assert.equal(sha(store.bytes(c.proof_path,c.proof_sha256)),c.proof_sha256);assert.equal(sha(read(c.replay_path)),c.replay_sha256);
+const selected=JSON.parse(local('approved.json')),mainModule='IntervalDensityDraft.lean';
+const cat=loadCatalog(),names=new Set(['Order/Interval/Set/LinearOrder','Order/Interval/Set/Disjoint'].flatMap(n=>cat.files.get(n).decls.filter(d=>d[2]==='t').map(d=>d[0])));const out=[];
+for(const row of selected){
+ const {source,bridge:dst,rawTypeAxioms:raw,finalFile:f,finalLog:l}=row;
+ assert.ok(names.has(source),source);assert.equal(row.actualGatePass,true);assert.equal(row.returncode,0);assert.ok(JSON.stringify(raw)==='["propext"]'||JSON.stringify(raw)==='["propext","Classical.choice","Quot.sound"]');
+ const module=mainModule;
+ const sourceText=local(module),sourcePath=base+module,bridgeDeps=deps;
+ const fresh=local(f),log=local(l);assert.equal(sha(log),row.logSHA256);
+ assert.equal(log,JSON.stringify(raw)+'\n'+"'"+dst+"' does not depend on any axioms\n");
+ const normalizedType=normalizedTypeForDeclaration(sourceText,dst);
+ const exact_import={theorem:dst,comparison_path:sourcePath,comparison_sha256:sha(sourceText),fresh_import_path:base+f,fresh_import_sha256:sha(fresh),kernel:true,fresh_import:true,axioms:[],additional_premises:[],normalized:true,source_type_axioms:raw,fresh_check_kind:'kernel_defeq_typed_let',normalized_type:normalizedType,fresh_import_report_path:base+l,fresh_import_report_sha256:sha(log)};
+ const e={source,sourceKind:'theorem',encodingRoute:'pa-finite-comparison-tag-density-disjointness',mathlibTypeAxioms:raw,normalized:true,normalizedType,arithmeticStatement:'The checked PA comparison-tag arithmetic supplies actual endpoint branches. The strict subset, dense interval inclusion, disjointness and touching endpoint proofs retain the full original linear order and density hypothesis wherever supplied. The normalized disjointness definition is a pointwise predicate implication, not a whole-set equality. Saved theorems use no axioms; raw original dependency lists are preserved.',bridge:dst,bridgeFile:sourcePath,bridgeSHA256:sha(sourceText),bridgeKernelChecked:true,bridgeAxioms:[],bridgeDependencies:bridgeDeps,paCertificate:{...c,exact_import}};
+ auditExactMode(e,sourceText,fresh,log);out.push(e);
+}
+assert.equal(new Set(out.map(e=>e.source)).size,out.length);
+if(process.argv.includes('--write'))fs.writeFileSync(path.join(packet,'entries.json'),JSON.stringify(out,null,2)+'\n');
+else assert.deepEqual(JSON.parse(local('entries.json')),out);
+console.log(out.length+' exact indexed source records independently reproduced; no source coverage mutation.');

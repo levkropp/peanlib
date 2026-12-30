@@ -1,0 +1,546 @@
+[
+  {
+    "source": "IsLeast.union",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-extrema-bound-witness",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b:α} {s t:α→Prop} (ha:leastCF s a) (hb:leastCF t b), leastCF (fun x=>s x∨t x) (min a b)",
+    "arithmeticStatement": "The checked PA comparison-tag arithmetic chooses the actual minimum or maximum and compares elements with the cutoff. The original native least/greatest and bound predicates, complete arbitrary supplied LinearOrder and set predicates are preserved. Union, insertion and pair witnesses are constructed pointwise; cutoff proofs preserve the least or greatest bound by using the actual cutoff membership. No arbitrary set equality is asserted.",
+    "bridge": "Peanlib.CloudBounds.leastUnion",
+    "bridgeFile": "survey/cloud-order-extrema-witness-exact/BoundsDraft.lean",
+    "bridgeSHA256": "db71e847d3548fd8d810b9327e00afe76b0291bd4439f9c39fff27d0da231a51",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudBounds.leastUnion",
+        "comparison_path": "survey/cloud-order-extrema-witness-exact/BoundsDraft.lean",
+        "comparison_sha256": "db71e847d3548fd8d810b9327e00afe76b0291bd4439f9c39fff27d0da231a51",
+        "fresh_import_path": "survey/cloud-order-extrema-witness-exact/Final-Gate-IsLeast_union.lean",
+        "fresh_import_sha256": "26d37b500e6991d4d44c7f965db25b24048660cc2ac13a2eaf81ba278b0e5ec2",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b:α} {s t:α→Prop} (ha:leastCF s a) (hb:leastCF t b), leastCF (fun x=>s x∨t x) (min a b)",
+        "fresh_import_report_path": "survey/cloud-order-extrema-witness-exact/Final-Gate-IsLeast_union.stock.log",
+        "fresh_import_report_sha256": "4f7f8a252df5c5d74da0f332cd06575ce14775508c8acaecee7cd32ac35cb2ce"
+      }
+    }
+  },
+  {
+    "source": "IsGreatest.union",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-extrema-bound-witness",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b:α} {s t:α→Prop} (ha:greatestCF s a) (hb:greatestCF t b), greatestCF (fun x=>s x∨t x) (max a b)",
+    "arithmeticStatement": "The checked PA comparison-tag arithmetic chooses the actual minimum or maximum and compares elements with the cutoff. The original native least/greatest and bound predicates, complete arbitrary supplied LinearOrder and set predicates are preserved. Union, insertion and pair witnesses are constructed pointwise; cutoff proofs preserve the least or greatest bound by using the actual cutoff membership. No arbitrary set equality is asserted.",
+    "bridge": "Peanlib.CloudBounds.greatestUnion",
+    "bridgeFile": "survey/cloud-order-extrema-witness-exact/BoundsDraft.lean",
+    "bridgeSHA256": "db71e847d3548fd8d810b9327e00afe76b0291bd4439f9c39fff27d0da231a51",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudBounds.greatestUnion",
+        "comparison_path": "survey/cloud-order-extrema-witness-exact/BoundsDraft.lean",
+        "comparison_sha256": "db71e847d3548fd8d810b9327e00afe76b0291bd4439f9c39fff27d0da231a51",
+        "fresh_import_path": "survey/cloud-order-extrema-witness-exact/Final-Gate-IsGreatest_union.lean",
+        "fresh_import_sha256": "8f4698fe69b6beba21d47bc3ead254aef35344d99eeaefadfc1b1eb63c43f8e1",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b:α} {s t:α→Prop} (ha:greatestCF s a) (hb:greatestCF t b), greatestCF (fun x=>s x∨t x) (max a b)",
+        "fresh_import_report_path": "survey/cloud-order-extrema-witness-exact/Final-Gate-IsGreatest_union.stock.log",
+        "fresh_import_report_sha256": "166a10948f65566f6e78a27a2acf8919c1d93c61527355a91e37433f0fab22df"
+      }
+    }
+  },
+  {
+    "source": "IsLUB.inter_Ici_of_mem",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-extrema-bound-witness",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {s:α→Prop} {a b:α} (ha:lubCF s a) (hb:s b), lubCF (fun x=>s x∧b≤x) a",
+    "arithmeticStatement": "The checked PA comparison-tag arithmetic chooses the actual minimum or maximum and compares elements with the cutoff. The original native least/greatest and bound predicates, complete arbitrary supplied LinearOrder and set predicates are preserved. Union, insertion and pair witnesses are constructed pointwise; cutoff proofs preserve the least or greatest bound by using the actual cutoff membership. No arbitrary set equality is asserted.",
+    "bridge": "Peanlib.CloudBounds.lubCut",
+    "bridgeFile": "survey/cloud-order-extrema-witness-exact/BoundsDraft.lean",
+    "bridgeSHA256": "db71e847d3548fd8d810b9327e00afe76b0291bd4439f9c39fff27d0da231a51",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudBounds.lubCut",
+        "comparison_path": "survey/cloud-order-extrema-witness-exact/BoundsDraft.lean",
+        "comparison_sha256": "db71e847d3548fd8d810b9327e00afe76b0291bd4439f9c39fff27d0da231a51",
+        "fresh_import_path": "survey/cloud-order-extrema-witness-exact/Final-Gate-IsLUB_inter_Ici_of_mem.lean",
+        "fresh_import_sha256": "9403ab2263d1c1f9d70635dcf343e01a6f113ed84e5341a7fe0f9ce5d3f5c278",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {s:α→Prop} {a b:α} (ha:lubCF s a) (hb:s b), lubCF (fun x=>s x∧b≤x) a",
+        "fresh_import_report_path": "survey/cloud-order-extrema-witness-exact/Final-Gate-IsLUB_inter_Ici_of_mem.stock.log",
+        "fresh_import_report_sha256": "c97b34aaa10f4a2ecb6087f541e34f044fd53b0f6bb408e69d1f4df25cfaa69f"
+      }
+    }
+  },
+  {
+    "source": "IsGLB.inter_Iic_of_mem",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-extrema-bound-witness",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {s:α→Prop} {a b:α} (ha:glbCF s a) (hb:s b), glbCF (fun x=>s x∧x≤b) a",
+    "arithmeticStatement": "The checked PA comparison-tag arithmetic chooses the actual minimum or maximum and compares elements with the cutoff. The original native least/greatest and bound predicates, complete arbitrary supplied LinearOrder and set predicates are preserved. Union, insertion and pair witnesses are constructed pointwise; cutoff proofs preserve the least or greatest bound by using the actual cutoff membership. No arbitrary set equality is asserted.",
+    "bridge": "Peanlib.CloudBounds.glbCut",
+    "bridgeFile": "survey/cloud-order-extrema-witness-exact/BoundsDraft.lean",
+    "bridgeSHA256": "db71e847d3548fd8d810b9327e00afe76b0291bd4439f9c39fff27d0da231a51",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudBounds.glbCut",
+        "comparison_path": "survey/cloud-order-extrema-witness-exact/BoundsDraft.lean",
+        "comparison_sha256": "db71e847d3548fd8d810b9327e00afe76b0291bd4439f9c39fff27d0da231a51",
+        "fresh_import_path": "survey/cloud-order-extrema-witness-exact/Final-Gate-IsGLB_inter_Iic_of_mem.lean",
+        "fresh_import_sha256": "b8a50d15b182a3b4b2f09c76c9e2875ce04ced4e1a30a2baeb0d29607f0aca2c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {s:α→Prop} {a b:α} (ha:glbCF s a) (hb:s b), glbCF (fun x=>s x∧x≤b) a",
+        "fresh_import_report_path": "survey/cloud-order-extrema-witness-exact/Final-Gate-IsGLB_inter_Iic_of_mem.stock.log",
+        "fresh_import_report_sha256": "a7398e29f670958e56957f98105c91f37ca7668f08ebee2b8524ed69a1d83316"
+      }
+    }
+  },
+  {
+    "source": "IsLeast.insert",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-extrema-bound-witness",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (a:α) {b:α} {s:α→Prop} (hs:leastCF s b), leastCF (fun x=>x=a∨s x) (min a b)",
+    "arithmeticStatement": "The checked PA comparison-tag arithmetic chooses the actual minimum or maximum and compares elements with the cutoff. The original native least/greatest and bound predicates, complete arbitrary supplied LinearOrder and set predicates are preserved. Union, insertion and pair witnesses are constructed pointwise; cutoff proofs preserve the least or greatest bound by using the actual cutoff membership. No arbitrary set equality is asserted.",
+    "bridge": "Peanlib.CloudBounds.leastInsert",
+    "bridgeFile": "survey/cloud-order-extrema-witness-exact/BoundsDraft.lean",
+    "bridgeSHA256": "db71e847d3548fd8d810b9327e00afe76b0291bd4439f9c39fff27d0da231a51",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudBounds.leastInsert",
+        "comparison_path": "survey/cloud-order-extrema-witness-exact/BoundsDraft.lean",
+        "comparison_sha256": "db71e847d3548fd8d810b9327e00afe76b0291bd4439f9c39fff27d0da231a51",
+        "fresh_import_path": "survey/cloud-order-extrema-witness-exact/Final-Gate-IsLeast_insert.lean",
+        "fresh_import_sha256": "321025060d6bf052cfd1a07124a412d230a81f2278f5c1d320ef2288c6eccf39",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (a:α) {b:α} {s:α→Prop} (hs:leastCF s b), leastCF (fun x=>x=a∨s x) (min a b)",
+        "fresh_import_report_path": "survey/cloud-order-extrema-witness-exact/Final-Gate-IsLeast_insert.stock.log",
+        "fresh_import_report_sha256": "48456c14c2586d4239590a1a3e93906ae7b5f789f1e53b1b1a62d5b7cee8411e"
+      }
+    }
+  },
+  {
+    "source": "IsGreatest.insert",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-extrema-bound-witness",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (a:α) {b:α} {s:α→Prop} (hs:greatestCF s b), greatestCF (fun x=>x=a∨s x) (max a b)",
+    "arithmeticStatement": "The checked PA comparison-tag arithmetic chooses the actual minimum or maximum and compares elements with the cutoff. The original native least/greatest and bound predicates, complete arbitrary supplied LinearOrder and set predicates are preserved. Union, insertion and pair witnesses are constructed pointwise; cutoff proofs preserve the least or greatest bound by using the actual cutoff membership. No arbitrary set equality is asserted.",
+    "bridge": "Peanlib.CloudBounds.greatestInsert",
+    "bridgeFile": "survey/cloud-order-extrema-witness-exact/BoundsDraft.lean",
+    "bridgeSHA256": "db71e847d3548fd8d810b9327e00afe76b0291bd4439f9c39fff27d0da231a51",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudBounds.greatestInsert",
+        "comparison_path": "survey/cloud-order-extrema-witness-exact/BoundsDraft.lean",
+        "comparison_sha256": "db71e847d3548fd8d810b9327e00afe76b0291bd4439f9c39fff27d0da231a51",
+        "fresh_import_path": "survey/cloud-order-extrema-witness-exact/Final-Gate-IsGreatest_insert.lean",
+        "fresh_import_sha256": "f02980adaa5becfc6291c3d78e86e0ccb68726258efcb0bcac646d1b3a55380b",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (a:α) {b:α} {s:α→Prop} (hs:greatestCF s b), greatestCF (fun x=>x=a∨s x) (max a b)",
+        "fresh_import_report_path": "survey/cloud-order-extrema-witness-exact/Final-Gate-IsGreatest_insert.stock.log",
+        "fresh_import_report_sha256": "f2aeb1da61262c997391f75aa40a03eb13c3d661381bcda68fe6890ad161baca"
+      }
+    }
+  },
+  {
+    "source": "isLeast_pair",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-extrema-bound-witness",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b:α}, leastCF (fun x=>x=a∨x=b) (min a b)",
+    "arithmeticStatement": "The checked PA comparison-tag arithmetic chooses the actual minimum or maximum and compares elements with the cutoff. The original native least/greatest and bound predicates, complete arbitrary supplied LinearOrder and set predicates are preserved. Union, insertion and pair witnesses are constructed pointwise; cutoff proofs preserve the least or greatest bound by using the actual cutoff membership. No arbitrary set equality is asserted.",
+    "bridge": "Peanlib.CloudBounds.leastPair",
+    "bridgeFile": "survey/cloud-order-extrema-witness-exact/BoundsDraft.lean",
+    "bridgeSHA256": "db71e847d3548fd8d810b9327e00afe76b0291bd4439f9c39fff27d0da231a51",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudBounds.leastPair",
+        "comparison_path": "survey/cloud-order-extrema-witness-exact/BoundsDraft.lean",
+        "comparison_sha256": "db71e847d3548fd8d810b9327e00afe76b0291bd4439f9c39fff27d0da231a51",
+        "fresh_import_path": "survey/cloud-order-extrema-witness-exact/Final-Gate-isLeast_pair.lean",
+        "fresh_import_sha256": "93923e9483b791329aeefe87ea79e48078cf52d5b58355e21e95602d99ab7320",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b:α}, leastCF (fun x=>x=a∨x=b) (min a b)",
+        "fresh_import_report_path": "survey/cloud-order-extrema-witness-exact/Final-Gate-isLeast_pair.stock.log",
+        "fresh_import_report_sha256": "f9b45edf30d2172a1e85741a8d6e9d84b9e4b71c112de538a72233d185795000"
+      }
+    }
+  },
+  {
+    "source": "isGreatest_pair",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-comparison-tag-extrema-bound-witness",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b:α}, greatestCF (fun x=>x=a∨x=b) (max a b)",
+    "arithmeticStatement": "The checked PA comparison-tag arithmetic chooses the actual minimum or maximum and compares elements with the cutoff. The original native least/greatest and bound predicates, complete arbitrary supplied LinearOrder and set predicates are preserved. Union, insertion and pair witnesses are constructed pointwise; cutoff proofs preserve the least or greatest bound by using the actual cutoff membership. No arbitrary set equality is asserted.",
+    "bridge": "Peanlib.CloudBounds.greatestPair",
+    "bridgeFile": "survey/cloud-order-extrema-witness-exact/BoundsDraft.lean",
+    "bridgeSHA256": "db71e847d3548fd8d810b9327e00afe76b0291bd4439f9c39fff27d0da231a51",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudBounds.greatestPair",
+        "comparison_path": "survey/cloud-order-extrema-witness-exact/BoundsDraft.lean",
+        "comparison_sha256": "db71e847d3548fd8d810b9327e00afe76b0291bd4439f9c39fff27d0da231a51",
+        "fresh_import_path": "survey/cloud-order-extrema-witness-exact/Final-Gate-isGreatest_pair.lean",
+        "fresh_import_sha256": "1c5595d2351d62e2d04b33d963aeb39ae1a6b42fdec061ae3eb63626ddd15668",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b:α}, greatestCF (fun x=>x=a∨x=b) (max a b)",
+        "fresh_import_report_path": "survey/cloud-order-extrema-witness-exact/Final-Gate-isGreatest_pair.stock.log",
+        "fresh_import_report_sha256": "b31835442920784108931bcb0102d99b8c25a3e6b2dfb6fe9ae09c0ca7fe0311"
+      }
+    }
+  }
+]

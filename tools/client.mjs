@@ -157,7 +157,7 @@ export function client(){
         const result=selected?.result??(args.linearTask?await linear(args.linearTask,{receiptMode:'legacy'}):task?await engine().verify(task,draft,{receiptMode:'legacy'}):undefined)
         if(result&&!result.ok)return result
         const names=args.names??[]
-        const survey=names.length||args.mathlib!==undefined||selected!==undefined?progress():undefined
+        const survey=names.length||args.mathlib!==undefined?progress():undefined
         return compileModule(names,{result,survey,mathlib:args.mathlib,sourceCertificate:selected?.sourceCertificate})
       }
       case 'peanlib_verify':

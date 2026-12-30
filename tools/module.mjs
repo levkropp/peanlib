@@ -176,9 +176,10 @@ export function compileModule(selection,{directory,linked=false,result,survey,ma
   leanPin()
   if(linked)checkerPin()
   assert.ok(Array.isArray(selection)&&selection.every(n=>typeof n==='string'&&n.length),'Use a list of lemma IDs')
-  // Retain the full audit for names, Mathlib views and source certificates.
-  // A fresh submission with no names does not consult the comparison map.
-  const data=selection.length||mathlib!==undefined||sourceCertificate!==undefined?survey??inventory():undefined
+  // Retain the full audit for names and Mathlib views. The source-certificate
+  // loader has already audited the exact receipt and freshly checked its proof.
+  // A module with no names or Mathlib view does not consult the comparison map.
+  const data=selection.length||mathlib!==undefined?survey??inventory():undefined
   const rows=selectRows(selection,result,data)
   const view=mathlib===undefined?null:viewSources(rows,mathlib,data)
   const {source,check,components,declarations}=makeSources(rows,linked)
