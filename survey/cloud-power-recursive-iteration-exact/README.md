@@ -1,0 +1,3 @@
+# Finite recursive powers, scalar addition and applied iteration
+
+21 indexed original Mathlib declarations. No generic carrier encoding is claimed: the previously verified PA finite predecessor and interval propagation is actively used to derive native finite recurrence invariants with all original semigroup, one/zero or monoid hypotheses. Repeated-power and scalar recursion, doubled arguments, commutation, exponent split, and fully applied left/right iterations are proved by finite steps. The axiom-bearing generic function-extensional iteration theorem is not used; the pointwise definitional recursion is used instead. Exact source type and opaque source exclusion, actual PA lineage and zero-axiom saved/fresh stock declarations were checked for every entry.

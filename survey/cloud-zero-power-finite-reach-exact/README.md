@@ -1,0 +1,3 @@
+# Natural powers with zero and finite exponent reach
+
+32 exact original indexed Mathlib theorems about positive or nonnegative powers, weak or strict exponent monotonicity and antitonicity, and reflection of exponent inequalities. The previously independently checked PA finite predecessor/interval propagation is actively used by the native recurrence and reach proofs, with the complete original arbitrary Preorder/PartialOrder and supplied covariance hypotheses retained. This is not a blanket encoding of arbitrary carriers into PA. The theorem types and all saved and fresh declarations have no axioms; each gate excludes the original opaque theorem transitively and verifies the same real PA root.
