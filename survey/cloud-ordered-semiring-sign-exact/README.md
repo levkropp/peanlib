@@ -1,0 +1,3 @@
+# Ordered semiring sign and square comparison
+
+Forty-one original Mathlib source statements passed exact normalized typed-let fresh assignment and opaque source exclusion. All raw source types depend on propext, all saved proofs are axiom-free. The PA comparison tag supplies sign and endpoint cases; original arbitrary semiring, order, and positivity/covariance premises are retained. The second module reuses the first for sign reflection, negative-factor comparison, product sign classification and the finite three-factor sign argument. Derived weak positivity and right additive covariance are constructed from source assumptions via explicit comparison branches and supplied commutative additions.

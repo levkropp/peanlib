@@ -1,0 +1,3 @@
+# Division-free binary arithmetic mean-geometric mean
+
+The two pinned source inequalities and two explicitly indexed aliases pass the independent exact normalized typed-let source gates. A PA comparison tag chooses the operand orientation, the supplied existence of a difference yields a nonnegative witness, and the supplied right positivity and left additive monotonicity prove the rearrangement inequality. Polynomial transport uses direct associativity, distributivity and commutativity, not a host automation axiom. Raw types have propext; saved proofs zero-axiom. These are known inequalities, not a claim of new mathematics.

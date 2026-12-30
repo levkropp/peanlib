@@ -1,0 +1,2885 @@
+[
+  {
+    "source": "nonneg_and_nonneg_or_nonpos_and_nonpos_of_mul_nonneg",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [MulPosStrictMono A] [PosMulStrictMono A] (h:0≤a*b), 0≤a∧0≤b∨a≤0∧b≤0",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.sameSign",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.sameSign",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-nonneg_and_nonneg_or_nonpos_and_nonpos_of_mul_nonneg.lean",
+        "fresh_import_sha256": "b741333b272e80ab05fa691f0ef4d68f92958f43640f6fe4adf3527c00228f12",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [MulPosStrictMono A] [PosMulStrictMono A] (h:0≤a*b), 0≤a∧0≤b∨a≤0∧b≤0",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-nonneg_and_nonneg_or_nonpos_and_nonpos_of_mul_nonneg.stock.log",
+        "fresh_import_report_sha256": "84a919acd5e8facf97b489a7fffd42b83a6a59e655338b8bb4b07cfb8fe93b89"
+      }
+    }
+  },
+  {
+    "source": "nonneg_of_mul_nonneg_left",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [MulPosStrictMono A] (h:0≤a*b) (hb:0<b), 0≤a",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.nonnegLeft",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.nonnegLeft",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-nonneg_of_mul_nonneg_left.lean",
+        "fresh_import_sha256": "9075c572f05db14e1ac45bb4ac43b9ef41c157e18bc9b2b5df28c425b346f0bd",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [MulPosStrictMono A] (h:0≤a*b) (hb:0<b), 0≤a",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-nonneg_of_mul_nonneg_left.stock.log",
+        "fresh_import_report_sha256": "8604abff53cc2106df6a9299fd1fc83867c5813ba577f73e818f5738cea0f6a3"
+      }
+    }
+  },
+  {
+    "source": "nonneg_of_mul_nonneg_right",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [PosMulStrictMono A] (h:0≤a*b) (ha:0<a), 0≤b",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.nonnegRight",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.nonnegRight",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-nonneg_of_mul_nonneg_right.lean",
+        "fresh_import_sha256": "b5c9ede4b8bc629968cadbbbf51cff5b917cf548eead213a4e001529bfde18fd",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [PosMulStrictMono A] (h:0≤a*b) (ha:0<a), 0≤b",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-nonneg_of_mul_nonneg_right.stock.log",
+        "fresh_import_report_sha256": "f4353ab4a1cf48555f5f69fecf4a4e089836dff34b4459ed3b7aa4a234080c33"
+      }
+    }
+  },
+  {
+    "source": "nonpos_of_mul_nonpos_left",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [PosMulStrictMono A] (h:a*b≤0) (hb:0<b), a≤0",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.nonposLeft",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.nonposLeft",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-nonpos_of_mul_nonpos_left.lean",
+        "fresh_import_sha256": "c24b1502eae0a4601c7f57e918fc8f6a7e392d2f7c67a7c1a2cb1204f2587b97",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [PosMulStrictMono A] (h:a*b≤0) (hb:0<b), a≤0",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-nonpos_of_mul_nonpos_left.stock.log",
+        "fresh_import_report_sha256": "7e0174451aec2f6325b4b3c2e17354a0bebcabdb6791fad6c20d638907239241"
+      }
+    }
+  },
+  {
+    "source": "nonpos_of_mul_nonpos_right",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [PosMulStrictMono A] (h:a*b≤0) (ha:0<a), b≤0",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.nonposRight",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.nonposRight",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-nonpos_of_mul_nonpos_right.lean",
+        "fresh_import_sha256": "6279194736719c4979fbe375c26eecc5ae3a45ec0fc5a9fa5ef6e3f58eac12d4",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [PosMulStrictMono A] (h:a*b≤0) (ha:0<a), b≤0",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-nonpos_of_mul_nonpos_right.stock.log",
+        "fresh_import_report_sha256": "ea37927b782aad312cc637f828c4083def123cad658f87ae42950b4aa468118a"
+      }
+    }
+  },
+  {
+    "source": "mul_nonneg_iff_of_pos_left",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {b c:A} [PosMulStrictMono A] (h:0<c), 0≤c*b↔0≤b",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.mulNonnegIffL",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.mulNonnegIffL",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_nonneg_iff_of_pos_left.lean",
+        "fresh_import_sha256": "7e70beb9aa77b38c4a7777eff85733ea2694a93336c187966c8b8752e573da51",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {b c:A} [PosMulStrictMono A] (h:0<c), 0≤c*b↔0≤b",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_nonneg_iff_of_pos_left.stock.log",
+        "fresh_import_report_sha256": "99892803f92139c98ea1405b07f43c2780493e3a6a8af963a8e942bad149550b"
+      }
+    }
+  },
+  {
+    "source": "mul_nonneg_iff_of_pos_right",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {b c:A} [MulPosStrictMono A] (h:0<c), 0≤b*c↔0≤b",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.mulNonnegIffR",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.mulNonnegIffR",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_nonneg_iff_of_pos_right.lean",
+        "fresh_import_sha256": "ab5e4336bc57bd6d324fc341a32051bd095a68d5e34ca1e0aeb1417129fd9193",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {b c:A} [MulPosStrictMono A] (h:0<c), 0≤b*c↔0≤b",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_nonneg_iff_of_pos_right.stock.log",
+        "fresh_import_report_sha256": "7470e2f387826beab9b4c812bd5ab41893b3e5c31fccd6dacce572ff6721edfa"
+      }
+    }
+  },
+  {
+    "source": "mul_nonneg_iff_right_nonneg_of_pos",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [PosMulStrictMono A] (h:0<a), 0≤a*b↔0≤b",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.mulNonnegPosL",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.mulNonnegPosL",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_nonneg_iff_right_nonneg_of_pos.lean",
+        "fresh_import_sha256": "13b9931679e078a3edcc9fd2a8ed79e7e15c5df6ca503681edce7cea87ea4ba1",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [PosMulStrictMono A] (h:0<a), 0≤a*b↔0≤b",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_nonneg_iff_right_nonneg_of_pos.stock.log",
+        "fresh_import_report_sha256": "b3823dbeb92855ff135971f41f7c4b3f039d116941be2a829a970d6c1b1269b9"
+      }
+    }
+  },
+  {
+    "source": "mul_nonneg_iff_left_nonneg_of_pos",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [PosMulStrictMono A] [MulPosStrictMono A] (h:0<b), 0≤a*b↔0≤a",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.mulNonnegPosR",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.mulNonnegPosR",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_nonneg_iff_left_nonneg_of_pos.lean",
+        "fresh_import_sha256": "f7b5a4968cfc3d4a78d389e74073237d08b4a88730f22a7ffe0b5fb2c029bfbe",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [PosMulStrictMono A] [MulPosStrictMono A] (h:0<b), 0≤a*b↔0≤a",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_nonneg_iff_left_nonneg_of_pos.stock.log",
+        "fresh_import_report_sha256": "00bec0512f10bd59b91bf841ad78cc3af0fe13f4876fda348977dc3f3bb13613"
+      }
+    }
+  },
+  {
+    "source": "nonpos_of_mul_nonneg_left",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [PosMulStrictMono A] (h:0≤a*b) (hb:b<0), a≤0",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.nonposOfNonnegL",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.nonposOfNonnegL",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-nonpos_of_mul_nonneg_left.lean",
+        "fresh_import_sha256": "ea744b833a7667127ac9e20296da4c75901b6901efdf5926822424c12bf607a2",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [PosMulStrictMono A] (h:0≤a*b) (hb:b<0), a≤0",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-nonpos_of_mul_nonneg_left.stock.log",
+        "fresh_import_report_sha256": "437b92db318a6876719cf4f25aa9261540e4d575a07a233d52671857e979f00c"
+      }
+    }
+  },
+  {
+    "source": "nonpos_of_mul_nonneg_right",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [MulPosStrictMono A] (h:0≤a*b) (ha:a<0), b≤0",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.nonposOfNonnegR",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.nonposOfNonnegR",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-nonpos_of_mul_nonneg_right.lean",
+        "fresh_import_sha256": "3fcf10acd6f0df82be26f0e7acf35958e33126c2ab12e73fa090d28038b51c56",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [MulPosStrictMono A] (h:0≤a*b) (ha:a<0), b≤0",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-nonpos_of_mul_nonneg_right.stock.log",
+        "fresh_import_report_sha256": "9e9d9f3881fce4cc83067d7e11b0a878e968aa83d61c09805f5c4ea0e9dc25b0"
+      }
+    }
+  },
+  {
+    "source": "cmp_mul_pos_left",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a:A} [PosMulStrictMono A] (ha:0<a) (b c:A), cmp (a*b) (a*c)=cmp b c",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.cmpPosL",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.cmpPosL",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-cmp_mul_pos_left.lean",
+        "fresh_import_sha256": "1aea4b19110e832c621e066cc894425a465e89ffba674ed9dda557edcb8e8fbf",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a:A} [PosMulStrictMono A] (ha:0<a) (b c:A), cmp (a*b) (a*c)=cmp b c",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-cmp_mul_pos_left.stock.log",
+        "fresh_import_report_sha256": "e9ac6f9cb5db5564dfa19573662a96b2ab7ff4527a419625995622a57f25a6c8"
+      }
+    }
+  },
+  {
+    "source": "cmp_mul_pos_right",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a:A} [MulPosStrictMono A] (ha:0<a) (b c:A), cmp (b*a) (c*a)=cmp b c",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.cmpPosR",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.cmpPosR",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-cmp_mul_pos_right.lean",
+        "fresh_import_sha256": "ca2da1ff63f50b06e863ea11fd342b658cf2041be8c9e05003f308928e1095b0",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a:A} [MulPosStrictMono A] (ha:0<a) (b c:A), cmp (b*a) (c*a)=cmp b c",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-cmp_mul_pos_right.stock.log",
+        "fresh_import_report_sha256": "9914c7c0c4dbce1cecf526850c5b2aa455ef96c5aec971c78a5603dbb249e945"
+      }
+    }
+  },
+  {
+    "source": "mul_max_of_nonneg",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a:A} [PosMulMono A] (b c:A) (ha:0≤a), a*max b c=max (a*b) (a*c)",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.mulMaxNonneg",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.mulMaxNonneg",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_max_of_nonneg.lean",
+        "fresh_import_sha256": "5fddcb855465cb095dc82000ac2c53e81ac5fc5f383bf5259e27e05a5bee46c9",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a:A} [PosMulMono A] (b c:A) (ha:0≤a), a*max b c=max (a*b) (a*c)",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_max_of_nonneg.stock.log",
+        "fresh_import_report_sha256": "ed696b57596adb90ee7aeb7e8eb3287831ac3ed252e0b5f972294293c8524be3"
+      }
+    }
+  },
+  {
+    "source": "mul_min_of_nonneg",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a:A} [PosMulMono A] (b c:A) (ha:0≤a), a*min b c=min (a*b) (a*c)",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.mulMinNonneg",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.mulMinNonneg",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_min_of_nonneg.lean",
+        "fresh_import_sha256": "8debe7f53aff81b8cbe471b9c514ecae6d28cd20a0355761bc8b5285369ce53e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a:A} [PosMulMono A] (b c:A) (ha:0≤a), a*min b c=min (a*b) (a*c)",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_min_of_nonneg.stock.log",
+        "fresh_import_report_sha256": "fe64979911fdd9c38666bf240d63591175da4736e059ce2f3796e4be21a98681"
+      }
+    }
+  },
+  {
+    "source": "max_mul_of_nonneg",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {c:A} [MulPosMono A] (a b:A) (hc:0≤c), max a b*c=max (a*c) (b*c)",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.maxMulNonneg",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.maxMulNonneg",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-max_mul_of_nonneg.lean",
+        "fresh_import_sha256": "68af011331443d106ef8797087c28406ceb88007129c0c4805c810efb94d0d47",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {c:A} [MulPosMono A] (a b:A) (hc:0≤c), max a b*c=max (a*c) (b*c)",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-max_mul_of_nonneg.stock.log",
+        "fresh_import_report_sha256": "da11144a791d03b21b74a8cbb07469b1cc100121367b0aa0170c5a64bd9a0865"
+      }
+    }
+  },
+  {
+    "source": "min_mul_of_nonneg",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {c:A} [MulPosMono A] (a b:A) (hc:0≤c), min a b*c=min (a*c) (b*c)",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.minMulNonneg",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.minMulNonneg",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-min_mul_of_nonneg.lean",
+        "fresh_import_sha256": "63cce306170d81fb34dc9e8e30300cae0ad930b60e0154c0e14613326e9f6750",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {c:A} [MulPosMono A] (a b:A) (hc:0≤c), min a b*c=min (a*c) (b*c)",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-min_mul_of_nonneg.stock.log",
+        "fresh_import_report_sha256": "870fd1fd002f786e4bed25c0cb2cc99a03069fc6316786ac10d75afc4845c478"
+      }
+    }
+  },
+  {
+    "source": "nonneg_le_nonneg_of_sq_le_sq",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [PosMulStrictMono A] [MulPosMono A] {a b:A} (hb:0≤b) (h:a*a≤b*b), a≤b",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.nonnegSqReflect",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.nonnegSqReflect",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-nonneg_le_nonneg_of_sq_le_sq.lean",
+        "fresh_import_sha256": "dca1782c80f8d0cd71a07716885e5a112f4d2bc170820af5ca329b6a6f5aa859",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [PosMulStrictMono A] [MulPosMono A] {a b:A} (hb:0≤b) (h:a*a≤b*b), a≤b",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-nonneg_le_nonneg_of_sq_le_sq.stock.log",
+        "fresh_import_report_sha256": "869414d41d8bb9174682023064c5c79a6f2c68cda7820785b54e341794ab970a"
+      }
+    }
+  },
+  {
+    "source": "mul_self_le_mul_self_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [PosMulStrictMono A] [MulPosMono A] {a b:A} (h1:0≤a) (h2:0≤b), a≤b↔a*a≤b*b",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.sqLeIff",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.sqLeIff",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_self_le_mul_self_iff.lean",
+        "fresh_import_sha256": "2f655c6f4325e001793b627c7ce9449b52a3bc0105665706ec43df9025d4c995",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [PosMulStrictMono A] [MulPosMono A] {a b:A} (h1:0≤a) (h2:0≤b), a≤b↔a*a≤b*b",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_self_le_mul_self_iff.stock.log",
+        "fresh_import_report_sha256": "bd1b65fb44a3e55d29a10c0d64e6ae5803faf3bb578eb030eaebc2e8aba4458e"
+      }
+    }
+  },
+  {
+    "source": "mul_self_lt_mul_self_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [PosMulStrictMono A] [MulPosMono A] {a b:A} (h1:0≤a) (h2:0≤b), a<b↔a*a<b*b",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.sqLtIff",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.sqLtIff",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_self_lt_mul_self_iff.lean",
+        "fresh_import_sha256": "05f6e3d56d922341da6231303decdc214e8683c21f3371fbaa65a52256d2d1a0",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [PosMulStrictMono A] [MulPosMono A] {a b:A} (h1:0≤a) (h2:0≤b), a<b↔a*a<b*b",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_self_lt_mul_self_iff.stock.log",
+        "fresh_import_report_sha256": "4641b6aaa8fdde2c92f31b67ea1ab0139ebe063074857cf8118eb032d286e131"
+      }
+    }
+  },
+  {
+    "source": "mul_self_inj",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [PosMulStrictMono A] [MulPosMono A] {a b:A} (h1:0≤a) (h2:0≤b), a*a=b*b↔a=b",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.sqInj",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.sqInj",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_self_inj.lean",
+        "fresh_import_sha256": "d2108826d486cfb2a272cc5e7c5bbd5b25ec6de9f0c3f5c6d842540edf81052d",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [PosMulStrictMono A] [MulPosMono A] {a b:A} (h1:0≤a) (h2:0≤b), a*a=b*b↔a=b",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-mul_self_inj.stock.log",
+        "fresh_import_report_sha256": "6b1685f4cd69b8e3fe06cc4d035404ee291165d7b8392a381e5c081d951f0608"
+      }
+    }
+  },
+  {
+    "source": "sign_cases_of_C_mul_pow_nonneg",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [PosMulStrictMono A] (h:∀n:Nat,0≤a*b^n), a=0∨0<a∧0≤b",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingSign.signPow",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+    "bridgeSHA256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingSign.signPow",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "comparison_sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-sign_cases_of_C_mul_pow_nonneg.lean",
+        "fresh_import_sha256": "101322e1f56a947c109465017d5812376161467c1d6dd3266e76912a31d06e10",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [PosMulStrictMono A] (h:∀n:Nat,0≤a*b^n), a=0∨0<a∧0≤b",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Final-Gate-sign_cases_of_C_mul_pow_nonneg.stock.log",
+        "fresh_import_report_sha256": "21f083f9a72a4db349eca72b739987fe42e9060d2fb8b573d27faf9094054bc0"
+      }
+    }
+  },
+  {
+    "source": "mul_pos_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [ExistsAddOfLE A] [PosMulStrictMono A] [MulPosStrictMono A] [AddLeftStrictMono A] [AddLeftReflectLT A], 0<a*b↔(0<a∧0<b)∨(a<0∧b<0)",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.mulPosIffCF",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.mulPosIffCF",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_pos_iff.lean",
+        "fresh_import_sha256": "782bc19e4d9cd87df577e6e0999bd4820be840f98e566f18e0c8772658176ef0",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [ExistsAddOfLE A] [PosMulStrictMono A] [MulPosStrictMono A] [AddLeftStrictMono A] [AddLeftReflectLT A], 0<a*b↔(0<a∧0<b)∨(a<0∧b<0)",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_pos_iff.stock.log",
+        "fresh_import_report_sha256": "8044fa7a6e3da263c65b0b991a92f74aef8588af3fa1521f6c75c24e6f8d0894"
+      }
+    }
+  },
+  {
+    "source": "mul_nonneg_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [ExistsAddOfLE A] [MulPosStrictMono A] [PosMulStrictMono A] [AddLeftReflectLE A] [AddLeftMono A], 0≤a*b↔(0≤a∧0≤b)∨(a≤0∧b≤0)",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.mulNonnegIffCF",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.mulNonnegIffCF",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_nonneg_iff.lean",
+        "fresh_import_sha256": "94ad3ccaa37d8dec0f9190d43896c801ba9e1262bcf5f21a179ce9bbadffc989",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [ExistsAddOfLE A] [MulPosStrictMono A] [PosMulStrictMono A] [AddLeftReflectLE A] [AddLeftMono A], 0≤a*b↔(0≤a∧0≤b)∨(a≤0∧b≤0)",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_nonneg_iff.stock.log",
+        "fresh_import_report_sha256": "2d84132282b4089fb62b0e2cfe5ad1041efc6aca4169b59ff9cc5537b354fdcf"
+      }
+    }
+  },
+  {
+    "source": "mul_nonneg_of_three",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [MulPosStrictMono A] [PosMulStrictMono A] [AddLeftMono A] [AddLeftReflectLE A] (a b c:A), 0≤a*b∨0≤b*c∨0≤c*a",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.mulNonnegThree",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.mulNonnegThree",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_nonneg_of_three.lean",
+        "fresh_import_sha256": "a10e4d14af660e9116539278e87937c66f2090be54754881150e7f853abf41cf",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [MulPosStrictMono A] [PosMulStrictMono A] [AddLeftMono A] [AddLeftReflectLE A] (a b c:A), 0≤a*b∨0≤b*c∨0≤c*a",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_nonneg_of_three.stock.log",
+        "fresh_import_report_sha256": "a9f6f8c5e53b8927edc771c16786454fb24d71b724f420e4c334d892dd1a1fc1"
+      }
+    }
+  },
+  {
+    "source": "mul_nonneg_iff_pos_imp_nonneg",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [ExistsAddOfLE A] [PosMulStrictMono A] [MulPosStrictMono A] [AddLeftMono A] [AddLeftReflectLE A], 0≤a*b↔(0<a→0≤b)∧(0<b→0≤a)",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.mulNonnegImp",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.mulNonnegImp",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_nonneg_iff_pos_imp_nonneg.lean",
+        "fresh_import_sha256": "fbd56f90dabaff2377cc1a8e798357eb8519863f1f2e603b3cdbc84d319ebdc2",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [ExistsAddOfLE A] [PosMulStrictMono A] [MulPosStrictMono A] [AddLeftMono A] [AddLeftReflectLE A], 0≤a*b↔(0<a→0≤b)∧(0<b→0≤a)",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_nonneg_iff_pos_imp_nonneg.stock.log",
+        "fresh_import_report_sha256": "7547051d8a8cb50c77b6fcd2c2ee6e014ca47262aff8a399ce3d39cfbc35a88e"
+      }
+    }
+  },
+  {
+    "source": "mul_le_mul_left_of_neg",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [PosMulStrictMono A] [AddRightMono A] [AddRightReflectLE A] {a b c:A} (h:c<0), c*a≤c*b↔b≤a",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.mulLeNegL",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.mulLeNegL",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_le_mul_left_of_neg.lean",
+        "fresh_import_sha256": "4ae17283fa4a4b622e3ee84876c879b4aabc99e0a5d0813d6795890d72706267",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [PosMulStrictMono A] [AddRightMono A] [AddRightReflectLE A] {a b c:A} (h:c<0), c*a≤c*b↔b≤a",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_le_mul_left_of_neg.stock.log",
+        "fresh_import_report_sha256": "70d9b125838c9b561263d8520f9d1332230d8b775d3eb47ad6b586dd6687e176"
+      }
+    }
+  },
+  {
+    "source": "mul_le_mul_right_of_neg",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [MulPosStrictMono A] [AddRightMono A] [AddRightReflectLE A] {a b c:A} (h:c<0), a*c≤b*c↔b≤a",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.mulLeNegR",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.mulLeNegR",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_le_mul_right_of_neg.lean",
+        "fresh_import_sha256": "efa25bfa7b9e5fcdba236faed1b3fbaf68370528d6d53422dd3b88ad17c4e862",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [MulPosStrictMono A] [AddRightMono A] [AddRightReflectLE A] {a b c:A} (h:c<0), a*c≤b*c↔b≤a",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_le_mul_right_of_neg.stock.log",
+        "fresh_import_report_sha256": "b5176c1ba4bcc362e889a808d5917a42d80c9042d0b28b719a5f0eb9eb5540bb"
+      }
+    }
+  },
+  {
+    "source": "mul_lt_mul_left_of_neg",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [PosMulStrictMono A] [AddRightStrictMono A] [AddRightReflectLT A] {a b c:A} (h:c<0), c*a<c*b↔b<a",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.mulLtNegL",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.mulLtNegL",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_lt_mul_left_of_neg.lean",
+        "fresh_import_sha256": "0387061637e59c51a666ad6291d77588272545a7e64f41cb6d7e897d0d9fe956",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [PosMulStrictMono A] [AddRightStrictMono A] [AddRightReflectLT A] {a b c:A} (h:c<0), c*a<c*b↔b<a",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_lt_mul_left_of_neg.stock.log",
+        "fresh_import_report_sha256": "b0dd8ba55cbc71bae48d7d36883c97fc90bc47666ff86f4becffcafc85c960cf"
+      }
+    }
+  },
+  {
+    "source": "mul_lt_mul_right_of_neg",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [MulPosStrictMono A] [AddRightStrictMono A] [AddRightReflectLT A] {a b c:A} (h:c<0), a*c<b*c↔b<a",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.mulLtNegR",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.mulLtNegR",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_lt_mul_right_of_neg.lean",
+        "fresh_import_sha256": "87fc22c9cea2e24cf8664dbb7ab58a803d926ffb60b6e4778c2d3c279a8d477e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [MulPosStrictMono A] [AddRightStrictMono A] [AddRightReflectLT A] {a b c:A} (h:c<0), a*c<b*c↔b<a",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_lt_mul_right_of_neg.stock.log",
+        "fresh_import_report_sha256": "9c7fb6bc20580e5da84de2a2183ed18ae7eb8372350ab240d686bb50f3dc033c"
+      }
+    }
+  },
+  {
+    "source": "lt_of_mul_lt_mul_of_nonpos_left",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b c:A} [ExistsAddOfLE A] [PosMulMono A] [AddRightMono A] [AddRightReflectLE A] (h:c*a<c*b) (hc:c≤0), b<a",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.ltOfMulNonposL",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.ltOfMulNonposL",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-lt_of_mul_lt_mul_of_nonpos_left.lean",
+        "fresh_import_sha256": "441fe28c7911b60d7abd1a5183a8630ec9d6dd6d8d90974fc196e799b65a2fce",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b c:A} [ExistsAddOfLE A] [PosMulMono A] [AddRightMono A] [AddRightReflectLE A] (h:c*a<c*b) (hc:c≤0), b<a",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-lt_of_mul_lt_mul_of_nonpos_left.stock.log",
+        "fresh_import_report_sha256": "d88b0811981ca74c886461e16c6e9d954340c0744060b3a71b1b0cdca3249bab"
+      }
+    }
+  },
+  {
+    "source": "lt_of_mul_lt_mul_of_nonpos_right",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b c:A} [ExistsAddOfLE A] [MulPosMono A] [AddRightMono A] [AddRightReflectLE A] (h:a*c<b*c) (hc:c≤0), b<a",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.ltOfMulNonposR",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.ltOfMulNonposR",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-lt_of_mul_lt_mul_of_nonpos_right.lean",
+        "fresh_import_sha256": "fcde4f8f6237c35a5b87eb48c9e8db6bfadaf865fda2e2f51d97329eb9c32e42",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b c:A} [ExistsAddOfLE A] [MulPosMono A] [AddRightMono A] [AddRightReflectLE A] (h:a*c<b*c) (hc:c≤0), b<a",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-lt_of_mul_lt_mul_of_nonpos_right.stock.log",
+        "fresh_import_report_sha256": "00cb75145e6b3cac1e06d4d94fbc1f57e91a391c7cfa5c0877063bd6d9b7790a"
+      }
+    }
+  },
+  {
+    "source": "cmp_mul_neg_left",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [PosMulStrictMono A] [AddRightReflectLT A] [AddRightStrictMono A] {a:A} (ha:a<0) (b c:A), cmp (a*b) (a*c)=cmp c b",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.cmpNegL",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.cmpNegL",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-cmp_mul_neg_left.lean",
+        "fresh_import_sha256": "1adab7d8ab1e58882dc954f1d134b0cbadd7c2a495e913a37205d3970e0d5364",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [PosMulStrictMono A] [AddRightReflectLT A] [AddRightStrictMono A] {a:A} (ha:a<0) (b c:A), cmp (a*b) (a*c)=cmp c b",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-cmp_mul_neg_left.stock.log",
+        "fresh_import_report_sha256": "66a1221a51726959c8be2c21860d1dbcf922d67067c7b4929e0a2dba73f7e663"
+      }
+    }
+  },
+  {
+    "source": "cmp_mul_neg_right",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [MulPosStrictMono A] [AddRightReflectLT A] [AddRightStrictMono A] {a:A} (ha:a<0) (b c:A), cmp (b*a) (c*a)=cmp c b",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.cmpNegR",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.cmpNegR",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-cmp_mul_neg_right.lean",
+        "fresh_import_sha256": "4508388ba1ca824b42a782e44865eb117fba736afbc46bc0aac181a029082742",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [MulPosStrictMono A] [AddRightReflectLT A] [AddRightStrictMono A] {a:A} (ha:a<0) (b c:A), cmp (b*a) (c*a)=cmp c b",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-cmp_mul_neg_right.stock.log",
+        "fresh_import_report_sha256": "26f63eb1b7f69deffabd06e79303ddad32c43324b4ad6c013b5a9ee33e081b26"
+      }
+    }
+  },
+  {
+    "source": "mul_self_pos",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [PosMulStrictMono A] [MulPosStrictMono A] [AddLeftStrictMono A] [AddLeftReflectLT A] {a:A}, 0<a*a↔a≠0",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.sqPos",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.sqPos",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_self_pos.lean",
+        "fresh_import_sha256": "128f043b6d394af26fbdfcbe97b3989b3150d2a2b5bf08940e0eb54a34014a20",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [PosMulStrictMono A] [MulPosStrictMono A] [AddLeftStrictMono A] [AddLeftReflectLT A] {a:A}, 0<a*a↔a≠0",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-mul_self_pos.stock.log",
+        "fresh_import_report_sha256": "bc3042f59d3fd2e20e2bbb182bb8bb884dcad11777b832a2aa5923b17def6cf1"
+      }
+    }
+  },
+  {
+    "source": "nonneg_of_mul_nonpos_left",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [MulPosStrictMono A] [AddRightMono A] [AddRightReflectLE A] {a b:A} (h:a*b≤0) (hb:b<0), 0≤a",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.nonnegOfNonposL",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.nonnegOfNonposL",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-nonneg_of_mul_nonpos_left.lean",
+        "fresh_import_sha256": "a01c20476c71ef573ec2e9c7f93e8d13493cc75e37192e7500a66c9a4673c079",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [MulPosStrictMono A] [AddRightMono A] [AddRightReflectLE A] {a b:A} (h:a*b≤0) (hb:b<0), 0≤a",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-nonneg_of_mul_nonpos_left.stock.log",
+        "fresh_import_report_sha256": "3ec1e73b06700b24957eff181799b253c73f722018e8fdc6b0bc63331d36878d"
+      }
+    }
+  },
+  {
+    "source": "nonneg_of_mul_nonpos_right",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [MulPosStrictMono A] [AddRightMono A] [AddRightReflectLE A] {a b:A} (h:a*b≤0) (ha:a<0), 0≤b",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.nonnegOfNonposR",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.nonnegOfNonposR",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-nonneg_of_mul_nonpos_right.lean",
+        "fresh_import_sha256": "a4e5f22937c936b5b0ae93cba1d54b42b1b019893fe0e5b197935502e5830b96",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [MulPosStrictMono A] [AddRightMono A] [AddRightReflectLE A] {a b:A} (h:a*b≤0) (ha:a<0), 0≤b",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-nonneg_of_mul_nonpos_right.stock.log",
+        "fresh_import_report_sha256": "82392eade8f4591016e82237667fe237f277b2aa189a6fc3dbc3313c673804ac"
+      }
+    }
+  },
+  {
+    "source": "pos_of_mul_neg_left",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [MulPosMono A] [AddRightMono A] [AddRightReflectLE A] {a b:A} (h:a*b<0) (hb:b≤0), 0<a",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.posOfMulNegL",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.posOfMulNegL",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-pos_of_mul_neg_left.lean",
+        "fresh_import_sha256": "36f829ef83ce67652dcbc9671cb09a8da0134ac71fb32c27a8560fc7c56ee493",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [MulPosMono A] [AddRightMono A] [AddRightReflectLE A] {a b:A} (h:a*b<0) (hb:b≤0), 0<a",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-pos_of_mul_neg_left.stock.log",
+        "fresh_import_report_sha256": "2262cbc627b13ded1b5aa414e01d4db9910424b7067d7a13201f0fb3c6ad85f0"
+      }
+    }
+  },
+  {
+    "source": "pos_of_mul_neg_right",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [MulPosMono A] [AddRightMono A] [AddRightReflectLE A] {a b:A} (h:a*b<0) (ha:a≤0), 0<b",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.posOfMulNegR",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.posOfMulNegR",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-pos_of_mul_neg_right.lean",
+        "fresh_import_sha256": "b90f2d814c0de5183d3bff86579d5ce0d2ac7fb634c6ef9f297b24b103a1f556",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] [ExistsAddOfLE A] [MulPosMono A] [AddRightMono A] [AddRightReflectLE A] {a b:A} (h:a*b<0) (ha:a≤0), 0<b",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-pos_of_mul_neg_right.stock.log",
+        "fresh_import_report_sha256": "bd3f347af110857f379483b4aeb0d12f7c71a6dbbebdd906a2f9d6b157cb687d"
+      }
+    }
+  },
+  {
+    "source": "neg_iff_pos_of_mul_neg",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [ExistsAddOfLE A] [PosMulMono A] [MulPosMono A] [AddRightMono A] [AddRightReflectLE A] (hab:a*b<0), a<0↔0<b",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.negIffPos",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.negIffPos",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-neg_iff_pos_of_mul_neg.lean",
+        "fresh_import_sha256": "1476b9b724cd11c6d5e38d13973ff8183a18d7ea2318d925fc480afd41a13d69",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [ExistsAddOfLE A] [PosMulMono A] [MulPosMono A] [AddRightMono A] [AddRightReflectLE A] (hab:a*b<0), a<0↔0<b",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-neg_iff_pos_of_mul_neg.stock.log",
+        "fresh_import_report_sha256": "6879761a7fc53d8b6513c75aa4bef96737f72d4bed7d8c3fbbb051d20b28c5b1"
+      }
+    }
+  },
+  {
+    "source": "pos_iff_neg_of_mul_neg",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-comparison-tag-semiring-sign",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [ExistsAddOfLE A] [PosMulMono A] [MulPosMono A] [AddRightMono A] [AddRightReflectLE A] (hab:a*b<0), 0<a↔b<0",
+    "arithmeticStatement": "The PA three-tag comparison chooses the exact positive, zero, or negative branch and selects original extrema. Supplied native semiring positivity and covariance fields transfer those branch bounds to sign reflection, multiplication comparison invariance, ordered square injectivity and power sign cases. Full original carrier and hypotheses remain.",
+    "bridge": "Peanlib.CloudRingExtra.posIffNeg",
+    "bridgeFile": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+    "bridgeSHA256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-order-compare-tags-exact/Arithmetic.lean",
+        "sha256": "eac7b97ace8e6b4716e4542e1c87419f8d5f29550c28d44287752512ba1c391d",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-order-compare-tags-exact/CompareTagExact.lean",
+        "sha256": "95cb6fcd6e767bf4017e306af3374dd39bc377757e275242e4463e50fa5a5f21",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-ordered-semiring-sign-exact/RingSign.lean",
+        "sha256": "44ed81fac783dadd6bc242e5d77de295234af4acbd8c600a7ff4b53608634b97",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-order-compare-tags-exact/evidence.json",
+      "task_path": "survey/cloud-order-compare-tags-exact/task.json",
+      "proof_path": "survey/cloud-order-compare-tags-exact/proof.json",
+      "replay_path": "survey/cloud-order-compare-tags-exact/Replay.lean",
+      "task_sha256": "ae387db73c4c7fc6a7136781a12ae76b6d7792c9823c69bf06d870a6f7f816c3",
+      "proof_sha256": "7788a6719fc45518ea3acd72a8a200924a4dd1b76e99dfe8d36fb204b2ce9449",
+      "replay_sha256": "190e63f2da23036669e9e35ac90ece0a06a073ce58608be5187cd7076063270d",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRingExtra.posIffNeg",
+        "comparison_path": "survey/cloud-ordered-semiring-sign-exact/RingExtra.lean",
+        "comparison_sha256": "e3d6c4a9d07cc0e417da2d2e699718c7f9dde58b6451e49a6af65373940adfca",
+        "fresh_import_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-pos_iff_neg_of_mul_neg.lean",
+        "fresh_import_sha256": "9ba7387a75119f59fd7ad22da67ca3de9eda1be86c4fce065b707012cf7ce5ba",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [Semiring A] [l:LinearOrder A] {a b:A} [ExistsAddOfLE A] [PosMulMono A] [MulPosMono A] [AddRightMono A] [AddRightReflectLE A] (hab:a*b<0), 0<a↔b<0",
+        "fresh_import_report_path": "survey/cloud-ordered-semiring-sign-exact/Extra-Gate-pos_iff_neg_of_mul_neg.stock.log",
+        "fresh_import_report_sha256": "635118526d7a99fe4989152e8209e596d1867bdd19943f1667857636bdf0d4bb"
+      }
+    }
+  }
+]
