@@ -63,6 +63,10 @@ lean first-result/Replay.lean</code></pre><button type="button" class="copy">Cop
       <li>Find a <a href="library.html">lemma or formula template</a>. Enter an initial segment of a lemma’s arguments or all arguments of a predicate. <code>["v",0]</code> points to the nearest number binder.</li>
       <li>Use <code>["use",name,...terms]</code> in the proof. A partially specialized lemma may still have quantifiers and hypotheses. Use <a href="mcp.html#trials">proof trials</a> to see the outstanding goals.</li>
       <li>Verify the draft against the original task. Require <code>ok</code>, <code>kernel</code>, <code>standalone</code> and input and output theory <code>pa</code>.</li></ol>
+      <h3 id="reuse-pa">Reuse a checked PA packet</h3>
+      <p>A previously checked PA packet can supply facts to a new Peanis proof without importing Mathlib. Discover a reusable example:</p>
+      <div class="sample"><pre><code>node peanlib.mjs pa-search pa_only_prime_minus_one_progression_bundle</code></pre><button type="button" class="copy">Copy</button></div>
+      <p>Follow the <a href="https://github.com/levkropp/peanlib#reuse-previously-checked-pa-facts">pinned stock setup and reuse instructions</a>. The <code>import-pa</code> command rechecks the selected packet; <code>pa-link</code> supplies its dependencies to a separate task, and <code>verify</code> checks the new task. Linking alone is not proof verification. The <a href="https://github.com/levkropp/peanlib/blob/019e59c96ce346ccfe293528e525aa8dffe75a06/tests/pa-only-registry-stock.mjs">stock-tested example</a> extracts the mod-3 prime infinitude result from a nine-statement packet. It adds no Mathlib coverage.</p>
     </section>
     <section class="paper" id="rewrite"><h2>Rewrite a proposition</h2>
       <p>Prove ∀ n, ∃ m, n = m ∧ (¬Even n ↔ Odd m). Replace ¬Even n using <a href="library.html#nat_not_even_iff_odd"><code>nat_not_even_iff_odd</code></a>. Choose m = n. Both directions of the remaining equivalence now follow from the hypothesis.</p>
