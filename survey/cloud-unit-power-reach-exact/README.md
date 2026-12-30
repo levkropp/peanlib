@@ -1,0 +1,3 @@
+# Unit powers and explicit inverse witnesses
+
+Nine exact original indexed Mathlib declarations. The native monoid and additive-monoid proofs use the previous finite PA exponent recurrence and semiconjugacy theorem from the companion signed conjugate/action packet. A nonzero power being a unit yields an explicit unit witness with both inverse equations, not a classical choice step; finite recurrence transports units forward. Conjugation commutes with natural powers via the exact previously checked semiconjugacy proof. All original types, raw and saved/fresh axioms [], opaque original-source exclusion and actual PA root lineage checked. Six signed unit-valued candidates were withheld because nominal Units.instMonoid/DivInvMonoid carries propext.

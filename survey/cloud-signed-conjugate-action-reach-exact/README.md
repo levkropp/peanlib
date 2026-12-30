@@ -1,0 +1,3 @@
+# Finite semiconjugacy, signed powers and applied actions
+
+22 original indexed Mathlib theorems. Actual prior PA finite predecessor and interval propagation licenses native successor recursion for semiconjugacy, signed exponent transport, and pointwise finite actions, retaining the complete original algebraic hypotheses. Explicit signed natural/negative branches use direct group operation projections to avoid a host-axiom-bearing intermediate typeclass. The two inverse-power and negative scalar commuting source types have raw propext, with saved proof zero axioms and actual stock kernel typed-let equality. The other twenty have raw and fresh saved zero axioms. No general encoding of arbitrary carriers is claimed.
