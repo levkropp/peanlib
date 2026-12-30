@@ -1,0 +1,5 @@
+# Lifted optional-order witness bridges
+
+Ten new unique indexed full-original source theorems, independently stock kernel-checked against the actual pinned Mathlib declarations. Four axiom-free source types were added as fresh raw declarations and report zero axioms on both source bridge and fresh theorem. Six source types have raw propext and Quot.sound dependencies, disclosed here; saved normalized proofs are zero-axiom and the strict typed-let conversion against the raw actual source succeeds. The original Mathlib source proofs are excluded transitively through opaque values.
+
+The actual PA option tag certificate is reused through the three immutable dependencies recorded in entries.json, including Replay.exportedNegative and Replay.verified. Native payload hypotheses remain intact. Two density theorems already present in the canonical ledger were excluded. This packet does not mutate the canonical ledger; repeat final deduplication against the current published revision before credit.
