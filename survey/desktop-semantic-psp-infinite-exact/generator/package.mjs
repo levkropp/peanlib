@@ -1,0 +1,30 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+const base=process.cwd(), packet=process.argv[2]??'survey/desktop-semantic-psp-infinite-exact';
+const test=process.argv.includes('--provisional-test');
+const receiptDir='survey/psp-infinitude-set-semantic';
+const semanticPaths=[receiptDir+'/semantic-evidence.json','survey/psp-infinitude-set-alias-semantic/semantic-evidence.json','survey/psp-infinitude-frequent-semantic/semantic-evidence.json'];
+const sources=['Nat.infinite_setOfPred_pseudoprimes','Nat.infinite_setOf_pseudoprimes','Nat.frequently_atTop_fermatPsp'];
+const depNames=['Replay','GraphHost','FactorView','PowerView','FacView','Exact'];
+const receipt={evidence_path:`${receiptDir}/evidence.json`,task_path:`${receiptDir}/task.json`,proof_path:`${receiptDir}/proof.json`,replay_path:`${receiptDir}/Replay.lean`};
+const read=f=>JSON.parse(text(f)), text=f=>fs.readFileSync(path.join(base,f),'utf8').replaceAll('\r\n','\n'),sha=b=>createHash('sha256').update(b).digest('hex');
+const bytes=f=>fs.readFileSync(path.join(base,f));
+const {loadStorage}=await import(pathToFileURL(path.join(base,'tools/artifact-storage.mjs')));const store=loadStorage(base);
+const {auditExactMode,normalizedTypeForDeclaration}=await import(pathToFileURL(path.join(base,'tools/scope-coverage.mjs')));
+const r=read(receipt.evidence_path); for(const k of ['task','proof','replay'])receipt[k+'_sha256']=r.sha256[k];
+assert.equal(sha(text(receipt.task_path)),receipt.task_sha256);assert.equal(sha(store.bytes(receipt.proof_path,receipt.proof_sha256)),receipt.proof_sha256);assert.equal(sha(text(receipt.replay_path)),receipt.replay_sha256);
+assert.equal(r.theory,'pa');assert.equal(r.verification.kernel,true);assert.equal(r.verification.ok,true);
+const reg=read('sources/semantic-evidence.json');const scope=read('sources/scope-evidence.json');const canonical=read('sources/comparisons.json');
+const exact=new Set(canonical.declarations.map(e=>e.name));for(const sh of scope.shards)for(const e of read(sh.path))if(e.paCertificate?.exact_import)exact.add(e.source);
+if(!test){const replayLog=text(packet+'/Replay.log');for(const n of r.zeroAxiomDeclarations)assert.ok(replayLog.includes("'"+n+"' does not depend on any axioms\n"));for(const n of ['boundFin','unboundedNotFinite','exact'])assert.ok(text(packet+'/PspInfiniteExact.log').includes("'Peanlib.SemanticUpgrade.PspInfinite."+n+"' does not depend on any axioms\n"));for(const n of ['tailFilter','ExactFrequently','exactFromUnbounded','exact'])assert.ok(text(packet+'/PspFrequentlyExact.log').includes("'Peanlib.SemanticUpgrade.FilterExact."+n+"' does not depend on any axioms\n"));}
+const entries=sources.map((source,i)=>{assert.ok(!exact.has(source),source+' already exact');const p=semanticPaths[i],meta=reg.entries.find(e=>e.path===p);assert.ok(meta);assert.equal(sha(bytes(p)),meta.sha256);assert.equal(read(p).source,source);
+ const bridge=i===2?'Peanlib.SemanticUpgrade.FilterExact.exact':'Peanlib.SemanticUpgrade.PspInfinite.exact',src=packet+'/'+(i===2?'PspFrequentlyExact.lean':'PspInfiniteExact.lean'),srcText=text(src),normalizedType=normalizedTypeForDeclaration(srcText,bridge),axes=i===2?['propext','Quot.sound']:['propext'];
+ const name='Final-Gate-0'+i,gate=packet+'/'+name+'.lean',log=packet+'/'+name+(test?'.cache-check.log':'.stock.log'),gateText=text(gate),logText=text(log);
+ assert.equal(logText,JSON.stringify(axes)+"\n'"+bridge+"' does not depend on any axioms\n");assert.ok(gateText.includes('`'+source));
+ const exact_import={theorem:bridge,comparison_path:src,comparison_sha256:sha(srcText),fresh_import_path:gate,fresh_import_sha256:sha(gateText),fresh_import_report_path:log,fresh_import_report_sha256:sha(logText),kernel:true,fresh_import:true,axioms:[],additional_premises:[],normalized:true,source_type_axioms:axes,fresh_check_kind:'kernel_defeq_typed_let',normalized_type:normalizedType};
+ const entry={source,sourceKind:'theorem',encodingRoute:i===2?'pa-pseudoprime-unboundedness-native-filter-tail-lower-bound-contradiction':'pa-pseudoprime-unboundedness-constructive-finite-enumeration-contradiction',normalized:true,mathlibTypeAxioms:axes,normalizedType,arithmeticStatement:i===2?'For every base b ≥ 1, the full literal Frequently proposition at the original native atTop filter is kernel-definitionally normalized to universal lower-bound filters. Explicit constructive tail filter closure and the checked PA witness beyond each bound contradict the alleged eventual complement. No filter extensionality or semantic equivalence lemma.':'For every base b ≥ 1, the literal full Fermat pseudoprime subtype is not finite. A finite enumeration Fin n → Nat is bounded constructively by induction on n, contradicting the independently verified PA existential pseudoprime witness past every bound. Full arbitrary native set predicate and hypotheses are retained by kernel definitional equality; original theorem excluded.',bridge,bridgeFile:src,bridgeSHA256:sha(srcText),bridgeKernelChecked:true,bridgeAxioms:[],bridgeDependencies:depNames.map(d=>{const p=`${receiptDir}/${d}.lean`;return {path:p,sha256:sha(text(p)),axioms:[]}}),paCertificate:{...receipt,zero_axiom_declarations:r.zeroAxiomDeclarations,kernel:true,standalone:true,exact_comparison_status:'scope_exact_import_verified',exact_comparison_test_axioms:[],exact_import}};
+ auditExactMode(entry,srcText,gateText,logText);return entry});
+if(test)console.log('Provisional schema/check logs accepted; no entries written.');else { const out=packet+'/entries.json';if(process.argv.includes('--write'))fs.writeFileSync(path.join(base,out),JSON.stringify(entries,null,2)+'\n');else assert.deepEqual(read(out),entries);console.log('Three exact normalized entries independently reproduced; no canonical coverage mutation.');}

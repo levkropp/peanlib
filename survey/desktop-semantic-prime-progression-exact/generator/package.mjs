@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+const base=process.cwd(), packet=process.argv[2]??'survey/desktop-semantic-prime-progression-exact';
+const text=f=>fs.readFileSync(path.join(base,f),'utf8').replaceAll('\r\n','\n'),read=f=>JSON.parse(text(f)),sha=b=>createHash('sha256').update(b).digest('hex');
+const {auditExactMode,normalizedTypeForDeclaration}=await import(pathToFileURL(path.join(base,'tools/scope-coverage.mjs')));
+const reg=read('sources/semantic-evidence.json'),scope=read('sources/scope-evidence.json'),canonical=read('sources/comparisons.json');
+const exact=new Set(canonical.declarations.map(e=>e.name));let root;for(const sh of scope.shards)for(const e of read(sh.path))if(e.paCertificate?.exact_import){exact.add(e.source);if(e.source==='Nat.exists_prime_gt_modEq_one')root=e;}
+assert.ok(root);const c=root.paCertificate;assert.equal(c.formal_derivation,'PrimitiveFormal.fullDerivation');assert.equal(c.formal_negative_export,'PrimitiveFormal.exportedNegative');
+const freshFormal=text(packet+'/PrimitiveFormal.log');assert.equal(sha(freshFormal),c.formal_derivation_report_sha256,'fresh formal report differs from independently checked exact release');
+for(const p of ['PrimeProgressInfiniteExact','PrimeProgressFrequentlyExact'])for(const n of (p.includes('Infinite')?['boundFin','unboundedNotFinite','exact']:['tailFilter','ExactFrequently','exactFromUnbounded','exact']))assert.ok(text(packet+'/'+p+'.log').includes("'Peanlib.SemanticUpgrade."+(p.includes('Infinite')?'PrimeProgressInfinite':'PrimeProgressFilterExact')+'.'+n+"' does not depend on any axioms\n"));
+const rows=[['Nat.infinite_setOfPred_prime_modEq_one','prime-progression-infinite-predicate-semantic'],['Nat.infinite_setOf_prime_modEq_one','prime-progression-infinite-alias-semantic'],['Nat.frequently_atTop_modEq_one','prime-progression-frequently-semantic']];
+const entries=rows.map(([source,old],i)=>{assert.ok(!exact.has(source));const sem='survey/'+old+'/semantic-evidence.json';const meta=reg.entries.find(e=>e.path===sem);assert.ok(meta);assert.equal(sha(fs.readFileSync(path.join(base,sem))),meta.sha256);assert.equal(read(sem).source,source);
+ const bridge=i===2?'Peanlib.SemanticUpgrade.PrimeProgressFilterExact.exact':'Peanlib.SemanticUpgrade.PrimeProgressInfinite.exact',src=packet+'/'+(i===2?'PrimeProgressFrequentlyExact.lean':'PrimeProgressInfiniteExact.lean'),srcText=text(src),normalizedType=normalizedTypeForDeclaration(srcText,bridge),axes=i===2?['propext','Quot.sound']:['propext'];
+ const gate=packet+'/Final-Gate-0'+i+'.lean',log=packet+'/Final-Gate-0'+i+'.stock.log',gateText=text(gate),logText=text(log);assert.equal(logText,JSON.stringify(axes)+"\n'"+bridge+"' does not depend on any axioms\n");
+ const exact_import={theorem:bridge,comparison_path:src,comparison_sha256:sha(srcText),fresh_import_path:gate,fresh_import_sha256:sha(gateText),fresh_import_report_path:log,fresh_import_report_sha256:sha(logText),kernel:true,fresh_import:true,axioms:[],additional_premises:[],normalized:true,source_type_axioms:axes,fresh_check_kind:'kernel_defeq_typed_let',normalized_type:normalizedType};
+ const entry={...root,source,encodingRoute:i===2?'closed-composed-PA-prime-progression-native-filter-tail-lower-bound-contradiction':'closed-composed-PA-prime-progression-constructive-finite-enumeration-contradiction',normalized:true,mathlibTypeAxioms:axes,normalizedType,bridge,bridgeFile:src,bridgeSHA256:sha(srcText),bridgeKernelChecked:true,bridgeAxioms:[],bridgeDependencies:[{path:root.bridgeFile,sha256:root.bridgeSHA256,axioms:[]},...root.bridgeDependencies],paCertificate:{...c,exact_import}};
+ auditExactMode(entry,srcText,gateText,logText);return entry;});
+const out=packet+'/entries.json';if(process.argv.includes('--write'))fs.writeFileSync(path.join(base,out),JSON.stringify(entries,null,2)+'\n');else assert.deepEqual(read(out),entries);console.log('3 exact normalized entries with full composed PA registry independently reproduced; no canonical mutation.');

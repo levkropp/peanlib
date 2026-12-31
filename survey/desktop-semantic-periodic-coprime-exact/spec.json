@@ -1,0 +1,28 @@
+{
+  "slug": "desktop-semantic-periodic-coprime-exact",
+  "lane": ".work/periodic-coprime-exact",
+  "source": "Nat.periodic_coprime",
+  "module": "Mathlib.Data.Nat.Periodic",
+  "host": "PeriodicCoprimeExact.lean",
+  "bridge": "Peanlib.SemanticUpgrade.PeriodicCoprime.exact",
+  "encodingRoute": "pa-gcd-uniqueness-exact-proposition-congruence",
+  "arithmeticStatement": "An ordinary gcd graph consists of divisibility of both inputs and greatest-divisor witness. Constructive explicit natural witness transport across b+a (including zero modulus) yields two encodings for a,b. The verified first-order PA gcd_unique theorem gives their equality. Native Coprime is gcd=1, so congruence gives equality of propositions (not a host equivalence or propext). All inputs retained; no original proof used.",
+  "receipt": {
+    "evidence_path": "evidence/gcd_unique.json",
+    "task_path": "tasks/gcd_unique.json",
+    "proof_path": "proofs/gcd_unique.json",
+    "replay_path": "replays/gcd_unique.lean",
+    "task_sha256": "647bb4717c4aab30e06faa4fb2d0d56542d53f49de5696fafee70f505272a0a8",
+    "proof_sha256": "e7a21e8ea93f6ca079aa350275b60ff0480899a7b8b612889952adfc5b7823e5",
+    "replay_sha256": "41b262f55dfdbd2bdc693acfff86386c4f18748d1b37354acba5ad9837862ebf"
+  },
+  "dependencies": [
+    "replays/gcd_unique.lean",
+    "survey/checked-euler-totient-cohort/evidence/GraphHost.lean"
+  ],
+  "semantic": "survey/cloud-coprime-periodic-semantic/semantic-evidence.json",
+  "rebuild": [
+    "replays/gcd_unique.lean",
+    "survey/checked-euler-totient-cohort/evidence/GraphHost.lean"
+  ]
+}
