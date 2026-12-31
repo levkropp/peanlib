@@ -1,0 +1,79 @@
+[
+  {
+    "source": "Nat.Partrec.Code.evaln_complete",
+    "sourceKind": "theorem",
+    "encodingRoute": "closed-PA-positive-native-execution-tree-completeness-and-soundness-literal-evaln-normalization",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {c:Code} {n x:Nat}, x∈eval c n ↔ ∃ k,evalCF k c n=some x",
+    "arithmeticStatement": "For every arbitrary native partial recursive code and input/output, native Part membership holds iff a successful native bounded evaluation occurs at some natural fuel. Constructive code and recursion induction yields an actual positive natural fuel witness using explicit bounds and verified PA monotonicity/liftExec projections; reverse direction uses the exact soundness theorem. The clean bounded recursor is literally kernel definitionally equal to raw evaln, and no choice-bearing negative unbounded witness extraction or original theorem is used",
+    "bridge": "Peanlib.SemanticUpgrade.PartrecEvalComplete.exact",
+    "bridgeFile": "survey/desktop-semantic-partrec-eval-complete-exact/PartrecEvalCompleteExact.lean",
+    "bridgeSHA256": "2f22a1fc4158b82b4fdfe6e26b9e3211176d46168d8dc0054522f5ba8545594e",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/partrec-eval-complete-semantic/Replay.lean",
+        "sha256": "0d5227b2d5b76756bc2b53806e0c10365870865c12b625129d06f937f7f5adcd",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/partrec-eval-complete-semantic/PartrecUnbounded.lean",
+        "sha256": "db7db5f588fd94791ffefa7ac1ce71f8e59ede62e587ba5bfdf310eeda03cfef",
+        "axioms": []
+      },
+      {
+        "path": "survey/desktop-semantic-partrec-eval-sound-exact/PartrecEvalSoundExact.lean",
+        "sha256": "f8ab1a9062b8c6b92cd2cc27e66cfb7b820c1b94f93bbc4ad04be4b5391a1241",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/partrec-eval-complete-semantic/evidence.json",
+      "task_path": "survey/finite-data/partrec-eval-complete-semantic/task.json",
+      "proof_path": "survey/finite-data/partrec-eval-complete-semantic/proof.json",
+      "replay_path": "survey/finite-data/partrec-eval-complete-semantic/Replay.lean",
+      "task_sha256": "376287fcddd4b0ce31ced73c65e1c38f4d98bceb1eacccbad9c72fcd0638dbdb",
+      "proof_sha256": "c5c8115e7e3a93545f13b4dec8cdfcb295586fbe186742c9dd2830caf12bb330",
+      "replay_sha256": "0d5227b2d5b76756bc2b53806e0c10365870865c12b625129d06f937f7f5adcd",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.SemanticUpgrade.PartrecEvalComplete.exact",
+        "comparison_path": "survey/desktop-semantic-partrec-eval-complete-exact/PartrecEvalCompleteExact.lean",
+        "comparison_sha256": "2f22a1fc4158b82b4fdfe6e26b9e3211176d46168d8dc0054522f5ba8545594e",
+        "fresh_import_path": "survey/desktop-semantic-partrec-eval-complete-exact/Final-Gate-01.lean",
+        "fresh_import_sha256": "b1c54831c4f1f5c4a520aa2c4c7ffaf93a32adf879fa05b373f5f9639e13204a",
+        "fresh_import_report_path": "survey/desktop-semantic-partrec-eval-complete-exact/Final-Gate-01.stock.log",
+        "fresh_import_report_sha256": "af75fe823de707c3e8306444aef68a2b40a5fa67d754ad189e8de32844c654dc",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {c:Code} {n x:Nat}, x∈eval c n ↔ ∃ k,evalCF k c n=some x"
+      }
+    }
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "source": "Nat.Partrec.Code.evaln_sound",
+    "sourceKind": "theorem",
+    "encodingRoute": "closed-PA-pair-inverses-positive-native-execution-tree-soundness-literal-evaln-normalization",
+    "normalized": true,
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalizedType": "∀ {k : Nat} {c : Code} {n x : Nat}, evalCF k c n = some x → x ∈ eval c n",
+    "arithmeticStatement": "For each fuel k, arbitrary native partial recursive code c, and input/output n,x, successful bounded execution implies native Part membership. Exact PA-backed pair/unpair inverse projections from the existing full arithmetic receipt are integrated with the positive execution-tree completeness and constructive native soundness recursion. The existing choice-free bounded recursor is literally kernel definitionally equal to raw evaln, not merely pointwise equivalent, and the full actual source proposition is retained. No extraction from negative unbounded existence, original native evaluation theorem, or extra premise is used.",
+    "bridge": "Peanlib.SemanticUpgrade.PartrecEvalSound.exact",
+    "bridgeFile": "survey/desktop-semantic-partrec-eval-sound-exact/PartrecEvalSoundExact.lean",
+    "bridgeSHA256": "f8ab1a9062b8c6b92cd2cc27e66cfb7b820c1b94f93bbc4ad04be4b5391a1241",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/finite-data/partrec-eval-sound-semantic/Replay.lean",
+        "sha256": "0d5227b2d5b76756bc2b53806e0c10365870865c12b625129d06f937f7f5adcd",
+        "axioms": []
+      },
+      {
+        "path": "survey/finite-data/partrec-eval-sound-semantic/PartrecUnbounded.lean",
+        "sha256": "db7db5f588fd94791ffefa7ac1ce71f8e59ede62e587ba5bfdf310eeda03cfef",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/finite-data/partrec-eval-sound-semantic/evidence.json",
+      "task_path": "survey/finite-data/partrec-eval-sound-semantic/task.json",
+      "proof_path": "survey/finite-data/partrec-eval-sound-semantic/proof.json",
+      "replay_path": "survey/finite-data/partrec-eval-sound-semantic/Replay.lean",
+      "task_sha256": "376287fcddd4b0ce31ced73c65e1c38f4d98bceb1eacccbad9c72fcd0638dbdb",
+      "proof_sha256": "c5c8115e7e3a93545f13b4dec8cdfcb295586fbe186742c9dd2830caf12bb330",
+      "replay_sha256": "0d5227b2d5b76756bc2b53806e0c10365870865c12b625129d06f937f7f5adcd",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.SemanticUpgrade.PartrecEvalSound.exact",
+        "comparison_path": "survey/desktop-semantic-partrec-eval-sound-exact/PartrecEvalSoundExact.lean",
+        "comparison_sha256": "f8ab1a9062b8c6b92cd2cc27e66cfb7b820c1b94f93bbc4ad04be4b5391a1241",
+        "fresh_import_path": "survey/desktop-semantic-partrec-eval-sound-exact/Final-Gate-00.lean",
+        "fresh_import_sha256": "9724ab94ba6077777a1eac55f725baf4199b633f2c8927406abd5df2a39522f0",
+        "fresh_import_report_path": "survey/desktop-semantic-partrec-eval-sound-exact/Final-Gate-00.stock.log",
+        "fresh_import_report_sha256": "792e238bcb70cfbc53ff755b0647c24d53fff52cccecba1a541a08a2bb549a74",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {k : Nat} {c : Code} {n x : Nat}, evalCF k c n = some x → x ∈ eval c n"
+      }
+    }
+  }
+]
