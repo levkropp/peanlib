@@ -1,0 +1,7 @@
+# Constructive finite pigeonhole to finite order
+
+The immutable PA finite-table certificate in survey/finite-data/finenum-card/receipt supplies the injection cardinality law. Given a supplied finite enumeration, constructively search the bounded index domain for a collision among the first n+1 power values; an injective map would contradict the PA cardinality bound. Equality of values at two distinct indices, ordered by their natural values, yields a positive power equal to the neutral element by left cancellation and recursive exponent addition. This also supplies a nonzero signed exponent and forces a monotone finite cyclic group action to fix any point comparable with its translate.
+
+All full original Mathlib theorem types retain the finite enumeration and group/covariance assumptions (not a specialization to a concrete carrier). The saved proofs are independent of the original theorem values, contain no axioms, and genuinely use the PA finite table injection certificate. Four raw original declarations are freshly stock-checked, two signed exponent statements use a disclosed propext original type and independently kernel-defeq normalized zero-axiom proof, including the original nested existential over a nonzero exponent proof.
+
+Reproduce with exact pinned Mathlib and official Lean 4.33.1: compile the previous receipt's Replay.lean and GroupedPort.lean, then FinitePigeonOrderPort.lean and every Final-Gate. The generator reproduces exact evidence records without editing coverage.
