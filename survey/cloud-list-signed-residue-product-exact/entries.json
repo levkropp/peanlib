@@ -1,0 +1,95 @@
+[
+  {
+    "source": "List.prod_int_mod",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-congruence-finite-product",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (l:List Int)(n:Int), Int.emod (l.foldr Int.mul (Int.ofNat 1)) n=Int.emod ((l.map (fun x=>Int.emod x n)).foldr Int.mul (Int.ofNat 1)) n",
+    "arithmeticStatement": "PA-verified signed modular multiplication composes across the finite list product. The original Int list product operation is definitionally equal to the explicit integer fold; full original modulus and list retained, including negative and zero modulus.",
+    "bridge": "Peanlib.ListSignedResidueProduct.exact_prod_int_mod",
+    "bridgeFile": "survey/cloud-list-signed-residue-product-exact/ListSignedResidueProduct.lean",
+    "bridgeSHA256": "9461a1410750c2a9e610286a0cc7253464c77c0f7f081ed8f3c17fb627e99a5d",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/checked-signed-flt-units-cohort/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/checked-signed-flt-units-cohort/evidence/SignedEncoding.lean",
+        "sha256": "84559e54ba6e63cc57c8542f2d0a6d0c3798a214101f6273f6ecd430f7d73857",
+        "axioms": []
+      },
+      {
+        "path": "survey/checked-signed-flt-units-cohort/evidence/IntSemantic.lean",
+        "sha256": "4a879303b93749df6c6006328e17cd73c3003104c7a3070036d2dad5d339469c",
+        "axioms": []
+      },
+      {
+        "path": "survey/checked-signed-flt-units-cohort/evidence/IntTrancheReplays.lean",
+        "sha256": "32417c6af9d1bb776edde58b0ce5cb8ba295d5fe6a13888a7fbae440135f94ed",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-modeq-auto-cohort/host/IntCongrBridge.lean",
+        "sha256": "66747bbfca9b3b77c58e34044e91f292802d0cf82dbe9493fcdde57c39e9ccdf",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-modeq-auto-cohort/host/ModeqReplay_cf5130c66e05c95b.lean",
+        "sha256": "d7314e5f001458d6d6b9d5707e238962c5a432cf85909649faf11c966aed36af",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-modeq-auto-cohort/host/ModeqPort_cf5130c66e05c95b.lean",
+        "sha256": "fb07d2a540ef9129831bfa64628328930a11472a36f1e2c2714fbf88a2c05847",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-modeq-auto-cohort/evidence/modeq_auto_cf5130c66e05c95b.json",
+      "task_path": "survey/int-modeq-auto-cohort/tasks/modeq_auto_cf5130c66e05c95b.json",
+      "proof_path": "survey/int-modeq-auto-cohort/proofs/modeq_auto_cf5130c66e05c95b.json",
+      "replay_path": "survey/int-modeq-auto-cohort/replays/modeq_auto_cf5130c66e05c95b.lean",
+      "task_sha256": "8b73f67624837dd6976faa0ce98b4257b80663ea92f81658dfdc18c83e7c0bcf",
+      "proof_sha256": "3b9659d9801c1a08ede33707b5ca75151d7154aa8c011ff8a5ec349148363c8d",
+      "replay_sha256": "93512539006b0a57d8880f64315e217382734d993c213e9bc82c3e76e616cfff",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.ListSignedResidueProduct.exact_prod_int_mod",
+        "comparison_path": "survey/cloud-list-signed-residue-product-exact/ListSignedResidueProduct.lean",
+        "comparison_sha256": "9461a1410750c2a9e610286a0cc7253464c77c0f7f081ed8f3c17fb627e99a5d",
+        "fresh_import_path": "survey/cloud-list-signed-residue-product-exact/Final-Gate-00.lean",
+        "fresh_import_sha256": "e8dad93841665c094db5edfd9f38cbe7187f838d1c353beb780052554897fa42",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (l:List Int)(n:Int), Int.emod (l.foldr Int.mul (Int.ofNat 1)) n=Int.emod ((l.map (fun x=>Int.emod x n)).foldr Int.mul (Int.ofNat 1)) n",
+        "fresh_import_report_path": "survey/cloud-list-signed-residue-product-exact/Final-Gate-00.stock.log",
+        "fresh_import_report_sha256": "ebce703d2868c655298094a2e90f5ae66b98deb680a2c06b01416304a5dc09aa"
+      }
+    }
+  }
+]
