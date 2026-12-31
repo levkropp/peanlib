@@ -1,0 +1,3 @@
+# Exact diagonal elliptic relators
+
+Three genuinely new originals (equal index pairs 1,2; 2,3; 3,4). The PA even-quotient source yields signed half of double, identifying the diagonal elliptic atom. Explicit generic supplied ring cancellation yields each relator law. All arbitrary commutative ring and sequence parameters preserved; zero saved and original type axioms, fresh raw declarations and transitive original proof exclusions. The local auxiliary diagonal atom is a previously indexed theorem and is not newly credited. Rebuild canonical Replay and prior RatValReplay, GraphBridge, EDSAtomPort, then three separate source gates using official Lean 4.33.1 and pinned Mathlib EllipticDivisibilitySequence.

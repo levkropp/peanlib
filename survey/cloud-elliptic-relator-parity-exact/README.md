@@ -1,0 +1,3 @@
+# Exact even and odd elliptic relator identities
+
+Both complete original literal Mathlib types are retained for arbitrary supplied commutative ring, sequence, and every signed integer argument. Explicit signed PA arithmetic derives the correct double and shifted indices; direct supplied ring associativity/commutation and powers preserve the polynomial expressions. No ring tactic or source theorem proof used, saved and raw axes empty, fresh raw declaration and opaque source exclusion, actual AtomIndexReplay and signed addition Replay reach. Official Lean4.33.1, pinned Mathlib EllipticDivisibilitySequence, actual earlier support sources.
