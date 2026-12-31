@@ -1,0 +1,3 @@
+# Exact finite-order witness transport through homomorphisms and products
+
+Finite powers are handled through the already checked positive-period witness and PA-certified finite predecessor recurrence. This cohort gives injective reflection, subtype transport, explicit unit witnesses, commuting finite-order closure and finite product coordinate arguments. Native coordinatewise function iteration avoids the original axiom-bearing product monoid instance while retaining the complete definitionally equal original proposition. The additive theorem terms are independently checked. Two additional additive product forms are not indexed and are not counted in this cohort.

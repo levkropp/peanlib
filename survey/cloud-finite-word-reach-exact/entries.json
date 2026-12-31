@@ -1,0 +1,2354 @@
+[
+  {
+    "source": "FreeMonoid.inductionOn",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {motive : List A → Prop} (z : List A) (one : motive [])\n    (of : ∀ x : A, motive [x]) (mul : ∀ x y : List A, motive x→motive y→motive (x++y)), motive z",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.wordIndGeneral",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.wordIndGeneral",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-00.lean",
+        "fresh_import_sha256": "a2f24fdc230eef3b5f7d87873ac744717735170722040ff01e94765975435b85",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {motive : List A → Prop} (z : List A) (one : motive [])\n    (of : ∀ x : A, motive [x]) (mul : ∀ x y : List A, motive x→motive y→motive (x++y)), motive z",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-00.stock.log",
+        "fresh_import_report_sha256": "707bef3544a7e92a15ad51f110dab071960c3e66cb7a57f4594a4d57e400ec96"
+      }
+    }
+  },
+  {
+    "source": "FreeAddMonoid.inductionOn",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {motive : List A → Prop} (z : List A) (one : motive [])\n    (of : ∀ x : A, motive [x]) (mul : ∀ x y : List A, motive x→motive y→motive (x++y)), motive z",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.wordIndGeneral",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.wordIndGeneral",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-01.lean",
+        "fresh_import_sha256": "a855aec5c8dc1787f7b36eb36ca736cd3d95411ad2c57d56f47cb9a5dac2e660",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {motive : List A → Prop} (z : List A) (one : motive [])\n    (of : ∀ x : A, motive [x]) (mul : ∀ x y : List A, motive x→motive y→motive (x++y)), motive z",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-01.stock.log",
+        "fresh_import_report_sha256": "707bef3544a7e92a15ad51f110dab071960c3e66cb7a57f4594a4d57e400ec96"
+      }
+    }
+  },
+  {
+    "source": "FreeMonoid.inductionOn'",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {motive : List A → Prop} (a : List A) (one : motive [])\n    (of_mul : ∀ b a, motive a → motive (b::a)), motive a",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.wordIndCons",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.wordIndCons",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-02.lean",
+        "fresh_import_sha256": "b11b24208872ea550c703281279acb6b88988bfc5a1e064ff15dd1250d2dae3c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {motive : List A → Prop} (a : List A) (one : motive [])\n    (of_mul : ∀ b a, motive a → motive (b::a)), motive a",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-02.stock.log",
+        "fresh_import_report_sha256": "26516e4dca855d393cf42f15a482fff1ee05b3b74685fe98b5f097e3d51c0a90"
+      }
+    }
+  },
+  {
+    "source": "FreeAddMonoid.inductionOn'",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {motive : List A → Prop} (a : List A) (one : motive [])\n    (of_mul : ∀ b a, motive a → motive (b::a)), motive a",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.wordIndCons",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.wordIndCons",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-03.lean",
+        "fresh_import_sha256": "9eaea505a88f81dd01df0e6e0a59e705f93dc0f487fd3ee26bf26b59a55d01cd",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {motive : List A → Prop} (a : List A) (one : motive [])\n    (of_mul : ∀ b a, motive a → motive (b::a)), motive a",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-03.stock.log",
+        "fresh_import_report_sha256": "26516e4dca855d393cf42f15a482fff1ee05b3b74685fe98b5f097e3d51c0a90"
+      }
+    }
+  },
+  {
+    "source": "FreeMonoid.length_surjective",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ [Nonempty A], Function.Surjective (@List.length A)",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.lengthSurj",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.lengthSurj",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-04.lean",
+        "fresh_import_sha256": "d893380c8336dcffe3af3a6b47f13116bb8af5a3a44e8591eb3e9410ec292fc3",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ [Nonempty A], Function.Surjective (@List.length A)",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-04.stock.log",
+        "fresh_import_report_sha256": "6ab0683e2311a3e0280d31dc32d1afe94216407e73a695f2b34c963bcaeadb0b"
+      }
+    }
+  },
+  {
+    "source": "FreeAddMonoid.length_surjective",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ [Nonempty A], Function.Surjective (@List.length A)",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.lengthSurj",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.lengthSurj",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-05.lean",
+        "fresh_import_sha256": "a64972fbad508e70972f1537b4e14f24496445e62f8f2586b487f92183744295",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ [Nonempty A], Function.Surjective (@List.length A)",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-05.stock.log",
+        "fresh_import_report_sha256": "6ab0683e2311a3e0280d31dc32d1afe94216407e73a695f2b34c963bcaeadb0b"
+      }
+    }
+  },
+  {
+    "source": "FreeMonoid.length_mul",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (a b : List A), (a++b).length=a.length+b.length",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.lengthAppend",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.lengthAppend",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-06.lean",
+        "fresh_import_sha256": "2f6eed7ed4ea124ae48eb4a770a5b9b423ae8733e45f654fa9cc7f5e50059295",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (a b : List A), (a++b).length=a.length+b.length",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-06.stock.log",
+        "fresh_import_report_sha256": "ffca69a911dfbafabb8e21ecccced4755101d0f002d940a5fbdf6371bf447c48"
+      }
+    }
+  },
+  {
+    "source": "FreeAddMonoid.length_add",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (a b : List A), (a++b).length=a.length+b.length",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.lengthAppend",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.lengthAppend",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-07.lean",
+        "fresh_import_sha256": "288316e47d6e5b0bddfe666456e6dfb2072a293e88822883352d39f839b60661",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (a b : List A), (a++b).length=a.length+b.length",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-07.stock.log",
+        "fresh_import_report_sha256": "ffca69a911dfbafabb8e21ecccced4755101d0f002d940a5fbdf6371bf447c48"
+      }
+    }
+  },
+  {
+    "source": "FreeMonoid.mem_mul",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {m:A} {a b:List A}, m∈a++b↔m∈a∨m∈b",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.memAppend",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.memAppend",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-08.lean",
+        "fresh_import_sha256": "a03320ab3aac830892bdab1a2a48bd979e7b703145a0e148e878c3fa7f0a3384",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {m:A} {a b:List A}, m∈a++b↔m∈a∨m∈b",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-08.stock.log",
+        "fresh_import_report_sha256": "10ec06be3a4c5faaf3ea43dcb911412c5ee85d96eb0d4076a22f825815889771"
+      }
+    }
+  },
+  {
+    "source": "FreeAddMonoid.mem_add",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {m:A} {a b:List A}, m∈a++b↔m∈a∨m∈b",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.memAppend",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.memAppend",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-09.lean",
+        "fresh_import_sha256": "7aa5617df925edffd7c107bbcab9ce33818b3be91de4f4a74bce05c1f93e88b1",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {m:A} {a b:List A}, m∈a++b↔m∈a∨m∈b",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-09.stock.log",
+        "fresh_import_report_sha256": "10ec06be3a4c5faaf3ea43dcb911412c5ee85d96eb0d4076a22f825815889771"
+      }
+    }
+  },
+  {
+    "source": "FreeMonoid.reverse_mul",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b:List A}, (a++b).reverse=b.reverse++a.reverse",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.reverseAppend",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.reverseAppend",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-10.lean",
+        "fresh_import_sha256": "aa24a09a86076f6664d63c75a810019658ed2938a0371a54fab24b3e87122a05",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b:List A}, (a++b).reverse=b.reverse++a.reverse",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-10.stock.log",
+        "fresh_import_report_sha256": "33633f8a119d26c08d0af2fad3f009b264e9d7fcb7175872d98c6f3c32954526"
+      }
+    }
+  },
+  {
+    "source": "FreeAddMonoid.reverse_add",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b:List A}, (a++b).reverse=b.reverse++a.reverse",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.reverseAppend",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.reverseAppend",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-11.lean",
+        "fresh_import_sha256": "9bebe31edaba9b3605901ef421874dc1f48af8e4d5ecb7105e2f4de5013bc09c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b:List A}, (a++b).reverse=b.reverse++a.reverse",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-11.stock.log",
+        "fresh_import_report_sha256": "33633f8a119d26c08d0af2fad3f009b264e9d7fcb7175872d98c6f3c32954526"
+      }
+    }
+  },
+  {
+    "source": "FreeMonoid.reverse_reverse",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [],
+    "normalized": false,
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.reverseReverse",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.reverseReverse",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-12.lean",
+        "fresh_import_sha256": "084a45ae1d3638b761512a8ced5288d65d17398158ebb1edc9f8305942f52e49",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  },
+  {
+    "source": "FreeAddMonoid.reverse_reverse",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [],
+    "normalized": false,
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.reverseReverse",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.reverseReverse",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-13.lean",
+        "fresh_import_sha256": "9b06bc1e275b1d9a372b61ebc8b3c7517527b149af947f2dc3bf76d411890ccb",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  },
+  {
+    "source": "FreeMonoid.length_reverse",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a:List A}, a.reverse.length=a.length",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.lengthReverse",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.lengthReverse",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-14.lean",
+        "fresh_import_sha256": "a7c8cc9237329a5eb0d892e734aeb95e1713195253fea419b8d689edb1baabd0",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a:List A}, a.reverse.length=a.length",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-14.stock.log",
+        "fresh_import_report_sha256": "b082133aecccb4ff2aa71f5ec2662e164f652b17bb981fdb652b625847467153"
+      }
+    }
+  },
+  {
+    "source": "FreeAddMonoid.length_reverse",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a:List A}, a.reverse.length=a.length",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.lengthReverse",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.lengthReverse",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-15.lean",
+        "fresh_import_sha256": "c4386cc4dbae788cfaa1538b3a97905af0f50edb734fe64a90ba151059df7172",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a:List A}, a.reverse.length=a.length",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-15.stock.log",
+        "fresh_import_report_sha256": "b082133aecccb4ff2aa71f5ec2662e164f652b17bb981fdb652b625847467153"
+      }
+    }
+  },
+  {
+    "source": "FreeMonoid.map_map",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {D : Type u} {E : Type v} {f : D→E} {F : Type w} {g : F→D} {x : List F}, (x.map g).map f=x.map (f∘g)",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.mapMapExact",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.mapMapExact",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-16.lean",
+        "fresh_import_sha256": "0a1ba1a053ba4e25d681768d79c760a341b7588917e978ea3dd6c7f11807f82e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {D : Type u} {E : Type v} {f : D→E} {F : Type w} {g : F→D} {x : List F}, (x.map g).map f=x.map (f∘g)",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-16.stock.log",
+        "fresh_import_report_sha256": "a48375872ceb1c7ba41893257f870b831395d79382bb89d7186a07ec1e1f252c"
+      }
+    }
+  },
+  {
+    "source": "FreeAddMonoid.map_map",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {D : Type u} {E : Type v} {f : D→E} {F : Type w} {g : F→D} {x : List F}, (x.map g).map f=x.map (f∘g)",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.mapMapExact",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.mapMapExact",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-17.lean",
+        "fresh_import_sha256": "dd4282992bef0c944b72d82fdec83ecb4707ce4ca81d2c4dbb940b00294ea420",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {D : Type u} {E : Type v} {f : D→E} {F : Type w} {g : F→D} {x : List F}, (x.map g).map f=x.map (f∘g)",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-17.stock.log",
+        "fresh_import_report_sha256": "a48375872ceb1c7ba41893257f870b831395d79382bb89d7186a07ec1e1f252c"
+      }
+    }
+  },
+  {
+    "source": "FreeMonoid.mem_map",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f:A→B} {a:List A} {m:B}, m∈a.map f↔∃ n∈a,f n=m",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.memMap",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.memMap",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-18.lean",
+        "fresh_import_sha256": "10cd8e933c9785ab6617d1a0647a4f4aa67afc20a8afefcdb654b61ebed61fbb",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f:A→B} {a:List A} {m:B}, m∈a.map f↔∃ n∈a,f n=m",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-18.stock.log",
+        "fresh_import_report_sha256": "d44c40ae0bdc3cc2b92b575b5033ca74dd1f4ee594a9fd4a51df6ad620b6d463"
+      }
+    }
+  },
+  {
+    "source": "FreeAddMonoid.mem_map",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f:A→B} {a:List A} {m:B}, m∈a.map f↔∃ n∈a,f n=m",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.memMap",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.memMap",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-19.lean",
+        "fresh_import_sha256": "2b73917d6d550efa54693f75599e2f718ead90a7ef14d76447e5bcfe695b81fa",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f:A→B} {a:List A} {m:B}, m∈a.map f↔∃ n∈a,f n=m",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-19.stock.log",
+        "fresh_import_report_sha256": "d44c40ae0bdc3cc2b92b575b5033ca74dd1f4ee594a9fd4a51df6ad620b6d463"
+      }
+    }
+  },
+  {
+    "source": "FreeMonoid.map_symm_apply_map_eq",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {x:List A} (e:A≃B), (x.map e.toFun).map e.invFun=x",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.mapInverse",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.mapInverse",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-20.lean",
+        "fresh_import_sha256": "15e1303824068dc7f3705cbd56dd9288f437485ef0da8719d2cd9ba87780fc3f",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {x:List A} (e:A≃B), (x.map e.toFun).map e.invFun=x",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-20.stock.log",
+        "fresh_import_report_sha256": "9bacf5902b8cd68515bcf11600473dca1d06b7e693cb582e2a842f8fdef50ce6"
+      }
+    }
+  },
+  {
+    "source": "FreeAddMonoid.map_symm_apply_map_eq",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {x:List A} (e:A≃B), (x.map e.toFun).map e.invFun=x",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.mapInverse",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.mapInverse",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-21.lean",
+        "fresh_import_sha256": "55d43dc4b89e888d3b42115441f7a9d6fba94bc21838d8ac94c816226b503ae9",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {x:List A} (e:A≃B), (x.map e.toFun).map e.invFun=x",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-21.stock.log",
+        "fresh_import_report_sha256": "9bacf5902b8cd68515bcf11600473dca1d06b7e693cb582e2a842f8fdef50ce6"
+      }
+    }
+  },
+  {
+    "source": "FreeMonoid.map_apply_map_symm_eq",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {x:List B} (e:A≃B), (x.map e.invFun).map e.toFun=x",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.mapInverseOther",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.mapInverseOther",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-22.lean",
+        "fresh_import_sha256": "24545f3328c9d34028087fb92211e1ccb614af683c1581834a2a57f60ea1ad5c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {x:List B} (e:A≃B), (x.map e.invFun).map e.toFun=x",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-22.stock.log",
+        "fresh_import_report_sha256": "1496bdf87d1c38d1acff8648079e9797bf156521515626567b104fefd3059d16"
+      }
+    }
+  },
+  {
+    "source": "FreeAddMonoid.map_apply_map_symm_eq",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {x:List B} (e:A≃B), (x.map e.invFun).map e.toFun=x",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.mapInverseOther",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.mapInverseOther",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-23.lean",
+        "fresh_import_sha256": "a1965647991c82e8682639f4d789a6bbfaed53c1885f49bf2b20c69990aa6698",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {x:List B} (e:A≃B), (x.map e.invFun).map e.toFun=x",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-23.stock.log",
+        "fresh_import_report_sha256": "1496bdf87d1c38d1acff8648079e9797bf156521515626567b104fefd3059d16"
+      }
+    }
+  },
+  {
+    "source": "FreeMonoid.map_surjective",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f:A→B}, Function.Surjective (List.map f) ↔ Function.Surjective f",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.mapSurj",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.mapSurj",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-24.lean",
+        "fresh_import_sha256": "a54a3952f0bf236429db0d5efe42785b1e377ca0ed875a10041dd351699c1234",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f:A→B}, Function.Surjective (List.map f) ↔ Function.Surjective f",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-24.stock.log",
+        "fresh_import_report_sha256": "9f11deab1658fe5da70c91d99f45a962db436967b776facf38e6aff89b6f892f"
+      }
+    }
+  },
+  {
+    "source": "FreeAddMonoid.map_surjective",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f:A→B}, Function.Surjective (List.map f) ↔ Function.Surjective f",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.mapSurj",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.mapSurj",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-25.lean",
+        "fresh_import_sha256": "dd861896e0642f9c375fb8387c057ed9ee730c022f973ff02c8b07762730e919",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f:A→B}, Function.Surjective (List.map f) ↔ Function.Surjective f",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-25.stock.log",
+        "fresh_import_report_sha256": "9f11deab1658fe5da70c91d99f45a962db436967b776facf38e6aff89b6f892f"
+      }
+    }
+  },
+  {
+    "source": "FreeMonoid.toList_prod",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (xs:List (List A)), xs.foldr (·++·) []=(xs.map id).flatten",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.toListProd",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.toListProd",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-26.lean",
+        "fresh_import_sha256": "f42d2893d81ccd85642e611eed6545fdb850f0d56e4e132f5697e36ea609c0d8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (xs:List (List A)), xs.foldr (·++·) []=(xs.map id).flatten",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-26.stock.log",
+        "fresh_import_report_sha256": "e0ca99229f7099ff737fb1e161089aababc26c84597a4be56114841d28b01eae"
+      }
+    }
+  },
+  {
+    "source": "FreeAddMonoid.toList_sum",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (xs:List (List A)), xs.foldr (·++·) []=(xs.map id).flatten",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.toListProd",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.toListProd",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-27.lean",
+        "fresh_import_sha256": "c88cb20ccf7742dd1be4c2766be7a09401a5222af64f263b9cb5918db342b65a",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (xs:List (List A)), xs.foldr (·++·) []=(xs.map id).flatten",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-27.stock.log",
+        "fresh_import_report_sha256": "e0ca99229f7099ff737fb1e161089aababc26c84597a4be56114841d28b01eae"
+      }
+    }
+  },
+  {
+    "source": "FreeMonoid.ofList_flatten",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (xs:List (List A)), xs.flatten=(xs.map id).foldr (·++·) []",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.ofListFlatten",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.ofListFlatten",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-28.lean",
+        "fresh_import_sha256": "1f0f8ec5b7aa0cd85dac544ade1131b3947d0e91ac9723f73a0e605e7eb828da",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (xs:List (List A)), xs.flatten=(xs.map id).foldr (·++·) []",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-28.stock.log",
+        "fresh_import_report_sha256": "c55f03d858cd774cd3c9df3841bc20681fab5bee053194cf2592e14049b781b5"
+      }
+    }
+  },
+  {
+    "source": "FreeAddMonoid.ofList_flatten",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (xs:List (List A)), xs.flatten=(xs.map id).foldr (·++·) []",
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.ofListFlatten",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.ofListFlatten",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-29.lean",
+        "fresh_import_sha256": "9637e2928e39a379072b96bf4d461816eae0d00a5caa8072a110d72446e6724c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (xs:List (List A)), xs.flatten=(xs.map id).foldr (·++·) []",
+        "fresh_import_report_path": "survey/cloud-finite-word-reach-exact/Final-Gate-29.stock.log",
+        "fresh_import_report_sha256": "c55f03d858cd774cd3c9df3841bc20681fab5bee053194cf2592e14049b781b5"
+      }
+    }
+  },
+  {
+    "source": "FreeMonoid.prodAux_eq",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [],
+    "normalized": false,
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.prodAux",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.prodAux",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-30.lean",
+        "fresh_import_sha256": "0ab39f1aa689280f21fc3a3b2a0b5cd20452a89d442d1a80432e794c5fdf2111",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  },
+  {
+    "source": "FreeAddMonoid.sumAux_eq",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-word-length-recurrence",
+    "mathlibTypeAxioms": [],
+    "normalized": false,
+    "arithmeticStatement": "Checked PA finite predecessor and interval propagation supplies length-indexed induction for all finite words. Free additive and multiplicative monoids definitionally reduce to actual lists; constructive length surjectivity, concatenation, membership, reversals, fold/flatten, map composition/inverse and surjectivity retain full original source types and arbitrary supplied alphabet/equivalence parameters. Native list operations and direct equivalence fields avoid nominal monoid and funlike host axioms. No arbitrary infinite carrier encoding or choice is claimed.",
+    "bridge": "Peanlib.CloudFiniteWord.sumAux",
+    "bridgeFile": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+    "bridgeSHA256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFiniteWord.sumAux",
+        "comparison_path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "comparison_sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "fresh_import_path": "survey/cloud-finite-word-reach-exact/Final-Gate-31.lean",
+        "fresh_import_sha256": "f278fba2270bb24ae6f9a84891b816b2c9cb45e05af9dacebdc6ea5e94a2b154",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  }
+]

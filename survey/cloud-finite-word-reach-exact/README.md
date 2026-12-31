@@ -1,0 +1,5 @@
+# Exact finite-word PA recurrence ports
+
+The original free monoid and free additive monoid theorems are checked against the pinned Mathlib source declarations, not a Nat-only specialization. The full finite word is represented by its native list, with PA-certified finite predecessor propagation reused for length-indexed induction over all lists. Operations are native fold, append, reverse auxiliary accumulator, membership and mapped witnesses. The clean bridge avoids the nominal free monoid and equivalence-coercion dependencies; exact host raw type dependencies are preserved in every fresh report. No arbitrary carrier arithmetic encoding is asserted.
+
+Every source is independently matched at its complete original type, excluding use of its own source proof through opaque dependencies. Raw-axiom-free types use a fresh theorem declaration; other raw types use kernel typed-let normalization with zero-axiom saved proofs. No additional premises. The existing PA proof packet stays unchanged.

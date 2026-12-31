@@ -1,0 +1,3 @@
+# Exact finite-cycle congruence and inverse witnesses
+
+The already checked finite-order recurrence supplies positive periods. Direct natural gap recursion yields left/right cancellation injectivity; bounded Euclidean division fuel recursion proves exact decomposition with remainder and covers zero modulus. Inverse/negative finite-order equivalence uses direct native group monoid, inverse/negation and one/zero projections to avoid nominal division-class proof dependencies, keeping the original definitionally equal full source type. No chosen minimum order or arbitrary carrier PA encoding is used.
