@@ -1,0 +1,374 @@
+[
+  {
+    "source": "OneHom.pow_apply",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-pointwise-hom-power",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {M:Type u} {N:Type v} [One M] [Monoid N] (f:OneHom M N) (n:Nat) (x:M), (oneHomPow f n).toFun x = f.toFun x^n",
+    "arithmeticStatement": "PA finite natural power/scalar recurrence constructs the actual pointwise one- and zero-homomorphism and multiplicative/additive monoid homomorphism with its finite exponent coordinate law. Original arbitrary carrier hypotheses and exact original type retained.",
+    "bridge": "Peanlib.CloudPointHomPower.onePowApp",
+    "bridgeFile": "survey/cloud-pointwise-hom-power-exact/PointHomPowerPort.lean",
+    "bridgeSHA256": "25a994b90da18d28f98ba5f71bfd3c6fb78ae2fdb14a5eeae9f8df11b7f6ee06",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudPointHomPower.onePowApp",
+        "comparison_path": "survey/cloud-pointwise-hom-power-exact/PointHomPowerPort.lean",
+        "comparison_sha256": "25a994b90da18d28f98ba5f71bfd3c6fb78ae2fdb14a5eeae9f8df11b7f6ee06",
+        "fresh_import_path": "survey/cloud-pointwise-hom-power-exact/Final-Gate-00.lean",
+        "fresh_import_sha256": "98917060d0079a63e48718a14b0ef2e7e06dd4e93a8cf6e52e53657f381834ad",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {M:Type u} {N:Type v} [One M] [Monoid N] (f:OneHom M N) (n:Nat) (x:M), (oneHomPow f n).toFun x = f.toFun x^n",
+        "fresh_import_report_path": "survey/cloud-pointwise-hom-power-exact/Final-Gate-00.stock.log",
+        "fresh_import_report_sha256": "d40dc068d1c1e5c2ea117da00bf07040a4e9de1eddf5a8886ff75d68901de32c"
+      }
+    }
+  },
+  {
+    "source": "MonoidHom.pow_apply",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-pointwise-hom-power",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {M:Type u} {N:Type v} [MulOneClass M] [CommMonoid N] (f:M→*N) (n:Nat) (x:M), (monHomPow f n).toFun x = f.toFun x^n",
+    "arithmeticStatement": "PA finite natural power/scalar recurrence constructs the actual pointwise one- and zero-homomorphism and multiplicative/additive monoid homomorphism with its finite exponent coordinate law. Original arbitrary carrier hypotheses and exact original type retained.",
+    "bridge": "Peanlib.CloudPointHomPower.monoPowApp",
+    "bridgeFile": "survey/cloud-pointwise-hom-power-exact/PointHomPowerPort.lean",
+    "bridgeSHA256": "25a994b90da18d28f98ba5f71bfd3c6fb78ae2fdb14a5eeae9f8df11b7f6ee06",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudPointHomPower.monoPowApp",
+        "comparison_path": "survey/cloud-pointwise-hom-power-exact/PointHomPowerPort.lean",
+        "comparison_sha256": "25a994b90da18d28f98ba5f71bfd3c6fb78ae2fdb14a5eeae9f8df11b7f6ee06",
+        "fresh_import_path": "survey/cloud-pointwise-hom-power-exact/Final-Gate-01.lean",
+        "fresh_import_sha256": "c50e2b7a8cd767f394e82f87ed1e4edb2f73e4779c65339866f64dc0a9e1b18f",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {M:Type u} {N:Type v} [MulOneClass M] [CommMonoid N] (f:M→*N) (n:Nat) (x:M), (monHomPow f n).toFun x = f.toFun x^n",
+        "fresh_import_report_path": "survey/cloud-pointwise-hom-power-exact/Final-Gate-01.stock.log",
+        "fresh_import_report_sha256": "c84007dd7b65f107195c25319cb9a356f11aa11865ba4d8da07e1c3307414fdf"
+      }
+    }
+  },
+  {
+    "source": "ZeroHom.nsmul_apply",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-pointwise-hom-power",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {M:Type u} {N:Type v} [Zero M] [AddMonoid N] (f:ZeroHom M N) (n:Nat) (x:M), (zeroHomSMul f n).toFun x = n•f.toFun x",
+    "arithmeticStatement": "PA finite natural power/scalar recurrence constructs the actual pointwise one- and zero-homomorphism and multiplicative/additive monoid homomorphism with its finite exponent coordinate law. Original arbitrary carrier hypotheses and exact original type retained.",
+    "bridge": "Peanlib.CloudPointHomPower.zeroSMulApp",
+    "bridgeFile": "survey/cloud-pointwise-hom-power-exact/PointHomPowerPort.lean",
+    "bridgeSHA256": "25a994b90da18d28f98ba5f71bfd3c6fb78ae2fdb14a5eeae9f8df11b7f6ee06",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudPointHomPower.zeroSMulApp",
+        "comparison_path": "survey/cloud-pointwise-hom-power-exact/PointHomPowerPort.lean",
+        "comparison_sha256": "25a994b90da18d28f98ba5f71bfd3c6fb78ae2fdb14a5eeae9f8df11b7f6ee06",
+        "fresh_import_path": "survey/cloud-pointwise-hom-power-exact/Final-Gate-02.lean",
+        "fresh_import_sha256": "4b27e253d162f73c8ecbcf8db640324c429fd535c5ae0b7dac61ac8fca33d3e9",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {M:Type u} {N:Type v} [Zero M] [AddMonoid N] (f:ZeroHom M N) (n:Nat) (x:M), (zeroHomSMul f n).toFun x = n•f.toFun x",
+        "fresh_import_report_path": "survey/cloud-pointwise-hom-power-exact/Final-Gate-02.stock.log",
+        "fresh_import_report_sha256": "95d295c2549d27abd3ba40231db0e9ffcc6ec33e9d9c16eaff00e9b0017f5fcb"
+      }
+    }
+  },
+  {
+    "source": "AddMonoidHom.nsmul_apply",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-pointwise-hom-power",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {M:Type u} {N:Type v} [AddZeroClass M] [AddCommMonoid N] (f:M→+N) (n:Nat) (x:M), (addHomSMul f n).toFun x = n•f.toFun x",
+    "arithmeticStatement": "PA finite natural power/scalar recurrence constructs the actual pointwise one- and zero-homomorphism and multiplicative/additive monoid homomorphism with its finite exponent coordinate law. Original arbitrary carrier hypotheses and exact original type retained.",
+    "bridge": "Peanlib.CloudPointHomPower.addSMulApp",
+    "bridgeFile": "survey/cloud-pointwise-hom-power-exact/PointHomPowerPort.lean",
+    "bridgeSHA256": "25a994b90da18d28f98ba5f71bfd3c6fb78ae2fdb14a5eeae9f8df11b7f6ee06",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudPointHomPower.addSMulApp",
+        "comparison_path": "survey/cloud-pointwise-hom-power-exact/PointHomPowerPort.lean",
+        "comparison_sha256": "25a994b90da18d28f98ba5f71bfd3c6fb78ae2fdb14a5eeae9f8df11b7f6ee06",
+        "fresh_import_path": "survey/cloud-pointwise-hom-power-exact/Final-Gate-03.lean",
+        "fresh_import_sha256": "c0da09c45ae12d8be139db1721cd50e07e58b8cb8b739e97ad4e3b3a37c3614c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {M:Type u} {N:Type v} [AddZeroClass M] [AddCommMonoid N] (f:M→+N) (n:Nat) (x:M), (addHomSMul f n).toFun x = n•f.toFun x",
+        "fresh_import_report_path": "survey/cloud-pointwise-hom-power-exact/Final-Gate-03.stock.log",
+        "fresh_import_report_sha256": "e97b5b030046559a206ab7c27ab4c829bc0736e77be8c9c671a6044b8187e7d7"
+      }
+    }
+  }
+]
