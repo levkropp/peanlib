@@ -1,0 +1,2142 @@
+[
+  {
+    "source": "Finset.sum_range_diag_flip",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [AddCommMonoid A] (n:Nat) (f:Nat→Nat→A), sumCF (fun m=>sumCF (fun k=>f k (m-k)) (m+1)) n =\n    sumCF (fun m=>sumCF (f m) (n-m)) n",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.diagFlip",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.diagFlip",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-00.lean",
+        "fresh_import_sha256": "a6be5ad597583f746575bb8db0c3fc3530269f636b7c1cb5918f40b2c5638810",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [AddCommMonoid A] (n:Nat) (f:Nat→Nat→A), sumCF (fun m=>sumCF (fun k=>f k (m-k)) (m+1)) n =\n    sumCF (fun m=>sumCF (f m) (n-m)) n",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-00.stock.log",
+        "fresh_import_report_sha256": "a94a51c4290c66fb773bd3b0a9f470a86eb082ac6302b795b95825a117a893fe"
+      }
+    }
+  },
+  {
+    "source": "Finset.prod_range_diag_flip",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [CommMonoid A] (n:Nat) (f:Nat→Nat→A), prodCF (fun m=>prodCF (fun k=>f k (m-k)) (m+1)) n =\n    prodCF (fun m=>prodCF (f m) (n-m)) n",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.prodDiagFlip",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.prodDiagFlip",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-01.lean",
+        "fresh_import_sha256": "3cc4870b908b16a230f0e3bb4610575e5361835321c6875674634a8f9ce8bbd8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [CommMonoid A] (n:Nat) (f:Nat→Nat→A), prodCF (fun m=>prodCF (fun k=>f k (m-k)) (m+1)) n =\n    prodCF (fun m=>prodCF (f m) (n-m)) n",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-01.stock.log",
+        "fresh_import_report_sha256": "a67dffc26498645632e2064d3be4adef6a776294e39e5468677621f136fc1e3c"
+      }
+    }
+  },
+  {
+    "source": "Finset.sum_eq_sum_Ico_succ_bot",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [AddCommMonoid A] {a b:Nat} (h:a<b) (f:Nat→A), sumIco f a b=f a+sumIco f (a+1) b",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.sumIcoBot",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.sumIcoBot",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-02.lean",
+        "fresh_import_sha256": "b394f4cb913ac86cec524ab2b09fc113c707d574d6f421609945a1abd43ef641",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [AddCommMonoid A] {a b:Nat} (h:a<b) (f:Nat→A), sumIco f a b=f a+sumIco f (a+1) b",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-02.stock.log",
+        "fresh_import_report_sha256": "ffda83c37929d5d8ddbe3d7dbe928a02c3df199de4d3d3d24b86705b90b62ac3"
+      }
+    }
+  },
+  {
+    "source": "Finset.prod_eq_prod_Ico_succ_bot",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [CommMonoid A] {a b:Nat} (h:a<b) (f:Nat→A), prodIco f a b=f a*prodIco f (a+1) b",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.prodIcoBot",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.prodIcoBot",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-03.lean",
+        "fresh_import_sha256": "aa595deb52fb93692ceb046565e338150b2dc70342fcfe0cee4d9a6022afe384",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [CommMonoid A] {a b:Nat} (h:a<b) (f:Nat→A), prodIco f a b=f a*prodIco f (a+1) b",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-03.stock.log",
+        "fresh_import_report_sha256": "6bbebb017e713284dff2bf0466d3e766b9c67b708687ec5e870a697bd2efae3f"
+      }
+    }
+  },
+  {
+    "source": "Finset.sum_Ico_Ico_comm",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [AddCommMonoid A] (a b:Nat) (f:Nat→Nat→A), sumIco (fun i=>sumIco (f i) i b) a b = sumIco (fun j=>sumIco (fun i=>f i j) a (j+1)) a b",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.triangle",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.triangle",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-04.lean",
+        "fresh_import_sha256": "c1d61e3b38199a1f8c81d13643f0897a535a185c254f4e28c369b5463af80441",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [AddCommMonoid A] (a b:Nat) (f:Nat→Nat→A), sumIco (fun i=>sumIco (f i) i b) a b = sumIco (fun j=>sumIco (fun i=>f i j) a (j+1)) a b",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-04.stock.log",
+        "fresh_import_report_sha256": "879dd23da099b2f9d7f34bb4954d7b03f8143d512269f1713a6b21f4f0408d54"
+      }
+    }
+  },
+  {
+    "source": "Finset.sum_Ico_Ico_comm'",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [AddCommMonoid A] (a b:Nat) (f:Nat→Nat→A), sumIco (fun i=>sumIco (f i) (i+1) b) a b = sumIco (fun j=>sumIco (fun i=>f i j) a j) a b",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.triangleStrict",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.triangleStrict",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-05.lean",
+        "fresh_import_sha256": "efaf52da3ef68a9b0e4309ed3cad58a31d2784217e2026fbec8805f817d9fff8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [AddCommMonoid A] (a b:Nat) (f:Nat→Nat→A), sumIco (fun i=>sumIco (f i) (i+1) b) a b = sumIco (fun j=>sumIco (fun i=>f i j) a j) a b",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-05.stock.log",
+        "fresh_import_report_sha256": "fc7575a1add5ae64e26f68b708522c16076726480c7584a075a27417d3c5496a"
+      }
+    }
+  },
+  {
+    "source": "geom_sum_Ico_mul",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (x:R) {m n:Nat} (h:m≤n), sumIco (fun i=>x^i) m n*(x-1)=x^n-x^m",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.geomIcoMul",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.geomIcoMul",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-06.lean",
+        "fresh_import_sha256": "e6a40629674925324d0e5069c8632f532ab157568de6d3c676117551b39d2919",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (x:R) {m n:Nat} (h:m≤n), sumIco (fun i=>x^i) m n*(x-1)=x^n-x^m",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-06.stock.log",
+        "fresh_import_report_sha256": "a69d2fcde586c6ea1094505344fa838eabbaeb43c0bd3a14e513873eff49e0d1"
+      }
+    }
+  },
+  {
+    "source": "geom_sum_Ico_mul_neg",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (x:R) {m n:Nat} (h:m≤n), sumIco (fun i=>x^i) m n*(1-x)=x^m-x^n",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.geomIcoNeg",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.geomIcoNeg",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-07.lean",
+        "fresh_import_sha256": "b1e3137e2d9155b8456444b3bad4f978d4641a8e366ab8cb0337292e51aea93a",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (x:R) {m n:Nat} (h:m≤n), sumIco (fun i=>x^i) m n*(1-x)=x^m-x^n",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-07.stock.log",
+        "fresh_import_report_sha256": "0e553e69cfcb29f2be2336a3e2dd0fe9792dac38c682245360c149d5a52167b9"
+      }
+    }
+  },
+  {
+    "source": "Commute.mul_geom_sum₂_Ico",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {x y:R} (hc:Commute x y) {m n:Nat} (h:m≤n), (x-y)*sumIco (fun i=>x^i*y^(n-1-i)) m n=x^n-x^m*y^(n-m)",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.mulGeomIco",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.mulGeomIco",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-08.lean",
+        "fresh_import_sha256": "88b400db3d2cc3a3ab29b02a047775a7e5f750b9a1d9f25207a042c1dc0dd100",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {x y:R} (hc:Commute x y) {m n:Nat} (h:m≤n), (x-y)*sumIco (fun i=>x^i*y^(n-1-i)) m n=x^n-x^m*y^(n-m)",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-08.stock.log",
+        "fresh_import_report_sha256": "11b4d594d49b6b8ac9ec1bd21f895beef61d2016376092c5bd0aa5fe3690cce1"
+      }
+    }
+  },
+  {
+    "source": "Commute.geom_sum₂_Ico_mul",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {x y:R} (hc:Commute x y) {m n:Nat} (h:m≤n), sumIco (fun i=>x^i*y^(n-1-i)) m n*(x-y)=x^n-y^(n-m)*x^m",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.geomIco2Mul",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.geomIco2Mul",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-09.lean",
+        "fresh_import_sha256": "eeb7595a026f1fab7498244d86261b855d18d8b887037a03b0458cb180b11ccf",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {x y:R} (hc:Commute x y) {m n:Nat} (h:m≤n), sumIco (fun i=>x^i*y^(n-1-i)) m n*(x-y)=x^n-y^(n-m)*x^m",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-09.stock.log",
+        "fresh_import_report_sha256": "df07120671655820bbaa5c52d32eb84a6700ec2c514dc9f6745bfc97c4830057"
+      }
+    }
+  },
+  {
+    "source": "mul_geom_sum₂_Ico",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {R:Type u} [CommRing R] (x y:R) {m n:Nat} (h:m≤n), (x-y)*sumIco (fun i=>x^i*y^(n-1-i)) m n=x^n-x^m*y^(n-m)",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.commMulGeomIco",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.commMulGeomIco",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-10.lean",
+        "fresh_import_sha256": "fa43fa90d60a63905907d63bbf0e99916e82765c2f4214479e3dd4821dd5a157",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {R:Type u} [CommRing R] (x y:R) {m n:Nat} (h:m≤n), (x-y)*sumIco (fun i=>x^i*y^(n-1-i)) m n=x^n-x^m*y^(n-m)",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-10.stock.log",
+        "fresh_import_report_sha256": "f7c6f0e931195e24cdf33b80f1041ce6b9ec4664feb33a69e4be5b7b1f293e22"
+      }
+    }
+  },
+  {
+    "source": "pow_sub_one_mul_geom_sum_eq_pow_sub_one_mul_geom_sum",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {R:Type u} [CommRing R] {x:R} {m n:Nat}, (x^m-1)*sumCF (fun i=>x^i) n=(x^n-1)*sumCF (fun i=>x^i) m",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.powerGeomSym",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.powerGeomSym",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-11.lean",
+        "fresh_import_sha256": "7610455cf3af8900792774bb1dd178725baed8dd74b83eb489423184f208dcc2",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {R:Type u} [CommRing R] {x:R} {m n:Nat}, (x^m-1)*sumCF (fun i=>x^i) n=(x^n-1)*sumCF (fun i=>x^i) m",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-11.stock.log",
+        "fresh_import_report_sha256": "78bba5c0001fcac05b3adbe9e808a741de99bfc271d99425bfa20a640da874bb"
+      }
+    }
+  },
+  {
+    "source": "Finset.sum_Ico_reflect",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [AddCommMonoid A] (f:Nat→A) (k:Nat) {m n:Nat} (hm:m≤n+1), sumIco (fun i=>f (n-i)) k m=sumIco f (n+1-m) (n+1-k)",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.icoReflect",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.icoReflect",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-12.lean",
+        "fresh_import_sha256": "e0ff8e74feb31b59273a6bdbedd73332b5246f882dff2ace0c53117c36f29d38",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [AddCommMonoid A] (f:Nat→A) (k:Nat) {m n:Nat} (hm:m≤n+1), sumIco (fun i=>f (n-i)) k m=sumIco f (n+1-m) (n+1-k)",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-12.stock.log",
+        "fresh_import_report_sha256": "53e9632902729ab3b84a234498b22d490447c94791e0f6581940c79a37347aae"
+      }
+    }
+  },
+  {
+    "source": "Finset.prod_Ico_reflect",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {A:Type u} [CommMonoid A] (f:Nat→A) (k:Nat) {m n:Nat} (hm:m≤n+1), prodIco (fun i=>f (n-i)) k m=prodIco f (n+1-m) (n+1-k)",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.prodIcoReflect",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.prodIcoReflect",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-13.lean",
+        "fresh_import_sha256": "ed40465675716c389767b73954dae509bb93aef12c4f4f0cea00b912d0c2dbfa",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {A:Type u} [CommMonoid A] (f:Nat→A) (k:Nat) {m n:Nat} (hm:m≤n+1), prodIco (fun i=>f (n-i)) k m=prodIco f (n+1-m) (n+1-k)",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-13.stock.log",
+        "fresh_import_report_sha256": "1aae973e351897ee14f7cf78c7a3955ee27c84857e8e48d65ea84651d834e3b3"
+      }
+    }
+  },
+  {
+    "source": "geom_sum₂_mul_of_ge",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {x y:R} (h:y≤x) (n:Nat), sumCF (fun i=>x^i*y^(n-1-i)) n*(x-y)=x^n-y^n",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.geomGe",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.geomGe",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-14.lean",
+        "fresh_import_sha256": "2684c59504f83d61dc39dd8f4940e20eee160ea319782b0f54e689c5b61770d5",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {x y:R} (h:y≤x) (n:Nat), sumCF (fun i=>x^i*y^(n-1-i)) n*(x-y)=x^n-y^n",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-14.stock.log",
+        "fresh_import_report_sha256": "d3669dd7a70342f1a4d079d3a12bd7dba298e2aa7bfa5499c4793c3fd453160e"
+      }
+    }
+  },
+  {
+    "source": "geom_sum₂_mul_of_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {x y:R} (h:x≤y) (n:Nat), sumCF (fun i=>x^i*y^(n-1-i)) n*(y-x)=y^n-x^n",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.geomLe",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.geomLe",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-15.lean",
+        "fresh_import_sha256": "1c4f0fafb2597fd4f0956f90db629db38b4e1635c6d5b545412e6504efc2f703",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {x y:R} (h:x≤y) (n:Nat), sumCF (fun i=>x^i*y^(n-1-i)) n*(y-x)=y^n-x^n",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-15.stock.log",
+        "fresh_import_report_sha256": "d56da1fbcd7ea377ae6c8fd89921d2a5ea1ed6c06695afcc30cb73fc6d2d0436"
+      }
+    }
+  },
+  {
+    "source": "geom_sum_mul_of_one_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {x:R} (h:1≤x) (n:Nat), sumCF (fun i=>x^i) n*(x-1)=x^n-1",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.geomOneGe",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.geomOneGe",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-16.lean",
+        "fresh_import_sha256": "05a0ffb2226a3c348af65b72beabd5e1d3dce7a8a155157f800fc1e4cae3b1a5",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {x:R} (h:1≤x) (n:Nat), sumCF (fun i=>x^i) n*(x-1)=x^n-1",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-16.stock.log",
+        "fresh_import_report_sha256": "00b7cbf6a5c98c5e34d70a379c34ab399e1dcf03ec01ea4ebdb5fa004814d7bb"
+      }
+    }
+  },
+  {
+    "source": "geom_sum_mul_of_le_one",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {x:R} (h:x≤1) (n:Nat), sumCF (fun i=>x^i) n*(1-x)=1-x^n",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.geomOneLe",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.geomOneLe",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-17.lean",
+        "fresh_import_sha256": "9206b17eb1d4e8e586a997f17a0ac79f4edea9d797cef64146853fc26a436cb8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {x:R} (h:x≤1) (n:Nat), sumCF (fun i=>x^i) n*(1-x)=1-x^n",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-17.stock.log",
+        "fresh_import_report_sha256": "83e9777e9290c3da2aa0ad1092385a73ffc124b14396a32fd5c14a9122c3d826"
+      }
+    }
+  },
+  {
+    "source": "Finset.sum_range_sub_sum_range",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f:Nat→A} {n m:Nat} (h:n≤m), sumCF f m-sumCF f n=sumList f ((List.range m).filter (fun i=>decide (n≤i)))",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.filteredSum",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.filteredSum",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-18.lean",
+        "fresh_import_sha256": "281cbe16025bc9be7945150f3aea7fdceafd6f0eef67fd254604fc7e43599e84",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f:Nat→A} {n m:Nat} (h:n≤m), sumCF f m-sumCF f n=sumList f ((List.range m).filter (fun i=>decide (n≤i)))",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-18.stock.log",
+        "fresh_import_report_sha256": "82d0047572809b2c38085b16f233583341dbbb17c619f1b57547a4702b17a385"
+      }
+    }
+  },
+  {
+    "source": "Finset.prod_range_div_prod_range",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-range-triangle-reflection-geometric",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f:Nat→A} {n m:Nat} (h:n≤m), prodCF f m/prodCF f n=(((List.range m).filter (fun i=>decide (n≤i))).map f).foldr (·*·) 1",
+    "arithmeticStatement": "PA-rooted finite range folds yield triangle rearrangement, diagonal enumeration, interval reflection and geometric difference on subintervals and ordered semiring subtraction and filtered range differences. Full original algebraic carrier assumptions retained; exact original type is kernel-definitionally equal to the list fold type, and all raw dependencies are disclosed.",
+    "bridge": "Peanlib.CloudRangeAdvanced.filteredProd",
+    "bridgeFile": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+    "bridgeSHA256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRangeAdvanced.filteredProd",
+        "comparison_path": "survey/cloud-advanced-range-fold-exact/RangeAdvancedPort.lean",
+        "comparison_sha256": "3e8b10a7ef8ad02aaac1919bbccecfa4bd845e98f20e1c2d98107376f39d9215",
+        "fresh_import_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-19.lean",
+        "fresh_import_sha256": "d4c32d28c66287c785051036beb17e2be57d71eda62be3be61716c58842fd363",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f:Nat→A} {n m:Nat} (h:n≤m), prodCF f m/prodCF f n=(((List.range m).filter (fun i=>decide (n≤i))).map f).foldr (·*·) 1",
+        "fresh_import_report_path": "survey/cloud-advanced-range-fold-exact/Final-Gate-19.stock.log",
+        "fresh_import_report_sha256": "1c33176db5009265720a14049ae52d96221da231c6e65bb4784cce003279717b"
+      }
+    }
+  }
+]
