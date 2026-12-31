@@ -3,7 +3,7 @@ import {mkdirSync,writeFileSync} from 'node:fs'
 import {resolve,join,dirname} from 'node:path'
 import {json,read,sha,pretty,pin} from './environment.mjs'
 import {loadCatalog,sourceLink,revision} from '../survey/catalog.mjs'
-import {inventory,lookup} from './progress.mjs'
+import {canonicalInventory,lookup} from './progress.mjs'
 import {supplementalCoverage} from './scope-coverage.mjs'
 import {createReceiptIndex} from './receipt-index.mjs'
 import {prover} from './prover.mjs'
@@ -42,7 +42,9 @@ function loadSourceCertificateInternal(name,batch){
  const canonical=json('sources/comparisons.json').declarations.find(r=>r.name===name)
  let hit,sourceMatch,idx,sourcePath,sourceLine,composition
  if(canonical){
-  const current=inventory(),r=lookup(current,name)
+  // A canonical source needs the checked canonical inventory and its exact receipt.
+  // Do not re-audit unrelated supplementary and semantic records for this export.
+  const current=canonicalInventory(),r=lookup(current,name)
   assert.ok(r?.state==='verified'&&r.id===canonical.id,'Canonical source comparison is not verified')
   const exact=current.compared.get(name)
   sourcePath=r.path;sourceLine=r.line

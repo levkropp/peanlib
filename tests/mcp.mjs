@@ -53,6 +53,37 @@ call('source_certificate',{name:'Nat.prod_fermatNumber',artifacts:'full'},r=>{
  assert.equal(JSON.parse(r.artifactText.evidence).verification.producerCommand,'verify-emit-checked')
  assert.deepEqual(r.sourceMatch.savedTheoremAxioms,[])
 })
+// Canonical sources sharing an arithmetic task still have distinct pinned
+// source matches and independently audited replay/proof identities.
+let canonicalParityReceipt
+call('source_certificate',{name:'Nat.not_two_dvd_bit1',artifacts:'full'},r=>{
+ assert.equal(r.canonicalLibraryId,'nat_not_two_dvd_bit1')
+ assert.equal(r.sourceMatch.normalized,false)
+ assert.ok(r.recordedExactSourceMatch&&r.receipt.auditedReceipt)
+ assert.equal(sha(r.artifactText.task),r.receipt.sha256.task)
+ assert.equal(sha(r.artifactText.proof),r.receipt.sha256.proof)
+ assert.equal(sha(r.artifactText.replay),r.receipt.sha256.replay)
+ canonicalParityReceipt=r.receipt
+})
+call('source_certificate',{name:'Nat.two_not_dvd_two_mul_add_one',artifacts:'full'},r=>{
+ assert.equal(r.canonicalLibraryId,'nat_two_not_dvd_two_mul_add_one')
+ assert.equal(r.sourceMatch.normalized,false)
+ assert.ok(r.recordedExactSourceMatch&&r.receipt.auditedReceipt)
+ assert.equal(sha(r.artifactText.task),canonicalParityReceipt.sha256.task)
+ assert.notEqual(r.receipt.sha256.replay,canonicalParityReceipt.sha256.replay)
+ assert.notEqual(r.receipt.sha256.proof,canonicalParityReceipt.sha256.proof)
+ assert.equal(sha(r.artifactText.proof),r.receipt.sha256.proof)
+ assert.equal(sha(r.artifactText.replay),r.receipt.sha256.replay)
+})
+call('source_certificate',{name:'Nat.Prime.two_le',artifacts:'full'},r=>{
+ assert.equal(r.canonicalLibraryId,'nat_prime_two_le')
+ assert.equal(r.sourceMatch.normalized,true)
+ assert.ok(r.recordedExactSourceMatch&&r.receipt.auditedReceipt)
+ assert.deepEqual(r.sourceMatch.savedTheoremAxioms,[])
+ assert.equal(sha(r.artifactText.task),r.receipt.sha256.task)
+ assert.equal(sha(r.artifactText.proof),r.receipt.sha256.proof)
+ assert.equal(sha(r.artifactText.replay),r.receipt.sha256.replay)
+})
 call('source_certificate',{name:'Nat.div2_val',artifacts:'full'},r=>{
  assert.equal(r.recordedExactSourceMatch,true);assert.equal(r.canonicalLibraryMembership,false)
  assert.equal(r.newKernelCheck,false);assert.equal(sha(r.artifactText.replay),r.receipt.sha256.replay)
