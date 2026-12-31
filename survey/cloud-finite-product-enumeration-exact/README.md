@@ -1,0 +1,3 @@
+# Constructive finite product enumeration
+
+Four full original Mathlib sources using the supplied Fin enumerations, with a row-major rank and quotient/remainder inverse constructed from the independently checked PA bound and uniqueness projections in the derangement-rank PA receipt. No Fintype or Classical.choice in the saved proof; each raw original type and fresh declaration has zero host axioms. Product subtype, ordinary product, and sort-polymorphic PProd retained. The PA artifact was previously used by semantic evidence; its underlying verified PA proof is reused independently, without crediting the semantic source as exact.
