@@ -5,7 +5,7 @@ import {existsSync,mkdirSync,mkdtempSync,rmdirSync,unlinkSync,writeFileSync} fro
 import {delimiter,join,resolve} from 'node:path'
 import {read,here,peanis,pretty,pin,run,sha,json} from './environment.mjs'
 import {checkerPin,leanPin,receipt,names,expectedLog,serialize,paths} from './records.mjs'
-import {inventory} from './progress.mjs'
+import {canonicalInventory,inventory} from './progress.mjs'
 import {arithmeticFor,generalArithmetic} from './natural.mjs'
 import {checkout,environment} from '../survey/workspace.mjs'
 import {revision} from '../survey/catalog.mjs'
@@ -54,7 +54,7 @@ export function selectRows(selection,result,survey){
   assert.ok(Array.isArray(selection)&&selection.every(n=>typeof n==='string'&&n.length),'Use a list of lemma IDs')
   assert.ok(selection.length||result,'Choose one or more lemmas or supply a pinned draft')
   // Only named selections can resolve Mathlib comparison aliases.
-  const data=selection.length?survey??inventory():undefined
+  const data=selection.length?survey??canonicalInventory():undefined
   const compared=selection.length?data.compared:new Map()
   const available=new Set(names()),matches=new Map([...compared.values()].map(s=>[s.id,s]))
   const ids=selection.map(n=>compared.get(n)?.id??n)
@@ -176,10 +176,12 @@ export function compileModule(selection,{directory,linked=false,result,survey,ma
   leanPin()
   if(linked)checkerPin()
   assert.ok(Array.isArray(selection)&&selection.every(n=>typeof n==='string'&&n.length),'Use a list of lemma IDs')
-  // Retain the full audit for names and Mathlib views. The source-certificate
+  // Retain the full canonical audit for names and Mathlib views. The source-certificate
   // loader has already audited the exact receipt and freshly checked its proof.
   // A module with no names or Mathlib view does not consult the comparison map.
-  const data=selection.length||mathlib!==undefined?survey??inventory():undefined
+  // A hybrid source-certificate plus named selection retains its full inventory
+  // audit; ordinary canonical-only module exports need only the canonical view.
+  const data=selection.length||mathlib!==undefined?survey??(sourceCertificate?inventory():canonicalInventory()):undefined
   const rows=selectRows(selection,result,data)
   const view=mathlib===undefined?null:viewSources(rows,mathlib,data)
   const {source,check,components,declarations}=makeSources(rows,linked)

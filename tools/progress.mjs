@@ -29,7 +29,7 @@ export function classify({verified,recognized,total,paOnly=0,nat=0}){
   if(nat>0)return 'nat'
   return total?'outside':'other'
 }
-export function inventory(){
+export function canonicalInventory(){
   const catalog=loadCatalog()
   const {manifest,stats}=catalog
   assert.equal(manifest.scanner,sha(read('survey/Scan.lean')))
@@ -52,6 +52,11 @@ export function inventory(){
     assert.deepEqual(json(paths(id).task),target.task)
     assert.ok(!compared.has(name))
   }
+  return {catalog,all,compared,translated,typeAxioms}
+}
+export function inventory(){
+  const {catalog,all,compared,translated,typeAxioms}=canonicalInventory()
+  const {manifest,stats}=catalog,matches=[...compared.values()]
   const files=[],grouped={}
   let verified=0,recognized=0,total=0,nat=0,outside=0,reviewedFiles=0,started=0
   for(const {path,key,decls} of catalog.files.values()){
