@@ -1,0 +1,190 @@
+[
+  {
+    "source": "inv_zpow'",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-inverse-signed-power-cuts",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (a:G) (n:Int), a⁻¹^n=a^(Int.neg n)",
+    "arithmeticStatement": "Previously certified PA natural and signed inverse exponent propagation gives inverse-power transport to a negative exponent and reverse-product order at exponent minus one.",
+    "bridge": "Peanlib.CloudInverseSignedCut.inverseSignedNeg",
+    "bridgeFile": "survey/cloud-inverse-signed-power-cuts-exact/InverseSignedCutPort.lean",
+    "bridgeSHA256": "6f5e9e09fe8640fd8b7918bbdbad224ce1b0e010655c818331dbf26e5973144c",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-scalar-relseries-next64/power/GroupPowerBasicDraft.lean",
+        "sha256": "96cacc8d90413858f066db35ae70229b804fff00bee0fb7c29c54118de00dc82",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudInverseSignedCut.inverseSignedNeg",
+        "comparison_path": "survey/cloud-inverse-signed-power-cuts-exact/InverseSignedCutPort.lean",
+        "comparison_sha256": "6f5e9e09fe8640fd8b7918bbdbad224ce1b0e010655c818331dbf26e5973144c",
+        "fresh_import_path": "survey/cloud-inverse-signed-power-cuts-exact/Final-Gate-00.lean",
+        "fresh_import_sha256": "8dc477e8026cf266b28943a6540bafd400a4b3fb2c6adcb4894ba35490b6b724",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (a:G) (n:Int), a⁻¹^n=a^(Int.neg n)",
+        "fresh_import_report_path": "survey/cloud-inverse-signed-power-cuts-exact/Final-Gate-00.stock.log",
+        "fresh_import_report_sha256": "8db03f6d90d183e43bb338e566bb4445dde79eef60e01507a1c53c3bd18836f0"
+      }
+    }
+  },
+  {
+    "source": "mul_zpow_neg_one",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-inverse-signed-power-cuts",
+    "mathlibTypeAxioms": [],
+    "normalized": false,
+    "arithmeticStatement": "Previously certified PA natural and signed inverse exponent propagation gives inverse-power transport to a negative exponent and reverse-product order at exponent minus one.",
+    "bridge": "Peanlib.CloudInverseSignedCut.mulNegOne",
+    "bridgeFile": "survey/cloud-inverse-signed-power-cuts-exact/InverseSignedCutPort.lean",
+    "bridgeSHA256": "6f5e9e09fe8640fd8b7918bbdbad224ce1b0e010655c818331dbf26e5973144c",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-scalar-relseries-next64/power/GroupPowerBasicDraft.lean",
+        "sha256": "96cacc8d90413858f066db35ae70229b804fff00bee0fb7c29c54118de00dc82",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudInverseSignedCut.mulNegOne",
+        "comparison_path": "survey/cloud-inverse-signed-power-cuts-exact/InverseSignedCutPort.lean",
+        "comparison_sha256": "6f5e9e09fe8640fd8b7918bbdbad224ce1b0e010655c818331dbf26e5973144c",
+        "fresh_import_path": "survey/cloud-inverse-signed-power-cuts-exact/Final-Gate-01.lean",
+        "fresh_import_sha256": "109ffe5bc66885b8b95a3ff175548e4fe55ff224748218923c3144e47c484ed3",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": false,
+        "source_type_axioms": [],
+        "fresh_check_kind": "raw_source_declaration"
+      }
+    }
+  }
+]
