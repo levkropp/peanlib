@@ -1,0 +1,3 @@
+# Exact natural power and scalar comparison transport
+
+The PA finite predecessor recurrence yields all-natural-exponent power and scalar comparison proofs. The original unrestricted and restricted varying function conditions retain every index, carrier, ordered class, and nonnegative hypothesis. Pointwise power or scalar syntax is reduced definitionally, and direct native linear-order projections avoid nominal host dependencies. Strict ordered semiring weak multiplication is built constructively from its supplied decidable equality and strict multiplication fields. All original source signatures and standalone proof lineage are checked.

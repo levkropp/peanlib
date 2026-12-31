@@ -1,0 +1,3 @@
+# Exact pointwise finite set power witnesses
+
+Native pointwise set one/multiplication and the core natural recurrence are definitionally equal to the original powers while avoiding the nominal Set.monoid extensionality dependencies. PA finite predecessor propagation constructs witnesses for every finite exponent, including nonempty sets, membership and inclusions. The square inclusion theorem explicitly decomposes two factors and reassembles the witness using the supplied monoid associativity; the additive version is independently verified. No arbitrary set equality, additional premises, or infinite-carrier arithmetic encoding is claimed.

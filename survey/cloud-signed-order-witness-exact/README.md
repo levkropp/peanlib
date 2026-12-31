@@ -1,0 +1,3 @@
+# Exact signed finite-order and cyclic witnesses
+
+The prior verified positive-period, finite natural exponent, and inverse transports supply native integer exponent witnesses. A finite positive period gives a concrete predecessor exponent for the inverse, so every signed cyclic membership witness can be reduced to a natural one. Injectivity of integer powers and additive scalar multiples is derived from four signed constructor cases and the absence of positive periods. Original DivisionMonoid, Group and additive hypotheses and raw dependency arrays are retained; no classical minimum order is used.
