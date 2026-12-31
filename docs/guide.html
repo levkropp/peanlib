@@ -129,7 +129,7 @@ lean PrimeKit/Replay.lean</code></pre><button type="button" class="copy">Copy</b
       <p>For an example with unbounded existence, inspect the <a href="library.html#nat_exists_infinite_primes">proof that primes are unbounded</a>. It takes a prime divisor of n! + 1. The unconditional negative export proves the PA interpretation. Check the premise before using the ordinary export.</p>
     </section>
     <section class="paper" id="mathlib"><h2>Check an original Mathlib type</h2>
-      <p>The <a href="index.html#method">global inventory</a> reads elaborated theorem signatures from one pinned Mathlib revision. Recognized signatures become proposed PA tasks; the remaining source-indexed theorem slots are classified as Nat-only statements outside the current grammar or as statements outside the first-order Nat fragment. Nonprimitive operations use arithmetic graphs with fresh variables local to each atom.</p>
+      <p>The <a href="index.html#method">global inventory</a> reads elaborated theorem signatures from one pinned Mathlib revision. Recognized signatures become proposed PA tasks. The map uses “Nat translation needed” when a natural-number statement still needs an arithmetic reformulation, and “Broader encoding review needed” when the source type or structures need a more general encoding. These labels describe work still to do, not what PA can or cannot prove. Nonprimitive operations use arithmetic graphs with fresh variables local to each atom.</p>
       <div class="sample"><pre><code>node peanlib.mjs mathlib Nat.dist.triangle_inequality
 node survey/targets.mjs --screen
 node survey/compare.mjs --pure</code></pre><button type="button" class="copy">Copy</button></div>
