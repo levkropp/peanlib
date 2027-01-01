@@ -1,0 +1,36 @@
+'Finite' does not depend on any axioms
+'Finite.intro' does not depend on any axioms
+'Equiv' does not depend on any axioms
+'Equiv.mk' does not depend on any axioms
+'Set.Finite' does not depend on any axioms
+'Rat' does not depend on any axioms
+'Rat.num' does not depend on any axioms
+'Rat.den' does not depend on any axioms
+'Rat.blt' does not depend on any axioms
+Rat.finite_rat_abs_sub_lt_one_div_den_sq (╬╛ : Rat) :
+  @Set.Finite.{0} Rat
+    (@Set.ofPred.{0} Rat fun (q : Rat) =>
+      @LT.lt.{0} Rat Rat.instLT
+        (@abs.{0} Rat Rat.instLattice Rat.addGroup
+          (@HSub.hSub.{0, 0, 0} Rat Rat Rat (@instHSub.{0} Rat Rat.instSub) ╬╛ q))
+        (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+          (@OfNat.ofNat.{0} Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1)))
+          (@HPow.hPow.{0, 0, 0} Rat Nat Rat
+            (@instHPow.{0, 0} Rat Nat (@NPow.toPow.{0} Rat (@Monoid.toNPow.{0} Rat Rat.monoid)))
+            (@Nat.cast.{0} Rat Rat.instNatCast (Rat.den q))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+Rat.instSup
+Rat.instSemilatticeSup
+Rat.instDecidableLe
+@instHPow.{0, 0} Rat Nat Rat.instPowNat
+'RatFiniteProbe.cleanAbs' does not depend on any axioms
+'RatFiniteProbe.cleanPred' does not depend on any axioms
+'RatFiniteProbe.cleanFamily' does not depend on any axioms
+LiteralProbe.lean:41:39: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'RatFiniteProbe.finiteTrue' does not depend on any axioms
+NATIVE FULL TYPE DEFEQ: true

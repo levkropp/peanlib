@@ -1,0 +1,362 @@
+[
+  {
+    "source": "npowBinRec.go_spec",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-binary-power-finite-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (k:Nat) (m n:M), goCF (k+1) m n=m*npowRec' (k+1) n",
+    "arithmeticStatement": "PA-certified binary remainder/quotient recurrence and a positive natural binary induction verify repeated squaring/doubling against the native positive recurrence and prove its successor rule, with full supplied semigroup and unit data but no assumption of an identity law. Both native binary helper definitions retained through exact kernel normalization. No arbitrary carrier encoding is claimed.",
+    "bridge": "Peanlib.CloudBinaryPower.exactGo",
+    "bridgeFile": "survey/cloud-binary-power-finite-exact/BinPowerPort.lean",
+    "bridgeSHA256": "fb8b9583f1a9284b88c76069af45968999e22ffbd2d46242f211ac020a744667",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/Replay.lean",
+        "sha256": "cb1ee2cf1737172413e716fc39bbcc3b94e57fb9eade75bea51c3db209e55e32",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorNumGraph.lean",
+        "sha256": "80fc4333c5e7b2c19fa980cd254edb0026d466bc272d01c6a45162b5a22f6ede",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorGraph.lean",
+        "sha256": "d2d8c2a26072d1e345f2d85ab08616c470683aa67dae5f232bc99e12f3ca4013",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/NatBinaryRecExact.lean",
+        "sha256": "0ad09841d4feef1aa6687e6b3bed70ec3bd15fa35415dfdf296815fd6d921d93",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/evidence.json",
+      "task_sha256": "dd39a9745aecb02a4213813d65cfa2da7e8fc0f8965b6e92c6d0f22e349e7cb4",
+      "proof_sha256": "091f7edd76b7e2e004167eafd0f9b2df3ecdae85449de6835b96c10ad5768859",
+      "replay_sha256": "cb1ee2cf1737172413e716fc39bbcc3b94e57fb9eade75bea51c3db209e55e32",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudBinaryPower.exactGo",
+        "comparison_path": "survey/cloud-binary-power-finite-exact/BinPowerPort.lean",
+        "comparison_sha256": "fb8b9583f1a9284b88c76069af45968999e22ffbd2d46242f211ac020a744667",
+        "fresh_import_path": "survey/cloud-binary-power-finite-exact/Final-Gate-00.lean",
+        "fresh_import_sha256": "78c178212ef5b879455b7aa6f0ba0573182d772dc2e46adadba1b84115896bbe",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (k:Nat) (m n:M), goCF (k+1) m n=m*npowRec' (k+1) n",
+        "fresh_import_report_path": "survey/cloud-binary-power-finite-exact/Final-Gate-00.stock.log",
+        "fresh_import_report_sha256": "7f99494df1c7d6194227ce31dc7c380ab2f103d362d6a7fd664c3ae1e23ee2e6"
+      },
+      "task_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/task.json",
+      "proof_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/proof.json",
+      "replay_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/Replay.lean"
+    }
+  },
+  {
+    "source": "npowBinRec_succ",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-binary-power-finite-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (n:Nat) (m:M), powCF (n+1) m=powCF n m*m",
+    "arithmeticStatement": "PA-certified binary remainder/quotient recurrence and a positive natural binary induction verify repeated squaring/doubling against the native positive recurrence and prove its successor rule, with full supplied semigroup and unit data but no assumption of an identity law. Both native binary helper definitions retained through exact kernel normalization. No arbitrary carrier encoding is claimed.",
+    "bridge": "Peanlib.CloudBinaryPower.exactSucc",
+    "bridgeFile": "survey/cloud-binary-power-finite-exact/BinPowerPort.lean",
+    "bridgeSHA256": "fb8b9583f1a9284b88c76069af45968999e22ffbd2d46242f211ac020a744667",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/Replay.lean",
+        "sha256": "cb1ee2cf1737172413e716fc39bbcc3b94e57fb9eade75bea51c3db209e55e32",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorNumGraph.lean",
+        "sha256": "80fc4333c5e7b2c19fa980cd254edb0026d466bc272d01c6a45162b5a22f6ede",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorGraph.lean",
+        "sha256": "d2d8c2a26072d1e345f2d85ab08616c470683aa67dae5f232bc99e12f3ca4013",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/NatBinaryRecExact.lean",
+        "sha256": "0ad09841d4feef1aa6687e6b3bed70ec3bd15fa35415dfdf296815fd6d921d93",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/evidence.json",
+      "task_sha256": "dd39a9745aecb02a4213813d65cfa2da7e8fc0f8965b6e92c6d0f22e349e7cb4",
+      "proof_sha256": "091f7edd76b7e2e004167eafd0f9b2df3ecdae85449de6835b96c10ad5768859",
+      "replay_sha256": "cb1ee2cf1737172413e716fc39bbcc3b94e57fb9eade75bea51c3db209e55e32",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudBinaryPower.exactSucc",
+        "comparison_path": "survey/cloud-binary-power-finite-exact/BinPowerPort.lean",
+        "comparison_sha256": "fb8b9583f1a9284b88c76069af45968999e22ffbd2d46242f211ac020a744667",
+        "fresh_import_path": "survey/cloud-binary-power-finite-exact/Final-Gate-01.lean",
+        "fresh_import_sha256": "9c16e20b4ead66a6650bd880a3016e1a7f86c934c1b78c701fb71351dafe95a4",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (n:Nat) (m:M), powCF (n+1) m=powCF n m*m",
+        "fresh_import_report_path": "survey/cloud-binary-power-finite-exact/Final-Gate-01.stock.log",
+        "fresh_import_report_sha256": "f69d93f9c2677a7f08e983d857642086981f9abba412b9c597b69a10d8ec4c79"
+      },
+      "task_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/task.json",
+      "proof_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/proof.json",
+      "replay_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/Replay.lean"
+    }
+  },
+  {
+    "source": "nsmulBinRec.go_spec",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-binary-power-finite-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (k:Nat) (m n:A), addGoCF (k+1) m n=m+nsmulRec' (k+1) n",
+    "arithmeticStatement": "PA-certified binary remainder/quotient recurrence and a positive natural binary induction verify repeated squaring/doubling against the native positive recurrence and prove its successor rule, with full supplied semigroup and unit data but no assumption of an identity law. Both native binary helper definitions retained through exact kernel normalization. No arbitrary carrier encoding is claimed.",
+    "bridge": "Peanlib.CloudBinaryPower.exactAddGo",
+    "bridgeFile": "survey/cloud-binary-power-finite-exact/BinPowerPort.lean",
+    "bridgeSHA256": "fb8b9583f1a9284b88c76069af45968999e22ffbd2d46242f211ac020a744667",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/Replay.lean",
+        "sha256": "cb1ee2cf1737172413e716fc39bbcc3b94e57fb9eade75bea51c3db209e55e32",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorNumGraph.lean",
+        "sha256": "80fc4333c5e7b2c19fa980cd254edb0026d466bc272d01c6a45162b5a22f6ede",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorGraph.lean",
+        "sha256": "d2d8c2a26072d1e345f2d85ab08616c470683aa67dae5f232bc99e12f3ca4013",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/NatBinaryRecExact.lean",
+        "sha256": "0ad09841d4feef1aa6687e6b3bed70ec3bd15fa35415dfdf296815fd6d921d93",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/evidence.json",
+      "task_sha256": "dd39a9745aecb02a4213813d65cfa2da7e8fc0f8965b6e92c6d0f22e349e7cb4",
+      "proof_sha256": "091f7edd76b7e2e004167eafd0f9b2df3ecdae85449de6835b96c10ad5768859",
+      "replay_sha256": "cb1ee2cf1737172413e716fc39bbcc3b94e57fb9eade75bea51c3db209e55e32",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudBinaryPower.exactAddGo",
+        "comparison_path": "survey/cloud-binary-power-finite-exact/BinPowerPort.lean",
+        "comparison_sha256": "fb8b9583f1a9284b88c76069af45968999e22ffbd2d46242f211ac020a744667",
+        "fresh_import_path": "survey/cloud-binary-power-finite-exact/Final-Gate-02.lean",
+        "fresh_import_sha256": "119b3abb008d7a13976db04f004bddf3ffd55960997df7514e90c91f69540c9c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (k:Nat) (m n:A), addGoCF (k+1) m n=m+nsmulRec' (k+1) n",
+        "fresh_import_report_path": "survey/cloud-binary-power-finite-exact/Final-Gate-02.stock.log",
+        "fresh_import_report_sha256": "aba42208823b5ce9324fb46cea0509a3b20cfd1e4295e152e39a716f7bc0422a"
+      },
+      "task_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/task.json",
+      "proof_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/proof.json",
+      "replay_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/Replay.lean"
+    }
+  },
+  {
+    "source": "nsmulBinRec_succ",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-binary-power-finite-recurrence",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (n:Nat) (m:A), addBinCF (n+1) m=addBinCF n m+m",
+    "arithmeticStatement": "PA-certified binary remainder/quotient recurrence and a positive natural binary induction verify repeated squaring/doubling against the native positive recurrence and prove its successor rule, with full supplied semigroup and unit data but no assumption of an identity law. Both native binary helper definitions retained through exact kernel normalization. No arbitrary carrier encoding is claimed.",
+    "bridge": "Peanlib.CloudBinaryPower.exactAddSucc",
+    "bridgeFile": "survey/cloud-binary-power-finite-exact/BinPowerPort.lean",
+    "bridgeSHA256": "fb8b9583f1a9284b88c76069af45968999e22ffbd2d46242f211ac020a744667",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/Replay.lean",
+        "sha256": "cb1ee2cf1737172413e716fc39bbcc3b94e57fb9eade75bea51c3db209e55e32",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableBase.lean",
+        "sha256": "2cf45fd029d6d87bc41bdac736912efbeeb731ca3877f34aa8de5f4b2f8aa1e1",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinTableSupport.lean",
+        "sha256": "aed466c03bad3de3e29176857ec22db5192e95ddd10feec54c48cacf765f9f8a",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorNumGraph.lean",
+        "sha256": "80fc4333c5e7b2c19fa980cd254edb0026d466bc272d01c6a45162b5a22f6ede",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/FinXorGraph.lean",
+        "sha256": "d2d8c2a26072d1e345f2d85ab08616c470683aa67dae5f232bc99e12f3ca4013",
+        "axioms": []
+      },
+      {
+        "path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/NatBinaryRecExact.lean",
+        "sha256": "0ad09841d4feef1aa6687e6b3bed70ec3bd15fa35415dfdf296815fd6d921d93",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/evidence.json",
+      "task_sha256": "dd39a9745aecb02a4213813d65cfa2da7e8fc0f8965b6e92c6d0f22e349e7cb4",
+      "proof_sha256": "091f7edd76b7e2e004167eafd0f9b2df3ecdae85449de6835b96c10ad5768859",
+      "replay_sha256": "cb1ee2cf1737172413e716fc39bbcc3b94e57fb9eade75bea51c3db209e55e32",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudBinaryPower.exactAddSucc",
+        "comparison_path": "survey/cloud-binary-power-finite-exact/BinPowerPort.lean",
+        "comparison_sha256": "fb8b9583f1a9284b88c76069af45968999e22ffbd2d46242f211ac020a744667",
+        "fresh_import_path": "survey/cloud-binary-power-finite-exact/Final-Gate-03.lean",
+        "fresh_import_sha256": "b9c1bab93c7547e52b6c157831f848fbaacb1e3a211c3176b26df2b07e391dd3",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (n:Nat) (m:A), addBinCF (n+1) m=addBinCF n m+m",
+        "fresh_import_report_path": "survey/cloud-binary-power-finite-exact/Final-Gate-03.stock.log",
+        "fresh_import_report_sha256": "24aa1c29454160a58a40e809eefd7e0fa0229c44e15d4d0305cc830acc6e2323"
+      },
+      "task_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/task.json",
+      "proof_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/proof.json",
+      "replay_path": "survey/fin-functions-v121/evidence/natbinaryrec_dd39a9745aecb02a/Replay.lean"
+    }
+  }
+]
