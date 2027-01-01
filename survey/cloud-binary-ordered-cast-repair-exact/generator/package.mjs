@@ -1,0 +1,37 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import {fileURLToPath,pathToFileURL} from 'node:url';
+const root=process.cwd(),packet=fileURLToPath(new URL('../',import.meta.url)),base='survey/cloud-binary-ordered-cast-repair-exact/';
+const {auditExactMode,normalizedTypeForDeclaration}=await import(pathToFileURL(path.join(root,'tools/scope-coverage.mjs')));
+const {loadStorage}=await import(pathToFileURL(path.join(root,'tools/artifact-storage.mjs')));
+const {loadCatalog}=await import(pathToFileURL(path.join(root,'survey/catalog.mjs')));
+const read=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
+const sha=b=>createHash('sha256').update(b).digest('hex'),json=p=>JSON.parse(read(p));
+const local=p=>fs.readFileSync(path.join(packet,p),'utf8').replaceAll('\r\n','\n');
+const prior=json('survey/cloud-binary-generic-cast-signed-exact/entries-GroupedFreshNormalized.json');
+const prev=(Array.isArray(prior)?prior:prior.entries).find(e=>e.source==='ZNum.cast_to_int');
+assert.ok(prev);const c=prev.paCertificate;
+const deps=[...prev.bridgeDependencies,{path:prev.bridgeFile,sha256:prev.bridgeSHA256,axioms:[]}];
+for(const d of deps)assert.equal(sha(read(d.path)),d.sha256);
+const store=loadStorage(root);
+assert.equal(sha(read(c.task_path)),c.task_sha256);assert.equal(sha(store.bytes(c.proof_path,c.proof_sha256)),c.proof_sha256);assert.equal(sha(read(c.replay_path)),c.replay_sha256);
+const selected=JSON.parse(local('approved.json')),mainModule='BinaryOrderedCasts.lean';
+const names=new Set();for(const file of loadCatalog().files.values())for(const d of file.decls)if(d[2]==='t')names.add(d[0]);
+const canonical=new Set(json('sources/comparisons.json').declarations.map(e=>e.name));
+for(const sh of json('sources/scope-evidence.json').shards)for(const e of json(sh.path))if(e.paCertificate?.exact_import)canonical.add(e.source);
+const out=[];
+for(const row of selected){
+ const {source,bridge:dst,rawTypeAxioms:raw,finalFile:f,finalLog:l}=row;
+ assert.ok(names.has(source)&&!canonical.has(source),source);assert.equal(row.actualGatePass,true);assert.equal(row.returncode,0);
+ const sourceText=local(mainModule),sourcePath=base+mainModule;
+ const fresh=local(f),log=local(l),normalized=raw.length>0;
+ assert.equal(sha(log),row.logSHA256);
+ assert.ok(raw.every(a=>['propext','Quot.sound','Classical.choice'].includes(a)));
+ assert.equal(log,JSON.stringify(raw)+'\n'+"'"+dst+"' does not depend on any axioms\n"+(normalized?'':"'"+dst+"FreshRaw' does not depend on any axioms\n"));
+ const normalizedType=normalized?normalizedTypeForDeclaration(sourceText,dst):undefined;
+ const exact_import={theorem:dst,comparison_path:sourcePath,comparison_sha256:sha(sourceText),fresh_import_path:base+f,fresh_import_sha256:sha(fresh),kernel:true,fresh_import:true,axioms:[],additional_premises:[],normalized,source_type_axioms:raw,fresh_check_kind:normalized?'kernel_defeq_typed_let':'raw_source_declaration',...(normalized?{normalized_type:normalizedType,fresh_import_report_path:base+l,fresh_import_report_sha256:sha(log)}:{})};
+ const e={source,sourceKind:'theorem',encodingRoute:'pa-binary-radix-natural-signed-cast-order',mathlibTypeAxioms:raw,normalized,...(normalized?{normalizedType}:{}),arithmeticStatement:'The checked PA binary arithmetic certificate supplies positive radix magnitude, exact natural and signed binary comparison, injective code interpretation, and signed addition. These transfer to the original supplied ordered semiring or ring via direct additive order and cancellation fields; signed comparisons use finite pairs of natural coordinates and signed cast subtraction composes the checked addition graph with direct negation. Full original source assumptions retained.',bridge:dst,bridgeFile:sourcePath,bridgeSHA256:sha(sourceText),bridgeKernelChecked:true,bridgeAxioms:[],bridgeDependencies:deps,paCertificate:{...c,exact_import}};
+ auditExactMode(e,sourceText,fresh,normalized?log:undefined);out.push(e);
+}
+assert.equal(new Set(out.map(e=>e.source)).size,out.length);assert.equal(out.length,11);
+if(process.argv.includes('--write'))fs.writeFileSync(path.join(packet,'entries.json'),JSON.stringify(out,null,2)+'\n');
+else assert.deepEqual(JSON.parse(local('entries.json')),out);
+console.log(out.length+' exact binary ordered-cast records independently reproduced; no source coverage mutation.');
