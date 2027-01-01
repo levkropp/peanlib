@@ -1,0 +1,3 @@
+# Exact signed elliptic complement recurrence and parity
+
+Four full original native theorem types: normalized odd sign, even sign of the 2-complement, and both signed complement recurrence equations. Explicit natural PA quotient/parity and native binary recursion support signed index transport and zero-axiom generic ring algebra; literal raw source standard trio disclosed, freshly typed-let kernel exact with saved zero, both actual even/odd PA roots, opaque original source proof exclusion. Rebuild preceding pre-normalized, map, complement, and signed recurrence cohorts before SignedComplPort, ComplEvenPort and ComplOddPort, then four actual native gates. No arbitrary multiple divisibility claim. Official stock Lean 4.33.1, pinned Mathlib.

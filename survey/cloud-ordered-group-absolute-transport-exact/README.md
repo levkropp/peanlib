@@ -1,0 +1,3 @@
+# Ordered group absolute transport
+
+Four full pinned source types: the additive/multiplicative monotone homomorphism maps of absolute values and weak absolute order in the nonpositive / at-most-one region, retaining all arbitrary groups, linear orders, homomorphism classes and left/right covariance. Actual PA comparison-tag root chooses the native extrema. Explicit native inverse and negation cancellations and exact binder order; raw propext disclosed, fresh normalized exact typed-let and saved zero, opaque original source exclusion. Rebuild published comparison-tag and AbsCore bridge, then AbsExtraPort and four gates using stock Lean 4.33.1 and pinned Mathlib.
