@@ -1,0 +1,208 @@
+[
+  {
+    "source": "LTSeries.head_add_length_le_nat",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-ltseries-discrete-head-gap",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (p:LTSeries Nat), p.toFun ⟨0,Nat.succ_pos p.length⟩+p.length≤p.last",
+    "arithmeticStatement": "The existing PA-certified discrete additive gap is specialized from arbitrary bounded indices to the first and last positions; constructive natural and signed integer transport gives the full original head-length bound.",
+    "bridge": "Peanlib.CloudLTSeriesEndpoints.natHeadGap",
+    "bridgeFile": "survey/cloud-ltseries-head-gap-exact/LTSeriesEndpointsPort.lean",
+    "bridgeSHA256": "f36b5c1ab66ed45d8e9c13f39aabfa4feb7905be53bd8a426bc3900048449ddc",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-scalar-relseries-next64/series/RelSeriesIndexPort.lean",
+        "sha256": "2befaf532b69acaf2f7c0c2d32e27fd34a89659d85e4ba8f7eae8c347f963dbf",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-scalar-relseries-next64/series/LTSeriesGapPort.lean",
+        "sha256": "654f794bd2c655585244ae6790077dbdf855f742801035ab917c75d26b6e5165",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudLTSeriesEndpoints.natHeadGap",
+        "comparison_path": "survey/cloud-ltseries-head-gap-exact/LTSeriesEndpointsPort.lean",
+        "comparison_sha256": "f36b5c1ab66ed45d8e9c13f39aabfa4feb7905be53bd8a426bc3900048449ddc",
+        "fresh_import_path": "survey/cloud-ltseries-head-gap-exact/Final-Gate-00.lean",
+        "fresh_import_sha256": "47fb5e2424e89dfeefab6f454b0f07f5307c70a5f5c8f25a0ae48155364868fc",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (p:LTSeries Nat), p.toFun ⟨0,Nat.succ_pos p.length⟩+p.length≤p.last",
+        "fresh_import_report_path": "survey/cloud-ltseries-head-gap-exact/Final-Gate-00.stock.log",
+        "fresh_import_report_sha256": "e5de094730abceff3d65141197101e6ce867bd6d5e9e29bf8a9ec9be70bb45e1"
+      }
+    }
+  },
+  {
+    "source": "LTSeries.head_add_length_le_int",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-ltseries-discrete-head-gap",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (p:@LTSeries Int preorderCF), Int.le (p.toFun ⟨0,Nat.succ_pos p.length⟩+Int.ofNat p.length) p.last",
+    "arithmeticStatement": "The existing PA-certified discrete additive gap is specialized from arbitrary bounded indices to the first and last positions; constructive natural and signed integer transport gives the full original head-length bound.",
+    "bridge": "Peanlib.CloudLTSeriesEndpoints.intHeadGap",
+    "bridgeFile": "survey/cloud-ltseries-head-gap-exact/LTSeriesEndpointsPort.lean",
+    "bridgeSHA256": "f36b5c1ab66ed45d8e9c13f39aabfa4feb7905be53bd8a426bc3900048449ddc",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-scalar-relseries-next64/series/RelSeriesIndexPort.lean",
+        "sha256": "2befaf532b69acaf2f7c0c2d32e27fd34a89659d85e4ba8f7eae8c347f963dbf",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-scalar-relseries-next64/series/LTSeriesGapPort.lean",
+        "sha256": "654f794bd2c655585244ae6790077dbdf855f742801035ab917c75d26b6e5165",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudLTSeriesEndpoints.intHeadGap",
+        "comparison_path": "survey/cloud-ltseries-head-gap-exact/LTSeriesEndpointsPort.lean",
+        "comparison_sha256": "f36b5c1ab66ed45d8e9c13f39aabfa4feb7905be53bd8a426bc3900048449ddc",
+        "fresh_import_path": "survey/cloud-ltseries-head-gap-exact/Final-Gate-01.lean",
+        "fresh_import_sha256": "e1d1622577959912098e87602eda7568d1199f48386c5c9d216d097d1fa18440",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (p:@LTSeries Int preorderCF), Int.le (p.toFun ⟨0,Nat.succ_pos p.length⟩+Int.ofNat p.length) p.last",
+        "fresh_import_report_path": "survey/cloud-ltseries-head-gap-exact/Final-Gate-01.stock.log",
+        "fresh_import_report_sha256": "3dabc9532a69038307e09be255d0cc88502a491678f9e00cd426fceb604e74aa"
+      }
+    }
+  }
+]

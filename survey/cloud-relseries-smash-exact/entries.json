@@ -1,0 +1,529 @@
+[
+  {
+    "source": "RelSeries.smash_castLE",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-overlap-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {p q:RelSeries r} (h:p.last=q.toFun (zeroIdx q.length)) (i:Fin (p.length+1)), smashFn p q ⟨i.val,liftBound p q i⟩=p.toFun i",
+    "arithmeticStatement": "The PA-certified finite fold, length and indexing recurrences construct the overlapping concatenation of two relation series with a shared endpoint. Native Fin dependent branch transports and all original arbitrary relation hypotheses are retained; the boundary reads use the original connecting equality.",
+    "bridge": "Peanlib.CloudRelSeriesSmash.smashCastLE",
+    "bridgeFile": "survey/cloud-relseries-smash-exact/RelSeriesSmashPort.lean",
+    "bridgeSHA256": "9a9946ce7955c6f664175624e4ccef1b63a9349b1b11d5507c80b35fb2d5b808",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesSmash.smashCastLE",
+        "comparison_path": "survey/cloud-relseries-smash-exact/RelSeriesSmashPort.lean",
+        "comparison_sha256": "9a9946ce7955c6f664175624e4ccef1b63a9349b1b11d5507c80b35fb2d5b808",
+        "fresh_import_path": "survey/cloud-relseries-smash-exact/Final-Gate-00.lean",
+        "fresh_import_sha256": "7be97fe5668c80290f977bdb168f960950a796810dec10a3fe3a19b98201876c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {p q:RelSeries r} (h:p.last=q.toFun (zeroIdx q.length)) (i:Fin (p.length+1)), smashFn p q ⟨i.val,liftBound p q i⟩=p.toFun i",
+        "fresh_import_report_path": "survey/cloud-relseries-smash-exact/Final-Gate-00.stock.log",
+        "fresh_import_report_sha256": "7aec6d17db7ddce4b25d9ac17d9f2c52739cdba68676f83e9e825296fbd07478"
+      }
+    }
+  },
+  {
+    "source": "RelSeries.smash_castAdd",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-overlap-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {p q:RelSeries r} (h:p.last=q.toFun (zeroIdx q.length)) (i:Fin p.length), smashFn p q (Fin.castAdd q.length i).castSucc=p.toFun i.castSucc",
+    "arithmeticStatement": "The PA-certified finite fold, length and indexing recurrences construct the overlapping concatenation of two relation series with a shared endpoint. Native Fin dependent branch transports and all original arbitrary relation hypotheses are retained; the boundary reads use the original connecting equality.",
+    "bridge": "Peanlib.CloudRelSeriesSmash.smashCastAdd",
+    "bridgeFile": "survey/cloud-relseries-smash-exact/RelSeriesSmashPort.lean",
+    "bridgeSHA256": "9a9946ce7955c6f664175624e4ccef1b63a9349b1b11d5507c80b35fb2d5b808",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesSmash.smashCastAdd",
+        "comparison_path": "survey/cloud-relseries-smash-exact/RelSeriesSmashPort.lean",
+        "comparison_sha256": "9a9946ce7955c6f664175624e4ccef1b63a9349b1b11d5507c80b35fb2d5b808",
+        "fresh_import_path": "survey/cloud-relseries-smash-exact/Final-Gate-01.lean",
+        "fresh_import_sha256": "d285b1970828d84e154312a0b976ba134c1792d23cb8340fc29b31349028d2b0",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {p q:RelSeries r} (h:p.last=q.toFun (zeroIdx q.length)) (i:Fin p.length), smashFn p q (Fin.castAdd q.length i).castSucc=p.toFun i.castSucc",
+        "fresh_import_report_path": "survey/cloud-relseries-smash-exact/Final-Gate-01.stock.log",
+        "fresh_import_report_sha256": "e74df2336bd2b1818d91c73ade0129fa090848651ffb4278fcd2f5049f36b99d"
+      }
+    }
+  },
+  {
+    "source": "RelSeries.smash_succ_castAdd",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-overlap-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {p q:RelSeries r} (h:p.last=q.toFun (zeroIdx q.length)) (i:Fin p.length), smashFn p q (Fin.castAdd q.length i).succ=p.toFun i.succ",
+    "arithmeticStatement": "The PA-certified finite fold, length and indexing recurrences construct the overlapping concatenation of two relation series with a shared endpoint. Native Fin dependent branch transports and all original arbitrary relation hypotheses are retained; the boundary reads use the original connecting equality.",
+    "bridge": "Peanlib.CloudRelSeriesSmash.smashSuccCastAdd",
+    "bridgeFile": "survey/cloud-relseries-smash-exact/RelSeriesSmashPort.lean",
+    "bridgeSHA256": "9a9946ce7955c6f664175624e4ccef1b63a9349b1b11d5507c80b35fb2d5b808",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesSmash.smashSuccCastAdd",
+        "comparison_path": "survey/cloud-relseries-smash-exact/RelSeriesSmashPort.lean",
+        "comparison_sha256": "9a9946ce7955c6f664175624e4ccef1b63a9349b1b11d5507c80b35fb2d5b808",
+        "fresh_import_path": "survey/cloud-relseries-smash-exact/Final-Gate-02.lean",
+        "fresh_import_sha256": "be40e5b192b0d9b8caca2e2a1f4d6e2a28c720d2bfab5acd7cbfcf7e410abc75",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {p q:RelSeries r} (h:p.last=q.toFun (zeroIdx q.length)) (i:Fin p.length), smashFn p q (Fin.castAdd q.length i).succ=p.toFun i.succ",
+        "fresh_import_report_path": "survey/cloud-relseries-smash-exact/Final-Gate-02.stock.log",
+        "fresh_import_report_sha256": "c50eae3fe4beaefb157755055d10f027282fe8e96189951f71db0595dfd24248"
+      }
+    }
+  },
+  {
+    "source": "RelSeries.smash_natAdd",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-overlap-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {p q:RelSeries r} (h:p.last=q.toFun (zeroIdx q.length)) (i:Fin q.length), smashFn p q (Fin.natAdd p.length i).castSucc=q.toFun i.castSucc",
+    "arithmeticStatement": "The PA-certified finite fold, length and indexing recurrences construct the overlapping concatenation of two relation series with a shared endpoint. Native Fin dependent branch transports and all original arbitrary relation hypotheses are retained; the boundary reads use the original connecting equality.",
+    "bridge": "Peanlib.CloudRelSeriesSmash.smashNatAdd",
+    "bridgeFile": "survey/cloud-relseries-smash-exact/RelSeriesSmashPort.lean",
+    "bridgeSHA256": "9a9946ce7955c6f664175624e4ccef1b63a9349b1b11d5507c80b35fb2d5b808",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesSmash.smashNatAdd",
+        "comparison_path": "survey/cloud-relseries-smash-exact/RelSeriesSmashPort.lean",
+        "comparison_sha256": "9a9946ce7955c6f664175624e4ccef1b63a9349b1b11d5507c80b35fb2d5b808",
+        "fresh_import_path": "survey/cloud-relseries-smash-exact/Final-Gate-03.lean",
+        "fresh_import_sha256": "3f6f5158ee9e9c746e374b10a92614475c55570fd9e2b911ae43a5deaa49a16c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {p q:RelSeries r} (h:p.last=q.toFun (zeroIdx q.length)) (i:Fin q.length), smashFn p q (Fin.natAdd p.length i).castSucc=q.toFun i.castSucc",
+        "fresh_import_report_path": "survey/cloud-relseries-smash-exact/Final-Gate-03.stock.log",
+        "fresh_import_report_sha256": "69c3de32b00fdf61b177ec414be568cb382bee1129de61313c6f8388fc8a459f"
+      }
+    }
+  },
+  {
+    "source": "RelSeries.smash_succ_natAdd",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-overlap-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {p q:RelSeries r} (h:p.last=q.toFun (zeroIdx q.length)) (i:Fin q.length), smashFn p q (Fin.natAdd p.length i).succ=q.toFun i.succ",
+    "arithmeticStatement": "The PA-certified finite fold, length and indexing recurrences construct the overlapping concatenation of two relation series with a shared endpoint. Native Fin dependent branch transports and all original arbitrary relation hypotheses are retained; the boundary reads use the original connecting equality.",
+    "bridge": "Peanlib.CloudRelSeriesSmash.smashSuccNatAdd",
+    "bridgeFile": "survey/cloud-relseries-smash-exact/RelSeriesSmashPort.lean",
+    "bridgeSHA256": "9a9946ce7955c6f664175624e4ccef1b63a9349b1b11d5507c80b35fb2d5b808",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesSmash.smashSuccNatAdd",
+        "comparison_path": "survey/cloud-relseries-smash-exact/RelSeriesSmashPort.lean",
+        "comparison_sha256": "9a9946ce7955c6f664175624e4ccef1b63a9349b1b11d5507c80b35fb2d5b808",
+        "fresh_import_path": "survey/cloud-relseries-smash-exact/Final-Gate-04.lean",
+        "fresh_import_sha256": "0eb2cc020f8cdbe0f9d348e9e73fbfd63ecb2d68908fa699538323633f842fe1",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {p q:RelSeries r} (h:p.last=q.toFun (zeroIdx q.length)) (i:Fin q.length), smashFn p q (Fin.natAdd p.length i).succ=q.toFun i.succ",
+        "fresh_import_report_path": "survey/cloud-relseries-smash-exact/Final-Gate-04.stock.log",
+        "fresh_import_report_sha256": "5b5442d8ed48f28894508962e8cdc84b733dae1a1ee6493fd07e2989080d835c"
+      }
+    }
+  },
+  {
+    "source": "RelSeries.head_smash",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-overlap-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {p q:RelSeries r} (h:p.last=q.toFun (zeroIdx q.length)), smashFn p q (zeroIdx (p.length+q.length))=p.toFun (zeroIdx p.length)",
+    "arithmeticStatement": "The PA-certified finite fold, length and indexing recurrences construct the overlapping concatenation of two relation series with a shared endpoint. Native Fin dependent branch transports and all original arbitrary relation hypotheses are retained; the boundary reads use the original connecting equality.",
+    "bridge": "Peanlib.CloudRelSeriesSmash.headSmash",
+    "bridgeFile": "survey/cloud-relseries-smash-exact/RelSeriesSmashPort.lean",
+    "bridgeSHA256": "9a9946ce7955c6f664175624e4ccef1b63a9349b1b11d5507c80b35fb2d5b808",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesSmash.headSmash",
+        "comparison_path": "survey/cloud-relseries-smash-exact/RelSeriesSmashPort.lean",
+        "comparison_sha256": "9a9946ce7955c6f664175624e4ccef1b63a9349b1b11d5507c80b35fb2d5b808",
+        "fresh_import_path": "survey/cloud-relseries-smash-exact/Final-Gate-05.lean",
+        "fresh_import_sha256": "8bfbe76b45dce131fc3447dff55c00d0488556dc5364f7afec401c21cd03d2d6",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {p q:RelSeries r} (h:p.last=q.toFun (zeroIdx q.length)), smashFn p q (zeroIdx (p.length+q.length))=p.toFun (zeroIdx p.length)",
+        "fresh_import_report_path": "survey/cloud-relseries-smash-exact/Final-Gate-05.stock.log",
+        "fresh_import_report_sha256": "88dfd402de40e828290b7e80cf5b298a13a6504160b42f5f6b836a3206a4d3af"
+      }
+    }
+  },
+  {
+    "source": "RelSeries.last_smash",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-overlap-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {p q:RelSeries r} (h:p.last=q.toFun (zeroIdx q.length)), smashFn p q (Fin.last (p.length+q.length))=q.last",
+    "arithmeticStatement": "The PA-certified finite fold, length and indexing recurrences construct the overlapping concatenation of two relation series with a shared endpoint. Native Fin dependent branch transports and all original arbitrary relation hypotheses are retained; the boundary reads use the original connecting equality.",
+    "bridge": "Peanlib.CloudRelSeriesSmash.lastSmash",
+    "bridgeFile": "survey/cloud-relseries-smash-exact/RelSeriesSmashPort.lean",
+    "bridgeSHA256": "9a9946ce7955c6f664175624e4ccef1b63a9349b1b11d5507c80b35fb2d5b808",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesSmash.lastSmash",
+        "comparison_path": "survey/cloud-relseries-smash-exact/RelSeriesSmashPort.lean",
+        "comparison_sha256": "9a9946ce7955c6f664175624e4ccef1b63a9349b1b11d5507c80b35fb2d5b808",
+        "fresh_import_path": "survey/cloud-relseries-smash-exact/Final-Gate-06.lean",
+        "fresh_import_sha256": "bfa08734a9d8284ef83868d2260610cd5ae905b26657d2d176dc001dd74c8f7c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {p q:RelSeries r} (h:p.last=q.toFun (zeroIdx q.length)), smashFn p q (Fin.last (p.length+q.length))=q.last",
+        "fresh_import_report_path": "survey/cloud-relseries-smash-exact/Final-Gate-06.stock.log",
+        "fresh_import_report_sha256": "0c4a7bb96b9bfa2e7e5424a96d45a902195a8dace20e581891b7c49ba1058976"
+      }
+    }
+  }
+]

@@ -1,0 +1,926 @@
+[
+  {
+    "source": "RelSeries.append_apply_left",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (p q:RelSeries r) (connect:(p.last,q.toFun (zeroIdx q.length))∈r)\n    (i:Fin (p.length+1)), appendNative p.toFun q.toFun (Fin.cast (finLengthCast p.length q.length) (Fin.cast (finLengthCast p.length q.length).symm (Fin.castAdd (q.length+1) i)))=p.toFun i",
+    "arithmeticStatement": "The PA-certified finite fold, length, list indexing and membership recurrences prove concatenation position witnesses, endpoint extraction and appended membership. Exact native Fin dependent branch transports are retained with constructive arithmetic bounds; all arbitrary relation and carrier hypotheses are preserved.",
+    "bridge": "Peanlib.CloudRelSeriesConcatIndex.appLeft",
+    "bridgeFile": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+    "bridgeSHA256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesConcatIndex.appLeft",
+        "comparison_path": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+        "comparison_sha256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+        "fresh_import_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-00.lean",
+        "fresh_import_sha256": "b5c071a2e4f79b0395e351acb9e49971b63d52bb1a0e23ecb8b79345520868f9",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (p q:RelSeries r) (connect:(p.last,q.toFun (zeroIdx q.length))∈r)\n    (i:Fin (p.length+1)), appendNative p.toFun q.toFun (Fin.cast (finLengthCast p.length q.length) (Fin.cast (finLengthCast p.length q.length).symm (Fin.castAdd (q.length+1) i)))=p.toFun i",
+        "fresh_import_report_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-00.stock.log",
+        "fresh_import_report_sha256": "3148cf1d7641b27d8cd9c9f7cd8fc30a302b016d7dfed004bcf3440b7437d61f"
+      }
+    }
+  },
+  {
+    "source": "RelSeries.append_apply_right",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (p q:RelSeries r) (connect:(p.last,q.toFun (zeroIdx q.length))∈r)\n    (i:Fin (q.length+1)), appendNative p.toFun q.toFun (Fin.cast (finLengthCast p.length q.length) (Fin.cast (finLengthCast p.length q.length).symm (Fin.natAdd (p.length+1) i)))=q.toFun i",
+    "arithmeticStatement": "The PA-certified finite fold, length, list indexing and membership recurrences prove concatenation position witnesses, endpoint extraction and appended membership. Exact native Fin dependent branch transports are retained with constructive arithmetic bounds; all arbitrary relation and carrier hypotheses are preserved.",
+    "bridge": "Peanlib.CloudRelSeriesConcatIndex.appRight",
+    "bridgeFile": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+    "bridgeSHA256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesConcatIndex.appRight",
+        "comparison_path": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+        "comparison_sha256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+        "fresh_import_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-01.lean",
+        "fresh_import_sha256": "4d0d594edbb035e01eb3178f37598757ebcfddec5c37bb4f57ba3eb5f8b16b7b",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (p q:RelSeries r) (connect:(p.last,q.toFun (zeroIdx q.length))∈r)\n    (i:Fin (q.length+1)), appendNative p.toFun q.toFun (Fin.cast (finLengthCast p.length q.length) (Fin.cast (finLengthCast p.length q.length).symm (Fin.natAdd (p.length+1) i)))=q.toFun i",
+        "fresh_import_report_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-01.stock.log",
+        "fresh_import_report_sha256": "f99c1f881211235f34a4fb348bc273b342be35e07bf5d36c9ae0205820eb1a28"
+      }
+    }
+  },
+  {
+    "source": "RelSeries.head_append",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (p q:RelSeries r) (connect:(p.last,q.toFun (zeroIdx q.length))∈r), appendNative p.toFun q.toFun (Fin.cast (finLengthCast p.length q.length) (zeroIdx (p.length+q.length+1)))=p.toFun (zeroIdx p.length)",
+    "arithmeticStatement": "The PA-certified finite fold, length, list indexing and membership recurrences prove concatenation position witnesses, endpoint extraction and appended membership. Exact native Fin dependent branch transports are retained with constructive arithmetic bounds; all arbitrary relation and carrier hypotheses are preserved.",
+    "bridge": "Peanlib.CloudRelSeriesConcatIndex.headApp",
+    "bridgeFile": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+    "bridgeSHA256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesConcatIndex.headApp",
+        "comparison_path": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+        "comparison_sha256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+        "fresh_import_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-02.lean",
+        "fresh_import_sha256": "13bf90f1dbb54606fb7cc93dfeea119fc24d198a6db21a2f22e304949992968a",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (p q:RelSeries r) (connect:(p.last,q.toFun (zeroIdx q.length))∈r), appendNative p.toFun q.toFun (Fin.cast (finLengthCast p.length q.length) (zeroIdx (p.length+q.length+1)))=p.toFun (zeroIdx p.length)",
+        "fresh_import_report_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-02.stock.log",
+        "fresh_import_report_sha256": "5d96c1392ffb8fed17531f592493c6f60ebfdb3e4be5d15da8e46e314f79be10"
+      }
+    }
+  },
+  {
+    "source": "RelSeries.last_append",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (p q:RelSeries r) (connect:(p.last,q.toFun (zeroIdx q.length))∈r), appendNative p.toFun q.toFun (Fin.cast (finLengthCast p.length q.length) (Fin.last (p.length+q.length+1)))=q.last",
+    "arithmeticStatement": "The PA-certified finite fold, length, list indexing and membership recurrences prove concatenation position witnesses, endpoint extraction and appended membership. Exact native Fin dependent branch transports are retained with constructive arithmetic bounds; all arbitrary relation and carrier hypotheses are preserved.",
+    "bridge": "Peanlib.CloudRelSeriesConcatIndex.lastApp",
+    "bridgeFile": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+    "bridgeSHA256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesConcatIndex.lastApp",
+        "comparison_path": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+        "comparison_sha256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+        "fresh_import_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-03.lean",
+        "fresh_import_sha256": "f4d00297a9a326990e70ef3312e82df39b0794c9237d830e28dead21a77ef141",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (p q:RelSeries r) (connect:(p.last,q.toFun (zeroIdx q.length))∈r), appendNative p.toFun q.toFun (Fin.cast (finLengthCast p.length q.length) (Fin.last (p.length+q.length+1)))=q.last",
+        "fresh_import_report_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-03.stock.log",
+        "fresh_import_report_sha256": "4c35a09f23e441eae6300d96851741c2a272028dc297dc04bb33ab1966ab17e9"
+      }
+    }
+  },
+  {
+    "source": "RelSeries.cons_cast_succ",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (s:RelSeries r) (a:α) (h:(a,s.toFun (zeroIdx s.length))∈r) (i:Fin (s.length+1)), appendNative (fun _:Fin 1=>a) s.toFun (Fin.cast (finLengthCast 0 s.length)\n      (Fin.cast (show s.length+1+1=(0+s.length+1)+1 from congrArg (fun k=>k+1+1) (Nat.zero_add s.length).symm) i.succ))=s.toFun i",
+    "arithmeticStatement": "The PA-certified finite fold, length, list indexing and membership recurrences prove concatenation position witnesses, endpoint extraction and appended membership. Exact native Fin dependent branch transports are retained with constructive arithmetic bounds; all arbitrary relation and carrier hypotheses are preserved.",
+    "bridge": "Peanlib.CloudRelSeriesConcatIndex.consIndex",
+    "bridgeFile": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+    "bridgeSHA256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesConcatIndex.consIndex",
+        "comparison_path": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+        "comparison_sha256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+        "fresh_import_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-04.lean",
+        "fresh_import_sha256": "7b220b1a52b78159d2b0095ab2295c244ed2c9f0210d57414ac0c06638e029fb",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (s:RelSeries r) (a:α) (h:(a,s.toFun (zeroIdx s.length))∈r) (i:Fin (s.length+1)), appendNative (fun _:Fin 1=>a) s.toFun (Fin.cast (finLengthCast 0 s.length)\n      (Fin.cast (show s.length+1+1=(0+s.length+1)+1 from congrArg (fun k=>k+1+1) (Nat.zero_add s.length).symm) i.succ))=s.toFun i",
+        "fresh_import_report_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-04.stock.log",
+        "fresh_import_report_sha256": "467a360faa7246c7200e55d226bd3cdaa28fa932f7e10d8ee964dc1e76de6259"
+      }
+    }
+  },
+  {
+    "source": "RelSeries.snoc_castSucc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (s:RelSeries r) (a:α) (h:(s.last,a)∈r) (i:Fin (s.length+1)), appendNative s.toFun (fun _:Fin 1=>a) (Fin.cast (finLengthCast s.length 0) i.castSucc)=s.toFun i",
+    "arithmeticStatement": "The PA-certified finite fold, length, list indexing and membership recurrences prove concatenation position witnesses, endpoint extraction and appended membership. Exact native Fin dependent branch transports are retained with constructive arithmetic bounds; all arbitrary relation and carrier hypotheses are preserved.",
+    "bridge": "Peanlib.CloudRelSeriesConcatIndex.snocIndex",
+    "bridgeFile": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+    "bridgeSHA256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesConcatIndex.snocIndex",
+        "comparison_path": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+        "comparison_sha256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+        "fresh_import_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-05.lean",
+        "fresh_import_sha256": "f4d019912367afe62b636c3fa86ae6ae8b576000a72dadcd5f3bceec6b08de02",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (s:RelSeries r) (a:α) (h:(s.last,a)∈r) (i:Fin (s.length+1)), appendNative s.toFun (fun _:Fin 1=>a) (Fin.cast (finLengthCast s.length 0) i.castSucc)=s.toFun i",
+        "fresh_import_report_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-05.stock.log",
+        "fresh_import_report_sha256": "c87c6aba7feb35fd5b3294056cdbd25705b33c1a86bff029766d61c20339d33f"
+      }
+    }
+  },
+  {
+    "source": "RelSeries.snoc_cast_castSucc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (s:RelSeries r) (a:α) (h:(s.last,a)∈r) (i:Fin (s.length+1)), appendNative s.toFun (fun _:Fin 1=>a) (Fin.cast (finLengthCast s.length 0) (Fin.cast (show s.length+1+1=(s.length+0+1)+1 from rfl) i.castSucc))=s.toFun i",
+    "arithmeticStatement": "The PA-certified finite fold, length, list indexing and membership recurrences prove concatenation position witnesses, endpoint extraction and appended membership. Exact native Fin dependent branch transports are retained with constructive arithmetic bounds; all arbitrary relation and carrier hypotheses are preserved.",
+    "bridge": "Peanlib.CloudRelSeriesConcatIndex.snocIndexCast",
+    "bridgeFile": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+    "bridgeSHA256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesConcatIndex.snocIndexCast",
+        "comparison_path": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+        "comparison_sha256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+        "fresh_import_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-06.lean",
+        "fresh_import_sha256": "0ea083021fd58e3c831dba0567fd9ddc62269f05f828501f345f7be6d4c6e30d",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (s:RelSeries r) (a:α) (h:(s.last,a)∈r) (i:Fin (s.length+1)), appendNative s.toFun (fun _:Fin 1=>a) (Fin.cast (finLengthCast s.length 0) (Fin.cast (show s.length+1+1=(s.length+0+1)+1 from rfl) i.castSucc))=s.toFun i",
+        "fresh_import_report_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-06.stock.log",
+        "fresh_import_report_sha256": "5b1754a23cf3d66e7601d603bac2c39a61591a7d3fe70d9f26fb7f3535d36bb6"
+      }
+    }
+  },
+  {
+    "source": "RelSeries.head_snoc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (p:RelSeries r) (a:α) (h:(p.last,a)∈r), appendNative p.toFun (fun _:Fin 1=>a) (Fin.cast (finLengthCast p.length 0) (zeroIdx (p.length+0+1)))=p.toFun (zeroIdx p.length)",
+    "arithmeticStatement": "The PA-certified finite fold, length, list indexing and membership recurrences prove concatenation position witnesses, endpoint extraction and appended membership. Exact native Fin dependent branch transports are retained with constructive arithmetic bounds; all arbitrary relation and carrier hypotheses are preserved.",
+    "bridge": "Peanlib.CloudRelSeriesConcatIndex.headSnoc",
+    "bridgeFile": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+    "bridgeSHA256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesConcatIndex.headSnoc",
+        "comparison_path": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+        "comparison_sha256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+        "fresh_import_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-07.lean",
+        "fresh_import_sha256": "444c69a206ddd05106db25d580291b0d50e9a7190cdc61e4a0ce0e3da84e623f",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (p:RelSeries r) (a:α) (h:(p.last,a)∈r), appendNative p.toFun (fun _:Fin 1=>a) (Fin.cast (finLengthCast p.length 0) (zeroIdx (p.length+0+1)))=p.toFun (zeroIdx p.length)",
+        "fresh_import_report_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-07.stock.log",
+        "fresh_import_report_sha256": "0480874fb56fc8494896c813b71516e225f2bd03c92a538a1429f95731d83356"
+      }
+    }
+  },
+  {
+    "source": "RelSeries.last_snoc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (p:RelSeries r) (a:α) (h:(p.last,a)∈r), appendNative p.toFun (fun _:Fin 1=>a) (Fin.cast (finLengthCast p.length 0) (Fin.last (p.length+0+1)))=a",
+    "arithmeticStatement": "The PA-certified finite fold, length, list indexing and membership recurrences prove concatenation position witnesses, endpoint extraction and appended membership. Exact native Fin dependent branch transports are retained with constructive arithmetic bounds; all arbitrary relation and carrier hypotheses are preserved.",
+    "bridge": "Peanlib.CloudRelSeriesConcatIndex.lastSnoc",
+    "bridgeFile": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+    "bridgeSHA256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesConcatIndex.lastSnoc",
+        "comparison_path": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+        "comparison_sha256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+        "fresh_import_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-08.lean",
+        "fresh_import_sha256": "1ac2f31dd5bb088e289a036dcf7b823a12c0b099a0550429d8e8e5d57a2153dc",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (p:RelSeries r) (a:α) (h:(p.last,a)∈r), appendNative p.toFun (fun _:Fin 1=>a) (Fin.cast (finLengthCast p.length 0) (Fin.last (p.length+0+1)))=a",
+        "fresh_import_report_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-08.stock.log",
+        "fresh_import_report_sha256": "c16e7b14ea8e7510d36a40eff7db898aebf6d4af08edda244716798dd481254a"
+      }
+    }
+  },
+  {
+    "source": "RelSeries.last_cons",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (p:RelSeries r) (a:α) (h:(a,p.toFun (zeroIdx p.length))∈r), appendNative (fun _:Fin 1=>a) p.toFun (Fin.cast (finLengthCast 0 p.length) (Fin.last (0+p.length+1)))=p.last",
+    "arithmeticStatement": "The PA-certified finite fold, length, list indexing and membership recurrences prove concatenation position witnesses, endpoint extraction and appended membership. Exact native Fin dependent branch transports are retained with constructive arithmetic bounds; all arbitrary relation and carrier hypotheses are preserved.",
+    "bridge": "Peanlib.CloudRelSeriesConcatIndex.lastCons",
+    "bridgeFile": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+    "bridgeSHA256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesConcatIndex.lastCons",
+        "comparison_path": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+        "comparison_sha256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+        "fresh_import_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-09.lean",
+        "fresh_import_sha256": "02e14d0ee3bdd6955578d0741ee59e138c595c51a5dc43dd45721abd36dc4c5d",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (p:RelSeries r) (a:α) (h:(a,p.toFun (zeroIdx p.length))∈r), appendNative (fun _:Fin 1=>a) p.toFun (Fin.cast (finLengthCast 0 p.length) (Fin.last (0+p.length+1)))=p.last",
+        "fresh_import_report_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-09.stock.log",
+        "fresh_import_report_sha256": "f5a285bc4258b43c120d8199b853e98abca21397311ab38dba8b33030aebbf31"
+      }
+    }
+  },
+  {
+    "source": "RelSeries.mem_snoc",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {p:RelSeries r} {newLast:α} {rel:(p.last,newLast)∈r} {x:α}, (∃ i:Fin ((p.length+0+1)+1),appendNative p.toFun (fun _:Fin 1=>newLast) (Fin.cast (finLengthCast p.length 0) i)=x)\n    ↔ (∃ i:Fin (p.length+1),p.toFun i=x)∨x=newLast",
+    "arithmeticStatement": "The PA-certified finite fold, length, list indexing and membership recurrences prove concatenation position witnesses, endpoint extraction and appended membership. Exact native Fin dependent branch transports are retained with constructive arithmetic bounds; all arbitrary relation and carrier hypotheses are preserved.",
+    "bridge": "Peanlib.CloudRelSeriesConcatIndex.memSnoc",
+    "bridgeFile": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+    "bridgeSHA256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesConcatIndex.memSnoc",
+        "comparison_path": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+        "comparison_sha256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+        "fresh_import_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-10.lean",
+        "fresh_import_sha256": "38c869b31d049a4c94d5335db6fe7ec725cdb51199e586d2d5be14b9d558857e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {p:RelSeries r} {newLast:α} {rel:(p.last,newLast)∈r} {x:α}, (∃ i:Fin ((p.length+0+1)+1),appendNative p.toFun (fun _:Fin 1=>newLast) (Fin.cast (finLengthCast p.length 0) i)=x)\n    ↔ (∃ i:Fin (p.length+1),p.toFun i=x)∨x=newLast",
+        "fresh_import_report_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-10.stock.log",
+        "fresh_import_report_sha256": "bceae36d22caa8134e79ff9c989e404cf015cc8d5a8ad5d879d305b9eeab9953"
+      }
+    }
+  },
+  {
+    "source": "RelSeries.last_snoc'",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-relseries-concat-index",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (p:RelSeries r) (a:α) (h:(p.last,a)∈r), appendNative p.toFun (fun _:Fin 1=>a) (Fin.cast (finLengthCast p.length 0) (Fin.last (p.length+1)))=a",
+    "arithmeticStatement": "The PA-certified finite fold, length, list indexing and membership recurrences prove concatenation position witnesses, endpoint extraction and appended membership. Exact native Fin dependent branch transports are retained with constructive arithmetic bounds; all arbitrary relation and carrier hypotheses are preserved.",
+    "bridge": "Peanlib.CloudRelSeriesConcatIndex.lastSnocPrime",
+    "bridgeFile": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+    "bridgeSHA256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudRelSeriesConcatIndex.lastSnocPrime",
+        "comparison_path": "survey/cloud-relseries-concat-index-exact/RelSeriesConcatIndex.lean",
+        "comparison_sha256": "a58704ee67a2b902629a163de8c390f6324072b8a3291221a52dac0580184e84",
+        "fresh_import_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-11.lean",
+        "fresh_import_sha256": "26e4423aedb400fa0672b1a7e7c9e35075f689372d14201438924a2b22e7cfa8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (p:RelSeries r) (a:α) (h:(p.last,a)∈r), appendNative p.toFun (fun _:Fin 1=>a) (Fin.cast (finLengthCast p.length 0) (Fin.last (p.length+1)))=a",
+        "fresh_import_report_path": "survey/cloud-relseries-concat-index-exact/Final-Gate-11.stock.log",
+        "fresh_import_report_sha256": "7c315f2eb1e54a77383dd7c6ee2f96b9c763ae240686734c539a93be4e3fc097"
+      }
+    }
+  }
+]
