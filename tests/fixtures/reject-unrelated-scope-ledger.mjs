@@ -1,5 +1,6 @@
-// Test-only tripwire for a fresh module containing only a new PA proof.
-// A named Mathlib alias must still take the audited inventory route.
+// Test-only tripwire for fresh PA and canonical named modules.
+// Canonical names must take the audited canonical inventory route without the scope ledger.
+// Hybrid source-certificate plus named audit is covered by module-source-reuse.mjs.
 import fs from 'node:fs'
 import {syncBuiltinESMExports} from 'node:module'
 const original=fs.readFileSync

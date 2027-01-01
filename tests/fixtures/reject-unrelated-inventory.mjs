@@ -1,7 +1,8 @@
 // Test-only tripwire. A supplementary source-certificate-only module already
 // audits the selected source and freshly checks its PA proof. It must not
-// additionally build the whole coverage inventory. Named and Mathlib-view
-// modules retain their original audited inventory route.
+// additionally build the whole coverage inventory. Canonical-only named and
+// Mathlib-view modules retain the audited canonical comparison route; hybrid
+// supplementary source plus named modules still require the full inventory.
 import fs from 'node:fs'
 import {syncBuiltinESMExports} from 'node:module'
 const original=fs.readFileSync

@@ -57,7 +57,9 @@ reject('HideDependency',check,'#["propext"]','#[]',/unexpected original type dep
 cli(['module',join(tmp,'NoSource'),...flags,'matrix_selector'],2)
 cli(['module',join(tmp,'NoPin'),'--lean-path','nat_odd_iff'],2)
 const payload={names:['Nat.prime_two'],mathlib:inherit?'lean-path':'lake'}
-const response=JSON.parse(cli(['call','peanlib_module',JSON.stringify(payload)]))
+// The cold canonical-only API route must match the direct CLI's canonical
+// audit, without scanning unrelated supplementary or semantic source records.
+const response=JSON.parse(run(process.execPath,['--import',here('tests/fixtures/reject-unrelated-inventory.mjs'),'peanlib.mjs','call','peanlib_module',JSON.stringify(payload)]))
 assert.ok(response.mathlib.kernel&&response.mathlib.importChecked)
 assert.equal(response.mathlib.exports[0].exact,'Peanlib.AsMathlib.nat_prime_two')
 assert.equal(sha(response.mathlib.source),response.mathlib.sha256.source)

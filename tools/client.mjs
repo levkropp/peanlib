@@ -157,7 +157,12 @@ export function client(){
         const result=selected?.result??(args.linearTask?await linear(args.linearTask,{receiptMode:'legacy'}):task?await engine().verify(task,draft,{receiptMode:'legacy'}):undefined)
         if(result&&!result.ok)return result
         const names=args.names??[]
-        const survey=names.length||args.mathlib!==undefined?progress():undefined
+        // Canonical-only module exports use the same audited canonical inventory
+        // as the direct CLI. A cached full inventory can be reused; a hybrid
+        // source-certificate plus named selection still requires the full audit.
+        // The module assembler continues to check each selected exact receipt,
+        // build its standalone Lean proof, and independently re-import it.
+        const survey=names.length||args.mathlib!==undefined?(data??(selected?progress():undefined)):undefined
         return compileModule(names,{result,survey,mathlib:args.mathlib,sourceCertificate:selected?.sourceCertificate})
       }
       case 'peanlib_verify':
