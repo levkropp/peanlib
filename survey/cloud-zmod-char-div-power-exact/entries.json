@@ -1,0 +1,182 @@
+[
+  {
+    "source": "ZMod.cast_pow",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-euclidean-parity-finite-power-characteristic-cast",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {n:Nat} {R:Type u} [Ring R] {m:Nat} [CharP R m]\n    (h:m∣n) (a:ZMod n) (k:Nat), (zcastC n (zPow n k a):R)=(zcastC n a)^k",
+    "arithmeticStatement": "The checked PA finite recursion and Euclidean quotient/remainder uniqueness give the actual native integer sign-parity power recurrence. The positive-modulus finite-residue power uses the native multiplication recurrence. In the original supplied ring and characteristic, the independently proved modular cast one and multiplication transport the full natural power, including the same-characteristic specialization.",
+    "bridge": "Peanlib.CloudZModCastPow.castPowCF",
+    "bridgeFile": "survey/cloud-zmod-char-div-power-exact/ZModCastPowPort.lean",
+    "bridgeSHA256": "4c118d1b7fe70001708e37571e7bb15dd972a8053f06eeb7264535d11a66a390",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/IntCastArithmeticPort.lean",
+        "sha256": "7c87b61b5d86a02529e9fa38c42fcf0bec1b2ce5b22c216e79461c11d2ed7ffb",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-zmod-char-div-cast-exact/ZModUniversalCast.lean",
+        "sha256": "2cc30b3241dc4324bbe2cbfd26dfb47922c58535b9e6dac5f8807af130856ab9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudZModCastPow.castPowCF",
+        "comparison_path": "survey/cloud-zmod-char-div-power-exact/ZModCastPowPort.lean",
+        "comparison_sha256": "4c118d1b7fe70001708e37571e7bb15dd972a8053f06eeb7264535d11a66a390",
+        "fresh_import_path": "survey/cloud-zmod-char-div-power-exact/ZModCastPow-Gate-00.lean",
+        "fresh_import_sha256": "07b199d7290f5b6f31a9fe5d0035eac09b45a6e3de5018409480c8288fa4522a",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {n:Nat} {R:Type u} [Ring R] {m:Nat} [CharP R m]\n    (h:m∣n) (a:ZMod n) (k:Nat), (zcastC n (zPow n k a):R)=(zcastC n a)^k",
+        "fresh_import_report_path": "survey/cloud-zmod-char-div-power-exact/ZModCastPow-Gate-00.stock.log",
+        "fresh_import_report_sha256": "2e3676184f170c32cdc761285725917ea57cd5d2ca27cbe8715ea50823fb33bd"
+      }
+    }
+  },
+  {
+    "source": "ZMod.cast_pow'",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-euclidean-parity-finite-power-characteristic-cast",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {n:Nat} {R:Type u} [Ring R] [CharP R n]\n    (a:ZMod n) (k:Nat), (zcastC n (zPow n k a):R)=(zcastC n a)^k",
+    "arithmeticStatement": "The checked PA finite recursion and Euclidean quotient/remainder uniqueness give the actual native integer sign-parity power recurrence. The positive-modulus finite-residue power uses the native multiplication recurrence. In the original supplied ring and characteristic, the independently proved modular cast one and multiplication transport the full natural power, including the same-characteristic specialization.",
+    "bridge": "Peanlib.CloudZModCastPow.castPowEq",
+    "bridgeFile": "survey/cloud-zmod-char-div-power-exact/ZModCastPowPort.lean",
+    "bridgeSHA256": "4c118d1b7fe70001708e37571e7bb15dd972a8053f06eeb7264535d11a66a390",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/IntCastArithmeticPort.lean",
+        "sha256": "7c87b61b5d86a02529e9fa38c42fcf0bec1b2ce5b22c216e79461c11d2ed7ffb",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-zmod-char-div-cast-exact/ZModUniversalCast.lean",
+        "sha256": "2cc30b3241dc4324bbe2cbfd26dfb47922c58535b9e6dac5f8807af130856ab9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudZModCastPow.castPowEq",
+        "comparison_path": "survey/cloud-zmod-char-div-power-exact/ZModCastPowPort.lean",
+        "comparison_sha256": "4c118d1b7fe70001708e37571e7bb15dd972a8053f06eeb7264535d11a66a390",
+        "fresh_import_path": "survey/cloud-zmod-char-div-power-exact/ZModCastPow-Gate-01.lean",
+        "fresh_import_sha256": "15d742a6d86a237994aeb1c3225e30c7727207da3f14178d997fa812a81feb60",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {n:Nat} {R:Type u} [Ring R] [CharP R n]\n    (a:ZMod n) (k:Nat), (zcastC n (zPow n k a):R)=(zcastC n a)^k",
+        "fresh_import_report_path": "survey/cloud-zmod-char-div-power-exact/ZModCastPow-Gate-01.stock.log",
+        "fresh_import_report_sha256": "66e66f262b074e0f30976503d2d514d51e99eb9e9a13479a9c43a39211120493"
+      }
+    }
+  }
+]
