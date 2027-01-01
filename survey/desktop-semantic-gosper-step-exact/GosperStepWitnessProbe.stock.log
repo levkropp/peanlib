@@ -1,0 +1,16 @@
+'Nat.succ_dvd_centralBinom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nat.centralBinom' does not depend on any axioms
+'Nat.choose' does not depend on any axioms
+theorem Nat.succ_dvd_centralBinom : ΓêÇ (n : Γäò), n + 1 Γêú n.centralBinom :=
+fun n =>
+  have h_s :=
+    Eq.mpr (id (congrArg (fun _a => (n + 1).Coprime (_a + 1)) (two_mul n)))
+      (Eq.mpr (id (congrArg (fun _a => (n + 1).Coprime _a) (add_assoc n n 1)))
+        (Eq.mpr (id (congrArg (fun _a => _a) (propext Nat.coprime_add_self_right)))
+          (Eq.mpr (id (congrArg (fun _a => _a) (propext Nat.coprime_self_add_left))) (Nat.coprime_one_left n))));
+  Nat.Coprime.dvd_of_dvd_mul_left h_s
+    (Nat.dvd_of_mul_dvd_mul_left zero_lt_two
+      (Eq.mpr (id (congrArg (fun _a => 2 * (n + 1) Γêú _a) (Eq.symm (mul_assoc 2 (2 * n + 1) n.centralBinom))))
+        (Eq.mpr (id (congrArg (fun _a => 2 * (n + 1) Γêú _a) (Eq.symm (Nat.succ_mul_centralBinom_succ n))))
+          (Eq.mpr (id (congrArg (fun _a => _a Γêú (n + 1) * (n + 1).centralBinom) (mul_comm 2 (n + 1))))
+            (mul_dvd_mul_left (n + 1) (Nat.two_dvd_centralBinom_succ n))))))
