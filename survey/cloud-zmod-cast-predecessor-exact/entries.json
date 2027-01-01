@@ -1,0 +1,182 @@
+[
+  {
+    "source": "ZMod.cast_neg_one",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-euclidean-modular-predecessor-cast",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {R:Type u} [Ring R] (n:Nat), (zcastC n (zNeg n (zOne n)):R)= (n:R)-1",
+    "arithmeticStatement": "The verified PA Euclidean split uniqueness gives the native modular predecessor, including the residue wrap at zero and moduli zero and one. Finite subtraction and signed integer cast recurrences give the complete original cast to arbitrary supplied rings, without characteristic hypotheses.",
+    "bridge": "Peanlib.CloudZModCastPred.castNegOneCF",
+    "bridgeFile": "survey/cloud-zmod-cast-predecessor-exact/ZModCastPredPort.lean",
+    "bridgeSHA256": "02d15a6d9f46ff48e3a6fb11c9dc99766024283516dbf28c87956759e2e186d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/IntCastArithmeticPort.lean",
+        "sha256": "7c87b61b5d86a02529e9fa38c42fcf0bec1b2ce5b22c216e79461c11d2ed7ffb",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-zmod-char-div-cast-exact/ZModUniversalCast.lean",
+        "sha256": "2cc30b3241dc4324bbe2cbfd26dfb47922c58535b9e6dac5f8807af130856ab9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudZModCastPred.castNegOneCF",
+        "comparison_path": "survey/cloud-zmod-cast-predecessor-exact/ZModCastPredPort.lean",
+        "comparison_sha256": "02d15a6d9f46ff48e3a6fb11c9dc99766024283516dbf28c87956759e2e186d2",
+        "fresh_import_path": "survey/cloud-zmod-cast-predecessor-exact/Pred-Gate-00.lean",
+        "fresh_import_sha256": "5bb0fcf67f6154b7691ea655c3ecbe41feec7b5eff65cf6174c2f92fc98ab4df",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {R:Type u} [Ring R] (n:Nat), (zcastC n (zNeg n (zOne n)):R)= (n:R)-1",
+        "fresh_import_report_path": "survey/cloud-zmod-cast-predecessor-exact/Pred-Gate-00.stock.log",
+        "fresh_import_report_sha256": "3142d6e92699db794e441524ce037136fba13e54b0c38ecef9253db8cfcacde0"
+      }
+    }
+  },
+  {
+    "source": "ZMod.cast_sub_one",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-euclidean-modular-predecessor-cast",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {R:Type u} [Ring R] {n:Nat} (k:ZMod n), (zcastC n (zSub n k (zOne n)):R) = (if k=zZero n then (n:R) else zcastC n k)-1",
+    "arithmeticStatement": "The verified PA Euclidean split uniqueness gives the native modular predecessor, including the residue wrap at zero and moduli zero and one. Finite subtraction and signed integer cast recurrences give the complete original cast to arbitrary supplied rings, without characteristic hypotheses.",
+    "bridge": "Peanlib.CloudZModCastPred.castSubOneCF",
+    "bridgeFile": "survey/cloud-zmod-cast-predecessor-exact/ZModCastPredPort.lean",
+    "bridgeSHA256": "02d15a6d9f46ff48e3a6fb11c9dc99766024283516dbf28c87956759e2e186d2",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/IntCastArithmeticPort.lean",
+        "sha256": "7c87b61b5d86a02529e9fa38c42fcf0bec1b2ce5b22c216e79461c11d2ed7ffb",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-zmod-char-div-cast-exact/ZModUniversalCast.lean",
+        "sha256": "2cc30b3241dc4324bbe2cbfd26dfb47922c58535b9e6dac5f8807af130856ab9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudZModCastPred.castSubOneCF",
+        "comparison_path": "survey/cloud-zmod-cast-predecessor-exact/ZModCastPredPort.lean",
+        "comparison_sha256": "02d15a6d9f46ff48e3a6fb11c9dc99766024283516dbf28c87956759e2e186d2",
+        "fresh_import_path": "survey/cloud-zmod-cast-predecessor-exact/Pred-Gate-01.lean",
+        "fresh_import_sha256": "a408d9e70e3a49a6e2ee6fa46887bc6918ebd6214fae4a8fb23bf9f62de12fb9",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {R:Type u} [Ring R] {n:Nat} (k:ZMod n), (zcastC n (zSub n k (zOne n)):R) = (if k=zZero n then (n:R) else zcastC n k)-1",
+        "fresh_import_report_path": "survey/cloud-zmod-cast-predecessor-exact/Pred-Gate-01.stock.log",
+        "fresh_import_report_sha256": "7e71d449b39be3505ccdb455d6c48acd50e575761f5a31547619d81aa99b4117"
+      }
+    }
+  }
+]
