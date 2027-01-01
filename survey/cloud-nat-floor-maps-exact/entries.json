@@ -1,0 +1,394 @@
+[
+  {
+    "source": "Nat.ceil_intCast",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-natural-floor-ceiling-signed-cast-transport",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (z:Int), Nat.ceil (z:R)=z.toNat",
+    "arithmeticStatement": "The certified PA finite natural gap/propagation and original floor semiring adjunctions establish signed integer ceiling by sign and generic floor and ceiling transport. Natural cast preservation follows by PA finite propagation, with all source carrier and homomorphism hypotheses retained.",
+    "bridge": "Peanlib.CloudFloorMaps.ceilIntCast",
+    "bridgeFile": "survey/cloud-nat-floor-maps-exact/FloorTransportMore.lean",
+    "bridgeSHA256": "9b8fca9f36c73f1ca912e1cbb0a5c4e97a9c5cb76d6081b14a5946f4122c6b1c",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-nat-floor-transport-exact/host/NatFloorTransport.lean",
+        "sha256": "e48f822b83b0ca0129adacc51732cf2f59a34fa952ca2489731619828d490488",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFloorMaps.ceilIntCast",
+        "comparison_path": "survey/cloud-nat-floor-maps-exact/FloorTransportMore.lean",
+        "comparison_sha256": "9b8fca9f36c73f1ca912e1cbb0a5c4e97a9c5cb76d6081b14a5946f4122c6b1c",
+        "fresh_import_path": "survey/cloud-nat-floor-maps-exact/Final-Gate-00.lean",
+        "fresh_import_sha256": "e66b21744f3d8bbc2bd4ff341091f48c0083a78813dc58eae1d9bd17334566ce",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (z:Int), Nat.ceil (z:R)=z.toNat",
+        "fresh_import_report_path": "survey/cloud-nat-floor-maps-exact/Final-Gate-00.stock.log",
+        "fresh_import_report_sha256": "b08aea15c37379ef653711913a19b892058b18127adcac84d4c0256f089f5d62"
+      }
+    }
+  },
+  {
+    "source": "Nat.floor_congr",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-natural-floor-ceiling-signed-cast-transport",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (h:∀ n:Nat,(n:R)≤a ↔ (n:S)≤b), Nat.floor a=Nat.floor b",
+    "arithmeticStatement": "The certified PA finite natural gap/propagation and original floor semiring adjunctions establish signed integer ceiling by sign and generic floor and ceiling transport. Natural cast preservation follows by PA finite propagation, with all source carrier and homomorphism hypotheses retained.",
+    "bridge": "Peanlib.CloudFloorMaps.floorCongr",
+    "bridgeFile": "survey/cloud-nat-floor-maps-exact/FloorTransportMore.lean",
+    "bridgeSHA256": "9b8fca9f36c73f1ca912e1cbb0a5c4e97a9c5cb76d6081b14a5946f4122c6b1c",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-nat-floor-transport-exact/host/NatFloorTransport.lean",
+        "sha256": "e48f822b83b0ca0129adacc51732cf2f59a34fa952ca2489731619828d490488",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFloorMaps.floorCongr",
+        "comparison_path": "survey/cloud-nat-floor-maps-exact/FloorTransportMore.lean",
+        "comparison_sha256": "9b8fca9f36c73f1ca912e1cbb0a5c4e97a9c5cb76d6081b14a5946f4122c6b1c",
+        "fresh_import_path": "survey/cloud-nat-floor-maps-exact/Final-Gate-01.lean",
+        "fresh_import_sha256": "3040d0827eea5a8fdd0d5efb9924754df7120d7e95e93c57912a1aee949767dd",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (h:∀ n:Nat,(n:R)≤a ↔ (n:S)≤b), Nat.floor a=Nat.floor b",
+        "fresh_import_report_path": "survey/cloud-nat-floor-maps-exact/Final-Gate-01.stock.log",
+        "fresh_import_report_sha256": "f4c17570acdb5533d91f6c3ca5d4c638ea7ea26ef97b09c41de0a988c1c26aba"
+      }
+    }
+  },
+  {
+    "source": "Nat.map_floor",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-natural-floor-ceiling-signed-cast-transport",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ [IsStrictOrderedRing R] [IsStrictOrderedRing S] (f:F) (hf:StrictMono f) (a:R), Nat.floor (f a)=Nat.floor a",
+    "arithmeticStatement": "The certified PA finite natural gap/propagation and original floor semiring adjunctions establish signed integer ceiling by sign and generic floor and ceiling transport. Natural cast preservation follows by PA finite propagation, with all source carrier and homomorphism hypotheses retained.",
+    "bridge": "Peanlib.CloudFloorMaps.mapFloor",
+    "bridgeFile": "survey/cloud-nat-floor-maps-exact/FloorTransportMore.lean",
+    "bridgeSHA256": "9b8fca9f36c73f1ca912e1cbb0a5c4e97a9c5cb76d6081b14a5946f4122c6b1c",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-nat-floor-transport-exact/host/NatFloorTransport.lean",
+        "sha256": "e48f822b83b0ca0129adacc51732cf2f59a34fa952ca2489731619828d490488",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFloorMaps.mapFloor",
+        "comparison_path": "survey/cloud-nat-floor-maps-exact/FloorTransportMore.lean",
+        "comparison_sha256": "9b8fca9f36c73f1ca912e1cbb0a5c4e97a9c5cb76d6081b14a5946f4122c6b1c",
+        "fresh_import_path": "survey/cloud-nat-floor-maps-exact/Final-Gate-02.lean",
+        "fresh_import_sha256": "7b0cc6216b5737b74cc0610699b96f326f241ff18f5ee5bc78f2f963fea3cf2d",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ [IsStrictOrderedRing R] [IsStrictOrderedRing S] (f:F) (hf:StrictMono f) (a:R), Nat.floor (f a)=Nat.floor a",
+        "fresh_import_report_path": "survey/cloud-nat-floor-maps-exact/Final-Gate-02.stock.log",
+        "fresh_import_report_sha256": "770d61c59355a653a861421e92cdbd1158940da33af05f923d5bf05209df244a"
+      }
+    }
+  },
+  {
+    "source": "Nat.map_ceil",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-natural-floor-ceiling-signed-cast-transport",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (f:F) (hf:StrictMono f) (a:R), Nat.ceil (f a)=Nat.ceil a",
+    "arithmeticStatement": "The certified PA finite natural gap/propagation and original floor semiring adjunctions establish signed integer ceiling by sign and generic floor and ceiling transport. Natural cast preservation follows by PA finite propagation, with all source carrier and homomorphism hypotheses retained.",
+    "bridge": "Peanlib.CloudFloorMaps.mapCeil",
+    "bridgeFile": "survey/cloud-nat-floor-maps-exact/FloorTransportMore.lean",
+    "bridgeSHA256": "9b8fca9f36c73f1ca912e1cbb0a5c4e97a9c5cb76d6081b14a5946f4122c6b1c",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-order-eliminators-exact/Replay.lean",
+        "sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/QuadDifference.lean",
+        "sha256": "89b4ad3c9d6b5b0d0a670d1feb9ff245c036e93ddb1060b682bb1d86e5ed22e6",
+        "axioms": []
+      },
+      {
+        "path": "survey/int-order-eliminators-exact/Exact.lean",
+        "sha256": "a1c6d61cf19f89ceebfcda1500c77c5bd1f57bd3e2cd580952d60e8b65e03b0a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/IntArchPreorder.lean",
+        "sha256": "508def4b85bd3388df37c829a36a87980c05d864b80add7217c9154db91b591f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-gap-exact/host/MonotoneGap.lean",
+        "sha256": "5da42b42f03eb4002298c4739d4332e3af7c78d435c7a3d7edf88d74f7ec7267",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-monotone-residual-exact/host/MonotoneResidual.lean",
+        "sha256": "a56e78eec90f0321bd441263c82352561ccbb8a3665f2f3151c4c7b3956e5e9a",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-nat-floor-transport-exact/host/NatFloorTransport.lean",
+        "sha256": "e48f822b83b0ca0129adacc51732cf2f59a34fa952ca2489731619828d490488",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-order-eliminators-exact/evidence.json",
+      "task_path": "survey/int-order-eliminators-exact/task.json",
+      "proof_path": "survey/int-order-eliminators-exact/proof.json",
+      "replay_path": "survey/int-order-eliminators-exact/Replay.lean",
+      "task_sha256": "4de68d948ea664afb6c382c0583aff2d1af10cb8283ff4b3c92ee20cfbf265d2",
+      "proof_sha256": "2c80c60d7220051ee17ae77c210e4d41fce37efbbc518c37967a86f84906bfb0",
+      "replay_sha256": "1cda8b406e4456bd7797eae0a75fad54cf985b28343f6b299b21c4244ae7d820",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudFloorMaps.mapCeil",
+        "comparison_path": "survey/cloud-nat-floor-maps-exact/FloorTransportMore.lean",
+        "comparison_sha256": "9b8fca9f36c73f1ca912e1cbb0a5c4e97a9c5cb76d6081b14a5946f4122c6b1c",
+        "fresh_import_path": "survey/cloud-nat-floor-maps-exact/Final-Gate-03.lean",
+        "fresh_import_sha256": "7bd530076504d7a13a688f31aacdccadd38b201d19c89cec71cb2a4195f9b801",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (f:F) (hf:StrictMono f) (a:R), Nat.ceil (f a)=Nat.ceil a",
+        "fresh_import_report_path": "survey/cloud-nat-floor-maps-exact/Final-Gate-03.stock.log",
+        "fresh_import_report_sha256": "845e032f8467f7809928a72a624c73b848e847aec28cbd858e2bc2d9cabc216c"
+      }
+    }
+  }
+]

@@ -1,0 +1,37 @@
+import FloorBoundsPort
+import Lean.Util.CollectAxioms
+open Lean Elab Command
+partial def exactDependencyClosure (env : Environment) (todo : List Name) (seen : NameSet := {}) : NameSet :=
+  match todo with
+  | [] => seen
+  | n::rest =>
+    if seen.contains n then exactDependencyClosure env rest seen
+    else
+      let next := match env.find? n with
+        | none => []
+        | some c => c.type.getUsedConstants.toList ++ ((c.value? (allowOpaque := true)).map (fun v => v.getUsedConstants.toList)).getD []
+      exactDependencyClosure env (next ++ rest) (seen.insert n)
+run_cmd liftTermElabM do
+  let env ← getEnv
+  let source := `Nat.floor_eq_iff'
+  unless source.toString == "Nat.floor_eq_iff'" do throwError "exact source identity mismatch"
+  let proof := `Peanlib.CloudFloorBounds.floorEqIff'
+  let some (.thmInfo raw) := env.find? source | throwError "actual source missing"
+  let some (.thmInfo clean) := env.find? proof | throwError "saved theorem missing"
+  let closure := exactDependencyClosure env [proof]
+  for forbidden in [`Nat.one_le_floor_iff,`Nat.floor_pos,`Nat.floor_eq_zero,`Nat.floor_eq_iff',`Nat.sub_one_lt_floor,`Nat.self_sub_floor_lt_one,`Nat.zero_le_self_sub_floor,`Nat.abs_sub_floor_le,`Nat.abs_floor_sub_le,`Nat.abs_sub_ceil_le,`Nat.abs_ceil_sub_le] do
+    if closure.contains forbidden then throwError "opaque-inclusive original source proof used"
+  for n in [`Replay.verified,`Replay.exportedNegative] do
+    unless closure.contains n do throwError "actual PA root missing"
+  unless (← collectAxioms proof).isEmpty do throwError "saved proof has axioms"
+  let mut rawDeps : Array String := #[]
+  for c in raw.type.getUsedConstants do
+    for ax in ← collectAxioms c do
+      unless rawDeps.contains ax.toString do rawDeps := rawDeps.push ax.toString
+  let lv := raw.levelParams.map Level.param
+  unless raw.levelParams.length == clean.levelParams.length do throwError "universe arity changed"
+  let .ok true := Kernel.isDefEq env {} raw.type (clean.type.instantiateLevelParams clean.levelParams lv) | throwError "kernel rejected actual source conversion"
+  unless rawDeps == #["propext"] do throwError "unexpected raw dependencies"
+  IO.println (toJson rawDeps).compress
+  let .ok _ := Kernel.check env {} (Expr.letE `checked raw.type (mkConst proof lv) (.bvar 0) false) | throwError "fresh normalized typed assignment rejected"
+#print axioms Peanlib.CloudFloorBounds.floorEqIff'
