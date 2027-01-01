@@ -1,0 +1,827 @@
+[
+  {
+    "source": "Module.End.pow_apply",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-linear-end-iteration",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (f:Module.End R M) (n:Nat) (m:M), app (powCF f n) m=(app f)^[n] m",
+    "arithmeticStatement": "The PA-certified finite induction constructs endomorphism powers from the actual linear-map composition data, carries injectivity/surjectivity and zero mapping through bounded iterations, and transports semilinear commutation through powers. Native compositions and powers are definitionally normalized without function extensionality; all original arbitrary ring and module hypotheses retained.",
+    "bridge": "Peanlib.CloudLinearEnd.powApply",
+    "bridgeFile": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+    "bridgeSHA256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudLinearEnd.powApply",
+        "comparison_path": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+        "comparison_sha256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+        "fresh_import_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-00.lean",
+        "fresh_import_sha256": "113400e471cd4dc7131f350070bb9e640853a251fe6916b734ce6c11ef4c2467",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (f:Module.End R M) (n:Nat) (m:M), app (powCF f n) m=(app f)^[n] m",
+        "fresh_import_report_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-00.stock.log",
+        "fresh_import_report_sha256": "cb7245c0bd956ade10a4bf9e391387c54ac58674b1a518146c34517d45697b64"
+      }
+    }
+  },
+  {
+    "source": "Module.End.iterate_injective",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-linear-end-iteration",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f':Module.End R M} (h:Function.Injective (app f')), ∀ n:Nat,Function.Injective (app (powCF f' n))",
+    "arithmeticStatement": "The PA-certified finite induction constructs endomorphism powers from the actual linear-map composition data, carries injectivity/surjectivity and zero mapping through bounded iterations, and transports semilinear commutation through powers. Native compositions and powers are definitionally normalized without function extensionality; all original arbitrary ring and module hypotheses retained.",
+    "bridge": "Peanlib.CloudLinearEnd.iterInj",
+    "bridgeFile": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+    "bridgeSHA256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudLinearEnd.iterInj",
+        "comparison_path": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+        "comparison_sha256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+        "fresh_import_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-01.lean",
+        "fresh_import_sha256": "7c649010c224c5ba3cd9a668d75f92853bf7d805ff2e37cedc9c2fa5706e64cd",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f':Module.End R M} (h:Function.Injective (app f')), ∀ n:Nat,Function.Injective (app (powCF f' n))",
+        "fresh_import_report_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-01.stock.log",
+        "fresh_import_report_sha256": "7988155efae2754384c047706df749de1dca863151e229b8c688974e0db1de76"
+      }
+    }
+  },
+  {
+    "source": "Module.End.iterate_surjective",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-linear-end-iteration",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f':Module.End R M} (h:Function.Surjective (app f')), ∀ n:Nat,Function.Surjective (app (powCF f' n))",
+    "arithmeticStatement": "The PA-certified finite induction constructs endomorphism powers from the actual linear-map composition data, carries injectivity/surjectivity and zero mapping through bounded iterations, and transports semilinear commutation through powers. Native compositions and powers are definitionally normalized without function extensionality; all original arbitrary ring and module hypotheses retained.",
+    "bridge": "Peanlib.CloudLinearEnd.iterSurj",
+    "bridgeFile": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+    "bridgeSHA256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudLinearEnd.iterSurj",
+        "comparison_path": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+        "comparison_sha256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+        "fresh_import_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-02.lean",
+        "fresh_import_sha256": "3b7e4aa3384754643ed32ef64768c9be8dfcece198840c42ac6dc8694746e50d",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f':Module.End R M} (h:Function.Surjective (app f')), ∀ n:Nat,Function.Surjective (app (powCF f' n))",
+        "fresh_import_report_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-02.stock.log",
+        "fresh_import_report_sha256": "493b1038db3e6982fd63a4fe5800edf29b669b1f43418a6ec1b3e8263c3599d2"
+      }
+    }
+  },
+  {
+    "source": "Module.End.iterate_bijective",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-linear-end-iteration",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f':Module.End R M} (h:Function.Bijective (app f')), ∀ n:Nat,Function.Bijective (app (powCF f' n))",
+    "arithmeticStatement": "The PA-certified finite induction constructs endomorphism powers from the actual linear-map composition data, carries injectivity/surjectivity and zero mapping through bounded iterations, and transports semilinear commutation through powers. Native compositions and powers are definitionally normalized without function extensionality; all original arbitrary ring and module hypotheses retained.",
+    "bridge": "Peanlib.CloudLinearEnd.iterBij",
+    "bridgeFile": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+    "bridgeSHA256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudLinearEnd.iterBij",
+        "comparison_path": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+        "comparison_sha256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+        "fresh_import_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-03.lean",
+        "fresh_import_sha256": "c524e0e16d4ebd754207179436d1444ba6ae5a346a3a892547f960063413acf2",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f':Module.End R M} (h:Function.Bijective (app f')), ∀ n:Nat,Function.Bijective (app (powCF f' n))",
+        "fresh_import_report_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-03.stock.log",
+        "fresh_import_report_sha256": "d7efed29b4164ea0520c6160fa528d4844c48b7935ce3d24b5465a270b65bb1b"
+      }
+    }
+  },
+  {
+    "source": "Module.End.pow_map_zero_of_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-linear-end-iteration",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f:Module.End R M} {m:M} {k l:Nat} (hk:k≤l) (hm:app (powCF f k) m=0), app (powCF f l) m=0",
+    "arithmeticStatement": "The PA-certified finite induction constructs endomorphism powers from the actual linear-map composition data, carries injectivity/surjectivity and zero mapping through bounded iterations, and transports semilinear commutation through powers. Native compositions and powers are definitionally normalized without function extensionality; all original arbitrary ring and module hypotheses retained.",
+    "bridge": "Peanlib.CloudLinearEnd.zeroBeyond",
+    "bridgeFile": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+    "bridgeSHA256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudLinearEnd.zeroBeyond",
+        "comparison_path": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+        "comparison_sha256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+        "fresh_import_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-04.lean",
+        "fresh_import_sha256": "632376555df65aa0030ba753e0f7a83d95b9d7bf3d6166f310f43f28ac4e2b49",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f:Module.End R M} {m:M} {k l:Nat} (hk:k≤l) (hm:app (powCF f k) m=0), app (powCF f l) m=0",
+        "fresh_import_report_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-04.stock.log",
+        "fresh_import_report_sha256": "72ead92068b3fbcf30eaa0c28fd8f61cc3de2d189d021bb49c69cf7342e598b9"
+      }
+    }
+  },
+  {
+    "source": "Module.End.injective_of_iterate_injective",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-linear-end-iteration",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f':Module.End R M} {n:Nat} (hn:n≠0) (h:Function.Injective (app (powCF f' n))), Function.Injective (app f')",
+    "arithmeticStatement": "The PA-certified finite induction constructs endomorphism powers from the actual linear-map composition data, carries injectivity/surjectivity and zero mapping through bounded iterations, and transports semilinear commutation through powers. Native compositions and powers are definitionally normalized without function extensionality; all original arbitrary ring and module hypotheses retained.",
+    "bridge": "Peanlib.CloudLinearEnd.injectiveReverse",
+    "bridgeFile": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+    "bridgeSHA256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudLinearEnd.injectiveReverse",
+        "comparison_path": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+        "comparison_sha256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+        "fresh_import_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-05.lean",
+        "fresh_import_sha256": "cef65825d295b3d0d10d9adcdbddbe2e77a775246cd994b68db25fc56fc0f2b4",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f':Module.End R M} {n:Nat} (hn:n≠0) (h:Function.Injective (app (powCF f' n))), Function.Injective (app f')",
+        "fresh_import_report_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-05.stock.log",
+        "fresh_import_report_sha256": "e331fe5a9e4a56dffa6fc5704250d8d84d40fa011a23a1c55168e6de62167fcb"
+      }
+    }
+  },
+  {
+    "source": "Module.End.surjective_of_iterate_surjective",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-linear-end-iteration",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f':Module.End R M} {n:Nat} (hn:n≠0) (h:Function.Surjective (app (powCF f' n))), Function.Surjective (app f')",
+    "arithmeticStatement": "The PA-certified finite induction constructs endomorphism powers from the actual linear-map composition data, carries injectivity/surjectivity and zero mapping through bounded iterations, and transports semilinear commutation through powers. Native compositions and powers are definitionally normalized without function extensionality; all original arbitrary ring and module hypotheses retained.",
+    "bridge": "Peanlib.CloudLinearEnd.surjectiveReverse",
+    "bridgeFile": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+    "bridgeSHA256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudLinearEnd.surjectiveReverse",
+        "comparison_path": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+        "comparison_sha256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+        "fresh_import_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-06.lean",
+        "fresh_import_sha256": "e11e0d1305841ecbf3a53d1309e28b4578f107db74643eca0ef68db0406fbfb4",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f':Module.End R M} {n:Nat} (hn:n≠0) (h:Function.Surjective (app (powCF f' n))), Function.Surjective (app f')",
+        "fresh_import_report_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-06.stock.log",
+        "fresh_import_report_sha256": "ab250cefe841bb9183a7f777f4a0399b5ea7f3d9420d9dffffb122fe00a27e6a"
+      }
+    }
+  },
+  {
+    "source": "Module.End.id_pow",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-linear-end-iteration",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (n:Nat), powCF (LinearMap.id:Module.End R M) n=LinearMap.id",
+    "arithmeticStatement": "The PA-certified finite induction constructs endomorphism powers from the actual linear-map composition data, carries injectivity/surjectivity and zero mapping through bounded iterations, and transports semilinear commutation through powers. Native compositions and powers are definitionally normalized without function extensionality; all original arbitrary ring and module hypotheses retained.",
+    "bridge": "Peanlib.CloudLinearEnd.idPow",
+    "bridgeFile": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+    "bridgeSHA256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudLinearEnd.idPow",
+        "comparison_path": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+        "comparison_sha256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+        "fresh_import_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-07.lean",
+        "fresh_import_sha256": "4c0335080f322076a0a2a2fa0a94d341d4420f695fb158ef7f331f5d9c411d5e",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (n:Nat), powCF (LinearMap.id:Module.End R M) n=LinearMap.id",
+        "fresh_import_report_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-07.stock.log",
+        "fresh_import_report_sha256": "9e55bb38d28bf06ccbb731c6745d015fd25fc2a30638b1dbc59c46726874b8db"
+      }
+    }
+  },
+  {
+    "source": "Module.End.coe_pow",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-linear-end-iteration",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (f:Module.End R M) (n:Nat), app (powCF f n)=(app f)^[n]",
+    "arithmeticStatement": "The PA-certified finite induction constructs endomorphism powers from the actual linear-map composition data, carries injectivity/surjectivity and zero mapping through bounded iterations, and transports semilinear commutation through powers. Native compositions and powers are definitionally normalized without function extensionality; all original arbitrary ring and module hypotheses retained.",
+    "bridge": "Peanlib.CloudLinearEnd.coePow",
+    "bridgeFile": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+    "bridgeSHA256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudLinearEnd.coePow",
+        "comparison_path": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+        "comparison_sha256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+        "fresh_import_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-08.lean",
+        "fresh_import_sha256": "c9a9dee353a307da584422b880dc45ef9afca4f042b5e5669230aefb7cde1aa6",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (f:Module.End R M) (n:Nat), app (powCF f n)=(app f)^[n]",
+        "fresh_import_report_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-08.stock.log",
+        "fresh_import_report_sha256": "86909ec92c0bae6192ab94d3179eb8fff11efe514fb532fc9e58c85eb76bebae"
+      }
+    }
+  },
+  {
+    "source": "Module.End.iterate_succ'",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-linear-end-iteration",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {f':Module.End R M} (n:Nat), powCF f' (n+1)=cleanComp f' (powCF f' n)",
+    "arithmeticStatement": "The PA-certified finite induction constructs endomorphism powers from the actual linear-map composition data, carries injectivity/surjectivity and zero mapping through bounded iterations, and transports semilinear commutation through powers. Native compositions and powers are definitionally normalized without function extensionality; all original arbitrary ring and module hypotheses retained.",
+    "bridge": "Peanlib.CloudLinearEnd.iterateSuccLeft",
+    "bridgeFile": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+    "bridgeSHA256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudLinearEnd.iterateSuccLeft",
+        "comparison_path": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+        "comparison_sha256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+        "fresh_import_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-09.lean",
+        "fresh_import_sha256": "f3d2700fed4049d8b47bcf3b35d7b30a26cee436b1783250fba62fe12e856908",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {f':Module.End R M} (n:Nat), powCF f' (n+1)=cleanComp f' (powCF f' n)",
+        "fresh_import_report_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-09.stock.log",
+        "fresh_import_report_sha256": "10efac9d35fd07ef741710e636b3185346794f6d214464f436991e0aaa27a9fa"
+      }
+    }
+  },
+  {
+    "source": "Module.End.commute_pow_left_of_commute",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-linear-end-iteration",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {R':Type uR} {S':Type uS} {M':Type uM} {N':Type uN}\n    [Semiring R'] [AddCommMonoid M'] [Module R' M']\n    [Semiring S'] [AddCommMonoid N'] [Module S' N'] {σ:R'→+*S'}\n    {f:M'→ₛₗ[σ] N'} {g:Module.End R' M'} {g₂:Module.End S' N'}\n    (h:leftComp g₂ f=rightComp f g) (k:Nat), leftComp (powCF g₂ k) f=rightComp f (powCF g k)",
+    "arithmeticStatement": "The PA-certified finite induction constructs endomorphism powers from the actual linear-map composition data, carries injectivity/surjectivity and zero mapping through bounded iterations, and transports semilinear commutation through powers. Native compositions and powers are definitionally normalized without function extensionality; all original arbitrary ring and module hypotheses retained.",
+    "bridge": "Peanlib.CloudLinearEnd.commuteIterate",
+    "bridgeFile": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+    "bridgeSHA256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudLinearEnd.commuteIterate",
+        "comparison_path": "survey/cloud-linear-end-iteration-exact/LinearEndPort.lean",
+        "comparison_sha256": "66776d6fc72647dd3fbbae47fa0d863603121dc4f628973aae15a9973dc8b2d0",
+        "fresh_import_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-10.lean",
+        "fresh_import_sha256": "711129c0c20820d9e78f1da2ac32cec0b36be3bfe34d7205732d9a7591b4b1c9",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {R':Type uR} {S':Type uS} {M':Type uM} {N':Type uN}\n    [Semiring R'] [AddCommMonoid M'] [Module R' M']\n    [Semiring S'] [AddCommMonoid N'] [Module S' N'] {σ:R'→+*S'}\n    {f:M'→ₛₗ[σ] N'} {g:Module.End R' M'} {g₂:Module.End S' N'}\n    (h:leftComp g₂ f=rightComp f g) (k:Nat), leftComp (powCF g₂ k) f=rightComp f (powCF g k)",
+        "fresh_import_report_path": "survey/cloud-linear-end-iteration-exact/Final-Gate-10.stock.log",
+        "fresh_import_report_sha256": "9cb0c494d223de9fb872cbe248db278ee0ae6b3955c4b017dc0e7939fb320bc9"
+      }
+    }
+  }
+]
