@@ -1,0 +1,1055 @@
+[
+  {
+    "source": "preNormEDS_even",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-elliptic-recurrence-doubling-divisibility",
+    "arithmeticStatement": "Full signed native recurrence and doubling divisibility witnesses retaining arbitrary given commutative ring and all parameters. Actual PA even and odd quotient roots support natural recurrence; signed index arithmetic and ring negation prove all signed cases and the 2-complement product identities. Direct supplied ring algebra yields a constructive divisibility witness. No original source proof, extra premise, or function extensionality.",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (b c d:R)(m:Int), preNormIntCF b c d (2*m) =\n    preNormIntCF b c d (m-1)^2 * preNormIntCF b c d m * preNormIntCF b c d (m+2) -\n      preNormIntCF b c d (m-2) * preNormIntCF b c d m * preNormIntCF b c d (m+1)^2",
+    "bridge": "Peanlib.EDSRec.exactPreEvenSigned",
+    "bridgeFile": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/SignedRecPort.lean",
+    "bridgeSHA256": "5f89c36ea75941bb7ae56f2968c911a1f80ec75122b4e9f71d0539857b145da0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "replays/nat_two_mul_div_two_of_even.lean",
+        "sha256": "dcdd8b93e511d14c48c827311d8b5c84266f0ad319cb585202907b6ffbac28f2",
+        "axioms": []
+      },
+      {
+        "path": "replays/nat_two_mul_div_two_add_one_of_odd.lean",
+        "sha256": "1e276feca6fec7750578cc66618e5ed766ffe1867023e0742a30d11e10bab846",
+        "axioms": []
+      },
+      {
+        "path": "survey/rat-padic-norm-basic-exact/prior/RatValReplay.lean",
+        "sha256": "17249cc86c1ebd1216aaa558329fc9edcbe72ffbccf0aca1eb427a66a9d96244",
+        "axioms": []
+      },
+      {
+        "path": "survey/rat-padic-norm-basic-exact/prior/GraphBridge.lean",
+        "sha256": "e9ea2187edbed69c5ee20dfe81464410df46cc21badee6e6960ba499e8daa223",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/CleanRec.lean",
+        "sha256": "70a37ca90dd3d0c7d5159177bdc63bede006b5017d0fde43e9dd0f963bb8229b",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/OddHalfReplay.lean",
+        "sha256": "e7cd193a483df1dd5e2a1a09c3ea9387e3978b5c88792139208615dc840a4ae5",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/RecurrencePort.lean",
+        "sha256": "60ee189b226ff0398a93a32cf5d7f4ce3d1ff16c1fcf7fbf538b88a1c02a441f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapRecurrencePort.lean",
+        "sha256": "9ab53036dcf49ffd65c4cc9884e80741e89dfd165eee8e150b3d5fcc44da8039",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapIntPilot.lean",
+        "sha256": "8696b0179441123b98713b31cbd5a98aeb3638bb2feaaf99de3229657d1f61cc",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapNormPort.lean",
+        "sha256": "16f371da2d407443b9a99812cfbc86098840ecb8ebf248b856df89e09a6f2ed1",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "evidence/nat_two_mul_div_two_of_even.json",
+      "task_path": "tasks/nat_two_mul_div_two_of_even.json",
+      "proof_path": "proofs/nat_two_mul_div_two_of_even.json",
+      "replay_path": "replays/nat_two_mul_div_two_of_even.lean",
+      "task_sha256": "cf6abe97a5929ba7dce6f4cffdc8fe4b270a4f013618c89e6059c7624a57e4b6",
+      "proof_sha256": "1e3350a3f17e992f8fd86cf31ccdeceadf55b99f9cace1e5415f08d7b74cf368",
+      "replay_sha256": "dcdd8b93e511d14c48c827311d8b5c84266f0ad319cb585202907b6ffbac28f2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "supporting_pa_certificates": [
+        {
+          "evidence_path": "evidence/nat_two_mul_div_two_add_one_of_odd.json",
+          "task_path": "tasks/nat_two_mul_div_two_add_one_of_odd.json",
+          "proof_path": "proofs/nat_two_mul_div_two_add_one_of_odd.json",
+          "replay_path": "replays/nat_two_mul_div_two_add_one_of_odd.lean",
+          "sha256": {
+            "task": "c64188d151b00253cfed6589271627df96b90d34a2fe36744f16eb5db26153a4",
+            "proof": "7c01fae310f809a460d825de0cc4e20d1e39d6af23c49a585ab4e615a8684051",
+            "emit": "f23d2648b087fe9b6a0f01e6436bd83addf1ada4a3b2a82f3a058c4634a7aadd",
+            "replay": "1e276feca6fec7750578cc66618e5ed766ffe1867023e0742a30d11e10bab846"
+          }
+        }
+      ],
+      "exact_import": {
+        "theorem": "Peanlib.EDSRec.exactPreEvenSigned",
+        "comparison_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/SignedRecPort.lean",
+        "comparison_sha256": "5f89c36ea75941bb7ae56f2968c911a1f80ec75122b4e9f71d0539857b145da0",
+        "fresh_import_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/Final-Gate-00.lean",
+        "fresh_import_sha256": "1f959a303f4c94ea3c416f8b275c9e826570872c94657720b8db48caae2e2d4a",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (b c d:R)(m:Int), preNormIntCF b c d (2*m) =\n    preNormIntCF b c d (m-1)^2 * preNormIntCF b c d m * preNormIntCF b c d (m+2) -\n      preNormIntCF b c d (m-2) * preNormIntCF b c d m * preNormIntCF b c d (m+1)^2",
+        "fresh_import_report_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/Final-Gate-00.stock.log",
+        "fresh_import_report_sha256": "9e563300d21948b159749e5d5d5d313ee9c072a5c3b95f1f89b01e7bb712df5c"
+      }
+    }
+  },
+  {
+    "source": "preNormEDS_odd",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-elliptic-recurrence-doubling-divisibility",
+    "arithmeticStatement": "Full signed native recurrence and doubling divisibility witnesses retaining arbitrary given commutative ring and all parameters. Actual PA even and odd quotient roots support natural recurrence; signed index arithmetic and ring negation prove all signed cases and the 2-complement product identities. Direct supplied ring algebra yields a constructive divisibility witness. No original source proof, extra premise, or function extensionality.",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (b c d:R)(m:Int), preNormIntCF b c d (2*m+1) =\n    preNormIntCF b c d (m+2)*preNormIntCF b c d m^3*(if Even m then b else 1) -\n      preNormIntCF b c d (m-1)*preNormIntCF b c d (m+1)^3*(if Even m then 1 else b)",
+    "bridge": "Peanlib.EDSRec.exactPreOddSigned",
+    "bridgeFile": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/SignedRecPort.lean",
+    "bridgeSHA256": "5f89c36ea75941bb7ae56f2968c911a1f80ec75122b4e9f71d0539857b145da0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "replays/nat_two_mul_div_two_of_even.lean",
+        "sha256": "dcdd8b93e511d14c48c827311d8b5c84266f0ad319cb585202907b6ffbac28f2",
+        "axioms": []
+      },
+      {
+        "path": "replays/nat_two_mul_div_two_add_one_of_odd.lean",
+        "sha256": "1e276feca6fec7750578cc66618e5ed766ffe1867023e0742a30d11e10bab846",
+        "axioms": []
+      },
+      {
+        "path": "survey/rat-padic-norm-basic-exact/prior/RatValReplay.lean",
+        "sha256": "17249cc86c1ebd1216aaa558329fc9edcbe72ffbccf0aca1eb427a66a9d96244",
+        "axioms": []
+      },
+      {
+        "path": "survey/rat-padic-norm-basic-exact/prior/GraphBridge.lean",
+        "sha256": "e9ea2187edbed69c5ee20dfe81464410df46cc21badee6e6960ba499e8daa223",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/CleanRec.lean",
+        "sha256": "70a37ca90dd3d0c7d5159177bdc63bede006b5017d0fde43e9dd0f963bb8229b",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/OddHalfReplay.lean",
+        "sha256": "e7cd193a483df1dd5e2a1a09c3ea9387e3978b5c88792139208615dc840a4ae5",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/RecurrencePort.lean",
+        "sha256": "60ee189b226ff0398a93a32cf5d7f4ce3d1ff16c1fcf7fbf538b88a1c02a441f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapRecurrencePort.lean",
+        "sha256": "9ab53036dcf49ffd65c4cc9884e80741e89dfd165eee8e150b3d5fcc44da8039",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapIntPilot.lean",
+        "sha256": "8696b0179441123b98713b31cbd5a98aeb3638bb2feaaf99de3229657d1f61cc",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapNormPort.lean",
+        "sha256": "16f371da2d407443b9a99812cfbc86098840ecb8ebf248b856df89e09a6f2ed1",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "evidence/nat_two_mul_div_two_of_even.json",
+      "task_path": "tasks/nat_two_mul_div_two_of_even.json",
+      "proof_path": "proofs/nat_two_mul_div_two_of_even.json",
+      "replay_path": "replays/nat_two_mul_div_two_of_even.lean",
+      "task_sha256": "cf6abe97a5929ba7dce6f4cffdc8fe4b270a4f013618c89e6059c7624a57e4b6",
+      "proof_sha256": "1e3350a3f17e992f8fd86cf31ccdeceadf55b99f9cace1e5415f08d7b74cf368",
+      "replay_sha256": "dcdd8b93e511d14c48c827311d8b5c84266f0ad319cb585202907b6ffbac28f2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "supporting_pa_certificates": [
+        {
+          "evidence_path": "evidence/nat_two_mul_div_two_add_one_of_odd.json",
+          "task_path": "tasks/nat_two_mul_div_two_add_one_of_odd.json",
+          "proof_path": "proofs/nat_two_mul_div_two_add_one_of_odd.json",
+          "replay_path": "replays/nat_two_mul_div_two_add_one_of_odd.lean",
+          "sha256": {
+            "task": "c64188d151b00253cfed6589271627df96b90d34a2fe36744f16eb5db26153a4",
+            "proof": "7c01fae310f809a460d825de0cc4e20d1e39d6af23c49a585ab4e615a8684051",
+            "emit": "f23d2648b087fe9b6a0f01e6436bd83addf1ada4a3b2a82f3a058c4634a7aadd",
+            "replay": "1e276feca6fec7750578cc66618e5ed766ffe1867023e0742a30d11e10bab846"
+          }
+        }
+      ],
+      "exact_import": {
+        "theorem": "Peanlib.EDSRec.exactPreOddSigned",
+        "comparison_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/SignedRecPort.lean",
+        "comparison_sha256": "5f89c36ea75941bb7ae56f2968c911a1f80ec75122b4e9f71d0539857b145da0",
+        "fresh_import_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/Final-Gate-01.lean",
+        "fresh_import_sha256": "480626b28567d67cdc05dcbd47d93cb408987a24c6246946f928fe33f4c3dccd",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (b c d:R)(m:Int), preNormIntCF b c d (2*m+1) =\n    preNormIntCF b c d (m+2)*preNormIntCF b c d m^3*(if Even m then b else 1) -\n      preNormIntCF b c d (m-1)*preNormIntCF b c d (m+1)^3*(if Even m then 1 else b)",
+        "fresh_import_report_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/Final-Gate-01.stock.log",
+        "fresh_import_report_sha256": "0b4ded903b643bfd03b541b940aa4184110ac3b39df450e7df0a2b565006b618"
+      }
+    }
+  },
+  {
+    "source": "preNormEDS_mul_complEDS₂",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-elliptic-recurrence-doubling-divisibility",
+    "arithmeticStatement": "Full signed native recurrence and doubling divisibility witnesses retaining arbitrary given commutative ring and all parameters. Actual PA even and odd quotient roots support natural recurrence; signed index arithmetic and ring negation prove all signed cases and the 2-complement product identities. Direct supplied ring algebra yields a constructive divisibility witness. No original source proof, extra premise, or function extensionality.",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (b c d:R)(k:Int), preNormIntCF (b^4) c d k * complTwoCF b c d k =\n      preNormIntCF (b^4) c d (2*k)*(if Even k then 1 else b)",
+    "bridge": "Peanlib.EDSRec.exactPreMulCompl",
+    "bridgeFile": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/NormDvdPort.lean",
+    "bridgeSHA256": "a27a41043d6e3c7faa107f9f3cb127d47dcfb510979d8fec590a9e84d78b145e",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "replays/nat_two_mul_div_two_of_even.lean",
+        "sha256": "dcdd8b93e511d14c48c827311d8b5c84266f0ad319cb585202907b6ffbac28f2",
+        "axioms": []
+      },
+      {
+        "path": "replays/nat_two_mul_div_two_add_one_of_odd.lean",
+        "sha256": "1e276feca6fec7750578cc66618e5ed766ffe1867023e0742a30d11e10bab846",
+        "axioms": []
+      },
+      {
+        "path": "survey/rat-padic-norm-basic-exact/prior/RatValReplay.lean",
+        "sha256": "17249cc86c1ebd1216aaa558329fc9edcbe72ffbccf0aca1eb427a66a9d96244",
+        "axioms": []
+      },
+      {
+        "path": "survey/rat-padic-norm-basic-exact/prior/GraphBridge.lean",
+        "sha256": "e9ea2187edbed69c5ee20dfe81464410df46cc21badee6e6960ba499e8daa223",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/CleanRec.lean",
+        "sha256": "70a37ca90dd3d0c7d5159177bdc63bede006b5017d0fde43e9dd0f963bb8229b",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/OddHalfReplay.lean",
+        "sha256": "e7cd193a483df1dd5e2a1a09c3ea9387e3978b5c88792139208615dc840a4ae5",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/RecurrencePort.lean",
+        "sha256": "60ee189b226ff0398a93a32cf5d7f4ce3d1ff16c1fcf7fbf538b88a1c02a441f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapRecurrencePort.lean",
+        "sha256": "9ab53036dcf49ffd65c4cc9884e80741e89dfd165eee8e150b3d5fcc44da8039",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapIntPilot.lean",
+        "sha256": "8696b0179441123b98713b31cbd5a98aeb3638bb2feaaf99de3229657d1f61cc",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapNormPort.lean",
+        "sha256": "16f371da2d407443b9a99812cfbc86098840ecb8ebf248b856df89e09a6f2ed1",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/SignedRecPort.lean",
+        "sha256": "5f89c36ea75941bb7ae56f2968c911a1f80ec75122b4e9f71d0539857b145da0",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "evidence/nat_two_mul_div_two_of_even.json",
+      "task_path": "tasks/nat_two_mul_div_two_of_even.json",
+      "proof_path": "proofs/nat_two_mul_div_two_of_even.json",
+      "replay_path": "replays/nat_two_mul_div_two_of_even.lean",
+      "task_sha256": "cf6abe97a5929ba7dce6f4cffdc8fe4b270a4f013618c89e6059c7624a57e4b6",
+      "proof_sha256": "1e3350a3f17e992f8fd86cf31ccdeceadf55b99f9cace1e5415f08d7b74cf368",
+      "replay_sha256": "dcdd8b93e511d14c48c827311d8b5c84266f0ad319cb585202907b6ffbac28f2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "supporting_pa_certificates": [
+        {
+          "evidence_path": "evidence/nat_two_mul_div_two_add_one_of_odd.json",
+          "task_path": "tasks/nat_two_mul_div_two_add_one_of_odd.json",
+          "proof_path": "proofs/nat_two_mul_div_two_add_one_of_odd.json",
+          "replay_path": "replays/nat_two_mul_div_two_add_one_of_odd.lean",
+          "sha256": {
+            "task": "c64188d151b00253cfed6589271627df96b90d34a2fe36744f16eb5db26153a4",
+            "proof": "7c01fae310f809a460d825de0cc4e20d1e39d6af23c49a585ab4e615a8684051",
+            "emit": "f23d2648b087fe9b6a0f01e6436bd83addf1ada4a3b2a82f3a058c4634a7aadd",
+            "replay": "1e276feca6fec7750578cc66618e5ed766ffe1867023e0742a30d11e10bab846"
+          }
+        }
+      ],
+      "exact_import": {
+        "theorem": "Peanlib.EDSRec.exactPreMulCompl",
+        "comparison_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/NormDvdPort.lean",
+        "comparison_sha256": "a27a41043d6e3c7faa107f9f3cb127d47dcfb510979d8fec590a9e84d78b145e",
+        "fresh_import_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/Final-Gate-02.lean",
+        "fresh_import_sha256": "f0cc7d6507d6d77683c4c5ec5fcfae40d5635edfaecc173e826e7a7bee892281",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (b c d:R)(k:Int), preNormIntCF (b^4) c d k * complTwoCF b c d k =\n      preNormIntCF (b^4) c d (2*k)*(if Even k then 1 else b)",
+        "fresh_import_report_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/Final-Gate-02.stock.log",
+        "fresh_import_report_sha256": "9df81c78a3c852b241e67ff712f6381f7df54a89ce919c5222012678c82ba51e"
+      }
+    }
+  },
+  {
+    "source": "normEDS_mul_complEDS₂",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-elliptic-recurrence-doubling-divisibility",
+    "arithmeticStatement": "Full signed native recurrence and doubling divisibility witnesses retaining arbitrary given commutative ring and all parameters. Actual PA even and odd quotient roots support natural recurrence; signed index arithmetic and ring negation prove all signed cases and the 2-complement product identities. Direct supplied ring algebra yields a constructive divisibility witness. No original source proof, extra premise, or function extensionality.",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (b c d:R)(k:Int), normCF b c d k*complTwoCF b c d k=normCF b c d (2*k)",
+    "bridge": "Peanlib.EDSRec.exactNormMulCompl",
+    "bridgeFile": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/NormDvdPort.lean",
+    "bridgeSHA256": "a27a41043d6e3c7faa107f9f3cb127d47dcfb510979d8fec590a9e84d78b145e",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "replays/nat_two_mul_div_two_of_even.lean",
+        "sha256": "dcdd8b93e511d14c48c827311d8b5c84266f0ad319cb585202907b6ffbac28f2",
+        "axioms": []
+      },
+      {
+        "path": "replays/nat_two_mul_div_two_add_one_of_odd.lean",
+        "sha256": "1e276feca6fec7750578cc66618e5ed766ffe1867023e0742a30d11e10bab846",
+        "axioms": []
+      },
+      {
+        "path": "survey/rat-padic-norm-basic-exact/prior/RatValReplay.lean",
+        "sha256": "17249cc86c1ebd1216aaa558329fc9edcbe72ffbccf0aca1eb427a66a9d96244",
+        "axioms": []
+      },
+      {
+        "path": "survey/rat-padic-norm-basic-exact/prior/GraphBridge.lean",
+        "sha256": "e9ea2187edbed69c5ee20dfe81464410df46cc21badee6e6960ba499e8daa223",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/CleanRec.lean",
+        "sha256": "70a37ca90dd3d0c7d5159177bdc63bede006b5017d0fde43e9dd0f963bb8229b",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/OddHalfReplay.lean",
+        "sha256": "e7cd193a483df1dd5e2a1a09c3ea9387e3978b5c88792139208615dc840a4ae5",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/RecurrencePort.lean",
+        "sha256": "60ee189b226ff0398a93a32cf5d7f4ce3d1ff16c1fcf7fbf538b88a1c02a441f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapRecurrencePort.lean",
+        "sha256": "9ab53036dcf49ffd65c4cc9884e80741e89dfd165eee8e150b3d5fcc44da8039",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapIntPilot.lean",
+        "sha256": "8696b0179441123b98713b31cbd5a98aeb3638bb2feaaf99de3229657d1f61cc",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapNormPort.lean",
+        "sha256": "16f371da2d407443b9a99812cfbc86098840ecb8ebf248b856df89e09a6f2ed1",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/SignedRecPort.lean",
+        "sha256": "5f89c36ea75941bb7ae56f2968c911a1f80ec75122b4e9f71d0539857b145da0",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "evidence/nat_two_mul_div_two_of_even.json",
+      "task_path": "tasks/nat_two_mul_div_two_of_even.json",
+      "proof_path": "proofs/nat_two_mul_div_two_of_even.json",
+      "replay_path": "replays/nat_two_mul_div_two_of_even.lean",
+      "task_sha256": "cf6abe97a5929ba7dce6f4cffdc8fe4b270a4f013618c89e6059c7624a57e4b6",
+      "proof_sha256": "1e3350a3f17e992f8fd86cf31ccdeceadf55b99f9cace1e5415f08d7b74cf368",
+      "replay_sha256": "dcdd8b93e511d14c48c827311d8b5c84266f0ad319cb585202907b6ffbac28f2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "supporting_pa_certificates": [
+        {
+          "evidence_path": "evidence/nat_two_mul_div_two_add_one_of_odd.json",
+          "task_path": "tasks/nat_two_mul_div_two_add_one_of_odd.json",
+          "proof_path": "proofs/nat_two_mul_div_two_add_one_of_odd.json",
+          "replay_path": "replays/nat_two_mul_div_two_add_one_of_odd.lean",
+          "sha256": {
+            "task": "c64188d151b00253cfed6589271627df96b90d34a2fe36744f16eb5db26153a4",
+            "proof": "7c01fae310f809a460d825de0cc4e20d1e39d6af23c49a585ab4e615a8684051",
+            "emit": "f23d2648b087fe9b6a0f01e6436bd83addf1ada4a3b2a82f3a058c4634a7aadd",
+            "replay": "1e276feca6fec7750578cc66618e5ed766ffe1867023e0742a30d11e10bab846"
+          }
+        }
+      ],
+      "exact_import": {
+        "theorem": "Peanlib.EDSRec.exactNormMulCompl",
+        "comparison_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/NormDvdPort.lean",
+        "comparison_sha256": "a27a41043d6e3c7faa107f9f3cb127d47dcfb510979d8fec590a9e84d78b145e",
+        "fresh_import_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/Final-Gate-03.lean",
+        "fresh_import_sha256": "66ab0645e23849e375a0ecfd72192280fe95b931580b4713da62aa4b0f92af11",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (b c d:R)(k:Int), normCF b c d k*complTwoCF b c d k=normCF b c d (2*k)",
+        "fresh_import_report_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/Final-Gate-03.stock.log",
+        "fresh_import_report_sha256": "4c0026b3effecc336db528444adc1838646fe95872c0c358bef66a24e3d0703c"
+      }
+    }
+  },
+  {
+    "source": "normEDS_dvd_normEDS_two_mul",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-elliptic-recurrence-doubling-divisibility",
+    "arithmeticStatement": "Full signed native recurrence and doubling divisibility witnesses retaining arbitrary given commutative ring and all parameters. Actual PA even and odd quotient roots support natural recurrence; signed index arithmetic and ring negation prove all signed cases and the 2-complement product identities. Direct supplied ring algebra yields a constructive divisibility witness. No original source proof, extra premise, or function extensionality.",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (b c d:R)(k:Int), normCF b c d k ∣ normCF b c d (2*k)",
+    "bridge": "Peanlib.EDSRec.exactNormDvdDouble",
+    "bridgeFile": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/NormDvdPort.lean",
+    "bridgeSHA256": "a27a41043d6e3c7faa107f9f3cb127d47dcfb510979d8fec590a9e84d78b145e",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "replays/nat_two_mul_div_two_of_even.lean",
+        "sha256": "dcdd8b93e511d14c48c827311d8b5c84266f0ad319cb585202907b6ffbac28f2",
+        "axioms": []
+      },
+      {
+        "path": "replays/nat_two_mul_div_two_add_one_of_odd.lean",
+        "sha256": "1e276feca6fec7750578cc66618e5ed766ffe1867023e0742a30d11e10bab846",
+        "axioms": []
+      },
+      {
+        "path": "survey/rat-padic-norm-basic-exact/prior/RatValReplay.lean",
+        "sha256": "17249cc86c1ebd1216aaa558329fc9edcbe72ffbccf0aca1eb427a66a9d96244",
+        "axioms": []
+      },
+      {
+        "path": "survey/rat-padic-norm-basic-exact/prior/GraphBridge.lean",
+        "sha256": "e9ea2187edbed69c5ee20dfe81464410df46cc21badee6e6960ba499e8daa223",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/CleanRec.lean",
+        "sha256": "70a37ca90dd3d0c7d5159177bdc63bede006b5017d0fde43e9dd0f963bb8229b",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/OddHalfReplay.lean",
+        "sha256": "e7cd193a483df1dd5e2a1a09c3ea9387e3978b5c88792139208615dc840a4ae5",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/RecurrencePort.lean",
+        "sha256": "60ee189b226ff0398a93a32cf5d7f4ce3d1ff16c1fcf7fbf538b88a1c02a441f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapRecurrencePort.lean",
+        "sha256": "9ab53036dcf49ffd65c4cc9884e80741e89dfd165eee8e150b3d5fcc44da8039",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapIntPilot.lean",
+        "sha256": "8696b0179441123b98713b31cbd5a98aeb3638bb2feaaf99de3229657d1f61cc",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapNormPort.lean",
+        "sha256": "16f371da2d407443b9a99812cfbc86098840ecb8ebf248b856df89e09a6f2ed1",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/SignedRecPort.lean",
+        "sha256": "5f89c36ea75941bb7ae56f2968c911a1f80ec75122b4e9f71d0539857b145da0",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "evidence/nat_two_mul_div_two_of_even.json",
+      "task_path": "tasks/nat_two_mul_div_two_of_even.json",
+      "proof_path": "proofs/nat_two_mul_div_two_of_even.json",
+      "replay_path": "replays/nat_two_mul_div_two_of_even.lean",
+      "task_sha256": "cf6abe97a5929ba7dce6f4cffdc8fe4b270a4f013618c89e6059c7624a57e4b6",
+      "proof_sha256": "1e3350a3f17e992f8fd86cf31ccdeceadf55b99f9cace1e5415f08d7b74cf368",
+      "replay_sha256": "dcdd8b93e511d14c48c827311d8b5c84266f0ad319cb585202907b6ffbac28f2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "supporting_pa_certificates": [
+        {
+          "evidence_path": "evidence/nat_two_mul_div_two_add_one_of_odd.json",
+          "task_path": "tasks/nat_two_mul_div_two_add_one_of_odd.json",
+          "proof_path": "proofs/nat_two_mul_div_two_add_one_of_odd.json",
+          "replay_path": "replays/nat_two_mul_div_two_add_one_of_odd.lean",
+          "sha256": {
+            "task": "c64188d151b00253cfed6589271627df96b90d34a2fe36744f16eb5db26153a4",
+            "proof": "7c01fae310f809a460d825de0cc4e20d1e39d6af23c49a585ab4e615a8684051",
+            "emit": "f23d2648b087fe9b6a0f01e6436bd83addf1ada4a3b2a82f3a058c4634a7aadd",
+            "replay": "1e276feca6fec7750578cc66618e5ed766ffe1867023e0742a30d11e10bab846"
+          }
+        }
+      ],
+      "exact_import": {
+        "theorem": "Peanlib.EDSRec.exactNormDvdDouble",
+        "comparison_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/NormDvdPort.lean",
+        "comparison_sha256": "a27a41043d6e3c7faa107f9f3cb127d47dcfb510979d8fec590a9e84d78b145e",
+        "fresh_import_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/Final-Gate-04.lean",
+        "fresh_import_sha256": "fe56bebbb740d238f0edc33c763b8dde1a776e445b760be88d12e195f06cb252",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (b c d:R)(k:Int), normCF b c d k ∣ normCF b c d (2*k)",
+        "fresh_import_report_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/Final-Gate-04.stock.log",
+        "fresh_import_report_sha256": "0a0325b3b0a5630a9b5a0f322adc502d27a6b1488e814ca3764887ad046a806f"
+      }
+    }
+  },
+  {
+    "source": "complEDS₂_mul_b",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-elliptic-recurrence-doubling-divisibility",
+    "arithmeticStatement": "Full signed native recurrence and doubling divisibility witnesses retaining arbitrary given commutative ring and all parameters. Actual PA even and odd quotient roots support natural recurrence; signed index arithmetic and ring negation prove all signed cases and the 2-complement product identities. Direct supplied ring algebra yields a constructive divisibility witness. No original source proof, extra premise, or function extensionality.",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (b c d:R)(k:Int), complTwoCF b c d k*b =\n      normCF b c d (k-1)^2*normCF b c d (k+2) -\n        normCF b c d (k-2)*normCF b c d (k+1)^2",
+    "bridge": "Peanlib.EDSRec.exactComplMulB",
+    "bridgeFile": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/NormParityPort.lean",
+    "bridgeSHA256": "aab354393e341840704286f3de33d155a9096f7b0af4111314a63c37c7a2eae0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "replays/nat_two_mul_div_two_of_even.lean",
+        "sha256": "dcdd8b93e511d14c48c827311d8b5c84266f0ad319cb585202907b6ffbac28f2",
+        "axioms": []
+      },
+      {
+        "path": "replays/nat_two_mul_div_two_add_one_of_odd.lean",
+        "sha256": "1e276feca6fec7750578cc66618e5ed766ffe1867023e0742a30d11e10bab846",
+        "axioms": []
+      },
+      {
+        "path": "survey/rat-padic-norm-basic-exact/prior/RatValReplay.lean",
+        "sha256": "17249cc86c1ebd1216aaa558329fc9edcbe72ffbccf0aca1eb427a66a9d96244",
+        "axioms": []
+      },
+      {
+        "path": "survey/rat-padic-norm-basic-exact/prior/GraphBridge.lean",
+        "sha256": "e9ea2187edbed69c5ee20dfe81464410df46cc21badee6e6960ba499e8daa223",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/CleanRec.lean",
+        "sha256": "70a37ca90dd3d0c7d5159177bdc63bede006b5017d0fde43e9dd0f963bb8229b",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/OddHalfReplay.lean",
+        "sha256": "e7cd193a483df1dd5e2a1a09c3ea9387e3978b5c88792139208615dc840a4ae5",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/RecurrencePort.lean",
+        "sha256": "60ee189b226ff0398a93a32cf5d7f4ce3d1ff16c1fcf7fbf538b88a1c02a441f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapRecurrencePort.lean",
+        "sha256": "9ab53036dcf49ffd65c4cc9884e80741e89dfd165eee8e150b3d5fcc44da8039",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapIntPilot.lean",
+        "sha256": "8696b0179441123b98713b31cbd5a98aeb3638bb2feaaf99de3229657d1f61cc",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapNormPort.lean",
+        "sha256": "16f371da2d407443b9a99812cfbc86098840ecb8ebf248b856df89e09a6f2ed1",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/SignedRecPort.lean",
+        "sha256": "5f89c36ea75941bb7ae56f2968c911a1f80ec75122b4e9f71d0539857b145da0",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/NormDvdPort.lean",
+        "sha256": "a27a41043d6e3c7faa107f9f3cb127d47dcfb510979d8fec590a9e84d78b145e",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "evidence/nat_two_mul_div_two_of_even.json",
+      "task_path": "tasks/nat_two_mul_div_two_of_even.json",
+      "proof_path": "proofs/nat_two_mul_div_two_of_even.json",
+      "replay_path": "replays/nat_two_mul_div_two_of_even.lean",
+      "task_sha256": "cf6abe97a5929ba7dce6f4cffdc8fe4b270a4f013618c89e6059c7624a57e4b6",
+      "proof_sha256": "1e3350a3f17e992f8fd86cf31ccdeceadf55b99f9cace1e5415f08d7b74cf368",
+      "replay_sha256": "dcdd8b93e511d14c48c827311d8b5c84266f0ad319cb585202907b6ffbac28f2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "supporting_pa_certificates": [
+        {
+          "evidence_path": "evidence/nat_two_mul_div_two_add_one_of_odd.json",
+          "task_path": "tasks/nat_two_mul_div_two_add_one_of_odd.json",
+          "proof_path": "proofs/nat_two_mul_div_two_add_one_of_odd.json",
+          "replay_path": "replays/nat_two_mul_div_two_add_one_of_odd.lean",
+          "sha256": {
+            "task": "c64188d151b00253cfed6589271627df96b90d34a2fe36744f16eb5db26153a4",
+            "proof": "7c01fae310f809a460d825de0cc4e20d1e39d6af23c49a585ab4e615a8684051",
+            "emit": "f23d2648b087fe9b6a0f01e6436bd83addf1ada4a3b2a82f3a058c4634a7aadd",
+            "replay": "1e276feca6fec7750578cc66618e5ed766ffe1867023e0742a30d11e10bab846"
+          }
+        }
+      ],
+      "exact_import": {
+        "theorem": "Peanlib.EDSRec.exactComplMulB",
+        "comparison_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/NormParityPort.lean",
+        "comparison_sha256": "aab354393e341840704286f3de33d155a9096f7b0af4111314a63c37c7a2eae0",
+        "fresh_import_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/Final-Gate-05.lean",
+        "fresh_import_sha256": "6eff58466c18d7ca18ebf5754041710b858f9ce9aa578ec32e777734a1a395e4",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (b c d:R)(k:Int), complTwoCF b c d k*b =\n      normCF b c d (k-1)^2*normCF b c d (k+2) -\n        normCF b c d (k-2)*normCF b c d (k+1)^2",
+        "fresh_import_report_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/Final-Gate-05.stock.log",
+        "fresh_import_report_sha256": "4b2f97a0dceddd22070b4f8ab43f9f43186e616513fa2341b3a61a9a22cf4c4d"
+      }
+    }
+  },
+  {
+    "source": "normEDS_even",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-elliptic-recurrence-doubling-divisibility",
+    "arithmeticStatement": "Full signed native recurrence and doubling divisibility witnesses retaining arbitrary given commutative ring and all parameters. Actual PA even and odd quotient roots support natural recurrence; signed index arithmetic and ring negation prove all signed cases and the 2-complement product identities. Direct supplied ring algebra yields a constructive divisibility witness. No original source proof, extra premise, or function extensionality.",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (b c d:R)(k:Int), normCF b c d (2*k)*b =\n      normCF b c d (k-1)^2*normCF b c d k*normCF b c d (k+2) -\n        normCF b c d (k-2)*normCF b c d k*normCF b c d (k+1)^2",
+    "bridge": "Peanlib.EDSRec.exactNormEven",
+    "bridgeFile": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/NormParityPort.lean",
+    "bridgeSHA256": "aab354393e341840704286f3de33d155a9096f7b0af4111314a63c37c7a2eae0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "replays/nat_two_mul_div_two_of_even.lean",
+        "sha256": "dcdd8b93e511d14c48c827311d8b5c84266f0ad319cb585202907b6ffbac28f2",
+        "axioms": []
+      },
+      {
+        "path": "replays/nat_two_mul_div_two_add_one_of_odd.lean",
+        "sha256": "1e276feca6fec7750578cc66618e5ed766ffe1867023e0742a30d11e10bab846",
+        "axioms": []
+      },
+      {
+        "path": "survey/rat-padic-norm-basic-exact/prior/RatValReplay.lean",
+        "sha256": "17249cc86c1ebd1216aaa558329fc9edcbe72ffbccf0aca1eb427a66a9d96244",
+        "axioms": []
+      },
+      {
+        "path": "survey/rat-padic-norm-basic-exact/prior/GraphBridge.lean",
+        "sha256": "e9ea2187edbed69c5ee20dfe81464410df46cc21badee6e6960ba499e8daa223",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/CleanRec.lean",
+        "sha256": "70a37ca90dd3d0c7d5159177bdc63bede006b5017d0fde43e9dd0f963bb8229b",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/OddHalfReplay.lean",
+        "sha256": "e7cd193a483df1dd5e2a1a09c3ea9387e3978b5c88792139208615dc840a4ae5",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/RecurrencePort.lean",
+        "sha256": "60ee189b226ff0398a93a32cf5d7f4ce3d1ff16c1fcf7fbf538b88a1c02a441f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapRecurrencePort.lean",
+        "sha256": "9ab53036dcf49ffd65c4cc9884e80741e89dfd165eee8e150b3d5fcc44da8039",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapIntPilot.lean",
+        "sha256": "8696b0179441123b98713b31cbd5a98aeb3638bb2feaaf99de3229657d1f61cc",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapNormPort.lean",
+        "sha256": "16f371da2d407443b9a99812cfbc86098840ecb8ebf248b856df89e09a6f2ed1",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/SignedRecPort.lean",
+        "sha256": "5f89c36ea75941bb7ae56f2968c911a1f80ec75122b4e9f71d0539857b145da0",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/NormDvdPort.lean",
+        "sha256": "a27a41043d6e3c7faa107f9f3cb127d47dcfb510979d8fec590a9e84d78b145e",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "evidence/nat_two_mul_div_two_of_even.json",
+      "task_path": "tasks/nat_two_mul_div_two_of_even.json",
+      "proof_path": "proofs/nat_two_mul_div_two_of_even.json",
+      "replay_path": "replays/nat_two_mul_div_two_of_even.lean",
+      "task_sha256": "cf6abe97a5929ba7dce6f4cffdc8fe4b270a4f013618c89e6059c7624a57e4b6",
+      "proof_sha256": "1e3350a3f17e992f8fd86cf31ccdeceadf55b99f9cace1e5415f08d7b74cf368",
+      "replay_sha256": "dcdd8b93e511d14c48c827311d8b5c84266f0ad319cb585202907b6ffbac28f2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "supporting_pa_certificates": [
+        {
+          "evidence_path": "evidence/nat_two_mul_div_two_add_one_of_odd.json",
+          "task_path": "tasks/nat_two_mul_div_two_add_one_of_odd.json",
+          "proof_path": "proofs/nat_two_mul_div_two_add_one_of_odd.json",
+          "replay_path": "replays/nat_two_mul_div_two_add_one_of_odd.lean",
+          "sha256": {
+            "task": "c64188d151b00253cfed6589271627df96b90d34a2fe36744f16eb5db26153a4",
+            "proof": "7c01fae310f809a460d825de0cc4e20d1e39d6af23c49a585ab4e615a8684051",
+            "emit": "f23d2648b087fe9b6a0f01e6436bd83addf1ada4a3b2a82f3a058c4634a7aadd",
+            "replay": "1e276feca6fec7750578cc66618e5ed766ffe1867023e0742a30d11e10bab846"
+          }
+        }
+      ],
+      "exact_import": {
+        "theorem": "Peanlib.EDSRec.exactNormEven",
+        "comparison_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/NormParityPort.lean",
+        "comparison_sha256": "aab354393e341840704286f3de33d155a9096f7b0af4111314a63c37c7a2eae0",
+        "fresh_import_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/Final-Gate-06.lean",
+        "fresh_import_sha256": "6b3c57230086cf3692e056c29e968261509a8250d5b6a9a78f14bfa807514901",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (b c d:R)(k:Int), normCF b c d (2*k)*b =\n      normCF b c d (k-1)^2*normCF b c d k*normCF b c d (k+2) -\n        normCF b c d (k-2)*normCF b c d k*normCF b c d (k+1)^2",
+        "fresh_import_report_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/Final-Gate-06.stock.log",
+        "fresh_import_report_sha256": "7562c1bab2180ff3ab9bbe93397b41b860fd8588d4d06dc0306c1b137d9c59c3"
+      }
+    }
+  },
+  {
+    "source": "normEDS_odd",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-signed-elliptic-recurrence-doubling-divisibility",
+    "arithmeticStatement": "Full signed native recurrence and doubling divisibility witnesses retaining arbitrary given commutative ring and all parameters. Actual PA even and odd quotient roots support natural recurrence; signed index arithmetic and ring negation prove all signed cases and the 2-complement product identities. Direct supplied ring algebra yields a constructive divisibility witness. No original source proof, extra premise, or function extensionality.",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (b c d:R)(k:Int), normCF b c d (2*k+1) =\n      normCF b c d (k+2)*normCF b c d k^3 -\n        normCF b c d (k-1)*normCF b c d (k+1)^3",
+    "bridge": "Peanlib.EDSRec.exactNormOdd",
+    "bridgeFile": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/NormParityPort.lean",
+    "bridgeSHA256": "aab354393e341840704286f3de33d155a9096f7b0af4111314a63c37c7a2eae0",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "replays/nat_two_mul_div_two_of_even.lean",
+        "sha256": "dcdd8b93e511d14c48c827311d8b5c84266f0ad319cb585202907b6ffbac28f2",
+        "axioms": []
+      },
+      {
+        "path": "replays/nat_two_mul_div_two_add_one_of_odd.lean",
+        "sha256": "1e276feca6fec7750578cc66618e5ed766ffe1867023e0742a30d11e10bab846",
+        "axioms": []
+      },
+      {
+        "path": "survey/rat-padic-norm-basic-exact/prior/RatValReplay.lean",
+        "sha256": "17249cc86c1ebd1216aaa558329fc9edcbe72ffbccf0aca1eb427a66a9d96244",
+        "axioms": []
+      },
+      {
+        "path": "survey/rat-padic-norm-basic-exact/prior/GraphBridge.lean",
+        "sha256": "e9ea2187edbed69c5ee20dfe81464410df46cc21badee6e6960ba499e8daa223",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/CleanRec.lean",
+        "sha256": "70a37ca90dd3d0c7d5159177bdc63bede006b5017d0fde43e9dd0f963bb8229b",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/OddHalfReplay.lean",
+        "sha256": "e7cd193a483df1dd5e2a1a09c3ea9387e3978b5c88792139208615dc840a4ae5",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-prenorm-recurrence-exact/RecurrencePort.lean",
+        "sha256": "60ee189b226ff0398a93a32cf5d7f4ce3d1ff16c1fcf7fbf538b88a1c02a441f",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapRecurrencePort.lean",
+        "sha256": "9ab53036dcf49ffd65c4cc9884e80741e89dfd165eee8e150b3d5fcc44da8039",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapIntPilot.lean",
+        "sha256": "8696b0179441123b98713b31cbd5a98aeb3638bb2feaaf99de3229657d1f61cc",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-map-recurrence-exact/MapNormPort.lean",
+        "sha256": "16f371da2d407443b9a99812cfbc86098840ecb8ebf248b856df89e09a6f2ed1",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/SignedRecPort.lean",
+        "sha256": "5f89c36ea75941bb7ae56f2968c911a1f80ec75122b4e9f71d0539857b145da0",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/NormDvdPort.lean",
+        "sha256": "a27a41043d6e3c7faa107f9f3cb127d47dcfb510979d8fec590a9e84d78b145e",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "evidence/nat_two_mul_div_two_of_even.json",
+      "task_path": "tasks/nat_two_mul_div_two_of_even.json",
+      "proof_path": "proofs/nat_two_mul_div_two_of_even.json",
+      "replay_path": "replays/nat_two_mul_div_two_of_even.lean",
+      "task_sha256": "cf6abe97a5929ba7dce6f4cffdc8fe4b270a4f013618c89e6059c7624a57e4b6",
+      "proof_sha256": "1e3350a3f17e992f8fd86cf31ccdeceadf55b99f9cace1e5415f08d7b74cf368",
+      "replay_sha256": "dcdd8b93e511d14c48c827311d8b5c84266f0ad319cb585202907b6ffbac28f2",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "supporting_pa_certificates": [
+        {
+          "evidence_path": "evidence/nat_two_mul_div_two_add_one_of_odd.json",
+          "task_path": "tasks/nat_two_mul_div_two_add_one_of_odd.json",
+          "proof_path": "proofs/nat_two_mul_div_two_add_one_of_odd.json",
+          "replay_path": "replays/nat_two_mul_div_two_add_one_of_odd.lean",
+          "sha256": {
+            "task": "c64188d151b00253cfed6589271627df96b90d34a2fe36744f16eb5db26153a4",
+            "proof": "7c01fae310f809a460d825de0cc4e20d1e39d6af23c49a585ab4e615a8684051",
+            "emit": "f23d2648b087fe9b6a0f01e6436bd83addf1ada4a3b2a82f3a058c4634a7aadd",
+            "replay": "1e276feca6fec7750578cc66618e5ed766ffe1867023e0742a30d11e10bab846"
+          }
+        }
+      ],
+      "exact_import": {
+        "theorem": "Peanlib.EDSRec.exactNormOdd",
+        "comparison_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/NormParityPort.lean",
+        "comparison_sha256": "aab354393e341840704286f3de33d155a9096f7b0af4111314a63c37c7a2eae0",
+        "fresh_import_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/Final-Gate-07.lean",
+        "fresh_import_sha256": "79c3d023490456d3a63de657fb2354ace32ea840dee773f93ab9d921b23d97b7",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (b c d:R)(k:Int), normCF b c d (2*k+1) =\n      normCF b c d (k+2)*normCF b c d k^3 -\n        normCF b c d (k-1)*normCF b c d (k+1)^3",
+        "fresh_import_report_path": "survey/cloud-elliptic-signed-recurrence-divisibility-exact/Final-Gate-07.stock.log",
+        "fresh_import_report_sha256": "f1a21a680b34b009f7961f2ca75b1d9f25e461e7f015a15fa155296658117683"
+      }
+    }
+  }
+]
