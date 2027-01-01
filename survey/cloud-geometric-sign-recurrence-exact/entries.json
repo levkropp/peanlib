@@ -1,0 +1,965 @@
+[
+  {
+    "source": "geom_sum_pos_and_lt_one",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-geometric-sum-parity-and-signed-order",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {n:Nat} {x:R} (hx:x<0) (hx':0<x+1) (hn:1<n), 0<sumCF (fun i=>x^i) n ∧ sumCF (fun i=>x^i) n<1",
+    "arithmeticStatement": "The verified PA finite range fold and recursive geometric sum, natural parity decomposition and exact parity remainder decision are transferred to the original ordered ring through direct supplied addition/cancellation and weak or strict multiplication projections. Constructive two-step induction gives alternating signs and the boundary at minus one, then complete positivity, negativity and zero classification. All original partial or linear order hypotheses are retained.",
+    "bridge": "Peanlib.CloudGeomSign.posAndLtOne",
+    "bridgeFile": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+    "bridgeSHA256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudGeomSign.posAndLtOne",
+        "comparison_path": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+        "comparison_sha256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+        "fresh_import_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-00.lean",
+        "fresh_import_sha256": "5f62dc04bd5e40f1916a2975ba825873493c4ccd1303a4eb27456386f1920337",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {n:Nat} {x:R} (hx:x<0) (hx':0<x+1) (hn:1<n), 0<sumCF (fun i=>x^i) n ∧ sumCF (fun i=>x^i) n<1",
+        "fresh_import_report_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-00.stock.log",
+        "fresh_import_report_sha256": "1e48bddcdd4ccf90f3f83e8b5870b52d8e285657bca583e1f50612218be0dae4"
+      }
+    }
+  },
+  {
+    "source": "geom_sum_pos'",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-geometric-sum-parity-and-signed-order",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {n:Nat} {x:R} (hx:0<x+1) (hn:n≠0), 0<sumCF (fun i=>x^i) n",
+    "arithmeticStatement": "The verified PA finite range fold and recursive geometric sum, natural parity decomposition and exact parity remainder decision are transferred to the original ordered ring through direct supplied addition/cancellation and weak or strict multiplication projections. Constructive two-step induction gives alternating signs and the boundary at minus one, then complete positivity, negativity and zero classification. All original partial or linear order hypotheses are retained.",
+    "bridge": "Peanlib.CloudGeomSign.geomPosPrime",
+    "bridgeFile": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+    "bridgeSHA256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudGeomSign.geomPosPrime",
+        "comparison_path": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+        "comparison_sha256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+        "fresh_import_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-01.lean",
+        "fresh_import_sha256": "04508abb01921e8d84bde6d6fda63e96819a556d6d46680414f4c77ad200bd8c",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {n:Nat} {x:R} (hx:0<x+1) (hn:n≠0), 0<sumCF (fun i=>x^i) n",
+        "fresh_import_report_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-01.stock.log",
+        "fresh_import_report_sha256": "b4a025cb7f01c6e36ddc686220a63c8db1c9c58f951327a871f622d8562922d9"
+      }
+    }
+  },
+  {
+    "source": "Odd.geom_sum_pos",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-geometric-sum-parity-and-signed-order",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {n:Nat} {x:R} (h:∃ k:Nat,n=2*k+1), 0<sumCF (fun i=>x^i) n",
+    "arithmeticStatement": "The verified PA finite range fold and recursive geometric sum, natural parity decomposition and exact parity remainder decision are transferred to the original ordered ring through direct supplied addition/cancellation and weak or strict multiplication projections. Constructive two-step induction gives alternating signs and the boundary at minus one, then complete positivity, negativity and zero classification. All original partial or linear order hypotheses are retained.",
+    "bridge": "Peanlib.CloudGeomSign.geomOddPos",
+    "bridgeFile": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+    "bridgeSHA256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudGeomSign.geomOddPos",
+        "comparison_path": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+        "comparison_sha256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+        "fresh_import_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-02.lean",
+        "fresh_import_sha256": "f979a284dab8c6443e3683d4d33ed67082946c8ab020e65d0bf27f1428a62bec",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {n:Nat} {x:R} (h:∃ k:Nat,n=2*k+1), 0<sumCF (fun i=>x^i) n",
+        "fresh_import_report_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-02.stock.log",
+        "fresh_import_report_sha256": "30110595ddd00991c9fa14ed2de7cb990e69f1148a49d20d585abba0cc153f3d"
+      }
+    }
+  },
+  {
+    "source": "geom_sum_pos_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-geometric-sum-parity-and-signed-order",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {n:Nat} {x:R} (hn:n≠0), (0<sumCF (fun i=>x^i) n) ↔ (∃ k:Nat,n=2*k+1) ∨ 0<x+1",
+    "arithmeticStatement": "The verified PA finite range fold and recursive geometric sum, natural parity decomposition and exact parity remainder decision are transferred to the original ordered ring through direct supplied addition/cancellation and weak or strict multiplication projections. Constructive two-step induction gives alternating signs and the boundary at minus one, then complete positivity, negativity and zero classification. All original partial or linear order hypotheses are retained.",
+    "bridge": "Peanlib.CloudGeomSign.geomPosIff",
+    "bridgeFile": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+    "bridgeSHA256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudGeomSign.geomPosIff",
+        "comparison_path": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+        "comparison_sha256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+        "fresh_import_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-03.lean",
+        "fresh_import_sha256": "0e209e5a29f191371d6fd09276861284b29da1668eb999a1748018ba7e7cb6fd",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {n:Nat} {x:R} (hn:n≠0), (0<sumCF (fun i=>x^i) n) ↔ (∃ k:Nat,n=2*k+1) ∨ 0<x+1",
+        "fresh_import_report_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-03.stock.log",
+        "fresh_import_report_sha256": "b1d2da07413f535e23df7441843976c89d81db706ceeefecee82833631f8015d"
+      }
+    }
+  },
+  {
+    "source": "geom_sum_eq_zero_iff_neg_one",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-geometric-sum-parity-and-signed-order",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {n:Nat} {x:R} (hn:n≠0), sumCF (fun i=>x^i) n=0 ↔ x= -1 ∧ (∃ k:Nat,n=k+k)",
+    "arithmeticStatement": "The verified PA finite range fold and recursive geometric sum, natural parity decomposition and exact parity remainder decision are transferred to the original ordered ring through direct supplied addition/cancellation and weak or strict multiplication projections. Constructive two-step induction gives alternating signs and the boundary at minus one, then complete positivity, negativity and zero classification. All original partial or linear order hypotheses are retained.",
+    "bridge": "Peanlib.CloudGeomSign.geomZeroIff",
+    "bridgeFile": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+    "bridgeSHA256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudGeomSign.geomZeroIff",
+        "comparison_path": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+        "comparison_sha256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+        "fresh_import_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-04.lean",
+        "fresh_import_sha256": "6bd6f2744f69026d24ec7c9f0300fac9cfd3c033e274718f3b958ad1a50df4f0",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {n:Nat} {x:R} (hn:n≠0), sumCF (fun i=>x^i) n=0 ↔ x= -1 ∧ (∃ k:Nat,n=k+k)",
+        "fresh_import_report_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-04.stock.log",
+        "fresh_import_report_sha256": "0147c9f24faf2df35033023a7cd8bcbb0d1d9fab08b530550b34ef211b92e255"
+      }
+    }
+  },
+  {
+    "source": "geom_sum_ne_zero",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-geometric-sum-parity-and-signed-order",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {n:Nat} {x:R} (hx:x≠ -1) (hn:n≠0), sumCF (fun i=>x^i) n≠0",
+    "arithmeticStatement": "The verified PA finite range fold and recursive geometric sum, natural parity decomposition and exact parity remainder decision are transferred to the original ordered ring through direct supplied addition/cancellation and weak or strict multiplication projections. Constructive two-step induction gives alternating signs and the boundary at minus one, then complete positivity, negativity and zero classification. All original partial or linear order hypotheses are retained.",
+    "bridge": "Peanlib.CloudGeomSign.geomNeZero",
+    "bridgeFile": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+    "bridgeSHA256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudGeomSign.geomNeZero",
+        "comparison_path": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+        "comparison_sha256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+        "fresh_import_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-05.lean",
+        "fresh_import_sha256": "46126459e78678e3e7aa593d7958070716333247ae52a4c1baabcbad427f19b2",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {n:Nat} {x:R} (hx:x≠ -1) (hn:n≠0), sumCF (fun i=>x^i) n≠0",
+        "fresh_import_report_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-05.stock.log",
+        "fresh_import_report_sha256": "e8c211adad864d4e10ee374b32df489de4f7318ccf7e2453423d6d865f11182f"
+      }
+    }
+  },
+  {
+    "source": "geom_sum_neg_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-geometric-sum-parity-and-signed-order",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {n:Nat} {x:R} (hn:n≠0), sumCF (fun i=>x^i) n<0 ↔ (∃ k:Nat,n=k+k) ∧ x+1<0",
+    "arithmeticStatement": "The verified PA finite range fold and recursive geometric sum, natural parity decomposition and exact parity remainder decision are transferred to the original ordered ring through direct supplied addition/cancellation and weak or strict multiplication projections. Constructive two-step induction gives alternating signs and the boundary at minus one, then complete positivity, negativity and zero classification. All original partial or linear order hypotheses are retained.",
+    "bridge": "Peanlib.CloudGeomSign.geomNegIff",
+    "bridgeFile": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+    "bridgeSHA256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudGeomSign.geomNegIff",
+        "comparison_path": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+        "comparison_sha256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+        "fresh_import_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-06.lean",
+        "fresh_import_sha256": "0c155c00d70ccbc79aa5a07c0d06892716582e214f440c1f15e377e9dc8ea685",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {n:Nat} {x:R} (hn:n≠0), sumCF (fun i=>x^i) n<0 ↔ (∃ k:Nat,n=k+k) ∧ x+1<0",
+        "fresh_import_report_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-06.stock.log",
+        "fresh_import_report_sha256": "187061ad42e339527cc820b8aaf21aa32cb6bb6a6024ba7cfab736ca1c5adff4"
+      }
+    }
+  },
+  {
+    "source": "geom_sum_alternating_of_lt_neg_one",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-geometric-sum-parity-and-signed-order",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {n:Nat} {x:R} (hx:x+1<0) (hn:1<n), @ite Prop (∃ k:Nat,n=k+k) (evenDecCF n)\n      (sumCF (fun i=>x^i) n<0) (1<sumCF (fun i=>x^i) n)",
+    "arithmeticStatement": "The verified PA finite range fold and recursive geometric sum, natural parity decomposition and exact parity remainder decision are transferred to the original ordered ring through direct supplied addition/cancellation and weak or strict multiplication projections. Constructive two-step induction gives alternating signs and the boundary at minus one, then complete positivity, negativity and zero classification. All original partial or linear order hypotheses are retained.",
+    "bridge": "Peanlib.CloudGeomSign.strongAlt",
+    "bridgeFile": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+    "bridgeSHA256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudGeomSign.strongAlt",
+        "comparison_path": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+        "comparison_sha256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+        "fresh_import_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-07.lean",
+        "fresh_import_sha256": "b420c39b7d8f1cb305068f6c89505a5fd608aad05cf66a210c73fa33d1724ee8",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {n:Nat} {x:R} (hx:x+1<0) (hn:1<n), @ite Prop (∃ k:Nat,n=k+k) (evenDecCF n)\n      (sumCF (fun i=>x^i) n<0) (1<sumCF (fun i=>x^i) n)",
+        "fresh_import_report_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-07.stock.log",
+        "fresh_import_report_sha256": "e8d671bf084f1f6d81bb210046554618faefffa19fcab72614d720068f665803"
+      }
+    }
+  },
+  {
+    "source": "geom_sum_alternating_of_le_neg_one",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-geometric-sum-parity-and-signed-order",
+    "mathlibTypeAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {x:R} (hx:x+1≤0) (n:Nat), @ite Prop (∃ k:Nat,n=k+k) (evenDecCF n)\n      (sumCF (fun i=>x^i) n≤0) (1≤sumCF (fun i=>x^i) n)",
+    "arithmeticStatement": "The verified PA finite range fold and recursive geometric sum, natural parity decomposition and exact parity remainder decision are transferred to the original ordered ring through direct supplied addition/cancellation and weak or strict multiplication projections. Constructive two-step induction gives alternating signs and the boundary at minus one, then complete positivity, negativity and zero classification. All original partial or linear order hypotheses are retained.",
+    "bridge": "Peanlib.CloudGeomSign.weakAlt",
+    "bridgeFile": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+    "bridgeSHA256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-range-fold-exact/RangeFoldPort.lean",
+        "sha256": "1789321634c9a6bd5b3ae622cbe6d3540b5314af14ce9a725e9a504c74674881",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudGeomSign.weakAlt",
+        "comparison_path": "survey/cloud-geometric-sign-recurrence-exact/GeomSignPort.lean",
+        "comparison_sha256": "e2727ad1f7c12503eb2dbf20c6cc13bc2cfc9afcf478268021cfec25d2334f41",
+        "fresh_import_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-08.lean",
+        "fresh_import_sha256": "edf18411cd915e9dc6bd7c61aae1a02af8436ee2a4fa50eed8012d484432296b",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {x:R} (hx:x+1≤0) (n:Nat), @ite Prop (∃ k:Nat,n=k+k) (evenDecCF n)\n      (sumCF (fun i=>x^i) n≤0) (1≤sumCF (fun i=>x^i) n)",
+        "fresh_import_report_path": "survey/cloud-geometric-sign-recurrence-exact/Sign-Gate-08.stock.log",
+        "fresh_import_report_sha256": "4b74fe6da737171ab3b85c0ddcc9afa3f75dd4eace3906f522cba4502237bee1"
+      }
+    }
+  }
+]

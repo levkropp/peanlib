@@ -1,0 +1,560 @@
+[
+  {
+    "source": "add_sq_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-power-convexity-and-signed-magnitude",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "(a+b)^2≤((2:Nat):R)*(a^2+b^2)",
+    "arithmeticStatement": "The actual PA finite exponent recurrence preserves nonnegative power bounds and strict positivity. Direct additive gap and cancellation witnesses construct the mixed-product bound, finite power-sum induction, even-exponent normalization and square specialization, with exact nonzero-square and fourth-power reflection at the full supplied semiring hypotheses.",
+    "bridge": "Peanlib.CloudPowerConvex.exactAddSquare",
+    "bridgeFile": "survey/cloud-convex-power-inequality-exact/PowerConvexPort.lean",
+    "bridgeSHA256": "ce9687d33ab6c7666d59c56ba48713498ec2346d1af0ee842c8de32070713419",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudPowerConvex.exactAddSquare",
+        "comparison_path": "survey/cloud-convex-power-inequality-exact/PowerConvexPort.lean",
+        "comparison_sha256": "ce9687d33ab6c7666d59c56ba48713498ec2346d1af0ee842c8de32070713419",
+        "fresh_import_path": "survey/cloud-convex-power-inequality-exact/Convex-Gate-00.lean",
+        "fresh_import_sha256": "3c6c7277600b7911e0dd74d507f9b22f400a7c79a3f154b358713113dfab7096",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "(a+b)^2≤((2:Nat):R)*(a^2+b^2)",
+        "fresh_import_report_path": "survey/cloud-convex-power-inequality-exact/Convex-Gate-00.stock.log",
+        "fresh_import_report_sha256": "bee5226168966f13de804e1a9f1c9d0216d5c0215aa8f18432129b59a9665605"
+      }
+    }
+  },
+  {
+    "source": "add_pow_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-power-convexity-and-signed-magnitude",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (ha:0≤a) (hb:0≤b), ∀ k:Nat,(a+b)^k≤((2:Nat):R)^(k-1)*(a^k+b^k)",
+    "arithmeticStatement": "The actual PA finite exponent recurrence preserves nonnegative power bounds and strict positivity. Direct additive gap and cancellation witnesses construct the mixed-product bound, finite power-sum induction, even-exponent normalization and square specialization, with exact nonzero-square and fourth-power reflection at the full supplied semiring hypotheses.",
+    "bridge": "Peanlib.CloudPowerConvex.exactAddPow",
+    "bridgeFile": "survey/cloud-convex-power-inequality-exact/PowerConvexPort.lean",
+    "bridgeSHA256": "ce9687d33ab6c7666d59c56ba48713498ec2346d1af0ee842c8de32070713419",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudPowerConvex.exactAddPow",
+        "comparison_path": "survey/cloud-convex-power-inequality-exact/PowerConvexPort.lean",
+        "comparison_sha256": "ce9687d33ab6c7666d59c56ba48713498ec2346d1af0ee842c8de32070713419",
+        "fresh_import_path": "survey/cloud-convex-power-inequality-exact/Convex-Gate-01.lean",
+        "fresh_import_sha256": "b0251620ad7c515f15d6b3798a4f5394a1d0866d5c2223ef5fb807e39d48ccd1",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (ha:0≤a) (hb:0≤b), ∀ k:Nat,(a+b)^k≤((2:Nat):R)^(k-1)*(a^k+b^k)",
+        "fresh_import_report_path": "survey/cloud-convex-power-inequality-exact/Convex-Gate-01.stock.log",
+        "fresh_import_report_sha256": "48d569f9aa275f31510d35a01c1a8b42fe09d0f29aa95e987d40d2ab661e421b"
+      }
+    }
+  },
+  {
+    "source": "Even.add_pow_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-power-convexity-and-signed-magnitude",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (hn:∃ k:Nat,n=k+k), (a+b)^n≤((2:Nat):R)^(n-1)*(a^n+b^n)",
+    "arithmeticStatement": "The actual PA finite exponent recurrence preserves nonnegative power bounds and strict positivity. Direct additive gap and cancellation witnesses construct the mixed-product bound, finite power-sum induction, even-exponent normalization and square specialization, with exact nonzero-square and fourth-power reflection at the full supplied semiring hypotheses.",
+    "bridge": "Peanlib.CloudPowerConvex.exactEvenAddPow",
+    "bridgeFile": "survey/cloud-convex-power-inequality-exact/PowerConvexPort.lean",
+    "bridgeSHA256": "ce9687d33ab6c7666d59c56ba48713498ec2346d1af0ee842c8de32070713419",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudPowerConvex.exactEvenAddPow",
+        "comparison_path": "survey/cloud-convex-power-inequality-exact/PowerConvexPort.lean",
+        "comparison_sha256": "ce9687d33ab6c7666d59c56ba48713498ec2346d1af0ee842c8de32070713419",
+        "fresh_import_path": "survey/cloud-convex-power-inequality-exact/Convex-Gate-02.lean",
+        "fresh_import_sha256": "fb5fbd399970b00059b5f0e1d15e82d71f0b08cc1b56ca1f83c26942851b9b7f",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (hn:∃ k:Nat,n=k+k), (a+b)^n≤((2:Nat):R)^(n-1)*(a^n+b^n)",
+        "fresh_import_report_path": "survey/cloud-convex-power-inequality-exact/Convex-Gate-02.stock.log",
+        "fresh_import_report_sha256": "74bf6998f9406d1587b7ce734aa19e1a366a0be2eb35c0c48c349d6243a68774"
+      }
+    }
+  },
+  {
+    "source": "sq_pos_iff",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-power-convexity-and-signed-magnitude",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a:R}, 0<a^2 ↔ a≠0",
+    "arithmeticStatement": "The actual PA finite exponent recurrence preserves nonnegative power bounds and strict positivity. Direct additive gap and cancellation witnesses construct the mixed-product bound, finite power-sum induction, even-exponent normalization and square specialization, with exact nonzero-square and fourth-power reflection at the full supplied semiring hypotheses.",
+    "bridge": "Peanlib.CloudPowerConvex.squarePosIff",
+    "bridgeFile": "survey/cloud-convex-power-inequality-exact/PowerConvexPort.lean",
+    "bridgeSHA256": "ce9687d33ab6c7666d59c56ba48713498ec2346d1af0ee842c8de32070713419",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudPowerConvex.squarePosIff",
+        "comparison_path": "survey/cloud-convex-power-inequality-exact/PowerConvexPort.lean",
+        "comparison_sha256": "ce9687d33ab6c7666d59c56ba48713498ec2346d1af0ee842c8de32070713419",
+        "fresh_import_path": "survey/cloud-convex-power-inequality-exact/Convex-Gate-03.lean",
+        "fresh_import_sha256": "38f3118fc21a81d3f066436e807f66b9bc22af4cdcec149f2b27b5b2c172e9e4",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a:R}, 0<a^2 ↔ a≠0",
+        "fresh_import_report_path": "survey/cloud-convex-power-inequality-exact/Convex-Gate-03.stock.log",
+        "fresh_import_report_sha256": "f855d90a4d3960a6822cfa3c713cc5d00a1aa0c68e95d9af05c9355645008e99"
+      }
+    }
+  },
+  {
+    "source": "sq_pos_of_ne_zero",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-power-convexity-and-signed-magnitude",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a:R} (h:a≠0), 0<a^2",
+    "arithmeticStatement": "The actual PA finite exponent recurrence preserves nonnegative power bounds and strict positivity. Direct additive gap and cancellation witnesses construct the mixed-product bound, finite power-sum induction, even-exponent normalization and square specialization, with exact nonzero-square and fourth-power reflection at the full supplied semiring hypotheses.",
+    "bridge": "Peanlib.CloudPowerConvex.squarePosOfNe",
+    "bridgeFile": "survey/cloud-convex-power-inequality-exact/PowerConvexPort.lean",
+    "bridgeSHA256": "ce9687d33ab6c7666d59c56ba48713498ec2346d1af0ee842c8de32070713419",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudPowerConvex.squarePosOfNe",
+        "comparison_path": "survey/cloud-convex-power-inequality-exact/PowerConvexPort.lean",
+        "comparison_sha256": "ce9687d33ab6c7666d59c56ba48713498ec2346d1af0ee842c8de32070713419",
+        "fresh_import_path": "survey/cloud-convex-power-inequality-exact/Convex-Gate-04.lean",
+        "fresh_import_sha256": "89a74533cbfe010a23cd27509e8b7ac51d7116b50a6b992707b215d895e882a2",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a:R} (h:a≠0), 0<a^2",
+        "fresh_import_report_path": "survey/cloud-convex-power-inequality-exact/Convex-Gate-04.stock.log",
+        "fresh_import_report_sha256": "f449a1b0e578c2ca04449f7e567b4ff83fd66419e92fd9ddf9f39e87ecf51836"
+      }
+    }
+  },
+  {
+    "source": "pow_four_le_pow_two_of_pow_two_le",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-finite-power-convexity-and-signed-magnitude",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {a b:R} (h:a^2≤b), a^4≤b^2",
+    "arithmeticStatement": "The actual PA finite exponent recurrence preserves nonnegative power bounds and strict positivity. Direct additive gap and cancellation witnesses construct the mixed-product bound, finite power-sum induction, even-exponent normalization and square specialization, with exact nonzero-square and fourth-power reflection at the full supplied semiring hypotheses.",
+    "bridge": "Peanlib.CloudPowerConvex.fourthLeSquare",
+    "bridgeFile": "survey/cloud-convex-power-inequality-exact/PowerConvexPort.lean",
+    "bridgeSHA256": "ce9687d33ab6c7666d59c56ba48713498ec2346d1af0ee842c8de32070713419",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-exact/host/PowOrderPort.lean",
+        "sha256": "9b47519769931bd5455048d7e1a05ed2b93a36f32cd5da1e5ee5b6ed6d32ffa2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GraphHost.lean",
+        "sha256": "4959a298564a0424acfa6cce6567575d6e7778b81a40c27e713b629d2b6b2734",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-pow-order-residual-exact/host/PowOrderResidual.lean",
+        "sha256": "af7273cddb7d1f7a1a88a6145d751a18a65780aae5ffdef419f7668e246c0d96",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-group-power-exact/host/GroupPowerPort.lean",
+        "sha256": "49f27e13df7facb15c84d1f034cb92ee27148116b469a16455a22cb769772c13",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudPowerConvex.fourthLeSquare",
+        "comparison_path": "survey/cloud-convex-power-inequality-exact/PowerConvexPort.lean",
+        "comparison_sha256": "ce9687d33ab6c7666d59c56ba48713498ec2346d1af0ee842c8de32070713419",
+        "fresh_import_path": "survey/cloud-convex-power-inequality-exact/Convex-Gate-05.lean",
+        "fresh_import_sha256": "639ae7efb23abafd5f38b02c24cb8c175ee982a01111a14a8f5dcb01b9bc9707",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {a b:R} (h:a^2≤b), a^4≤b^2",
+        "fresh_import_report_path": "survey/cloud-convex-power-inequality-exact/Convex-Gate-05.stock.log",
+        "fresh_import_report_sha256": "d50ac024a5a72122af472ded8979e7a9b174aa8ef6553333083e41f9daae7ad2"
+      }
+    }
+  }
+]
