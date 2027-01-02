@@ -385,6 +385,18 @@ proofs. Identical PA byte lineages are verified once, with every distinct source
 match preserved. No report creates coverage credit. See [AGENTS.md](AGENTS.md)
 for selectors, paging, bounds and the independent replay test.
 
+For a source with separately recorded supporting PA receipts, add
+`--include-supports` (for example, `--name Dioph.div_dioph`). The auditor
+validates each support's exact task, proof and replay hashes and replays
+every unique primary/supporting proof lineage once. It preserves each
+source's primary and supporting receipt references; it never adds coverage
+or substitutes a prior audit for a fresh `pa-replay` check. The [two-receipt benchmark](survey/support-aware-audit-benchmark/README.md) measured 83.685 s for two ordinary passes versus 35.254 s for one support-aware pass (2.37× for that workload, with the same two distinct PA roots checked).
+
+For reuse in Diophantine witness construction, see the
+[checked existential arithmetic gateway](survey/diophantine-compiler/README.md).
+This is a source-only host proof constructor over the verified PA roots,
+not a new Mathlib slot or decision procedure.
+
 ## Provenance
 
 The [foundation lock](sources/foundation.json) records the original proof and task hashes imported from the earlier local Peanis library branch. The necessary files are included here. That historical branch is unnecessary for verification. The checker and logo come from Peanis. The generated catalog is derived from the Mathlib community’s source index and compiled signatures, organized and annotated here for Peanlib. See the [upstream Mathlib license](sources/MATHLIB-LICENSE).
