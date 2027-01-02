@@ -1,0 +1,3 @@
+# Infinite sets of nonfinite-order elements
+
+Every positive power of an element of nonfinite order again has nonfinite order. Under the supplied left or right cancellation, equal powers yield a strictly positive period unless the exponents coincide. The checked PA finite pigeonhole inequality contradicts a finite enumeration of the subtype of nonfinite-order elements by constructing the injective sequence of positive powers. Both multiplicative and additive versions retain the full original cancellation class, and only finite prefixes are needed. All four exact full original source types, fresh raw declarations and saved proofs are zero-axiom, independently checked in stock Lean.
