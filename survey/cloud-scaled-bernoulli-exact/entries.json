@@ -1,0 +1,334 @@
+[
+  {
+    "source": "Commute.pow_add_mul_le_add_pow_of_sq_nonneg",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-natural-scaled-bernoulli-two-step-recurrence",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (Hcomm:Commute a b) (ha:0≤a)\n    (Hsq:0≤b^2) (Hsq':0≤(a+b)^2) (H:0≤((2:Nat):R)*a+b), ∀ n:Nat,a^n+(n:R)*a^(n-1)*b≤(a+b)^n",
+    "arithmeticStatement": "Checked ordinary PA finite induction propagates a pair of successive scaled Bernoulli estimates. The successor-zero cases and a two-step polynomial expansion with a nonnegative explicit remainder establish the inequality even when the base sum is not positive. Genuine original semiring, order, square and commutation hypotheses are preserved; squared-root positivity corollaries are independently constructive.",
+    "bridge": "Peanlib.CloudScaledBernoulli.scaledCommute",
+    "bridgeFile": "survey/cloud-scaled-bernoulli-exact/ScaledBernoulliPort.lean",
+    "bridgeSHA256": "907a67db5c8e97f9dff0cc5a435959e21f967e00857a7b370f5406e7ba4e0546",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-natural-power-sign-exact/PowerSignPort.lean",
+        "sha256": "1d4db8428accec1affabe09c40c627db8adaff7e789fb6c306d0a720bfa0d065",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudScaledBernoulli.scaledCommute",
+        "comparison_path": "survey/cloud-scaled-bernoulli-exact/ScaledBernoulliPort.lean",
+        "comparison_sha256": "907a67db5c8e97f9dff0cc5a435959e21f967e00857a7b370f5406e7ba4e0546",
+        "fresh_import_path": "survey/cloud-scaled-bernoulli-exact/Final-Gate-00.lean",
+        "fresh_import_sha256": "97259c4d56a3705899d63b44935397154be357064c86e76ca4cc770deff6ab5b",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (Hcomm:Commute a b) (ha:0≤a)\n    (Hsq:0≤b^2) (Hsq':0≤(a+b)^2) (H:0≤((2:Nat):R)*a+b), ∀ n:Nat,a^n+(n:R)*a^(n-1)*b≤(a+b)^n",
+        "fresh_import_report_path": "survey/cloud-scaled-bernoulli-exact/Final-Gate-00.stock.log",
+        "fresh_import_report_sha256": "5bc1fa7e76f9cd55c7ae2dd0bf37733a799e312c0b4001e8719e9a09fd341d7e"
+      }
+    }
+  },
+  {
+    "source": "pow_add_mul_le_add_pow_of_sq_nonneg",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-natural-scaled-bernoulli-two-step-recurrence",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (ha:0≤a) (Hsq:0≤b^2) (Hsq':0≤(a+b)^2)\n    (H:0≤((2:Nat):R)*a+b) (n:Nat), a^n+(n:R)*a^(n-1)*b≤(a+b)^n",
+    "arithmeticStatement": "Checked ordinary PA finite induction propagates a pair of successive scaled Bernoulli estimates. The successor-zero cases and a two-step polynomial expansion with a nonnegative explicit remainder establish the inequality even when the base sum is not positive. Genuine original semiring, order, square and commutation hypotheses are preserved; squared-root positivity corollaries are independently constructive.",
+    "bridge": "Peanlib.CloudScaledBernoulliCorollaries.scaledComm",
+    "bridgeFile": "survey/cloud-scaled-bernoulli-exact/ScaledBernoulliPort.lean",
+    "bridgeSHA256": "907a67db5c8e97f9dff0cc5a435959e21f967e00857a7b370f5406e7ba4e0546",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-natural-power-sign-exact/PowerSignPort.lean",
+        "sha256": "1d4db8428accec1affabe09c40c627db8adaff7e789fb6c306d0a720bfa0d065",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudScaledBernoulliCorollaries.scaledComm",
+        "comparison_path": "survey/cloud-scaled-bernoulli-exact/ScaledBernoulliPort.lean",
+        "comparison_sha256": "907a67db5c8e97f9dff0cc5a435959e21f967e00857a7b370f5406e7ba4e0546",
+        "fresh_import_path": "survey/cloud-scaled-bernoulli-exact/Final-Gate-01.lean",
+        "fresh_import_sha256": "41e0aeeea7bd8b5011b77ba33bf43e35f72f8285ec3e7a3a7a4709232c999369",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (ha:0≤a) (Hsq:0≤b^2) (Hsq':0≤(a+b)^2)\n    (H:0≤((2:Nat):R)*a+b) (n:Nat), a^n+(n:R)*a^(n-1)*b≤(a+b)^n",
+        "fresh_import_report_path": "survey/cloud-scaled-bernoulli-exact/Final-Gate-01.stock.log",
+        "fresh_import_report_sha256": "482d92112b0e299f5723f9be38e2574985068f1060b7c0a8a5d32c3abf1ad909"
+      }
+    }
+  },
+  {
+    "source": "Commute.pow_add_mul_le_add_pow",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-natural-scaled-bernoulli-two-step-recurrence",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (Hcomm:Commute a b) (ha:0≤a)\n    (H:0≤((2:Nat):R)*a+b) (n:Nat), a^n+(n:R)*a^(n-1)*b≤(a+b)^n",
+    "arithmeticStatement": "Checked ordinary PA finite induction propagates a pair of successive scaled Bernoulli estimates. The successor-zero cases and a two-step polynomial expansion with a nonnegative explicit remainder establish the inequality even when the base sum is not positive. Genuine original semiring, order, square and commutation hypotheses are preserved; squared-root positivity corollaries are independently constructive.",
+    "bridge": "Peanlib.CloudScaledBernoulliCorollaries.scaledLinear",
+    "bridgeFile": "survey/cloud-scaled-bernoulli-exact/ScaledBernoulliPort.lean",
+    "bridgeSHA256": "907a67db5c8e97f9dff0cc5a435959e21f967e00857a7b370f5406e7ba4e0546",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-natural-power-sign-exact/PowerSignPort.lean",
+        "sha256": "1d4db8428accec1affabe09c40c627db8adaff7e789fb6c306d0a720bfa0d065",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudScaledBernoulliCorollaries.scaledLinear",
+        "comparison_path": "survey/cloud-scaled-bernoulli-exact/ScaledBernoulliPort.lean",
+        "comparison_sha256": "907a67db5c8e97f9dff0cc5a435959e21f967e00857a7b370f5406e7ba4e0546",
+        "fresh_import_path": "survey/cloud-scaled-bernoulli-exact/Final-Gate-02.lean",
+        "fresh_import_sha256": "1b74b7dcaa76af4c03e78f28b775cfd31621228b324b869f4713304532e5e384",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (Hcomm:Commute a b) (ha:0≤a)\n    (H:0≤((2:Nat):R)*a+b) (n:Nat), a^n+(n:R)*a^(n-1)*b≤(a+b)^n",
+        "fresh_import_report_path": "survey/cloud-scaled-bernoulli-exact/Final-Gate-02.stock.log",
+        "fresh_import_report_sha256": "3a417f2a0738c065e82b54a197b3fd1d507a4f9cb3af8c116e82494b3cfc0600"
+      }
+    }
+  },
+  {
+    "source": "pow_add_mul_le_add_pow",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-natural-scaled-bernoulli-two-step-recurrence",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ (ha:0≤a)\n    (H:0≤((2:Nat):R)*a+b) (n:Nat), a^n+(n:R)*a^(n-1)*b≤(a+b)^n",
+    "arithmeticStatement": "Checked ordinary PA finite induction propagates a pair of successive scaled Bernoulli estimates. The successor-zero cases and a two-step polynomial expansion with a nonnegative explicit remainder establish the inequality even when the base sum is not positive. Genuine original semiring, order, square and commutation hypotheses are preserved; squared-root positivity corollaries are independently constructive.",
+    "bridge": "Peanlib.CloudScaledBernoulliCorollaries.scaledLinearComm",
+    "bridgeFile": "survey/cloud-scaled-bernoulli-exact/ScaledBernoulliPort.lean",
+    "bridgeSHA256": "907a67db5c8e97f9dff0cc5a435959e21f967e00857a7b370f5406e7ba4e0546",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+        "sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/GroupedPort.lean",
+        "sha256": "3cf4b1a0a24fd9933c123aaefc66373639474a166b17f483e3bcdf838635369c",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/CastMapPrimePort.lean",
+        "sha256": "f6e93edd00a79e8df6d625e6c301a5fa54249f2e0c13949a19fd1d04a2d175d9",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-finite-word-reach-exact/WordPort.lean",
+        "sha256": "37e306b2f6b5da534395fd791ead22764df1178e6264e6c1c2c9419131d9c4d2",
+        "axioms": []
+      },
+      {
+        "path": "survey/cloud-natural-power-sign-exact/PowerSignPort.lean",
+        "sha256": "1d4db8428accec1affabe09c40c627db8adaff7e789fb6c306d0a720bfa0d065",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/evidence.json",
+      "task_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/task.json",
+      "proof_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/proof.json",
+      "replay_path": "survey/cloud-signed-power-exact-int_cast_npow/evidence/Replay.lean",
+      "task_sha256": "210e40b74dd36153689db6fa46bb8036554e575df0519f964d09be025e916fa2",
+      "proof_sha256": "bee34d0e89abf6970f55bc7765bece3e7f23e9f9ec229243d404e151f56e117a",
+      "replay_sha256": "16cf497cd83075b14531b93e21dcbaf4d16a722f030d5b572961e88d5dc43790",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudScaledBernoulliCorollaries.scaledLinearComm",
+        "comparison_path": "survey/cloud-scaled-bernoulli-exact/ScaledBernoulliPort.lean",
+        "comparison_sha256": "907a67db5c8e97f9dff0cc5a435959e21f967e00857a7b370f5406e7ba4e0546",
+        "fresh_import_path": "survey/cloud-scaled-bernoulli-exact/Final-Gate-03.lean",
+        "fresh_import_sha256": "80542b884ef40d43ad7b7c391707afdbd2890ce4e814c04368922e3f724603ac",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ (ha:0≤a)\n    (H:0≤((2:Nat):R)*a+b) (n:Nat), a^n+(n:R)*a^(n-1)*b≤(a+b)^n",
+        "fresh_import_report_path": "survey/cloud-scaled-bernoulli-exact/Final-Gate-03.stock.log",
+        "fresh_import_report_sha256": "fe81e925547182be52787ab278885035e0b16d51eb4c2f3917cafccc352ca896"
+      }
+    }
+  }
+]

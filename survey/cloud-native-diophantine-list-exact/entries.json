@@ -1,0 +1,65 @@
+[
+  {
+    "source": "Dioph.DiophList.forall",
+    "sourceKind": "theorem",
+    "encodingRoute": "pa-native-diophantine-finite-list-witness",
+    "mathlibTypeAxioms": [
+      "propext"
+    ],
+    "normalized": true,
+    "normalizedType": "∀ {α:Type u} (l:List (Set (α→Nat))) (d:allCF Dioph l), Dioph {v|allCF (fun S:Set (α→Nat)=>S v) l}",
+    "arithmeticStatement": "Ordinary PA proves the natural square equality criterion; signed magnitudes transport this to integer square equality. Finite list induction combines Diophantine predicates using the certified intersection witness. The normalized singleton-specialized List.Forall reproduces the native sparse matcher with an axiom-free bit guard and kernel-definitional equality.",
+    "bridge": "Peanlib.CloudDiophPolynomial.listForall",
+    "bridgeFile": "survey/cloud-native-diophantine-list-exact/DiophListPort.lean",
+    "bridgeSHA256": "2e7b79cab4140e9c38c8cbfdcf696c74d343e6b74de03d2833959c261250da65",
+    "bridgeKernelChecked": true,
+    "bridgeAxioms": [],
+    "bridgeDependencies": [
+      {
+        "path": "survey/int-tranche-two/replays/int_two_square_eq_iff.lean",
+        "sha256": "a26ea81c1e8a9457bd660b4881479348702b464b7f945d3701d56b9243c41a9f",
+        "axioms": []
+      }
+    ],
+    "paCertificate": {
+      "evidence_path": "survey/int-tranche-two/evidence/int_two_square_eq_iff.json",
+      "task_path": "survey/int-tranche-two/tasks/int_two_square_eq_iff.json",
+      "proof_path": "survey/int-tranche-two/proofs/int_two_square_eq_iff.json",
+      "replay_path": "survey/int-tranche-two/replays/int_two_square_eq_iff.lean",
+      "task_sha256": "9b8e11c66536c1b28cffc0156ac89b2d10a33c560cba69444a0b9bec699f1d25",
+      "proof_sha256": "73ac79bf621686ee7ff8803616e355d3a659356ad6c88bf67021350219a0a338",
+      "replay_sha256": "a26ea81c1e8a9457bd660b4881479348702b464b7f945d3701d56b9243c41a9f",
+      "zero_axiom_declarations": [
+        "Replay.exportedNegative",
+        "Replay.exported",
+        "Replay.verified",
+        "Replay.paProof",
+        "Replay.paSound",
+        "Replay.paConsistent"
+      ],
+      "kernel": true,
+      "standalone": true,
+      "exact_comparison_status": "scope_exact_import_verified",
+      "exact_comparison_test_axioms": [],
+      "exact_import": {
+        "theorem": "Peanlib.CloudDiophPolynomial.listForall",
+        "comparison_path": "survey/cloud-native-diophantine-list-exact/DiophListPort.lean",
+        "comparison_sha256": "2e7b79cab4140e9c38c8cbfdcf696c74d343e6b74de03d2833959c261250da65",
+        "fresh_import_path": "survey/cloud-native-diophantine-list-exact/Final-Gate-00.lean",
+        "fresh_import_sha256": "89ecfd93208f1c2cbcde452257d5b979ec294cf848ac70603b4c5fd9545a4495",
+        "kernel": true,
+        "fresh_import": true,
+        "axioms": [],
+        "additional_premises": [],
+        "normalized": true,
+        "source_type_axioms": [
+          "propext"
+        ],
+        "fresh_check_kind": "kernel_defeq_typed_let",
+        "normalized_type": "∀ {α:Type u} (l:List (Set (α→Nat))) (d:allCF Dioph l), Dioph {v|allCF (fun S:Set (α→Nat)=>S v) l}",
+        "fresh_import_report_path": "survey/cloud-native-diophantine-list-exact/Final-Gate-00.stock.log",
+        "fresh_import_report_sha256": "92a3220d7799cd1841d3e3c94418f27cc3468e2f8891321bab53f5717ee901ad"
+      }
+    }
+  }
+]
