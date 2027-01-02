@@ -1,0 +1,3 @@
+# Exact finite-target infinity and directed finite bounds
+
+Sixteen complete original pinned Mathlib source types. A finite PA sum encoder and the independently released native finite-preimage theorem provide actual finite witnesses inside a double-negation continuation for injections into finite targets. The same finite sum decomposition combines supplied directed bounds on finite families, including finite indexed unions. No global choice, excluded middle axiom, arbitrary positive undecidable finite image, or positive collision witness is claimed. All original hypotheses retained and saved declarations zero-axiom.
